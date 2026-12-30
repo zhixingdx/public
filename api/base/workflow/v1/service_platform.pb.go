@@ -28,7 +28,7 @@ var File_base_workflow_v1_service_platform_proto protoreflect.FileDescriptor
 
 const file_base_workflow_v1_service_platform_proto_rawDesc = "" +
 	"\n" +
-	"'base/workflow/v1/service_platform.proto\x12\x10base.workflow.v1\x1a\x19apicommon/v1/access.proto\x1a#base/workflow/v1/message_auto.proto\x1a+base/workflow/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2Ɍ\x01\n" +
+	"'base/workflow/v1/service_platform.proto\x12\x10base.workflow.v1\x1a\x19apicommon/v1/access.proto\x1a#base/workflow/v1/message_auto.proto\x1a+base/workflow/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xba\x9e\x01\n" +
 	"\x17WorkflowPlatformService\x12\xe4\x01\n" +
 	"\x06Health\x126.base.workflow.v1.WorkflowPlatformServiceHealthRequest\x1a7.base.workflow.v1.WorkflowPlatformServiceHealthResponse\"i\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02XZ/B-\n" +
 	"\x04HEAD\x12%/api/platform/v1/base/workflow/health\x12%/api/platform/v1/base/workflow/health\x12\xd6\x01\n" +
@@ -110,7 +110,16 @@ const file_base_workflow_v1_service_platform_proto_rawDesc = "" +
 	"\x0eResumeSchedule\x12>.base.workflow.v1.WorkflowPlatformServiceResumeScheduleRequest\x1a?.base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x024:\x01*\"//api/platform/v1/base/workflow/schedules:resume\x12\xd9\x01\n" +
 	"\x0fTriggerSchedule\x12?.base.workflow.v1.WorkflowPlatformServiceTriggerScheduleRequest\x1a@.base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse\"C\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x025:\x01*\"0/api/platform/v1/base/workflow/schedules:trigger\x12\xd7\x01\n" +
 	"\x0eListTaskQueues\x12>.base.workflow.v1.WorkflowPlatformServiceListTaskQueuesRequest\x1a?.base.workflow.v1.WorkflowPlatformServiceListTaskQueuesResponse\"D\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x023:\x01*\"./api/platform/v1/base/workflow/taskQueues:list\x12\xd0\x01\n" +
-	"\fGetTaskQueue\x12<.base.workflow.v1.WorkflowPlatformServiceGetTaskQueueRequest\x1a=.base.workflow.v1.WorkflowPlatformServiceGetTaskQueueResponse\"C\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x022\x120/api/platform/v1/base/workflow/taskQueues:lookupB=Z;github.com/zhixingdx/public/api/base/workflow/v1;workflowv1b\x06proto3"
+	"\fGetTaskQueue\x12<.base.workflow.v1.WorkflowPlatformServiceGetTaskQueueRequest\x1a=.base.workflow.v1.WorkflowPlatformServiceGetTaskQueueResponse\"C\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x022\x120/api/platform/v1/base/workflow/taskQueues:lookup\x12\xe7\x01\n" +
+	"\x12GetInstanceSummary\x12B.base.workflow.v1.WorkflowPlatformServiceGetInstanceSummaryRequest\x1aC.base.workflow.v1.WorkflowPlatformServiceGetInstanceSummaryResponse\"H\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x027\x125/api/platform/v1/base/workflow/instanceSummaries/{id}\x12\x83\x02\n" +
+	"\x19CancelInstanceWithSummary\x12I.base.workflow.v1.WorkflowPlatformServiceCancelInstanceWithSummaryRequest\x1aJ.base.workflow.v1.WorkflowPlatformServiceCancelInstanceWithSummaryResponse\"O\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02A:\x01*\"</api/platform/v1/base/workflow/instanceSummaries/{id}:cancel\x12\x8f\x02\n" +
+	"\x1cTerminateInstanceWithSummary\x12L.base.workflow.v1.WorkflowPlatformServiceTerminateInstanceWithSummaryRequest\x1aM.base.workflow.v1.WorkflowPlatformServiceTerminateInstanceWithSummaryResponse\"R\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02D:\x01*\"?/api/platform/v1/base/workflow/instanceSummaries/{id}:terminate\x12\x87\x02\n" +
+	"\x1aRefreshInstanceWithSummary\x12J.base.workflow.v1.WorkflowPlatformServiceRefreshInstanceWithSummaryRequest\x1aK.base.workflow.v1.WorkflowPlatformServiceRefreshInstanceWithSummaryResponse\"P\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02B:\x01*\"=/api/platform/v1/base/workflow/instanceSummaries/{id}:refresh\x12\xe9\x01\n" +
+	"\x12GetScheduleSummary\x12B.base.workflow.v1.WorkflowPlatformServiceGetScheduleSummaryRequest\x1aC.base.workflow.v1.WorkflowPlatformServiceGetScheduleSummaryResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x029\x127/api/platform/v1/base/workflow/scheduleSummaries:lookup\x12\xf3\x01\n" +
+	"\x15ListScheduleSummaries\x12E.base.workflow.v1.WorkflowPlatformServiceListScheduleSummariesRequest\x1aF.base.workflow.v1.WorkflowPlatformServiceListScheduleSummariesResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02::\x01*\"5/api/platform/v1/base/workflow/scheduleSummaries:list\x12\xfa\x01\n" +
+	"\x18PauseScheduleWithSummary\x12H.base.workflow.v1.WorkflowPlatformServicePauseScheduleWithSummaryRequest\x1aI.base.workflow.v1.WorkflowPlatformServicePauseScheduleWithSummaryResponse\"I\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02;:\x01*\"6/api/platform/v1/base/workflow/scheduleSummaries:pause\x12\xfe\x01\n" +
+	"\x19ResumeScheduleWithSummary\x12I.base.workflow.v1.WorkflowPlatformServiceResumeScheduleWithSummaryRequest\x1aJ.base.workflow.v1.WorkflowPlatformServiceResumeScheduleWithSummaryResponse\"J\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02<:\x01*\"7/api/platform/v1/base/workflow/scheduleSummaries:resume\x12\x82\x02\n" +
+	"\x1aTriggerScheduleWithSummary\x12J.base.workflow.v1.WorkflowPlatformServiceTriggerScheduleWithSummaryRequest\x1aK.base.workflow.v1.WorkflowPlatformServiceTriggerScheduleWithSummaryResponse\"K\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02=:\x01*\"8/api/platform/v1/base/workflow/scheduleSummaries:triggerB=Z;github.com/zhixingdx/public/api/base/workflow/v1;workflowv1b\x06proto3"
 
 var file_base_workflow_v1_service_platform_proto_goTypes = []any{
 	(*WorkflowPlatformServiceHealthRequest)(nil),                         // 0: base.workflow.v1.WorkflowPlatformServiceHealthRequest
@@ -191,84 +200,102 @@ var file_base_workflow_v1_service_platform_proto_goTypes = []any{
 	(*WorkflowPlatformServiceTriggerScheduleRequest)(nil),                // 75: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleRequest
 	(*WorkflowPlatformServiceListTaskQueuesRequest)(nil),                 // 76: base.workflow.v1.WorkflowPlatformServiceListTaskQueuesRequest
 	(*WorkflowPlatformServiceGetTaskQueueRequest)(nil),                   // 77: base.workflow.v1.WorkflowPlatformServiceGetTaskQueueRequest
-	(*WorkflowPlatformServiceHealthResponse)(nil),                        // 78: base.workflow.v1.WorkflowPlatformServiceHealthResponse
-	(*WorkflowPlatformServiceCreateDefinitionResponse)(nil),              // 79: base.workflow.v1.WorkflowPlatformServiceCreateDefinitionResponse
-	(*WorkflowPlatformServiceGetDefinitionResponse)(nil),                 // 80: base.workflow.v1.WorkflowPlatformServiceGetDefinitionResponse
-	(*WorkflowPlatformServiceBatchGetDefinitionsResponse)(nil),           // 81: base.workflow.v1.WorkflowPlatformServiceBatchGetDefinitionsResponse
-	(*WorkflowPlatformServiceFindUniqueDefinitionResponse)(nil),          // 82: base.workflow.v1.WorkflowPlatformServiceFindUniqueDefinitionResponse
-	(*WorkflowPlatformServiceQueryDefinitionRowsResponse)(nil),           // 83: base.workflow.v1.WorkflowPlatformServiceQueryDefinitionRowsResponse
-	(*WorkflowPlatformServiceCountDefinitionsResponse)(nil),              // 84: base.workflow.v1.WorkflowPlatformServiceCountDefinitionsResponse
-	(*WorkflowPlatformServiceListDefinitionsResponse)(nil),               // 85: base.workflow.v1.WorkflowPlatformServiceListDefinitionsResponse
-	(*WorkflowPlatformServiceEnableDefinitionsResponse)(nil),             // 86: base.workflow.v1.WorkflowPlatformServiceEnableDefinitionsResponse
-	(*WorkflowPlatformServiceDisableDefinitionsResponse)(nil),            // 87: base.workflow.v1.WorkflowPlatformServiceDisableDefinitionsResponse
-	(*WorkflowPlatformServiceCreateDefinitionDraftResponse)(nil),         // 88: base.workflow.v1.WorkflowPlatformServiceCreateDefinitionDraftResponse
-	(*WorkflowPlatformServiceReplaceDefinitionDraftContentResponse)(nil), // 89: base.workflow.v1.WorkflowPlatformServiceReplaceDefinitionDraftContentResponse
-	(*WorkflowPlatformServicePublishDefinitionDraftResponse)(nil),        // 90: base.workflow.v1.WorkflowPlatformServicePublishDefinitionDraftResponse
-	(*WorkflowPlatformServiceDiscardDefinitionDraftResponse)(nil),        // 91: base.workflow.v1.WorkflowPlatformServiceDiscardDefinitionDraftResponse
-	(*WorkflowPlatformServiceDeprecateDefinitionVersionResponse)(nil),    // 92: base.workflow.v1.WorkflowPlatformServiceDeprecateDefinitionVersionResponse
-	(*WorkflowPlatformServiceActivateDefinitionVersionResponse)(nil),     // 93: base.workflow.v1.WorkflowPlatformServiceActivateDefinitionVersionResponse
-	(*WorkflowPlatformServiceGetDefinitionVersionResponse)(nil),          // 94: base.workflow.v1.WorkflowPlatformServiceGetDefinitionVersionResponse
-	(*WorkflowPlatformServiceBatchGetDefinitionVersionsResponse)(nil),    // 95: base.workflow.v1.WorkflowPlatformServiceBatchGetDefinitionVersionsResponse
-	(*WorkflowPlatformServiceFindUniqueDefinitionVersionResponse)(nil),   // 96: base.workflow.v1.WorkflowPlatformServiceFindUniqueDefinitionVersionResponse
-	(*WorkflowPlatformServiceQueryDefinitionVersionRowsResponse)(nil),    // 97: base.workflow.v1.WorkflowPlatformServiceQueryDefinitionVersionRowsResponse
-	(*WorkflowPlatformServiceCountDefinitionVersionsResponse)(nil),       // 98: base.workflow.v1.WorkflowPlatformServiceCountDefinitionVersionsResponse
-	(*WorkflowPlatformServiceListDefinitionVersionsResponse)(nil),        // 99: base.workflow.v1.WorkflowPlatformServiceListDefinitionVersionsResponse
-	(*WorkflowPlatformServiceGetInstanceResponse)(nil),                   // 100: base.workflow.v1.WorkflowPlatformServiceGetInstanceResponse
-	(*WorkflowPlatformServiceBatchGetInstancesResponse)(nil),             // 101: base.workflow.v1.WorkflowPlatformServiceBatchGetInstancesResponse
-	(*WorkflowPlatformServiceFindUniqueInstanceResponse)(nil),            // 102: base.workflow.v1.WorkflowPlatformServiceFindUniqueInstanceResponse
-	(*WorkflowPlatformServiceQueryInstanceRowsResponse)(nil),             // 103: base.workflow.v1.WorkflowPlatformServiceQueryInstanceRowsResponse
-	(*WorkflowPlatformServiceCountInstancesResponse)(nil),                // 104: base.workflow.v1.WorkflowPlatformServiceCountInstancesResponse
-	(*WorkflowPlatformServiceListInstancesResponse)(nil),                 // 105: base.workflow.v1.WorkflowPlatformServiceListInstancesResponse
-	(*WorkflowPlatformServiceGetInstanceEventResponse)(nil),              // 106: base.workflow.v1.WorkflowPlatformServiceGetInstanceEventResponse
-	(*WorkflowPlatformServiceBatchGetInstanceEventsResponse)(nil),        // 107: base.workflow.v1.WorkflowPlatformServiceBatchGetInstanceEventsResponse
-	(*WorkflowPlatformServiceFindUniqueInstanceEventResponse)(nil),       // 108: base.workflow.v1.WorkflowPlatformServiceFindUniqueInstanceEventResponse
-	(*WorkflowPlatformServiceQueryInstanceEventRowsResponse)(nil),        // 109: base.workflow.v1.WorkflowPlatformServiceQueryInstanceEventRowsResponse
-	(*WorkflowPlatformServiceCountInstanceEventsResponse)(nil),           // 110: base.workflow.v1.WorkflowPlatformServiceCountInstanceEventsResponse
-	(*WorkflowPlatformServiceListInstanceEventsResponse)(nil),            // 111: base.workflow.v1.WorkflowPlatformServiceListInstanceEventsResponse
-	(*WorkflowPlatformServiceCreateNodeResponse)(nil),                    // 112: base.workflow.v1.WorkflowPlatformServiceCreateNodeResponse
-	(*WorkflowPlatformServiceGetNodeResponse)(nil),                       // 113: base.workflow.v1.WorkflowPlatformServiceGetNodeResponse
-	(*WorkflowPlatformServiceBatchGetNodesResponse)(nil),                 // 114: base.workflow.v1.WorkflowPlatformServiceBatchGetNodesResponse
-	(*WorkflowPlatformServiceFindUniqueNodeResponse)(nil),                // 115: base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeResponse
-	(*WorkflowPlatformServiceQueryNodeRowsResponse)(nil),                 // 116: base.workflow.v1.WorkflowPlatformServiceQueryNodeRowsResponse
-	(*WorkflowPlatformServiceCountNodesResponse)(nil),                    // 117: base.workflow.v1.WorkflowPlatformServiceCountNodesResponse
-	(*WorkflowPlatformServiceListNodesResponse)(nil),                     // 118: base.workflow.v1.WorkflowPlatformServiceListNodesResponse
-	(*WorkflowPlatformServiceEnableNodesResponse)(nil),                   // 119: base.workflow.v1.WorkflowPlatformServiceEnableNodesResponse
-	(*WorkflowPlatformServiceDisableNodesResponse)(nil),                  // 120: base.workflow.v1.WorkflowPlatformServiceDisableNodesResponse
-	(*WorkflowPlatformServiceCreateNodeDraftResponse)(nil),               // 121: base.workflow.v1.WorkflowPlatformServiceCreateNodeDraftResponse
-	(*WorkflowPlatformServiceReplaceNodeDraftContentResponse)(nil),       // 122: base.workflow.v1.WorkflowPlatformServiceReplaceNodeDraftContentResponse
-	(*WorkflowPlatformServicePublishNodeDraftResponse)(nil),              // 123: base.workflow.v1.WorkflowPlatformServicePublishNodeDraftResponse
-	(*WorkflowPlatformServiceDiscardNodeDraftResponse)(nil),              // 124: base.workflow.v1.WorkflowPlatformServiceDiscardNodeDraftResponse
-	(*WorkflowPlatformServiceDeprecateNodeVersionResponse)(nil),          // 125: base.workflow.v1.WorkflowPlatformServiceDeprecateNodeVersionResponse
-	(*WorkflowPlatformServiceActivateNodeVersionResponse)(nil),           // 126: base.workflow.v1.WorkflowPlatformServiceActivateNodeVersionResponse
-	(*WorkflowPlatformServiceGetNodeInstanceResponse)(nil),               // 127: base.workflow.v1.WorkflowPlatformServiceGetNodeInstanceResponse
-	(*WorkflowPlatformServiceBatchGetNodeInstancesResponse)(nil),         // 128: base.workflow.v1.WorkflowPlatformServiceBatchGetNodeInstancesResponse
-	(*WorkflowPlatformServiceFindUniqueNodeInstanceResponse)(nil),        // 129: base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeInstanceResponse
-	(*WorkflowPlatformServiceQueryNodeInstanceRowsResponse)(nil),         // 130: base.workflow.v1.WorkflowPlatformServiceQueryNodeInstanceRowsResponse
-	(*WorkflowPlatformServiceCountNodeInstancesResponse)(nil),            // 131: base.workflow.v1.WorkflowPlatformServiceCountNodeInstancesResponse
-	(*WorkflowPlatformServiceListNodeInstancesResponse)(nil),             // 132: base.workflow.v1.WorkflowPlatformServiceListNodeInstancesResponse
-	(*WorkflowPlatformServiceGetNodeVersionResponse)(nil),                // 133: base.workflow.v1.WorkflowPlatformServiceGetNodeVersionResponse
-	(*WorkflowPlatformServiceBatchGetNodeVersionsResponse)(nil),          // 134: base.workflow.v1.WorkflowPlatformServiceBatchGetNodeVersionsResponse
-	(*WorkflowPlatformServiceFindUniqueNodeVersionResponse)(nil),         // 135: base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeVersionResponse
-	(*WorkflowPlatformServiceQueryNodeVersionRowsResponse)(nil),          // 136: base.workflow.v1.WorkflowPlatformServiceQueryNodeVersionRowsResponse
-	(*WorkflowPlatformServiceCountNodeVersionsResponse)(nil),             // 137: base.workflow.v1.WorkflowPlatformServiceCountNodeVersionsResponse
-	(*WorkflowPlatformServiceListNodeVersionsResponse)(nil),              // 138: base.workflow.v1.WorkflowPlatformServiceListNodeVersionsResponse
-	(*WorkflowPlatformServiceStartInstanceResponse)(nil),                 // 139: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse
-	(*WorkflowPlatformServiceCancelInstanceResponse)(nil),                // 140: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse
-	(*WorkflowPlatformServiceTerminateInstanceResponse)(nil),             // 141: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse
-	(*WorkflowPlatformServiceRefreshInstanceResponse)(nil),               // 142: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse
-	(*WorkflowPlatformServiceGetInstanceRuntimeResponse)(nil),            // 143: base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeResponse
-	(*WorkflowPlatformServiceListExecutionsResponse)(nil),                // 144: base.workflow.v1.WorkflowPlatformServiceListExecutionsResponse
-	(*WorkflowPlatformServiceListExecutionEventsResponse)(nil),           // 145: base.workflow.v1.WorkflowPlatformServiceListExecutionEventsResponse
-	(*WorkflowPlatformServiceCreateScheduleResponse)(nil),                // 146: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse
-	(*WorkflowPlatformServiceReplaceScheduleResponse)(nil),               // 147: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse
-	(*WorkflowPlatformServiceGetScheduleResponse)(nil),                   // 148: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse
-	(*WorkflowPlatformServiceListSchedulesResponse)(nil),                 // 149: base.workflow.v1.WorkflowPlatformServiceListSchedulesResponse
-	(*WorkflowPlatformServiceDeleteScheduleResponse)(nil),                // 150: base.workflow.v1.WorkflowPlatformServiceDeleteScheduleResponse
-	(*WorkflowPlatformServicePauseScheduleResponse)(nil),                 // 151: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse
-	(*WorkflowPlatformServiceResumeScheduleResponse)(nil),                // 152: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse
-	(*WorkflowPlatformServiceTriggerScheduleResponse)(nil),               // 153: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse
-	(*WorkflowPlatformServiceListTaskQueuesResponse)(nil),                // 154: base.workflow.v1.WorkflowPlatformServiceListTaskQueuesResponse
-	(*WorkflowPlatformServiceGetTaskQueueResponse)(nil),                  // 155: base.workflow.v1.WorkflowPlatformServiceGetTaskQueueResponse
+	(*WorkflowPlatformServiceGetInstanceSummaryRequest)(nil),             // 78: base.workflow.v1.WorkflowPlatformServiceGetInstanceSummaryRequest
+	(*WorkflowPlatformServiceCancelInstanceWithSummaryRequest)(nil),      // 79: base.workflow.v1.WorkflowPlatformServiceCancelInstanceWithSummaryRequest
+	(*WorkflowPlatformServiceTerminateInstanceWithSummaryRequest)(nil),   // 80: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceWithSummaryRequest
+	(*WorkflowPlatformServiceRefreshInstanceWithSummaryRequest)(nil),     // 81: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceWithSummaryRequest
+	(*WorkflowPlatformServiceGetScheduleSummaryRequest)(nil),             // 82: base.workflow.v1.WorkflowPlatformServiceGetScheduleSummaryRequest
+	(*WorkflowPlatformServiceListScheduleSummariesRequest)(nil),          // 83: base.workflow.v1.WorkflowPlatformServiceListScheduleSummariesRequest
+	(*WorkflowPlatformServicePauseScheduleWithSummaryRequest)(nil),       // 84: base.workflow.v1.WorkflowPlatformServicePauseScheduleWithSummaryRequest
+	(*WorkflowPlatformServiceResumeScheduleWithSummaryRequest)(nil),      // 85: base.workflow.v1.WorkflowPlatformServiceResumeScheduleWithSummaryRequest
+	(*WorkflowPlatformServiceTriggerScheduleWithSummaryRequest)(nil),     // 86: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleWithSummaryRequest
+	(*WorkflowPlatformServiceHealthResponse)(nil),                        // 87: base.workflow.v1.WorkflowPlatformServiceHealthResponse
+	(*WorkflowPlatformServiceCreateDefinitionResponse)(nil),              // 88: base.workflow.v1.WorkflowPlatformServiceCreateDefinitionResponse
+	(*WorkflowPlatformServiceGetDefinitionResponse)(nil),                 // 89: base.workflow.v1.WorkflowPlatformServiceGetDefinitionResponse
+	(*WorkflowPlatformServiceBatchGetDefinitionsResponse)(nil),           // 90: base.workflow.v1.WorkflowPlatformServiceBatchGetDefinitionsResponse
+	(*WorkflowPlatformServiceFindUniqueDefinitionResponse)(nil),          // 91: base.workflow.v1.WorkflowPlatformServiceFindUniqueDefinitionResponse
+	(*WorkflowPlatformServiceQueryDefinitionRowsResponse)(nil),           // 92: base.workflow.v1.WorkflowPlatformServiceQueryDefinitionRowsResponse
+	(*WorkflowPlatformServiceCountDefinitionsResponse)(nil),              // 93: base.workflow.v1.WorkflowPlatformServiceCountDefinitionsResponse
+	(*WorkflowPlatformServiceListDefinitionsResponse)(nil),               // 94: base.workflow.v1.WorkflowPlatformServiceListDefinitionsResponse
+	(*WorkflowPlatformServiceEnableDefinitionsResponse)(nil),             // 95: base.workflow.v1.WorkflowPlatformServiceEnableDefinitionsResponse
+	(*WorkflowPlatformServiceDisableDefinitionsResponse)(nil),            // 96: base.workflow.v1.WorkflowPlatformServiceDisableDefinitionsResponse
+	(*WorkflowPlatformServiceCreateDefinitionDraftResponse)(nil),         // 97: base.workflow.v1.WorkflowPlatformServiceCreateDefinitionDraftResponse
+	(*WorkflowPlatformServiceReplaceDefinitionDraftContentResponse)(nil), // 98: base.workflow.v1.WorkflowPlatformServiceReplaceDefinitionDraftContentResponse
+	(*WorkflowPlatformServicePublishDefinitionDraftResponse)(nil),        // 99: base.workflow.v1.WorkflowPlatformServicePublishDefinitionDraftResponse
+	(*WorkflowPlatformServiceDiscardDefinitionDraftResponse)(nil),        // 100: base.workflow.v1.WorkflowPlatformServiceDiscardDefinitionDraftResponse
+	(*WorkflowPlatformServiceDeprecateDefinitionVersionResponse)(nil),    // 101: base.workflow.v1.WorkflowPlatformServiceDeprecateDefinitionVersionResponse
+	(*WorkflowPlatformServiceActivateDefinitionVersionResponse)(nil),     // 102: base.workflow.v1.WorkflowPlatformServiceActivateDefinitionVersionResponse
+	(*WorkflowPlatformServiceGetDefinitionVersionResponse)(nil),          // 103: base.workflow.v1.WorkflowPlatformServiceGetDefinitionVersionResponse
+	(*WorkflowPlatformServiceBatchGetDefinitionVersionsResponse)(nil),    // 104: base.workflow.v1.WorkflowPlatformServiceBatchGetDefinitionVersionsResponse
+	(*WorkflowPlatformServiceFindUniqueDefinitionVersionResponse)(nil),   // 105: base.workflow.v1.WorkflowPlatformServiceFindUniqueDefinitionVersionResponse
+	(*WorkflowPlatformServiceQueryDefinitionVersionRowsResponse)(nil),    // 106: base.workflow.v1.WorkflowPlatformServiceQueryDefinitionVersionRowsResponse
+	(*WorkflowPlatformServiceCountDefinitionVersionsResponse)(nil),       // 107: base.workflow.v1.WorkflowPlatformServiceCountDefinitionVersionsResponse
+	(*WorkflowPlatformServiceListDefinitionVersionsResponse)(nil),        // 108: base.workflow.v1.WorkflowPlatformServiceListDefinitionVersionsResponse
+	(*WorkflowPlatformServiceGetInstanceResponse)(nil),                   // 109: base.workflow.v1.WorkflowPlatformServiceGetInstanceResponse
+	(*WorkflowPlatformServiceBatchGetInstancesResponse)(nil),             // 110: base.workflow.v1.WorkflowPlatformServiceBatchGetInstancesResponse
+	(*WorkflowPlatformServiceFindUniqueInstanceResponse)(nil),            // 111: base.workflow.v1.WorkflowPlatformServiceFindUniqueInstanceResponse
+	(*WorkflowPlatformServiceQueryInstanceRowsResponse)(nil),             // 112: base.workflow.v1.WorkflowPlatformServiceQueryInstanceRowsResponse
+	(*WorkflowPlatformServiceCountInstancesResponse)(nil),                // 113: base.workflow.v1.WorkflowPlatformServiceCountInstancesResponse
+	(*WorkflowPlatformServiceListInstancesResponse)(nil),                 // 114: base.workflow.v1.WorkflowPlatformServiceListInstancesResponse
+	(*WorkflowPlatformServiceGetInstanceEventResponse)(nil),              // 115: base.workflow.v1.WorkflowPlatformServiceGetInstanceEventResponse
+	(*WorkflowPlatformServiceBatchGetInstanceEventsResponse)(nil),        // 116: base.workflow.v1.WorkflowPlatformServiceBatchGetInstanceEventsResponse
+	(*WorkflowPlatformServiceFindUniqueInstanceEventResponse)(nil),       // 117: base.workflow.v1.WorkflowPlatformServiceFindUniqueInstanceEventResponse
+	(*WorkflowPlatformServiceQueryInstanceEventRowsResponse)(nil),        // 118: base.workflow.v1.WorkflowPlatformServiceQueryInstanceEventRowsResponse
+	(*WorkflowPlatformServiceCountInstanceEventsResponse)(nil),           // 119: base.workflow.v1.WorkflowPlatformServiceCountInstanceEventsResponse
+	(*WorkflowPlatformServiceListInstanceEventsResponse)(nil),            // 120: base.workflow.v1.WorkflowPlatformServiceListInstanceEventsResponse
+	(*WorkflowPlatformServiceCreateNodeResponse)(nil),                    // 121: base.workflow.v1.WorkflowPlatformServiceCreateNodeResponse
+	(*WorkflowPlatformServiceGetNodeResponse)(nil),                       // 122: base.workflow.v1.WorkflowPlatformServiceGetNodeResponse
+	(*WorkflowPlatformServiceBatchGetNodesResponse)(nil),                 // 123: base.workflow.v1.WorkflowPlatformServiceBatchGetNodesResponse
+	(*WorkflowPlatformServiceFindUniqueNodeResponse)(nil),                // 124: base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeResponse
+	(*WorkflowPlatformServiceQueryNodeRowsResponse)(nil),                 // 125: base.workflow.v1.WorkflowPlatformServiceQueryNodeRowsResponse
+	(*WorkflowPlatformServiceCountNodesResponse)(nil),                    // 126: base.workflow.v1.WorkflowPlatformServiceCountNodesResponse
+	(*WorkflowPlatformServiceListNodesResponse)(nil),                     // 127: base.workflow.v1.WorkflowPlatformServiceListNodesResponse
+	(*WorkflowPlatformServiceEnableNodesResponse)(nil),                   // 128: base.workflow.v1.WorkflowPlatformServiceEnableNodesResponse
+	(*WorkflowPlatformServiceDisableNodesResponse)(nil),                  // 129: base.workflow.v1.WorkflowPlatformServiceDisableNodesResponse
+	(*WorkflowPlatformServiceCreateNodeDraftResponse)(nil),               // 130: base.workflow.v1.WorkflowPlatformServiceCreateNodeDraftResponse
+	(*WorkflowPlatformServiceReplaceNodeDraftContentResponse)(nil),       // 131: base.workflow.v1.WorkflowPlatformServiceReplaceNodeDraftContentResponse
+	(*WorkflowPlatformServicePublishNodeDraftResponse)(nil),              // 132: base.workflow.v1.WorkflowPlatformServicePublishNodeDraftResponse
+	(*WorkflowPlatformServiceDiscardNodeDraftResponse)(nil),              // 133: base.workflow.v1.WorkflowPlatformServiceDiscardNodeDraftResponse
+	(*WorkflowPlatformServiceDeprecateNodeVersionResponse)(nil),          // 134: base.workflow.v1.WorkflowPlatformServiceDeprecateNodeVersionResponse
+	(*WorkflowPlatformServiceActivateNodeVersionResponse)(nil),           // 135: base.workflow.v1.WorkflowPlatformServiceActivateNodeVersionResponse
+	(*WorkflowPlatformServiceGetNodeInstanceResponse)(nil),               // 136: base.workflow.v1.WorkflowPlatformServiceGetNodeInstanceResponse
+	(*WorkflowPlatformServiceBatchGetNodeInstancesResponse)(nil),         // 137: base.workflow.v1.WorkflowPlatformServiceBatchGetNodeInstancesResponse
+	(*WorkflowPlatformServiceFindUniqueNodeInstanceResponse)(nil),        // 138: base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeInstanceResponse
+	(*WorkflowPlatformServiceQueryNodeInstanceRowsResponse)(nil),         // 139: base.workflow.v1.WorkflowPlatformServiceQueryNodeInstanceRowsResponse
+	(*WorkflowPlatformServiceCountNodeInstancesResponse)(nil),            // 140: base.workflow.v1.WorkflowPlatformServiceCountNodeInstancesResponse
+	(*WorkflowPlatformServiceListNodeInstancesResponse)(nil),             // 141: base.workflow.v1.WorkflowPlatformServiceListNodeInstancesResponse
+	(*WorkflowPlatformServiceGetNodeVersionResponse)(nil),                // 142: base.workflow.v1.WorkflowPlatformServiceGetNodeVersionResponse
+	(*WorkflowPlatformServiceBatchGetNodeVersionsResponse)(nil),          // 143: base.workflow.v1.WorkflowPlatformServiceBatchGetNodeVersionsResponse
+	(*WorkflowPlatformServiceFindUniqueNodeVersionResponse)(nil),         // 144: base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeVersionResponse
+	(*WorkflowPlatformServiceQueryNodeVersionRowsResponse)(nil),          // 145: base.workflow.v1.WorkflowPlatformServiceQueryNodeVersionRowsResponse
+	(*WorkflowPlatformServiceCountNodeVersionsResponse)(nil),             // 146: base.workflow.v1.WorkflowPlatformServiceCountNodeVersionsResponse
+	(*WorkflowPlatformServiceListNodeVersionsResponse)(nil),              // 147: base.workflow.v1.WorkflowPlatformServiceListNodeVersionsResponse
+	(*WorkflowPlatformServiceStartInstanceResponse)(nil),                 // 148: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse
+	(*WorkflowPlatformServiceCancelInstanceResponse)(nil),                // 149: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse
+	(*WorkflowPlatformServiceTerminateInstanceResponse)(nil),             // 150: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse
+	(*WorkflowPlatformServiceRefreshInstanceResponse)(nil),               // 151: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse
+	(*WorkflowPlatformServiceGetInstanceRuntimeResponse)(nil),            // 152: base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeResponse
+	(*WorkflowPlatformServiceListExecutionsResponse)(nil),                // 153: base.workflow.v1.WorkflowPlatformServiceListExecutionsResponse
+	(*WorkflowPlatformServiceListExecutionEventsResponse)(nil),           // 154: base.workflow.v1.WorkflowPlatformServiceListExecutionEventsResponse
+	(*WorkflowPlatformServiceCreateScheduleResponse)(nil),                // 155: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse
+	(*WorkflowPlatformServiceReplaceScheduleResponse)(nil),               // 156: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse
+	(*WorkflowPlatformServiceGetScheduleResponse)(nil),                   // 157: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse
+	(*WorkflowPlatformServiceListSchedulesResponse)(nil),                 // 158: base.workflow.v1.WorkflowPlatformServiceListSchedulesResponse
+	(*WorkflowPlatformServiceDeleteScheduleResponse)(nil),                // 159: base.workflow.v1.WorkflowPlatformServiceDeleteScheduleResponse
+	(*WorkflowPlatformServicePauseScheduleResponse)(nil),                 // 160: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse
+	(*WorkflowPlatformServiceResumeScheduleResponse)(nil),                // 161: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse
+	(*WorkflowPlatformServiceTriggerScheduleResponse)(nil),               // 162: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse
+	(*WorkflowPlatformServiceListTaskQueuesResponse)(nil),                // 163: base.workflow.v1.WorkflowPlatformServiceListTaskQueuesResponse
+	(*WorkflowPlatformServiceGetTaskQueueResponse)(nil),                  // 164: base.workflow.v1.WorkflowPlatformServiceGetTaskQueueResponse
+	(*WorkflowPlatformServiceGetInstanceSummaryResponse)(nil),            // 165: base.workflow.v1.WorkflowPlatformServiceGetInstanceSummaryResponse
+	(*WorkflowPlatformServiceCancelInstanceWithSummaryResponse)(nil),     // 166: base.workflow.v1.WorkflowPlatformServiceCancelInstanceWithSummaryResponse
+	(*WorkflowPlatformServiceTerminateInstanceWithSummaryResponse)(nil),  // 167: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceWithSummaryResponse
+	(*WorkflowPlatformServiceRefreshInstanceWithSummaryResponse)(nil),    // 168: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceWithSummaryResponse
+	(*WorkflowPlatformServiceGetScheduleSummaryResponse)(nil),            // 169: base.workflow.v1.WorkflowPlatformServiceGetScheduleSummaryResponse
+	(*WorkflowPlatformServiceListScheduleSummariesResponse)(nil),         // 170: base.workflow.v1.WorkflowPlatformServiceListScheduleSummariesResponse
+	(*WorkflowPlatformServicePauseScheduleWithSummaryResponse)(nil),      // 171: base.workflow.v1.WorkflowPlatformServicePauseScheduleWithSummaryResponse
+	(*WorkflowPlatformServiceResumeScheduleWithSummaryResponse)(nil),     // 172: base.workflow.v1.WorkflowPlatformServiceResumeScheduleWithSummaryResponse
+	(*WorkflowPlatformServiceTriggerScheduleWithSummaryResponse)(nil),    // 173: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleWithSummaryResponse
 }
 var file_base_workflow_v1_service_platform_proto_depIdxs = []int32{
 	0,   // 0: base.workflow.v1.WorkflowPlatformService.Health:input_type -> base.workflow.v1.WorkflowPlatformServiceHealthRequest
@@ -349,86 +376,104 @@ var file_base_workflow_v1_service_platform_proto_depIdxs = []int32{
 	75,  // 75: base.workflow.v1.WorkflowPlatformService.TriggerSchedule:input_type -> base.workflow.v1.WorkflowPlatformServiceTriggerScheduleRequest
 	76,  // 76: base.workflow.v1.WorkflowPlatformService.ListTaskQueues:input_type -> base.workflow.v1.WorkflowPlatformServiceListTaskQueuesRequest
 	77,  // 77: base.workflow.v1.WorkflowPlatformService.GetTaskQueue:input_type -> base.workflow.v1.WorkflowPlatformServiceGetTaskQueueRequest
-	78,  // 78: base.workflow.v1.WorkflowPlatformService.Health:output_type -> base.workflow.v1.WorkflowPlatformServiceHealthResponse
-	79,  // 79: base.workflow.v1.WorkflowPlatformService.CreateDefinition:output_type -> base.workflow.v1.WorkflowPlatformServiceCreateDefinitionResponse
-	80,  // 80: base.workflow.v1.WorkflowPlatformService.GetDefinition:output_type -> base.workflow.v1.WorkflowPlatformServiceGetDefinitionResponse
-	81,  // 81: base.workflow.v1.WorkflowPlatformService.BatchGetDefinitions:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetDefinitionsResponse
-	82,  // 82: base.workflow.v1.WorkflowPlatformService.FindUniqueDefinition:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueDefinitionResponse
-	83,  // 83: base.workflow.v1.WorkflowPlatformService.QueryDefinitionRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryDefinitionRowsResponse
-	84,  // 84: base.workflow.v1.WorkflowPlatformService.CountDefinitions:output_type -> base.workflow.v1.WorkflowPlatformServiceCountDefinitionsResponse
-	85,  // 85: base.workflow.v1.WorkflowPlatformService.ListDefinitions:output_type -> base.workflow.v1.WorkflowPlatformServiceListDefinitionsResponse
-	86,  // 86: base.workflow.v1.WorkflowPlatformService.EnableDefinitions:output_type -> base.workflow.v1.WorkflowPlatformServiceEnableDefinitionsResponse
-	87,  // 87: base.workflow.v1.WorkflowPlatformService.DisableDefinitions:output_type -> base.workflow.v1.WorkflowPlatformServiceDisableDefinitionsResponse
-	88,  // 88: base.workflow.v1.WorkflowPlatformService.CreateDefinitionDraft:output_type -> base.workflow.v1.WorkflowPlatformServiceCreateDefinitionDraftResponse
-	89,  // 89: base.workflow.v1.WorkflowPlatformService.ReplaceDefinitionDraftContent:output_type -> base.workflow.v1.WorkflowPlatformServiceReplaceDefinitionDraftContentResponse
-	90,  // 90: base.workflow.v1.WorkflowPlatformService.PublishDefinitionDraft:output_type -> base.workflow.v1.WorkflowPlatformServicePublishDefinitionDraftResponse
-	91,  // 91: base.workflow.v1.WorkflowPlatformService.DiscardDefinitionDraft:output_type -> base.workflow.v1.WorkflowPlatformServiceDiscardDefinitionDraftResponse
-	92,  // 92: base.workflow.v1.WorkflowPlatformService.DeprecateDefinitionVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceDeprecateDefinitionVersionResponse
-	93,  // 93: base.workflow.v1.WorkflowPlatformService.ActivateDefinitionVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceActivateDefinitionVersionResponse
-	94,  // 94: base.workflow.v1.WorkflowPlatformService.GetDefinitionVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceGetDefinitionVersionResponse
-	95,  // 95: base.workflow.v1.WorkflowPlatformService.BatchGetDefinitionVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetDefinitionVersionsResponse
-	96,  // 96: base.workflow.v1.WorkflowPlatformService.FindUniqueDefinitionVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueDefinitionVersionResponse
-	97,  // 97: base.workflow.v1.WorkflowPlatformService.QueryDefinitionVersionRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryDefinitionVersionRowsResponse
-	98,  // 98: base.workflow.v1.WorkflowPlatformService.CountDefinitionVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceCountDefinitionVersionsResponse
-	99,  // 99: base.workflow.v1.WorkflowPlatformService.ListDefinitionVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceListDefinitionVersionsResponse
-	100, // 100: base.workflow.v1.WorkflowPlatformService.GetInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceGetInstanceResponse
-	101, // 101: base.workflow.v1.WorkflowPlatformService.BatchGetInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetInstancesResponse
-	102, // 102: base.workflow.v1.WorkflowPlatformService.FindUniqueInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueInstanceResponse
-	103, // 103: base.workflow.v1.WorkflowPlatformService.QueryInstanceRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryInstanceRowsResponse
-	104, // 104: base.workflow.v1.WorkflowPlatformService.CountInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceCountInstancesResponse
-	105, // 105: base.workflow.v1.WorkflowPlatformService.ListInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceListInstancesResponse
-	106, // 106: base.workflow.v1.WorkflowPlatformService.GetInstanceEvent:output_type -> base.workflow.v1.WorkflowPlatformServiceGetInstanceEventResponse
-	107, // 107: base.workflow.v1.WorkflowPlatformService.BatchGetInstanceEvents:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetInstanceEventsResponse
-	108, // 108: base.workflow.v1.WorkflowPlatformService.FindUniqueInstanceEvent:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueInstanceEventResponse
-	109, // 109: base.workflow.v1.WorkflowPlatformService.QueryInstanceEventRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryInstanceEventRowsResponse
-	110, // 110: base.workflow.v1.WorkflowPlatformService.CountInstanceEvents:output_type -> base.workflow.v1.WorkflowPlatformServiceCountInstanceEventsResponse
-	111, // 111: base.workflow.v1.WorkflowPlatformService.ListInstanceEvents:output_type -> base.workflow.v1.WorkflowPlatformServiceListInstanceEventsResponse
-	112, // 112: base.workflow.v1.WorkflowPlatformService.CreateNode:output_type -> base.workflow.v1.WorkflowPlatformServiceCreateNodeResponse
-	113, // 113: base.workflow.v1.WorkflowPlatformService.GetNode:output_type -> base.workflow.v1.WorkflowPlatformServiceGetNodeResponse
-	114, // 114: base.workflow.v1.WorkflowPlatformService.BatchGetNodes:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetNodesResponse
-	115, // 115: base.workflow.v1.WorkflowPlatformService.FindUniqueNode:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeResponse
-	116, // 116: base.workflow.v1.WorkflowPlatformService.QueryNodeRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryNodeRowsResponse
-	117, // 117: base.workflow.v1.WorkflowPlatformService.CountNodes:output_type -> base.workflow.v1.WorkflowPlatformServiceCountNodesResponse
-	118, // 118: base.workflow.v1.WorkflowPlatformService.ListNodes:output_type -> base.workflow.v1.WorkflowPlatformServiceListNodesResponse
-	119, // 119: base.workflow.v1.WorkflowPlatformService.EnableNodes:output_type -> base.workflow.v1.WorkflowPlatformServiceEnableNodesResponse
-	120, // 120: base.workflow.v1.WorkflowPlatformService.DisableNodes:output_type -> base.workflow.v1.WorkflowPlatformServiceDisableNodesResponse
-	121, // 121: base.workflow.v1.WorkflowPlatformService.CreateNodeDraft:output_type -> base.workflow.v1.WorkflowPlatformServiceCreateNodeDraftResponse
-	122, // 122: base.workflow.v1.WorkflowPlatformService.ReplaceNodeDraftContent:output_type -> base.workflow.v1.WorkflowPlatformServiceReplaceNodeDraftContentResponse
-	123, // 123: base.workflow.v1.WorkflowPlatformService.PublishNodeDraft:output_type -> base.workflow.v1.WorkflowPlatformServicePublishNodeDraftResponse
-	124, // 124: base.workflow.v1.WorkflowPlatformService.DiscardNodeDraft:output_type -> base.workflow.v1.WorkflowPlatformServiceDiscardNodeDraftResponse
-	125, // 125: base.workflow.v1.WorkflowPlatformService.DeprecateNodeVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceDeprecateNodeVersionResponse
-	126, // 126: base.workflow.v1.WorkflowPlatformService.ActivateNodeVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceActivateNodeVersionResponse
-	127, // 127: base.workflow.v1.WorkflowPlatformService.GetNodeInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceGetNodeInstanceResponse
-	128, // 128: base.workflow.v1.WorkflowPlatformService.BatchGetNodeInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetNodeInstancesResponse
-	129, // 129: base.workflow.v1.WorkflowPlatformService.FindUniqueNodeInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeInstanceResponse
-	130, // 130: base.workflow.v1.WorkflowPlatformService.QueryNodeInstanceRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryNodeInstanceRowsResponse
-	131, // 131: base.workflow.v1.WorkflowPlatformService.CountNodeInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceCountNodeInstancesResponse
-	132, // 132: base.workflow.v1.WorkflowPlatformService.ListNodeInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceListNodeInstancesResponse
-	133, // 133: base.workflow.v1.WorkflowPlatformService.GetNodeVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceGetNodeVersionResponse
-	134, // 134: base.workflow.v1.WorkflowPlatformService.BatchGetNodeVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetNodeVersionsResponse
-	135, // 135: base.workflow.v1.WorkflowPlatformService.FindUniqueNodeVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeVersionResponse
-	136, // 136: base.workflow.v1.WorkflowPlatformService.QueryNodeVersionRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryNodeVersionRowsResponse
-	137, // 137: base.workflow.v1.WorkflowPlatformService.CountNodeVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceCountNodeVersionsResponse
-	138, // 138: base.workflow.v1.WorkflowPlatformService.ListNodeVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceListNodeVersionsResponse
-	139, // 139: base.workflow.v1.WorkflowPlatformService.StartInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse
-	140, // 140: base.workflow.v1.WorkflowPlatformService.CancelInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse
-	141, // 141: base.workflow.v1.WorkflowPlatformService.TerminateInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse
-	142, // 142: base.workflow.v1.WorkflowPlatformService.RefreshInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse
-	143, // 143: base.workflow.v1.WorkflowPlatformService.GetInstanceRuntime:output_type -> base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeResponse
-	144, // 144: base.workflow.v1.WorkflowPlatformService.ListExecutions:output_type -> base.workflow.v1.WorkflowPlatformServiceListExecutionsResponse
-	145, // 145: base.workflow.v1.WorkflowPlatformService.ListExecutionEvents:output_type -> base.workflow.v1.WorkflowPlatformServiceListExecutionEventsResponse
-	146, // 146: base.workflow.v1.WorkflowPlatformService.CreateSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse
-	147, // 147: base.workflow.v1.WorkflowPlatformService.ReplaceSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse
-	148, // 148: base.workflow.v1.WorkflowPlatformService.GetSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse
-	149, // 149: base.workflow.v1.WorkflowPlatformService.ListSchedules:output_type -> base.workflow.v1.WorkflowPlatformServiceListSchedulesResponse
-	150, // 150: base.workflow.v1.WorkflowPlatformService.DeleteSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceDeleteScheduleResponse
-	151, // 151: base.workflow.v1.WorkflowPlatformService.PauseSchedule:output_type -> base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse
-	152, // 152: base.workflow.v1.WorkflowPlatformService.ResumeSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse
-	153, // 153: base.workflow.v1.WorkflowPlatformService.TriggerSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse
-	154, // 154: base.workflow.v1.WorkflowPlatformService.ListTaskQueues:output_type -> base.workflow.v1.WorkflowPlatformServiceListTaskQueuesResponse
-	155, // 155: base.workflow.v1.WorkflowPlatformService.GetTaskQueue:output_type -> base.workflow.v1.WorkflowPlatformServiceGetTaskQueueResponse
-	78,  // [78:156] is the sub-list for method output_type
-	0,   // [0:78] is the sub-list for method input_type
+	78,  // 78: base.workflow.v1.WorkflowPlatformService.GetInstanceSummary:input_type -> base.workflow.v1.WorkflowPlatformServiceGetInstanceSummaryRequest
+	79,  // 79: base.workflow.v1.WorkflowPlatformService.CancelInstanceWithSummary:input_type -> base.workflow.v1.WorkflowPlatformServiceCancelInstanceWithSummaryRequest
+	80,  // 80: base.workflow.v1.WorkflowPlatformService.TerminateInstanceWithSummary:input_type -> base.workflow.v1.WorkflowPlatformServiceTerminateInstanceWithSummaryRequest
+	81,  // 81: base.workflow.v1.WorkflowPlatformService.RefreshInstanceWithSummary:input_type -> base.workflow.v1.WorkflowPlatformServiceRefreshInstanceWithSummaryRequest
+	82,  // 82: base.workflow.v1.WorkflowPlatformService.GetScheduleSummary:input_type -> base.workflow.v1.WorkflowPlatformServiceGetScheduleSummaryRequest
+	83,  // 83: base.workflow.v1.WorkflowPlatformService.ListScheduleSummaries:input_type -> base.workflow.v1.WorkflowPlatformServiceListScheduleSummariesRequest
+	84,  // 84: base.workflow.v1.WorkflowPlatformService.PauseScheduleWithSummary:input_type -> base.workflow.v1.WorkflowPlatformServicePauseScheduleWithSummaryRequest
+	85,  // 85: base.workflow.v1.WorkflowPlatformService.ResumeScheduleWithSummary:input_type -> base.workflow.v1.WorkflowPlatformServiceResumeScheduleWithSummaryRequest
+	86,  // 86: base.workflow.v1.WorkflowPlatformService.TriggerScheduleWithSummary:input_type -> base.workflow.v1.WorkflowPlatformServiceTriggerScheduleWithSummaryRequest
+	87,  // 87: base.workflow.v1.WorkflowPlatformService.Health:output_type -> base.workflow.v1.WorkflowPlatformServiceHealthResponse
+	88,  // 88: base.workflow.v1.WorkflowPlatformService.CreateDefinition:output_type -> base.workflow.v1.WorkflowPlatformServiceCreateDefinitionResponse
+	89,  // 89: base.workflow.v1.WorkflowPlatformService.GetDefinition:output_type -> base.workflow.v1.WorkflowPlatformServiceGetDefinitionResponse
+	90,  // 90: base.workflow.v1.WorkflowPlatformService.BatchGetDefinitions:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetDefinitionsResponse
+	91,  // 91: base.workflow.v1.WorkflowPlatformService.FindUniqueDefinition:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueDefinitionResponse
+	92,  // 92: base.workflow.v1.WorkflowPlatformService.QueryDefinitionRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryDefinitionRowsResponse
+	93,  // 93: base.workflow.v1.WorkflowPlatformService.CountDefinitions:output_type -> base.workflow.v1.WorkflowPlatformServiceCountDefinitionsResponse
+	94,  // 94: base.workflow.v1.WorkflowPlatformService.ListDefinitions:output_type -> base.workflow.v1.WorkflowPlatformServiceListDefinitionsResponse
+	95,  // 95: base.workflow.v1.WorkflowPlatformService.EnableDefinitions:output_type -> base.workflow.v1.WorkflowPlatformServiceEnableDefinitionsResponse
+	96,  // 96: base.workflow.v1.WorkflowPlatformService.DisableDefinitions:output_type -> base.workflow.v1.WorkflowPlatformServiceDisableDefinitionsResponse
+	97,  // 97: base.workflow.v1.WorkflowPlatformService.CreateDefinitionDraft:output_type -> base.workflow.v1.WorkflowPlatformServiceCreateDefinitionDraftResponse
+	98,  // 98: base.workflow.v1.WorkflowPlatformService.ReplaceDefinitionDraftContent:output_type -> base.workflow.v1.WorkflowPlatformServiceReplaceDefinitionDraftContentResponse
+	99,  // 99: base.workflow.v1.WorkflowPlatformService.PublishDefinitionDraft:output_type -> base.workflow.v1.WorkflowPlatformServicePublishDefinitionDraftResponse
+	100, // 100: base.workflow.v1.WorkflowPlatformService.DiscardDefinitionDraft:output_type -> base.workflow.v1.WorkflowPlatformServiceDiscardDefinitionDraftResponse
+	101, // 101: base.workflow.v1.WorkflowPlatformService.DeprecateDefinitionVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceDeprecateDefinitionVersionResponse
+	102, // 102: base.workflow.v1.WorkflowPlatformService.ActivateDefinitionVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceActivateDefinitionVersionResponse
+	103, // 103: base.workflow.v1.WorkflowPlatformService.GetDefinitionVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceGetDefinitionVersionResponse
+	104, // 104: base.workflow.v1.WorkflowPlatformService.BatchGetDefinitionVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetDefinitionVersionsResponse
+	105, // 105: base.workflow.v1.WorkflowPlatformService.FindUniqueDefinitionVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueDefinitionVersionResponse
+	106, // 106: base.workflow.v1.WorkflowPlatformService.QueryDefinitionVersionRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryDefinitionVersionRowsResponse
+	107, // 107: base.workflow.v1.WorkflowPlatformService.CountDefinitionVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceCountDefinitionVersionsResponse
+	108, // 108: base.workflow.v1.WorkflowPlatformService.ListDefinitionVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceListDefinitionVersionsResponse
+	109, // 109: base.workflow.v1.WorkflowPlatformService.GetInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceGetInstanceResponse
+	110, // 110: base.workflow.v1.WorkflowPlatformService.BatchGetInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetInstancesResponse
+	111, // 111: base.workflow.v1.WorkflowPlatformService.FindUniqueInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueInstanceResponse
+	112, // 112: base.workflow.v1.WorkflowPlatformService.QueryInstanceRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryInstanceRowsResponse
+	113, // 113: base.workflow.v1.WorkflowPlatformService.CountInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceCountInstancesResponse
+	114, // 114: base.workflow.v1.WorkflowPlatformService.ListInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceListInstancesResponse
+	115, // 115: base.workflow.v1.WorkflowPlatformService.GetInstanceEvent:output_type -> base.workflow.v1.WorkflowPlatformServiceGetInstanceEventResponse
+	116, // 116: base.workflow.v1.WorkflowPlatformService.BatchGetInstanceEvents:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetInstanceEventsResponse
+	117, // 117: base.workflow.v1.WorkflowPlatformService.FindUniqueInstanceEvent:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueInstanceEventResponse
+	118, // 118: base.workflow.v1.WorkflowPlatformService.QueryInstanceEventRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryInstanceEventRowsResponse
+	119, // 119: base.workflow.v1.WorkflowPlatformService.CountInstanceEvents:output_type -> base.workflow.v1.WorkflowPlatformServiceCountInstanceEventsResponse
+	120, // 120: base.workflow.v1.WorkflowPlatformService.ListInstanceEvents:output_type -> base.workflow.v1.WorkflowPlatformServiceListInstanceEventsResponse
+	121, // 121: base.workflow.v1.WorkflowPlatformService.CreateNode:output_type -> base.workflow.v1.WorkflowPlatformServiceCreateNodeResponse
+	122, // 122: base.workflow.v1.WorkflowPlatformService.GetNode:output_type -> base.workflow.v1.WorkflowPlatformServiceGetNodeResponse
+	123, // 123: base.workflow.v1.WorkflowPlatformService.BatchGetNodes:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetNodesResponse
+	124, // 124: base.workflow.v1.WorkflowPlatformService.FindUniqueNode:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeResponse
+	125, // 125: base.workflow.v1.WorkflowPlatformService.QueryNodeRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryNodeRowsResponse
+	126, // 126: base.workflow.v1.WorkflowPlatformService.CountNodes:output_type -> base.workflow.v1.WorkflowPlatformServiceCountNodesResponse
+	127, // 127: base.workflow.v1.WorkflowPlatformService.ListNodes:output_type -> base.workflow.v1.WorkflowPlatformServiceListNodesResponse
+	128, // 128: base.workflow.v1.WorkflowPlatformService.EnableNodes:output_type -> base.workflow.v1.WorkflowPlatformServiceEnableNodesResponse
+	129, // 129: base.workflow.v1.WorkflowPlatformService.DisableNodes:output_type -> base.workflow.v1.WorkflowPlatformServiceDisableNodesResponse
+	130, // 130: base.workflow.v1.WorkflowPlatformService.CreateNodeDraft:output_type -> base.workflow.v1.WorkflowPlatformServiceCreateNodeDraftResponse
+	131, // 131: base.workflow.v1.WorkflowPlatformService.ReplaceNodeDraftContent:output_type -> base.workflow.v1.WorkflowPlatformServiceReplaceNodeDraftContentResponse
+	132, // 132: base.workflow.v1.WorkflowPlatformService.PublishNodeDraft:output_type -> base.workflow.v1.WorkflowPlatformServicePublishNodeDraftResponse
+	133, // 133: base.workflow.v1.WorkflowPlatformService.DiscardNodeDraft:output_type -> base.workflow.v1.WorkflowPlatformServiceDiscardNodeDraftResponse
+	134, // 134: base.workflow.v1.WorkflowPlatformService.DeprecateNodeVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceDeprecateNodeVersionResponse
+	135, // 135: base.workflow.v1.WorkflowPlatformService.ActivateNodeVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceActivateNodeVersionResponse
+	136, // 136: base.workflow.v1.WorkflowPlatformService.GetNodeInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceGetNodeInstanceResponse
+	137, // 137: base.workflow.v1.WorkflowPlatformService.BatchGetNodeInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetNodeInstancesResponse
+	138, // 138: base.workflow.v1.WorkflowPlatformService.FindUniqueNodeInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeInstanceResponse
+	139, // 139: base.workflow.v1.WorkflowPlatformService.QueryNodeInstanceRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryNodeInstanceRowsResponse
+	140, // 140: base.workflow.v1.WorkflowPlatformService.CountNodeInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceCountNodeInstancesResponse
+	141, // 141: base.workflow.v1.WorkflowPlatformService.ListNodeInstances:output_type -> base.workflow.v1.WorkflowPlatformServiceListNodeInstancesResponse
+	142, // 142: base.workflow.v1.WorkflowPlatformService.GetNodeVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceGetNodeVersionResponse
+	143, // 143: base.workflow.v1.WorkflowPlatformService.BatchGetNodeVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceBatchGetNodeVersionsResponse
+	144, // 144: base.workflow.v1.WorkflowPlatformService.FindUniqueNodeVersion:output_type -> base.workflow.v1.WorkflowPlatformServiceFindUniqueNodeVersionResponse
+	145, // 145: base.workflow.v1.WorkflowPlatformService.QueryNodeVersionRows:output_type -> base.workflow.v1.WorkflowPlatformServiceQueryNodeVersionRowsResponse
+	146, // 146: base.workflow.v1.WorkflowPlatformService.CountNodeVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceCountNodeVersionsResponse
+	147, // 147: base.workflow.v1.WorkflowPlatformService.ListNodeVersions:output_type -> base.workflow.v1.WorkflowPlatformServiceListNodeVersionsResponse
+	148, // 148: base.workflow.v1.WorkflowPlatformService.StartInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse
+	149, // 149: base.workflow.v1.WorkflowPlatformService.CancelInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse
+	150, // 150: base.workflow.v1.WorkflowPlatformService.TerminateInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse
+	151, // 151: base.workflow.v1.WorkflowPlatformService.RefreshInstance:output_type -> base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse
+	152, // 152: base.workflow.v1.WorkflowPlatformService.GetInstanceRuntime:output_type -> base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeResponse
+	153, // 153: base.workflow.v1.WorkflowPlatformService.ListExecutions:output_type -> base.workflow.v1.WorkflowPlatformServiceListExecutionsResponse
+	154, // 154: base.workflow.v1.WorkflowPlatformService.ListExecutionEvents:output_type -> base.workflow.v1.WorkflowPlatformServiceListExecutionEventsResponse
+	155, // 155: base.workflow.v1.WorkflowPlatformService.CreateSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse
+	156, // 156: base.workflow.v1.WorkflowPlatformService.ReplaceSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse
+	157, // 157: base.workflow.v1.WorkflowPlatformService.GetSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse
+	158, // 158: base.workflow.v1.WorkflowPlatformService.ListSchedules:output_type -> base.workflow.v1.WorkflowPlatformServiceListSchedulesResponse
+	159, // 159: base.workflow.v1.WorkflowPlatformService.DeleteSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceDeleteScheduleResponse
+	160, // 160: base.workflow.v1.WorkflowPlatformService.PauseSchedule:output_type -> base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse
+	161, // 161: base.workflow.v1.WorkflowPlatformService.ResumeSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse
+	162, // 162: base.workflow.v1.WorkflowPlatformService.TriggerSchedule:output_type -> base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse
+	163, // 163: base.workflow.v1.WorkflowPlatformService.ListTaskQueues:output_type -> base.workflow.v1.WorkflowPlatformServiceListTaskQueuesResponse
+	164, // 164: base.workflow.v1.WorkflowPlatformService.GetTaskQueue:output_type -> base.workflow.v1.WorkflowPlatformServiceGetTaskQueueResponse
+	165, // 165: base.workflow.v1.WorkflowPlatformService.GetInstanceSummary:output_type -> base.workflow.v1.WorkflowPlatformServiceGetInstanceSummaryResponse
+	166, // 166: base.workflow.v1.WorkflowPlatformService.CancelInstanceWithSummary:output_type -> base.workflow.v1.WorkflowPlatformServiceCancelInstanceWithSummaryResponse
+	167, // 167: base.workflow.v1.WorkflowPlatformService.TerminateInstanceWithSummary:output_type -> base.workflow.v1.WorkflowPlatformServiceTerminateInstanceWithSummaryResponse
+	168, // 168: base.workflow.v1.WorkflowPlatformService.RefreshInstanceWithSummary:output_type -> base.workflow.v1.WorkflowPlatformServiceRefreshInstanceWithSummaryResponse
+	169, // 169: base.workflow.v1.WorkflowPlatformService.GetScheduleSummary:output_type -> base.workflow.v1.WorkflowPlatformServiceGetScheduleSummaryResponse
+	170, // 170: base.workflow.v1.WorkflowPlatformService.ListScheduleSummaries:output_type -> base.workflow.v1.WorkflowPlatformServiceListScheduleSummariesResponse
+	171, // 171: base.workflow.v1.WorkflowPlatformService.PauseScheduleWithSummary:output_type -> base.workflow.v1.WorkflowPlatformServicePauseScheduleWithSummaryResponse
+	172, // 172: base.workflow.v1.WorkflowPlatformService.ResumeScheduleWithSummary:output_type -> base.workflow.v1.WorkflowPlatformServiceResumeScheduleWithSummaryResponse
+	173, // 173: base.workflow.v1.WorkflowPlatformService.TriggerScheduleWithSummary:output_type -> base.workflow.v1.WorkflowPlatformServiceTriggerScheduleWithSummaryResponse
+	87,  // [87:174] is the sub-list for method output_type
+	0,   // [0:87] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

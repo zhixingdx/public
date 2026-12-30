@@ -6,6 +6,9 @@ import "apicommon/v1/resource_metadata.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
 import "shared/assessment/v1/message_assessment.proto";
+import "shared/assessment/v1/message_evaluation.proto";
+import "shared/assessment/v1/message_report.proto";
+import "shared/assessment/v1/message_result.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/assessment/v1;assessmentv1";
 message AssessmentTenantServiceCreateBankRequest {
@@ -636,6 +639,7 @@ message AssessmentTenantServiceSaveAssignmentResponse {
   string pending_id = 9 [(buf.validate.field).string.max_bytes = 15];
   bool ai_suspended = 10;
   string grading_plan_digest = 11 [(buf.validate.field).string.max_bytes = 255];
+  string current_revision_id = 12 [(buf.validate.field).string.max_bytes = 15];
 }
 message AssessmentTenantServiceListManagedAssignmentsRequest {
   int32 page = 1 [(buf.validate.field).int32 = {
@@ -679,6 +683,7 @@ message AssessmentTenantServiceGetManagedAssignmentResponse {
   string pending_id = 9 [(buf.validate.field).string.max_bytes = 15];
   bool ai_suspended = 10;
   string grading_plan_digest = 11 [(buf.validate.field).string.max_bytes = 255];
+  string current_revision_id = 12 [(buf.validate.field).string.max_bytes = 15];
 }
 message AssessmentTenantServiceBeginRosterBatchRequest {
   string command_id = 1 [(buf.validate.field).string = {
@@ -768,6 +773,7 @@ message AssessmentTenantServiceChangeAssignmentResponse {
   string pending_id = 9 [(buf.validate.field).string.max_bytes = 15];
   bool ai_suspended = 10;
   string grading_plan_digest = 11 [(buf.validate.field).string.max_bytes = 255];
+  string current_revision_id = 12 [(buf.validate.field).string.max_bytes = 15];
 }
 message AssessmentTenantServiceAdjustCandidateRequest {
   string command_id = 1 [(buf.validate.field).string = {
@@ -842,14 +848,16 @@ message AssessmentTenantServiceListParticipantsResponse {
   int64 count = 4;
 }
 message AssessmentTenantServiceGetParticipantSubmissionRequest {
-  string submission_id = 1 [(buf.validate.field).string = {
+  reserved 1;
+  string attempt_id = 3 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 15
   }];
   string reason_code = 2 [(buf.validate.field).string.max_bytes = 255];
 }
 message AssessmentTenantServiceGetParticipantSubmissionResponse {
-  string submission_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  reserved 1;
+  string attempt_id = 5 [(buf.validate.field).string.max_bytes = 15];
   CandidateRef candidate = 2;
   google.protobuf.Timestamp submitted_at = 3;
   repeated PresentedItem items = 4 [(buf.validate.field).repeated.max_items = 1000];
@@ -904,7 +912,7 @@ message AssessmentTenantServiceExportResultsRequest {
   }];
   repeated string fields = 3 [(buf.validate.field).repeated = {
     min_items: 1
-    max_items: 9
+    max_items: 11
     items: {
       string: {
         min_bytes: 1
@@ -989,7 +997,8 @@ message AssessmentTenantServiceSubmitMyAttemptRequest {
   repeated AnswerChange last_changes = 4 [(buf.validate.field).repeated.max_items = 50];
 }
 message AssessmentTenantServiceSubmitMyAttemptResponse {
-  string receipt_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  reserved 1;
+  // 每次作答只能签收一次，签收编号即作答编号。
   string attempt_id = 2 [(buf.validate.field).string.max_bytes = 15];
   google.protobuf.Timestamp submitted_at = 3;
   string submitted_by = 4 [(buf.validate.field).string.max_bytes = 255];
@@ -1028,7 +1037,8 @@ message AssessmentTenantServiceGetMyReceiptRequest {
   }];
 }
 message AssessmentTenantServiceGetMyReceiptResponse {
-  string receipt_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  reserved 1;
+  // 每次作答只能签收一次，签收编号即作答编号。
   string attempt_id = 2 [(buf.validate.field).string.max_bytes = 15];
   google.protobuf.Timestamp submitted_at = 3;
   string submitted_by = 4 [(buf.validate.field).string.max_bytes = 255];
@@ -1054,6 +1064,9 @@ message AssessmentTenantServiceGetMyResultResponse {
   optional bool passed = 9;
   repeated FeedbackItem items = 10 [(buf.validate.field).repeated.max_items = 1000];
   google.protobuf.Timestamp appeal_until = 11;
+  string revision_id = 12 [(buf.validate.field).string.max_bytes = 15];
+  string release_id = 13 [(buf.validate.field).string.max_bytes = 15];
+  repeated ScoreValue values = 14 [(buf.validate.field).repeated.max_items = 128];
 }
 message AssessmentTenantServiceRequestMyReviewRequest {
   string command_id = 1 [(buf.validate.field).string = {
@@ -1061,7 +1074,9 @@ message AssessmentTenantServiceRequestMyReviewRequest {
     max_bytes: 64
     pattern: "^[a-zA-Z0-9_-]+$"
   }];
-  string result_id = 2 [(buf.validate.field).string = {
+  reserved 2;
+  reserved "result_id";
+  string revision_id = 4 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 15
   }];
@@ -1069,7 +1084,9 @@ message AssessmentTenantServiceRequestMyReviewRequest {
 }
 message AssessmentTenantServiceRequestMyReviewResponse {
   string appeal_id = 1 [(buf.validate.field).string.max_bytes = 15];
-  string result_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  reserved 2;
+  reserved "result_id";
+  string revision_id = 6 [(buf.validate.field).string.max_bytes = 15];
   string state = 3 [(buf.validate.field).string.max_bytes = 255];
   optional string resolution = 4 [(buf.validate.field).string.max_bytes = 32768];
   google.protobuf.Timestamp submitted_at = 5;
@@ -1082,7 +1099,9 @@ message AssessmentTenantServiceGetMyAppealRequest {
 }
 message AssessmentTenantServiceGetMyAppealResponse {
   string appeal_id = 1 [(buf.validate.field).string.max_bytes = 15];
-  string result_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  reserved 2;
+  reserved "result_id";
+  string revision_id = 6 [(buf.validate.field).string.max_bytes = 15];
   string state = 3 [(buf.validate.field).string.max_bytes = 255];
   optional string resolution = 4 [(buf.validate.field).string.max_bytes = 32768];
   google.protobuf.Timestamp submitted_at = 5;
@@ -1270,7 +1289,9 @@ message AssessmentTenantServiceRecordDecisionRequest {
   string change_reason = 9 [(buf.validate.field).string.max_bytes = 32768];
 }
 message AssessmentTenantServiceRecordDecisionResponse {
-  string decision_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  reserved 1;
+  // 已封存的任务就是本分工的唯一裁决。
+  string task_id = 5 [(buf.validate.field).string.max_bytes = 15];
   int64 revision = 2;
   int64 score_units = 3;
   string grading_round_id = 4 [(buf.validate.field).string.max_bytes = 15];
@@ -1286,7 +1307,8 @@ message AssessmentTenantServiceFinalizeGradeRequest {
     max_bytes: 15
   }];
   int64 expected_result_revision = 3;
-  repeated string decision_ids = 4 [(buf.validate.field).repeated = {
+  reserved 4;
+  repeated string task_ids = 5 [(buf.validate.field).repeated = {
     max_items: 1000
     items: {
       string: {
@@ -1308,8 +1330,18 @@ message AssessmentTenantServiceFinalizeGradeResponse {
   bool released = 9;
   CandidateRef candidate = 10;
   int64 released_revision = 11;
-  string submission_id = 12 [(buf.validate.field).string.max_bytes = 15];
+  reserved 12;
   string grading_round_id = 13 [(buf.validate.field).string.max_bytes = 15];
+  string revision_id = 14 [(buf.validate.field).string.max_bytes = 15];
+  string release_id = 15 [(buf.validate.field).string.max_bytes = 15];
+  repeated ScoreValue values = 16 [(buf.validate.field).repeated.max_items = 128];
+  string origin = 17 [(buf.validate.field).string.max_bytes = 31];
+  string target_key = 18 [(buf.validate.field).string.max_bytes = 127];
+  // 当前公布修订可能与待公布终评不同。仅此字段可用于跨环节合成。
+  string released_revision_id = 19 [(buf.validate.field).string.max_bytes = 15];
+  string released_event_id = 20 [(buf.validate.field).string.max_bytes = 15];
+  bool effective = 21;
+  int64 selection_revision = 22;
 }
 message AssessmentTenantServiceReleaseResultsRequest {
   string command_id = 1 [(buf.validate.field).string = {
@@ -1461,6 +1493,7 @@ message AssessmentTenantServicePreviewGradingPlanRequest {
   }];
   int64 expected_config_revision = 2;
   RegradeSelection regrade_target = 3;
+  ScoreSpec desired_score_spec = 4;
 }
 message AssessmentTenantServicePreviewGradingPlanResponse {
   PlanView plan = 1;
@@ -1528,6 +1561,514 @@ message AssessmentTenantServiceGetGradingEffectsResponse {
   int32 higher = 9;
   int32 lower = 10;
   int32 same_total_changed = 11;
+}
+message AssessmentTenantServiceSaveReportTemplateDraftRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  DraftBase base = 2;
+  ReportTemplateBody body = 3;
+}
+message AssessmentTenantServiceSaveReportTemplateDraftResponse {
+  DraftInfo info = 1;
+  ReportTemplateBody body = 2;
+}
+message AssessmentTenantServiceDiscardReportTemplateDraftRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  DraftBase base = 2;
+}
+message AssessmentTenantServiceDiscardReportTemplateDraftResponse {
+  string id = 1 [(buf.validate.field).string.max_bytes = 255];
+  int64 revision = 2;
+}
+message AssessmentTenantServiceListReportTemplateVersionsRequest {
+  string resource_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message AssessmentTenantServiceListReportTemplateVersionsResponse {
+  repeated VersionSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message AssessmentTenantServiceGetReportTemplateVersionRequest {
+  string resource_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string version_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentTenantServiceGetReportTemplateVersionResponse {
+  VersionSummary info = 1;
+  ReportTemplateBody body = 2;
+}
+message AssessmentTenantServiceRestrictReportTemplateRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  ResourceGuard guard = 2;
+  string restriction = 3 [(buf.validate.field).string.max_bytes = 255];
+  string reason_code = 4 [(buf.validate.field).string.max_bytes = 255];
+  string version_id = 5 [(buf.validate.field).string.max_bytes = 15];
+  Audience audience = 6;
+  optional int32 disclosure_cap = 7;
+}
+message AssessmentTenantServiceRestrictReportTemplateResponse {
+  string id = 1 [(buf.validate.field).string.max_bytes = 255];
+  int64 access_revision = 2;
+}
+message AssessmentTenantServiceListManagedReportTemplatesRequest {
+  string bank_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string status = 4 [(buf.validate.field).string.max_bytes = 255];
+  apicommon.v1.ResourceMetadataExpression metadata = 5;
+  repeated string bank_ids = 6 [(buf.validate.field).repeated = {
+    max_items: 64
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 15
+      }
+    }
+  }];
+  string kind = 7 [(buf.validate.field).string.max_bytes = 255];
+  string difficulty = 8 [(buf.validate.field).string.max_bytes = 255];
+  string use = 9 [(buf.validate.field).string.max_bytes = 255];
+}
+message AssessmentTenantServiceListManagedReportTemplatesResponse {
+  repeated CatalogItem data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message AssessmentTenantServiceComposeResultRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string assignment_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string target_key = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 127
+  }];
+  string expected_plan_digest = 4 [(buf.validate.field).string = {len_bytes: 64}];
+}
+message AssessmentTenantServiceComposeResultResponse {
+  string result_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string revision_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 3;
+  string release_id = 4 [(buf.validate.field).string.max_bytes = 15];
+  repeated ScoreValue values = 5 [(buf.validate.field).repeated.max_items = 128];
+  string origin = 6 [(buf.validate.field).string.max_bytes = 31];
+  string state = 7 [(buf.validate.field).string.max_bytes = 31];
+  string change_id = 8 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssessmentTenantServiceRevokeResultRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string result_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string revision_id = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string reason_code = 4 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+message AssessmentTenantServiceRevokeResultResponse {
+  string result_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string revision_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 3;
+  string release_id = 4 [(buf.validate.field).string.max_bytes = 15];
+  repeated ScoreValue values = 5 [(buf.validate.field).repeated.max_items = 128];
+  string origin = 6 [(buf.validate.field).string.max_bytes = 31];
+  string state = 7 [(buf.validate.field).string.max_bytes = 31];
+  string change_id = 8 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssessmentTenantServiceGetResultRequest {
+  string result_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentTenantServiceGetResultResponse {
+  string result_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string revision_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 3;
+  string release_id = 4 [(buf.validate.field).string.max_bytes = 15];
+  repeated ScoreValue values = 5 [(buf.validate.field).repeated.max_items = 128];
+  string origin = 6 [(buf.validate.field).string.max_bytes = 31];
+  string state = 7 [(buf.validate.field).string.max_bytes = 31];
+  string change_id = 8 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssessmentTenantServiceListMyEvaluationTasksRequest {
+  string assignment_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string state = 2 [(buf.validate.field).string.max_bytes = 31];
+  int32 page = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message AssessmentTenantServiceListMyEvaluationTasksResponse {
+  repeated EvaluationSummary data = 1 [(buf.validate.field).repeated.max_items = 100];
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+}
+message AssessmentTenantServiceGetMyEvaluationTaskRequest {
+  string task_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentTenantServiceGetMyEvaluationTaskResponse {
+  EvaluationSummary task = 1;
+  EvaluationForm form = 2;
+  RatingBody rating = 3;
+  string return_reason = 4;
+}
+message AssessmentTenantServiceSaveMyRatingRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string task_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  int64 expected_revision = 3 [(buf.validate.field).int64.gt = 0];
+  RatingBody rating = 4;
+}
+message AssessmentTenantServiceSaveMyRatingResponse {
+  string task_id = 1;
+  string assignment_id = 2;
+  string title = 3;
+  string target_key = 4;
+  string role_key = 5;
+  string slot_key = 6;
+  int32 round_no = 7;
+  string state = 8;
+  int64 revision = 9;
+  google.protobuf.Timestamp due_at = 10;
+  google.protobuf.Timestamp submitted_at = 11;
+  string previous_task_id = 12;
+}
+message AssessmentTenantServiceSubmitMyRatingRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string task_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  int64 expected_revision = 3 [(buf.validate.field).int64.gt = 0];
+  RatingBody rating = 4;
+}
+message AssessmentTenantServiceSubmitMyRatingResponse {
+  string task_id = 1;
+  string assignment_id = 2;
+  string title = 3;
+  string target_key = 4;
+  string role_key = 5;
+  string slot_key = 6;
+  int32 round_no = 7;
+  string state = 8;
+  int64 revision = 9;
+  google.protobuf.Timestamp due_at = 10;
+  google.protobuf.Timestamp submitted_at = 11;
+  string previous_task_id = 12;
+}
+message AssessmentTenantServiceListRatingReviewsRequest {
+  string assignment_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string state = 2 [(buf.validate.field).string.max_bytes = 31];
+  int32 page = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message AssessmentTenantServiceListRatingReviewsResponse {
+  repeated EvaluationSummary data = 1 [(buf.validate.field).repeated.max_items = 100];
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+}
+message AssessmentTenantServiceGetRatingReviewRequest {
+  string task_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentTenantServiceGetRatingReviewResponse {
+  EvaluationSummary task = 1;
+  EvaluationForm form = 2;
+  RatingBody rating = 3;
+  string return_reason = 4;
+}
+message AssessmentTenantServiceReviewRatingRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string task_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  int64 expected_revision = 3 [(buf.validate.field).int64.gt = 0];
+  string action = 4 [(buf.validate.field).string = {
+    in: [
+      "accept",
+      "return"
+    ]
+  }];
+  string reason_code = 5 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+message AssessmentTenantServiceReviewRatingResponse {
+  string task_id = 1;
+  string assignment_id = 2;
+  string title = 3;
+  string target_key = 4;
+  string role_key = 5;
+  string slot_key = 6;
+  int32 round_no = 7;
+  string state = 8;
+  int64 revision = 9;
+  google.protobuf.Timestamp due_at = 10;
+  google.protobuf.Timestamp submitted_at = 11;
+  string previous_task_id = 12;
+}
+message AssessmentTenantServiceCalculateEvaluationRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string assignment_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  int64 expected_config_revision = 3 [(buf.validate.field).int64.gt = 0];
+  string target_key = 4 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+message AssessmentTenantServiceCalculateEvaluationResponse {
+  string result_revision_id = 1;
+  string assignment_revision_id = 2;
+  string result_id = 3;
+}
+message AssessmentTenantServiceIssueReportRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string assignment_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string template_version_id = 3 [(buf.validate.field).string.max_bytes = 15];
+  repeated ReportSource sources = 4 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 500
+  }];
+  string audience = 5 [(buf.validate.field).string = {
+    in: [
+      "individual",
+      "group"
+    ]
+  }];
+  string reason_code = 6 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+message AssessmentTenantServiceIssueReportResponse {
+  string edition_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string title = 2 [(buf.validate.field).string.max_bytes = 1020];
+  string audience = 3 [(buf.validate.field).string.max_bytes = 31];
+  google.protobuf.Timestamp issued_at = 4;
+  string template_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssessmentTenantServiceSetReportDisclosureRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string edition_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string reader_kind = 3 [(buf.validate.field).string = {
+    in: [
+      "staff",
+      "member"
+    ]
+  }];
+  string reader_id = 4 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  int64 expected_revision = 5 [(buf.validate.field).int64.gte = 0];
+  bool revoke = 6;
+  google.protobuf.Timestamp expires_at = 7;
+}
+message AssessmentTenantServiceSetReportDisclosureResponse {
+  string id = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 2;
+  bool revoked = 3;
+  google.protobuf.Timestamp expires_at = 4;
+}
+message AssessmentTenantServiceIssueMyReportRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string attempt_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string revision_id = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentTenantServiceIssueMyReportResponse {
+  string edition_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string title = 2 [(buf.validate.field).string.max_bytes = 1020];
+  string audience = 3 [(buf.validate.field).string.max_bytes = 31];
+  google.protobuf.Timestamp issued_at = 4;
+  string template_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssessmentTenantServiceListMyReportsRequest {
+  int32 page_size = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+  string after_id = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssessmentTenantServiceListMyReportsResponse {
+  repeated ReportSummary data = 1 [(buf.validate.field).repeated.max_items = 50];
+  string next_id = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssessmentTenantServiceGetMyReportRequest {
+  string edition_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentTenantServiceGetMyReportResponse {
+  ReportSummary info = 1;
+  ReportDocument document = 2;
+}
+message AssessmentTenantServiceExportMyReportsRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  repeated string edition_ids = 2 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 20
+    unique: true
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 15
+      }
+    }
+  }];
+  string format = 3 [(buf.validate.field).string = {
+    in: [
+      "html",
+      "pdf",
+      "json",
+      "csv"
+    ]
+  }];
+}
+message AssessmentTenantServiceExportMyReportsResponse {
+  string artifact_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  google.protobuf.Timestamp expires_at = 2;
+}
+message AssessmentTenantServiceDownloadMyReportRequest {
+  string artifact_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentTenantServiceDownloadMyReportResponse {
+  string mime_type = 1 [(buf.validate.field).string.max_bytes = 127];
+  string file_name = 2 [(buf.validate.field).string.max_bytes = 127];
+  bytes content = 3 [(buf.validate.field).bytes.max_len = 2097152];
 }
 message AssessmentMemberServiceListVisibleAssignmentsRequest {
   int32 page = 1 [(buf.validate.field).int32 = {
@@ -1657,7 +2198,8 @@ message AssessmentMemberServiceSubmitMyAttemptRequest {
   repeated AnswerChange last_changes = 4 [(buf.validate.field).repeated.max_items = 50];
 }
 message AssessmentMemberServiceSubmitMyAttemptResponse {
-  string receipt_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  reserved 1;
+  // 每次作答只能签收一次，签收编号即作答编号。
   string attempt_id = 2 [(buf.validate.field).string.max_bytes = 15];
   google.protobuf.Timestamp submitted_at = 3;
   string submitted_by = 4 [(buf.validate.field).string.max_bytes = 255];
@@ -1696,7 +2238,8 @@ message AssessmentMemberServiceGetMyReceiptRequest {
   }];
 }
 message AssessmentMemberServiceGetMyReceiptResponse {
-  string receipt_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  reserved 1;
+  // 每次作答只能签收一次，签收编号即作答编号。
   string attempt_id = 2 [(buf.validate.field).string.max_bytes = 15];
   google.protobuf.Timestamp submitted_at = 3;
   string submitted_by = 4 [(buf.validate.field).string.max_bytes = 255];
@@ -1722,6 +2265,9 @@ message AssessmentMemberServiceGetMyResultResponse {
   optional bool passed = 9;
   repeated FeedbackItem items = 10 [(buf.validate.field).repeated.max_items = 1000];
   google.protobuf.Timestamp appeal_until = 11;
+  string revision_id = 12 [(buf.validate.field).string.max_bytes = 15];
+  string release_id = 13 [(buf.validate.field).string.max_bytes = 15];
+  repeated ScoreValue values = 14 [(buf.validate.field).repeated.max_items = 128];
 }
 message AssessmentMemberServiceRequestMyReviewRequest {
   string command_id = 1 [(buf.validate.field).string = {
@@ -1729,7 +2275,9 @@ message AssessmentMemberServiceRequestMyReviewRequest {
     max_bytes: 64
     pattern: "^[a-zA-Z0-9_-]+$"
   }];
-  string result_id = 2 [(buf.validate.field).string = {
+  reserved 2;
+  reserved "result_id";
+  string revision_id = 4 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 15
   }];
@@ -1737,7 +2285,9 @@ message AssessmentMemberServiceRequestMyReviewRequest {
 }
 message AssessmentMemberServiceRequestMyReviewResponse {
   string appeal_id = 1 [(buf.validate.field).string.max_bytes = 15];
-  string result_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  reserved 2;
+  reserved "result_id";
+  string revision_id = 6 [(buf.validate.field).string.max_bytes = 15];
   string state = 3 [(buf.validate.field).string.max_bytes = 255];
   optional string resolution = 4 [(buf.validate.field).string.max_bytes = 32768];
   google.protobuf.Timestamp submitted_at = 5;
@@ -1750,7 +2300,9 @@ message AssessmentMemberServiceGetMyAppealRequest {
 }
 message AssessmentMemberServiceGetMyAppealResponse {
   string appeal_id = 1 [(buf.validate.field).string.max_bytes = 15];
-  string result_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  reserved 2;
+  reserved "result_id";
+  string revision_id = 6 [(buf.validate.field).string.max_bytes = 15];
   string state = 3 [(buf.validate.field).string.max_bytes = 255];
   optional string resolution = 4 [(buf.validate.field).string.max_bytes = 32768];
   google.protobuf.Timestamp submitted_at = 5;
@@ -1856,4 +2408,172 @@ message AssessmentMemberServiceSignMyMediaRequest {
 message AssessmentMemberServiceSignMyMediaResponse {
   string url = 1 [(buf.validate.field).string.max_bytes = 32768];
   google.protobuf.Timestamp expires_at = 2;
+}
+message AssessmentMemberServiceListMyEvaluationTasksRequest {
+  string assignment_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string state = 2 [(buf.validate.field).string.max_bytes = 31];
+  int32 page = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message AssessmentMemberServiceListMyEvaluationTasksResponse {
+  repeated EvaluationSummary data = 1 [(buf.validate.field).repeated.max_items = 100];
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+}
+message AssessmentMemberServiceGetMyEvaluationTaskRequest {
+  string task_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentMemberServiceGetMyEvaluationTaskResponse {
+  EvaluationSummary task = 1;
+  EvaluationForm form = 2;
+  RatingBody rating = 3;
+  string return_reason = 4;
+}
+message AssessmentMemberServiceSaveMyRatingRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string task_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  int64 expected_revision = 3 [(buf.validate.field).int64.gt = 0];
+  RatingBody rating = 4;
+}
+message AssessmentMemberServiceSaveMyRatingResponse {
+  string task_id = 1;
+  string assignment_id = 2;
+  string title = 3;
+  string target_key = 4;
+  string role_key = 5;
+  string slot_key = 6;
+  int32 round_no = 7;
+  string state = 8;
+  int64 revision = 9;
+  google.protobuf.Timestamp due_at = 10;
+  google.protobuf.Timestamp submitted_at = 11;
+  string previous_task_id = 12;
+}
+message AssessmentMemberServiceSubmitMyRatingRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string task_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  int64 expected_revision = 3 [(buf.validate.field).int64.gt = 0];
+  RatingBody rating = 4;
+}
+message AssessmentMemberServiceSubmitMyRatingResponse {
+  string task_id = 1;
+  string assignment_id = 2;
+  string title = 3;
+  string target_key = 4;
+  string role_key = 5;
+  string slot_key = 6;
+  int32 round_no = 7;
+  string state = 8;
+  int64 revision = 9;
+  google.protobuf.Timestamp due_at = 10;
+  google.protobuf.Timestamp submitted_at = 11;
+  string previous_task_id = 12;
+}
+message AssessmentMemberServiceIssueMyReportRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string attempt_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string revision_id = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentMemberServiceIssueMyReportResponse {
+  string edition_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string title = 2 [(buf.validate.field).string.max_bytes = 1020];
+  string audience = 3 [(buf.validate.field).string.max_bytes = 31];
+  google.protobuf.Timestamp issued_at = 4;
+  string template_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssessmentMemberServiceListMyReportsRequest {
+  int32 page_size = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+  string after_id = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssessmentMemberServiceListMyReportsResponse {
+  repeated ReportSummary data = 1 [(buf.validate.field).repeated.max_items = 50];
+  string next_id = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssessmentMemberServiceGetMyReportRequest {
+  string edition_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentMemberServiceGetMyReportResponse {
+  ReportSummary info = 1;
+  ReportDocument document = 2;
+}
+message AssessmentMemberServiceExportMyReportsRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  repeated string edition_ids = 2 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 20
+    unique: true
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 15
+      }
+    }
+  }];
+  string format = 3 [(buf.validate.field).string = {
+    in: [
+      "html",
+      "pdf",
+      "json",
+      "csv"
+    ]
+  }];
+}
+message AssessmentMemberServiceExportMyReportsResponse {
+  string artifact_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  google.protobuf.Timestamp expires_at = 2;
+}
+message AssessmentMemberServiceDownloadMyReportRequest {
+  string artifact_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentMemberServiceDownloadMyReportResponse {
+  string mime_type = 1 [(buf.validate.field).string.max_bytes = 127];
+  string file_name = 2 [(buf.validate.field).string.max_bytes = 127];
+  bytes content = 3 [(buf.validate.field).bytes.max_len = 2097152];
 }

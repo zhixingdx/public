@@ -62,7 +62,7 @@ func (s *Service) invalidate(ctx context.Context, owner Owner, keys ...Key) {
 	s.log.WithContext(ctx).Errorw("msg", "偏好缓存失效失败", "count", len(keys))
 }
 
-// content 批次仅回源未命中的精确键。已登记且经本人查询确认不存在的键才允许短负缓存。
+// content 批次仅回源未命中的精确键。仅为通过键和归属校验、经主库确认缺失的对象写入短期负缓存。
 func (s *Service) content(owner Owner) *cache.TableContent[Key] {
 	return &cache.TableContent[Key]{
 		IsPreventPenetration: true,

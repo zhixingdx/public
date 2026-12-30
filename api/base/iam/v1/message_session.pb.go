@@ -248,6 +248,101 @@ func (x *GroupRelPortalRequest) GetStaffs() *ListStaffPortalRequest {
 	return nil
 }
 
+// 由 AuthReply 派生，供 AuthorizeStaffOperation 使用。
+type AuthorizeStaffOperationResponse struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Staff    *StaffDetailReply      `protobuf:"bytes,1,opt,name=staff,proto3" json:"staff,omitempty"`
+	Token    string                 `protobuf:"bytes,2,opt,name=token,proto3" json:"token,omitempty"`
+	Redirect *string                `protobuf:"bytes,3,opt,name=redirect,proto3,oneof" json:"redirect,omitempty"`
+	// 当通过第三方 OAuth 登录时，返回第三方的服务商和 clientID
+	OauthProvider *string `protobuf:"bytes,4,opt,name=oauth_provider,json=oauthProvider,proto3,oneof" json:"oauth_provider,omitempty"`
+	OauthClientId *string `protobuf:"bytes,5,opt,name=oauth_client_id,json=oauthClientId,proto3,oneof" json:"oauth_client_id,omitempty"`
+	// 分别是访问凭证到期时间与本次会话的绝对截止时间。
+	AccessExpiresAt *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=access_expires_at,json=accessExpiresAt,proto3" json:"access_expires_at,omitempty"`
+	ExpiresAt       *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *AuthorizeStaffOperationResponse) Reset() {
+	*x = AuthorizeStaffOperationResponse{}
+	mi := &file_base_iam_v1_message_session_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AuthorizeStaffOperationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AuthorizeStaffOperationResponse) ProtoMessage() {}
+
+func (x *AuthorizeStaffOperationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_message_session_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AuthorizeStaffOperationResponse.ProtoReflect.Descriptor instead.
+func (*AuthorizeStaffOperationResponse) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_message_session_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AuthorizeStaffOperationResponse) GetStaff() *StaffDetailReply {
+	if x != nil {
+		return x.Staff
+	}
+	return nil
+}
+
+func (x *AuthorizeStaffOperationResponse) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
+}
+
+func (x *AuthorizeStaffOperationResponse) GetRedirect() string {
+	if x != nil && x.Redirect != nil {
+		return *x.Redirect
+	}
+	return ""
+}
+
+func (x *AuthorizeStaffOperationResponse) GetOauthProvider() string {
+	if x != nil && x.OauthProvider != nil {
+		return *x.OauthProvider
+	}
+	return ""
+}
+
+func (x *AuthorizeStaffOperationResponse) GetOauthClientId() string {
+	if x != nil && x.OauthClientId != nil {
+		return *x.OauthClientId
+	}
+	return ""
+}
+
+func (x *AuthorizeStaffOperationResponse) GetAccessExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.AccessExpiresAt
+	}
+	return nil
+}
+
+func (x *AuthorizeStaffOperationResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
 // 由 AuthReply 派生，供 GetStaffInfo 使用。
 type GetStaffInfoResponse struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
@@ -266,7 +361,7 @@ type GetStaffInfoResponse struct {
 
 func (x *GetStaffInfoResponse) Reset() {
 	*x = GetStaffInfoResponse{}
-	mi := &file_base_iam_v1_message_session_proto_msgTypes[3]
+	mi := &file_base_iam_v1_message_session_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -278,7 +373,7 @@ func (x *GetStaffInfoResponse) String() string {
 func (*GetStaffInfoResponse) ProtoMessage() {}
 
 func (x *GetStaffInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_message_session_proto_msgTypes[3]
+	mi := &file_base_iam_v1_message_session_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -291,7 +386,7 @@ func (x *GetStaffInfoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaffInfoResponse.ProtoReflect.Descriptor instead.
 func (*GetStaffInfoResponse) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_message_session_proto_rawDescGZIP(), []int{3}
+	return file_base_iam_v1_message_session_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetStaffInfoResponse) GetStaff() *StaffDetailReply {
@@ -369,7 +464,19 @@ const file_base_iam_v1_message_session_proto_rawDesc = "" +
 	"totalPages\"z\n" +
 	"\x15GroupRelPortalRequest\x12$\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\agroupId\x12;\n" +
-	"\x06staffs\x18\x02 \x01(\v2#.base.iam.v1.ListStaffPortalRequestR\x06staffs\"\x92\x03\n" +
+	"\x06staffs\x18\x02 \x01(\v2#.base.iam.v1.ListStaffPortalRequestR\x06staffs\"\x9d\x03\n" +
+	"\x1fAuthorizeStaffOperationResponse\x123\n" +
+	"\x05staff\x18\x01 \x01(\v2\x1d.base.iam.v1.StaffDetailReplyR\x05staff\x12\x14\n" +
+	"\x05token\x18\x02 \x01(\tR\x05token\x12\x1f\n" +
+	"\bredirect\x18\x03 \x01(\tH\x00R\bredirect\x88\x01\x01\x12*\n" +
+	"\x0eoauth_provider\x18\x04 \x01(\tH\x01R\roauthProvider\x88\x01\x01\x12+\n" +
+	"\x0foauth_client_id\x18\x05 \x01(\tH\x02R\roauthClientId\x88\x01\x01\x12F\n" +
+	"\x11access_expires_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\x0faccessExpiresAt\x129\n" +
+	"\n" +
+	"expires_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAtB\v\n" +
+	"\t_redirectB\x11\n" +
+	"\x0f_oauth_providerB\x12\n" +
+	"\x10_oauth_client_id\"\x92\x03\n" +
 	"\x14GetStaffInfoResponse\x123\n" +
 	"\x05staff\x18\x01 \x01(\v2\x1d.base.iam.v1.StaffDetailReplyR\x05staff\x12\x14\n" +
 	"\x05token\x18\x02 \x01(\tR\x05token\x12\x1f\n" +
@@ -395,31 +502,35 @@ func file_base_iam_v1_message_session_proto_rawDescGZIP() []byte {
 	return file_base_iam_v1_message_session_proto_rawDescData
 }
 
-var file_base_iam_v1_message_session_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_base_iam_v1_message_session_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_base_iam_v1_message_session_proto_goTypes = []any{
-	(*AuthReply)(nil),              // 0: base.iam.v1.AuthReply
-	(*ModuleListReply)(nil),        // 1: base.iam.v1.ModuleListReply
-	(*GroupRelPortalRequest)(nil),  // 2: base.iam.v1.GroupRelPortalRequest
-	(*GetStaffInfoResponse)(nil),   // 3: base.iam.v1.GetStaffInfoResponse
-	(*StaffDetailReply)(nil),       // 4: base.iam.v1.StaffDetailReply
-	(*timestamppb.Timestamp)(nil),  // 5: google.protobuf.Timestamp
-	(*RoleDetailReply)(nil),        // 6: base.iam.v1.RoleDetailReply
-	(*ListStaffPortalRequest)(nil), // 7: base.iam.v1.ListStaffPortalRequest
+	(*AuthReply)(nil),                       // 0: base.iam.v1.AuthReply
+	(*ModuleListReply)(nil),                 // 1: base.iam.v1.ModuleListReply
+	(*GroupRelPortalRequest)(nil),           // 2: base.iam.v1.GroupRelPortalRequest
+	(*AuthorizeStaffOperationResponse)(nil), // 3: base.iam.v1.AuthorizeStaffOperationResponse
+	(*GetStaffInfoResponse)(nil),            // 4: base.iam.v1.GetStaffInfoResponse
+	(*StaffDetailReply)(nil),                // 5: base.iam.v1.StaffDetailReply
+	(*timestamppb.Timestamp)(nil),           // 6: google.protobuf.Timestamp
+	(*RoleDetailReply)(nil),                 // 7: base.iam.v1.RoleDetailReply
+	(*ListStaffPortalRequest)(nil),          // 8: base.iam.v1.ListStaffPortalRequest
 }
 var file_base_iam_v1_message_session_proto_depIdxs = []int32{
-	4, // 0: base.iam.v1.AuthReply.staff:type_name -> base.iam.v1.StaffDetailReply
-	5, // 1: base.iam.v1.AuthReply.access_expires_at:type_name -> google.protobuf.Timestamp
-	5, // 2: base.iam.v1.AuthReply.expires_at:type_name -> google.protobuf.Timestamp
-	6, // 3: base.iam.v1.ModuleListReply.data:type_name -> base.iam.v1.RoleDetailReply
-	7, // 4: base.iam.v1.GroupRelPortalRequest.staffs:type_name -> base.iam.v1.ListStaffPortalRequest
-	4, // 5: base.iam.v1.GetStaffInfoResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	5, // 6: base.iam.v1.GetStaffInfoResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	5, // 7: base.iam.v1.GetStaffInfoResponse.expires_at:type_name -> google.protobuf.Timestamp
-	8, // [8:8] is the sub-list for method output_type
-	8, // [8:8] is the sub-list for method input_type
-	8, // [8:8] is the sub-list for extension type_name
-	8, // [8:8] is the sub-list for extension extendee
-	0, // [0:8] is the sub-list for field type_name
+	5,  // 0: base.iam.v1.AuthReply.staff:type_name -> base.iam.v1.StaffDetailReply
+	6,  // 1: base.iam.v1.AuthReply.access_expires_at:type_name -> google.protobuf.Timestamp
+	6,  // 2: base.iam.v1.AuthReply.expires_at:type_name -> google.protobuf.Timestamp
+	7,  // 3: base.iam.v1.ModuleListReply.data:type_name -> base.iam.v1.RoleDetailReply
+	8,  // 4: base.iam.v1.GroupRelPortalRequest.staffs:type_name -> base.iam.v1.ListStaffPortalRequest
+	5,  // 5: base.iam.v1.AuthorizeStaffOperationResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	6,  // 6: base.iam.v1.AuthorizeStaffOperationResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	6,  // 7: base.iam.v1.AuthorizeStaffOperationResponse.expires_at:type_name -> google.protobuf.Timestamp
+	5,  // 8: base.iam.v1.GetStaffInfoResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	6,  // 9: base.iam.v1.GetStaffInfoResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	6,  // 10: base.iam.v1.GetStaffInfoResponse.expires_at:type_name -> google.protobuf.Timestamp
+	11, // [11:11] is the sub-list for method output_type
+	11, // [11:11] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_base_iam_v1_message_session_proto_init() }
@@ -430,13 +541,14 @@ func file_base_iam_v1_message_session_proto_init() {
 	file_base_iam_v1_message_domain_auto_proto_init()
 	file_base_iam_v1_message_session_proto_msgTypes[0].OneofWrappers = []any{}
 	file_base_iam_v1_message_session_proto_msgTypes[3].OneofWrappers = []any{}
+	file_base_iam_v1_message_session_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_iam_v1_message_session_proto_rawDesc), len(file_base_iam_v1_message_session_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

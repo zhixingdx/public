@@ -255,30 +255,16 @@ func UpdateDefaultConfig(c *conf.Config, id string, name string, version string)
 	if c.Server.Name == "" {
 		c.Server.Name = name
 	}
-	serverName := c.Server.Name
 	if c.Server.Version == "" {
 		c.Server.Version = version
 	}
-	// 将 server.env 作为可观测性信号环境标识的唯一来源
-	serverEnv := c.Server.Env
-
+	// 表计和监听器沿用同一服务登记，独立信号配置不能重新命名服务或环境。
 	if c.Trace != nil {
-		if c.Trace.Service == "" {
-			c.Trace.Service = serverName
-		}
-		if c.Trace.Env == "" && serverEnv != "" {
-			c.Trace.Env = serverEnv
-		}
+		c.Trace.Service, c.Trace.Env = c.Server.Name, c.Server.Env
 	}
 	if c.Metrics != nil {
-		if c.Metrics.Service == "" {
-			c.Metrics.Service = serverName
-		}
-		if c.Metrics.Env == "" && serverEnv != "" {
-			c.Metrics.Env = serverEnv
-		}
+		c.Metrics.Service, c.Metrics.Env = c.Server.Name, c.Server.Env
 	}
-
 	return c
 }
 

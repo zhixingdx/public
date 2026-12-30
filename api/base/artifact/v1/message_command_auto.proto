@@ -3,6 +3,7 @@ syntax = "proto3";
 package base.artifact.v1;
 
 import "base/artifact/v1/message_domain_auto.proto";
+import "base/artifact/v1/message_operations.proto";
 import "base/artifact/v1/message_task.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
@@ -246,4 +247,206 @@ message ArtifactPlatformServiceTestStorageProfileResponse {
   int64 duration_millis = 2;
   string error_code = 3;
   string message = 4;
+}
+message ArtifactPlatformServiceListTaskSummariesRequest {
+  string tenant_id = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
+  optional string operation_code = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 127
+  }];
+  optional string status = 2 [(buf.validate.field).string = {
+    in: [
+      "pending",
+      "running",
+      "succeeded",
+      "failed",
+      "cancelled"
+    ]
+  }];
+  optional int32 page = 103 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100000
+  }];
+  optional int32 page_size = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100
+  }];
+}
+message ArtifactPlatformServiceListTaskSummariesResponse {
+  repeated TaskSummary data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
+}
+message ArtifactPlatformServiceGetTaskSummaryRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+message ArtifactPlatformServiceGetTaskSummaryResponse {
+  string id = 1;
+  string tenant_id = 2;
+  string operation_code = 3;
+  string processor_version = 4;
+  string target_profile_code = 5;
+  string status = 6;
+  int32 progress = 7;
+  int32 attempt = 8;
+  string error_code = 9;
+  string retry_of_task_id = 10;
+  bool cancel_requested = 11;
+  google.protobuf.Timestamp update_time = 12;
+}
+message ArtifactPlatformServiceCancelTaskSummaryRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+message ArtifactPlatformServiceCancelTaskSummaryResponse {
+  string id = 1;
+  string tenant_id = 2;
+  string operation_code = 3;
+  string processor_version = 4;
+  string target_profile_code = 5;
+  string status = 6;
+  int32 progress = 7;
+  int32 attempt = 8;
+  string error_code = 9;
+  string retry_of_task_id = 10;
+  bool cancel_requested = 11;
+  google.protobuf.Timestamp update_time = 12;
+}
+message ArtifactPlatformServiceRetryTaskSummaryRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string idempotency_key = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 127
+  }];
+  string request_id = 3 [(buf.validate.field).string = {max_bytes: 127}];
+  string tenant_id = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+message ArtifactPlatformServiceRetryTaskSummaryResponse {
+  string id = 1;
+  string tenant_id = 2;
+  string operation_code = 3;
+  string processor_version = 4;
+  string target_profile_code = 5;
+  string status = 6;
+  int32 progress = 7;
+  int32 attempt = 8;
+  string error_code = 9;
+  string retry_of_task_id = 10;
+  bool cancel_requested = 11;
+  google.protobuf.Timestamp update_time = 12;
+}
+message ArtifactPlatformServiceListProcessorSummariesRequest {
+  optional string code = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 127
+  }];
+  optional string version = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 127
+  }];
+  optional bool switch = 100;
+  optional int32 page = 103 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100000
+  }];
+  optional int32 page_size = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100
+  }];
+}
+message ArtifactPlatformServiceListProcessorSummariesResponse {
+  repeated ProcessorSummary data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
+}
+message ArtifactPlatformServiceListPresetSummariesRequest {
+  optional string code = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 127
+  }];
+  optional string processor_code = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 127
+  }];
+  optional bool switch = 100;
+  optional int32 page = 103 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100000
+  }];
+  optional int32 page_size = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100
+  }];
+}
+message ArtifactPlatformServiceListPresetSummariesResponse {
+  repeated PresetSummary data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
+}
+message ArtifactPlatformServiceListStorageProfileSummariesRequest {
+  optional string code = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 127
+  }];
+  optional string provider = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 127
+  }];
+  optional bool switch = 100;
+  optional int32 page = 103 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100000
+  }];
+  optional int32 page_size = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100
+  }];
+}
+message ArtifactPlatformServiceListStorageProfileSummariesResponse {
+  repeated StorageProfileSummary data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
+}
+message ArtifactPlatformServiceListCallerPolicySummariesRequest {
+  optional string caller_service = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 127
+  }];
+  optional bool switch = 100;
+  optional int32 page = 103 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100000
+  }];
+  optional int32 page_size = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100
+  }];
+}
+message ArtifactPlatformServiceListCallerPolicySummariesResponse {
+  repeated CallerPolicySummary data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
 }

@@ -18,37 +18,58 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationAssessmentMemberServiceDownloadMyReport = "/shared.assessment.v1.AssessmentMemberService/DownloadMyReport"
+const OperationAssessmentMemberServiceExportMyReports = "/shared.assessment.v1.AssessmentMemberService/ExportMyReports"
 const OperationAssessmentMemberServiceGetMyAppeal = "/shared.assessment.v1.AssessmentMemberService/GetMyAppeal"
 const OperationAssessmentMemberServiceGetMyAttempt = "/shared.assessment.v1.AssessmentMemberService/GetMyAttempt"
+const OperationAssessmentMemberServiceGetMyEvaluationTask = "/shared.assessment.v1.AssessmentMemberService/GetMyEvaluationTask"
 const OperationAssessmentMemberServiceGetMyMistake = "/shared.assessment.v1.AssessmentMemberService/GetMyMistake"
 const OperationAssessmentMemberServiceGetMyReceipt = "/shared.assessment.v1.AssessmentMemberService/GetMyReceipt"
+const OperationAssessmentMemberServiceGetMyReport = "/shared.assessment.v1.AssessmentMemberService/GetMyReport"
 const OperationAssessmentMemberServiceGetMyResult = "/shared.assessment.v1.AssessmentMemberService/GetMyResult"
 const OperationAssessmentMemberServiceGetVisibleAssignment = "/shared.assessment.v1.AssessmentMemberService/GetVisibleAssignment"
 const OperationAssessmentMemberServiceHealth = "/shared.assessment.v1.AssessmentMemberService/Health"
+const OperationAssessmentMemberServiceIssueMyReport = "/shared.assessment.v1.AssessmentMemberService/IssueMyReport"
 const OperationAssessmentMemberServiceListMyAttempts = "/shared.assessment.v1.AssessmentMemberService/ListMyAttempts"
+const OperationAssessmentMemberServiceListMyEvaluationTasks = "/shared.assessment.v1.AssessmentMemberService/ListMyEvaluationTasks"
 const OperationAssessmentMemberServiceListMyMistakes = "/shared.assessment.v1.AssessmentMemberService/ListMyMistakes"
+const OperationAssessmentMemberServiceListMyReports = "/shared.assessment.v1.AssessmentMemberService/ListMyReports"
 const OperationAssessmentMemberServiceListVisibleAssignments = "/shared.assessment.v1.AssessmentMemberService/ListVisibleAssignments"
 const OperationAssessmentMemberServiceRequestMyReview = "/shared.assessment.v1.AssessmentMemberService/RequestMyReview"
 const OperationAssessmentMemberServiceSaveMyAnswers = "/shared.assessment.v1.AssessmentMemberService/SaveMyAnswers"
+const OperationAssessmentMemberServiceSaveMyRating = "/shared.assessment.v1.AssessmentMemberService/SaveMyRating"
 const OperationAssessmentMemberServiceSetMyMistakeHidden = "/shared.assessment.v1.AssessmentMemberService/SetMyMistakeHidden"
 const OperationAssessmentMemberServiceSignMyMedia = "/shared.assessment.v1.AssessmentMemberService/SignMyMedia"
 const OperationAssessmentMemberServiceStartMyAttempt = "/shared.assessment.v1.AssessmentMemberService/StartMyAttempt"
 const OperationAssessmentMemberServiceStartMyPractice = "/shared.assessment.v1.AssessmentMemberService/StartMyPractice"
 const OperationAssessmentMemberServiceSubmitMyAttempt = "/shared.assessment.v1.AssessmentMemberService/SubmitMyAttempt"
+const OperationAssessmentMemberServiceSubmitMyRating = "/shared.assessment.v1.AssessmentMemberService/SubmitMyRating"
 
 type AssessmentMemberServiceHTTPServer interface {
+	// DownloadMyReport 下载前逐份复核授权、有效期和输入版本。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	DownloadMyReport(context.Context, *AssessmentMemberServiceDownloadMyReportRequest) (*AssessmentMemberServiceDownloadMyReportResponse, error)
+	// ExportMyReports 按授权生成短期报告文件或压缩包。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ExportMyReports(context.Context, *AssessmentMemberServiceExportMyReportsRequest) (*AssessmentMemberServiceExportMyReportsResponse, error)
 	// GetMyAppeal 查看本人申诉进度。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyAppeal(context.Context, *AssessmentMemberServiceGetMyAppealRequest) (*AssessmentMemberServiceGetMyAppealResponse, error)
 	// GetMyAttempt 读取本人的作答题面和进度。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyAttempt(context.Context, *AssessmentMemberServiceGetMyAttemptRequest) (*AssessmentMemberServiceGetMyAttemptResponse, error)
+	// GetMyEvaluationTask 回读本人的评分表、草稿与交分。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyEvaluationTask(context.Context, *AssessmentMemberServiceGetMyEvaluationTaskRequest) (*AssessmentMemberServiceGetMyEvaluationTaskResponse, error)
 	// GetMyMistake 查看本人错题证据。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyMistake(context.Context, *AssessmentMemberServiceGetMyMistakeRequest) (*AssessmentMemberServiceGetMyMistakeResponse, error)
 	// GetMyReceipt 查看本人交卷回执。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyReceipt(context.Context, *AssessmentMemberServiceGetMyReceiptRequest) (*AssessmentMemberServiceGetMyReceiptResponse, error)
+	// GetMyReport 重新核验报告依赖并审计本人读取。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyReport(context.Context, *AssessmentMemberServiceGetMyReportRequest) (*AssessmentMemberServiceGetMyReportResponse, error)
 	// GetMyResult 查看本人已公布结果。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyResult(context.Context, *AssessmentMemberServiceGetMyResultRequest) (*AssessmentMemberServiceGetMyResultResponse, error)
@@ -58,12 +79,21 @@ type AssessmentMemberServiceHTTPServer interface {
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(context.Context, *AssessmentMemberServiceHealthRequest) (*AssessmentMemberServiceHealthResponse, error)
+	// IssueMyReport 为本人已公布的作答生成私有报告。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	IssueMyReport(context.Context, *AssessmentMemberServiceIssueMyReportRequest) (*AssessmentMemberServiceIssueMyReportResponse, error)
 	// ListMyAttempts 查询本人历次作答。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListMyAttempts(context.Context, *AssessmentMemberServiceListMyAttemptsRequest) (*AssessmentMemberServiceListMyAttemptsResponse, error)
+	// ListMyEvaluationTasks 查询本人可办理的独立评分任务。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyEvaluationTasks(context.Context, *AssessmentMemberServiceListMyEvaluationTasksRequest) (*AssessmentMemberServiceListMyEvaluationTasksResponse, error)
 	// ListMyMistakes 查看本人错题本。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListMyMistakes(context.Context, *AssessmentMemberServiceListMyMistakesRequest) (*AssessmentMemberServiceListMyMistakesResponse, error)
+	// ListMyReports 列出当前仍有权读取的签发版。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyReports(context.Context, *AssessmentMemberServiceListMyReportsRequest) (*AssessmentMemberServiceListMyReportsResponse, error)
 	// ListVisibleAssignments 查询本站可参加的测评。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListVisibleAssignments(context.Context, *AssessmentMemberServiceListVisibleAssignmentsRequest) (*AssessmentMemberServiceListVisibleAssignmentsResponse, error)
@@ -73,6 +103,9 @@ type AssessmentMemberServiceHTTPServer interface {
 	// SaveMyAnswers 批量保存本人答案。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	SaveMyAnswers(context.Context, *AssessmentMemberServiceSaveMyAnswersRequest) (*AssessmentMemberServiceSaveMyAnswersResponse, error)
+	// SaveMyRating 保存本人评分草稿。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SaveMyRating(context.Context, *AssessmentMemberServiceSaveMyRatingRequest) (*AssessmentMemberServiceSaveMyRatingResponse, error)
 	// SetMyMistakeHidden 设置本人错题隐藏偏好。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	SetMyMistakeHidden(context.Context, *AssessmentMemberServiceSetMyMistakeHiddenRequest) (*AssessmentMemberServiceSetMyMistakeHiddenResponse, error)
@@ -88,6 +121,9 @@ type AssessmentMemberServiceHTTPServer interface {
 	// SubmitMyAttempt 提交本人答卷。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	SubmitMyAttempt(context.Context, *AssessmentMemberServiceSubmitMyAttemptRequest) (*AssessmentMemberServiceSubmitMyAttemptResponse, error)
+	// SubmitMyRating 正式交分并封存原件。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SubmitMyRating(context.Context, *AssessmentMemberServiceSubmitMyRatingRequest) (*AssessmentMemberServiceSubmitMyRatingResponse, error)
 }
 
 func RegisterAssessmentMemberServiceHTTPServer(s *http.Server, srv AssessmentMemberServiceHTTPServer) {
@@ -110,6 +146,15 @@ func RegisterAssessmentMemberServiceHTTPServer(s *http.Server, srv AssessmentMem
 	r.Handle("POST", "/api/member/v1/shared/assessment/me/mistakes:setHidden", _AssessmentMemberService_SetMyMistakeHidden0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/member/v1/shared/assessment/me/practices:start", _AssessmentMemberService_StartMyPractice0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/member/v1/shared/assessment/me/media:sign", _AssessmentMemberService_SignMyMedia0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/member/v1/shared/assessment/me/evaluations:list", _AssessmentMemberService_ListMyEvaluationTasks0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/member/v1/shared/assessment/me/evaluations:detail", _AssessmentMemberService_GetMyEvaluationTask0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/member/v1/shared/assessment/me/evaluations:save", _AssessmentMemberService_SaveMyRating0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/member/v1/shared/assessment/me/evaluations:submit", _AssessmentMemberService_SubmitMyRating0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/member/v1/shared/assessment/me/reports:issue", _AssessmentMemberService_IssueMyReport0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/member/v1/shared/assessment/me/reports:list", _AssessmentMemberService_ListMyReports0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/member/v1/shared/assessment/me/reports/{edition_id}", _AssessmentMemberService_GetMyReport0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/member/v1/shared/assessment/me/reports:export", _AssessmentMemberService_ExportMyReports0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/member/v1/shared/assessment/me/reportArtifacts/{artifact_id}", _AssessmentMemberService_DownloadMyReport0_HTTP_Handler(srv))
 }
 
 func _AssessmentMemberService_Health0_HTTP_Handler(srv AssessmentMemberServiceHTTPServer) func(ctx http.Context) error {
@@ -472,19 +517,208 @@ func _AssessmentMemberService_SignMyMedia0_HTTP_Handler(srv AssessmentMemberServ
 	}
 }
 
+func _AssessmentMemberService_ListMyEvaluationTasks0_HTTP_Handler(srv AssessmentMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentMemberServiceListMyEvaluationTasksRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentMemberServiceListMyEvaluationTasks)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyEvaluationTasks(ctx, req.(*AssessmentMemberServiceListMyEvaluationTasksRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentMemberServiceListMyEvaluationTasksResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentMemberService_GetMyEvaluationTask0_HTTP_Handler(srv AssessmentMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentMemberServiceGetMyEvaluationTaskRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentMemberServiceGetMyEvaluationTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyEvaluationTask(ctx, req.(*AssessmentMemberServiceGetMyEvaluationTaskRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentMemberServiceGetMyEvaluationTaskResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentMemberService_SaveMyRating0_HTTP_Handler(srv AssessmentMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentMemberServiceSaveMyRatingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentMemberServiceSaveMyRating)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveMyRating(ctx, req.(*AssessmentMemberServiceSaveMyRatingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentMemberServiceSaveMyRatingResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentMemberService_SubmitMyRating0_HTTP_Handler(srv AssessmentMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentMemberServiceSubmitMyRatingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentMemberServiceSubmitMyRating)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitMyRating(ctx, req.(*AssessmentMemberServiceSubmitMyRatingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentMemberServiceSubmitMyRatingResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentMemberService_IssueMyReport0_HTTP_Handler(srv AssessmentMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentMemberServiceIssueMyReportRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentMemberServiceIssueMyReport)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.IssueMyReport(ctx, req.(*AssessmentMemberServiceIssueMyReportRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentMemberServiceIssueMyReportResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentMemberService_ListMyReports0_HTTP_Handler(srv AssessmentMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentMemberServiceListMyReportsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentMemberServiceListMyReports)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyReports(ctx, req.(*AssessmentMemberServiceListMyReportsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentMemberServiceListMyReportsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentMemberService_GetMyReport0_HTTP_Handler(srv AssessmentMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentMemberServiceGetMyReportRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentMemberServiceGetMyReport)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyReport(ctx, req.(*AssessmentMemberServiceGetMyReportRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentMemberServiceGetMyReportResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentMemberService_ExportMyReports0_HTTP_Handler(srv AssessmentMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentMemberServiceExportMyReportsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentMemberServiceExportMyReports)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ExportMyReports(ctx, req.(*AssessmentMemberServiceExportMyReportsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentMemberServiceExportMyReportsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentMemberService_DownloadMyReport0_HTTP_Handler(srv AssessmentMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentMemberServiceDownloadMyReportRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentMemberServiceDownloadMyReport)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DownloadMyReport(ctx, req.(*AssessmentMemberServiceDownloadMyReportRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentMemberServiceDownloadMyReportResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type AssessmentMemberServiceHTTPClient interface {
+	// DownloadMyReport 下载前逐份复核授权、有效期和输入版本。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	DownloadMyReport(ctx context.Context, req *AssessmentMemberServiceDownloadMyReportRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceDownloadMyReportResponse, err error)
+	// ExportMyReports 按授权生成短期报告文件或压缩包。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ExportMyReports(ctx context.Context, req *AssessmentMemberServiceExportMyReportsRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceExportMyReportsResponse, err error)
 	// GetMyAppeal 查看本人申诉进度。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyAppeal(ctx context.Context, req *AssessmentMemberServiceGetMyAppealRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceGetMyAppealResponse, err error)
 	// GetMyAttempt 读取本人的作答题面和进度。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyAttempt(ctx context.Context, req *AssessmentMemberServiceGetMyAttemptRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceGetMyAttemptResponse, err error)
+	// GetMyEvaluationTask 回读本人的评分表、草稿与交分。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyEvaluationTask(ctx context.Context, req *AssessmentMemberServiceGetMyEvaluationTaskRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceGetMyEvaluationTaskResponse, err error)
 	// GetMyMistake 查看本人错题证据。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyMistake(ctx context.Context, req *AssessmentMemberServiceGetMyMistakeRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceGetMyMistakeResponse, err error)
 	// GetMyReceipt 查看本人交卷回执。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyReceipt(ctx context.Context, req *AssessmentMemberServiceGetMyReceiptRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceGetMyReceiptResponse, err error)
+	// GetMyReport 重新核验报告依赖并审计本人读取。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyReport(ctx context.Context, req *AssessmentMemberServiceGetMyReportRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceGetMyReportResponse, err error)
 	// GetMyResult 查看本人已公布结果。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyResult(ctx context.Context, req *AssessmentMemberServiceGetMyResultRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceGetMyResultResponse, err error)
@@ -494,12 +728,21 @@ type AssessmentMemberServiceHTTPClient interface {
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(ctx context.Context, req *AssessmentMemberServiceHealthRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceHealthResponse, err error)
+	// IssueMyReport 为本人已公布的作答生成私有报告。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	IssueMyReport(ctx context.Context, req *AssessmentMemberServiceIssueMyReportRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceIssueMyReportResponse, err error)
 	// ListMyAttempts 查询本人历次作答。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListMyAttempts(ctx context.Context, req *AssessmentMemberServiceListMyAttemptsRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceListMyAttemptsResponse, err error)
+	// ListMyEvaluationTasks 查询本人可办理的独立评分任务。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyEvaluationTasks(ctx context.Context, req *AssessmentMemberServiceListMyEvaluationTasksRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceListMyEvaluationTasksResponse, err error)
 	// ListMyMistakes 查看本人错题本。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListMyMistakes(ctx context.Context, req *AssessmentMemberServiceListMyMistakesRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceListMyMistakesResponse, err error)
+	// ListMyReports 列出当前仍有权读取的签发版。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyReports(ctx context.Context, req *AssessmentMemberServiceListMyReportsRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceListMyReportsResponse, err error)
 	// ListVisibleAssignments 查询本站可参加的测评。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListVisibleAssignments(ctx context.Context, req *AssessmentMemberServiceListVisibleAssignmentsRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceListVisibleAssignmentsResponse, err error)
@@ -509,6 +752,9 @@ type AssessmentMemberServiceHTTPClient interface {
 	// SaveMyAnswers 批量保存本人答案。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	SaveMyAnswers(ctx context.Context, req *AssessmentMemberServiceSaveMyAnswersRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceSaveMyAnswersResponse, err error)
+	// SaveMyRating 保存本人评分草稿。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SaveMyRating(ctx context.Context, req *AssessmentMemberServiceSaveMyRatingRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceSaveMyRatingResponse, err error)
 	// SetMyMistakeHidden 设置本人错题隐藏偏好。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	SetMyMistakeHidden(ctx context.Context, req *AssessmentMemberServiceSetMyMistakeHiddenRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceSetMyMistakeHiddenResponse, err error)
@@ -524,6 +770,9 @@ type AssessmentMemberServiceHTTPClient interface {
 	// SubmitMyAttempt 提交本人答卷。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	SubmitMyAttempt(ctx context.Context, req *AssessmentMemberServiceSubmitMyAttemptRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceSubmitMyAttemptResponse, err error)
+	// SubmitMyRating 正式交分并封存原件。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SubmitMyRating(ctx context.Context, req *AssessmentMemberServiceSubmitMyRatingRequest, opts ...http.CallOption) (rsp *AssessmentMemberServiceSubmitMyRatingResponse, err error)
 }
 
 type AssessmentMemberServiceHTTPClientImpl struct {
@@ -532,6 +781,43 @@ type AssessmentMemberServiceHTTPClientImpl struct {
 
 func NewAssessmentMemberServiceHTTPClient(client *http.Client) AssessmentMemberServiceHTTPClient {
 	return &AssessmentMemberServiceHTTPClientImpl{client}
+}
+
+// DownloadMyReport 下载前逐份复核授权、有效期和输入版本。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *AssessmentMemberServiceHTTPClientImpl) DownloadMyReport(ctx context.Context, in *AssessmentMemberServiceDownloadMyReportRequest, opts ...http.CallOption) (*AssessmentMemberServiceDownloadMyReportResponse, error) {
+	var out AssessmentMemberServiceDownloadMyReportResponse
+	pattern := "/api/member/v1/shared/assessment/me/reportArtifacts/{artifact_id}"
+	path := http.BuildPath("/api/member/v1/shared/assessment/me/reportArtifacts/"+url.PathEscape(in.GetArtifactId()), in, http.WithQueryParams(), http.WithOmitFields("artifactId"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAssessmentMemberServiceDownloadMyReport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ExportMyReports 按授权生成短期报告文件或压缩包。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *AssessmentMemberServiceHTTPClientImpl) ExportMyReports(ctx context.Context, in *AssessmentMemberServiceExportMyReportsRequest, opts ...http.CallOption) (*AssessmentMemberServiceExportMyReportsResponse, error) {
+	var out AssessmentMemberServiceExportMyReportsResponse
+	pattern := "/api/member/v1/shared/assessment/me/reports:export"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentMemberServiceExportMyReports),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // GetMyAppeal 查看本人申诉进度。
@@ -570,6 +856,25 @@ func (c *AssessmentMemberServiceHTTPClientImpl) GetMyAttempt(ctx context.Context
 	return &out, nil
 }
 
+// GetMyEvaluationTask 回读本人的评分表、草稿与交分。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *AssessmentMemberServiceHTTPClientImpl) GetMyEvaluationTask(ctx context.Context, in *AssessmentMemberServiceGetMyEvaluationTaskRequest, opts ...http.CallOption) (*AssessmentMemberServiceGetMyEvaluationTaskResponse, error) {
+	var out AssessmentMemberServiceGetMyEvaluationTaskResponse
+	pattern := "/api/member/v1/shared/assessment/me/evaluations:detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentMemberServiceGetMyEvaluationTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetMyMistake 查看本人错题证据。
 // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 func (c *AssessmentMemberServiceHTTPClientImpl) GetMyMistake(ctx context.Context, in *AssessmentMemberServiceGetMyMistakeRequest, opts ...http.CallOption) (*AssessmentMemberServiceGetMyMistakeResponse, error) {
@@ -597,6 +902,24 @@ func (c *AssessmentMemberServiceHTTPClientImpl) GetMyReceipt(ctx context.Context
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationAssessmentMemberServiceGetMyReceipt),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMyReport 重新核验报告依赖并审计本人读取。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *AssessmentMemberServiceHTTPClientImpl) GetMyReport(ctx context.Context, in *AssessmentMemberServiceGetMyReportRequest, opts ...http.CallOption) (*AssessmentMemberServiceGetMyReportResponse, error) {
+	var out AssessmentMemberServiceGetMyReportResponse
+	pattern := "/api/member/v1/shared/assessment/me/reports/{edition_id}"
+	path := http.BuildPath("/api/member/v1/shared/assessment/me/reports/"+url.PathEscape(in.GetEditionId()), in, http.WithQueryParams(), http.WithOmitFields("editionId"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAssessmentMemberServiceGetMyReport),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -660,6 +983,25 @@ func (c *AssessmentMemberServiceHTTPClientImpl) Health(ctx context.Context, in *
 	return &out, nil
 }
 
+// IssueMyReport 为本人已公布的作答生成私有报告。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *AssessmentMemberServiceHTTPClientImpl) IssueMyReport(ctx context.Context, in *AssessmentMemberServiceIssueMyReportRequest, opts ...http.CallOption) (*AssessmentMemberServiceIssueMyReportResponse, error) {
+	var out AssessmentMemberServiceIssueMyReportResponse
+	pattern := "/api/member/v1/shared/assessment/me/reports:issue"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentMemberServiceIssueMyReport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListMyAttempts 查询本人历次作答。
 // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 func (c *AssessmentMemberServiceHTTPClientImpl) ListMyAttempts(ctx context.Context, in *AssessmentMemberServiceListMyAttemptsRequest, opts ...http.CallOption) (*AssessmentMemberServiceListMyAttemptsResponse, error) {
@@ -679,6 +1021,25 @@ func (c *AssessmentMemberServiceHTTPClientImpl) ListMyAttempts(ctx context.Conte
 	return &out, nil
 }
 
+// ListMyEvaluationTasks 查询本人可办理的独立评分任务。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *AssessmentMemberServiceHTTPClientImpl) ListMyEvaluationTasks(ctx context.Context, in *AssessmentMemberServiceListMyEvaluationTasksRequest, opts ...http.CallOption) (*AssessmentMemberServiceListMyEvaluationTasksResponse, error) {
+	var out AssessmentMemberServiceListMyEvaluationTasksResponse
+	pattern := "/api/member/v1/shared/assessment/me/evaluations:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentMemberServiceListMyEvaluationTasks),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListMyMistakes 查看本人错题本。
 // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 func (c *AssessmentMemberServiceHTTPClientImpl) ListMyMistakes(ctx context.Context, in *AssessmentMemberServiceListMyMistakesRequest, opts ...http.CallOption) (*AssessmentMemberServiceListMyMistakesResponse, error) {
@@ -689,6 +1050,25 @@ func (c *AssessmentMemberServiceHTTPClientImpl) ListMyMistakes(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAssessmentMemberServiceListMyMistakes),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMyReports 列出当前仍有权读取的签发版。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *AssessmentMemberServiceHTTPClientImpl) ListMyReports(ctx context.Context, in *AssessmentMemberServiceListMyReportsRequest, opts ...http.CallOption) (*AssessmentMemberServiceListMyReportsResponse, error) {
+	var out AssessmentMemberServiceListMyReportsResponse
+	pattern := "/api/member/v1/shared/assessment/me/reports:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentMemberServiceListMyReports),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -746,6 +1126,25 @@ func (c *AssessmentMemberServiceHTTPClientImpl) SaveMyAnswers(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAssessmentMemberServiceSaveMyAnswers),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveMyRating 保存本人评分草稿。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *AssessmentMemberServiceHTTPClientImpl) SaveMyRating(ctx context.Context, in *AssessmentMemberServiceSaveMyRatingRequest, opts ...http.CallOption) (*AssessmentMemberServiceSaveMyRatingResponse, error) {
+	var out AssessmentMemberServiceSaveMyRatingResponse
+	pattern := "/api/member/v1/shared/assessment/me/evaluations:save"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentMemberServiceSaveMyRating),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -841,6 +1240,25 @@ func (c *AssessmentMemberServiceHTTPClientImpl) SubmitMyAttempt(ctx context.Cont
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAssessmentMemberServiceSubmitMyAttempt),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitMyRating 正式交分并封存原件。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *AssessmentMemberServiceHTTPClientImpl) SubmitMyRating(ctx context.Context, in *AssessmentMemberServiceSubmitMyRatingRequest, opts ...http.CallOption) (*AssessmentMemberServiceSubmitMyRatingResponse, error) {
+	var out AssessmentMemberServiceSubmitMyRatingResponse
+	pattern := "/api/member/v1/shared/assessment/me/evaluations:submit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentMemberServiceSubmitMyRating),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -28,7 +28,7 @@ var File_shared_assessment_v1_service_member_proto protoreflect.FileDescriptor
 
 const file_shared_assessment_v1_service_member_proto_rawDesc = "" +
 	"\n" +
-	")shared/assessment/v1/service_member.proto\x12\x14shared.assessment.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a'shared/assessment/v1/message_auto.proto\x1a/shared/assessment/v1/message_command_auto.proto2\x8f\x1f\n" +
+	")shared/assessment/v1/service_member.proto\x12\x14shared.assessment.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a'shared/assessment/v1/message_auto.proto\x1a/shared/assessment/v1/message_command_auto.proto2\xc9/\n" +
 	"\x17AssessmentMemberService\x12\xf0\x01\n" +
 	"\x06Health\x12:.shared.assessment.v1.AssessmentMemberServiceHealthRequest\x1a;.shared.assessment.v1.AssessmentMemberServiceHealthResponse\"m\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02\\Z1B/\n" +
 	"\x04HEAD\x12'/api/member/v1/shared/assessment/health\x12'/api/member/v1/shared/assessment/health\x12\x82\x02\n" +
@@ -47,7 +47,16 @@ const file_shared_assessment_v1_service_member_proto_rawDesc = "" +
 	"\fGetMyMistake\x12@.shared.assessment.v1.AssessmentMemberServiceGetMyMistakeRequest\x1aA.shared.assessment.v1.AssessmentMemberServiceGetMyMistakeResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x029\x127/api/member/v1/shared/assessment/me/mistakes/{entry_id}\x12\xf0\x01\n" +
 	"\x12SetMyMistakeHidden\x12F.shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenRequest\x1aG.shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenResponse\"I\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x02;:\x01*\"6/api/member/v1/shared/assessment/me/mistakes:setHidden\x12\xe4\x01\n" +
 	"\x0fStartMyPractice\x12C.shared.assessment.v1.AssessmentMemberServiceStartMyPracticeRequest\x1aD.shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse\"F\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x028:\x01*\"3/api/member/v1/shared/assessment/me/practices:start\x12\xd3\x01\n" +
-	"\vSignMyMedia\x12?.shared.assessment.v1.AssessmentMemberServiceSignMyMediaRequest\x1a@.shared.assessment.v1.AssessmentMemberServiceSignMyMediaResponse\"A\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x023:\x01*\"./api/member/v1/shared/assessment/me/media:signBCZAgithub.com/zhixingdx/public/api/shared/assessment/v1;assessmentv1b\x06proto3"
+	"\vSignMyMedia\x12?.shared.assessment.v1.AssessmentMemberServiceSignMyMediaRequest\x1a@.shared.assessment.v1.AssessmentMemberServiceSignMyMediaResponse\"A\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x023:\x01*\"./api/member/v1/shared/assessment/me/media:sign\x12\xfa\x01\n" +
+	"\x15ListMyEvaluationTasks\x12I.shared.assessment.v1.AssessmentMemberServiceListMyEvaluationTasksRequest\x1aJ.shared.assessment.v1.AssessmentMemberServiceListMyEvaluationTasksResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x029:\x01*\"4/api/member/v1/shared/assessment/me/evaluations:list\x12\xf6\x01\n" +
+	"\x13GetMyEvaluationTask\x12G.shared.assessment.v1.AssessmentMemberServiceGetMyEvaluationTaskRequest\x1aH.shared.assessment.v1.AssessmentMemberServiceGetMyEvaluationTaskResponse\"L\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x02;:\x01*\"6/api/member/v1/shared/assessment/me/evaluations:detail\x12\xdc\x01\n" +
+	"\fSaveMyRating\x12@.shared.assessment.v1.AssessmentMemberServiceSaveMyRatingRequest\x1aA.shared.assessment.v1.AssessmentMemberServiceSaveMyRatingResponse\"G\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x029:\x01*\"4/api/member/v1/shared/assessment/me/evaluations:save\x12\xe4\x01\n" +
+	"\x0eSubmitMyRating\x12B.shared.assessment.v1.AssessmentMemberServiceSubmitMyRatingRequest\x1aC.shared.assessment.v1.AssessmentMemberServiceSubmitMyRatingResponse\"I\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x02;:\x01*\"6/api/member/v1/shared/assessment/me/evaluations:submit\x12\xdc\x01\n" +
+	"\rIssueMyReport\x12A.shared.assessment.v1.AssessmentMemberServiceIssueMyReportRequest\x1aB.shared.assessment.v1.AssessmentMemberServiceIssueMyReportResponse\"D\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x026:\x01*\"1/api/member/v1/shared/assessment/me/reports:issue\x12\xde\x01\n" +
+	"\rListMyReports\x12A.shared.assessment.v1.AssessmentMemberServiceListMyReportsRequest\x1aB.shared.assessment.v1.AssessmentMemberServiceListMyReportsResponse\"F\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x025:\x01*\"0/api/member/v1/shared/assessment/me/reports:list\x12\xdd\x01\n" +
+	"\vGetMyReport\x12?.shared.assessment.v1.AssessmentMemberServiceGetMyReportRequest\x1a@.shared.assessment.v1.AssessmentMemberServiceGetMyReportResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x02:\x128/api/member/v1/shared/assessment/me/reports/{edition_id}\x12\xe3\x01\n" +
+	"\x0fExportMyReports\x12C.shared.assessment.v1.AssessmentMemberServiceExportMyReportsRequest\x1aD.shared.assessment.v1.AssessmentMemberServiceExportMyReportsResponse\"E\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x027:\x01*\"2/api/member/v1/shared/assessment/me/reports:export\x12\xf5\x01\n" +
+	"\x10DownloadMyReport\x12D.shared.assessment.v1.AssessmentMemberServiceDownloadMyReportRequest\x1aE.shared.assessment.v1.AssessmentMemberServiceDownloadMyReportResponse\"T\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x02C\x12A/api/member/v1/shared/assessment/me/reportArtifacts/{artifact_id}BCZAgithub.com/zhixingdx/public/api/shared/assessment/v1;assessmentv1b\x06proto3"
 
 var file_shared_assessment_v1_service_member_proto_goTypes = []any{
 	(*AssessmentMemberServiceHealthRequest)(nil),                  // 0: shared.assessment.v1.AssessmentMemberServiceHealthRequest
@@ -67,23 +76,41 @@ var file_shared_assessment_v1_service_member_proto_goTypes = []any{
 	(*AssessmentMemberServiceSetMyMistakeHiddenRequest)(nil),      // 14: shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenRequest
 	(*AssessmentMemberServiceStartMyPracticeRequest)(nil),         // 15: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeRequest
 	(*AssessmentMemberServiceSignMyMediaRequest)(nil),             // 16: shared.assessment.v1.AssessmentMemberServiceSignMyMediaRequest
-	(*AssessmentMemberServiceHealthResponse)(nil),                 // 17: shared.assessment.v1.AssessmentMemberServiceHealthResponse
-	(*AssessmentMemberServiceListVisibleAssignmentsResponse)(nil), // 18: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsResponse
-	(*AssessmentMemberServiceGetVisibleAssignmentResponse)(nil),   // 19: shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentResponse
-	(*AssessmentMemberServiceStartMyAttemptResponse)(nil),         // 20: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse
-	(*AssessmentMemberServiceGetMyAttemptResponse)(nil),           // 21: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse
-	(*AssessmentMemberServiceSaveMyAnswersResponse)(nil),          // 22: shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersResponse
-	(*AssessmentMemberServiceSubmitMyAttemptResponse)(nil),        // 23: shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptResponse
-	(*AssessmentMemberServiceListMyAttemptsResponse)(nil),         // 24: shared.assessment.v1.AssessmentMemberServiceListMyAttemptsResponse
-	(*AssessmentMemberServiceGetMyReceiptResponse)(nil),           // 25: shared.assessment.v1.AssessmentMemberServiceGetMyReceiptResponse
-	(*AssessmentMemberServiceGetMyResultResponse)(nil),            // 26: shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse
-	(*AssessmentMemberServiceRequestMyReviewResponse)(nil),        // 27: shared.assessment.v1.AssessmentMemberServiceRequestMyReviewResponse
-	(*AssessmentMemberServiceGetMyAppealResponse)(nil),            // 28: shared.assessment.v1.AssessmentMemberServiceGetMyAppealResponse
-	(*AssessmentMemberServiceListMyMistakesResponse)(nil),         // 29: shared.assessment.v1.AssessmentMemberServiceListMyMistakesResponse
-	(*AssessmentMemberServiceGetMyMistakeResponse)(nil),           // 30: shared.assessment.v1.AssessmentMemberServiceGetMyMistakeResponse
-	(*AssessmentMemberServiceSetMyMistakeHiddenResponse)(nil),     // 31: shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenResponse
-	(*AssessmentMemberServiceStartMyPracticeResponse)(nil),        // 32: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse
-	(*AssessmentMemberServiceSignMyMediaResponse)(nil),            // 33: shared.assessment.v1.AssessmentMemberServiceSignMyMediaResponse
+	(*AssessmentMemberServiceListMyEvaluationTasksRequest)(nil),   // 17: shared.assessment.v1.AssessmentMemberServiceListMyEvaluationTasksRequest
+	(*AssessmentMemberServiceGetMyEvaluationTaskRequest)(nil),     // 18: shared.assessment.v1.AssessmentMemberServiceGetMyEvaluationTaskRequest
+	(*AssessmentMemberServiceSaveMyRatingRequest)(nil),            // 19: shared.assessment.v1.AssessmentMemberServiceSaveMyRatingRequest
+	(*AssessmentMemberServiceSubmitMyRatingRequest)(nil),          // 20: shared.assessment.v1.AssessmentMemberServiceSubmitMyRatingRequest
+	(*AssessmentMemberServiceIssueMyReportRequest)(nil),           // 21: shared.assessment.v1.AssessmentMemberServiceIssueMyReportRequest
+	(*AssessmentMemberServiceListMyReportsRequest)(nil),           // 22: shared.assessment.v1.AssessmentMemberServiceListMyReportsRequest
+	(*AssessmentMemberServiceGetMyReportRequest)(nil),             // 23: shared.assessment.v1.AssessmentMemberServiceGetMyReportRequest
+	(*AssessmentMemberServiceExportMyReportsRequest)(nil),         // 24: shared.assessment.v1.AssessmentMemberServiceExportMyReportsRequest
+	(*AssessmentMemberServiceDownloadMyReportRequest)(nil),        // 25: shared.assessment.v1.AssessmentMemberServiceDownloadMyReportRequest
+	(*AssessmentMemberServiceHealthResponse)(nil),                 // 26: shared.assessment.v1.AssessmentMemberServiceHealthResponse
+	(*AssessmentMemberServiceListVisibleAssignmentsResponse)(nil), // 27: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsResponse
+	(*AssessmentMemberServiceGetVisibleAssignmentResponse)(nil),   // 28: shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentResponse
+	(*AssessmentMemberServiceStartMyAttemptResponse)(nil),         // 29: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse
+	(*AssessmentMemberServiceGetMyAttemptResponse)(nil),           // 30: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse
+	(*AssessmentMemberServiceSaveMyAnswersResponse)(nil),          // 31: shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersResponse
+	(*AssessmentMemberServiceSubmitMyAttemptResponse)(nil),        // 32: shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptResponse
+	(*AssessmentMemberServiceListMyAttemptsResponse)(nil),         // 33: shared.assessment.v1.AssessmentMemberServiceListMyAttemptsResponse
+	(*AssessmentMemberServiceGetMyReceiptResponse)(nil),           // 34: shared.assessment.v1.AssessmentMemberServiceGetMyReceiptResponse
+	(*AssessmentMemberServiceGetMyResultResponse)(nil),            // 35: shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse
+	(*AssessmentMemberServiceRequestMyReviewResponse)(nil),        // 36: shared.assessment.v1.AssessmentMemberServiceRequestMyReviewResponse
+	(*AssessmentMemberServiceGetMyAppealResponse)(nil),            // 37: shared.assessment.v1.AssessmentMemberServiceGetMyAppealResponse
+	(*AssessmentMemberServiceListMyMistakesResponse)(nil),         // 38: shared.assessment.v1.AssessmentMemberServiceListMyMistakesResponse
+	(*AssessmentMemberServiceGetMyMistakeResponse)(nil),           // 39: shared.assessment.v1.AssessmentMemberServiceGetMyMistakeResponse
+	(*AssessmentMemberServiceSetMyMistakeHiddenResponse)(nil),     // 40: shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenResponse
+	(*AssessmentMemberServiceStartMyPracticeResponse)(nil),        // 41: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse
+	(*AssessmentMemberServiceSignMyMediaResponse)(nil),            // 42: shared.assessment.v1.AssessmentMemberServiceSignMyMediaResponse
+	(*AssessmentMemberServiceListMyEvaluationTasksResponse)(nil),  // 43: shared.assessment.v1.AssessmentMemberServiceListMyEvaluationTasksResponse
+	(*AssessmentMemberServiceGetMyEvaluationTaskResponse)(nil),    // 44: shared.assessment.v1.AssessmentMemberServiceGetMyEvaluationTaskResponse
+	(*AssessmentMemberServiceSaveMyRatingResponse)(nil),           // 45: shared.assessment.v1.AssessmentMemberServiceSaveMyRatingResponse
+	(*AssessmentMemberServiceSubmitMyRatingResponse)(nil),         // 46: shared.assessment.v1.AssessmentMemberServiceSubmitMyRatingResponse
+	(*AssessmentMemberServiceIssueMyReportResponse)(nil),          // 47: shared.assessment.v1.AssessmentMemberServiceIssueMyReportResponse
+	(*AssessmentMemberServiceListMyReportsResponse)(nil),          // 48: shared.assessment.v1.AssessmentMemberServiceListMyReportsResponse
+	(*AssessmentMemberServiceGetMyReportResponse)(nil),            // 49: shared.assessment.v1.AssessmentMemberServiceGetMyReportResponse
+	(*AssessmentMemberServiceExportMyReportsResponse)(nil),        // 50: shared.assessment.v1.AssessmentMemberServiceExportMyReportsResponse
+	(*AssessmentMemberServiceDownloadMyReportResponse)(nil),       // 51: shared.assessment.v1.AssessmentMemberServiceDownloadMyReportResponse
 }
 var file_shared_assessment_v1_service_member_proto_depIdxs = []int32{
 	0,  // 0: shared.assessment.v1.AssessmentMemberService.Health:input_type -> shared.assessment.v1.AssessmentMemberServiceHealthRequest
@@ -103,25 +130,43 @@ var file_shared_assessment_v1_service_member_proto_depIdxs = []int32{
 	14, // 14: shared.assessment.v1.AssessmentMemberService.SetMyMistakeHidden:input_type -> shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenRequest
 	15, // 15: shared.assessment.v1.AssessmentMemberService.StartMyPractice:input_type -> shared.assessment.v1.AssessmentMemberServiceStartMyPracticeRequest
 	16, // 16: shared.assessment.v1.AssessmentMemberService.SignMyMedia:input_type -> shared.assessment.v1.AssessmentMemberServiceSignMyMediaRequest
-	17, // 17: shared.assessment.v1.AssessmentMemberService.Health:output_type -> shared.assessment.v1.AssessmentMemberServiceHealthResponse
-	18, // 18: shared.assessment.v1.AssessmentMemberService.ListVisibleAssignments:output_type -> shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsResponse
-	19, // 19: shared.assessment.v1.AssessmentMemberService.GetVisibleAssignment:output_type -> shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentResponse
-	20, // 20: shared.assessment.v1.AssessmentMemberService.StartMyAttempt:output_type -> shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse
-	21, // 21: shared.assessment.v1.AssessmentMemberService.GetMyAttempt:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse
-	22, // 22: shared.assessment.v1.AssessmentMemberService.SaveMyAnswers:output_type -> shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersResponse
-	23, // 23: shared.assessment.v1.AssessmentMemberService.SubmitMyAttempt:output_type -> shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptResponse
-	24, // 24: shared.assessment.v1.AssessmentMemberService.ListMyAttempts:output_type -> shared.assessment.v1.AssessmentMemberServiceListMyAttemptsResponse
-	25, // 25: shared.assessment.v1.AssessmentMemberService.GetMyReceipt:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyReceiptResponse
-	26, // 26: shared.assessment.v1.AssessmentMemberService.GetMyResult:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse
-	27, // 27: shared.assessment.v1.AssessmentMemberService.RequestMyReview:output_type -> shared.assessment.v1.AssessmentMemberServiceRequestMyReviewResponse
-	28, // 28: shared.assessment.v1.AssessmentMemberService.GetMyAppeal:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyAppealResponse
-	29, // 29: shared.assessment.v1.AssessmentMemberService.ListMyMistakes:output_type -> shared.assessment.v1.AssessmentMemberServiceListMyMistakesResponse
-	30, // 30: shared.assessment.v1.AssessmentMemberService.GetMyMistake:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyMistakeResponse
-	31, // 31: shared.assessment.v1.AssessmentMemberService.SetMyMistakeHidden:output_type -> shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenResponse
-	32, // 32: shared.assessment.v1.AssessmentMemberService.StartMyPractice:output_type -> shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse
-	33, // 33: shared.assessment.v1.AssessmentMemberService.SignMyMedia:output_type -> shared.assessment.v1.AssessmentMemberServiceSignMyMediaResponse
-	17, // [17:34] is the sub-list for method output_type
-	0,  // [0:17] is the sub-list for method input_type
+	17, // 17: shared.assessment.v1.AssessmentMemberService.ListMyEvaluationTasks:input_type -> shared.assessment.v1.AssessmentMemberServiceListMyEvaluationTasksRequest
+	18, // 18: shared.assessment.v1.AssessmentMemberService.GetMyEvaluationTask:input_type -> shared.assessment.v1.AssessmentMemberServiceGetMyEvaluationTaskRequest
+	19, // 19: shared.assessment.v1.AssessmentMemberService.SaveMyRating:input_type -> shared.assessment.v1.AssessmentMemberServiceSaveMyRatingRequest
+	20, // 20: shared.assessment.v1.AssessmentMemberService.SubmitMyRating:input_type -> shared.assessment.v1.AssessmentMemberServiceSubmitMyRatingRequest
+	21, // 21: shared.assessment.v1.AssessmentMemberService.IssueMyReport:input_type -> shared.assessment.v1.AssessmentMemberServiceIssueMyReportRequest
+	22, // 22: shared.assessment.v1.AssessmentMemberService.ListMyReports:input_type -> shared.assessment.v1.AssessmentMemberServiceListMyReportsRequest
+	23, // 23: shared.assessment.v1.AssessmentMemberService.GetMyReport:input_type -> shared.assessment.v1.AssessmentMemberServiceGetMyReportRequest
+	24, // 24: shared.assessment.v1.AssessmentMemberService.ExportMyReports:input_type -> shared.assessment.v1.AssessmentMemberServiceExportMyReportsRequest
+	25, // 25: shared.assessment.v1.AssessmentMemberService.DownloadMyReport:input_type -> shared.assessment.v1.AssessmentMemberServiceDownloadMyReportRequest
+	26, // 26: shared.assessment.v1.AssessmentMemberService.Health:output_type -> shared.assessment.v1.AssessmentMemberServiceHealthResponse
+	27, // 27: shared.assessment.v1.AssessmentMemberService.ListVisibleAssignments:output_type -> shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsResponse
+	28, // 28: shared.assessment.v1.AssessmentMemberService.GetVisibleAssignment:output_type -> shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentResponse
+	29, // 29: shared.assessment.v1.AssessmentMemberService.StartMyAttempt:output_type -> shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse
+	30, // 30: shared.assessment.v1.AssessmentMemberService.GetMyAttempt:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse
+	31, // 31: shared.assessment.v1.AssessmentMemberService.SaveMyAnswers:output_type -> shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersResponse
+	32, // 32: shared.assessment.v1.AssessmentMemberService.SubmitMyAttempt:output_type -> shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptResponse
+	33, // 33: shared.assessment.v1.AssessmentMemberService.ListMyAttempts:output_type -> shared.assessment.v1.AssessmentMemberServiceListMyAttemptsResponse
+	34, // 34: shared.assessment.v1.AssessmentMemberService.GetMyReceipt:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyReceiptResponse
+	35, // 35: shared.assessment.v1.AssessmentMemberService.GetMyResult:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse
+	36, // 36: shared.assessment.v1.AssessmentMemberService.RequestMyReview:output_type -> shared.assessment.v1.AssessmentMemberServiceRequestMyReviewResponse
+	37, // 37: shared.assessment.v1.AssessmentMemberService.GetMyAppeal:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyAppealResponse
+	38, // 38: shared.assessment.v1.AssessmentMemberService.ListMyMistakes:output_type -> shared.assessment.v1.AssessmentMemberServiceListMyMistakesResponse
+	39, // 39: shared.assessment.v1.AssessmentMemberService.GetMyMistake:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyMistakeResponse
+	40, // 40: shared.assessment.v1.AssessmentMemberService.SetMyMistakeHidden:output_type -> shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenResponse
+	41, // 41: shared.assessment.v1.AssessmentMemberService.StartMyPractice:output_type -> shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse
+	42, // 42: shared.assessment.v1.AssessmentMemberService.SignMyMedia:output_type -> shared.assessment.v1.AssessmentMemberServiceSignMyMediaResponse
+	43, // 43: shared.assessment.v1.AssessmentMemberService.ListMyEvaluationTasks:output_type -> shared.assessment.v1.AssessmentMemberServiceListMyEvaluationTasksResponse
+	44, // 44: shared.assessment.v1.AssessmentMemberService.GetMyEvaluationTask:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyEvaluationTaskResponse
+	45, // 45: shared.assessment.v1.AssessmentMemberService.SaveMyRating:output_type -> shared.assessment.v1.AssessmentMemberServiceSaveMyRatingResponse
+	46, // 46: shared.assessment.v1.AssessmentMemberService.SubmitMyRating:output_type -> shared.assessment.v1.AssessmentMemberServiceSubmitMyRatingResponse
+	47, // 47: shared.assessment.v1.AssessmentMemberService.IssueMyReport:output_type -> shared.assessment.v1.AssessmentMemberServiceIssueMyReportResponse
+	48, // 48: shared.assessment.v1.AssessmentMemberService.ListMyReports:output_type -> shared.assessment.v1.AssessmentMemberServiceListMyReportsResponse
+	49, // 49: shared.assessment.v1.AssessmentMemberService.GetMyReport:output_type -> shared.assessment.v1.AssessmentMemberServiceGetMyReportResponse
+	50, // 50: shared.assessment.v1.AssessmentMemberService.ExportMyReports:output_type -> shared.assessment.v1.AssessmentMemberServiceExportMyReportsResponse
+	51, // 51: shared.assessment.v1.AssessmentMemberService.DownloadMyReport:output_type -> shared.assessment.v1.AssessmentMemberServiceDownloadMyReportResponse
+	26, // [26:52] is the sub-list for method output_type
+	0,  // [0:26] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

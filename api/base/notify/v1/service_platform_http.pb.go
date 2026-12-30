@@ -26,14 +26,20 @@ const OperationNotifyPlatformServiceDisableMailConfig = "/base.notify.v1.NotifyP
 const OperationNotifyPlatformServiceDisableSmsConfig = "/base.notify.v1.NotifyPlatformService/DisableSmsConfig"
 const OperationNotifyPlatformServiceEnableMailConfig = "/base.notify.v1.NotifyPlatformService/EnableMailConfig"
 const OperationNotifyPlatformServiceEnableSmsConfig = "/base.notify.v1.NotifyPlatformService/EnableSmsConfig"
+const OperationNotifyPlatformServiceGetMailChannelSummary = "/base.notify.v1.NotifyPlatformService/GetMailChannelSummary"
 const OperationNotifyPlatformServiceGetMailConfig = "/base.notify.v1.NotifyPlatformService/GetMailConfig"
 const OperationNotifyPlatformServiceGetMailRecord = "/base.notify.v1.NotifyPlatformService/GetMailRecord"
+const OperationNotifyPlatformServiceGetSmsChannelSummary = "/base.notify.v1.NotifyPlatformService/GetSmsChannelSummary"
 const OperationNotifyPlatformServiceGetSmsConfig = "/base.notify.v1.NotifyPlatformService/GetSmsConfig"
 const OperationNotifyPlatformServiceGetSmsRecord = "/base.notify.v1.NotifyPlatformService/GetSmsRecord"
 const OperationNotifyPlatformServiceHealth = "/base.notify.v1.NotifyPlatformService/Health"
+const OperationNotifyPlatformServiceListMailChannelSummaries = "/base.notify.v1.NotifyPlatformService/ListMailChannelSummaries"
 const OperationNotifyPlatformServiceListMailConfigs = "/base.notify.v1.NotifyPlatformService/ListMailConfigs"
+const OperationNotifyPlatformServiceListMailDeliverySummaries = "/base.notify.v1.NotifyPlatformService/ListMailDeliverySummaries"
 const OperationNotifyPlatformServiceListMailRecords = "/base.notify.v1.NotifyPlatformService/ListMailRecords"
+const OperationNotifyPlatformServiceListSmsChannelSummaries = "/base.notify.v1.NotifyPlatformService/ListSmsChannelSummaries"
 const OperationNotifyPlatformServiceListSmsConfigs = "/base.notify.v1.NotifyPlatformService/ListSmsConfigs"
+const OperationNotifyPlatformServiceListSmsDeliverySummaries = "/base.notify.v1.NotifyPlatformService/ListSmsDeliverySummaries"
 const OperationNotifyPlatformServiceListSmsRecords = "/base.notify.v1.NotifyPlatformService/ListSmsRecords"
 const OperationNotifyPlatformServiceRestoreMailConfig = "/base.notify.v1.NotifyPlatformService/RestoreMailConfig"
 const OperationNotifyPlatformServiceRestoreSmsConfig = "/base.notify.v1.NotifyPlatformService/RestoreSmsConfig"
@@ -65,12 +71,18 @@ type NotifyPlatformServiceHTTPServer interface {
 	// EnableSmsConfig 启用短信渠道
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	EnableSmsConfig(context.Context, *EnableSmsConfigRequest) (*EnableSmsConfigResponse, error)
+	// GetMailChannelSummary 按单位和渠道标识核验邮件渠道状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetMailChannelSummary(context.Context, *GetMailChannelSummaryRequest) (*GetMailChannelSummaryResponse, error)
 	// GetMailConfig 查询邮件渠道
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	GetMailConfig(context.Context, *GetMailConfigRequest) (*GetMailConfigResponse, error)
 	// GetMailRecord 查询邮件发送记录
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	GetMailRecord(context.Context, *NotifyPlatformServiceGetMailRecordRequest) (*NotifyPlatformServiceGetMailRecordResponse, error)
+	// GetSmsChannelSummary 按单位和渠道标识核验短信渠道状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetSmsChannelSummary(context.Context, *GetSmsChannelSummaryRequest) (*GetSmsChannelSummaryResponse, error)
 	// GetSmsConfig 查询短信渠道
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	GetSmsConfig(context.Context, *GetSmsConfigRequest) (*GetSmsConfigResponse, error)
@@ -80,15 +92,27 @@ type NotifyPlatformServiceHTTPServer interface {
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(context.Context, *NotifyPlatformServiceHealthRequest) (*NotifyPlatformServiceHealthResponse, error)
+	// ListMailChannelSummaries 查询本单位邮件渠道运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListMailChannelSummaries(context.Context, *ListMailChannelSummariesRequest) (*ListMailChannelSummariesResponse, error)
 	// ListMailConfigs 筛选邮件渠道
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListMailConfigs(context.Context, *ListMailConfigsRequest) (*ListMailConfigsResponse, error)
+	// ListMailDeliverySummaries 查询本单位邮件投递状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListMailDeliverySummaries(context.Context, *ListMailDeliverySummariesRequest) (*ListMailDeliverySummariesResponse, error)
 	// ListMailRecords 筛选邮件发送记录
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListMailRecords(context.Context, *NotifyPlatformServiceListMailRecordsRequest) (*NotifyPlatformServiceListMailRecordsResponse, error)
+	// ListSmsChannelSummaries 查询本单位短信渠道运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListSmsChannelSummaries(context.Context, *ListSmsChannelSummariesRequest) (*ListSmsChannelSummariesResponse, error)
 	// ListSmsConfigs 筛选短信渠道
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListSmsConfigs(context.Context, *ListSmsConfigsRequest) (*ListSmsConfigsResponse, error)
+	// ListSmsDeliverySummaries 查询本单位短信投递状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListSmsDeliverySummaries(context.Context, *ListSmsDeliverySummariesRequest) (*ListSmsDeliverySummariesResponse, error)
 	// ListSmsRecords 筛选短信发送记录
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListSmsRecords(context.Context, *NotifyPlatformServiceListSmsRecordsRequest) (*NotifyPlatformServiceListSmsRecordsResponse, error)
@@ -130,6 +154,12 @@ func RegisterNotifyPlatformServiceHTTPServer(s *http.Server, srv NotifyPlatformS
 	r.Handle("POST", "/api/platform/v1/base/notify/mailRecords:list", _NotifyPlatformService_ListMailRecords0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/platform/v1/base/notify/smsRecords/{id}", _NotifyPlatformService_GetSmsRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/notify/smsRecords:list", _NotifyPlatformService_ListSmsRecords0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/notify/mailChannelSummaries:list", _NotifyPlatformService_ListMailChannelSummaries0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/platform/v1/base/notify/mailChannelSummaries/{id}", _NotifyPlatformService_GetMailChannelSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/notify/mailDeliverySummaries:list", _NotifyPlatformService_ListMailDeliverySummaries0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/notify/smsChannelSummaries:list", _NotifyPlatformService_ListSmsChannelSummaries0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/platform/v1/base/notify/smsChannelSummaries/{id}", _NotifyPlatformService_GetSmsChannelSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/notify/smsDeliverySummaries:list", _NotifyPlatformService_ListSmsDeliverySummaries0_HTTP_Handler(srv))
 }
 
 func _NotifyPlatformService_Health0_HTTP_Handler(srv NotifyPlatformServiceHTTPServer) func(ctx http.Context) error {
@@ -586,6 +616,126 @@ func _NotifyPlatformService_ListSmsRecords0_HTTP_Handler(srv NotifyPlatformServi
 	}
 }
 
+func _NotifyPlatformService_ListMailChannelSummaries0_HTTP_Handler(srv NotifyPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListMailChannelSummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationNotifyPlatformServiceListMailChannelSummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMailChannelSummaries(ctx, req.(*ListMailChannelSummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListMailChannelSummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _NotifyPlatformService_GetMailChannelSummary0_HTTP_Handler(srv NotifyPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetMailChannelSummaryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationNotifyPlatformServiceGetMailChannelSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMailChannelSummary(ctx, req.(*GetMailChannelSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetMailChannelSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _NotifyPlatformService_ListMailDeliverySummaries0_HTTP_Handler(srv NotifyPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListMailDeliverySummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationNotifyPlatformServiceListMailDeliverySummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMailDeliverySummaries(ctx, req.(*ListMailDeliverySummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListMailDeliverySummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _NotifyPlatformService_ListSmsChannelSummaries0_HTTP_Handler(srv NotifyPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListSmsChannelSummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationNotifyPlatformServiceListSmsChannelSummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListSmsChannelSummaries(ctx, req.(*ListSmsChannelSummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListSmsChannelSummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _NotifyPlatformService_GetSmsChannelSummary0_HTTP_Handler(srv NotifyPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetSmsChannelSummaryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationNotifyPlatformServiceGetSmsChannelSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetSmsChannelSummary(ctx, req.(*GetSmsChannelSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetSmsChannelSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _NotifyPlatformService_ListSmsDeliverySummaries0_HTTP_Handler(srv NotifyPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListSmsDeliverySummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationNotifyPlatformServiceListSmsDeliverySummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListSmsDeliverySummaries(ctx, req.(*ListSmsDeliverySummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListSmsDeliverySummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type NotifyPlatformServiceHTTPClient interface {
 	// CreateMailConfig 新增邮件渠道
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
@@ -611,12 +761,18 @@ type NotifyPlatformServiceHTTPClient interface {
 	// EnableSmsConfig 启用短信渠道
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	EnableSmsConfig(ctx context.Context, req *EnableSmsConfigRequest, opts ...http.CallOption) (rsp *EnableSmsConfigResponse, err error)
+	// GetMailChannelSummary 按单位和渠道标识核验邮件渠道状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetMailChannelSummary(ctx context.Context, req *GetMailChannelSummaryRequest, opts ...http.CallOption) (rsp *GetMailChannelSummaryResponse, err error)
 	// GetMailConfig 查询邮件渠道
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	GetMailConfig(ctx context.Context, req *GetMailConfigRequest, opts ...http.CallOption) (rsp *GetMailConfigResponse, err error)
 	// GetMailRecord 查询邮件发送记录
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	GetMailRecord(ctx context.Context, req *NotifyPlatformServiceGetMailRecordRequest, opts ...http.CallOption) (rsp *NotifyPlatformServiceGetMailRecordResponse, err error)
+	// GetSmsChannelSummary 按单位和渠道标识核验短信渠道状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetSmsChannelSummary(ctx context.Context, req *GetSmsChannelSummaryRequest, opts ...http.CallOption) (rsp *GetSmsChannelSummaryResponse, err error)
 	// GetSmsConfig 查询短信渠道
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	GetSmsConfig(ctx context.Context, req *GetSmsConfigRequest, opts ...http.CallOption) (rsp *GetSmsConfigResponse, err error)
@@ -626,15 +782,27 @@ type NotifyPlatformServiceHTTPClient interface {
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(ctx context.Context, req *NotifyPlatformServiceHealthRequest, opts ...http.CallOption) (rsp *NotifyPlatformServiceHealthResponse, err error)
+	// ListMailChannelSummaries 查询本单位邮件渠道运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListMailChannelSummaries(ctx context.Context, req *ListMailChannelSummariesRequest, opts ...http.CallOption) (rsp *ListMailChannelSummariesResponse, err error)
 	// ListMailConfigs 筛选邮件渠道
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListMailConfigs(ctx context.Context, req *ListMailConfigsRequest, opts ...http.CallOption) (rsp *ListMailConfigsResponse, err error)
+	// ListMailDeliverySummaries 查询本单位邮件投递状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListMailDeliverySummaries(ctx context.Context, req *ListMailDeliverySummariesRequest, opts ...http.CallOption) (rsp *ListMailDeliverySummariesResponse, err error)
 	// ListMailRecords 筛选邮件发送记录
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListMailRecords(ctx context.Context, req *NotifyPlatformServiceListMailRecordsRequest, opts ...http.CallOption) (rsp *NotifyPlatformServiceListMailRecordsResponse, err error)
+	// ListSmsChannelSummaries 查询本单位短信渠道运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListSmsChannelSummaries(ctx context.Context, req *ListSmsChannelSummariesRequest, opts ...http.CallOption) (rsp *ListSmsChannelSummariesResponse, err error)
 	// ListSmsConfigs 筛选短信渠道
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListSmsConfigs(ctx context.Context, req *ListSmsConfigsRequest, opts ...http.CallOption) (rsp *ListSmsConfigsResponse, err error)
+	// ListSmsDeliverySummaries 查询本单位短信投递状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListSmsDeliverySummaries(ctx context.Context, req *ListSmsDeliverySummariesRequest, opts ...http.CallOption) (rsp *ListSmsDeliverySummariesResponse, err error)
 	// ListSmsRecords 筛选短信发送记录
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListSmsRecords(ctx context.Context, req *NotifyPlatformServiceListSmsRecordsRequest, opts ...http.CallOption) (rsp *NotifyPlatformServiceListSmsRecordsResponse, err error)
@@ -810,6 +978,24 @@ func (c *NotifyPlatformServiceHTTPClientImpl) EnableSmsConfig(ctx context.Contex
 	return &out, nil
 }
 
+// GetMailChannelSummary 按单位和渠道标识核验邮件渠道状态。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *NotifyPlatformServiceHTTPClientImpl) GetMailChannelSummary(ctx context.Context, in *GetMailChannelSummaryRequest, opts ...http.CallOption) (*GetMailChannelSummaryResponse, error) {
+	var out GetMailChannelSummaryResponse
+	pattern := "/api/platform/v1/base/notify/mailChannelSummaries/{id}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationNotifyPlatformServiceGetMailChannelSummary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetMailConfig 查询邮件渠道
 // 需登录并具备对应的 IAM 权限。须指定目标租户。
 func (c *NotifyPlatformServiceHTTPClientImpl) GetMailConfig(ctx context.Context, in *GetMailConfigRequest, opts ...http.CallOption) (*GetMailConfigResponse, error) {
@@ -837,6 +1023,24 @@ func (c *NotifyPlatformServiceHTTPClientImpl) GetMailRecord(ctx context.Context,
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationNotifyPlatformServiceGetMailRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetSmsChannelSummary 按单位和渠道标识核验短信渠道状态。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *NotifyPlatformServiceHTTPClientImpl) GetSmsChannelSummary(ctx context.Context, in *GetSmsChannelSummaryRequest, opts ...http.CallOption) (*GetSmsChannelSummaryResponse, error) {
+	var out GetSmsChannelSummaryResponse
+	pattern := "/api/platform/v1/base/notify/smsChannelSummaries/{id}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationNotifyPlatformServiceGetSmsChannelSummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -900,6 +1104,25 @@ func (c *NotifyPlatformServiceHTTPClientImpl) Health(ctx context.Context, in *No
 	return &out, nil
 }
 
+// ListMailChannelSummaries 查询本单位邮件渠道运维摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *NotifyPlatformServiceHTTPClientImpl) ListMailChannelSummaries(ctx context.Context, in *ListMailChannelSummariesRequest, opts ...http.CallOption) (*ListMailChannelSummariesResponse, error) {
+	var out ListMailChannelSummariesResponse
+	pattern := "/api/platform/v1/base/notify/mailChannelSummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationNotifyPlatformServiceListMailChannelSummaries),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListMailConfigs 筛选邮件渠道
 // 需登录并具备对应的 IAM 权限。须指定目标租户。
 func (c *NotifyPlatformServiceHTTPClientImpl) ListMailConfigs(ctx context.Context, in *ListMailConfigsRequest, opts ...http.CallOption) (*ListMailConfigsResponse, error) {
@@ -910,6 +1133,25 @@ func (c *NotifyPlatformServiceHTTPClientImpl) ListMailConfigs(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationNotifyPlatformServiceListMailConfigs),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMailDeliverySummaries 查询本单位邮件投递状态摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *NotifyPlatformServiceHTTPClientImpl) ListMailDeliverySummaries(ctx context.Context, in *ListMailDeliverySummariesRequest, opts ...http.CallOption) (*ListMailDeliverySummariesResponse, error) {
+	var out ListMailDeliverySummariesResponse
+	pattern := "/api/platform/v1/base/notify/mailDeliverySummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationNotifyPlatformServiceListMailDeliverySummaries),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -938,6 +1180,25 @@ func (c *NotifyPlatformServiceHTTPClientImpl) ListMailRecords(ctx context.Contex
 	return &out, nil
 }
 
+// ListSmsChannelSummaries 查询本单位短信渠道运维摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *NotifyPlatformServiceHTTPClientImpl) ListSmsChannelSummaries(ctx context.Context, in *ListSmsChannelSummariesRequest, opts ...http.CallOption) (*ListSmsChannelSummariesResponse, error) {
+	var out ListSmsChannelSummariesResponse
+	pattern := "/api/platform/v1/base/notify/smsChannelSummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationNotifyPlatformServiceListSmsChannelSummaries),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListSmsConfigs 筛选短信渠道
 // 需登录并具备对应的 IAM 权限。须指定目标租户。
 func (c *NotifyPlatformServiceHTTPClientImpl) ListSmsConfigs(ctx context.Context, in *ListSmsConfigsRequest, opts ...http.CallOption) (*ListSmsConfigsResponse, error) {
@@ -948,6 +1209,25 @@ func (c *NotifyPlatformServiceHTTPClientImpl) ListSmsConfigs(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationNotifyPlatformServiceListSmsConfigs),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListSmsDeliverySummaries 查询本单位短信投递状态摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *NotifyPlatformServiceHTTPClientImpl) ListSmsDeliverySummaries(ctx context.Context, in *ListSmsDeliverySummariesRequest, opts ...http.CallOption) (*ListSmsDeliverySummariesResponse, error) {
+	var out ListSmsDeliverySummariesResponse
+	pattern := "/api/platform/v1/base/notify/smsDeliverySummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationNotifyPlatformServiceListSmsDeliverySummaries),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

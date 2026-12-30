@@ -85,6 +85,7 @@ const OperationIamTenantServiceFindUniqueGroupMember = "/base.iam.v1.IamTenantSe
 const OperationIamTenantServiceFindUniquePrivateRole = "/base.iam.v1.IamTenantService/FindUniquePrivateRole"
 const OperationIamTenantServiceFindUniqueStaff = "/base.iam.v1.IamTenantService/FindUniqueStaff"
 const OperationIamTenantServiceForgetDevice = "/base.iam.v1.IamTenantService/ForgetDevice"
+const OperationIamTenantServiceGetAuthConfig = "/base.iam.v1.IamTenantService/GetAuthConfig"
 const OperationIamTenantServiceGetCrossTenantDepartment = "/base.iam.v1.IamTenantService/GetCrossTenantDepartment"
 const OperationIamTenantServiceGetCrossTenantStaff = "/base.iam.v1.IamTenantService/GetCrossTenantStaff"
 const OperationIamTenantServiceGetDepartment = "/base.iam.v1.IamTenantService/GetDepartment"
@@ -94,8 +95,10 @@ const OperationIamTenantServiceGetGroup = "/base.iam.v1.IamTenantService/GetGrou
 const OperationIamTenantServiceGetGroupCollectionCache = "/base.iam.v1.IamTenantService/GetGroupCollectionCache"
 const OperationIamTenantServiceGetGroupMember = "/base.iam.v1.IamTenantService/GetGroupMember"
 const OperationIamTenantServiceGetGroupMemberCollectionCache = "/base.iam.v1.IamTenantService/GetGroupMemberCollectionCache"
+const OperationIamTenantServiceGetLoginSettings = "/base.iam.v1.IamTenantService/GetLoginSettings"
 const OperationIamTenantServiceGetMergedRoleTree = "/base.iam.v1.IamTenantService/GetMergedRoleTree"
 const OperationIamTenantServiceGetMyMenu = "/base.iam.v1.IamTenantService/GetMyMenu"
+const OperationIamTenantServiceGetMyOperations = "/base.iam.v1.IamTenantService/GetMyOperations"
 const OperationIamTenantServiceGetMyStaffInfo = "/base.iam.v1.IamTenantService/GetMyStaffInfo"
 const OperationIamTenantServiceGetPrivateRole = "/base.iam.v1.IamTenantService/GetPrivateRole"
 const OperationIamTenantServiceGetPrivateRoleOperations = "/base.iam.v1.IamTenantService/GetPrivateRoleOperations"
@@ -135,7 +138,9 @@ const OperationIamTenantServiceListStaffMembers = "/base.iam.v1.IamTenantService
 const OperationIamTenantServiceListStaffRecords = "/base.iam.v1.IamTenantService/ListStaffRecords"
 const OperationIamTenantServiceListThirdOAuthProviders = "/base.iam.v1.IamTenantService/ListThirdOAuthProviders"
 const OperationIamTenantServiceLogin = "/base.iam.v1.IamTenantService/Login"
+const OperationIamTenantServiceLoginByMail = "/base.iam.v1.IamTenantService/LoginByMail"
 const OperationIamTenantServiceLoginByPasskey = "/base.iam.v1.IamTenantService/LoginByPasskey"
+const OperationIamTenantServiceLoginByPhone = "/base.iam.v1.IamTenantService/LoginByPhone"
 const OperationIamTenantServiceLoginByThirdOAuthCode = "/base.iam.v1.IamTenantService/LoginByThirdOAuthCode"
 const OperationIamTenantServiceLoginByUser = "/base.iam.v1.IamTenantService/LoginByUser"
 const OperationIamTenantServiceLogout = "/base.iam.v1.IamTenantService/Logout"
@@ -167,9 +172,12 @@ const OperationIamTenantServiceRestoreGroup = "/base.iam.v1.IamTenantService/Res
 const OperationIamTenantServiceRestoreStaff = "/base.iam.v1.IamTenantService/RestoreStaff"
 const OperationIamTenantServiceRevokePrivateRolePolicies = "/base.iam.v1.IamTenantService/RevokePrivateRolePolicies"
 const OperationIamTenantServiceSaveMyPreference = "/base.iam.v1.IamTenantService/SaveMyPreference"
+const OperationIamTenantServiceSendMailCaptcha = "/base.iam.v1.IamTenantService/SendMailCaptcha"
+const OperationIamTenantServiceSendPhoneCaptcha = "/base.iam.v1.IamTenantService/SendPhoneCaptcha"
 const OperationIamTenantServiceUpdateDepartment = "/base.iam.v1.IamTenantService/UpdateDepartment"
 const OperationIamTenantServiceUpdateGroup = "/base.iam.v1.IamTenantService/UpdateGroup"
 const OperationIamTenantServiceUpdateGroupMember = "/base.iam.v1.IamTenantService/UpdateGroupMember"
+const OperationIamTenantServiceUpdateLoginSettings = "/base.iam.v1.IamTenantService/UpdateLoginSettings"
 const OperationIamTenantServiceUpdatePrivateRole = "/base.iam.v1.IamTenantService/UpdatePrivateRole"
 const OperationIamTenantServiceUpdateStaff = "/base.iam.v1.IamTenantService/UpdateStaff"
 const OperationIamTenantServiceUpdateThirdAuthProviderSettings = "/base.iam.v1.IamTenantService/UpdateThirdAuthProviderSettings"
@@ -377,6 +385,9 @@ type IamTenantServiceHTTPServer interface {
 	// ForgetDevice 移除本人已登记的设备
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ForgetDevice(context.Context, *IamTenantServiceForgetDeviceRequest) (*IamTenantServiceForgetDeviceResponse, error)
+	// GetAuthConfig 读取当前员工入口开放的登录方式。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	GetAuthConfig(context.Context, *IamTenantServiceGetAuthConfigRequest) (*IamTenantServiceGetAuthConfigResponse, error)
 	// GetCrossTenantDepartment 获取部门详情(跨租户)
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetCrossTenantDepartment(context.Context, *IamTenantServiceGetCrossTenantDepartmentRequest) (*IamTenantServiceGetCrossTenantDepartmentResponse, error)
@@ -404,12 +415,18 @@ type IamTenantServiceHTTPServer interface {
 	// GetGroupMemberCollectionCache 获取员工组成员关系所有缓存
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetGroupMemberCollectionCache(context.Context, *IamTenantServiceGetGroupMemberCollectionCacheRequest) (*IamTenantServiceGetGroupMemberCollectionCacheResponse, error)
+	// GetLoginSettings 读取本目录当前单位的员工登录策略。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetLoginSettings(context.Context, *IamTenantServiceGetLoginSettingsRequest) (*IamTenantServiceGetLoginSettingsResponse, error)
 	// GetMergedRoleTree 获取融合的角色树
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetMergedRoleTree(context.Context, *IamTenantServiceGetMergedRoleTreeRequest) (*IamTenantServiceGetMergedRoleTreeResponse, error)
 	// GetMyMenu 获取我的菜单
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyMenu(context.Context, *IamTenantServiceGetMyMenuRequest) (*IamTenantServiceGetMyMenuResponse, error)
+	// GetMyOperations 仅按当前员工会话和所属单位返回本人的有效操作项。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyOperations(context.Context, *IamTenantServiceGetMyOperationsRequest) (*IamTenantServiceGetMyOperationsResponse, error)
 	// GetMyStaffInfo 获取员工信息
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyStaffInfo(context.Context, *IamTenantServiceGetMyStaffInfoRequest) (*IamTenantServiceGetMyStaffInfoResponse, error)
@@ -527,9 +544,15 @@ type IamTenantServiceHTTPServer interface {
 	// Login 员工账号登录
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	Login(context.Context, *IamTenantServiceLoginRequest) (*IamTenantServiceLoginResponse, error)
+	// LoginByMail 核验邮件验证码并登录员工目录。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	LoginByMail(context.Context, *IamTenantServiceLoginByMailRequest) (*IamTenantServiceLoginByMailResponse, error)
 	// LoginByPasskey 校验通行密钥并完成员工登录
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	LoginByPasskey(context.Context, *IamTenantServiceLoginByPasskeyRequest) (*IamTenantServiceLoginByPasskeyResponse, error)
+	// LoginByPhone 核验短信验证码并登录员工目录。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	LoginByPhone(context.Context, *IamTenantServiceLoginByPhoneRequest) (*IamTenantServiceLoginByPhoneResponse, error)
 	// LoginByThirdOAuthCode 第三方 OAuth 授权码登录员工
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	LoginByThirdOAuthCode(context.Context, *IamTenantServiceLoginByThirdOAuthCodeRequest) (*IamTenantServiceLoginByThirdOAuthCodeResponse, error)
@@ -623,6 +646,12 @@ type IamTenantServiceHTTPServer interface {
 	// SaveMyPreference 按已知修订整体保存本人的单个偏好对象。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyPreference(context.Context, *IamTenantServiceSaveMyPreferenceRequest) (*IamTenantServiceSaveMyPreferenceResponse, error)
+	// SendMailCaptcha 发送员工邮件登录验证码。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	SendMailCaptcha(context.Context, *IamTenantServiceSendMailCaptchaRequest) (*IamTenantServiceSendMailCaptchaResponse, error)
+	// SendPhoneCaptcha 发送员工短信登录验证码。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	SendPhoneCaptcha(context.Context, *IamTenantServiceSendPhoneCaptchaRequest) (*IamTenantServiceSendPhoneCaptchaResponse, error)
 	// UpdateDepartment 更新部门
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateDepartment(context.Context, *IamTenantServiceUpdateDepartmentRequest) (*IamTenantServiceUpdateDepartmentResponse, error)
@@ -632,6 +661,9 @@ type IamTenantServiceHTTPServer interface {
 	// UpdateGroupMember 更新员工组成员关系
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateGroupMember(context.Context, *IamTenantServiceUpdateGroupMemberRequest) (*IamTenantServiceUpdateGroupMemberResponse, error)
+	// UpdateLoginSettings 按已知修订整体更新当前单位的员工登录策略。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	UpdateLoginSettings(context.Context, *IamTenantServiceUpdateLoginSettingsRequest) (*IamTenantServiceUpdateLoginSettingsResponse, error)
 	// UpdatePrivateRole 更新私有角色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdatePrivateRole(context.Context, *IamTenantServiceUpdatePrivateRoleRequest) (*IamTenantServiceUpdatePrivateRoleResponse, error)
@@ -750,6 +782,13 @@ func RegisterIamTenantServiceHTTPServer(s *http.Server, srv IamTenantServiceHTTP
 	r.Handle("POST", "/api/tenant/v1/base/iam/me/staffBindings:resolve", _IamTenantService_ResolveMyStaffBindings0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/me/staff:provision", _IamTenantService_ProvisionMyStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/sessions:loginByUser", _IamTenantService_LoginByUser0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/base/iam/auth/config", _IamTenantService_GetAuthConfig0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/base/iam/loginSettings", _IamTenantService_GetLoginSettings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/loginSettings:save", _IamTenantService_UpdateLoginSettings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/phoneCaptchas:send", _IamTenantService_SendPhoneCaptcha0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/mailCaptchas:send", _IamTenantService_SendMailCaptcha0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/sessions:loginByPhone", _IamTenantService_LoginByPhone0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/iam/sessions:loginByMail", _IamTenantService_LoginByMail0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/imageCaptchas", _IamTenantService_CreateImageCaptcha0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/sessions:login", _IamTenantService_Login0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/sessions:refresh", _IamTenantService_RefreshSession0_HTTP_Handler(srv))
@@ -774,6 +813,7 @@ func RegisterIamTenantServiceHTTPServer(s *http.Server, srv IamTenantServiceHTTP
 	r.Handle("GET", "/api/tenant/v1/base/iam/timestamp", _IamTenantService_GetTimestamp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/ids", _IamTenantService_CreateID0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/iam/me/menu", _IamTenantService_GetMyMenu0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/base/iam/me/operations", _IamTenantService_GetMyOperations0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/iam/staffPermissions:check", _IamTenantService_CheckStaffPermission0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/iam/staffRoles", _IamTenantService_GetStaffRoles0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/iam/staffPolicies", _IamTenantService_GetStaffPolicies0_HTTP_Handler(srv))
@@ -2790,6 +2830,139 @@ func _IamTenantService_LoginByUser0_HTTP_Handler(srv IamTenantServiceHTTPServer)
 	}
 }
 
+func _IamTenantService_GetAuthConfig0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceGetAuthConfigRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceGetAuthConfig)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAuthConfig(ctx, req.(*IamTenantServiceGetAuthConfigRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceGetAuthConfigResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_GetLoginSettings0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceGetLoginSettingsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceGetLoginSettings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetLoginSettings(ctx, req.(*IamTenantServiceGetLoginSettingsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceGetLoginSettingsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_UpdateLoginSettings0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceUpdateLoginSettingsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceUpdateLoginSettings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UpdateLoginSettings(ctx, req.(*IamTenantServiceUpdateLoginSettingsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceUpdateLoginSettingsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_SendPhoneCaptcha0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceSendPhoneCaptchaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceSendPhoneCaptcha)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SendPhoneCaptcha(ctx, req.(*IamTenantServiceSendPhoneCaptchaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceSendPhoneCaptchaResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_SendMailCaptcha0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceSendMailCaptchaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceSendMailCaptcha)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SendMailCaptcha(ctx, req.(*IamTenantServiceSendMailCaptchaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceSendMailCaptchaResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_LoginByPhone0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceLoginByPhoneRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceLoginByPhone)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.LoginByPhone(ctx, req.(*IamTenantServiceLoginByPhoneRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceLoginByPhoneResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_LoginByMail0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceLoginByMailRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceLoginByMail)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.LoginByMail(ctx, req.(*IamTenantServiceLoginByMailRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceLoginByMailResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _IamTenantService_CreateImageCaptcha0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in IamTenantServiceCreateImageCaptchaRequest
@@ -3242,6 +3415,25 @@ func _IamTenantService_GetMyMenu0_HTTP_Handler(srv IamTenantServiceHTTPServer) f
 			return err
 		}
 		reply := out.(*IamTenantServiceGetMyMenuResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _IamTenantService_GetMyOperations0_HTTP_Handler(srv IamTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in IamTenantServiceGetMyOperationsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationIamTenantServiceGetMyOperations)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyOperations(ctx, req.(*IamTenantServiceGetMyOperationsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*IamTenantServiceGetMyOperationsResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -4037,6 +4229,9 @@ type IamTenantServiceHTTPClient interface {
 	// ForgetDevice 移除本人已登记的设备
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ForgetDevice(ctx context.Context, req *IamTenantServiceForgetDeviceRequest, opts ...http.CallOption) (rsp *IamTenantServiceForgetDeviceResponse, err error)
+	// GetAuthConfig 读取当前员工入口开放的登录方式。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	GetAuthConfig(ctx context.Context, req *IamTenantServiceGetAuthConfigRequest, opts ...http.CallOption) (rsp *IamTenantServiceGetAuthConfigResponse, err error)
 	// GetCrossTenantDepartment 获取部门详情(跨租户)
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetCrossTenantDepartment(ctx context.Context, req *IamTenantServiceGetCrossTenantDepartmentRequest, opts ...http.CallOption) (rsp *IamTenantServiceGetCrossTenantDepartmentResponse, err error)
@@ -4064,12 +4259,18 @@ type IamTenantServiceHTTPClient interface {
 	// GetGroupMemberCollectionCache 获取员工组成员关系所有缓存
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetGroupMemberCollectionCache(ctx context.Context, req *IamTenantServiceGetGroupMemberCollectionCacheRequest, opts ...http.CallOption) (rsp *IamTenantServiceGetGroupMemberCollectionCacheResponse, err error)
+	// GetLoginSettings 读取本目录当前单位的员工登录策略。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetLoginSettings(ctx context.Context, req *IamTenantServiceGetLoginSettingsRequest, opts ...http.CallOption) (rsp *IamTenantServiceGetLoginSettingsResponse, err error)
 	// GetMergedRoleTree 获取融合的角色树
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetMergedRoleTree(ctx context.Context, req *IamTenantServiceGetMergedRoleTreeRequest, opts ...http.CallOption) (rsp *IamTenantServiceGetMergedRoleTreeResponse, err error)
 	// GetMyMenu 获取我的菜单
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyMenu(ctx context.Context, req *IamTenantServiceGetMyMenuRequest, opts ...http.CallOption) (rsp *IamTenantServiceGetMyMenuResponse, err error)
+	// GetMyOperations 仅按当前员工会话和所属单位返回本人的有效操作项。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyOperations(ctx context.Context, req *IamTenantServiceGetMyOperationsRequest, opts ...http.CallOption) (rsp *IamTenantServiceGetMyOperationsResponse, err error)
 	// GetMyStaffInfo 获取员工信息
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyStaffInfo(ctx context.Context, req *IamTenantServiceGetMyStaffInfoRequest, opts ...http.CallOption) (rsp *IamTenantServiceGetMyStaffInfoResponse, err error)
@@ -4187,9 +4388,15 @@ type IamTenantServiceHTTPClient interface {
 	// Login 员工账号登录
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	Login(ctx context.Context, req *IamTenantServiceLoginRequest, opts ...http.CallOption) (rsp *IamTenantServiceLoginResponse, err error)
+	// LoginByMail 核验邮件验证码并登录员工目录。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	LoginByMail(ctx context.Context, req *IamTenantServiceLoginByMailRequest, opts ...http.CallOption) (rsp *IamTenantServiceLoginByMailResponse, err error)
 	// LoginByPasskey 校验通行密钥并完成员工登录
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	LoginByPasskey(ctx context.Context, req *IamTenantServiceLoginByPasskeyRequest, opts ...http.CallOption) (rsp *IamTenantServiceLoginByPasskeyResponse, err error)
+	// LoginByPhone 核验短信验证码并登录员工目录。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	LoginByPhone(ctx context.Context, req *IamTenantServiceLoginByPhoneRequest, opts ...http.CallOption) (rsp *IamTenantServiceLoginByPhoneResponse, err error)
 	// LoginByThirdOAuthCode 第三方 OAuth 授权码登录员工
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	LoginByThirdOAuthCode(ctx context.Context, req *IamTenantServiceLoginByThirdOAuthCodeRequest, opts ...http.CallOption) (rsp *IamTenantServiceLoginByThirdOAuthCodeResponse, err error)
@@ -4283,6 +4490,12 @@ type IamTenantServiceHTTPClient interface {
 	// SaveMyPreference 按已知修订整体保存本人的单个偏好对象。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyPreference(ctx context.Context, req *IamTenantServiceSaveMyPreferenceRequest, opts ...http.CallOption) (rsp *IamTenantServiceSaveMyPreferenceResponse, err error)
+	// SendMailCaptcha 发送员工邮件登录验证码。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	SendMailCaptcha(ctx context.Context, req *IamTenantServiceSendMailCaptchaRequest, opts ...http.CallOption) (rsp *IamTenantServiceSendMailCaptchaResponse, err error)
+	// SendPhoneCaptcha 发送员工短信登录验证码。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	SendPhoneCaptcha(ctx context.Context, req *IamTenantServiceSendPhoneCaptchaRequest, opts ...http.CallOption) (rsp *IamTenantServiceSendPhoneCaptchaResponse, err error)
 	// UpdateDepartment 更新部门
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateDepartment(ctx context.Context, req *IamTenantServiceUpdateDepartmentRequest, opts ...http.CallOption) (rsp *IamTenantServiceUpdateDepartmentResponse, err error)
@@ -4292,6 +4505,9 @@ type IamTenantServiceHTTPClient interface {
 	// UpdateGroupMember 更新员工组成员关系
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateGroupMember(ctx context.Context, req *IamTenantServiceUpdateGroupMemberRequest, opts ...http.CallOption) (rsp *IamTenantServiceUpdateGroupMemberResponse, err error)
+	// UpdateLoginSettings 按已知修订整体更新当前单位的员工登录策略。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	UpdateLoginSettings(ctx context.Context, req *IamTenantServiceUpdateLoginSettingsRequest, opts ...http.CallOption) (rsp *IamTenantServiceUpdateLoginSettingsResponse, err error)
 	// UpdatePrivateRole 更新私有角色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdatePrivateRole(ctx context.Context, req *IamTenantServiceUpdatePrivateRoleRequest, opts ...http.CallOption) (rsp *IamTenantServiceUpdatePrivateRoleResponse, err error)
@@ -5578,6 +5794,24 @@ func (c *IamTenantServiceHTTPClientImpl) ForgetDevice(ctx context.Context, in *I
 	return &out, nil
 }
 
+// GetAuthConfig 读取当前员工入口开放的登录方式。
+// [自定义] 免登录，无需 IAM 权限或租户 ID。
+func (c *IamTenantServiceHTTPClientImpl) GetAuthConfig(ctx context.Context, in *IamTenantServiceGetAuthConfigRequest, opts ...http.CallOption) (*IamTenantServiceGetAuthConfigResponse, error) {
+	var out IamTenantServiceGetAuthConfigResponse
+	pattern := "/api/tenant/v1/base/iam/auth/config"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationIamTenantServiceGetAuthConfig),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetCrossTenantDepartment 获取部门详情(跨租户)
 // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *IamTenantServiceHTTPClientImpl) GetCrossTenantDepartment(ctx context.Context, in *IamTenantServiceGetCrossTenantDepartmentRequest, opts ...http.CallOption) (*IamTenantServiceGetCrossTenantDepartmentResponse, error) {
@@ -5740,6 +5974,24 @@ func (c *IamTenantServiceHTTPClientImpl) GetGroupMemberCollectionCache(ctx conte
 	return &out, nil
 }
 
+// GetLoginSettings 读取本目录当前单位的员工登录策略。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *IamTenantServiceHTTPClientImpl) GetLoginSettings(ctx context.Context, in *IamTenantServiceGetLoginSettingsRequest, opts ...http.CallOption) (*IamTenantServiceGetLoginSettingsResponse, error) {
+	var out IamTenantServiceGetLoginSettingsResponse
+	pattern := "/api/tenant/v1/base/iam/loginSettings"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationIamTenantServiceGetLoginSettings),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetMergedRoleTree 获取融合的角色树
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *IamTenantServiceHTTPClientImpl) GetMergedRoleTree(ctx context.Context, in *IamTenantServiceGetMergedRoleTreeRequest, opts ...http.CallOption) (*IamTenantServiceGetMergedRoleTreeResponse, error) {
@@ -5767,6 +6019,24 @@ func (c *IamTenantServiceHTTPClientImpl) GetMyMenu(ctx context.Context, in *IamT
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationIamTenantServiceGetMyMenu),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMyOperations 仅按当前员工会话和所属单位返回本人的有效操作项。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *IamTenantServiceHTTPClientImpl) GetMyOperations(ctx context.Context, in *IamTenantServiceGetMyOperationsRequest, opts ...http.CallOption) (*IamTenantServiceGetMyOperationsResponse, error) {
+	var out IamTenantServiceGetMyOperationsResponse
+	pattern := "/api/tenant/v1/base/iam/me/operations"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationIamTenantServiceGetMyOperations),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -6498,6 +6768,25 @@ func (c *IamTenantServiceHTTPClientImpl) Login(ctx context.Context, in *IamTenan
 	return &out, nil
 }
 
+// LoginByMail 核验邮件验证码并登录员工目录。
+// [自定义] 免登录，无需 IAM 权限或租户 ID。
+func (c *IamTenantServiceHTTPClientImpl) LoginByMail(ctx context.Context, in *IamTenantServiceLoginByMailRequest, opts ...http.CallOption) (*IamTenantServiceLoginByMailResponse, error) {
+	var out IamTenantServiceLoginByMailResponse
+	pattern := "/api/tenant/v1/base/iam/sessions:loginByMail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceLoginByMail),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // LoginByPasskey 校验通行密钥并完成员工登录
 // [自定义] 免登录，无需 IAM 权限或租户 ID。
 func (c *IamTenantServiceHTTPClientImpl) LoginByPasskey(ctx context.Context, in *IamTenantServiceLoginByPasskeyRequest, opts ...http.CallOption) (*IamTenantServiceLoginByPasskeyResponse, error) {
@@ -6508,6 +6797,25 @@ func (c *IamTenantServiceHTTPClientImpl) LoginByPasskey(ctx context.Context, in 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationIamTenantServiceLoginByPasskey),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// LoginByPhone 核验短信验证码并登录员工目录。
+// [自定义] 免登录，无需 IAM 权限或租户 ID。
+func (c *IamTenantServiceHTTPClientImpl) LoginByPhone(ctx context.Context, in *IamTenantServiceLoginByPhoneRequest, opts ...http.CallOption) (*IamTenantServiceLoginByPhoneResponse, error) {
+	var out IamTenantServiceLoginByPhoneResponse
+	pattern := "/api/tenant/v1/base/iam/sessions:loginByPhone"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceLoginByPhone),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7106,6 +7414,44 @@ func (c *IamTenantServiceHTTPClientImpl) SaveMyPreference(ctx context.Context, i
 	return &out, nil
 }
 
+// SendMailCaptcha 发送员工邮件登录验证码。
+// [自定义] 免登录，无需 IAM 权限或租户 ID。
+func (c *IamTenantServiceHTTPClientImpl) SendMailCaptcha(ctx context.Context, in *IamTenantServiceSendMailCaptchaRequest, opts ...http.CallOption) (*IamTenantServiceSendMailCaptchaResponse, error) {
+	var out IamTenantServiceSendMailCaptchaResponse
+	pattern := "/api/tenant/v1/base/iam/mailCaptchas:send"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceSendMailCaptcha),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SendPhoneCaptcha 发送员工短信登录验证码。
+// [自定义] 免登录，无需 IAM 权限或租户 ID。
+func (c *IamTenantServiceHTTPClientImpl) SendPhoneCaptcha(ctx context.Context, in *IamTenantServiceSendPhoneCaptchaRequest, opts ...http.CallOption) (*IamTenantServiceSendPhoneCaptchaResponse, error) {
+	var out IamTenantServiceSendPhoneCaptchaResponse
+	pattern := "/api/tenant/v1/base/iam/phoneCaptchas:send"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceSendPhoneCaptcha),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // UpdateDepartment 更新部门
 // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *IamTenantServiceHTTPClientImpl) UpdateDepartment(ctx context.Context, in *IamTenantServiceUpdateDepartmentRequest, opts ...http.CallOption) (*IamTenantServiceUpdateDepartmentResponse, error) {
@@ -7157,6 +7503,25 @@ func (c *IamTenantServiceHTTPClientImpl) UpdateGroupMember(ctx context.Context, 
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "PATCH", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateLoginSettings 按已知修订整体更新当前单位的员工登录策略。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *IamTenantServiceHTTPClientImpl) UpdateLoginSettings(ctx context.Context, in *IamTenantServiceUpdateLoginSettingsRequest, opts ...http.CallOption) (*IamTenantServiceUpdateLoginSettingsResponse, error) {
+	var out IamTenantServiceUpdateLoginSettingsResponse
+	pattern := "/api/tenant/v1/base/iam/loginSettings:save"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationIamTenantServiceUpdateLoginSettings),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

@@ -83,6 +83,8 @@ const (
 	UserPlatformService_QueryWechatRows_FullMethodName                  = "/base.user.v1.UserPlatformService/QueryWechatRows"
 	UserPlatformService_CountWechats_FullMethodName                     = "/base.user.v1.UserPlatformService/CountWechats"
 	UserPlatformService_ListWechats_FullMethodName                      = "/base.user.v1.UserPlatformService/ListWechats"
+	UserPlatformService_ListUserSummaries_FullMethodName                = "/base.user.v1.UserPlatformService/ListUserSummaries"
+	UserPlatformService_ListAppSummaries_FullMethodName                 = "/base.user.v1.UserPlatformService/ListAppSummaries"
 	UserPlatformService_CreateUploadCredential_FullMethodName           = "/base.user.v1.UserPlatformService/CreateUploadCredential"
 	UserPlatformService_GetAuth_FullMethodName                          = "/base.user.v1.UserPlatformService/GetAuth"
 	UserPlatformService_UpdateAuth_FullMethodName                       = "/base.user.v1.UserPlatformService/UpdateAuth"
@@ -291,6 +293,12 @@ type UserPlatformServiceClient interface {
 	// 获取微信列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListWechats(ctx context.Context, in *UserPlatformServiceListWechatsRequest, opts ...grpc.CallOption) (*UserPlatformServiceListWechatsResponse, error)
+	// 读取通行证账号的核验及启停摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListUserSummaries(ctx context.Context, in *UserPlatformServiceListUserSummariesRequest, opts ...grpc.CallOption) (*UserPlatformServiceListUserSummariesResponse, error)
+	// 读取非小程序的全局应用摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListAppSummaries(ctx context.Context, in *UserPlatformServiceListAppSummariesRequest, opts ...grpc.CallOption) (*UserPlatformServiceListAppSummariesResponse, error)
 	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CreateUploadCredential(ctx context.Context, in *UserPlatformServiceCreateUploadCredentialRequest, opts ...grpc.CallOption) (*UserPlatformServiceCreateUploadCredentialResponse, error)
@@ -963,6 +971,26 @@ func (c *userPlatformServiceClient) ListWechats(ctx context.Context, in *UserPla
 	return out, nil
 }
 
+func (c *userPlatformServiceClient) ListUserSummaries(ctx context.Context, in *UserPlatformServiceListUserSummariesRequest, opts ...grpc.CallOption) (*UserPlatformServiceListUserSummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserPlatformServiceListUserSummariesResponse)
+	err := c.cc.Invoke(ctx, UserPlatformService_ListUserSummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userPlatformServiceClient) ListAppSummaries(ctx context.Context, in *UserPlatformServiceListAppSummariesRequest, opts ...grpc.CallOption) (*UserPlatformServiceListAppSummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserPlatformServiceListAppSummariesResponse)
+	err := c.cc.Invoke(ctx, UserPlatformService_ListAppSummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *userPlatformServiceClient) CreateUploadCredential(ctx context.Context, in *UserPlatformServiceCreateUploadCredentialRequest, opts ...grpc.CallOption) (*UserPlatformServiceCreateUploadCredentialResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserPlatformServiceCreateUploadCredentialResponse)
@@ -1295,6 +1323,12 @@ type UserPlatformServiceServer interface {
 	// 获取微信列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListWechats(context.Context, *UserPlatformServiceListWechatsRequest) (*UserPlatformServiceListWechatsResponse, error)
+	// 读取通行证账号的核验及启停摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListUserSummaries(context.Context, *UserPlatformServiceListUserSummariesRequest) (*UserPlatformServiceListUserSummariesResponse, error)
+	// 读取非小程序的全局应用摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListAppSummaries(context.Context, *UserPlatformServiceListAppSummariesRequest) (*UserPlatformServiceListAppSummariesResponse, error)
 	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CreateUploadCredential(context.Context, *UserPlatformServiceCreateUploadCredentialRequest) (*UserPlatformServiceCreateUploadCredentialResponse, error)
@@ -1532,6 +1566,12 @@ func (UnimplementedUserPlatformServiceServer) CountWechats(context.Context, *Use
 }
 func (UnimplementedUserPlatformServiceServer) ListWechats(context.Context, *UserPlatformServiceListWechatsRequest) (*UserPlatformServiceListWechatsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListWechats not implemented")
+}
+func (UnimplementedUserPlatformServiceServer) ListUserSummaries(context.Context, *UserPlatformServiceListUserSummariesRequest) (*UserPlatformServiceListUserSummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListUserSummaries not implemented")
+}
+func (UnimplementedUserPlatformServiceServer) ListAppSummaries(context.Context, *UserPlatformServiceListAppSummariesRequest) (*UserPlatformServiceListAppSummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAppSummaries not implemented")
 }
 func (UnimplementedUserPlatformServiceServer) CreateUploadCredential(context.Context, *UserPlatformServiceCreateUploadCredentialRequest) (*UserPlatformServiceCreateUploadCredentialResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateUploadCredential not implemented")
@@ -2712,6 +2752,42 @@ func _UserPlatformService_ListWechats_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserPlatformService_ListUserSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserPlatformServiceListUserSummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserPlatformServiceServer).ListUserSummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserPlatformService_ListUserSummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserPlatformServiceServer).ListUserSummaries(ctx, req.(*UserPlatformServiceListUserSummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserPlatformService_ListAppSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserPlatformServiceListAppSummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserPlatformServiceServer).ListAppSummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserPlatformService_ListAppSummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserPlatformServiceServer).ListAppSummaries(ctx, req.(*UserPlatformServiceListAppSummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _UserPlatformService_CreateUploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UserPlatformServiceCreateUploadCredentialRequest)
 	if err := dec(in); err != nil {
@@ -3218,6 +3294,14 @@ var UserPlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListWechats",
 			Handler:    _UserPlatformService_ListWechats_Handler,
+		},
+		{
+			MethodName: "ListUserSummaries",
+			Handler:    _UserPlatformService_ListUserSummaries_Handler,
+		},
+		{
+			MethodName: "ListAppSummaries",
+			Handler:    _UserPlatformService_ListAppSummaries_Handler,
 		},
 		{
 			MethodName: "CreateUploadCredential",

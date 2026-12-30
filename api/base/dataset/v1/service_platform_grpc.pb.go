@@ -21,87 +21,89 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	DatasetPlatformService_Health_FullMethodName                          = "/base.dataset.v1.DatasetPlatformService/Health"
-	DatasetPlatformService_CreateDataObject_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/CreateDataObject"
-	DatasetPlatformService_GetDataObject_FullMethodName                   = "/base.dataset.v1.DatasetPlatformService/GetDataObject"
-	DatasetPlatformService_BatchGetDataObjects_FullMethodName             = "/base.dataset.v1.DatasetPlatformService/BatchGetDataObjects"
-	DatasetPlatformService_FindUniqueDataObject_FullMethodName            = "/base.dataset.v1.DatasetPlatformService/FindUniqueDataObject"
-	DatasetPlatformService_QueryDataObjectRows_FullMethodName             = "/base.dataset.v1.DatasetPlatformService/QueryDataObjectRows"
-	DatasetPlatformService_CountDataObjects_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/CountDataObjects"
-	DatasetPlatformService_ListDataObjects_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/ListDataObjects"
-	DatasetPlatformService_EnableDataObjects_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/EnableDataObjects"
-	DatasetPlatformService_DisableDataObjects_FullMethodName              = "/base.dataset.v1.DatasetPlatformService/DisableDataObjects"
-	DatasetPlatformService_CreateDataObjectDraft_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/CreateDataObjectDraft"
-	DatasetPlatformService_ReviseDataObjectDraft_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/ReviseDataObjectDraft"
-	DatasetPlatformService_PublishDataObjectDraft_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/PublishDataObjectDraft"
-	DatasetPlatformService_DiscardDataObjectDraft_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/DiscardDataObjectDraft"
-	DatasetPlatformService_DeprecateDataObjectVersion_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/DeprecateDataObjectVersion"
-	DatasetPlatformService_ActivateDataObjectVersion_FullMethodName       = "/base.dataset.v1.DatasetPlatformService/ActivateDataObjectVersion"
-	DatasetPlatformService_UpdateDataObjectVersionMetadata_FullMethodName = "/base.dataset.v1.DatasetPlatformService/UpdateDataObjectVersionMetadata"
-	DatasetPlatformService_GetDataObjectVersion_FullMethodName            = "/base.dataset.v1.DatasetPlatformService/GetDataObjectVersion"
-	DatasetPlatformService_BatchGetDataObjectVersions_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/BatchGetDataObjectVersions"
-	DatasetPlatformService_FindUniqueDataObjectVersion_FullMethodName     = "/base.dataset.v1.DatasetPlatformService/FindUniqueDataObjectVersion"
-	DatasetPlatformService_QueryDataObjectVersionRows_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/QueryDataObjectVersionRows"
-	DatasetPlatformService_CountDataObjectVersions_FullMethodName         = "/base.dataset.v1.DatasetPlatformService/CountDataObjectVersions"
-	DatasetPlatformService_ListDataObjectVersions_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/ListDataObjectVersions"
-	DatasetPlatformService_CreateDataSchema_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/CreateDataSchema"
-	DatasetPlatformService_GetDataSchema_FullMethodName                   = "/base.dataset.v1.DatasetPlatformService/GetDataSchema"
-	DatasetPlatformService_BatchGetDataSchemas_FullMethodName             = "/base.dataset.v1.DatasetPlatformService/BatchGetDataSchemas"
-	DatasetPlatformService_FindUniqueDataSchema_FullMethodName            = "/base.dataset.v1.DatasetPlatformService/FindUniqueDataSchema"
-	DatasetPlatformService_QueryDataSchemaRows_FullMethodName             = "/base.dataset.v1.DatasetPlatformService/QueryDataSchemaRows"
-	DatasetPlatformService_CountDataSchemas_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/CountDataSchemas"
-	DatasetPlatformService_ListDataSchemas_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/ListDataSchemas"
-	DatasetPlatformService_EnableDataSchemas_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/EnableDataSchemas"
-	DatasetPlatformService_DisableDataSchemas_FullMethodName              = "/base.dataset.v1.DatasetPlatformService/DisableDataSchemas"
-	DatasetPlatformService_CreateDataSchemaDraft_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/CreateDataSchemaDraft"
-	DatasetPlatformService_ReviseDataSchemaDraft_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/ReviseDataSchemaDraft"
-	DatasetPlatformService_PublishDataSchemaDraft_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/PublishDataSchemaDraft"
-	DatasetPlatformService_DiscardDataSchemaDraft_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/DiscardDataSchemaDraft"
-	DatasetPlatformService_DeprecateDataSchemaVersion_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/DeprecateDataSchemaVersion"
-	DatasetPlatformService_ActivateDataSchemaVersion_FullMethodName       = "/base.dataset.v1.DatasetPlatformService/ActivateDataSchemaVersion"
-	DatasetPlatformService_UpdateDataSchemaVersionMetadata_FullMethodName = "/base.dataset.v1.DatasetPlatformService/UpdateDataSchemaVersionMetadata"
-	DatasetPlatformService_CreateDictionary_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/CreateDictionary"
-	DatasetPlatformService_GetDictionary_FullMethodName                   = "/base.dataset.v1.DatasetPlatformService/GetDictionary"
-	DatasetPlatformService_BatchGetDictionaries_FullMethodName            = "/base.dataset.v1.DatasetPlatformService/BatchGetDictionaries"
-	DatasetPlatformService_FindUniqueDictionary_FullMethodName            = "/base.dataset.v1.DatasetPlatformService/FindUniqueDictionary"
-	DatasetPlatformService_QueryDictionaryRows_FullMethodName             = "/base.dataset.v1.DatasetPlatformService/QueryDictionaryRows"
-	DatasetPlatformService_CountDictionaries_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/CountDictionaries"
-	DatasetPlatformService_ListDictionaries_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/ListDictionaries"
-	DatasetPlatformService_EnableDictionaries_FullMethodName              = "/base.dataset.v1.DatasetPlatformService/EnableDictionaries"
-	DatasetPlatformService_DisableDictionaries_FullMethodName             = "/base.dataset.v1.DatasetPlatformService/DisableDictionaries"
-	DatasetPlatformService_CreateDictionaryDraft_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/CreateDictionaryDraft"
-	DatasetPlatformService_ReviseDictionaryDraft_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/ReviseDictionaryDraft"
-	DatasetPlatformService_PublishDictionaryDraft_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/PublishDictionaryDraft"
-	DatasetPlatformService_DiscardDictionaryDraft_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/DiscardDictionaryDraft"
-	DatasetPlatformService_DeprecateDictionaryVersion_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/DeprecateDictionaryVersion"
-	DatasetPlatformService_ActivateDictionaryVersion_FullMethodName       = "/base.dataset.v1.DatasetPlatformService/ActivateDictionaryVersion"
-	DatasetPlatformService_UpdateDictionaryVersionMetadata_FullMethodName = "/base.dataset.v1.DatasetPlatformService/UpdateDictionaryVersionMetadata"
-	DatasetPlatformService_GetDictionaryVersion_FullMethodName            = "/base.dataset.v1.DatasetPlatformService/GetDictionaryVersion"
-	DatasetPlatformService_BatchGetDictionaryVersions_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/BatchGetDictionaryVersions"
-	DatasetPlatformService_FindUniqueDictionaryVersion_FullMethodName     = "/base.dataset.v1.DatasetPlatformService/FindUniqueDictionaryVersion"
-	DatasetPlatformService_QueryDictionaryVersionRows_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/QueryDictionaryVersionRows"
-	DatasetPlatformService_CountDictionaryVersions_FullMethodName         = "/base.dataset.v1.DatasetPlatformService/CountDictionaryVersions"
-	DatasetPlatformService_ListDictionaryVersions_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/ListDictionaryVersions"
-	DatasetPlatformService_RestoreRegion_FullMethodName                   = "/base.dataset.v1.DatasetPlatformService/RestoreRegion"
-	DatasetPlatformService_CreateRegion_FullMethodName                    = "/base.dataset.v1.DatasetPlatformService/CreateRegion"
-	DatasetPlatformService_UpdateRegion_FullMethodName                    = "/base.dataset.v1.DatasetPlatformService/UpdateRegion"
-	DatasetPlatformService_GetRegion_FullMethodName                       = "/base.dataset.v1.DatasetPlatformService/GetRegion"
-	DatasetPlatformService_BatchGetRegions_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/BatchGetRegions"
-	DatasetPlatformService_DeleteRegions_FullMethodName                   = "/base.dataset.v1.DatasetPlatformService/DeleteRegions"
-	DatasetPlatformService_FindUniqueRegion_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/FindUniqueRegion"
-	DatasetPlatformService_QueryRegionRows_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/QueryRegionRows"
-	DatasetPlatformService_CountRegions_FullMethodName                    = "/base.dataset.v1.DatasetPlatformService/CountRegions"
-	DatasetPlatformService_ListRegions_FullMethodName                     = "/base.dataset.v1.DatasetPlatformService/ListRegions"
-	DatasetPlatformService_EnableRegions_FullMethodName                   = "/base.dataset.v1.DatasetPlatformService/EnableRegions"
-	DatasetPlatformService_DisableRegions_FullMethodName                  = "/base.dataset.v1.DatasetPlatformService/DisableRegions"
-	DatasetPlatformService_GetDataSchemaVersion_FullMethodName            = "/base.dataset.v1.DatasetPlatformService/GetDataSchemaVersion"
-	DatasetPlatformService_BatchGetDataSchemaVersions_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/BatchGetDataSchemaVersions"
-	DatasetPlatformService_FindUniqueDataSchemaVersion_FullMethodName     = "/base.dataset.v1.DatasetPlatformService/FindUniqueDataSchemaVersion"
-	DatasetPlatformService_QueryDataSchemaVersionRows_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/QueryDataSchemaVersionRows"
-	DatasetPlatformService_CountDataSchemaVersions_FullMethodName         = "/base.dataset.v1.DatasetPlatformService/CountDataSchemaVersions"
-	DatasetPlatformService_ListDataSchemaVersions_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/ListDataSchemaVersions"
-	DatasetPlatformService_CreateUploadCredential_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/CreateUploadCredential"
-	DatasetPlatformService_SetDatasetVisibility_FullMethodName            = "/base.dataset.v1.DatasetPlatformService/SetDatasetVisibility"
+	DatasetPlatformService_Health_FullMethodName                               = "/base.dataset.v1.DatasetPlatformService/Health"
+	DatasetPlatformService_CreateDataObject_FullMethodName                     = "/base.dataset.v1.DatasetPlatformService/CreateDataObject"
+	DatasetPlatformService_GetDataObject_FullMethodName                        = "/base.dataset.v1.DatasetPlatformService/GetDataObject"
+	DatasetPlatformService_BatchGetDataObjects_FullMethodName                  = "/base.dataset.v1.DatasetPlatformService/BatchGetDataObjects"
+	DatasetPlatformService_FindUniqueDataObject_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/FindUniqueDataObject"
+	DatasetPlatformService_QueryDataObjectRows_FullMethodName                  = "/base.dataset.v1.DatasetPlatformService/QueryDataObjectRows"
+	DatasetPlatformService_CountDataObjects_FullMethodName                     = "/base.dataset.v1.DatasetPlatformService/CountDataObjects"
+	DatasetPlatformService_ListDataObjects_FullMethodName                      = "/base.dataset.v1.DatasetPlatformService/ListDataObjects"
+	DatasetPlatformService_EnableDataObjects_FullMethodName                    = "/base.dataset.v1.DatasetPlatformService/EnableDataObjects"
+	DatasetPlatformService_DisableDataObjects_FullMethodName                   = "/base.dataset.v1.DatasetPlatformService/DisableDataObjects"
+	DatasetPlatformService_CreateDataObjectDraft_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/CreateDataObjectDraft"
+	DatasetPlatformService_ReviseDataObjectDraft_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/ReviseDataObjectDraft"
+	DatasetPlatformService_PublishDataObjectDraft_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/PublishDataObjectDraft"
+	DatasetPlatformService_DiscardDataObjectDraft_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/DiscardDataObjectDraft"
+	DatasetPlatformService_DeprecateDataObjectVersion_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/DeprecateDataObjectVersion"
+	DatasetPlatformService_ActivateDataObjectVersion_FullMethodName            = "/base.dataset.v1.DatasetPlatformService/ActivateDataObjectVersion"
+	DatasetPlatformService_UpdateDataObjectVersionMetadata_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/UpdateDataObjectVersionMetadata"
+	DatasetPlatformService_GetDataObjectVersion_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/GetDataObjectVersion"
+	DatasetPlatformService_BatchGetDataObjectVersions_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/BatchGetDataObjectVersions"
+	DatasetPlatformService_FindUniqueDataObjectVersion_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/FindUniqueDataObjectVersion"
+	DatasetPlatformService_QueryDataObjectVersionRows_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/QueryDataObjectVersionRows"
+	DatasetPlatformService_CountDataObjectVersions_FullMethodName              = "/base.dataset.v1.DatasetPlatformService/CountDataObjectVersions"
+	DatasetPlatformService_ListDataObjectVersions_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/ListDataObjectVersions"
+	DatasetPlatformService_CreateDataSchema_FullMethodName                     = "/base.dataset.v1.DatasetPlatformService/CreateDataSchema"
+	DatasetPlatformService_GetDataSchema_FullMethodName                        = "/base.dataset.v1.DatasetPlatformService/GetDataSchema"
+	DatasetPlatformService_BatchGetDataSchemas_FullMethodName                  = "/base.dataset.v1.DatasetPlatformService/BatchGetDataSchemas"
+	DatasetPlatformService_FindUniqueDataSchema_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/FindUniqueDataSchema"
+	DatasetPlatformService_QueryDataSchemaRows_FullMethodName                  = "/base.dataset.v1.DatasetPlatformService/QueryDataSchemaRows"
+	DatasetPlatformService_CountDataSchemas_FullMethodName                     = "/base.dataset.v1.DatasetPlatformService/CountDataSchemas"
+	DatasetPlatformService_ListDataSchemas_FullMethodName                      = "/base.dataset.v1.DatasetPlatformService/ListDataSchemas"
+	DatasetPlatformService_EnableDataSchemas_FullMethodName                    = "/base.dataset.v1.DatasetPlatformService/EnableDataSchemas"
+	DatasetPlatformService_DisableDataSchemas_FullMethodName                   = "/base.dataset.v1.DatasetPlatformService/DisableDataSchemas"
+	DatasetPlatformService_CreateDataSchemaDraft_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/CreateDataSchemaDraft"
+	DatasetPlatformService_ReviseDataSchemaDraft_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/ReviseDataSchemaDraft"
+	DatasetPlatformService_PublishDataSchemaDraft_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/PublishDataSchemaDraft"
+	DatasetPlatformService_DiscardDataSchemaDraft_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/DiscardDataSchemaDraft"
+	DatasetPlatformService_DeprecateDataSchemaVersion_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/DeprecateDataSchemaVersion"
+	DatasetPlatformService_ActivateDataSchemaVersion_FullMethodName            = "/base.dataset.v1.DatasetPlatformService/ActivateDataSchemaVersion"
+	DatasetPlatformService_UpdateDataSchemaVersionMetadata_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/UpdateDataSchemaVersionMetadata"
+	DatasetPlatformService_CreateDictionary_FullMethodName                     = "/base.dataset.v1.DatasetPlatformService/CreateDictionary"
+	DatasetPlatformService_GetDictionary_FullMethodName                        = "/base.dataset.v1.DatasetPlatformService/GetDictionary"
+	DatasetPlatformService_BatchGetDictionaries_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/BatchGetDictionaries"
+	DatasetPlatformService_FindUniqueDictionary_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/FindUniqueDictionary"
+	DatasetPlatformService_QueryDictionaryRows_FullMethodName                  = "/base.dataset.v1.DatasetPlatformService/QueryDictionaryRows"
+	DatasetPlatformService_CountDictionaries_FullMethodName                    = "/base.dataset.v1.DatasetPlatformService/CountDictionaries"
+	DatasetPlatformService_ListDictionaries_FullMethodName                     = "/base.dataset.v1.DatasetPlatformService/ListDictionaries"
+	DatasetPlatformService_EnableDictionaries_FullMethodName                   = "/base.dataset.v1.DatasetPlatformService/EnableDictionaries"
+	DatasetPlatformService_DisableDictionaries_FullMethodName                  = "/base.dataset.v1.DatasetPlatformService/DisableDictionaries"
+	DatasetPlatformService_CreateDictionaryDraft_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/CreateDictionaryDraft"
+	DatasetPlatformService_ReviseDictionaryDraft_FullMethodName                = "/base.dataset.v1.DatasetPlatformService/ReviseDictionaryDraft"
+	DatasetPlatformService_PublishDictionaryDraft_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/PublishDictionaryDraft"
+	DatasetPlatformService_DiscardDictionaryDraft_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/DiscardDictionaryDraft"
+	DatasetPlatformService_DeprecateDictionaryVersion_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/DeprecateDictionaryVersion"
+	DatasetPlatformService_ActivateDictionaryVersion_FullMethodName            = "/base.dataset.v1.DatasetPlatformService/ActivateDictionaryVersion"
+	DatasetPlatformService_UpdateDictionaryVersionMetadata_FullMethodName      = "/base.dataset.v1.DatasetPlatformService/UpdateDictionaryVersionMetadata"
+	DatasetPlatformService_GetDictionaryVersion_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/GetDictionaryVersion"
+	DatasetPlatformService_BatchGetDictionaryVersions_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/BatchGetDictionaryVersions"
+	DatasetPlatformService_FindUniqueDictionaryVersion_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/FindUniqueDictionaryVersion"
+	DatasetPlatformService_QueryDictionaryVersionRows_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/QueryDictionaryVersionRows"
+	DatasetPlatformService_CountDictionaryVersions_FullMethodName              = "/base.dataset.v1.DatasetPlatformService/CountDictionaryVersions"
+	DatasetPlatformService_ListDictionaryVersions_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/ListDictionaryVersions"
+	DatasetPlatformService_RestoreRegion_FullMethodName                        = "/base.dataset.v1.DatasetPlatformService/RestoreRegion"
+	DatasetPlatformService_CreateRegion_FullMethodName                         = "/base.dataset.v1.DatasetPlatformService/CreateRegion"
+	DatasetPlatformService_UpdateRegion_FullMethodName                         = "/base.dataset.v1.DatasetPlatformService/UpdateRegion"
+	DatasetPlatformService_GetRegion_FullMethodName                            = "/base.dataset.v1.DatasetPlatformService/GetRegion"
+	DatasetPlatformService_BatchGetRegions_FullMethodName                      = "/base.dataset.v1.DatasetPlatformService/BatchGetRegions"
+	DatasetPlatformService_DeleteRegions_FullMethodName                        = "/base.dataset.v1.DatasetPlatformService/DeleteRegions"
+	DatasetPlatformService_FindUniqueRegion_FullMethodName                     = "/base.dataset.v1.DatasetPlatformService/FindUniqueRegion"
+	DatasetPlatformService_QueryRegionRows_FullMethodName                      = "/base.dataset.v1.DatasetPlatformService/QueryRegionRows"
+	DatasetPlatformService_CountRegions_FullMethodName                         = "/base.dataset.v1.DatasetPlatformService/CountRegions"
+	DatasetPlatformService_ListRegions_FullMethodName                          = "/base.dataset.v1.DatasetPlatformService/ListRegions"
+	DatasetPlatformService_EnableRegions_FullMethodName                        = "/base.dataset.v1.DatasetPlatformService/EnableRegions"
+	DatasetPlatformService_DisableRegions_FullMethodName                       = "/base.dataset.v1.DatasetPlatformService/DisableRegions"
+	DatasetPlatformService_GetDataSchemaVersion_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/GetDataSchemaVersion"
+	DatasetPlatformService_BatchGetDataSchemaVersions_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/BatchGetDataSchemaVersions"
+	DatasetPlatformService_FindUniqueDataSchemaVersion_FullMethodName          = "/base.dataset.v1.DatasetPlatformService/FindUniqueDataSchemaVersion"
+	DatasetPlatformService_QueryDataSchemaVersionRows_FullMethodName           = "/base.dataset.v1.DatasetPlatformService/QueryDataSchemaVersionRows"
+	DatasetPlatformService_CountDataSchemaVersions_FullMethodName              = "/base.dataset.v1.DatasetPlatformService/CountDataSchemaVersions"
+	DatasetPlatformService_ListDataSchemaVersions_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/ListDataSchemaVersions"
+	DatasetPlatformService_CreateUploadCredential_FullMethodName               = "/base.dataset.v1.DatasetPlatformService/CreateUploadCredential"
+	DatasetPlatformService_SetDatasetVisibility_FullMethodName                 = "/base.dataset.v1.DatasetPlatformService/SetDatasetVisibility"
+	DatasetPlatformService_ActivateDataObjectVersionWithSummary_FullMethodName = "/base.dataset.v1.DatasetPlatformService/ActivateDataObjectVersionWithSummary"
+	DatasetPlatformService_ActivateDataSchemaVersionWithSummary_FullMethodName = "/base.dataset.v1.DatasetPlatformService/ActivateDataSchemaVersionWithSummary"
 )
 
 // DatasetPlatformServiceClient is the client API for DatasetPlatformService service.
@@ -351,6 +353,12 @@ type DatasetPlatformServiceClient interface {
 	// 设置当前 Realm 的公共数据开放范围
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	SetDatasetVisibility(ctx context.Context, in *DatasetPlatformServiceSetDatasetVisibilityRequest, opts ...grpc.CallOption) (*DatasetPlatformServiceSetDatasetVisibilityResponse, error)
+	// 按预期生效版本激活数据对象历史版本，仅返回资源与生效指针。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateDataObjectVersionWithSummary(ctx context.Context, in *DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest, opts ...grpc.CallOption) (*DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse, error)
+	// 按预期生效版本激活 Schema 历史版本，仅返回资源与生效指针。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateDataSchemaVersionWithSummary(ctx context.Context, in *DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest, opts ...grpc.CallOption) (*DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse, error)
 }
 
 type datasetPlatformServiceClient struct {
@@ -1171,6 +1179,26 @@ func (c *datasetPlatformServiceClient) SetDatasetVisibility(ctx context.Context,
 	return out, nil
 }
 
+func (c *datasetPlatformServiceClient) ActivateDataObjectVersionWithSummary(ctx context.Context, in *DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest, opts ...grpc.CallOption) (*DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse)
+	err := c.cc.Invoke(ctx, DatasetPlatformService_ActivateDataObjectVersionWithSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *datasetPlatformServiceClient) ActivateDataSchemaVersionWithSummary(ctx context.Context, in *DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest, opts ...grpc.CallOption) (*DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse)
+	err := c.cc.Invoke(ctx, DatasetPlatformService_ActivateDataSchemaVersionWithSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // DatasetPlatformServiceServer is the server API for DatasetPlatformService service.
 // All implementations must embed UnimplementedDatasetPlatformServiceServer
 // for forward compatibility.
@@ -1418,6 +1446,12 @@ type DatasetPlatformServiceServer interface {
 	// 设置当前 Realm 的公共数据开放范围
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	SetDatasetVisibility(context.Context, *DatasetPlatformServiceSetDatasetVisibilityRequest) (*DatasetPlatformServiceSetDatasetVisibilityResponse, error)
+	// 按预期生效版本激活数据对象历史版本，仅返回资源与生效指针。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateDataObjectVersionWithSummary(context.Context, *DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest) (*DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse, error)
+	// 按预期生效版本激活 Schema 历史版本，仅返回资源与生效指针。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateDataSchemaVersionWithSummary(context.Context, *DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest) (*DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse, error)
 	mustEmbedUnimplementedDatasetPlatformServiceServer()
 }
 
@@ -1670,6 +1704,12 @@ func (UnimplementedDatasetPlatformServiceServer) CreateUploadCredential(context.
 }
 func (UnimplementedDatasetPlatformServiceServer) SetDatasetVisibility(context.Context, *DatasetPlatformServiceSetDatasetVisibilityRequest) (*DatasetPlatformServiceSetDatasetVisibilityResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetDatasetVisibility not implemented")
+}
+func (UnimplementedDatasetPlatformServiceServer) ActivateDataObjectVersionWithSummary(context.Context, *DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest) (*DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ActivateDataObjectVersionWithSummary not implemented")
+}
+func (UnimplementedDatasetPlatformServiceServer) ActivateDataSchemaVersionWithSummary(context.Context, *DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest) (*DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ActivateDataSchemaVersionWithSummary not implemented")
 }
 func (UnimplementedDatasetPlatformServiceServer) mustEmbedUnimplementedDatasetPlatformServiceServer() {
 }
@@ -3151,6 +3191,42 @@ func _DatasetPlatformService_SetDatasetVisibility_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DatasetPlatformService_ActivateDataObjectVersionWithSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DatasetPlatformServiceServer).ActivateDataObjectVersionWithSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DatasetPlatformService_ActivateDataObjectVersionWithSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DatasetPlatformServiceServer).ActivateDataObjectVersionWithSummary(ctx, req.(*DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DatasetPlatformService_ActivateDataSchemaVersionWithSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DatasetPlatformServiceServer).ActivateDataSchemaVersionWithSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DatasetPlatformService_ActivateDataSchemaVersionWithSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DatasetPlatformServiceServer).ActivateDataSchemaVersionWithSummary(ctx, req.(*DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // DatasetPlatformService_ServiceDesc is the grpc.ServiceDesc for DatasetPlatformService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3481,6 +3557,14 @@ var DatasetPlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetDatasetVisibility",
 			Handler:    _DatasetPlatformService_SetDatasetVisibility_Handler,
+		},
+		{
+			MethodName: "ActivateDataObjectVersionWithSummary",
+			Handler:    _DatasetPlatformService_ActivateDataObjectVersionWithSummary_Handler,
+		},
+		{
+			MethodName: "ActivateDataSchemaVersionWithSummary",
+			Handler:    _DatasetPlatformService_ActivateDataSchemaVersionWithSummary_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

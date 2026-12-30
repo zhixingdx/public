@@ -28,7 +28,7 @@ var File_base_user_v1_service_platform_proto protoreflect.FileDescriptor
 
 const file_base_user_v1_service_platform_proto_rawDesc = "" +
 	"\n" +
-	"#base/user/v1/service_platform.proto\x12\fbase.user.v1\x1a\x19apicommon/v1/access.proto\x1a\x1fbase/user/v1/message_auto.proto\x1a'base/user/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\x82z\n" +
+	"#base/user/v1/service_platform.proto\x12\fbase.user.v1\x1a\x19apicommon/v1/access.proto\x1a\x1fbase/user/v1/message_auto.proto\x1a'base/user/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xa2}\n" +
 	"\x13UserPlatformService\x12\xcc\x01\n" +
 	"\x06Health\x12..base.user.v1.UserPlatformServiceHealthRequest\x1a/.base.user.v1.UserPlatformServiceHealthResponse\"a\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02PZ+B)\n" +
 	"\x04HEAD\x12!/api/platform/v1/base/user/health\x12!/api/platform/v1/base/user/health\x12\xa6\x01\n" +
@@ -97,7 +97,9 @@ const file_base_user_v1_service_platform_proto_rawDesc = "" +
 	"\x10FindUniqueWechat\x128.base.user.v1.UserPlatformServiceFindUniqueWechatRequest\x1a9.base.user.v1.UserPlatformServiceFindUniqueWechatResponse\"C\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x022:\x01*\"-/api/platform/v1/base/user/wechats:findUnique\x12\xc8\x01\n" +
 	"\x0fQueryWechatRows\x127.base.user.v1.UserPlatformServiceQueryWechatRowsRequest\x1a8.base.user.v1.UserPlatformServiceQueryWechatRowsResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x021:\x01*\",/api/platform/v1/base/user/wechats:queryRows\x12\xbb\x01\n" +
 	"\fCountWechats\x124.base.user.v1.UserPlatformServiceCountWechatsRequest\x1a5.base.user.v1.UserPlatformServiceCountWechatsResponse\">\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02-:\x01*\"(/api/platform/v1/base/user/wechats:count\x12\xb7\x01\n" +
-	"\vListWechats\x123.base.user.v1.UserPlatformServiceListWechatsRequest\x1a4.base.user.v1.UserPlatformServiceListWechatsResponse\"=\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02,:\x01*\"'/api/platform/v1/base/user/wechats:list\x12\xda\x01\n" +
+	"\vListWechats\x123.base.user.v1.UserPlatformServiceListWechatsRequest\x1a4.base.user.v1.UserPlatformServiceListWechatsResponse\"=\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02,:\x01*\"'/api/platform/v1/base/user/wechats:list\x12\xcf\x01\n" +
+	"\x11ListUserSummaries\x129.base.user.v1.UserPlatformServiceListUserSummariesRequest\x1a:.base.user.v1.UserPlatformServiceListUserSummariesResponse\"C\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x022:\x01*\"-/api/platform/v1/base/user/userSummaries:list\x12\xcb\x01\n" +
+	"\x10ListAppSummaries\x128.base.user.v1.UserPlatformServiceListAppSummariesRequest\x1a9.base.user.v1.UserPlatformServiceListAppSummariesResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x021:\x01*\",/api/platform/v1/base/user/appSummaries:list\x12\xda\x01\n" +
 	"\x16CreateUploadCredential\x12>.base.user.v1.UserPlatformServiceCreateUploadCredentialRequest\x1a?.base.user.v1.UserPlatformServiceCreateUploadCredentialResponse\"?\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x021:\x01*\",/api/platform/v1/base/user/uploadCredentials\x12\xa0\x01\n" +
 	"\aGetAuth\x12/.base.user.v1.UserPlatformServiceGetAuthRequest\x1a0.base.user.v1.UserPlatformServiceGetAuthResponse\"2\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02!\x12\x1f/api/platform/v1/base/user/auth\x12\xa9\x01\n" +
 	"\n" +
@@ -178,96 +180,100 @@ var file_base_user_v1_service_platform_proto_goTypes = []any{
 	(*UserPlatformServiceQueryWechatRowsRequest)(nil),                   // 59: base.user.v1.UserPlatformServiceQueryWechatRowsRequest
 	(*UserPlatformServiceCountWechatsRequest)(nil),                      // 60: base.user.v1.UserPlatformServiceCountWechatsRequest
 	(*UserPlatformServiceListWechatsRequest)(nil),                       // 61: base.user.v1.UserPlatformServiceListWechatsRequest
-	(*UserPlatformServiceCreateUploadCredentialRequest)(nil),            // 62: base.user.v1.UserPlatformServiceCreateUploadCredentialRequest
-	(*UserPlatformServiceGetAuthRequest)(nil),                           // 63: base.user.v1.UserPlatformServiceGetAuthRequest
-	(*UserPlatformServiceUpdateAuthRequest)(nil),                        // 64: base.user.v1.UserPlatformServiceUpdateAuthRequest
-	(*UserPlatformServiceGetAuthCacheRequest)(nil),                      // 65: base.user.v1.UserPlatformServiceGetAuthCacheRequest
-	(*UserPlatformServiceRefreshAuthCacheRequest)(nil),                  // 66: base.user.v1.UserPlatformServiceRefreshAuthCacheRequest
-	(*UserPlatformServiceDeleteAuthCacheRequest)(nil),                   // 67: base.user.v1.UserPlatformServiceDeleteAuthCacheRequest
-	(*UserPlatformServiceQueryRecycledUsersRequest)(nil),                // 68: base.user.v1.UserPlatformServiceQueryRecycledUsersRequest
-	(*UserPlatformServiceRestoreUserRequest)(nil),                       // 69: base.user.v1.UserPlatformServiceRestoreUserRequest
-	(*UserPlatformServiceCloseUserRequest)(nil),                         // 70: base.user.v1.UserPlatformServiceCloseUserRequest
-	(*UserPlatformServiceRestoreAppRequest)(nil),                        // 71: base.user.v1.UserPlatformServiceRestoreAppRequest
-	(*UserPlatformServiceDeleteThirdAccountSyncRequest)(nil),            // 72: base.user.v1.UserPlatformServiceDeleteThirdAccountSyncRequest
-	(*UserPlatformServiceProcessThirdAccountSyncRequest)(nil),           // 73: base.user.v1.UserPlatformServiceProcessThirdAccountSyncRequest
-	(*UserPlatformServiceStartProfileBackfillRequest)(nil),              // 74: base.user.v1.UserPlatformServiceStartProfileBackfillRequest
-	(*UserPlatformServiceGetProfileBackfillRequest)(nil),                // 75: base.user.v1.UserPlatformServiceGetProfileBackfillRequest
-	(*UserPlatformServiceHealthResponse)(nil),                           // 76: base.user.v1.UserPlatformServiceHealthResponse
-	(*UserPlatformServiceCreateAppResponse)(nil),                        // 77: base.user.v1.UserPlatformServiceCreateAppResponse
-	(*UserPlatformServiceUpdateAppResponse)(nil),                        // 78: base.user.v1.UserPlatformServiceUpdateAppResponse
-	(*UserPlatformServiceGetAppResponse)(nil),                           // 79: base.user.v1.UserPlatformServiceGetAppResponse
-	(*UserPlatformServiceBatchGetAppsResponse)(nil),                     // 80: base.user.v1.UserPlatformServiceBatchGetAppsResponse
-	(*UserPlatformServiceDeleteAppsResponse)(nil),                       // 81: base.user.v1.UserPlatformServiceDeleteAppsResponse
-	(*UserPlatformServiceFindUniqueAppResponse)(nil),                    // 82: base.user.v1.UserPlatformServiceFindUniqueAppResponse
-	(*UserPlatformServiceQueryAppRowsResponse)(nil),                     // 83: base.user.v1.UserPlatformServiceQueryAppRowsResponse
-	(*UserPlatformServiceCountAppsResponse)(nil),                        // 84: base.user.v1.UserPlatformServiceCountAppsResponse
-	(*UserPlatformServiceListAppsResponse)(nil),                         // 85: base.user.v1.UserPlatformServiceListAppsResponse
-	(*UserPlatformServiceEnableAppsResponse)(nil),                       // 86: base.user.v1.UserPlatformServiceEnableAppsResponse
-	(*UserPlatformServiceDisableAppsResponse)(nil),                      // 87: base.user.v1.UserPlatformServiceDisableAppsResponse
-	(*UserPlatformServiceGetAppCacheResponse)(nil),                      // 88: base.user.v1.UserPlatformServiceGetAppCacheResponse
-	(*UserPlatformServiceRefreshAppCacheResponse)(nil),                  // 89: base.user.v1.UserPlatformServiceRefreshAppCacheResponse
-	(*UserPlatformServiceBatchGetAppCachesResponse)(nil),                // 90: base.user.v1.UserPlatformServiceBatchGetAppCachesResponse
-	(*UserPlatformServiceBatchRefreshAppCachesResponse)(nil),            // 91: base.user.v1.UserPlatformServiceBatchRefreshAppCachesResponse
-	(*UserPlatformServiceDeleteAppCachesResponse)(nil),                  // 92: base.user.v1.UserPlatformServiceDeleteAppCachesResponse
-	(*UserPlatformServiceGetAppCacheByDomainResponse)(nil),              // 93: base.user.v1.UserPlatformServiceGetAppCacheByDomainResponse
-	(*UserPlatformServiceRefreshAppCacheByDomainResponse)(nil),          // 94: base.user.v1.UserPlatformServiceRefreshAppCacheByDomainResponse
-	(*UserPlatformServiceBatchGetAppCachesByDomainResponse)(nil),        // 95: base.user.v1.UserPlatformServiceBatchGetAppCachesByDomainResponse
-	(*UserPlatformServiceBatchRefreshAppCachesByDomainResponse)(nil),    // 96: base.user.v1.UserPlatformServiceBatchRefreshAppCachesByDomainResponse
-	(*UserPlatformServiceDeleteAppCachesByDomainResponse)(nil),          // 97: base.user.v1.UserPlatformServiceDeleteAppCachesByDomainResponse
-	(*UserPlatformServiceCreateThirdAccountResponse)(nil),               // 98: base.user.v1.UserPlatformServiceCreateThirdAccountResponse
-	(*UserPlatformServiceBatchCreateThirdAccountsResponse)(nil),         // 99: base.user.v1.UserPlatformServiceBatchCreateThirdAccountsResponse
-	(*UserPlatformServiceUpdateThirdAccountResponse)(nil),               // 100: base.user.v1.UserPlatformServiceUpdateThirdAccountResponse
-	(*UserPlatformServiceGetThirdAccountResponse)(nil),                  // 101: base.user.v1.UserPlatformServiceGetThirdAccountResponse
-	(*UserPlatformServiceQueryThirdAccountRowsResponse)(nil),            // 102: base.user.v1.UserPlatformServiceQueryThirdAccountRowsResponse
-	(*UserPlatformServiceCountThirdAccountsResponse)(nil),               // 103: base.user.v1.UserPlatformServiceCountThirdAccountsResponse
-	(*UserPlatformServiceListThirdAccountsResponse)(nil),                // 104: base.user.v1.UserPlatformServiceListThirdAccountsResponse
-	(*UserPlatformServiceCreateThirdAccountSyncItemResponse)(nil),       // 105: base.user.v1.UserPlatformServiceCreateThirdAccountSyncItemResponse
-	(*UserPlatformServiceBatchCreateThirdAccountSyncItemsResponse)(nil), // 106: base.user.v1.UserPlatformServiceBatchCreateThirdAccountSyncItemsResponse
-	(*UserPlatformServiceListThirdAccountSyncItemsResponse)(nil),        // 107: base.user.v1.UserPlatformServiceListThirdAccountSyncItemsResponse
-	(*UserPlatformServiceCreateThirdAuthProviderResponse)(nil),          // 108: base.user.v1.UserPlatformServiceCreateThirdAuthProviderResponse
-	(*UserPlatformServiceUpdateThirdAuthProviderResponse)(nil),          // 109: base.user.v1.UserPlatformServiceUpdateThirdAuthProviderResponse
-	(*UserPlatformServiceGetThirdAuthProviderResponse)(nil),             // 110: base.user.v1.UserPlatformServiceGetThirdAuthProviderResponse
-	(*UserPlatformServiceBatchGetThirdAuthProvidersResponse)(nil),       // 111: base.user.v1.UserPlatformServiceBatchGetThirdAuthProvidersResponse
-	(*UserPlatformServiceDeleteThirdAuthProvidersResponse)(nil),         // 112: base.user.v1.UserPlatformServiceDeleteThirdAuthProvidersResponse
-	(*UserPlatformServiceFindUniqueThirdAuthProviderResponse)(nil),      // 113: base.user.v1.UserPlatformServiceFindUniqueThirdAuthProviderResponse
-	(*UserPlatformServiceQueryThirdAuthProviderRowsResponse)(nil),       // 114: base.user.v1.UserPlatformServiceQueryThirdAuthProviderRowsResponse
-	(*UserPlatformServiceCountThirdAuthProvidersResponse)(nil),          // 115: base.user.v1.UserPlatformServiceCountThirdAuthProvidersResponse
-	(*UserPlatformServiceListThirdAuthProvidersResponse)(nil),           // 116: base.user.v1.UserPlatformServiceListThirdAuthProvidersResponse
-	(*UserPlatformServiceEnableThirdAuthProvidersResponse)(nil),         // 117: base.user.v1.UserPlatformServiceEnableThirdAuthProvidersResponse
-	(*UserPlatformServiceDisableThirdAuthProvidersResponse)(nil),        // 118: base.user.v1.UserPlatformServiceDisableThirdAuthProvidersResponse
-	(*UserPlatformServiceCreateUserResponse)(nil),                       // 119: base.user.v1.UserPlatformServiceCreateUserResponse
-	(*UserPlatformServiceBatchCreateUsersResponse)(nil),                 // 120: base.user.v1.UserPlatformServiceBatchCreateUsersResponse
-	(*UserPlatformServiceUpdateUserResponse)(nil),                       // 121: base.user.v1.UserPlatformServiceUpdateUserResponse
-	(*UserPlatformServiceBatchUpdateUsersResponse)(nil),                 // 122: base.user.v1.UserPlatformServiceBatchUpdateUsersResponse
-	(*UserPlatformServiceGetUserResponse)(nil),                          // 123: base.user.v1.UserPlatformServiceGetUserResponse
-	(*UserPlatformServiceBatchGetUsersResponse)(nil),                    // 124: base.user.v1.UserPlatformServiceBatchGetUsersResponse
-	(*UserPlatformServiceDeleteUsersResponse)(nil),                      // 125: base.user.v1.UserPlatformServiceDeleteUsersResponse
-	(*UserPlatformServiceFindUniqueUserResponse)(nil),                   // 126: base.user.v1.UserPlatformServiceFindUniqueUserResponse
-	(*UserPlatformServiceQueryUserRowsResponse)(nil),                    // 127: base.user.v1.UserPlatformServiceQueryUserRowsResponse
-	(*UserPlatformServiceCountUsersResponse)(nil),                       // 128: base.user.v1.UserPlatformServiceCountUsersResponse
-	(*UserPlatformServiceListUsersResponse)(nil),                        // 129: base.user.v1.UserPlatformServiceListUsersResponse
-	(*UserPlatformServiceEnableUsersResponse)(nil),                      // 130: base.user.v1.UserPlatformServiceEnableUsersResponse
-	(*UserPlatformServiceDisableUsersResponse)(nil),                     // 131: base.user.v1.UserPlatformServiceDisableUsersResponse
-	(*UserPlatformServiceGetWechatResponse)(nil),                        // 132: base.user.v1.UserPlatformServiceGetWechatResponse
-	(*UserPlatformServiceBatchGetWechatsResponse)(nil),                  // 133: base.user.v1.UserPlatformServiceBatchGetWechatsResponse
-	(*UserPlatformServiceFindUniqueWechatResponse)(nil),                 // 134: base.user.v1.UserPlatformServiceFindUniqueWechatResponse
-	(*UserPlatformServiceQueryWechatRowsResponse)(nil),                  // 135: base.user.v1.UserPlatformServiceQueryWechatRowsResponse
-	(*UserPlatformServiceCountWechatsResponse)(nil),                     // 136: base.user.v1.UserPlatformServiceCountWechatsResponse
-	(*UserPlatformServiceListWechatsResponse)(nil),                      // 137: base.user.v1.UserPlatformServiceListWechatsResponse
-	(*UserPlatformServiceCreateUploadCredentialResponse)(nil),           // 138: base.user.v1.UserPlatformServiceCreateUploadCredentialResponse
-	(*UserPlatformServiceGetAuthResponse)(nil),                          // 139: base.user.v1.UserPlatformServiceGetAuthResponse
-	(*UserPlatformServiceUpdateAuthResponse)(nil),                       // 140: base.user.v1.UserPlatformServiceUpdateAuthResponse
-	(*UserPlatformServiceGetAuthCacheResponse)(nil),                     // 141: base.user.v1.UserPlatformServiceGetAuthCacheResponse
-	(*UserPlatformServiceRefreshAuthCacheResponse)(nil),                 // 142: base.user.v1.UserPlatformServiceRefreshAuthCacheResponse
-	(*UserPlatformServiceDeleteAuthCacheResponse)(nil),                  // 143: base.user.v1.UserPlatformServiceDeleteAuthCacheResponse
-	(*UserPlatformServiceQueryRecycledUsersResponse)(nil),               // 144: base.user.v1.UserPlatformServiceQueryRecycledUsersResponse
-	(*UserPlatformServiceRestoreUserResponse)(nil),                      // 145: base.user.v1.UserPlatformServiceRestoreUserResponse
-	(*UserPlatformServiceCloseUserResponse)(nil),                        // 146: base.user.v1.UserPlatformServiceCloseUserResponse
-	(*UserPlatformServiceRestoreAppResponse)(nil),                       // 147: base.user.v1.UserPlatformServiceRestoreAppResponse
-	(*UserPlatformServiceDeleteThirdAccountSyncResponse)(nil),           // 148: base.user.v1.UserPlatformServiceDeleteThirdAccountSyncResponse
-	(*UserPlatformServiceProcessThirdAccountSyncResponse)(nil),          // 149: base.user.v1.UserPlatformServiceProcessThirdAccountSyncResponse
-	(*UserPlatformServiceStartProfileBackfillResponse)(nil),             // 150: base.user.v1.UserPlatformServiceStartProfileBackfillResponse
-	(*UserPlatformServiceGetProfileBackfillResponse)(nil),               // 151: base.user.v1.UserPlatformServiceGetProfileBackfillResponse
+	(*UserPlatformServiceListUserSummariesRequest)(nil),                 // 62: base.user.v1.UserPlatformServiceListUserSummariesRequest
+	(*UserPlatformServiceListAppSummariesRequest)(nil),                  // 63: base.user.v1.UserPlatformServiceListAppSummariesRequest
+	(*UserPlatformServiceCreateUploadCredentialRequest)(nil),            // 64: base.user.v1.UserPlatformServiceCreateUploadCredentialRequest
+	(*UserPlatformServiceGetAuthRequest)(nil),                           // 65: base.user.v1.UserPlatformServiceGetAuthRequest
+	(*UserPlatformServiceUpdateAuthRequest)(nil),                        // 66: base.user.v1.UserPlatformServiceUpdateAuthRequest
+	(*UserPlatformServiceGetAuthCacheRequest)(nil),                      // 67: base.user.v1.UserPlatformServiceGetAuthCacheRequest
+	(*UserPlatformServiceRefreshAuthCacheRequest)(nil),                  // 68: base.user.v1.UserPlatformServiceRefreshAuthCacheRequest
+	(*UserPlatformServiceDeleteAuthCacheRequest)(nil),                   // 69: base.user.v1.UserPlatformServiceDeleteAuthCacheRequest
+	(*UserPlatformServiceQueryRecycledUsersRequest)(nil),                // 70: base.user.v1.UserPlatformServiceQueryRecycledUsersRequest
+	(*UserPlatformServiceRestoreUserRequest)(nil),                       // 71: base.user.v1.UserPlatformServiceRestoreUserRequest
+	(*UserPlatformServiceCloseUserRequest)(nil),                         // 72: base.user.v1.UserPlatformServiceCloseUserRequest
+	(*UserPlatformServiceRestoreAppRequest)(nil),                        // 73: base.user.v1.UserPlatformServiceRestoreAppRequest
+	(*UserPlatformServiceDeleteThirdAccountSyncRequest)(nil),            // 74: base.user.v1.UserPlatformServiceDeleteThirdAccountSyncRequest
+	(*UserPlatformServiceProcessThirdAccountSyncRequest)(nil),           // 75: base.user.v1.UserPlatformServiceProcessThirdAccountSyncRequest
+	(*UserPlatformServiceStartProfileBackfillRequest)(nil),              // 76: base.user.v1.UserPlatformServiceStartProfileBackfillRequest
+	(*UserPlatformServiceGetProfileBackfillRequest)(nil),                // 77: base.user.v1.UserPlatformServiceGetProfileBackfillRequest
+	(*UserPlatformServiceHealthResponse)(nil),                           // 78: base.user.v1.UserPlatformServiceHealthResponse
+	(*UserPlatformServiceCreateAppResponse)(nil),                        // 79: base.user.v1.UserPlatformServiceCreateAppResponse
+	(*UserPlatformServiceUpdateAppResponse)(nil),                        // 80: base.user.v1.UserPlatformServiceUpdateAppResponse
+	(*UserPlatformServiceGetAppResponse)(nil),                           // 81: base.user.v1.UserPlatformServiceGetAppResponse
+	(*UserPlatformServiceBatchGetAppsResponse)(nil),                     // 82: base.user.v1.UserPlatformServiceBatchGetAppsResponse
+	(*UserPlatformServiceDeleteAppsResponse)(nil),                       // 83: base.user.v1.UserPlatformServiceDeleteAppsResponse
+	(*UserPlatformServiceFindUniqueAppResponse)(nil),                    // 84: base.user.v1.UserPlatformServiceFindUniqueAppResponse
+	(*UserPlatformServiceQueryAppRowsResponse)(nil),                     // 85: base.user.v1.UserPlatformServiceQueryAppRowsResponse
+	(*UserPlatformServiceCountAppsResponse)(nil),                        // 86: base.user.v1.UserPlatformServiceCountAppsResponse
+	(*UserPlatformServiceListAppsResponse)(nil),                         // 87: base.user.v1.UserPlatformServiceListAppsResponse
+	(*UserPlatformServiceEnableAppsResponse)(nil),                       // 88: base.user.v1.UserPlatformServiceEnableAppsResponse
+	(*UserPlatformServiceDisableAppsResponse)(nil),                      // 89: base.user.v1.UserPlatformServiceDisableAppsResponse
+	(*UserPlatformServiceGetAppCacheResponse)(nil),                      // 90: base.user.v1.UserPlatformServiceGetAppCacheResponse
+	(*UserPlatformServiceRefreshAppCacheResponse)(nil),                  // 91: base.user.v1.UserPlatformServiceRefreshAppCacheResponse
+	(*UserPlatformServiceBatchGetAppCachesResponse)(nil),                // 92: base.user.v1.UserPlatformServiceBatchGetAppCachesResponse
+	(*UserPlatformServiceBatchRefreshAppCachesResponse)(nil),            // 93: base.user.v1.UserPlatformServiceBatchRefreshAppCachesResponse
+	(*UserPlatformServiceDeleteAppCachesResponse)(nil),                  // 94: base.user.v1.UserPlatformServiceDeleteAppCachesResponse
+	(*UserPlatformServiceGetAppCacheByDomainResponse)(nil),              // 95: base.user.v1.UserPlatformServiceGetAppCacheByDomainResponse
+	(*UserPlatformServiceRefreshAppCacheByDomainResponse)(nil),          // 96: base.user.v1.UserPlatformServiceRefreshAppCacheByDomainResponse
+	(*UserPlatformServiceBatchGetAppCachesByDomainResponse)(nil),        // 97: base.user.v1.UserPlatformServiceBatchGetAppCachesByDomainResponse
+	(*UserPlatformServiceBatchRefreshAppCachesByDomainResponse)(nil),    // 98: base.user.v1.UserPlatformServiceBatchRefreshAppCachesByDomainResponse
+	(*UserPlatformServiceDeleteAppCachesByDomainResponse)(nil),          // 99: base.user.v1.UserPlatformServiceDeleteAppCachesByDomainResponse
+	(*UserPlatformServiceCreateThirdAccountResponse)(nil),               // 100: base.user.v1.UserPlatformServiceCreateThirdAccountResponse
+	(*UserPlatformServiceBatchCreateThirdAccountsResponse)(nil),         // 101: base.user.v1.UserPlatformServiceBatchCreateThirdAccountsResponse
+	(*UserPlatformServiceUpdateThirdAccountResponse)(nil),               // 102: base.user.v1.UserPlatformServiceUpdateThirdAccountResponse
+	(*UserPlatformServiceGetThirdAccountResponse)(nil),                  // 103: base.user.v1.UserPlatformServiceGetThirdAccountResponse
+	(*UserPlatformServiceQueryThirdAccountRowsResponse)(nil),            // 104: base.user.v1.UserPlatformServiceQueryThirdAccountRowsResponse
+	(*UserPlatformServiceCountThirdAccountsResponse)(nil),               // 105: base.user.v1.UserPlatformServiceCountThirdAccountsResponse
+	(*UserPlatformServiceListThirdAccountsResponse)(nil),                // 106: base.user.v1.UserPlatformServiceListThirdAccountsResponse
+	(*UserPlatformServiceCreateThirdAccountSyncItemResponse)(nil),       // 107: base.user.v1.UserPlatformServiceCreateThirdAccountSyncItemResponse
+	(*UserPlatformServiceBatchCreateThirdAccountSyncItemsResponse)(nil), // 108: base.user.v1.UserPlatformServiceBatchCreateThirdAccountSyncItemsResponse
+	(*UserPlatformServiceListThirdAccountSyncItemsResponse)(nil),        // 109: base.user.v1.UserPlatformServiceListThirdAccountSyncItemsResponse
+	(*UserPlatformServiceCreateThirdAuthProviderResponse)(nil),          // 110: base.user.v1.UserPlatformServiceCreateThirdAuthProviderResponse
+	(*UserPlatformServiceUpdateThirdAuthProviderResponse)(nil),          // 111: base.user.v1.UserPlatformServiceUpdateThirdAuthProviderResponse
+	(*UserPlatformServiceGetThirdAuthProviderResponse)(nil),             // 112: base.user.v1.UserPlatformServiceGetThirdAuthProviderResponse
+	(*UserPlatformServiceBatchGetThirdAuthProvidersResponse)(nil),       // 113: base.user.v1.UserPlatformServiceBatchGetThirdAuthProvidersResponse
+	(*UserPlatformServiceDeleteThirdAuthProvidersResponse)(nil),         // 114: base.user.v1.UserPlatformServiceDeleteThirdAuthProvidersResponse
+	(*UserPlatformServiceFindUniqueThirdAuthProviderResponse)(nil),      // 115: base.user.v1.UserPlatformServiceFindUniqueThirdAuthProviderResponse
+	(*UserPlatformServiceQueryThirdAuthProviderRowsResponse)(nil),       // 116: base.user.v1.UserPlatformServiceQueryThirdAuthProviderRowsResponse
+	(*UserPlatformServiceCountThirdAuthProvidersResponse)(nil),          // 117: base.user.v1.UserPlatformServiceCountThirdAuthProvidersResponse
+	(*UserPlatformServiceListThirdAuthProvidersResponse)(nil),           // 118: base.user.v1.UserPlatformServiceListThirdAuthProvidersResponse
+	(*UserPlatformServiceEnableThirdAuthProvidersResponse)(nil),         // 119: base.user.v1.UserPlatformServiceEnableThirdAuthProvidersResponse
+	(*UserPlatformServiceDisableThirdAuthProvidersResponse)(nil),        // 120: base.user.v1.UserPlatformServiceDisableThirdAuthProvidersResponse
+	(*UserPlatformServiceCreateUserResponse)(nil),                       // 121: base.user.v1.UserPlatformServiceCreateUserResponse
+	(*UserPlatformServiceBatchCreateUsersResponse)(nil),                 // 122: base.user.v1.UserPlatformServiceBatchCreateUsersResponse
+	(*UserPlatformServiceUpdateUserResponse)(nil),                       // 123: base.user.v1.UserPlatformServiceUpdateUserResponse
+	(*UserPlatformServiceBatchUpdateUsersResponse)(nil),                 // 124: base.user.v1.UserPlatformServiceBatchUpdateUsersResponse
+	(*UserPlatformServiceGetUserResponse)(nil),                          // 125: base.user.v1.UserPlatformServiceGetUserResponse
+	(*UserPlatformServiceBatchGetUsersResponse)(nil),                    // 126: base.user.v1.UserPlatformServiceBatchGetUsersResponse
+	(*UserPlatformServiceDeleteUsersResponse)(nil),                      // 127: base.user.v1.UserPlatformServiceDeleteUsersResponse
+	(*UserPlatformServiceFindUniqueUserResponse)(nil),                   // 128: base.user.v1.UserPlatformServiceFindUniqueUserResponse
+	(*UserPlatformServiceQueryUserRowsResponse)(nil),                    // 129: base.user.v1.UserPlatformServiceQueryUserRowsResponse
+	(*UserPlatformServiceCountUsersResponse)(nil),                       // 130: base.user.v1.UserPlatformServiceCountUsersResponse
+	(*UserPlatformServiceListUsersResponse)(nil),                        // 131: base.user.v1.UserPlatformServiceListUsersResponse
+	(*UserPlatformServiceEnableUsersResponse)(nil),                      // 132: base.user.v1.UserPlatformServiceEnableUsersResponse
+	(*UserPlatformServiceDisableUsersResponse)(nil),                     // 133: base.user.v1.UserPlatformServiceDisableUsersResponse
+	(*UserPlatformServiceGetWechatResponse)(nil),                        // 134: base.user.v1.UserPlatformServiceGetWechatResponse
+	(*UserPlatformServiceBatchGetWechatsResponse)(nil),                  // 135: base.user.v1.UserPlatformServiceBatchGetWechatsResponse
+	(*UserPlatformServiceFindUniqueWechatResponse)(nil),                 // 136: base.user.v1.UserPlatformServiceFindUniqueWechatResponse
+	(*UserPlatformServiceQueryWechatRowsResponse)(nil),                  // 137: base.user.v1.UserPlatformServiceQueryWechatRowsResponse
+	(*UserPlatformServiceCountWechatsResponse)(nil),                     // 138: base.user.v1.UserPlatformServiceCountWechatsResponse
+	(*UserPlatformServiceListWechatsResponse)(nil),                      // 139: base.user.v1.UserPlatformServiceListWechatsResponse
+	(*UserPlatformServiceListUserSummariesResponse)(nil),                // 140: base.user.v1.UserPlatformServiceListUserSummariesResponse
+	(*UserPlatformServiceListAppSummariesResponse)(nil),                 // 141: base.user.v1.UserPlatformServiceListAppSummariesResponse
+	(*UserPlatformServiceCreateUploadCredentialResponse)(nil),           // 142: base.user.v1.UserPlatformServiceCreateUploadCredentialResponse
+	(*UserPlatformServiceGetAuthResponse)(nil),                          // 143: base.user.v1.UserPlatformServiceGetAuthResponse
+	(*UserPlatformServiceUpdateAuthResponse)(nil),                       // 144: base.user.v1.UserPlatformServiceUpdateAuthResponse
+	(*UserPlatformServiceGetAuthCacheResponse)(nil),                     // 145: base.user.v1.UserPlatformServiceGetAuthCacheResponse
+	(*UserPlatformServiceRefreshAuthCacheResponse)(nil),                 // 146: base.user.v1.UserPlatformServiceRefreshAuthCacheResponse
+	(*UserPlatformServiceDeleteAuthCacheResponse)(nil),                  // 147: base.user.v1.UserPlatformServiceDeleteAuthCacheResponse
+	(*UserPlatformServiceQueryRecycledUsersResponse)(nil),               // 148: base.user.v1.UserPlatformServiceQueryRecycledUsersResponse
+	(*UserPlatformServiceRestoreUserResponse)(nil),                      // 149: base.user.v1.UserPlatformServiceRestoreUserResponse
+	(*UserPlatformServiceCloseUserResponse)(nil),                        // 150: base.user.v1.UserPlatformServiceCloseUserResponse
+	(*UserPlatformServiceRestoreAppResponse)(nil),                       // 151: base.user.v1.UserPlatformServiceRestoreAppResponse
+	(*UserPlatformServiceDeleteThirdAccountSyncResponse)(nil),           // 152: base.user.v1.UserPlatformServiceDeleteThirdAccountSyncResponse
+	(*UserPlatformServiceProcessThirdAccountSyncResponse)(nil),          // 153: base.user.v1.UserPlatformServiceProcessThirdAccountSyncResponse
+	(*UserPlatformServiceStartProfileBackfillResponse)(nil),             // 154: base.user.v1.UserPlatformServiceStartProfileBackfillResponse
+	(*UserPlatformServiceGetProfileBackfillResponse)(nil),               // 155: base.user.v1.UserPlatformServiceGetProfileBackfillResponse
 }
 var file_base_user_v1_service_platform_proto_depIdxs = []int32{
 	0,   // 0: base.user.v1.UserPlatformService.Health:input_type -> base.user.v1.UserPlatformServiceHealthRequest
@@ -332,98 +338,102 @@ var file_base_user_v1_service_platform_proto_depIdxs = []int32{
 	59,  // 59: base.user.v1.UserPlatformService.QueryWechatRows:input_type -> base.user.v1.UserPlatformServiceQueryWechatRowsRequest
 	60,  // 60: base.user.v1.UserPlatformService.CountWechats:input_type -> base.user.v1.UserPlatformServiceCountWechatsRequest
 	61,  // 61: base.user.v1.UserPlatformService.ListWechats:input_type -> base.user.v1.UserPlatformServiceListWechatsRequest
-	62,  // 62: base.user.v1.UserPlatformService.CreateUploadCredential:input_type -> base.user.v1.UserPlatformServiceCreateUploadCredentialRequest
-	63,  // 63: base.user.v1.UserPlatformService.GetAuth:input_type -> base.user.v1.UserPlatformServiceGetAuthRequest
-	64,  // 64: base.user.v1.UserPlatformService.UpdateAuth:input_type -> base.user.v1.UserPlatformServiceUpdateAuthRequest
-	65,  // 65: base.user.v1.UserPlatformService.GetAuthCache:input_type -> base.user.v1.UserPlatformServiceGetAuthCacheRequest
-	66,  // 66: base.user.v1.UserPlatformService.RefreshAuthCache:input_type -> base.user.v1.UserPlatformServiceRefreshAuthCacheRequest
-	67,  // 67: base.user.v1.UserPlatformService.DeleteAuthCache:input_type -> base.user.v1.UserPlatformServiceDeleteAuthCacheRequest
-	68,  // 68: base.user.v1.UserPlatformService.QueryRecycledUsers:input_type -> base.user.v1.UserPlatformServiceQueryRecycledUsersRequest
-	69,  // 69: base.user.v1.UserPlatformService.RestoreUser:input_type -> base.user.v1.UserPlatformServiceRestoreUserRequest
-	70,  // 70: base.user.v1.UserPlatformService.CloseUser:input_type -> base.user.v1.UserPlatformServiceCloseUserRequest
-	71,  // 71: base.user.v1.UserPlatformService.RestoreApp:input_type -> base.user.v1.UserPlatformServiceRestoreAppRequest
-	72,  // 72: base.user.v1.UserPlatformService.DeleteThirdAccountSync:input_type -> base.user.v1.UserPlatformServiceDeleteThirdAccountSyncRequest
-	73,  // 73: base.user.v1.UserPlatformService.ProcessThirdAccountSync:input_type -> base.user.v1.UserPlatformServiceProcessThirdAccountSyncRequest
-	74,  // 74: base.user.v1.UserPlatformService.StartProfileBackfill:input_type -> base.user.v1.UserPlatformServiceStartProfileBackfillRequest
-	75,  // 75: base.user.v1.UserPlatformService.GetProfileBackfill:input_type -> base.user.v1.UserPlatformServiceGetProfileBackfillRequest
-	76,  // 76: base.user.v1.UserPlatformService.Health:output_type -> base.user.v1.UserPlatformServiceHealthResponse
-	77,  // 77: base.user.v1.UserPlatformService.CreateApp:output_type -> base.user.v1.UserPlatformServiceCreateAppResponse
-	78,  // 78: base.user.v1.UserPlatformService.UpdateApp:output_type -> base.user.v1.UserPlatformServiceUpdateAppResponse
-	79,  // 79: base.user.v1.UserPlatformService.GetApp:output_type -> base.user.v1.UserPlatformServiceGetAppResponse
-	80,  // 80: base.user.v1.UserPlatformService.BatchGetApps:output_type -> base.user.v1.UserPlatformServiceBatchGetAppsResponse
-	81,  // 81: base.user.v1.UserPlatformService.DeleteApps:output_type -> base.user.v1.UserPlatformServiceDeleteAppsResponse
-	82,  // 82: base.user.v1.UserPlatformService.FindUniqueApp:output_type -> base.user.v1.UserPlatformServiceFindUniqueAppResponse
-	83,  // 83: base.user.v1.UserPlatformService.QueryAppRows:output_type -> base.user.v1.UserPlatformServiceQueryAppRowsResponse
-	84,  // 84: base.user.v1.UserPlatformService.CountApps:output_type -> base.user.v1.UserPlatformServiceCountAppsResponse
-	85,  // 85: base.user.v1.UserPlatformService.ListApps:output_type -> base.user.v1.UserPlatformServiceListAppsResponse
-	86,  // 86: base.user.v1.UserPlatformService.EnableApps:output_type -> base.user.v1.UserPlatformServiceEnableAppsResponse
-	87,  // 87: base.user.v1.UserPlatformService.DisableApps:output_type -> base.user.v1.UserPlatformServiceDisableAppsResponse
-	88,  // 88: base.user.v1.UserPlatformService.GetAppCache:output_type -> base.user.v1.UserPlatformServiceGetAppCacheResponse
-	89,  // 89: base.user.v1.UserPlatformService.RefreshAppCache:output_type -> base.user.v1.UserPlatformServiceRefreshAppCacheResponse
-	90,  // 90: base.user.v1.UserPlatformService.BatchGetAppCaches:output_type -> base.user.v1.UserPlatformServiceBatchGetAppCachesResponse
-	91,  // 91: base.user.v1.UserPlatformService.BatchRefreshAppCaches:output_type -> base.user.v1.UserPlatformServiceBatchRefreshAppCachesResponse
-	92,  // 92: base.user.v1.UserPlatformService.DeleteAppCaches:output_type -> base.user.v1.UserPlatformServiceDeleteAppCachesResponse
-	93,  // 93: base.user.v1.UserPlatformService.GetAppCacheByDomain:output_type -> base.user.v1.UserPlatformServiceGetAppCacheByDomainResponse
-	94,  // 94: base.user.v1.UserPlatformService.RefreshAppCacheByDomain:output_type -> base.user.v1.UserPlatformServiceRefreshAppCacheByDomainResponse
-	95,  // 95: base.user.v1.UserPlatformService.BatchGetAppCachesByDomain:output_type -> base.user.v1.UserPlatformServiceBatchGetAppCachesByDomainResponse
-	96,  // 96: base.user.v1.UserPlatformService.BatchRefreshAppCachesByDomain:output_type -> base.user.v1.UserPlatformServiceBatchRefreshAppCachesByDomainResponse
-	97,  // 97: base.user.v1.UserPlatformService.DeleteAppCachesByDomain:output_type -> base.user.v1.UserPlatformServiceDeleteAppCachesByDomainResponse
-	98,  // 98: base.user.v1.UserPlatformService.CreateThirdAccount:output_type -> base.user.v1.UserPlatformServiceCreateThirdAccountResponse
-	99,  // 99: base.user.v1.UserPlatformService.BatchCreateThirdAccounts:output_type -> base.user.v1.UserPlatformServiceBatchCreateThirdAccountsResponse
-	100, // 100: base.user.v1.UserPlatformService.UpdateThirdAccount:output_type -> base.user.v1.UserPlatformServiceUpdateThirdAccountResponse
-	101, // 101: base.user.v1.UserPlatformService.GetThirdAccount:output_type -> base.user.v1.UserPlatformServiceGetThirdAccountResponse
-	102, // 102: base.user.v1.UserPlatformService.QueryThirdAccountRows:output_type -> base.user.v1.UserPlatformServiceQueryThirdAccountRowsResponse
-	103, // 103: base.user.v1.UserPlatformService.CountThirdAccounts:output_type -> base.user.v1.UserPlatformServiceCountThirdAccountsResponse
-	104, // 104: base.user.v1.UserPlatformService.ListThirdAccounts:output_type -> base.user.v1.UserPlatformServiceListThirdAccountsResponse
-	105, // 105: base.user.v1.UserPlatformService.CreateThirdAccountSyncItem:output_type -> base.user.v1.UserPlatformServiceCreateThirdAccountSyncItemResponse
-	106, // 106: base.user.v1.UserPlatformService.BatchCreateThirdAccountSyncItems:output_type -> base.user.v1.UserPlatformServiceBatchCreateThirdAccountSyncItemsResponse
-	107, // 107: base.user.v1.UserPlatformService.ListThirdAccountSyncItems:output_type -> base.user.v1.UserPlatformServiceListThirdAccountSyncItemsResponse
-	108, // 108: base.user.v1.UserPlatformService.CreateThirdAuthProvider:output_type -> base.user.v1.UserPlatformServiceCreateThirdAuthProviderResponse
-	109, // 109: base.user.v1.UserPlatformService.UpdateThirdAuthProvider:output_type -> base.user.v1.UserPlatformServiceUpdateThirdAuthProviderResponse
-	110, // 110: base.user.v1.UserPlatformService.GetThirdAuthProvider:output_type -> base.user.v1.UserPlatformServiceGetThirdAuthProviderResponse
-	111, // 111: base.user.v1.UserPlatformService.BatchGetThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceBatchGetThirdAuthProvidersResponse
-	112, // 112: base.user.v1.UserPlatformService.DeleteThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceDeleteThirdAuthProvidersResponse
-	113, // 113: base.user.v1.UserPlatformService.FindUniqueThirdAuthProvider:output_type -> base.user.v1.UserPlatformServiceFindUniqueThirdAuthProviderResponse
-	114, // 114: base.user.v1.UserPlatformService.QueryThirdAuthProviderRows:output_type -> base.user.v1.UserPlatformServiceQueryThirdAuthProviderRowsResponse
-	115, // 115: base.user.v1.UserPlatformService.CountThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceCountThirdAuthProvidersResponse
-	116, // 116: base.user.v1.UserPlatformService.ListThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceListThirdAuthProvidersResponse
-	117, // 117: base.user.v1.UserPlatformService.EnableThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceEnableThirdAuthProvidersResponse
-	118, // 118: base.user.v1.UserPlatformService.DisableThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceDisableThirdAuthProvidersResponse
-	119, // 119: base.user.v1.UserPlatformService.CreateUser:output_type -> base.user.v1.UserPlatformServiceCreateUserResponse
-	120, // 120: base.user.v1.UserPlatformService.BatchCreateUsers:output_type -> base.user.v1.UserPlatformServiceBatchCreateUsersResponse
-	121, // 121: base.user.v1.UserPlatformService.UpdateUser:output_type -> base.user.v1.UserPlatformServiceUpdateUserResponse
-	122, // 122: base.user.v1.UserPlatformService.BatchUpdateUsers:output_type -> base.user.v1.UserPlatformServiceBatchUpdateUsersResponse
-	123, // 123: base.user.v1.UserPlatformService.GetUser:output_type -> base.user.v1.UserPlatformServiceGetUserResponse
-	124, // 124: base.user.v1.UserPlatformService.BatchGetUsers:output_type -> base.user.v1.UserPlatformServiceBatchGetUsersResponse
-	125, // 125: base.user.v1.UserPlatformService.DeleteUsers:output_type -> base.user.v1.UserPlatformServiceDeleteUsersResponse
-	126, // 126: base.user.v1.UserPlatformService.FindUniqueUser:output_type -> base.user.v1.UserPlatformServiceFindUniqueUserResponse
-	127, // 127: base.user.v1.UserPlatformService.QueryUserRows:output_type -> base.user.v1.UserPlatformServiceQueryUserRowsResponse
-	128, // 128: base.user.v1.UserPlatformService.CountUsers:output_type -> base.user.v1.UserPlatformServiceCountUsersResponse
-	129, // 129: base.user.v1.UserPlatformService.ListUsers:output_type -> base.user.v1.UserPlatformServiceListUsersResponse
-	130, // 130: base.user.v1.UserPlatformService.EnableUsers:output_type -> base.user.v1.UserPlatformServiceEnableUsersResponse
-	131, // 131: base.user.v1.UserPlatformService.DisableUsers:output_type -> base.user.v1.UserPlatformServiceDisableUsersResponse
-	132, // 132: base.user.v1.UserPlatformService.GetWechat:output_type -> base.user.v1.UserPlatformServiceGetWechatResponse
-	133, // 133: base.user.v1.UserPlatformService.BatchGetWechats:output_type -> base.user.v1.UserPlatformServiceBatchGetWechatsResponse
-	134, // 134: base.user.v1.UserPlatformService.FindUniqueWechat:output_type -> base.user.v1.UserPlatformServiceFindUniqueWechatResponse
-	135, // 135: base.user.v1.UserPlatformService.QueryWechatRows:output_type -> base.user.v1.UserPlatformServiceQueryWechatRowsResponse
-	136, // 136: base.user.v1.UserPlatformService.CountWechats:output_type -> base.user.v1.UserPlatformServiceCountWechatsResponse
-	137, // 137: base.user.v1.UserPlatformService.ListWechats:output_type -> base.user.v1.UserPlatformServiceListWechatsResponse
-	138, // 138: base.user.v1.UserPlatformService.CreateUploadCredential:output_type -> base.user.v1.UserPlatformServiceCreateUploadCredentialResponse
-	139, // 139: base.user.v1.UserPlatformService.GetAuth:output_type -> base.user.v1.UserPlatformServiceGetAuthResponse
-	140, // 140: base.user.v1.UserPlatformService.UpdateAuth:output_type -> base.user.v1.UserPlatformServiceUpdateAuthResponse
-	141, // 141: base.user.v1.UserPlatformService.GetAuthCache:output_type -> base.user.v1.UserPlatformServiceGetAuthCacheResponse
-	142, // 142: base.user.v1.UserPlatformService.RefreshAuthCache:output_type -> base.user.v1.UserPlatformServiceRefreshAuthCacheResponse
-	143, // 143: base.user.v1.UserPlatformService.DeleteAuthCache:output_type -> base.user.v1.UserPlatformServiceDeleteAuthCacheResponse
-	144, // 144: base.user.v1.UserPlatformService.QueryRecycledUsers:output_type -> base.user.v1.UserPlatformServiceQueryRecycledUsersResponse
-	145, // 145: base.user.v1.UserPlatformService.RestoreUser:output_type -> base.user.v1.UserPlatformServiceRestoreUserResponse
-	146, // 146: base.user.v1.UserPlatformService.CloseUser:output_type -> base.user.v1.UserPlatformServiceCloseUserResponse
-	147, // 147: base.user.v1.UserPlatformService.RestoreApp:output_type -> base.user.v1.UserPlatformServiceRestoreAppResponse
-	148, // 148: base.user.v1.UserPlatformService.DeleteThirdAccountSync:output_type -> base.user.v1.UserPlatformServiceDeleteThirdAccountSyncResponse
-	149, // 149: base.user.v1.UserPlatformService.ProcessThirdAccountSync:output_type -> base.user.v1.UserPlatformServiceProcessThirdAccountSyncResponse
-	150, // 150: base.user.v1.UserPlatformService.StartProfileBackfill:output_type -> base.user.v1.UserPlatformServiceStartProfileBackfillResponse
-	151, // 151: base.user.v1.UserPlatformService.GetProfileBackfill:output_type -> base.user.v1.UserPlatformServiceGetProfileBackfillResponse
-	76,  // [76:152] is the sub-list for method output_type
-	0,   // [0:76] is the sub-list for method input_type
+	62,  // 62: base.user.v1.UserPlatformService.ListUserSummaries:input_type -> base.user.v1.UserPlatformServiceListUserSummariesRequest
+	63,  // 63: base.user.v1.UserPlatformService.ListAppSummaries:input_type -> base.user.v1.UserPlatformServiceListAppSummariesRequest
+	64,  // 64: base.user.v1.UserPlatformService.CreateUploadCredential:input_type -> base.user.v1.UserPlatformServiceCreateUploadCredentialRequest
+	65,  // 65: base.user.v1.UserPlatformService.GetAuth:input_type -> base.user.v1.UserPlatformServiceGetAuthRequest
+	66,  // 66: base.user.v1.UserPlatformService.UpdateAuth:input_type -> base.user.v1.UserPlatformServiceUpdateAuthRequest
+	67,  // 67: base.user.v1.UserPlatformService.GetAuthCache:input_type -> base.user.v1.UserPlatformServiceGetAuthCacheRequest
+	68,  // 68: base.user.v1.UserPlatformService.RefreshAuthCache:input_type -> base.user.v1.UserPlatformServiceRefreshAuthCacheRequest
+	69,  // 69: base.user.v1.UserPlatformService.DeleteAuthCache:input_type -> base.user.v1.UserPlatformServiceDeleteAuthCacheRequest
+	70,  // 70: base.user.v1.UserPlatformService.QueryRecycledUsers:input_type -> base.user.v1.UserPlatformServiceQueryRecycledUsersRequest
+	71,  // 71: base.user.v1.UserPlatformService.RestoreUser:input_type -> base.user.v1.UserPlatformServiceRestoreUserRequest
+	72,  // 72: base.user.v1.UserPlatformService.CloseUser:input_type -> base.user.v1.UserPlatformServiceCloseUserRequest
+	73,  // 73: base.user.v1.UserPlatformService.RestoreApp:input_type -> base.user.v1.UserPlatformServiceRestoreAppRequest
+	74,  // 74: base.user.v1.UserPlatformService.DeleteThirdAccountSync:input_type -> base.user.v1.UserPlatformServiceDeleteThirdAccountSyncRequest
+	75,  // 75: base.user.v1.UserPlatformService.ProcessThirdAccountSync:input_type -> base.user.v1.UserPlatformServiceProcessThirdAccountSyncRequest
+	76,  // 76: base.user.v1.UserPlatformService.StartProfileBackfill:input_type -> base.user.v1.UserPlatformServiceStartProfileBackfillRequest
+	77,  // 77: base.user.v1.UserPlatformService.GetProfileBackfill:input_type -> base.user.v1.UserPlatformServiceGetProfileBackfillRequest
+	78,  // 78: base.user.v1.UserPlatformService.Health:output_type -> base.user.v1.UserPlatformServiceHealthResponse
+	79,  // 79: base.user.v1.UserPlatformService.CreateApp:output_type -> base.user.v1.UserPlatformServiceCreateAppResponse
+	80,  // 80: base.user.v1.UserPlatformService.UpdateApp:output_type -> base.user.v1.UserPlatformServiceUpdateAppResponse
+	81,  // 81: base.user.v1.UserPlatformService.GetApp:output_type -> base.user.v1.UserPlatformServiceGetAppResponse
+	82,  // 82: base.user.v1.UserPlatformService.BatchGetApps:output_type -> base.user.v1.UserPlatformServiceBatchGetAppsResponse
+	83,  // 83: base.user.v1.UserPlatformService.DeleteApps:output_type -> base.user.v1.UserPlatformServiceDeleteAppsResponse
+	84,  // 84: base.user.v1.UserPlatformService.FindUniqueApp:output_type -> base.user.v1.UserPlatformServiceFindUniqueAppResponse
+	85,  // 85: base.user.v1.UserPlatformService.QueryAppRows:output_type -> base.user.v1.UserPlatformServiceQueryAppRowsResponse
+	86,  // 86: base.user.v1.UserPlatformService.CountApps:output_type -> base.user.v1.UserPlatformServiceCountAppsResponse
+	87,  // 87: base.user.v1.UserPlatformService.ListApps:output_type -> base.user.v1.UserPlatformServiceListAppsResponse
+	88,  // 88: base.user.v1.UserPlatformService.EnableApps:output_type -> base.user.v1.UserPlatformServiceEnableAppsResponse
+	89,  // 89: base.user.v1.UserPlatformService.DisableApps:output_type -> base.user.v1.UserPlatformServiceDisableAppsResponse
+	90,  // 90: base.user.v1.UserPlatformService.GetAppCache:output_type -> base.user.v1.UserPlatformServiceGetAppCacheResponse
+	91,  // 91: base.user.v1.UserPlatformService.RefreshAppCache:output_type -> base.user.v1.UserPlatformServiceRefreshAppCacheResponse
+	92,  // 92: base.user.v1.UserPlatformService.BatchGetAppCaches:output_type -> base.user.v1.UserPlatformServiceBatchGetAppCachesResponse
+	93,  // 93: base.user.v1.UserPlatformService.BatchRefreshAppCaches:output_type -> base.user.v1.UserPlatformServiceBatchRefreshAppCachesResponse
+	94,  // 94: base.user.v1.UserPlatformService.DeleteAppCaches:output_type -> base.user.v1.UserPlatformServiceDeleteAppCachesResponse
+	95,  // 95: base.user.v1.UserPlatformService.GetAppCacheByDomain:output_type -> base.user.v1.UserPlatformServiceGetAppCacheByDomainResponse
+	96,  // 96: base.user.v1.UserPlatformService.RefreshAppCacheByDomain:output_type -> base.user.v1.UserPlatformServiceRefreshAppCacheByDomainResponse
+	97,  // 97: base.user.v1.UserPlatformService.BatchGetAppCachesByDomain:output_type -> base.user.v1.UserPlatformServiceBatchGetAppCachesByDomainResponse
+	98,  // 98: base.user.v1.UserPlatformService.BatchRefreshAppCachesByDomain:output_type -> base.user.v1.UserPlatformServiceBatchRefreshAppCachesByDomainResponse
+	99,  // 99: base.user.v1.UserPlatformService.DeleteAppCachesByDomain:output_type -> base.user.v1.UserPlatformServiceDeleteAppCachesByDomainResponse
+	100, // 100: base.user.v1.UserPlatformService.CreateThirdAccount:output_type -> base.user.v1.UserPlatformServiceCreateThirdAccountResponse
+	101, // 101: base.user.v1.UserPlatformService.BatchCreateThirdAccounts:output_type -> base.user.v1.UserPlatformServiceBatchCreateThirdAccountsResponse
+	102, // 102: base.user.v1.UserPlatformService.UpdateThirdAccount:output_type -> base.user.v1.UserPlatformServiceUpdateThirdAccountResponse
+	103, // 103: base.user.v1.UserPlatformService.GetThirdAccount:output_type -> base.user.v1.UserPlatformServiceGetThirdAccountResponse
+	104, // 104: base.user.v1.UserPlatformService.QueryThirdAccountRows:output_type -> base.user.v1.UserPlatformServiceQueryThirdAccountRowsResponse
+	105, // 105: base.user.v1.UserPlatformService.CountThirdAccounts:output_type -> base.user.v1.UserPlatformServiceCountThirdAccountsResponse
+	106, // 106: base.user.v1.UserPlatformService.ListThirdAccounts:output_type -> base.user.v1.UserPlatformServiceListThirdAccountsResponse
+	107, // 107: base.user.v1.UserPlatformService.CreateThirdAccountSyncItem:output_type -> base.user.v1.UserPlatformServiceCreateThirdAccountSyncItemResponse
+	108, // 108: base.user.v1.UserPlatformService.BatchCreateThirdAccountSyncItems:output_type -> base.user.v1.UserPlatformServiceBatchCreateThirdAccountSyncItemsResponse
+	109, // 109: base.user.v1.UserPlatformService.ListThirdAccountSyncItems:output_type -> base.user.v1.UserPlatformServiceListThirdAccountSyncItemsResponse
+	110, // 110: base.user.v1.UserPlatformService.CreateThirdAuthProvider:output_type -> base.user.v1.UserPlatformServiceCreateThirdAuthProviderResponse
+	111, // 111: base.user.v1.UserPlatformService.UpdateThirdAuthProvider:output_type -> base.user.v1.UserPlatformServiceUpdateThirdAuthProviderResponse
+	112, // 112: base.user.v1.UserPlatformService.GetThirdAuthProvider:output_type -> base.user.v1.UserPlatformServiceGetThirdAuthProviderResponse
+	113, // 113: base.user.v1.UserPlatformService.BatchGetThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceBatchGetThirdAuthProvidersResponse
+	114, // 114: base.user.v1.UserPlatformService.DeleteThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceDeleteThirdAuthProvidersResponse
+	115, // 115: base.user.v1.UserPlatformService.FindUniqueThirdAuthProvider:output_type -> base.user.v1.UserPlatformServiceFindUniqueThirdAuthProviderResponse
+	116, // 116: base.user.v1.UserPlatformService.QueryThirdAuthProviderRows:output_type -> base.user.v1.UserPlatformServiceQueryThirdAuthProviderRowsResponse
+	117, // 117: base.user.v1.UserPlatformService.CountThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceCountThirdAuthProvidersResponse
+	118, // 118: base.user.v1.UserPlatformService.ListThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceListThirdAuthProvidersResponse
+	119, // 119: base.user.v1.UserPlatformService.EnableThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceEnableThirdAuthProvidersResponse
+	120, // 120: base.user.v1.UserPlatformService.DisableThirdAuthProviders:output_type -> base.user.v1.UserPlatformServiceDisableThirdAuthProvidersResponse
+	121, // 121: base.user.v1.UserPlatformService.CreateUser:output_type -> base.user.v1.UserPlatformServiceCreateUserResponse
+	122, // 122: base.user.v1.UserPlatformService.BatchCreateUsers:output_type -> base.user.v1.UserPlatformServiceBatchCreateUsersResponse
+	123, // 123: base.user.v1.UserPlatformService.UpdateUser:output_type -> base.user.v1.UserPlatformServiceUpdateUserResponse
+	124, // 124: base.user.v1.UserPlatformService.BatchUpdateUsers:output_type -> base.user.v1.UserPlatformServiceBatchUpdateUsersResponse
+	125, // 125: base.user.v1.UserPlatformService.GetUser:output_type -> base.user.v1.UserPlatformServiceGetUserResponse
+	126, // 126: base.user.v1.UserPlatformService.BatchGetUsers:output_type -> base.user.v1.UserPlatformServiceBatchGetUsersResponse
+	127, // 127: base.user.v1.UserPlatformService.DeleteUsers:output_type -> base.user.v1.UserPlatformServiceDeleteUsersResponse
+	128, // 128: base.user.v1.UserPlatformService.FindUniqueUser:output_type -> base.user.v1.UserPlatformServiceFindUniqueUserResponse
+	129, // 129: base.user.v1.UserPlatformService.QueryUserRows:output_type -> base.user.v1.UserPlatformServiceQueryUserRowsResponse
+	130, // 130: base.user.v1.UserPlatformService.CountUsers:output_type -> base.user.v1.UserPlatformServiceCountUsersResponse
+	131, // 131: base.user.v1.UserPlatformService.ListUsers:output_type -> base.user.v1.UserPlatformServiceListUsersResponse
+	132, // 132: base.user.v1.UserPlatformService.EnableUsers:output_type -> base.user.v1.UserPlatformServiceEnableUsersResponse
+	133, // 133: base.user.v1.UserPlatformService.DisableUsers:output_type -> base.user.v1.UserPlatformServiceDisableUsersResponse
+	134, // 134: base.user.v1.UserPlatformService.GetWechat:output_type -> base.user.v1.UserPlatformServiceGetWechatResponse
+	135, // 135: base.user.v1.UserPlatformService.BatchGetWechats:output_type -> base.user.v1.UserPlatformServiceBatchGetWechatsResponse
+	136, // 136: base.user.v1.UserPlatformService.FindUniqueWechat:output_type -> base.user.v1.UserPlatformServiceFindUniqueWechatResponse
+	137, // 137: base.user.v1.UserPlatformService.QueryWechatRows:output_type -> base.user.v1.UserPlatformServiceQueryWechatRowsResponse
+	138, // 138: base.user.v1.UserPlatformService.CountWechats:output_type -> base.user.v1.UserPlatformServiceCountWechatsResponse
+	139, // 139: base.user.v1.UserPlatformService.ListWechats:output_type -> base.user.v1.UserPlatformServiceListWechatsResponse
+	140, // 140: base.user.v1.UserPlatformService.ListUserSummaries:output_type -> base.user.v1.UserPlatformServiceListUserSummariesResponse
+	141, // 141: base.user.v1.UserPlatformService.ListAppSummaries:output_type -> base.user.v1.UserPlatformServiceListAppSummariesResponse
+	142, // 142: base.user.v1.UserPlatformService.CreateUploadCredential:output_type -> base.user.v1.UserPlatformServiceCreateUploadCredentialResponse
+	143, // 143: base.user.v1.UserPlatformService.GetAuth:output_type -> base.user.v1.UserPlatformServiceGetAuthResponse
+	144, // 144: base.user.v1.UserPlatformService.UpdateAuth:output_type -> base.user.v1.UserPlatformServiceUpdateAuthResponse
+	145, // 145: base.user.v1.UserPlatformService.GetAuthCache:output_type -> base.user.v1.UserPlatformServiceGetAuthCacheResponse
+	146, // 146: base.user.v1.UserPlatformService.RefreshAuthCache:output_type -> base.user.v1.UserPlatformServiceRefreshAuthCacheResponse
+	147, // 147: base.user.v1.UserPlatformService.DeleteAuthCache:output_type -> base.user.v1.UserPlatformServiceDeleteAuthCacheResponse
+	148, // 148: base.user.v1.UserPlatformService.QueryRecycledUsers:output_type -> base.user.v1.UserPlatformServiceQueryRecycledUsersResponse
+	149, // 149: base.user.v1.UserPlatformService.RestoreUser:output_type -> base.user.v1.UserPlatformServiceRestoreUserResponse
+	150, // 150: base.user.v1.UserPlatformService.CloseUser:output_type -> base.user.v1.UserPlatformServiceCloseUserResponse
+	151, // 151: base.user.v1.UserPlatformService.RestoreApp:output_type -> base.user.v1.UserPlatformServiceRestoreAppResponse
+	152, // 152: base.user.v1.UserPlatformService.DeleteThirdAccountSync:output_type -> base.user.v1.UserPlatformServiceDeleteThirdAccountSyncResponse
+	153, // 153: base.user.v1.UserPlatformService.ProcessThirdAccountSync:output_type -> base.user.v1.UserPlatformServiceProcessThirdAccountSyncResponse
+	154, // 154: base.user.v1.UserPlatformService.StartProfileBackfill:output_type -> base.user.v1.UserPlatformServiceStartProfileBackfillResponse
+	155, // 155: base.user.v1.UserPlatformService.GetProfileBackfill:output_type -> base.user.v1.UserPlatformServiceGetProfileBackfillResponse
+	78,  // [78:156] is the sub-list for method output_type
+	0,   // [0:78] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

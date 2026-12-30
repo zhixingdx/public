@@ -28,7 +28,7 @@ var File_shared_assessment_v1_service_tenant_proto protoreflect.FileDescriptor
 
 const file_shared_assessment_v1_service_tenant_proto_rawDesc = "" +
 	"\n" +
-	")shared/assessment/v1/service_tenant.proto\x12\x14shared.assessment.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a'shared/assessment/v1/message_auto.proto\x1a/shared/assessment/v1/message_command_auto.proto2\x96\xae\x01\n" +
+	")shared/assessment/v1/service_tenant.proto\x12\x14shared.assessment.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a'shared/assessment/v1/message_auto.proto\x1a/shared/assessment/v1/message_command_auto.proto2\xc5\xe6\x01\n" +
 	"\x17AssessmentTenantService\x12\xf0\x01\n" +
 	"\x06Health\x12:.shared.assessment.v1.AssessmentTenantServiceHealthRequest\x1a;.shared.assessment.v1.AssessmentTenantServiceHealthResponse\"m\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02\\Z1B/\n" +
 	"\x04HEAD\x12'/api/tenant/v1/shared/assessment/health\x12'/api/tenant/v1/shared/assessment/health\x12\xf9\x01\n" +
@@ -36,19 +36,24 @@ const file_shared_assessment_v1_service_tenant_proto_rawDesc = "" +
 	"\x16ListVisibleAssignments\x12J.shared.assessment.v1.AssessmentTenantServiceListVisibleAssignmentsRequest\x1aK.shared.assessment.v1.AssessmentTenantServiceListVisibleAssignmentsResponse\"O\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02>:\x01*\"9/api/tenant/v1/shared/assessment/visible/assignments:list\x12\x88\x02\n" +
 	"\x1bSubmitAssignmentPublication\x12O.shared.assessment.v1.AssessmentTenantServiceSubmitAssignmentPublicationRequest\x1aP.shared.assessment.v1.AssessmentTenantServiceSubmitAssignmentPublicationResponse\"F\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x028:\x01*\"3/api/tenant/v1/shared/assessment/assignments:submit\x12\x94\x02\n" +
 	"\x18GetAssignmentPublication\x12L.shared.assessment.v1.AssessmentTenantServiceGetAssignmentPublicationRequest\x1aM.shared.assessment.v1.AssessmentTenantServiceGetAssignmentPublicationResponse\"[\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02J\x12H/api/tenant/v1/shared/assessment/assignmentPublications/{application_id}\x12\x90\x02\n" +
-	"\x1dWithdrawAssignmentPublication\x12Q.shared.assessment.v1.AssessmentTenantServiceWithdrawAssignmentPublicationRequest\x1aR.shared.assessment.v1.AssessmentTenantServiceWithdrawAssignmentPublicationResponse\"H\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/assessment/assignments:withdraw\x12\xee\x01\n" +
+	"\x1dWithdrawAssignmentPublication\x12Q.shared.assessment.v1.AssessmentTenantServiceWithdrawAssignmentPublicationRequest\x1aR.shared.assessment.v1.AssessmentTenantServiceWithdrawAssignmentPublicationResponse\"H\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/assessment/assignments:withdraw\x12\xfa\x01\n" +
+	"\x14ListMyQuestionDrafts\x12H.shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsRequest\x1aI.shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsResponse\"M\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02<:\x01*\"7/api/tenant/v1/shared/assessment/me/questionDrafts:list\x12\xf1\x01\n" +
+	"\x12GetMyQuestionDraft\x12F.shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftRequest\x1aG.shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x029\x127/api/tenant/v1/shared/assessment/me/questionDrafts/{id}\x12\xee\x01\n" +
 	"\x11ListMyPaperDrafts\x12E.shared.assessment.v1.AssessmentTenantServiceListMyPaperDraftsRequest\x1aF.shared.assessment.v1.AssessmentTenantServiceListMyPaperDraftsResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x029:\x01*\"4/api/tenant/v1/shared/assessment/me/paperDrafts:list\x12\xe5\x01\n" +
-	"\x0fGetMyPaperDraft\x12C.shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftRequest\x1aD.shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftResponse\"G\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x026\x124/api/tenant/v1/shared/assessment/me/paperDrafts/{id}\x12\xf4\x01\n" +
+	"\x0fGetMyPaperDraft\x12C.shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftRequest\x1aD.shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftResponse\"G\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x026\x124/api/tenant/v1/shared/assessment/me/paperDrafts/{id}\x12\xf2\x01\n" +
+	"\x12ListMyRubricDrafts\x12F.shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsRequest\x1aG.shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/assessment/me/rubricDrafts:list\x12\xe9\x01\n" +
+	"\x10GetMyRubricDraft\x12D.shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftRequest\x1aE.shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftResponse\"H\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x027\x125/api/tenant/v1/shared/assessment/me/rubricDrafts/{id}\x12\x92\x02\n" +
+	"\x1aListMyReportTemplateDrafts\x12N.shared.assessment.v1.AssessmentTenantServiceListMyReportTemplateDraftsRequest\x1aO.shared.assessment.v1.AssessmentTenantServiceListMyReportTemplateDraftsResponse\"S\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02B:\x01*\"=/api/tenant/v1/shared/assessment/me/reportTemplateDrafts:list\x12\x89\x02\n" +
+	"\x18GetMyReportTemplateDraft\x12L.shared.assessment.v1.AssessmentTenantServiceGetMyReportTemplateDraftRequest\x1aM.shared.assessment.v1.AssessmentTenantServiceGetMyReportTemplateDraftResponse\"P\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02?\x12=/api/tenant/v1/shared/assessment/me/reportTemplateDrafts/{id}\x12\xf4\x01\n" +
 	"\x16SubmitPaperPublication\x12J.shared.assessment.v1.AssessmentTenantServiceSubmitPaperPublicationRequest\x1aK.shared.assessment.v1.AssessmentTenantServiceSubmitPaperPublicationResponse\"A\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x023:\x01*\"./api/tenant/v1/shared/assessment/papers:submit\x12\x80\x02\n" +
 	"\x13GetPaperPublication\x12G.shared.assessment.v1.AssessmentTenantServiceGetPaperPublicationRequest\x1aH.shared.assessment.v1.AssessmentTenantServiceGetPaperPublicationResponse\"V\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02E\x12C/api/tenant/v1/shared/assessment/paperPublications/{application_id}\x12\xfc\x01\n" +
-	"\x18WithdrawPaperPublication\x12L.shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationRequest\x1aM.shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationResponse\"C\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x025:\x01*\"0/api/tenant/v1/shared/assessment/papers:withdraw\x12\xfa\x01\n" +
-	"\x14ListMyQuestionDrafts\x12H.shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsRequest\x1aI.shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsResponse\"M\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02<:\x01*\"7/api/tenant/v1/shared/assessment/me/questionDrafts:list\x12\xf1\x01\n" +
-	"\x12GetMyQuestionDraft\x12F.shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftRequest\x1aG.shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x029\x127/api/tenant/v1/shared/assessment/me/questionDrafts/{id}\x12\x80\x02\n" +
+	"\x18WithdrawPaperPublication\x12L.shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationRequest\x1aM.shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationResponse\"C\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x025:\x01*\"0/api/tenant/v1/shared/assessment/papers:withdraw\x12\x80\x02\n" +
 	"\x19SubmitQuestionPublication\x12M.shared.assessment.v1.AssessmentTenantServiceSubmitQuestionPublicationRequest\x1aN.shared.assessment.v1.AssessmentTenantServiceSubmitQuestionPublicationResponse\"D\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x026:\x01*\"1/api/tenant/v1/shared/assessment/questions:submit\x12\x8c\x02\n" +
 	"\x16GetQuestionPublication\x12J.shared.assessment.v1.AssessmentTenantServiceGetQuestionPublicationRequest\x1aK.shared.assessment.v1.AssessmentTenantServiceGetQuestionPublicationResponse\"Y\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02H\x12F/api/tenant/v1/shared/assessment/questionPublications/{application_id}\x12\x88\x02\n" +
-	"\x1bWithdrawQuestionPublication\x12O.shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationRequest\x1aP.shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationResponse\"F\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x028:\x01*\"3/api/tenant/v1/shared/assessment/questions:withdraw\x12\xf2\x01\n" +
-	"\x12ListMyRubricDrafts\x12F.shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsRequest\x1aG.shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/assessment/me/rubricDrafts:list\x12\xe9\x01\n" +
-	"\x10GetMyRubricDraft\x12D.shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftRequest\x1aE.shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftResponse\"H\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x027\x125/api/tenant/v1/shared/assessment/me/rubricDrafts/{id}\x12\xf8\x01\n" +
+	"\x1bWithdrawQuestionPublication\x12O.shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationRequest\x1aP.shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationResponse\"F\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x028:\x01*\"3/api/tenant/v1/shared/assessment/questions:withdraw\x12\x98\x02\n" +
+	"\x1fSubmitReportTemplatePublication\x12S.shared.assessment.v1.AssessmentTenantServiceSubmitReportTemplatePublicationRequest\x1aT.shared.assessment.v1.AssessmentTenantServiceSubmitReportTemplatePublicationResponse\"J\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02<:\x01*\"7/api/tenant/v1/shared/assessment/reportTemplates:submit\x12\xa4\x02\n" +
+	"\x1cGetReportTemplatePublication\x12P.shared.assessment.v1.AssessmentTenantServiceGetReportTemplatePublicationRequest\x1aQ.shared.assessment.v1.AssessmentTenantServiceGetReportTemplatePublicationResponse\"_\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02N\x12L/api/tenant/v1/shared/assessment/reportTemplatePublications/{application_id}\x12\xa0\x02\n" +
+	"!WithdrawReportTemplatePublication\x12U.shared.assessment.v1.AssessmentTenantServiceWithdrawReportTemplatePublicationRequest\x1aV.shared.assessment.v1.AssessmentTenantServiceWithdrawReportTemplatePublicationResponse\"L\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02>:\x01*\"9/api/tenant/v1/shared/assessment/reportTemplates:withdraw\x12\xf8\x01\n" +
 	"\x17SubmitRubricPublication\x12K.shared.assessment.v1.AssessmentTenantServiceSubmitRubricPublicationRequest\x1aL.shared.assessment.v1.AssessmentTenantServiceSubmitRubricPublicationResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x024:\x01*\"//api/tenant/v1/shared/assessment/rubrics:submit\x12\x84\x02\n" +
 	"\x14GetRubricPublication\x12H.shared.assessment.v1.AssessmentTenantServiceGetRubricPublicationRequest\x1aI.shared.assessment.v1.AssessmentTenantServiceGetRubricPublicationResponse\"W\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02F\x12D/api/tenant/v1/shared/assessment/rubricPublications/{application_id}\x12\x80\x02\n" +
 	"\x19WithdrawRubricPublication\x12M.shared.assessment.v1.AssessmentTenantServiceWithdrawRubricPublicationRequest\x1aN.shared.assessment.v1.AssessmentTenantServiceWithdrawRubricPublicationResponse\"D\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x026:\x01*\"1/api/tenant/v1/shared/assessment/rubrics:withdraw\x12\xc8\x01\n" +
@@ -91,8 +96,8 @@ const file_shared_assessment_v1_service_tenant_proto_rawDesc = "" +
 	"\x10ChangeAssignment\x12D.shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest\x1aE.shared.assessment.v1.AssessmentTenantServiceChangeAssignmentResponse\"F\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x028:\x01*\"3/api/tenant/v1/shared/assessment/assignments:change\x12\xe3\x01\n" +
 	"\x0fAdjustCandidate\x12C.shared.assessment.v1.AssessmentTenantServiceAdjustCandidateRequest\x1aD.shared.assessment.v1.AssessmentTenantServiceAdjustCandidateResponse\"E\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x027:\x01*\"2/api/tenant/v1/shared/assessment/candidates:adjust\x12\xe7\x01\n" +
 	"\x0eGetRosterBatch\x12B.shared.assessment.v1.AssessmentTenantServiceGetRosterBatchRequest\x1aC.shared.assessment.v1.AssessmentTenantServiceGetRosterBatchResponse\"L\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02;\x129/api/tenant/v1/shared/assessment/rosterBatches/{batch_id}\x12\xe9\x01\n" +
-	"\x10ListParticipants\x12D.shared.assessment.v1.AssessmentTenantServiceListParticipantsRequest\x1aE.shared.assessment.v1.AssessmentTenantServiceListParticipantsResponse\"H\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x027:\x01*\"2/api/tenant/v1/shared/assessment/participants:list\x12\x93\x02\n" +
-	"\x18GetParticipantSubmission\x12L.shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionRequest\x1aM.shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse\"Z\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02I\x12G/api/tenant/v1/shared/assessment/participantSubmissions/{submission_id}\x12\xf2\x01\n" +
+	"\x10ListParticipants\x12D.shared.assessment.v1.AssessmentTenantServiceListParticipantsRequest\x1aE.shared.assessment.v1.AssessmentTenantServiceListParticipantsResponse\"H\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x027:\x01*\"2/api/tenant/v1/shared/assessment/participants:list\x12\x90\x02\n" +
+	"\x18GetParticipantSubmission\x12L.shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionRequest\x1aM.shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse\"W\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02F\x12D/api/tenant/v1/shared/assessment/participantSubmissions/{attempt_id}\x12\xf2\x01\n" +
 	"\x12ListManagedResults\x12F.shared.assessment.v1.AssessmentTenantServiceListManagedResultsRequest\x1aG.shared.assessment.v1.AssessmentTenantServiceListManagedResultsResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/assessment/managed/results:list\x12\xe2\x01\n" +
 	"\x0fDownloadResults\x12C.shared.assessment.v1.AssessmentTenantServiceDownloadResultsRequest\x1aD.shared.assessment.v1.AssessmentTenantServiceDownloadResultsResponse\"D\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x026:\x01*\"1/api/tenant/v1/shared/assessment/results:download\x12\xda\x01\n" +
 	"\rExportResults\x12A.shared.assessment.v1.AssessmentTenantServiceExportResultsRequest\x1aB.shared.assessment.v1.AssessmentTenantServiceExportResultsResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x024:\x01*\"//api/tenant/v1/shared/assessment/results:export\x12\xe0\x01\n" +
@@ -125,195 +130,277 @@ const file_shared_assessment_v1_service_tenant_proto_rawDesc = "" +
 	"\x12PreviewGradingPlan\x12F.shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanRequest\x1aG.shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanResponse\"H\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/assessment/gradingPlans:preview\x12\xf6\x01\n" +
 	"\x0eGetGradingPlan\x12B.shared.assessment.v1.AssessmentTenantServiceGetGradingPlanRequest\x1aC.shared.assessment.v1.AssessmentTenantServiceGetGradingPlanResponse\"[\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02J\x12H/api/tenant/v1/shared/assessment/assignments/{assignment_id}/gradingPlan\x12\xe5\x01\n" +
 	"\x0fListAiGradeRuns\x12C.shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsRequest\x1aD.shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsResponse\"G\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x026:\x01*\"1/api/tenant/v1/shared/assessment/aiGradeRuns:list\x12\xf7\x01\n" +
-	"\x11GetGradingEffects\x12E.shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsRequest\x1aF.shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsResponse\"S\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02B\x12@/api/tenant/v1/shared/assessment/assignments/{id}/gradingEffectsBCZAgithub.com/zhixingdx/public/api/shared/assessment/v1;assessmentv1b\x06proto3"
+	"\x11GetGradingEffects\x12E.shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsRequest\x1aF.shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsResponse\"S\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02B\x12@/api/tenant/v1/shared/assessment/assignments/{id}/gradingEffects\x12\x83\x02\n" +
+	"\x17SaveReportTemplateDraft\x12K.shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftRequest\x1aL.shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftResponse\"M\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02?:\x01*\":/api/tenant/v1/shared/assessment/reportTemplateDrafts:save\x12\x8f\x02\n" +
+	"\x1aDiscardReportTemplateDraft\x12N.shared.assessment.v1.AssessmentTenantServiceDiscardReportTemplateDraftRequest\x1aO.shared.assessment.v1.AssessmentTenantServiceDiscardReportTemplateDraftResponse\"P\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02B:\x01*\"=/api/tenant/v1/shared/assessment/reportTemplateDrafts:discard\x12\x91\x02\n" +
+	"\x1aListReportTemplateVersions\x12N.shared.assessment.v1.AssessmentTenantServiceListReportTemplateVersionsRequest\x1aO.shared.assessment.v1.AssessmentTenantServiceListReportTemplateVersionsResponse\"R\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02A:\x01*\"</api/tenant/v1/shared/assessment/reportTemplateVersions:list\x12\xa0\x02\n" +
+	"\x18GetReportTemplateVersion\x12L.shared.assessment.v1.AssessmentTenantServiceGetReportTemplateVersionRequest\x1aM.shared.assessment.v1.AssessmentTenantServiceGetReportTemplateVersionResponse\"g\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02V\x12T/api/tenant/v1/shared/assessment/reportTemplates/{resource_id}/versions/{version_id}\x12\xff\x01\n" +
+	"\x16RestrictReportTemplate\x12J.shared.assessment.v1.AssessmentTenantServiceRestrictReportTemplateRequest\x1aK.shared.assessment.v1.AssessmentTenantServiceRestrictReportTemplateResponse\"L\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02>:\x01*\"9/api/tenant/v1/shared/assessment/reportTemplates:restrict\x12\x92\x02\n" +
+	"\x1aListManagedReportTemplates\x12N.shared.assessment.v1.AssessmentTenantServiceListManagedReportTemplatesRequest\x1aO.shared.assessment.v1.AssessmentTenantServiceListManagedReportTemplatesResponse\"S\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02B:\x01*\"=/api/tenant/v1/shared/assessment/managed/reportTemplates:list\x12\xdb\x01\n" +
+	"\rComposeResult\x12A.shared.assessment.v1.AssessmentTenantServiceComposeResultRequest\x1aB.shared.assessment.v1.AssessmentTenantServiceComposeResultResponse\"C\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x025:\x01*\"0/api/tenant/v1/shared/assessment/results:compose\x12\xd7\x01\n" +
+	"\fRevokeResult\x12@.shared.assessment.v1.AssessmentTenantServiceRevokeResultRequest\x1aA.shared.assessment.v1.AssessmentTenantServiceRevokeResultResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x024:\x01*\"//api/tenant/v1/shared/assessment/results:revoke\x12\xd3\x01\n" +
+	"\tGetResult\x12=.shared.assessment.v1.AssessmentTenantServiceGetResultRequest\x1a>.shared.assessment.v1.AssessmentTenantServiceGetResultResponse\"G\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x026\x124/api/tenant/v1/shared/assessment/results/{result_id}\x12\xfa\x01\n" +
+	"\x15ListMyEvaluationTasks\x12I.shared.assessment.v1.AssessmentTenantServiceListMyEvaluationTasksRequest\x1aJ.shared.assessment.v1.AssessmentTenantServiceListMyEvaluationTasksResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x029:\x01*\"4/api/tenant/v1/shared/assessment/me/evaluations:list\x12\xf6\x01\n" +
+	"\x13GetMyEvaluationTask\x12G.shared.assessment.v1.AssessmentTenantServiceGetMyEvaluationTaskRequest\x1aH.shared.assessment.v1.AssessmentTenantServiceGetMyEvaluationTaskResponse\"L\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02;:\x01*\"6/api/tenant/v1/shared/assessment/me/evaluations:detail\x12\xdc\x01\n" +
+	"\fSaveMyRating\x12@.shared.assessment.v1.AssessmentTenantServiceSaveMyRatingRequest\x1aA.shared.assessment.v1.AssessmentTenantServiceSaveMyRatingResponse\"G\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x029:\x01*\"4/api/tenant/v1/shared/assessment/me/evaluations:save\x12\xe4\x01\n" +
+	"\x0eSubmitMyRating\x12B.shared.assessment.v1.AssessmentTenantServiceSubmitMyRatingRequest\x1aC.shared.assessment.v1.AssessmentTenantServiceSubmitMyRatingResponse\"I\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02;:\x01*\"6/api/tenant/v1/shared/assessment/me/evaluations:submit\x12\xed\x01\n" +
+	"\x11ListRatingReviews\x12E.shared.assessment.v1.AssessmentTenantServiceListRatingReviewsRequest\x1aF.shared.assessment.v1.AssessmentTenantServiceListRatingReviewsResponse\"I\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x028:\x01*\"3/api/tenant/v1/shared/assessment/ratingReviews:list\x12\xe9\x01\n" +
+	"\x0fGetRatingReview\x12C.shared.assessment.v1.AssessmentTenantServiceGetRatingReviewRequest\x1aD.shared.assessment.v1.AssessmentTenantServiceGetRatingReviewResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/assessment/ratingReviews:detail\x12\xdd\x01\n" +
+	"\fReviewRating\x12@.shared.assessment.v1.AssessmentTenantServiceReviewRatingRequest\x1aA.shared.assessment.v1.AssessmentTenantServiceReviewRatingResponse\"H\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/assessment/ratingReviews:decide\x12\xf3\x01\n" +
+	"\x13CalculateEvaluation\x12G.shared.assessment.v1.AssessmentTenantServiceCalculateEvaluationRequest\x1aH.shared.assessment.v1.AssessmentTenantServiceCalculateEvaluationResponse\"I\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02;:\x01*\"6/api/tenant/v1/shared/assessment/evaluations:calculate\x12\xd3\x01\n" +
+	"\vIssueReport\x12?.shared.assessment.v1.AssessmentTenantServiceIssueReportRequest\x1a@.shared.assessment.v1.AssessmentTenantServiceIssueReportResponse\"A\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x023:\x01*\"./api/tenant/v1/shared/assessment/reports:issue\x12\xf3\x01\n" +
+	"\x13SetReportDisclosure\x12G.shared.assessment.v1.AssessmentTenantServiceSetReportDisclosureRequest\x1aH.shared.assessment.v1.AssessmentTenantServiceSetReportDisclosureResponse\"I\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02;:\x01*\"6/api/tenant/v1/shared/assessment/reportDisclosures:set\x12\xdc\x01\n" +
+	"\rIssueMyReport\x12A.shared.assessment.v1.AssessmentTenantServiceIssueMyReportRequest\x1aB.shared.assessment.v1.AssessmentTenantServiceIssueMyReportResponse\"D\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x026:\x01*\"1/api/tenant/v1/shared/assessment/me/reports:issue\x12\xde\x01\n" +
+	"\rListMyReports\x12A.shared.assessment.v1.AssessmentTenantServiceListMyReportsRequest\x1aB.shared.assessment.v1.AssessmentTenantServiceListMyReportsResponse\"F\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x025:\x01*\"0/api/tenant/v1/shared/assessment/me/reports:list\x12\xdd\x01\n" +
+	"\vGetMyReport\x12?.shared.assessment.v1.AssessmentTenantServiceGetMyReportRequest\x1a@.shared.assessment.v1.AssessmentTenantServiceGetMyReportResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02:\x128/api/tenant/v1/shared/assessment/me/reports/{edition_id}\x12\xe3\x01\n" +
+	"\x0fExportMyReports\x12C.shared.assessment.v1.AssessmentTenantServiceExportMyReportsRequest\x1aD.shared.assessment.v1.AssessmentTenantServiceExportMyReportsResponse\"E\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x027:\x01*\"2/api/tenant/v1/shared/assessment/me/reports:export\x12\xf5\x01\n" +
+	"\x10DownloadMyReport\x12D.shared.assessment.v1.AssessmentTenantServiceDownloadMyReportRequest\x1aE.shared.assessment.v1.AssessmentTenantServiceDownloadMyReportResponse\"T\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02C\x12A/api/tenant/v1/shared/assessment/me/reportArtifacts/{artifact_id}BCZAgithub.com/zhixingdx/public/api/shared/assessment/v1;assessmentv1b\x06proto3"
 
 var file_shared_assessment_v1_service_tenant_proto_goTypes = []any{
-	(*AssessmentTenantServiceHealthRequest)(nil),                         // 0: shared.assessment.v1.AssessmentTenantServiceHealthRequest
-	(*AssessmentTenantServiceGetVisibleAssignmentRequest)(nil),           // 1: shared.assessment.v1.AssessmentTenantServiceGetVisibleAssignmentRequest
-	(*AssessmentTenantServiceListVisibleAssignmentsRequest)(nil),         // 2: shared.assessment.v1.AssessmentTenantServiceListVisibleAssignmentsRequest
-	(*AssessmentTenantServiceSubmitAssignmentPublicationRequest)(nil),    // 3: shared.assessment.v1.AssessmentTenantServiceSubmitAssignmentPublicationRequest
-	(*AssessmentTenantServiceGetAssignmentPublicationRequest)(nil),       // 4: shared.assessment.v1.AssessmentTenantServiceGetAssignmentPublicationRequest
-	(*AssessmentTenantServiceWithdrawAssignmentPublicationRequest)(nil),  // 5: shared.assessment.v1.AssessmentTenantServiceWithdrawAssignmentPublicationRequest
-	(*AssessmentTenantServiceListMyPaperDraftsRequest)(nil),              // 6: shared.assessment.v1.AssessmentTenantServiceListMyPaperDraftsRequest
-	(*AssessmentTenantServiceGetMyPaperDraftRequest)(nil),                // 7: shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftRequest
-	(*AssessmentTenantServiceSubmitPaperPublicationRequest)(nil),         // 8: shared.assessment.v1.AssessmentTenantServiceSubmitPaperPublicationRequest
-	(*AssessmentTenantServiceGetPaperPublicationRequest)(nil),            // 9: shared.assessment.v1.AssessmentTenantServiceGetPaperPublicationRequest
-	(*AssessmentTenantServiceWithdrawPaperPublicationRequest)(nil),       // 10: shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationRequest
-	(*AssessmentTenantServiceListMyQuestionDraftsRequest)(nil),           // 11: shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsRequest
-	(*AssessmentTenantServiceGetMyQuestionDraftRequest)(nil),             // 12: shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftRequest
-	(*AssessmentTenantServiceSubmitQuestionPublicationRequest)(nil),      // 13: shared.assessment.v1.AssessmentTenantServiceSubmitQuestionPublicationRequest
-	(*AssessmentTenantServiceGetQuestionPublicationRequest)(nil),         // 14: shared.assessment.v1.AssessmentTenantServiceGetQuestionPublicationRequest
-	(*AssessmentTenantServiceWithdrawQuestionPublicationRequest)(nil),    // 15: shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationRequest
-	(*AssessmentTenantServiceListMyRubricDraftsRequest)(nil),             // 16: shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsRequest
-	(*AssessmentTenantServiceGetMyRubricDraftRequest)(nil),               // 17: shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftRequest
-	(*AssessmentTenantServiceSubmitRubricPublicationRequest)(nil),        // 18: shared.assessment.v1.AssessmentTenantServiceSubmitRubricPublicationRequest
-	(*AssessmentTenantServiceGetRubricPublicationRequest)(nil),           // 19: shared.assessment.v1.AssessmentTenantServiceGetRubricPublicationRequest
-	(*AssessmentTenantServiceWithdrawRubricPublicationRequest)(nil),      // 20: shared.assessment.v1.AssessmentTenantServiceWithdrawRubricPublicationRequest
-	(*AssessmentTenantServiceCreateBankRequest)(nil),                     // 21: shared.assessment.v1.AssessmentTenantServiceCreateBankRequest
-	(*AssessmentTenantServiceListBanksRequest)(nil),                      // 22: shared.assessment.v1.AssessmentTenantServiceListBanksRequest
-	(*AssessmentTenantServiceChangeBankRequest)(nil),                     // 23: shared.assessment.v1.AssessmentTenantServiceChangeBankRequest
-	(*AssessmentTenantServiceSetBankGrantRequest)(nil),                   // 24: shared.assessment.v1.AssessmentTenantServiceSetBankGrantRequest
-	(*AssessmentTenantServiceListComposableQuestionsRequest)(nil),        // 25: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsRequest
-	(*AssessmentTenantServiceCleanOrphanDraftRequest)(nil),               // 26: shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftRequest
-	(*AssessmentTenantServiceGetQuestionSecretRequest)(nil),              // 27: shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretRequest
-	(*AssessmentTenantServiceDeriveQuestionDraftRequest)(nil),            // 28: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftRequest
-	(*AssessmentTenantServiceBuildPaperDraftRequest)(nil),                // 29: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest
-	(*AssessmentTenantServiceValidatePaperRequest)(nil),                  // 30: shared.assessment.v1.AssessmentTenantServiceValidatePaperRequest
-	(*AssessmentTenantServiceSaveQuestionDraftRequest)(nil),              // 31: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest
-	(*AssessmentTenantServiceDiscardQuestionDraftRequest)(nil),           // 32: shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftRequest
-	(*AssessmentTenantServiceListQuestionVersionsRequest)(nil),           // 33: shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsRequest
-	(*AssessmentTenantServiceGetQuestionVersionRequest)(nil),             // 34: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionRequest
-	(*AssessmentTenantServiceRestrictQuestionRequest)(nil),               // 35: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionRequest
-	(*AssessmentTenantServiceListManagedQuestionsRequest)(nil),           // 36: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsRequest
-	(*AssessmentTenantServiceSaveRubricDraftRequest)(nil),                // 37: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftRequest
-	(*AssessmentTenantServiceDiscardRubricDraftRequest)(nil),             // 38: shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftRequest
-	(*AssessmentTenantServiceListRubricVersionsRequest)(nil),             // 39: shared.assessment.v1.AssessmentTenantServiceListRubricVersionsRequest
-	(*AssessmentTenantServiceGetRubricVersionRequest)(nil),               // 40: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionRequest
-	(*AssessmentTenantServiceRestrictRubricRequest)(nil),                 // 41: shared.assessment.v1.AssessmentTenantServiceRestrictRubricRequest
-	(*AssessmentTenantServiceListManagedRubricsRequest)(nil),             // 42: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsRequest
-	(*AssessmentTenantServiceSavePaperDraftRequest)(nil),                 // 43: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftRequest
-	(*AssessmentTenantServiceDiscardPaperDraftRequest)(nil),              // 44: shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftRequest
-	(*AssessmentTenantServiceListPaperVersionsRequest)(nil),              // 45: shared.assessment.v1.AssessmentTenantServiceListPaperVersionsRequest
-	(*AssessmentTenantServiceGetPaperVersionRequest)(nil),                // 46: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionRequest
-	(*AssessmentTenantServiceRestrictPaperRequest)(nil),                  // 47: shared.assessment.v1.AssessmentTenantServiceRestrictPaperRequest
-	(*AssessmentTenantServiceListManagedPapersRequest)(nil),              // 48: shared.assessment.v1.AssessmentTenantServiceListManagedPapersRequest
-	(*AssessmentTenantServiceSaveAssignmentRequest)(nil),                 // 49: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentRequest
-	(*AssessmentTenantServiceListManagedAssignmentsRequest)(nil),         // 50: shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsRequest
-	(*AssessmentTenantServiceGetManagedAssignmentRequest)(nil),           // 51: shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentRequest
-	(*AssessmentTenantServiceBeginRosterBatchRequest)(nil),               // 52: shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchRequest
-	(*AssessmentTenantServiceAppendRosterBatchRequest)(nil),              // 53: shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchRequest
-	(*AssessmentTenantServiceSealRosterBatchRequest)(nil),                // 54: shared.assessment.v1.AssessmentTenantServiceSealRosterBatchRequest
-	(*AssessmentTenantServiceChangeAssignmentRequest)(nil),               // 55: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest
-	(*AssessmentTenantServiceAdjustCandidateRequest)(nil),                // 56: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateRequest
-	(*AssessmentTenantServiceGetRosterBatchRequest)(nil),                 // 57: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchRequest
-	(*AssessmentTenantServiceListParticipantsRequest)(nil),               // 58: shared.assessment.v1.AssessmentTenantServiceListParticipantsRequest
-	(*AssessmentTenantServiceGetParticipantSubmissionRequest)(nil),       // 59: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionRequest
-	(*AssessmentTenantServiceListManagedResultsRequest)(nil),             // 60: shared.assessment.v1.AssessmentTenantServiceListManagedResultsRequest
-	(*AssessmentTenantServiceDownloadResultsRequest)(nil),                // 61: shared.assessment.v1.AssessmentTenantServiceDownloadResultsRequest
-	(*AssessmentTenantServiceExportResultsRequest)(nil),                  // 62: shared.assessment.v1.AssessmentTenantServiceExportResultsRequest
-	(*AssessmentTenantServiceStartMyAttemptRequest)(nil),                 // 63: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptRequest
-	(*AssessmentTenantServiceGetMyAttemptRequest)(nil),                   // 64: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptRequest
-	(*AssessmentTenantServiceSaveMyAnswersRequest)(nil),                  // 65: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersRequest
-	(*AssessmentTenantServiceSubmitMyAttemptRequest)(nil),                // 66: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptRequest
-	(*AssessmentTenantServiceListMyAttemptsRequest)(nil),                 // 67: shared.assessment.v1.AssessmentTenantServiceListMyAttemptsRequest
-	(*AssessmentTenantServiceGetMyReceiptRequest)(nil),                   // 68: shared.assessment.v1.AssessmentTenantServiceGetMyReceiptRequest
-	(*AssessmentTenantServiceGetMyResultRequest)(nil),                    // 69: shared.assessment.v1.AssessmentTenantServiceGetMyResultRequest
-	(*AssessmentTenantServiceRequestMyReviewRequest)(nil),                // 70: shared.assessment.v1.AssessmentTenantServiceRequestMyReviewRequest
-	(*AssessmentTenantServiceGetMyAppealRequest)(nil),                    // 71: shared.assessment.v1.AssessmentTenantServiceGetMyAppealRequest
-	(*AssessmentTenantServiceListMyMistakesRequest)(nil),                 // 72: shared.assessment.v1.AssessmentTenantServiceListMyMistakesRequest
-	(*AssessmentTenantServiceGetMyMistakeRequest)(nil),                   // 73: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeRequest
-	(*AssessmentTenantServiceSetMyMistakeHiddenRequest)(nil),             // 74: shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenRequest
-	(*AssessmentTenantServiceStartMyPracticeRequest)(nil),                // 75: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeRequest
-	(*AssessmentTenantServiceSignMyMediaRequest)(nil),                    // 76: shared.assessment.v1.AssessmentTenantServiceSignMyMediaRequest
-	(*AssessmentTenantServiceAssignReviewRequest)(nil),                   // 77: shared.assessment.v1.AssessmentTenantServiceAssignReviewRequest
-	(*AssessmentTenantServiceListReviewTasksRequest)(nil),                // 78: shared.assessment.v1.AssessmentTenantServiceListReviewTasksRequest
-	(*AssessmentTenantServiceGetReviewTaskRequest)(nil),                  // 79: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskRequest
-	(*AssessmentTenantServiceRecordDecisionRequest)(nil),                 // 80: shared.assessment.v1.AssessmentTenantServiceRecordDecisionRequest
-	(*AssessmentTenantServiceFinalizeGradeRequest)(nil),                  // 81: shared.assessment.v1.AssessmentTenantServiceFinalizeGradeRequest
-	(*AssessmentTenantServiceReleaseResultsRequest)(nil),                 // 82: shared.assessment.v1.AssessmentTenantServiceReleaseResultsRequest
-	(*AssessmentTenantServiceListAppealsRequest)(nil),                    // 83: shared.assessment.v1.AssessmentTenantServiceListAppealsRequest
-	(*AssessmentTenantServiceResolveAppealRequest)(nil),                  // 84: shared.assessment.v1.AssessmentTenantServiceResolveAppealRequest
-	(*AssessmentTenantServicePreviewRegradeRequest)(nil),                 // 85: shared.assessment.v1.AssessmentTenantServicePreviewRegradeRequest
-	(*AssessmentTenantServiceApplyRegradeRequest)(nil),                   // 86: shared.assessment.v1.AssessmentTenantServiceApplyRegradeRequest
-	(*AssessmentTenantServiceGetRegradeProgressRequest)(nil),             // 87: shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressRequest
-	(*AssessmentTenantServiceListGradingAgentsRequest)(nil),              // 88: shared.assessment.v1.AssessmentTenantServiceListGradingAgentsRequest
-	(*AssessmentTenantServicePreviewGradingPlanRequest)(nil),             // 89: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanRequest
-	(*AssessmentTenantServiceGetGradingPlanRequest)(nil),                 // 90: shared.assessment.v1.AssessmentTenantServiceGetGradingPlanRequest
-	(*AssessmentTenantServiceListAiGradeRunsRequest)(nil),                // 91: shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsRequest
-	(*AssessmentTenantServiceGetGradingEffectsRequest)(nil),              // 92: shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsRequest
-	(*AssessmentTenantServiceHealthResponse)(nil),                        // 93: shared.assessment.v1.AssessmentTenantServiceHealthResponse
-	(*AssessmentTenantServiceGetVisibleAssignmentResponse)(nil),          // 94: shared.assessment.v1.AssessmentTenantServiceGetVisibleAssignmentResponse
-	(*AssessmentTenantServiceListVisibleAssignmentsResponse)(nil),        // 95: shared.assessment.v1.AssessmentTenantServiceListVisibleAssignmentsResponse
-	(*AssessmentTenantServiceSubmitAssignmentPublicationResponse)(nil),   // 96: shared.assessment.v1.AssessmentTenantServiceSubmitAssignmentPublicationResponse
-	(*AssessmentTenantServiceGetAssignmentPublicationResponse)(nil),      // 97: shared.assessment.v1.AssessmentTenantServiceGetAssignmentPublicationResponse
-	(*AssessmentTenantServiceWithdrawAssignmentPublicationResponse)(nil), // 98: shared.assessment.v1.AssessmentTenantServiceWithdrawAssignmentPublicationResponse
-	(*AssessmentTenantServiceListMyPaperDraftsResponse)(nil),             // 99: shared.assessment.v1.AssessmentTenantServiceListMyPaperDraftsResponse
-	(*AssessmentTenantServiceGetMyPaperDraftResponse)(nil),               // 100: shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftResponse
-	(*AssessmentTenantServiceSubmitPaperPublicationResponse)(nil),        // 101: shared.assessment.v1.AssessmentTenantServiceSubmitPaperPublicationResponse
-	(*AssessmentTenantServiceGetPaperPublicationResponse)(nil),           // 102: shared.assessment.v1.AssessmentTenantServiceGetPaperPublicationResponse
-	(*AssessmentTenantServiceWithdrawPaperPublicationResponse)(nil),      // 103: shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationResponse
-	(*AssessmentTenantServiceListMyQuestionDraftsResponse)(nil),          // 104: shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsResponse
-	(*AssessmentTenantServiceGetMyQuestionDraftResponse)(nil),            // 105: shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftResponse
-	(*AssessmentTenantServiceSubmitQuestionPublicationResponse)(nil),     // 106: shared.assessment.v1.AssessmentTenantServiceSubmitQuestionPublicationResponse
-	(*AssessmentTenantServiceGetQuestionPublicationResponse)(nil),        // 107: shared.assessment.v1.AssessmentTenantServiceGetQuestionPublicationResponse
-	(*AssessmentTenantServiceWithdrawQuestionPublicationResponse)(nil),   // 108: shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationResponse
-	(*AssessmentTenantServiceListMyRubricDraftsResponse)(nil),            // 109: shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsResponse
-	(*AssessmentTenantServiceGetMyRubricDraftResponse)(nil),              // 110: shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftResponse
-	(*AssessmentTenantServiceSubmitRubricPublicationResponse)(nil),       // 111: shared.assessment.v1.AssessmentTenantServiceSubmitRubricPublicationResponse
-	(*AssessmentTenantServiceGetRubricPublicationResponse)(nil),          // 112: shared.assessment.v1.AssessmentTenantServiceGetRubricPublicationResponse
-	(*AssessmentTenantServiceWithdrawRubricPublicationResponse)(nil),     // 113: shared.assessment.v1.AssessmentTenantServiceWithdrawRubricPublicationResponse
-	(*AssessmentTenantServiceCreateBankResponse)(nil),                    // 114: shared.assessment.v1.AssessmentTenantServiceCreateBankResponse
-	(*AssessmentTenantServiceListBanksResponse)(nil),                     // 115: shared.assessment.v1.AssessmentTenantServiceListBanksResponse
-	(*AssessmentTenantServiceChangeBankResponse)(nil),                    // 116: shared.assessment.v1.AssessmentTenantServiceChangeBankResponse
-	(*AssessmentTenantServiceSetBankGrantResponse)(nil),                  // 117: shared.assessment.v1.AssessmentTenantServiceSetBankGrantResponse
-	(*AssessmentTenantServiceListComposableQuestionsResponse)(nil),       // 118: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsResponse
-	(*AssessmentTenantServiceCleanOrphanDraftResponse)(nil),              // 119: shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftResponse
-	(*AssessmentTenantServiceGetQuestionSecretResponse)(nil),             // 120: shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretResponse
-	(*AssessmentTenantServiceDeriveQuestionDraftResponse)(nil),           // 121: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftResponse
-	(*AssessmentTenantServiceBuildPaperDraftResponse)(nil),               // 122: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftResponse
-	(*AssessmentTenantServiceValidatePaperResponse)(nil),                 // 123: shared.assessment.v1.AssessmentTenantServiceValidatePaperResponse
-	(*AssessmentTenantServiceSaveQuestionDraftResponse)(nil),             // 124: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftResponse
-	(*AssessmentTenantServiceDiscardQuestionDraftResponse)(nil),          // 125: shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftResponse
-	(*AssessmentTenantServiceListQuestionVersionsResponse)(nil),          // 126: shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsResponse
-	(*AssessmentTenantServiceGetQuestionVersionResponse)(nil),            // 127: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionResponse
-	(*AssessmentTenantServiceRestrictQuestionResponse)(nil),              // 128: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionResponse
-	(*AssessmentTenantServiceListManagedQuestionsResponse)(nil),          // 129: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsResponse
-	(*AssessmentTenantServiceSaveRubricDraftResponse)(nil),               // 130: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftResponse
-	(*AssessmentTenantServiceDiscardRubricDraftResponse)(nil),            // 131: shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftResponse
-	(*AssessmentTenantServiceListRubricVersionsResponse)(nil),            // 132: shared.assessment.v1.AssessmentTenantServiceListRubricVersionsResponse
-	(*AssessmentTenantServiceGetRubricVersionResponse)(nil),              // 133: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionResponse
-	(*AssessmentTenantServiceRestrictRubricResponse)(nil),                // 134: shared.assessment.v1.AssessmentTenantServiceRestrictRubricResponse
-	(*AssessmentTenantServiceListManagedRubricsResponse)(nil),            // 135: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsResponse
-	(*AssessmentTenantServiceSavePaperDraftResponse)(nil),                // 136: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftResponse
-	(*AssessmentTenantServiceDiscardPaperDraftResponse)(nil),             // 137: shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftResponse
-	(*AssessmentTenantServiceListPaperVersionsResponse)(nil),             // 138: shared.assessment.v1.AssessmentTenantServiceListPaperVersionsResponse
-	(*AssessmentTenantServiceGetPaperVersionResponse)(nil),               // 139: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionResponse
-	(*AssessmentTenantServiceRestrictPaperResponse)(nil),                 // 140: shared.assessment.v1.AssessmentTenantServiceRestrictPaperResponse
-	(*AssessmentTenantServiceListManagedPapersResponse)(nil),             // 141: shared.assessment.v1.AssessmentTenantServiceListManagedPapersResponse
-	(*AssessmentTenantServiceSaveAssignmentResponse)(nil),                // 142: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentResponse
-	(*AssessmentTenantServiceListManagedAssignmentsResponse)(nil),        // 143: shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsResponse
-	(*AssessmentTenantServiceGetManagedAssignmentResponse)(nil),          // 144: shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentResponse
-	(*AssessmentTenantServiceBeginRosterBatchResponse)(nil),              // 145: shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchResponse
-	(*AssessmentTenantServiceAppendRosterBatchResponse)(nil),             // 146: shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchResponse
-	(*AssessmentTenantServiceSealRosterBatchResponse)(nil),               // 147: shared.assessment.v1.AssessmentTenantServiceSealRosterBatchResponse
-	(*AssessmentTenantServiceChangeAssignmentResponse)(nil),              // 148: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentResponse
-	(*AssessmentTenantServiceAdjustCandidateResponse)(nil),               // 149: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateResponse
-	(*AssessmentTenantServiceGetRosterBatchResponse)(nil),                // 150: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchResponse
-	(*AssessmentTenantServiceListParticipantsResponse)(nil),              // 151: shared.assessment.v1.AssessmentTenantServiceListParticipantsResponse
-	(*AssessmentTenantServiceGetParticipantSubmissionResponse)(nil),      // 152: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse
-	(*AssessmentTenantServiceListManagedResultsResponse)(nil),            // 153: shared.assessment.v1.AssessmentTenantServiceListManagedResultsResponse
-	(*AssessmentTenantServiceDownloadResultsResponse)(nil),               // 154: shared.assessment.v1.AssessmentTenantServiceDownloadResultsResponse
-	(*AssessmentTenantServiceExportResultsResponse)(nil),                 // 155: shared.assessment.v1.AssessmentTenantServiceExportResultsResponse
-	(*AssessmentTenantServiceStartMyAttemptResponse)(nil),                // 156: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse
-	(*AssessmentTenantServiceGetMyAttemptResponse)(nil),                  // 157: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse
-	(*AssessmentTenantServiceSaveMyAnswersResponse)(nil),                 // 158: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersResponse
-	(*AssessmentTenantServiceSubmitMyAttemptResponse)(nil),               // 159: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptResponse
-	(*AssessmentTenantServiceListMyAttemptsResponse)(nil),                // 160: shared.assessment.v1.AssessmentTenantServiceListMyAttemptsResponse
-	(*AssessmentTenantServiceGetMyReceiptResponse)(nil),                  // 161: shared.assessment.v1.AssessmentTenantServiceGetMyReceiptResponse
-	(*AssessmentTenantServiceGetMyResultResponse)(nil),                   // 162: shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse
-	(*AssessmentTenantServiceRequestMyReviewResponse)(nil),               // 163: shared.assessment.v1.AssessmentTenantServiceRequestMyReviewResponse
-	(*AssessmentTenantServiceGetMyAppealResponse)(nil),                   // 164: shared.assessment.v1.AssessmentTenantServiceGetMyAppealResponse
-	(*AssessmentTenantServiceListMyMistakesResponse)(nil),                // 165: shared.assessment.v1.AssessmentTenantServiceListMyMistakesResponse
-	(*AssessmentTenantServiceGetMyMistakeResponse)(nil),                  // 166: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeResponse
-	(*AssessmentTenantServiceSetMyMistakeHiddenResponse)(nil),            // 167: shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenResponse
-	(*AssessmentTenantServiceStartMyPracticeResponse)(nil),               // 168: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse
-	(*AssessmentTenantServiceSignMyMediaResponse)(nil),                   // 169: shared.assessment.v1.AssessmentTenantServiceSignMyMediaResponse
-	(*AssessmentTenantServiceAssignReviewResponse)(nil),                  // 170: shared.assessment.v1.AssessmentTenantServiceAssignReviewResponse
-	(*AssessmentTenantServiceListReviewTasksResponse)(nil),               // 171: shared.assessment.v1.AssessmentTenantServiceListReviewTasksResponse
-	(*AssessmentTenantServiceGetReviewTaskResponse)(nil),                 // 172: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse
-	(*AssessmentTenantServiceRecordDecisionResponse)(nil),                // 173: shared.assessment.v1.AssessmentTenantServiceRecordDecisionResponse
-	(*AssessmentTenantServiceFinalizeGradeResponse)(nil),                 // 174: shared.assessment.v1.AssessmentTenantServiceFinalizeGradeResponse
-	(*AssessmentTenantServiceReleaseResultsResponse)(nil),                // 175: shared.assessment.v1.AssessmentTenantServiceReleaseResultsResponse
-	(*AssessmentTenantServiceListAppealsResponse)(nil),                   // 176: shared.assessment.v1.AssessmentTenantServiceListAppealsResponse
-	(*AssessmentTenantServiceResolveAppealResponse)(nil),                 // 177: shared.assessment.v1.AssessmentTenantServiceResolveAppealResponse
-	(*AssessmentTenantServicePreviewRegradeResponse)(nil),                // 178: shared.assessment.v1.AssessmentTenantServicePreviewRegradeResponse
-	(*AssessmentTenantServiceApplyRegradeResponse)(nil),                  // 179: shared.assessment.v1.AssessmentTenantServiceApplyRegradeResponse
-	(*AssessmentTenantServiceGetRegradeProgressResponse)(nil),            // 180: shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressResponse
-	(*AssessmentTenantServiceListGradingAgentsResponse)(nil),             // 181: shared.assessment.v1.AssessmentTenantServiceListGradingAgentsResponse
-	(*AssessmentTenantServicePreviewGradingPlanResponse)(nil),            // 182: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanResponse
-	(*AssessmentTenantServiceGetGradingPlanResponse)(nil),                // 183: shared.assessment.v1.AssessmentTenantServiceGetGradingPlanResponse
-	(*AssessmentTenantServiceListAiGradeRunsResponse)(nil),               // 184: shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsResponse
-	(*AssessmentTenantServiceGetGradingEffectsResponse)(nil),             // 185: shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsResponse
+	(*AssessmentTenantServiceHealthRequest)(nil),                             // 0: shared.assessment.v1.AssessmentTenantServiceHealthRequest
+	(*AssessmentTenantServiceGetVisibleAssignmentRequest)(nil),               // 1: shared.assessment.v1.AssessmentTenantServiceGetVisibleAssignmentRequest
+	(*AssessmentTenantServiceListVisibleAssignmentsRequest)(nil),             // 2: shared.assessment.v1.AssessmentTenantServiceListVisibleAssignmentsRequest
+	(*AssessmentTenantServiceSubmitAssignmentPublicationRequest)(nil),        // 3: shared.assessment.v1.AssessmentTenantServiceSubmitAssignmentPublicationRequest
+	(*AssessmentTenantServiceGetAssignmentPublicationRequest)(nil),           // 4: shared.assessment.v1.AssessmentTenantServiceGetAssignmentPublicationRequest
+	(*AssessmentTenantServiceWithdrawAssignmentPublicationRequest)(nil),      // 5: shared.assessment.v1.AssessmentTenantServiceWithdrawAssignmentPublicationRequest
+	(*AssessmentTenantServiceListMyQuestionDraftsRequest)(nil),               // 6: shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsRequest
+	(*AssessmentTenantServiceGetMyQuestionDraftRequest)(nil),                 // 7: shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftRequest
+	(*AssessmentTenantServiceListMyPaperDraftsRequest)(nil),                  // 8: shared.assessment.v1.AssessmentTenantServiceListMyPaperDraftsRequest
+	(*AssessmentTenantServiceGetMyPaperDraftRequest)(nil),                    // 9: shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftRequest
+	(*AssessmentTenantServiceListMyRubricDraftsRequest)(nil),                 // 10: shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsRequest
+	(*AssessmentTenantServiceGetMyRubricDraftRequest)(nil),                   // 11: shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftRequest
+	(*AssessmentTenantServiceListMyReportTemplateDraftsRequest)(nil),         // 12: shared.assessment.v1.AssessmentTenantServiceListMyReportTemplateDraftsRequest
+	(*AssessmentTenantServiceGetMyReportTemplateDraftRequest)(nil),           // 13: shared.assessment.v1.AssessmentTenantServiceGetMyReportTemplateDraftRequest
+	(*AssessmentTenantServiceSubmitPaperPublicationRequest)(nil),             // 14: shared.assessment.v1.AssessmentTenantServiceSubmitPaperPublicationRequest
+	(*AssessmentTenantServiceGetPaperPublicationRequest)(nil),                // 15: shared.assessment.v1.AssessmentTenantServiceGetPaperPublicationRequest
+	(*AssessmentTenantServiceWithdrawPaperPublicationRequest)(nil),           // 16: shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationRequest
+	(*AssessmentTenantServiceSubmitQuestionPublicationRequest)(nil),          // 17: shared.assessment.v1.AssessmentTenantServiceSubmitQuestionPublicationRequest
+	(*AssessmentTenantServiceGetQuestionPublicationRequest)(nil),             // 18: shared.assessment.v1.AssessmentTenantServiceGetQuestionPublicationRequest
+	(*AssessmentTenantServiceWithdrawQuestionPublicationRequest)(nil),        // 19: shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationRequest
+	(*AssessmentTenantServiceSubmitReportTemplatePublicationRequest)(nil),    // 20: shared.assessment.v1.AssessmentTenantServiceSubmitReportTemplatePublicationRequest
+	(*AssessmentTenantServiceGetReportTemplatePublicationRequest)(nil),       // 21: shared.assessment.v1.AssessmentTenantServiceGetReportTemplatePublicationRequest
+	(*AssessmentTenantServiceWithdrawReportTemplatePublicationRequest)(nil),  // 22: shared.assessment.v1.AssessmentTenantServiceWithdrawReportTemplatePublicationRequest
+	(*AssessmentTenantServiceSubmitRubricPublicationRequest)(nil),            // 23: shared.assessment.v1.AssessmentTenantServiceSubmitRubricPublicationRequest
+	(*AssessmentTenantServiceGetRubricPublicationRequest)(nil),               // 24: shared.assessment.v1.AssessmentTenantServiceGetRubricPublicationRequest
+	(*AssessmentTenantServiceWithdrawRubricPublicationRequest)(nil),          // 25: shared.assessment.v1.AssessmentTenantServiceWithdrawRubricPublicationRequest
+	(*AssessmentTenantServiceCreateBankRequest)(nil),                         // 26: shared.assessment.v1.AssessmentTenantServiceCreateBankRequest
+	(*AssessmentTenantServiceListBanksRequest)(nil),                          // 27: shared.assessment.v1.AssessmentTenantServiceListBanksRequest
+	(*AssessmentTenantServiceChangeBankRequest)(nil),                         // 28: shared.assessment.v1.AssessmentTenantServiceChangeBankRequest
+	(*AssessmentTenantServiceSetBankGrantRequest)(nil),                       // 29: shared.assessment.v1.AssessmentTenantServiceSetBankGrantRequest
+	(*AssessmentTenantServiceListComposableQuestionsRequest)(nil),            // 30: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsRequest
+	(*AssessmentTenantServiceCleanOrphanDraftRequest)(nil),                   // 31: shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftRequest
+	(*AssessmentTenantServiceGetQuestionSecretRequest)(nil),                  // 32: shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretRequest
+	(*AssessmentTenantServiceDeriveQuestionDraftRequest)(nil),                // 33: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftRequest
+	(*AssessmentTenantServiceBuildPaperDraftRequest)(nil),                    // 34: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest
+	(*AssessmentTenantServiceValidatePaperRequest)(nil),                      // 35: shared.assessment.v1.AssessmentTenantServiceValidatePaperRequest
+	(*AssessmentTenantServiceSaveQuestionDraftRequest)(nil),                  // 36: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest
+	(*AssessmentTenantServiceDiscardQuestionDraftRequest)(nil),               // 37: shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftRequest
+	(*AssessmentTenantServiceListQuestionVersionsRequest)(nil),               // 38: shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsRequest
+	(*AssessmentTenantServiceGetQuestionVersionRequest)(nil),                 // 39: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionRequest
+	(*AssessmentTenantServiceRestrictQuestionRequest)(nil),                   // 40: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionRequest
+	(*AssessmentTenantServiceListManagedQuestionsRequest)(nil),               // 41: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsRequest
+	(*AssessmentTenantServiceSaveRubricDraftRequest)(nil),                    // 42: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftRequest
+	(*AssessmentTenantServiceDiscardRubricDraftRequest)(nil),                 // 43: shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftRequest
+	(*AssessmentTenantServiceListRubricVersionsRequest)(nil),                 // 44: shared.assessment.v1.AssessmentTenantServiceListRubricVersionsRequest
+	(*AssessmentTenantServiceGetRubricVersionRequest)(nil),                   // 45: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionRequest
+	(*AssessmentTenantServiceRestrictRubricRequest)(nil),                     // 46: shared.assessment.v1.AssessmentTenantServiceRestrictRubricRequest
+	(*AssessmentTenantServiceListManagedRubricsRequest)(nil),                 // 47: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsRequest
+	(*AssessmentTenantServiceSavePaperDraftRequest)(nil),                     // 48: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftRequest
+	(*AssessmentTenantServiceDiscardPaperDraftRequest)(nil),                  // 49: shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftRequest
+	(*AssessmentTenantServiceListPaperVersionsRequest)(nil),                  // 50: shared.assessment.v1.AssessmentTenantServiceListPaperVersionsRequest
+	(*AssessmentTenantServiceGetPaperVersionRequest)(nil),                    // 51: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionRequest
+	(*AssessmentTenantServiceRestrictPaperRequest)(nil),                      // 52: shared.assessment.v1.AssessmentTenantServiceRestrictPaperRequest
+	(*AssessmentTenantServiceListManagedPapersRequest)(nil),                  // 53: shared.assessment.v1.AssessmentTenantServiceListManagedPapersRequest
+	(*AssessmentTenantServiceSaveAssignmentRequest)(nil),                     // 54: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentRequest
+	(*AssessmentTenantServiceListManagedAssignmentsRequest)(nil),             // 55: shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsRequest
+	(*AssessmentTenantServiceGetManagedAssignmentRequest)(nil),               // 56: shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentRequest
+	(*AssessmentTenantServiceBeginRosterBatchRequest)(nil),                   // 57: shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchRequest
+	(*AssessmentTenantServiceAppendRosterBatchRequest)(nil),                  // 58: shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchRequest
+	(*AssessmentTenantServiceSealRosterBatchRequest)(nil),                    // 59: shared.assessment.v1.AssessmentTenantServiceSealRosterBatchRequest
+	(*AssessmentTenantServiceChangeAssignmentRequest)(nil),                   // 60: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest
+	(*AssessmentTenantServiceAdjustCandidateRequest)(nil),                    // 61: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateRequest
+	(*AssessmentTenantServiceGetRosterBatchRequest)(nil),                     // 62: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchRequest
+	(*AssessmentTenantServiceListParticipantsRequest)(nil),                   // 63: shared.assessment.v1.AssessmentTenantServiceListParticipantsRequest
+	(*AssessmentTenantServiceGetParticipantSubmissionRequest)(nil),           // 64: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionRequest
+	(*AssessmentTenantServiceListManagedResultsRequest)(nil),                 // 65: shared.assessment.v1.AssessmentTenantServiceListManagedResultsRequest
+	(*AssessmentTenantServiceDownloadResultsRequest)(nil),                    // 66: shared.assessment.v1.AssessmentTenantServiceDownloadResultsRequest
+	(*AssessmentTenantServiceExportResultsRequest)(nil),                      // 67: shared.assessment.v1.AssessmentTenantServiceExportResultsRequest
+	(*AssessmentTenantServiceStartMyAttemptRequest)(nil),                     // 68: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptRequest
+	(*AssessmentTenantServiceGetMyAttemptRequest)(nil),                       // 69: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptRequest
+	(*AssessmentTenantServiceSaveMyAnswersRequest)(nil),                      // 70: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersRequest
+	(*AssessmentTenantServiceSubmitMyAttemptRequest)(nil),                    // 71: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptRequest
+	(*AssessmentTenantServiceListMyAttemptsRequest)(nil),                     // 72: shared.assessment.v1.AssessmentTenantServiceListMyAttemptsRequest
+	(*AssessmentTenantServiceGetMyReceiptRequest)(nil),                       // 73: shared.assessment.v1.AssessmentTenantServiceGetMyReceiptRequest
+	(*AssessmentTenantServiceGetMyResultRequest)(nil),                        // 74: shared.assessment.v1.AssessmentTenantServiceGetMyResultRequest
+	(*AssessmentTenantServiceRequestMyReviewRequest)(nil),                    // 75: shared.assessment.v1.AssessmentTenantServiceRequestMyReviewRequest
+	(*AssessmentTenantServiceGetMyAppealRequest)(nil),                        // 76: shared.assessment.v1.AssessmentTenantServiceGetMyAppealRequest
+	(*AssessmentTenantServiceListMyMistakesRequest)(nil),                     // 77: shared.assessment.v1.AssessmentTenantServiceListMyMistakesRequest
+	(*AssessmentTenantServiceGetMyMistakeRequest)(nil),                       // 78: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeRequest
+	(*AssessmentTenantServiceSetMyMistakeHiddenRequest)(nil),                 // 79: shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenRequest
+	(*AssessmentTenantServiceStartMyPracticeRequest)(nil),                    // 80: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeRequest
+	(*AssessmentTenantServiceSignMyMediaRequest)(nil),                        // 81: shared.assessment.v1.AssessmentTenantServiceSignMyMediaRequest
+	(*AssessmentTenantServiceAssignReviewRequest)(nil),                       // 82: shared.assessment.v1.AssessmentTenantServiceAssignReviewRequest
+	(*AssessmentTenantServiceListReviewTasksRequest)(nil),                    // 83: shared.assessment.v1.AssessmentTenantServiceListReviewTasksRequest
+	(*AssessmentTenantServiceGetReviewTaskRequest)(nil),                      // 84: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskRequest
+	(*AssessmentTenantServiceRecordDecisionRequest)(nil),                     // 85: shared.assessment.v1.AssessmentTenantServiceRecordDecisionRequest
+	(*AssessmentTenantServiceFinalizeGradeRequest)(nil),                      // 86: shared.assessment.v1.AssessmentTenantServiceFinalizeGradeRequest
+	(*AssessmentTenantServiceReleaseResultsRequest)(nil),                     // 87: shared.assessment.v1.AssessmentTenantServiceReleaseResultsRequest
+	(*AssessmentTenantServiceListAppealsRequest)(nil),                        // 88: shared.assessment.v1.AssessmentTenantServiceListAppealsRequest
+	(*AssessmentTenantServiceResolveAppealRequest)(nil),                      // 89: shared.assessment.v1.AssessmentTenantServiceResolveAppealRequest
+	(*AssessmentTenantServicePreviewRegradeRequest)(nil),                     // 90: shared.assessment.v1.AssessmentTenantServicePreviewRegradeRequest
+	(*AssessmentTenantServiceApplyRegradeRequest)(nil),                       // 91: shared.assessment.v1.AssessmentTenantServiceApplyRegradeRequest
+	(*AssessmentTenantServiceGetRegradeProgressRequest)(nil),                 // 92: shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressRequest
+	(*AssessmentTenantServiceListGradingAgentsRequest)(nil),                  // 93: shared.assessment.v1.AssessmentTenantServiceListGradingAgentsRequest
+	(*AssessmentTenantServicePreviewGradingPlanRequest)(nil),                 // 94: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanRequest
+	(*AssessmentTenantServiceGetGradingPlanRequest)(nil),                     // 95: shared.assessment.v1.AssessmentTenantServiceGetGradingPlanRequest
+	(*AssessmentTenantServiceListAiGradeRunsRequest)(nil),                    // 96: shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsRequest
+	(*AssessmentTenantServiceGetGradingEffectsRequest)(nil),                  // 97: shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsRequest
+	(*AssessmentTenantServiceSaveReportTemplateDraftRequest)(nil),            // 98: shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftRequest
+	(*AssessmentTenantServiceDiscardReportTemplateDraftRequest)(nil),         // 99: shared.assessment.v1.AssessmentTenantServiceDiscardReportTemplateDraftRequest
+	(*AssessmentTenantServiceListReportTemplateVersionsRequest)(nil),         // 100: shared.assessment.v1.AssessmentTenantServiceListReportTemplateVersionsRequest
+	(*AssessmentTenantServiceGetReportTemplateVersionRequest)(nil),           // 101: shared.assessment.v1.AssessmentTenantServiceGetReportTemplateVersionRequest
+	(*AssessmentTenantServiceRestrictReportTemplateRequest)(nil),             // 102: shared.assessment.v1.AssessmentTenantServiceRestrictReportTemplateRequest
+	(*AssessmentTenantServiceListManagedReportTemplatesRequest)(nil),         // 103: shared.assessment.v1.AssessmentTenantServiceListManagedReportTemplatesRequest
+	(*AssessmentTenantServiceComposeResultRequest)(nil),                      // 104: shared.assessment.v1.AssessmentTenantServiceComposeResultRequest
+	(*AssessmentTenantServiceRevokeResultRequest)(nil),                       // 105: shared.assessment.v1.AssessmentTenantServiceRevokeResultRequest
+	(*AssessmentTenantServiceGetResultRequest)(nil),                          // 106: shared.assessment.v1.AssessmentTenantServiceGetResultRequest
+	(*AssessmentTenantServiceListMyEvaluationTasksRequest)(nil),              // 107: shared.assessment.v1.AssessmentTenantServiceListMyEvaluationTasksRequest
+	(*AssessmentTenantServiceGetMyEvaluationTaskRequest)(nil),                // 108: shared.assessment.v1.AssessmentTenantServiceGetMyEvaluationTaskRequest
+	(*AssessmentTenantServiceSaveMyRatingRequest)(nil),                       // 109: shared.assessment.v1.AssessmentTenantServiceSaveMyRatingRequest
+	(*AssessmentTenantServiceSubmitMyRatingRequest)(nil),                     // 110: shared.assessment.v1.AssessmentTenantServiceSubmitMyRatingRequest
+	(*AssessmentTenantServiceListRatingReviewsRequest)(nil),                  // 111: shared.assessment.v1.AssessmentTenantServiceListRatingReviewsRequest
+	(*AssessmentTenantServiceGetRatingReviewRequest)(nil),                    // 112: shared.assessment.v1.AssessmentTenantServiceGetRatingReviewRequest
+	(*AssessmentTenantServiceReviewRatingRequest)(nil),                       // 113: shared.assessment.v1.AssessmentTenantServiceReviewRatingRequest
+	(*AssessmentTenantServiceCalculateEvaluationRequest)(nil),                // 114: shared.assessment.v1.AssessmentTenantServiceCalculateEvaluationRequest
+	(*AssessmentTenantServiceIssueReportRequest)(nil),                        // 115: shared.assessment.v1.AssessmentTenantServiceIssueReportRequest
+	(*AssessmentTenantServiceSetReportDisclosureRequest)(nil),                // 116: shared.assessment.v1.AssessmentTenantServiceSetReportDisclosureRequest
+	(*AssessmentTenantServiceIssueMyReportRequest)(nil),                      // 117: shared.assessment.v1.AssessmentTenantServiceIssueMyReportRequest
+	(*AssessmentTenantServiceListMyReportsRequest)(nil),                      // 118: shared.assessment.v1.AssessmentTenantServiceListMyReportsRequest
+	(*AssessmentTenantServiceGetMyReportRequest)(nil),                        // 119: shared.assessment.v1.AssessmentTenantServiceGetMyReportRequest
+	(*AssessmentTenantServiceExportMyReportsRequest)(nil),                    // 120: shared.assessment.v1.AssessmentTenantServiceExportMyReportsRequest
+	(*AssessmentTenantServiceDownloadMyReportRequest)(nil),                   // 121: shared.assessment.v1.AssessmentTenantServiceDownloadMyReportRequest
+	(*AssessmentTenantServiceHealthResponse)(nil),                            // 122: shared.assessment.v1.AssessmentTenantServiceHealthResponse
+	(*AssessmentTenantServiceGetVisibleAssignmentResponse)(nil),              // 123: shared.assessment.v1.AssessmentTenantServiceGetVisibleAssignmentResponse
+	(*AssessmentTenantServiceListVisibleAssignmentsResponse)(nil),            // 124: shared.assessment.v1.AssessmentTenantServiceListVisibleAssignmentsResponse
+	(*AssessmentTenantServiceSubmitAssignmentPublicationResponse)(nil),       // 125: shared.assessment.v1.AssessmentTenantServiceSubmitAssignmentPublicationResponse
+	(*AssessmentTenantServiceGetAssignmentPublicationResponse)(nil),          // 126: shared.assessment.v1.AssessmentTenantServiceGetAssignmentPublicationResponse
+	(*AssessmentTenantServiceWithdrawAssignmentPublicationResponse)(nil),     // 127: shared.assessment.v1.AssessmentTenantServiceWithdrawAssignmentPublicationResponse
+	(*AssessmentTenantServiceListMyQuestionDraftsResponse)(nil),              // 128: shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsResponse
+	(*AssessmentTenantServiceGetMyQuestionDraftResponse)(nil),                // 129: shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftResponse
+	(*AssessmentTenantServiceListMyPaperDraftsResponse)(nil),                 // 130: shared.assessment.v1.AssessmentTenantServiceListMyPaperDraftsResponse
+	(*AssessmentTenantServiceGetMyPaperDraftResponse)(nil),                   // 131: shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftResponse
+	(*AssessmentTenantServiceListMyRubricDraftsResponse)(nil),                // 132: shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsResponse
+	(*AssessmentTenantServiceGetMyRubricDraftResponse)(nil),                  // 133: shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftResponse
+	(*AssessmentTenantServiceListMyReportTemplateDraftsResponse)(nil),        // 134: shared.assessment.v1.AssessmentTenantServiceListMyReportTemplateDraftsResponse
+	(*AssessmentTenantServiceGetMyReportTemplateDraftResponse)(nil),          // 135: shared.assessment.v1.AssessmentTenantServiceGetMyReportTemplateDraftResponse
+	(*AssessmentTenantServiceSubmitPaperPublicationResponse)(nil),            // 136: shared.assessment.v1.AssessmentTenantServiceSubmitPaperPublicationResponse
+	(*AssessmentTenantServiceGetPaperPublicationResponse)(nil),               // 137: shared.assessment.v1.AssessmentTenantServiceGetPaperPublicationResponse
+	(*AssessmentTenantServiceWithdrawPaperPublicationResponse)(nil),          // 138: shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationResponse
+	(*AssessmentTenantServiceSubmitQuestionPublicationResponse)(nil),         // 139: shared.assessment.v1.AssessmentTenantServiceSubmitQuestionPublicationResponse
+	(*AssessmentTenantServiceGetQuestionPublicationResponse)(nil),            // 140: shared.assessment.v1.AssessmentTenantServiceGetQuestionPublicationResponse
+	(*AssessmentTenantServiceWithdrawQuestionPublicationResponse)(nil),       // 141: shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationResponse
+	(*AssessmentTenantServiceSubmitReportTemplatePublicationResponse)(nil),   // 142: shared.assessment.v1.AssessmentTenantServiceSubmitReportTemplatePublicationResponse
+	(*AssessmentTenantServiceGetReportTemplatePublicationResponse)(nil),      // 143: shared.assessment.v1.AssessmentTenantServiceGetReportTemplatePublicationResponse
+	(*AssessmentTenantServiceWithdrawReportTemplatePublicationResponse)(nil), // 144: shared.assessment.v1.AssessmentTenantServiceWithdrawReportTemplatePublicationResponse
+	(*AssessmentTenantServiceSubmitRubricPublicationResponse)(nil),           // 145: shared.assessment.v1.AssessmentTenantServiceSubmitRubricPublicationResponse
+	(*AssessmentTenantServiceGetRubricPublicationResponse)(nil),              // 146: shared.assessment.v1.AssessmentTenantServiceGetRubricPublicationResponse
+	(*AssessmentTenantServiceWithdrawRubricPublicationResponse)(nil),         // 147: shared.assessment.v1.AssessmentTenantServiceWithdrawRubricPublicationResponse
+	(*AssessmentTenantServiceCreateBankResponse)(nil),                        // 148: shared.assessment.v1.AssessmentTenantServiceCreateBankResponse
+	(*AssessmentTenantServiceListBanksResponse)(nil),                         // 149: shared.assessment.v1.AssessmentTenantServiceListBanksResponse
+	(*AssessmentTenantServiceChangeBankResponse)(nil),                        // 150: shared.assessment.v1.AssessmentTenantServiceChangeBankResponse
+	(*AssessmentTenantServiceSetBankGrantResponse)(nil),                      // 151: shared.assessment.v1.AssessmentTenantServiceSetBankGrantResponse
+	(*AssessmentTenantServiceListComposableQuestionsResponse)(nil),           // 152: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsResponse
+	(*AssessmentTenantServiceCleanOrphanDraftResponse)(nil),                  // 153: shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftResponse
+	(*AssessmentTenantServiceGetQuestionSecretResponse)(nil),                 // 154: shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretResponse
+	(*AssessmentTenantServiceDeriveQuestionDraftResponse)(nil),               // 155: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftResponse
+	(*AssessmentTenantServiceBuildPaperDraftResponse)(nil),                   // 156: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftResponse
+	(*AssessmentTenantServiceValidatePaperResponse)(nil),                     // 157: shared.assessment.v1.AssessmentTenantServiceValidatePaperResponse
+	(*AssessmentTenantServiceSaveQuestionDraftResponse)(nil),                 // 158: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftResponse
+	(*AssessmentTenantServiceDiscardQuestionDraftResponse)(nil),              // 159: shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftResponse
+	(*AssessmentTenantServiceListQuestionVersionsResponse)(nil),              // 160: shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsResponse
+	(*AssessmentTenantServiceGetQuestionVersionResponse)(nil),                // 161: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionResponse
+	(*AssessmentTenantServiceRestrictQuestionResponse)(nil),                  // 162: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionResponse
+	(*AssessmentTenantServiceListManagedQuestionsResponse)(nil),              // 163: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsResponse
+	(*AssessmentTenantServiceSaveRubricDraftResponse)(nil),                   // 164: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftResponse
+	(*AssessmentTenantServiceDiscardRubricDraftResponse)(nil),                // 165: shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftResponse
+	(*AssessmentTenantServiceListRubricVersionsResponse)(nil),                // 166: shared.assessment.v1.AssessmentTenantServiceListRubricVersionsResponse
+	(*AssessmentTenantServiceGetRubricVersionResponse)(nil),                  // 167: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionResponse
+	(*AssessmentTenantServiceRestrictRubricResponse)(nil),                    // 168: shared.assessment.v1.AssessmentTenantServiceRestrictRubricResponse
+	(*AssessmentTenantServiceListManagedRubricsResponse)(nil),                // 169: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsResponse
+	(*AssessmentTenantServiceSavePaperDraftResponse)(nil),                    // 170: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftResponse
+	(*AssessmentTenantServiceDiscardPaperDraftResponse)(nil),                 // 171: shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftResponse
+	(*AssessmentTenantServiceListPaperVersionsResponse)(nil),                 // 172: shared.assessment.v1.AssessmentTenantServiceListPaperVersionsResponse
+	(*AssessmentTenantServiceGetPaperVersionResponse)(nil),                   // 173: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionResponse
+	(*AssessmentTenantServiceRestrictPaperResponse)(nil),                     // 174: shared.assessment.v1.AssessmentTenantServiceRestrictPaperResponse
+	(*AssessmentTenantServiceListManagedPapersResponse)(nil),                 // 175: shared.assessment.v1.AssessmentTenantServiceListManagedPapersResponse
+	(*AssessmentTenantServiceSaveAssignmentResponse)(nil),                    // 176: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentResponse
+	(*AssessmentTenantServiceListManagedAssignmentsResponse)(nil),            // 177: shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsResponse
+	(*AssessmentTenantServiceGetManagedAssignmentResponse)(nil),              // 178: shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentResponse
+	(*AssessmentTenantServiceBeginRosterBatchResponse)(nil),                  // 179: shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchResponse
+	(*AssessmentTenantServiceAppendRosterBatchResponse)(nil),                 // 180: shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchResponse
+	(*AssessmentTenantServiceSealRosterBatchResponse)(nil),                   // 181: shared.assessment.v1.AssessmentTenantServiceSealRosterBatchResponse
+	(*AssessmentTenantServiceChangeAssignmentResponse)(nil),                  // 182: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentResponse
+	(*AssessmentTenantServiceAdjustCandidateResponse)(nil),                   // 183: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateResponse
+	(*AssessmentTenantServiceGetRosterBatchResponse)(nil),                    // 184: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchResponse
+	(*AssessmentTenantServiceListParticipantsResponse)(nil),                  // 185: shared.assessment.v1.AssessmentTenantServiceListParticipantsResponse
+	(*AssessmentTenantServiceGetParticipantSubmissionResponse)(nil),          // 186: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse
+	(*AssessmentTenantServiceListManagedResultsResponse)(nil),                // 187: shared.assessment.v1.AssessmentTenantServiceListManagedResultsResponse
+	(*AssessmentTenantServiceDownloadResultsResponse)(nil),                   // 188: shared.assessment.v1.AssessmentTenantServiceDownloadResultsResponse
+	(*AssessmentTenantServiceExportResultsResponse)(nil),                     // 189: shared.assessment.v1.AssessmentTenantServiceExportResultsResponse
+	(*AssessmentTenantServiceStartMyAttemptResponse)(nil),                    // 190: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse
+	(*AssessmentTenantServiceGetMyAttemptResponse)(nil),                      // 191: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse
+	(*AssessmentTenantServiceSaveMyAnswersResponse)(nil),                     // 192: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersResponse
+	(*AssessmentTenantServiceSubmitMyAttemptResponse)(nil),                   // 193: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptResponse
+	(*AssessmentTenantServiceListMyAttemptsResponse)(nil),                    // 194: shared.assessment.v1.AssessmentTenantServiceListMyAttemptsResponse
+	(*AssessmentTenantServiceGetMyReceiptResponse)(nil),                      // 195: shared.assessment.v1.AssessmentTenantServiceGetMyReceiptResponse
+	(*AssessmentTenantServiceGetMyResultResponse)(nil),                       // 196: shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse
+	(*AssessmentTenantServiceRequestMyReviewResponse)(nil),                   // 197: shared.assessment.v1.AssessmentTenantServiceRequestMyReviewResponse
+	(*AssessmentTenantServiceGetMyAppealResponse)(nil),                       // 198: shared.assessment.v1.AssessmentTenantServiceGetMyAppealResponse
+	(*AssessmentTenantServiceListMyMistakesResponse)(nil),                    // 199: shared.assessment.v1.AssessmentTenantServiceListMyMistakesResponse
+	(*AssessmentTenantServiceGetMyMistakeResponse)(nil),                      // 200: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeResponse
+	(*AssessmentTenantServiceSetMyMistakeHiddenResponse)(nil),                // 201: shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenResponse
+	(*AssessmentTenantServiceStartMyPracticeResponse)(nil),                   // 202: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse
+	(*AssessmentTenantServiceSignMyMediaResponse)(nil),                       // 203: shared.assessment.v1.AssessmentTenantServiceSignMyMediaResponse
+	(*AssessmentTenantServiceAssignReviewResponse)(nil),                      // 204: shared.assessment.v1.AssessmentTenantServiceAssignReviewResponse
+	(*AssessmentTenantServiceListReviewTasksResponse)(nil),                   // 205: shared.assessment.v1.AssessmentTenantServiceListReviewTasksResponse
+	(*AssessmentTenantServiceGetReviewTaskResponse)(nil),                     // 206: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse
+	(*AssessmentTenantServiceRecordDecisionResponse)(nil),                    // 207: shared.assessment.v1.AssessmentTenantServiceRecordDecisionResponse
+	(*AssessmentTenantServiceFinalizeGradeResponse)(nil),                     // 208: shared.assessment.v1.AssessmentTenantServiceFinalizeGradeResponse
+	(*AssessmentTenantServiceReleaseResultsResponse)(nil),                    // 209: shared.assessment.v1.AssessmentTenantServiceReleaseResultsResponse
+	(*AssessmentTenantServiceListAppealsResponse)(nil),                       // 210: shared.assessment.v1.AssessmentTenantServiceListAppealsResponse
+	(*AssessmentTenantServiceResolveAppealResponse)(nil),                     // 211: shared.assessment.v1.AssessmentTenantServiceResolveAppealResponse
+	(*AssessmentTenantServicePreviewRegradeResponse)(nil),                    // 212: shared.assessment.v1.AssessmentTenantServicePreviewRegradeResponse
+	(*AssessmentTenantServiceApplyRegradeResponse)(nil),                      // 213: shared.assessment.v1.AssessmentTenantServiceApplyRegradeResponse
+	(*AssessmentTenantServiceGetRegradeProgressResponse)(nil),                // 214: shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressResponse
+	(*AssessmentTenantServiceListGradingAgentsResponse)(nil),                 // 215: shared.assessment.v1.AssessmentTenantServiceListGradingAgentsResponse
+	(*AssessmentTenantServicePreviewGradingPlanResponse)(nil),                // 216: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanResponse
+	(*AssessmentTenantServiceGetGradingPlanResponse)(nil),                    // 217: shared.assessment.v1.AssessmentTenantServiceGetGradingPlanResponse
+	(*AssessmentTenantServiceListAiGradeRunsResponse)(nil),                   // 218: shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsResponse
+	(*AssessmentTenantServiceGetGradingEffectsResponse)(nil),                 // 219: shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsResponse
+	(*AssessmentTenantServiceSaveReportTemplateDraftResponse)(nil),           // 220: shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftResponse
+	(*AssessmentTenantServiceDiscardReportTemplateDraftResponse)(nil),        // 221: shared.assessment.v1.AssessmentTenantServiceDiscardReportTemplateDraftResponse
+	(*AssessmentTenantServiceListReportTemplateVersionsResponse)(nil),        // 222: shared.assessment.v1.AssessmentTenantServiceListReportTemplateVersionsResponse
+	(*AssessmentTenantServiceGetReportTemplateVersionResponse)(nil),          // 223: shared.assessment.v1.AssessmentTenantServiceGetReportTemplateVersionResponse
+	(*AssessmentTenantServiceRestrictReportTemplateResponse)(nil),            // 224: shared.assessment.v1.AssessmentTenantServiceRestrictReportTemplateResponse
+	(*AssessmentTenantServiceListManagedReportTemplatesResponse)(nil),        // 225: shared.assessment.v1.AssessmentTenantServiceListManagedReportTemplatesResponse
+	(*AssessmentTenantServiceComposeResultResponse)(nil),                     // 226: shared.assessment.v1.AssessmentTenantServiceComposeResultResponse
+	(*AssessmentTenantServiceRevokeResultResponse)(nil),                      // 227: shared.assessment.v1.AssessmentTenantServiceRevokeResultResponse
+	(*AssessmentTenantServiceGetResultResponse)(nil),                         // 228: shared.assessment.v1.AssessmentTenantServiceGetResultResponse
+	(*AssessmentTenantServiceListMyEvaluationTasksResponse)(nil),             // 229: shared.assessment.v1.AssessmentTenantServiceListMyEvaluationTasksResponse
+	(*AssessmentTenantServiceGetMyEvaluationTaskResponse)(nil),               // 230: shared.assessment.v1.AssessmentTenantServiceGetMyEvaluationTaskResponse
+	(*AssessmentTenantServiceSaveMyRatingResponse)(nil),                      // 231: shared.assessment.v1.AssessmentTenantServiceSaveMyRatingResponse
+	(*AssessmentTenantServiceSubmitMyRatingResponse)(nil),                    // 232: shared.assessment.v1.AssessmentTenantServiceSubmitMyRatingResponse
+	(*AssessmentTenantServiceListRatingReviewsResponse)(nil),                 // 233: shared.assessment.v1.AssessmentTenantServiceListRatingReviewsResponse
+	(*AssessmentTenantServiceGetRatingReviewResponse)(nil),                   // 234: shared.assessment.v1.AssessmentTenantServiceGetRatingReviewResponse
+	(*AssessmentTenantServiceReviewRatingResponse)(nil),                      // 235: shared.assessment.v1.AssessmentTenantServiceReviewRatingResponse
+	(*AssessmentTenantServiceCalculateEvaluationResponse)(nil),               // 236: shared.assessment.v1.AssessmentTenantServiceCalculateEvaluationResponse
+	(*AssessmentTenantServiceIssueReportResponse)(nil),                       // 237: shared.assessment.v1.AssessmentTenantServiceIssueReportResponse
+	(*AssessmentTenantServiceSetReportDisclosureResponse)(nil),               // 238: shared.assessment.v1.AssessmentTenantServiceSetReportDisclosureResponse
+	(*AssessmentTenantServiceIssueMyReportResponse)(nil),                     // 239: shared.assessment.v1.AssessmentTenantServiceIssueMyReportResponse
+	(*AssessmentTenantServiceListMyReportsResponse)(nil),                     // 240: shared.assessment.v1.AssessmentTenantServiceListMyReportsResponse
+	(*AssessmentTenantServiceGetMyReportResponse)(nil),                       // 241: shared.assessment.v1.AssessmentTenantServiceGetMyReportResponse
+	(*AssessmentTenantServiceExportMyReportsResponse)(nil),                   // 242: shared.assessment.v1.AssessmentTenantServiceExportMyReportsResponse
+	(*AssessmentTenantServiceDownloadMyReportResponse)(nil),                  // 243: shared.assessment.v1.AssessmentTenantServiceDownloadMyReportResponse
 }
 var file_shared_assessment_v1_service_tenant_proto_depIdxs = []int32{
 	0,   // 0: shared.assessment.v1.AssessmentTenantService.Health:input_type -> shared.assessment.v1.AssessmentTenantServiceHealthRequest
@@ -322,188 +409,246 @@ var file_shared_assessment_v1_service_tenant_proto_depIdxs = []int32{
 	3,   // 3: shared.assessment.v1.AssessmentTenantService.SubmitAssignmentPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceSubmitAssignmentPublicationRequest
 	4,   // 4: shared.assessment.v1.AssessmentTenantService.GetAssignmentPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceGetAssignmentPublicationRequest
 	5,   // 5: shared.assessment.v1.AssessmentTenantService.WithdrawAssignmentPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawAssignmentPublicationRequest
-	6,   // 6: shared.assessment.v1.AssessmentTenantService.ListMyPaperDrafts:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyPaperDraftsRequest
-	7,   // 7: shared.assessment.v1.AssessmentTenantService.GetMyPaperDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftRequest
-	8,   // 8: shared.assessment.v1.AssessmentTenantService.SubmitPaperPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceSubmitPaperPublicationRequest
-	9,   // 9: shared.assessment.v1.AssessmentTenantService.GetPaperPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceGetPaperPublicationRequest
-	10,  // 10: shared.assessment.v1.AssessmentTenantService.WithdrawPaperPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationRequest
-	11,  // 11: shared.assessment.v1.AssessmentTenantService.ListMyQuestionDrafts:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsRequest
-	12,  // 12: shared.assessment.v1.AssessmentTenantService.GetMyQuestionDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftRequest
-	13,  // 13: shared.assessment.v1.AssessmentTenantService.SubmitQuestionPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceSubmitQuestionPublicationRequest
-	14,  // 14: shared.assessment.v1.AssessmentTenantService.GetQuestionPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionPublicationRequest
-	15,  // 15: shared.assessment.v1.AssessmentTenantService.WithdrawQuestionPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationRequest
-	16,  // 16: shared.assessment.v1.AssessmentTenantService.ListMyRubricDrafts:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsRequest
-	17,  // 17: shared.assessment.v1.AssessmentTenantService.GetMyRubricDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftRequest
-	18,  // 18: shared.assessment.v1.AssessmentTenantService.SubmitRubricPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceSubmitRubricPublicationRequest
-	19,  // 19: shared.assessment.v1.AssessmentTenantService.GetRubricPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceGetRubricPublicationRequest
-	20,  // 20: shared.assessment.v1.AssessmentTenantService.WithdrawRubricPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawRubricPublicationRequest
-	21,  // 21: shared.assessment.v1.AssessmentTenantService.CreateBank:input_type -> shared.assessment.v1.AssessmentTenantServiceCreateBankRequest
-	22,  // 22: shared.assessment.v1.AssessmentTenantService.ListBanks:input_type -> shared.assessment.v1.AssessmentTenantServiceListBanksRequest
-	23,  // 23: shared.assessment.v1.AssessmentTenantService.ChangeBank:input_type -> shared.assessment.v1.AssessmentTenantServiceChangeBankRequest
-	24,  // 24: shared.assessment.v1.AssessmentTenantService.SetBankGrant:input_type -> shared.assessment.v1.AssessmentTenantServiceSetBankGrantRequest
-	25,  // 25: shared.assessment.v1.AssessmentTenantService.ListComposableQuestions:input_type -> shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsRequest
-	26,  // 26: shared.assessment.v1.AssessmentTenantService.CleanOrphanDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftRequest
-	27,  // 27: shared.assessment.v1.AssessmentTenantService.GetQuestionSecret:input_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretRequest
-	28,  // 28: shared.assessment.v1.AssessmentTenantService.DeriveQuestionDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftRequest
-	29,  // 29: shared.assessment.v1.AssessmentTenantService.BuildPaperDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest
-	30,  // 30: shared.assessment.v1.AssessmentTenantService.ValidatePaper:input_type -> shared.assessment.v1.AssessmentTenantServiceValidatePaperRequest
-	31,  // 31: shared.assessment.v1.AssessmentTenantService.SaveQuestionDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest
-	32,  // 32: shared.assessment.v1.AssessmentTenantService.DiscardQuestionDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftRequest
-	33,  // 33: shared.assessment.v1.AssessmentTenantService.ListQuestionVersions:input_type -> shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsRequest
-	34,  // 34: shared.assessment.v1.AssessmentTenantService.GetQuestionVersion:input_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionRequest
-	35,  // 35: shared.assessment.v1.AssessmentTenantService.RestrictQuestion:input_type -> shared.assessment.v1.AssessmentTenantServiceRestrictQuestionRequest
-	36,  // 36: shared.assessment.v1.AssessmentTenantService.ListManagedQuestions:input_type -> shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsRequest
-	37,  // 37: shared.assessment.v1.AssessmentTenantService.SaveRubricDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftRequest
-	38,  // 38: shared.assessment.v1.AssessmentTenantService.DiscardRubricDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftRequest
-	39,  // 39: shared.assessment.v1.AssessmentTenantService.ListRubricVersions:input_type -> shared.assessment.v1.AssessmentTenantServiceListRubricVersionsRequest
-	40,  // 40: shared.assessment.v1.AssessmentTenantService.GetRubricVersion:input_type -> shared.assessment.v1.AssessmentTenantServiceGetRubricVersionRequest
-	41,  // 41: shared.assessment.v1.AssessmentTenantService.RestrictRubric:input_type -> shared.assessment.v1.AssessmentTenantServiceRestrictRubricRequest
-	42,  // 42: shared.assessment.v1.AssessmentTenantService.ListManagedRubrics:input_type -> shared.assessment.v1.AssessmentTenantServiceListManagedRubricsRequest
-	43,  // 43: shared.assessment.v1.AssessmentTenantService.SavePaperDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceSavePaperDraftRequest
-	44,  // 44: shared.assessment.v1.AssessmentTenantService.DiscardPaperDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftRequest
-	45,  // 45: shared.assessment.v1.AssessmentTenantService.ListPaperVersions:input_type -> shared.assessment.v1.AssessmentTenantServiceListPaperVersionsRequest
-	46,  // 46: shared.assessment.v1.AssessmentTenantService.GetPaperVersion:input_type -> shared.assessment.v1.AssessmentTenantServiceGetPaperVersionRequest
-	47,  // 47: shared.assessment.v1.AssessmentTenantService.RestrictPaper:input_type -> shared.assessment.v1.AssessmentTenantServiceRestrictPaperRequest
-	48,  // 48: shared.assessment.v1.AssessmentTenantService.ListManagedPapers:input_type -> shared.assessment.v1.AssessmentTenantServiceListManagedPapersRequest
-	49,  // 49: shared.assessment.v1.AssessmentTenantService.SaveAssignment:input_type -> shared.assessment.v1.AssessmentTenantServiceSaveAssignmentRequest
-	50,  // 50: shared.assessment.v1.AssessmentTenantService.ListManagedAssignments:input_type -> shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsRequest
-	51,  // 51: shared.assessment.v1.AssessmentTenantService.GetManagedAssignment:input_type -> shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentRequest
-	52,  // 52: shared.assessment.v1.AssessmentTenantService.BeginRosterBatch:input_type -> shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchRequest
-	53,  // 53: shared.assessment.v1.AssessmentTenantService.AppendRosterBatch:input_type -> shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchRequest
-	54,  // 54: shared.assessment.v1.AssessmentTenantService.SealRosterBatch:input_type -> shared.assessment.v1.AssessmentTenantServiceSealRosterBatchRequest
-	55,  // 55: shared.assessment.v1.AssessmentTenantService.ChangeAssignment:input_type -> shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest
-	56,  // 56: shared.assessment.v1.AssessmentTenantService.AdjustCandidate:input_type -> shared.assessment.v1.AssessmentTenantServiceAdjustCandidateRequest
-	57,  // 57: shared.assessment.v1.AssessmentTenantService.GetRosterBatch:input_type -> shared.assessment.v1.AssessmentTenantServiceGetRosterBatchRequest
-	58,  // 58: shared.assessment.v1.AssessmentTenantService.ListParticipants:input_type -> shared.assessment.v1.AssessmentTenantServiceListParticipantsRequest
-	59,  // 59: shared.assessment.v1.AssessmentTenantService.GetParticipantSubmission:input_type -> shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionRequest
-	60,  // 60: shared.assessment.v1.AssessmentTenantService.ListManagedResults:input_type -> shared.assessment.v1.AssessmentTenantServiceListManagedResultsRequest
-	61,  // 61: shared.assessment.v1.AssessmentTenantService.DownloadResults:input_type -> shared.assessment.v1.AssessmentTenantServiceDownloadResultsRequest
-	62,  // 62: shared.assessment.v1.AssessmentTenantService.ExportResults:input_type -> shared.assessment.v1.AssessmentTenantServiceExportResultsRequest
-	63,  // 63: shared.assessment.v1.AssessmentTenantService.StartMyAttempt:input_type -> shared.assessment.v1.AssessmentTenantServiceStartMyAttemptRequest
-	64,  // 64: shared.assessment.v1.AssessmentTenantService.GetMyAttempt:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyAttemptRequest
-	65,  // 65: shared.assessment.v1.AssessmentTenantService.SaveMyAnswers:input_type -> shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersRequest
-	66,  // 66: shared.assessment.v1.AssessmentTenantService.SubmitMyAttempt:input_type -> shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptRequest
-	67,  // 67: shared.assessment.v1.AssessmentTenantService.ListMyAttempts:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyAttemptsRequest
-	68,  // 68: shared.assessment.v1.AssessmentTenantService.GetMyReceipt:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyReceiptRequest
-	69,  // 69: shared.assessment.v1.AssessmentTenantService.GetMyResult:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyResultRequest
-	70,  // 70: shared.assessment.v1.AssessmentTenantService.RequestMyReview:input_type -> shared.assessment.v1.AssessmentTenantServiceRequestMyReviewRequest
-	71,  // 71: shared.assessment.v1.AssessmentTenantService.GetMyAppeal:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyAppealRequest
-	72,  // 72: shared.assessment.v1.AssessmentTenantService.ListMyMistakes:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyMistakesRequest
-	73,  // 73: shared.assessment.v1.AssessmentTenantService.GetMyMistake:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyMistakeRequest
-	74,  // 74: shared.assessment.v1.AssessmentTenantService.SetMyMistakeHidden:input_type -> shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenRequest
-	75,  // 75: shared.assessment.v1.AssessmentTenantService.StartMyPractice:input_type -> shared.assessment.v1.AssessmentTenantServiceStartMyPracticeRequest
-	76,  // 76: shared.assessment.v1.AssessmentTenantService.SignMyMedia:input_type -> shared.assessment.v1.AssessmentTenantServiceSignMyMediaRequest
-	77,  // 77: shared.assessment.v1.AssessmentTenantService.AssignReview:input_type -> shared.assessment.v1.AssessmentTenantServiceAssignReviewRequest
-	78,  // 78: shared.assessment.v1.AssessmentTenantService.ListReviewTasks:input_type -> shared.assessment.v1.AssessmentTenantServiceListReviewTasksRequest
-	79,  // 79: shared.assessment.v1.AssessmentTenantService.GetReviewTask:input_type -> shared.assessment.v1.AssessmentTenantServiceGetReviewTaskRequest
-	80,  // 80: shared.assessment.v1.AssessmentTenantService.RecordDecision:input_type -> shared.assessment.v1.AssessmentTenantServiceRecordDecisionRequest
-	81,  // 81: shared.assessment.v1.AssessmentTenantService.FinalizeGrade:input_type -> shared.assessment.v1.AssessmentTenantServiceFinalizeGradeRequest
-	82,  // 82: shared.assessment.v1.AssessmentTenantService.ReleaseResults:input_type -> shared.assessment.v1.AssessmentTenantServiceReleaseResultsRequest
-	83,  // 83: shared.assessment.v1.AssessmentTenantService.ListAppeals:input_type -> shared.assessment.v1.AssessmentTenantServiceListAppealsRequest
-	84,  // 84: shared.assessment.v1.AssessmentTenantService.ResolveAppeal:input_type -> shared.assessment.v1.AssessmentTenantServiceResolveAppealRequest
-	85,  // 85: shared.assessment.v1.AssessmentTenantService.PreviewRegrade:input_type -> shared.assessment.v1.AssessmentTenantServicePreviewRegradeRequest
-	86,  // 86: shared.assessment.v1.AssessmentTenantService.ApplyRegrade:input_type -> shared.assessment.v1.AssessmentTenantServiceApplyRegradeRequest
-	87,  // 87: shared.assessment.v1.AssessmentTenantService.GetRegradeProgress:input_type -> shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressRequest
-	88,  // 88: shared.assessment.v1.AssessmentTenantService.ListGradingAgents:input_type -> shared.assessment.v1.AssessmentTenantServiceListGradingAgentsRequest
-	89,  // 89: shared.assessment.v1.AssessmentTenantService.PreviewGradingPlan:input_type -> shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanRequest
-	90,  // 90: shared.assessment.v1.AssessmentTenantService.GetGradingPlan:input_type -> shared.assessment.v1.AssessmentTenantServiceGetGradingPlanRequest
-	91,  // 91: shared.assessment.v1.AssessmentTenantService.ListAiGradeRuns:input_type -> shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsRequest
-	92,  // 92: shared.assessment.v1.AssessmentTenantService.GetGradingEffects:input_type -> shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsRequest
-	93,  // 93: shared.assessment.v1.AssessmentTenantService.Health:output_type -> shared.assessment.v1.AssessmentTenantServiceHealthResponse
-	94,  // 94: shared.assessment.v1.AssessmentTenantService.GetVisibleAssignment:output_type -> shared.assessment.v1.AssessmentTenantServiceGetVisibleAssignmentResponse
-	95,  // 95: shared.assessment.v1.AssessmentTenantService.ListVisibleAssignments:output_type -> shared.assessment.v1.AssessmentTenantServiceListVisibleAssignmentsResponse
-	96,  // 96: shared.assessment.v1.AssessmentTenantService.SubmitAssignmentPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitAssignmentPublicationResponse
-	97,  // 97: shared.assessment.v1.AssessmentTenantService.GetAssignmentPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceGetAssignmentPublicationResponse
-	98,  // 98: shared.assessment.v1.AssessmentTenantService.WithdrawAssignmentPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawAssignmentPublicationResponse
-	99,  // 99: shared.assessment.v1.AssessmentTenantService.ListMyPaperDrafts:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyPaperDraftsResponse
-	100, // 100: shared.assessment.v1.AssessmentTenantService.GetMyPaperDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftResponse
-	101, // 101: shared.assessment.v1.AssessmentTenantService.SubmitPaperPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitPaperPublicationResponse
-	102, // 102: shared.assessment.v1.AssessmentTenantService.GetPaperPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceGetPaperPublicationResponse
-	103, // 103: shared.assessment.v1.AssessmentTenantService.WithdrawPaperPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationResponse
-	104, // 104: shared.assessment.v1.AssessmentTenantService.ListMyQuestionDrafts:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsResponse
-	105, // 105: shared.assessment.v1.AssessmentTenantService.GetMyQuestionDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftResponse
-	106, // 106: shared.assessment.v1.AssessmentTenantService.SubmitQuestionPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitQuestionPublicationResponse
-	107, // 107: shared.assessment.v1.AssessmentTenantService.GetQuestionPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionPublicationResponse
-	108, // 108: shared.assessment.v1.AssessmentTenantService.WithdrawQuestionPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationResponse
-	109, // 109: shared.assessment.v1.AssessmentTenantService.ListMyRubricDrafts:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsResponse
-	110, // 110: shared.assessment.v1.AssessmentTenantService.GetMyRubricDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftResponse
-	111, // 111: shared.assessment.v1.AssessmentTenantService.SubmitRubricPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitRubricPublicationResponse
-	112, // 112: shared.assessment.v1.AssessmentTenantService.GetRubricPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceGetRubricPublicationResponse
-	113, // 113: shared.assessment.v1.AssessmentTenantService.WithdrawRubricPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawRubricPublicationResponse
-	114, // 114: shared.assessment.v1.AssessmentTenantService.CreateBank:output_type -> shared.assessment.v1.AssessmentTenantServiceCreateBankResponse
-	115, // 115: shared.assessment.v1.AssessmentTenantService.ListBanks:output_type -> shared.assessment.v1.AssessmentTenantServiceListBanksResponse
-	116, // 116: shared.assessment.v1.AssessmentTenantService.ChangeBank:output_type -> shared.assessment.v1.AssessmentTenantServiceChangeBankResponse
-	117, // 117: shared.assessment.v1.AssessmentTenantService.SetBankGrant:output_type -> shared.assessment.v1.AssessmentTenantServiceSetBankGrantResponse
-	118, // 118: shared.assessment.v1.AssessmentTenantService.ListComposableQuestions:output_type -> shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsResponse
-	119, // 119: shared.assessment.v1.AssessmentTenantService.CleanOrphanDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftResponse
-	120, // 120: shared.assessment.v1.AssessmentTenantService.GetQuestionSecret:output_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretResponse
-	121, // 121: shared.assessment.v1.AssessmentTenantService.DeriveQuestionDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftResponse
-	122, // 122: shared.assessment.v1.AssessmentTenantService.BuildPaperDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftResponse
-	123, // 123: shared.assessment.v1.AssessmentTenantService.ValidatePaper:output_type -> shared.assessment.v1.AssessmentTenantServiceValidatePaperResponse
-	124, // 124: shared.assessment.v1.AssessmentTenantService.SaveQuestionDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftResponse
-	125, // 125: shared.assessment.v1.AssessmentTenantService.DiscardQuestionDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftResponse
-	126, // 126: shared.assessment.v1.AssessmentTenantService.ListQuestionVersions:output_type -> shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsResponse
-	127, // 127: shared.assessment.v1.AssessmentTenantService.GetQuestionVersion:output_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionResponse
-	128, // 128: shared.assessment.v1.AssessmentTenantService.RestrictQuestion:output_type -> shared.assessment.v1.AssessmentTenantServiceRestrictQuestionResponse
-	129, // 129: shared.assessment.v1.AssessmentTenantService.ListManagedQuestions:output_type -> shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsResponse
-	130, // 130: shared.assessment.v1.AssessmentTenantService.SaveRubricDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftResponse
-	131, // 131: shared.assessment.v1.AssessmentTenantService.DiscardRubricDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftResponse
-	132, // 132: shared.assessment.v1.AssessmentTenantService.ListRubricVersions:output_type -> shared.assessment.v1.AssessmentTenantServiceListRubricVersionsResponse
-	133, // 133: shared.assessment.v1.AssessmentTenantService.GetRubricVersion:output_type -> shared.assessment.v1.AssessmentTenantServiceGetRubricVersionResponse
-	134, // 134: shared.assessment.v1.AssessmentTenantService.RestrictRubric:output_type -> shared.assessment.v1.AssessmentTenantServiceRestrictRubricResponse
-	135, // 135: shared.assessment.v1.AssessmentTenantService.ListManagedRubrics:output_type -> shared.assessment.v1.AssessmentTenantServiceListManagedRubricsResponse
-	136, // 136: shared.assessment.v1.AssessmentTenantService.SavePaperDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceSavePaperDraftResponse
-	137, // 137: shared.assessment.v1.AssessmentTenantService.DiscardPaperDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftResponse
-	138, // 138: shared.assessment.v1.AssessmentTenantService.ListPaperVersions:output_type -> shared.assessment.v1.AssessmentTenantServiceListPaperVersionsResponse
-	139, // 139: shared.assessment.v1.AssessmentTenantService.GetPaperVersion:output_type -> shared.assessment.v1.AssessmentTenantServiceGetPaperVersionResponse
-	140, // 140: shared.assessment.v1.AssessmentTenantService.RestrictPaper:output_type -> shared.assessment.v1.AssessmentTenantServiceRestrictPaperResponse
-	141, // 141: shared.assessment.v1.AssessmentTenantService.ListManagedPapers:output_type -> shared.assessment.v1.AssessmentTenantServiceListManagedPapersResponse
-	142, // 142: shared.assessment.v1.AssessmentTenantService.SaveAssignment:output_type -> shared.assessment.v1.AssessmentTenantServiceSaveAssignmentResponse
-	143, // 143: shared.assessment.v1.AssessmentTenantService.ListManagedAssignments:output_type -> shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsResponse
-	144, // 144: shared.assessment.v1.AssessmentTenantService.GetManagedAssignment:output_type -> shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentResponse
-	145, // 145: shared.assessment.v1.AssessmentTenantService.BeginRosterBatch:output_type -> shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchResponse
-	146, // 146: shared.assessment.v1.AssessmentTenantService.AppendRosterBatch:output_type -> shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchResponse
-	147, // 147: shared.assessment.v1.AssessmentTenantService.SealRosterBatch:output_type -> shared.assessment.v1.AssessmentTenantServiceSealRosterBatchResponse
-	148, // 148: shared.assessment.v1.AssessmentTenantService.ChangeAssignment:output_type -> shared.assessment.v1.AssessmentTenantServiceChangeAssignmentResponse
-	149, // 149: shared.assessment.v1.AssessmentTenantService.AdjustCandidate:output_type -> shared.assessment.v1.AssessmentTenantServiceAdjustCandidateResponse
-	150, // 150: shared.assessment.v1.AssessmentTenantService.GetRosterBatch:output_type -> shared.assessment.v1.AssessmentTenantServiceGetRosterBatchResponse
-	151, // 151: shared.assessment.v1.AssessmentTenantService.ListParticipants:output_type -> shared.assessment.v1.AssessmentTenantServiceListParticipantsResponse
-	152, // 152: shared.assessment.v1.AssessmentTenantService.GetParticipantSubmission:output_type -> shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse
-	153, // 153: shared.assessment.v1.AssessmentTenantService.ListManagedResults:output_type -> shared.assessment.v1.AssessmentTenantServiceListManagedResultsResponse
-	154, // 154: shared.assessment.v1.AssessmentTenantService.DownloadResults:output_type -> shared.assessment.v1.AssessmentTenantServiceDownloadResultsResponse
-	155, // 155: shared.assessment.v1.AssessmentTenantService.ExportResults:output_type -> shared.assessment.v1.AssessmentTenantServiceExportResultsResponse
-	156, // 156: shared.assessment.v1.AssessmentTenantService.StartMyAttempt:output_type -> shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse
-	157, // 157: shared.assessment.v1.AssessmentTenantService.GetMyAttempt:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse
-	158, // 158: shared.assessment.v1.AssessmentTenantService.SaveMyAnswers:output_type -> shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersResponse
-	159, // 159: shared.assessment.v1.AssessmentTenantService.SubmitMyAttempt:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptResponse
-	160, // 160: shared.assessment.v1.AssessmentTenantService.ListMyAttempts:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyAttemptsResponse
-	161, // 161: shared.assessment.v1.AssessmentTenantService.GetMyReceipt:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyReceiptResponse
-	162, // 162: shared.assessment.v1.AssessmentTenantService.GetMyResult:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse
-	163, // 163: shared.assessment.v1.AssessmentTenantService.RequestMyReview:output_type -> shared.assessment.v1.AssessmentTenantServiceRequestMyReviewResponse
-	164, // 164: shared.assessment.v1.AssessmentTenantService.GetMyAppeal:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyAppealResponse
-	165, // 165: shared.assessment.v1.AssessmentTenantService.ListMyMistakes:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyMistakesResponse
-	166, // 166: shared.assessment.v1.AssessmentTenantService.GetMyMistake:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyMistakeResponse
-	167, // 167: shared.assessment.v1.AssessmentTenantService.SetMyMistakeHidden:output_type -> shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenResponse
-	168, // 168: shared.assessment.v1.AssessmentTenantService.StartMyPractice:output_type -> shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse
-	169, // 169: shared.assessment.v1.AssessmentTenantService.SignMyMedia:output_type -> shared.assessment.v1.AssessmentTenantServiceSignMyMediaResponse
-	170, // 170: shared.assessment.v1.AssessmentTenantService.AssignReview:output_type -> shared.assessment.v1.AssessmentTenantServiceAssignReviewResponse
-	171, // 171: shared.assessment.v1.AssessmentTenantService.ListReviewTasks:output_type -> shared.assessment.v1.AssessmentTenantServiceListReviewTasksResponse
-	172, // 172: shared.assessment.v1.AssessmentTenantService.GetReviewTask:output_type -> shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse
-	173, // 173: shared.assessment.v1.AssessmentTenantService.RecordDecision:output_type -> shared.assessment.v1.AssessmentTenantServiceRecordDecisionResponse
-	174, // 174: shared.assessment.v1.AssessmentTenantService.FinalizeGrade:output_type -> shared.assessment.v1.AssessmentTenantServiceFinalizeGradeResponse
-	175, // 175: shared.assessment.v1.AssessmentTenantService.ReleaseResults:output_type -> shared.assessment.v1.AssessmentTenantServiceReleaseResultsResponse
-	176, // 176: shared.assessment.v1.AssessmentTenantService.ListAppeals:output_type -> shared.assessment.v1.AssessmentTenantServiceListAppealsResponse
-	177, // 177: shared.assessment.v1.AssessmentTenantService.ResolveAppeal:output_type -> shared.assessment.v1.AssessmentTenantServiceResolveAppealResponse
-	178, // 178: shared.assessment.v1.AssessmentTenantService.PreviewRegrade:output_type -> shared.assessment.v1.AssessmentTenantServicePreviewRegradeResponse
-	179, // 179: shared.assessment.v1.AssessmentTenantService.ApplyRegrade:output_type -> shared.assessment.v1.AssessmentTenantServiceApplyRegradeResponse
-	180, // 180: shared.assessment.v1.AssessmentTenantService.GetRegradeProgress:output_type -> shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressResponse
-	181, // 181: shared.assessment.v1.AssessmentTenantService.ListGradingAgents:output_type -> shared.assessment.v1.AssessmentTenantServiceListGradingAgentsResponse
-	182, // 182: shared.assessment.v1.AssessmentTenantService.PreviewGradingPlan:output_type -> shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanResponse
-	183, // 183: shared.assessment.v1.AssessmentTenantService.GetGradingPlan:output_type -> shared.assessment.v1.AssessmentTenantServiceGetGradingPlanResponse
-	184, // 184: shared.assessment.v1.AssessmentTenantService.ListAiGradeRuns:output_type -> shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsResponse
-	185, // 185: shared.assessment.v1.AssessmentTenantService.GetGradingEffects:output_type -> shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsResponse
-	93,  // [93:186] is the sub-list for method output_type
-	0,   // [0:93] is the sub-list for method input_type
+	6,   // 6: shared.assessment.v1.AssessmentTenantService.ListMyQuestionDrafts:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsRequest
+	7,   // 7: shared.assessment.v1.AssessmentTenantService.GetMyQuestionDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftRequest
+	8,   // 8: shared.assessment.v1.AssessmentTenantService.ListMyPaperDrafts:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyPaperDraftsRequest
+	9,   // 9: shared.assessment.v1.AssessmentTenantService.GetMyPaperDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftRequest
+	10,  // 10: shared.assessment.v1.AssessmentTenantService.ListMyRubricDrafts:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsRequest
+	11,  // 11: shared.assessment.v1.AssessmentTenantService.GetMyRubricDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftRequest
+	12,  // 12: shared.assessment.v1.AssessmentTenantService.ListMyReportTemplateDrafts:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyReportTemplateDraftsRequest
+	13,  // 13: shared.assessment.v1.AssessmentTenantService.GetMyReportTemplateDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyReportTemplateDraftRequest
+	14,  // 14: shared.assessment.v1.AssessmentTenantService.SubmitPaperPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceSubmitPaperPublicationRequest
+	15,  // 15: shared.assessment.v1.AssessmentTenantService.GetPaperPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceGetPaperPublicationRequest
+	16,  // 16: shared.assessment.v1.AssessmentTenantService.WithdrawPaperPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationRequest
+	17,  // 17: shared.assessment.v1.AssessmentTenantService.SubmitQuestionPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceSubmitQuestionPublicationRequest
+	18,  // 18: shared.assessment.v1.AssessmentTenantService.GetQuestionPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionPublicationRequest
+	19,  // 19: shared.assessment.v1.AssessmentTenantService.WithdrawQuestionPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationRequest
+	20,  // 20: shared.assessment.v1.AssessmentTenantService.SubmitReportTemplatePublication:input_type -> shared.assessment.v1.AssessmentTenantServiceSubmitReportTemplatePublicationRequest
+	21,  // 21: shared.assessment.v1.AssessmentTenantService.GetReportTemplatePublication:input_type -> shared.assessment.v1.AssessmentTenantServiceGetReportTemplatePublicationRequest
+	22,  // 22: shared.assessment.v1.AssessmentTenantService.WithdrawReportTemplatePublication:input_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawReportTemplatePublicationRequest
+	23,  // 23: shared.assessment.v1.AssessmentTenantService.SubmitRubricPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceSubmitRubricPublicationRequest
+	24,  // 24: shared.assessment.v1.AssessmentTenantService.GetRubricPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceGetRubricPublicationRequest
+	25,  // 25: shared.assessment.v1.AssessmentTenantService.WithdrawRubricPublication:input_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawRubricPublicationRequest
+	26,  // 26: shared.assessment.v1.AssessmentTenantService.CreateBank:input_type -> shared.assessment.v1.AssessmentTenantServiceCreateBankRequest
+	27,  // 27: shared.assessment.v1.AssessmentTenantService.ListBanks:input_type -> shared.assessment.v1.AssessmentTenantServiceListBanksRequest
+	28,  // 28: shared.assessment.v1.AssessmentTenantService.ChangeBank:input_type -> shared.assessment.v1.AssessmentTenantServiceChangeBankRequest
+	29,  // 29: shared.assessment.v1.AssessmentTenantService.SetBankGrant:input_type -> shared.assessment.v1.AssessmentTenantServiceSetBankGrantRequest
+	30,  // 30: shared.assessment.v1.AssessmentTenantService.ListComposableQuestions:input_type -> shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsRequest
+	31,  // 31: shared.assessment.v1.AssessmentTenantService.CleanOrphanDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftRequest
+	32,  // 32: shared.assessment.v1.AssessmentTenantService.GetQuestionSecret:input_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretRequest
+	33,  // 33: shared.assessment.v1.AssessmentTenantService.DeriveQuestionDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftRequest
+	34,  // 34: shared.assessment.v1.AssessmentTenantService.BuildPaperDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest
+	35,  // 35: shared.assessment.v1.AssessmentTenantService.ValidatePaper:input_type -> shared.assessment.v1.AssessmentTenantServiceValidatePaperRequest
+	36,  // 36: shared.assessment.v1.AssessmentTenantService.SaveQuestionDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest
+	37,  // 37: shared.assessment.v1.AssessmentTenantService.DiscardQuestionDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftRequest
+	38,  // 38: shared.assessment.v1.AssessmentTenantService.ListQuestionVersions:input_type -> shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsRequest
+	39,  // 39: shared.assessment.v1.AssessmentTenantService.GetQuestionVersion:input_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionRequest
+	40,  // 40: shared.assessment.v1.AssessmentTenantService.RestrictQuestion:input_type -> shared.assessment.v1.AssessmentTenantServiceRestrictQuestionRequest
+	41,  // 41: shared.assessment.v1.AssessmentTenantService.ListManagedQuestions:input_type -> shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsRequest
+	42,  // 42: shared.assessment.v1.AssessmentTenantService.SaveRubricDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftRequest
+	43,  // 43: shared.assessment.v1.AssessmentTenantService.DiscardRubricDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftRequest
+	44,  // 44: shared.assessment.v1.AssessmentTenantService.ListRubricVersions:input_type -> shared.assessment.v1.AssessmentTenantServiceListRubricVersionsRequest
+	45,  // 45: shared.assessment.v1.AssessmentTenantService.GetRubricVersion:input_type -> shared.assessment.v1.AssessmentTenantServiceGetRubricVersionRequest
+	46,  // 46: shared.assessment.v1.AssessmentTenantService.RestrictRubric:input_type -> shared.assessment.v1.AssessmentTenantServiceRestrictRubricRequest
+	47,  // 47: shared.assessment.v1.AssessmentTenantService.ListManagedRubrics:input_type -> shared.assessment.v1.AssessmentTenantServiceListManagedRubricsRequest
+	48,  // 48: shared.assessment.v1.AssessmentTenantService.SavePaperDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceSavePaperDraftRequest
+	49,  // 49: shared.assessment.v1.AssessmentTenantService.DiscardPaperDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftRequest
+	50,  // 50: shared.assessment.v1.AssessmentTenantService.ListPaperVersions:input_type -> shared.assessment.v1.AssessmentTenantServiceListPaperVersionsRequest
+	51,  // 51: shared.assessment.v1.AssessmentTenantService.GetPaperVersion:input_type -> shared.assessment.v1.AssessmentTenantServiceGetPaperVersionRequest
+	52,  // 52: shared.assessment.v1.AssessmentTenantService.RestrictPaper:input_type -> shared.assessment.v1.AssessmentTenantServiceRestrictPaperRequest
+	53,  // 53: shared.assessment.v1.AssessmentTenantService.ListManagedPapers:input_type -> shared.assessment.v1.AssessmentTenantServiceListManagedPapersRequest
+	54,  // 54: shared.assessment.v1.AssessmentTenantService.SaveAssignment:input_type -> shared.assessment.v1.AssessmentTenantServiceSaveAssignmentRequest
+	55,  // 55: shared.assessment.v1.AssessmentTenantService.ListManagedAssignments:input_type -> shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsRequest
+	56,  // 56: shared.assessment.v1.AssessmentTenantService.GetManagedAssignment:input_type -> shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentRequest
+	57,  // 57: shared.assessment.v1.AssessmentTenantService.BeginRosterBatch:input_type -> shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchRequest
+	58,  // 58: shared.assessment.v1.AssessmentTenantService.AppendRosterBatch:input_type -> shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchRequest
+	59,  // 59: shared.assessment.v1.AssessmentTenantService.SealRosterBatch:input_type -> shared.assessment.v1.AssessmentTenantServiceSealRosterBatchRequest
+	60,  // 60: shared.assessment.v1.AssessmentTenantService.ChangeAssignment:input_type -> shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest
+	61,  // 61: shared.assessment.v1.AssessmentTenantService.AdjustCandidate:input_type -> shared.assessment.v1.AssessmentTenantServiceAdjustCandidateRequest
+	62,  // 62: shared.assessment.v1.AssessmentTenantService.GetRosterBatch:input_type -> shared.assessment.v1.AssessmentTenantServiceGetRosterBatchRequest
+	63,  // 63: shared.assessment.v1.AssessmentTenantService.ListParticipants:input_type -> shared.assessment.v1.AssessmentTenantServiceListParticipantsRequest
+	64,  // 64: shared.assessment.v1.AssessmentTenantService.GetParticipantSubmission:input_type -> shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionRequest
+	65,  // 65: shared.assessment.v1.AssessmentTenantService.ListManagedResults:input_type -> shared.assessment.v1.AssessmentTenantServiceListManagedResultsRequest
+	66,  // 66: shared.assessment.v1.AssessmentTenantService.DownloadResults:input_type -> shared.assessment.v1.AssessmentTenantServiceDownloadResultsRequest
+	67,  // 67: shared.assessment.v1.AssessmentTenantService.ExportResults:input_type -> shared.assessment.v1.AssessmentTenantServiceExportResultsRequest
+	68,  // 68: shared.assessment.v1.AssessmentTenantService.StartMyAttempt:input_type -> shared.assessment.v1.AssessmentTenantServiceStartMyAttemptRequest
+	69,  // 69: shared.assessment.v1.AssessmentTenantService.GetMyAttempt:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyAttemptRequest
+	70,  // 70: shared.assessment.v1.AssessmentTenantService.SaveMyAnswers:input_type -> shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersRequest
+	71,  // 71: shared.assessment.v1.AssessmentTenantService.SubmitMyAttempt:input_type -> shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptRequest
+	72,  // 72: shared.assessment.v1.AssessmentTenantService.ListMyAttempts:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyAttemptsRequest
+	73,  // 73: shared.assessment.v1.AssessmentTenantService.GetMyReceipt:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyReceiptRequest
+	74,  // 74: shared.assessment.v1.AssessmentTenantService.GetMyResult:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyResultRequest
+	75,  // 75: shared.assessment.v1.AssessmentTenantService.RequestMyReview:input_type -> shared.assessment.v1.AssessmentTenantServiceRequestMyReviewRequest
+	76,  // 76: shared.assessment.v1.AssessmentTenantService.GetMyAppeal:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyAppealRequest
+	77,  // 77: shared.assessment.v1.AssessmentTenantService.ListMyMistakes:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyMistakesRequest
+	78,  // 78: shared.assessment.v1.AssessmentTenantService.GetMyMistake:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyMistakeRequest
+	79,  // 79: shared.assessment.v1.AssessmentTenantService.SetMyMistakeHidden:input_type -> shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenRequest
+	80,  // 80: shared.assessment.v1.AssessmentTenantService.StartMyPractice:input_type -> shared.assessment.v1.AssessmentTenantServiceStartMyPracticeRequest
+	81,  // 81: shared.assessment.v1.AssessmentTenantService.SignMyMedia:input_type -> shared.assessment.v1.AssessmentTenantServiceSignMyMediaRequest
+	82,  // 82: shared.assessment.v1.AssessmentTenantService.AssignReview:input_type -> shared.assessment.v1.AssessmentTenantServiceAssignReviewRequest
+	83,  // 83: shared.assessment.v1.AssessmentTenantService.ListReviewTasks:input_type -> shared.assessment.v1.AssessmentTenantServiceListReviewTasksRequest
+	84,  // 84: shared.assessment.v1.AssessmentTenantService.GetReviewTask:input_type -> shared.assessment.v1.AssessmentTenantServiceGetReviewTaskRequest
+	85,  // 85: shared.assessment.v1.AssessmentTenantService.RecordDecision:input_type -> shared.assessment.v1.AssessmentTenantServiceRecordDecisionRequest
+	86,  // 86: shared.assessment.v1.AssessmentTenantService.FinalizeGrade:input_type -> shared.assessment.v1.AssessmentTenantServiceFinalizeGradeRequest
+	87,  // 87: shared.assessment.v1.AssessmentTenantService.ReleaseResults:input_type -> shared.assessment.v1.AssessmentTenantServiceReleaseResultsRequest
+	88,  // 88: shared.assessment.v1.AssessmentTenantService.ListAppeals:input_type -> shared.assessment.v1.AssessmentTenantServiceListAppealsRequest
+	89,  // 89: shared.assessment.v1.AssessmentTenantService.ResolveAppeal:input_type -> shared.assessment.v1.AssessmentTenantServiceResolveAppealRequest
+	90,  // 90: shared.assessment.v1.AssessmentTenantService.PreviewRegrade:input_type -> shared.assessment.v1.AssessmentTenantServicePreviewRegradeRequest
+	91,  // 91: shared.assessment.v1.AssessmentTenantService.ApplyRegrade:input_type -> shared.assessment.v1.AssessmentTenantServiceApplyRegradeRequest
+	92,  // 92: shared.assessment.v1.AssessmentTenantService.GetRegradeProgress:input_type -> shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressRequest
+	93,  // 93: shared.assessment.v1.AssessmentTenantService.ListGradingAgents:input_type -> shared.assessment.v1.AssessmentTenantServiceListGradingAgentsRequest
+	94,  // 94: shared.assessment.v1.AssessmentTenantService.PreviewGradingPlan:input_type -> shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanRequest
+	95,  // 95: shared.assessment.v1.AssessmentTenantService.GetGradingPlan:input_type -> shared.assessment.v1.AssessmentTenantServiceGetGradingPlanRequest
+	96,  // 96: shared.assessment.v1.AssessmentTenantService.ListAiGradeRuns:input_type -> shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsRequest
+	97,  // 97: shared.assessment.v1.AssessmentTenantService.GetGradingEffects:input_type -> shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsRequest
+	98,  // 98: shared.assessment.v1.AssessmentTenantService.SaveReportTemplateDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftRequest
+	99,  // 99: shared.assessment.v1.AssessmentTenantService.DiscardReportTemplateDraft:input_type -> shared.assessment.v1.AssessmentTenantServiceDiscardReportTemplateDraftRequest
+	100, // 100: shared.assessment.v1.AssessmentTenantService.ListReportTemplateVersions:input_type -> shared.assessment.v1.AssessmentTenantServiceListReportTemplateVersionsRequest
+	101, // 101: shared.assessment.v1.AssessmentTenantService.GetReportTemplateVersion:input_type -> shared.assessment.v1.AssessmentTenantServiceGetReportTemplateVersionRequest
+	102, // 102: shared.assessment.v1.AssessmentTenantService.RestrictReportTemplate:input_type -> shared.assessment.v1.AssessmentTenantServiceRestrictReportTemplateRequest
+	103, // 103: shared.assessment.v1.AssessmentTenantService.ListManagedReportTemplates:input_type -> shared.assessment.v1.AssessmentTenantServiceListManagedReportTemplatesRequest
+	104, // 104: shared.assessment.v1.AssessmentTenantService.ComposeResult:input_type -> shared.assessment.v1.AssessmentTenantServiceComposeResultRequest
+	105, // 105: shared.assessment.v1.AssessmentTenantService.RevokeResult:input_type -> shared.assessment.v1.AssessmentTenantServiceRevokeResultRequest
+	106, // 106: shared.assessment.v1.AssessmentTenantService.GetResult:input_type -> shared.assessment.v1.AssessmentTenantServiceGetResultRequest
+	107, // 107: shared.assessment.v1.AssessmentTenantService.ListMyEvaluationTasks:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyEvaluationTasksRequest
+	108, // 108: shared.assessment.v1.AssessmentTenantService.GetMyEvaluationTask:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyEvaluationTaskRequest
+	109, // 109: shared.assessment.v1.AssessmentTenantService.SaveMyRating:input_type -> shared.assessment.v1.AssessmentTenantServiceSaveMyRatingRequest
+	110, // 110: shared.assessment.v1.AssessmentTenantService.SubmitMyRating:input_type -> shared.assessment.v1.AssessmentTenantServiceSubmitMyRatingRequest
+	111, // 111: shared.assessment.v1.AssessmentTenantService.ListRatingReviews:input_type -> shared.assessment.v1.AssessmentTenantServiceListRatingReviewsRequest
+	112, // 112: shared.assessment.v1.AssessmentTenantService.GetRatingReview:input_type -> shared.assessment.v1.AssessmentTenantServiceGetRatingReviewRequest
+	113, // 113: shared.assessment.v1.AssessmentTenantService.ReviewRating:input_type -> shared.assessment.v1.AssessmentTenantServiceReviewRatingRequest
+	114, // 114: shared.assessment.v1.AssessmentTenantService.CalculateEvaluation:input_type -> shared.assessment.v1.AssessmentTenantServiceCalculateEvaluationRequest
+	115, // 115: shared.assessment.v1.AssessmentTenantService.IssueReport:input_type -> shared.assessment.v1.AssessmentTenantServiceIssueReportRequest
+	116, // 116: shared.assessment.v1.AssessmentTenantService.SetReportDisclosure:input_type -> shared.assessment.v1.AssessmentTenantServiceSetReportDisclosureRequest
+	117, // 117: shared.assessment.v1.AssessmentTenantService.IssueMyReport:input_type -> shared.assessment.v1.AssessmentTenantServiceIssueMyReportRequest
+	118, // 118: shared.assessment.v1.AssessmentTenantService.ListMyReports:input_type -> shared.assessment.v1.AssessmentTenantServiceListMyReportsRequest
+	119, // 119: shared.assessment.v1.AssessmentTenantService.GetMyReport:input_type -> shared.assessment.v1.AssessmentTenantServiceGetMyReportRequest
+	120, // 120: shared.assessment.v1.AssessmentTenantService.ExportMyReports:input_type -> shared.assessment.v1.AssessmentTenantServiceExportMyReportsRequest
+	121, // 121: shared.assessment.v1.AssessmentTenantService.DownloadMyReport:input_type -> shared.assessment.v1.AssessmentTenantServiceDownloadMyReportRequest
+	122, // 122: shared.assessment.v1.AssessmentTenantService.Health:output_type -> shared.assessment.v1.AssessmentTenantServiceHealthResponse
+	123, // 123: shared.assessment.v1.AssessmentTenantService.GetVisibleAssignment:output_type -> shared.assessment.v1.AssessmentTenantServiceGetVisibleAssignmentResponse
+	124, // 124: shared.assessment.v1.AssessmentTenantService.ListVisibleAssignments:output_type -> shared.assessment.v1.AssessmentTenantServiceListVisibleAssignmentsResponse
+	125, // 125: shared.assessment.v1.AssessmentTenantService.SubmitAssignmentPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitAssignmentPublicationResponse
+	126, // 126: shared.assessment.v1.AssessmentTenantService.GetAssignmentPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceGetAssignmentPublicationResponse
+	127, // 127: shared.assessment.v1.AssessmentTenantService.WithdrawAssignmentPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawAssignmentPublicationResponse
+	128, // 128: shared.assessment.v1.AssessmentTenantService.ListMyQuestionDrafts:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyQuestionDraftsResponse
+	129, // 129: shared.assessment.v1.AssessmentTenantService.GetMyQuestionDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyQuestionDraftResponse
+	130, // 130: shared.assessment.v1.AssessmentTenantService.ListMyPaperDrafts:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyPaperDraftsResponse
+	131, // 131: shared.assessment.v1.AssessmentTenantService.GetMyPaperDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyPaperDraftResponse
+	132, // 132: shared.assessment.v1.AssessmentTenantService.ListMyRubricDrafts:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyRubricDraftsResponse
+	133, // 133: shared.assessment.v1.AssessmentTenantService.GetMyRubricDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyRubricDraftResponse
+	134, // 134: shared.assessment.v1.AssessmentTenantService.ListMyReportTemplateDrafts:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyReportTemplateDraftsResponse
+	135, // 135: shared.assessment.v1.AssessmentTenantService.GetMyReportTemplateDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyReportTemplateDraftResponse
+	136, // 136: shared.assessment.v1.AssessmentTenantService.SubmitPaperPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitPaperPublicationResponse
+	137, // 137: shared.assessment.v1.AssessmentTenantService.GetPaperPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceGetPaperPublicationResponse
+	138, // 138: shared.assessment.v1.AssessmentTenantService.WithdrawPaperPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawPaperPublicationResponse
+	139, // 139: shared.assessment.v1.AssessmentTenantService.SubmitQuestionPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitQuestionPublicationResponse
+	140, // 140: shared.assessment.v1.AssessmentTenantService.GetQuestionPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionPublicationResponse
+	141, // 141: shared.assessment.v1.AssessmentTenantService.WithdrawQuestionPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawQuestionPublicationResponse
+	142, // 142: shared.assessment.v1.AssessmentTenantService.SubmitReportTemplatePublication:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitReportTemplatePublicationResponse
+	143, // 143: shared.assessment.v1.AssessmentTenantService.GetReportTemplatePublication:output_type -> shared.assessment.v1.AssessmentTenantServiceGetReportTemplatePublicationResponse
+	144, // 144: shared.assessment.v1.AssessmentTenantService.WithdrawReportTemplatePublication:output_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawReportTemplatePublicationResponse
+	145, // 145: shared.assessment.v1.AssessmentTenantService.SubmitRubricPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitRubricPublicationResponse
+	146, // 146: shared.assessment.v1.AssessmentTenantService.GetRubricPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceGetRubricPublicationResponse
+	147, // 147: shared.assessment.v1.AssessmentTenantService.WithdrawRubricPublication:output_type -> shared.assessment.v1.AssessmentTenantServiceWithdrawRubricPublicationResponse
+	148, // 148: shared.assessment.v1.AssessmentTenantService.CreateBank:output_type -> shared.assessment.v1.AssessmentTenantServiceCreateBankResponse
+	149, // 149: shared.assessment.v1.AssessmentTenantService.ListBanks:output_type -> shared.assessment.v1.AssessmentTenantServiceListBanksResponse
+	150, // 150: shared.assessment.v1.AssessmentTenantService.ChangeBank:output_type -> shared.assessment.v1.AssessmentTenantServiceChangeBankResponse
+	151, // 151: shared.assessment.v1.AssessmentTenantService.SetBankGrant:output_type -> shared.assessment.v1.AssessmentTenantServiceSetBankGrantResponse
+	152, // 152: shared.assessment.v1.AssessmentTenantService.ListComposableQuestions:output_type -> shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsResponse
+	153, // 153: shared.assessment.v1.AssessmentTenantService.CleanOrphanDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftResponse
+	154, // 154: shared.assessment.v1.AssessmentTenantService.GetQuestionSecret:output_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretResponse
+	155, // 155: shared.assessment.v1.AssessmentTenantService.DeriveQuestionDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftResponse
+	156, // 156: shared.assessment.v1.AssessmentTenantService.BuildPaperDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftResponse
+	157, // 157: shared.assessment.v1.AssessmentTenantService.ValidatePaper:output_type -> shared.assessment.v1.AssessmentTenantServiceValidatePaperResponse
+	158, // 158: shared.assessment.v1.AssessmentTenantService.SaveQuestionDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftResponse
+	159, // 159: shared.assessment.v1.AssessmentTenantService.DiscardQuestionDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftResponse
+	160, // 160: shared.assessment.v1.AssessmentTenantService.ListQuestionVersions:output_type -> shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsResponse
+	161, // 161: shared.assessment.v1.AssessmentTenantService.GetQuestionVersion:output_type -> shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionResponse
+	162, // 162: shared.assessment.v1.AssessmentTenantService.RestrictQuestion:output_type -> shared.assessment.v1.AssessmentTenantServiceRestrictQuestionResponse
+	163, // 163: shared.assessment.v1.AssessmentTenantService.ListManagedQuestions:output_type -> shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsResponse
+	164, // 164: shared.assessment.v1.AssessmentTenantService.SaveRubricDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftResponse
+	165, // 165: shared.assessment.v1.AssessmentTenantService.DiscardRubricDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftResponse
+	166, // 166: shared.assessment.v1.AssessmentTenantService.ListRubricVersions:output_type -> shared.assessment.v1.AssessmentTenantServiceListRubricVersionsResponse
+	167, // 167: shared.assessment.v1.AssessmentTenantService.GetRubricVersion:output_type -> shared.assessment.v1.AssessmentTenantServiceGetRubricVersionResponse
+	168, // 168: shared.assessment.v1.AssessmentTenantService.RestrictRubric:output_type -> shared.assessment.v1.AssessmentTenantServiceRestrictRubricResponse
+	169, // 169: shared.assessment.v1.AssessmentTenantService.ListManagedRubrics:output_type -> shared.assessment.v1.AssessmentTenantServiceListManagedRubricsResponse
+	170, // 170: shared.assessment.v1.AssessmentTenantService.SavePaperDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceSavePaperDraftResponse
+	171, // 171: shared.assessment.v1.AssessmentTenantService.DiscardPaperDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftResponse
+	172, // 172: shared.assessment.v1.AssessmentTenantService.ListPaperVersions:output_type -> shared.assessment.v1.AssessmentTenantServiceListPaperVersionsResponse
+	173, // 173: shared.assessment.v1.AssessmentTenantService.GetPaperVersion:output_type -> shared.assessment.v1.AssessmentTenantServiceGetPaperVersionResponse
+	174, // 174: shared.assessment.v1.AssessmentTenantService.RestrictPaper:output_type -> shared.assessment.v1.AssessmentTenantServiceRestrictPaperResponse
+	175, // 175: shared.assessment.v1.AssessmentTenantService.ListManagedPapers:output_type -> shared.assessment.v1.AssessmentTenantServiceListManagedPapersResponse
+	176, // 176: shared.assessment.v1.AssessmentTenantService.SaveAssignment:output_type -> shared.assessment.v1.AssessmentTenantServiceSaveAssignmentResponse
+	177, // 177: shared.assessment.v1.AssessmentTenantService.ListManagedAssignments:output_type -> shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsResponse
+	178, // 178: shared.assessment.v1.AssessmentTenantService.GetManagedAssignment:output_type -> shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentResponse
+	179, // 179: shared.assessment.v1.AssessmentTenantService.BeginRosterBatch:output_type -> shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchResponse
+	180, // 180: shared.assessment.v1.AssessmentTenantService.AppendRosterBatch:output_type -> shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchResponse
+	181, // 181: shared.assessment.v1.AssessmentTenantService.SealRosterBatch:output_type -> shared.assessment.v1.AssessmentTenantServiceSealRosterBatchResponse
+	182, // 182: shared.assessment.v1.AssessmentTenantService.ChangeAssignment:output_type -> shared.assessment.v1.AssessmentTenantServiceChangeAssignmentResponse
+	183, // 183: shared.assessment.v1.AssessmentTenantService.AdjustCandidate:output_type -> shared.assessment.v1.AssessmentTenantServiceAdjustCandidateResponse
+	184, // 184: shared.assessment.v1.AssessmentTenantService.GetRosterBatch:output_type -> shared.assessment.v1.AssessmentTenantServiceGetRosterBatchResponse
+	185, // 185: shared.assessment.v1.AssessmentTenantService.ListParticipants:output_type -> shared.assessment.v1.AssessmentTenantServiceListParticipantsResponse
+	186, // 186: shared.assessment.v1.AssessmentTenantService.GetParticipantSubmission:output_type -> shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse
+	187, // 187: shared.assessment.v1.AssessmentTenantService.ListManagedResults:output_type -> shared.assessment.v1.AssessmentTenantServiceListManagedResultsResponse
+	188, // 188: shared.assessment.v1.AssessmentTenantService.DownloadResults:output_type -> shared.assessment.v1.AssessmentTenantServiceDownloadResultsResponse
+	189, // 189: shared.assessment.v1.AssessmentTenantService.ExportResults:output_type -> shared.assessment.v1.AssessmentTenantServiceExportResultsResponse
+	190, // 190: shared.assessment.v1.AssessmentTenantService.StartMyAttempt:output_type -> shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse
+	191, // 191: shared.assessment.v1.AssessmentTenantService.GetMyAttempt:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse
+	192, // 192: shared.assessment.v1.AssessmentTenantService.SaveMyAnswers:output_type -> shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersResponse
+	193, // 193: shared.assessment.v1.AssessmentTenantService.SubmitMyAttempt:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptResponse
+	194, // 194: shared.assessment.v1.AssessmentTenantService.ListMyAttempts:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyAttemptsResponse
+	195, // 195: shared.assessment.v1.AssessmentTenantService.GetMyReceipt:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyReceiptResponse
+	196, // 196: shared.assessment.v1.AssessmentTenantService.GetMyResult:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse
+	197, // 197: shared.assessment.v1.AssessmentTenantService.RequestMyReview:output_type -> shared.assessment.v1.AssessmentTenantServiceRequestMyReviewResponse
+	198, // 198: shared.assessment.v1.AssessmentTenantService.GetMyAppeal:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyAppealResponse
+	199, // 199: shared.assessment.v1.AssessmentTenantService.ListMyMistakes:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyMistakesResponse
+	200, // 200: shared.assessment.v1.AssessmentTenantService.GetMyMistake:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyMistakeResponse
+	201, // 201: shared.assessment.v1.AssessmentTenantService.SetMyMistakeHidden:output_type -> shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenResponse
+	202, // 202: shared.assessment.v1.AssessmentTenantService.StartMyPractice:output_type -> shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse
+	203, // 203: shared.assessment.v1.AssessmentTenantService.SignMyMedia:output_type -> shared.assessment.v1.AssessmentTenantServiceSignMyMediaResponse
+	204, // 204: shared.assessment.v1.AssessmentTenantService.AssignReview:output_type -> shared.assessment.v1.AssessmentTenantServiceAssignReviewResponse
+	205, // 205: shared.assessment.v1.AssessmentTenantService.ListReviewTasks:output_type -> shared.assessment.v1.AssessmentTenantServiceListReviewTasksResponse
+	206, // 206: shared.assessment.v1.AssessmentTenantService.GetReviewTask:output_type -> shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse
+	207, // 207: shared.assessment.v1.AssessmentTenantService.RecordDecision:output_type -> shared.assessment.v1.AssessmentTenantServiceRecordDecisionResponse
+	208, // 208: shared.assessment.v1.AssessmentTenantService.FinalizeGrade:output_type -> shared.assessment.v1.AssessmentTenantServiceFinalizeGradeResponse
+	209, // 209: shared.assessment.v1.AssessmentTenantService.ReleaseResults:output_type -> shared.assessment.v1.AssessmentTenantServiceReleaseResultsResponse
+	210, // 210: shared.assessment.v1.AssessmentTenantService.ListAppeals:output_type -> shared.assessment.v1.AssessmentTenantServiceListAppealsResponse
+	211, // 211: shared.assessment.v1.AssessmentTenantService.ResolveAppeal:output_type -> shared.assessment.v1.AssessmentTenantServiceResolveAppealResponse
+	212, // 212: shared.assessment.v1.AssessmentTenantService.PreviewRegrade:output_type -> shared.assessment.v1.AssessmentTenantServicePreviewRegradeResponse
+	213, // 213: shared.assessment.v1.AssessmentTenantService.ApplyRegrade:output_type -> shared.assessment.v1.AssessmentTenantServiceApplyRegradeResponse
+	214, // 214: shared.assessment.v1.AssessmentTenantService.GetRegradeProgress:output_type -> shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressResponse
+	215, // 215: shared.assessment.v1.AssessmentTenantService.ListGradingAgents:output_type -> shared.assessment.v1.AssessmentTenantServiceListGradingAgentsResponse
+	216, // 216: shared.assessment.v1.AssessmentTenantService.PreviewGradingPlan:output_type -> shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanResponse
+	217, // 217: shared.assessment.v1.AssessmentTenantService.GetGradingPlan:output_type -> shared.assessment.v1.AssessmentTenantServiceGetGradingPlanResponse
+	218, // 218: shared.assessment.v1.AssessmentTenantService.ListAiGradeRuns:output_type -> shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsResponse
+	219, // 219: shared.assessment.v1.AssessmentTenantService.GetGradingEffects:output_type -> shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsResponse
+	220, // 220: shared.assessment.v1.AssessmentTenantService.SaveReportTemplateDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftResponse
+	221, // 221: shared.assessment.v1.AssessmentTenantService.DiscardReportTemplateDraft:output_type -> shared.assessment.v1.AssessmentTenantServiceDiscardReportTemplateDraftResponse
+	222, // 222: shared.assessment.v1.AssessmentTenantService.ListReportTemplateVersions:output_type -> shared.assessment.v1.AssessmentTenantServiceListReportTemplateVersionsResponse
+	223, // 223: shared.assessment.v1.AssessmentTenantService.GetReportTemplateVersion:output_type -> shared.assessment.v1.AssessmentTenantServiceGetReportTemplateVersionResponse
+	224, // 224: shared.assessment.v1.AssessmentTenantService.RestrictReportTemplate:output_type -> shared.assessment.v1.AssessmentTenantServiceRestrictReportTemplateResponse
+	225, // 225: shared.assessment.v1.AssessmentTenantService.ListManagedReportTemplates:output_type -> shared.assessment.v1.AssessmentTenantServiceListManagedReportTemplatesResponse
+	226, // 226: shared.assessment.v1.AssessmentTenantService.ComposeResult:output_type -> shared.assessment.v1.AssessmentTenantServiceComposeResultResponse
+	227, // 227: shared.assessment.v1.AssessmentTenantService.RevokeResult:output_type -> shared.assessment.v1.AssessmentTenantServiceRevokeResultResponse
+	228, // 228: shared.assessment.v1.AssessmentTenantService.GetResult:output_type -> shared.assessment.v1.AssessmentTenantServiceGetResultResponse
+	229, // 229: shared.assessment.v1.AssessmentTenantService.ListMyEvaluationTasks:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyEvaluationTasksResponse
+	230, // 230: shared.assessment.v1.AssessmentTenantService.GetMyEvaluationTask:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyEvaluationTaskResponse
+	231, // 231: shared.assessment.v1.AssessmentTenantService.SaveMyRating:output_type -> shared.assessment.v1.AssessmentTenantServiceSaveMyRatingResponse
+	232, // 232: shared.assessment.v1.AssessmentTenantService.SubmitMyRating:output_type -> shared.assessment.v1.AssessmentTenantServiceSubmitMyRatingResponse
+	233, // 233: shared.assessment.v1.AssessmentTenantService.ListRatingReviews:output_type -> shared.assessment.v1.AssessmentTenantServiceListRatingReviewsResponse
+	234, // 234: shared.assessment.v1.AssessmentTenantService.GetRatingReview:output_type -> shared.assessment.v1.AssessmentTenantServiceGetRatingReviewResponse
+	235, // 235: shared.assessment.v1.AssessmentTenantService.ReviewRating:output_type -> shared.assessment.v1.AssessmentTenantServiceReviewRatingResponse
+	236, // 236: shared.assessment.v1.AssessmentTenantService.CalculateEvaluation:output_type -> shared.assessment.v1.AssessmentTenantServiceCalculateEvaluationResponse
+	237, // 237: shared.assessment.v1.AssessmentTenantService.IssueReport:output_type -> shared.assessment.v1.AssessmentTenantServiceIssueReportResponse
+	238, // 238: shared.assessment.v1.AssessmentTenantService.SetReportDisclosure:output_type -> shared.assessment.v1.AssessmentTenantServiceSetReportDisclosureResponse
+	239, // 239: shared.assessment.v1.AssessmentTenantService.IssueMyReport:output_type -> shared.assessment.v1.AssessmentTenantServiceIssueMyReportResponse
+	240, // 240: shared.assessment.v1.AssessmentTenantService.ListMyReports:output_type -> shared.assessment.v1.AssessmentTenantServiceListMyReportsResponse
+	241, // 241: shared.assessment.v1.AssessmentTenantService.GetMyReport:output_type -> shared.assessment.v1.AssessmentTenantServiceGetMyReportResponse
+	242, // 242: shared.assessment.v1.AssessmentTenantService.ExportMyReports:output_type -> shared.assessment.v1.AssessmentTenantServiceExportMyReportsResponse
+	243, // 243: shared.assessment.v1.AssessmentTenantService.DownloadMyReport:output_type -> shared.assessment.v1.AssessmentTenantServiceDownloadMyReportResponse
+	122, // [122:244] is the sub-list for method output_type
+	0,   // [0:122] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

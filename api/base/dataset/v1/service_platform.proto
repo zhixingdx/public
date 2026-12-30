@@ -987,4 +987,28 @@ service DatasetPlatformService {
       body: "*"
     };
   }
+  // 按预期生效版本激活数据对象历史版本，仅返回资源与生效指针。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc ActivateDataObjectVersionWithSummary(DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest) returns (DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/dataset/dataObjectVersionSummaries/{id}:activate"
+      body: "*"
+    };
+  }
+  // 按预期生效版本激活 Schema 历史版本，仅返回资源与生效指针。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc ActivateDataSchemaVersionWithSummary(DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest) returns (DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/dataset/dataSchemaVersionSummaries/{id}:activate"
+      body: "*"
+    };
+  }
 }

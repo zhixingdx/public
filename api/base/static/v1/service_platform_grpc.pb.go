@@ -132,6 +132,7 @@ const (
 	StaticPlatformService_CountVideoCategories_FullMethodName    = "/base.static.v1.StaticPlatformService/CountVideoCategories"
 	StaticPlatformService_ListVideoCategories_FullMethodName     = "/base.static.v1.StaticPlatformService/ListVideoCategories"
 	StaticPlatformService_ListAllVideoCategories_FullMethodName  = "/base.static.v1.StaticPlatformService/ListAllVideoCategories"
+	StaticPlatformService_ListUploadTaskSummaries_FullMethodName = "/base.static.v1.StaticPlatformService/ListUploadTaskSummaries"
 )
 
 // StaticPlatformServiceClient is the client API for StaticPlatformService service.
@@ -471,6 +472,9 @@ type StaticPlatformServiceClient interface {
 	// 查询全部视频分类
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListAllVideoCategories(ctx context.Context, in *StaticPlatformServiceListAllVideoCategoriesRequest, opts ...grpc.CallOption) (*StaticPlatformServiceListAllVideoCategoriesResponse, error)
+	// 查询本单位转存任务的运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListUploadTaskSummaries(ctx context.Context, in *StaticPlatformServiceListUploadTaskSummariesRequest, opts ...grpc.CallOption) (*StaticPlatformServiceListUploadTaskSummariesResponse, error)
 }
 
 type staticPlatformServiceClient struct {
@@ -1591,6 +1595,16 @@ func (c *staticPlatformServiceClient) ListAllVideoCategories(ctx context.Context
 	return out, nil
 }
 
+func (c *staticPlatformServiceClient) ListUploadTaskSummaries(ctx context.Context, in *StaticPlatformServiceListUploadTaskSummariesRequest, opts ...grpc.CallOption) (*StaticPlatformServiceListUploadTaskSummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StaticPlatformServiceListUploadTaskSummariesResponse)
+	err := c.cc.Invoke(ctx, StaticPlatformService_ListUploadTaskSummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // StaticPlatformServiceServer is the server API for StaticPlatformService service.
 // All implementations must embed UnimplementedStaticPlatformServiceServer
 // for forward compatibility.
@@ -1928,6 +1942,9 @@ type StaticPlatformServiceServer interface {
 	// 查询全部视频分类
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListAllVideoCategories(context.Context, *StaticPlatformServiceListAllVideoCategoriesRequest) (*StaticPlatformServiceListAllVideoCategoriesResponse, error)
+	// 查询本单位转存任务的运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListUploadTaskSummaries(context.Context, *StaticPlatformServiceListUploadTaskSummariesRequest) (*StaticPlatformServiceListUploadTaskSummariesResponse, error)
 	mustEmbedUnimplementedStaticPlatformServiceServer()
 }
 
@@ -2270,6 +2287,9 @@ func (UnimplementedStaticPlatformServiceServer) ListVideoCategories(context.Cont
 }
 func (UnimplementedStaticPlatformServiceServer) ListAllVideoCategories(context.Context, *StaticPlatformServiceListAllVideoCategoriesRequest) (*StaticPlatformServiceListAllVideoCategoriesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAllVideoCategories not implemented")
+}
+func (UnimplementedStaticPlatformServiceServer) ListUploadTaskSummaries(context.Context, *StaticPlatformServiceListUploadTaskSummariesRequest) (*StaticPlatformServiceListUploadTaskSummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListUploadTaskSummaries not implemented")
 }
 func (UnimplementedStaticPlatformServiceServer) mustEmbedUnimplementedStaticPlatformServiceServer() {}
 func (UnimplementedStaticPlatformServiceServer) testEmbeddedByValue()                               {}
@@ -4290,6 +4310,24 @@ func _StaticPlatformService_ListAllVideoCategories_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _StaticPlatformService_ListUploadTaskSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StaticPlatformServiceListUploadTaskSummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StaticPlatformServiceServer).ListUploadTaskSummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StaticPlatformService_ListUploadTaskSummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StaticPlatformServiceServer).ListUploadTaskSummaries(ctx, req.(*StaticPlatformServiceListUploadTaskSummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // StaticPlatformService_ServiceDesc is the grpc.ServiceDesc for StaticPlatformService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -4740,6 +4778,10 @@ var StaticPlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListAllVideoCategories",
 			Handler:    _StaticPlatformService_ListAllVideoCategories_Handler,
+		},
+		{
+			MethodName: "ListUploadTaskSummaries",
+			Handler:    _StaticPlatformService_ListUploadTaskSummaries_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -115,7 +115,7 @@ func Dial(endpoint string, opts ...Option) (*grpc.ClientConn, error) {
 		return nil, fmt.Errorf("grpcClientTls: %w", err)
 	}
 
-	// 仅在调用链计数一次。流式请求只统计建流，不把每一帧计为独立 RPC。
+	// 旧指标和熔断器保持建流口径。流式追踪及新增指标由 gRPC 终态统一收尾。
 	meter := otel.Meter("github.com/zhixingdx/public/api/rpcclient")
 	requests, err := metrics.DefaultRequestsCounter(meter, metrics.DefaultClientRequestsCounterName)
 	if err != nil {
@@ -125,21 +125,20 @@ func Dial(endpoint string, opts ...Option) (*grpc.ClientConn, error) {
 	if err != nil {
 		return nil, fmt.Errorf("创建 gRPC 出站耗时直方图: %w", err)
 	}
-	middlewares := []middleware.Middleware{
-		recovery.Recovery(),
-		hopCallerMiddleware(cfg.callerService),
-		metadata.Client(),
-		tracing.Client(),
-		metrics.Client(metrics.WithRequests(requests), metrics.WithSeconds(seconds)),
-		clientBreaker(),
+	streams, err := newStreamMetrics(meter)
+	if err != nil {
+		return nil, fmt.Errorf("创建 gRPC 流式指标: %w", err)
 	}
-	chained := middleware.Chain(middlewares...)
+	headers := middleware.Chain(recovery.Recovery(), hopCallerMiddleware(cfg.callerService), metadata.Client())
+	sampling := middleware.Chain(metrics.Client(metrics.WithRequests(requests), metrics.WithSeconds(seconds)), clientBreaker())
+	unary := middleware.Chain(headers, tracing.Client(), sampling)
+	stream := middleware.Chain(headers, sampling)
 
 	dialOpts := []grpc.DialOption{
 		// 禁止策略重放已到达服务端的非幂等写入。
 		grpc.WithDisableRetry(),
-		grpc.WithChainUnaryInterceptor(unaryClientInterceptor(chained, cfg.timeout)),
-		grpc.WithChainStreamInterceptor(streamClientInterceptor(chained)),
+		grpc.WithChainUnaryInterceptor(unaryClientInterceptor(unary, cfg.timeout)),
+		grpc.WithChainStreamInterceptor(streamClientInterceptor(stream, streams)),
 		grpc.WithStatsHandler(&tracing.ClientHandler{}),
 		grpc.WithKeepaliveParams(keepalive.ClientParameters{
 			Time: 30 * time.Second, Timeout: 3 * time.Second, PermitWithoutStream: true,
@@ -194,29 +193,6 @@ func unaryClientInterceptor(chained middleware.Middleware, timeout time.Duration
 		})
 		_, err := h(ctx, req)
 		return err
-	}
-}
-
-func streamClientInterceptor(chained middleware.Middleware) grpc.StreamClientInterceptor {
-	return func(ctx context.Context, desc *grpc.StreamDesc, cc *grpc.ClientConn, method string, streamer grpc.Streamer, opts ...grpc.CallOption) (grpc.ClientStream, error) {
-		tr := &clientTransport{
-			endpoint:    cc.Target(),
-			operation:   method,
-			reqHeader:   headerCarrier{},
-			replyHeader: headerCarrier{},
-		}
-		ctx = transport.NewClientContext(ctx, tr)
-		var stream grpc.ClientStream
-		h := chained(func(ctx context.Context, _ any) (any, error) {
-			ctx = appendCarrierToOutgoing(ctx, tr.reqHeader)
-			cs, err := streamer(ctx, desc, cc, method, opts...)
-			stream = cs
-			return cs, err
-		})
-		if _, err := h(ctx, nil); err != nil {
-			return nil, err
-		}
-		return stream, nil
 	}
 }
 

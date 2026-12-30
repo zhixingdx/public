@@ -28,7 +28,7 @@ var File_base_stat_v1_service_platform_proto protoreflect.FileDescriptor
 
 const file_base_stat_v1_service_platform_proto_rawDesc = "" +
 	"\n" +
-	"#base/stat/v1/service_platform.proto\x12\fbase.stat.v1\x1a\x19apicommon/v1/access.proto\x1a\x1fbase/stat/v1/message_auto.proto\x1a'base/stat/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xedJ\n" +
+	"#base/stat/v1/service_platform.proto\x12\fbase.stat.v1\x1a\x19apicommon/v1/access.proto\x1a\x1fbase/stat/v1/message_auto.proto\x1a'base/stat/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\x87Q\n" +
 	"\x13StatPlatformService\x12\xcc\x01\n" +
 	"\x06Health\x12..base.stat.v1.StatPlatformServiceHealthRequest\x1a/.base.stat.v1.StatPlatformServiceHealthResponse\"a\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02PZ+B)\n" +
 	"\x04HEAD\x12!/api/platform/v1/base/stat/health\x12!/api/platform/v1/base/stat/health\x12\xb2\x01\n" +
@@ -74,95 +74,104 @@ const file_base_stat_v1_service_platform_proto_rawDesc = "" +
 	"\x19ListQueryTemplateVersions\x12A.base.stat.v1.StatPlatformServiceListQueryTemplateVersionsRequest\x1aB.base.stat.v1.StatPlatformServiceListQueryTemplateVersionsResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02::\x01*\"5/api/platform/v1/base/stat/queryTemplateVersions:list\x12\xc1\x01\n" +
 	"\x0eSyncProjection\x126.base.stat.v1.StatPlatformServiceSyncProjectionRequest\x1a7.base.stat.v1.StatPlatformServiceSyncProjectionResponse\">\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x020:\x01*\"+/api/platform/v1/base/stat/projections:sync\x12\xf6\x01\n" +
 	"\x1aSetQueryTemplateVisibility\x12B.base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityRequest\x1aC.base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityResponse\"O\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02A:\x01*\"</api/platform/v1/base/stat/queryTemplates/{id}:setVisibility\x12\xd6\x01\n" +
-	"\x13ClearStatQueryCache\x12;.base.stat.v1.StatPlatformServiceClearStatQueryCacheRequest\x1a<.base.stat.v1.StatPlatformServiceClearStatQueryCacheResponse\"D\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x026:\x01*\"1/api/platform/v1/base/stat/statQueries:clearCacheB5Z3github.com/zhixingdx/public/api/base/stat/v1;statv1b\x06proto3"
+	"\x13ClearStatQueryCache\x12;.base.stat.v1.StatPlatformServiceClearStatQueryCacheRequest\x1a<.base.stat.v1.StatPlatformServiceClearStatQueryCacheResponse\"D\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x026:\x01*\"1/api/platform/v1/base/stat/statQueries:clearCache\x12\xe7\x01\n" +
+	"\x17GetQueryTemplateSummary\x12?.base.stat.v1.StatPlatformServiceGetQueryTemplateSummaryRequest\x1a@.base.stat.v1.StatPlatformServiceGetQueryTemplateSummaryResponse\"I\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x028\x126/api/platform/v1/base/stat/queryTemplateSummaries/{id}\x12\x83\x02\n" +
+	"\x1eGetQueryTemplateVersionSummary\x12F.base.stat.v1.StatPlatformServiceGetQueryTemplateVersionSummaryRequest\x1aG.base.stat.v1.StatPlatformServiceGetQueryTemplateVersionSummaryResponse\"P\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02?\x12=/api/platform/v1/base/stat/queryTemplateVersionSummaries/{id}\x12\xa7\x02\n" +
+	"'ActivateQueryTemplateVersionWithSummary\x12O.base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest\x1aP.base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse\"Y\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02K:\x01*\"F/api/platform/v1/base/stat/queryTemplateVersionSummaries/{id}:activateB5Z3github.com/zhixingdx/public/api/base/stat/v1;statv1b\x06proto3"
 
 var file_base_stat_v1_service_platform_proto_goTypes = []any{
-	(*StatPlatformServiceHealthRequest)(nil),                            // 0: base.stat.v1.StatPlatformServiceHealthRequest
-	(*StatPlatformServiceGetCounterRequest)(nil),                        // 1: base.stat.v1.StatPlatformServiceGetCounterRequest
-	(*StatPlatformServiceBatchGetCountersRequest)(nil),                  // 2: base.stat.v1.StatPlatformServiceBatchGetCountersRequest
-	(*StatPlatformServiceFindUniqueCounterRequest)(nil),                 // 3: base.stat.v1.StatPlatformServiceFindUniqueCounterRequest
-	(*StatPlatformServiceQueryCounterRowsRequest)(nil),                  // 4: base.stat.v1.StatPlatformServiceQueryCounterRowsRequest
-	(*StatPlatformServiceCountCountersRequest)(nil),                     // 5: base.stat.v1.StatPlatformServiceCountCountersRequest
-	(*StatPlatformServiceListCountersRequest)(nil),                      // 6: base.stat.v1.StatPlatformServiceListCountersRequest
-	(*StatPlatformServiceGetCounterMapRequest)(nil),                     // 7: base.stat.v1.StatPlatformServiceGetCounterMapRequest
-	(*StatPlatformServiceBatchGetCounterMapsRequest)(nil),               // 8: base.stat.v1.StatPlatformServiceBatchGetCounterMapsRequest
-	(*StatPlatformServiceFindUniqueCounterMapRequest)(nil),              // 9: base.stat.v1.StatPlatformServiceFindUniqueCounterMapRequest
-	(*StatPlatformServiceQueryCounterMapRowsRequest)(nil),               // 10: base.stat.v1.StatPlatformServiceQueryCounterMapRowsRequest
-	(*StatPlatformServiceCountCounterMapsRequest)(nil),                  // 11: base.stat.v1.StatPlatformServiceCountCounterMapsRequest
-	(*StatPlatformServiceListCounterMapsRequest)(nil),                   // 12: base.stat.v1.StatPlatformServiceListCounterMapsRequest
-	(*StatPlatformServiceGetProjectionRequest)(nil),                     // 13: base.stat.v1.StatPlatformServiceGetProjectionRequest
-	(*StatPlatformServiceBatchGetProjectionsRequest)(nil),               // 14: base.stat.v1.StatPlatformServiceBatchGetProjectionsRequest
-	(*StatPlatformServiceFindUniqueProjectionRequest)(nil),              // 15: base.stat.v1.StatPlatformServiceFindUniqueProjectionRequest
-	(*StatPlatformServiceQueryProjectionRowsRequest)(nil),               // 16: base.stat.v1.StatPlatformServiceQueryProjectionRowsRequest
-	(*StatPlatformServiceCountProjectionsRequest)(nil),                  // 17: base.stat.v1.StatPlatformServiceCountProjectionsRequest
-	(*StatPlatformServiceListProjectionsRequest)(nil),                   // 18: base.stat.v1.StatPlatformServiceListProjectionsRequest
-	(*StatPlatformServiceCreateQueryTemplateRequest)(nil),               // 19: base.stat.v1.StatPlatformServiceCreateQueryTemplateRequest
-	(*StatPlatformServiceGetQueryTemplateRequest)(nil),                  // 20: base.stat.v1.StatPlatformServiceGetQueryTemplateRequest
-	(*StatPlatformServiceBatchGetQueryTemplatesRequest)(nil),            // 21: base.stat.v1.StatPlatformServiceBatchGetQueryTemplatesRequest
-	(*StatPlatformServiceFindUniqueQueryTemplateRequest)(nil),           // 22: base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateRequest
-	(*StatPlatformServiceQueryQueryTemplateRowsRequest)(nil),            // 23: base.stat.v1.StatPlatformServiceQueryQueryTemplateRowsRequest
-	(*StatPlatformServiceCountQueryTemplatesRequest)(nil),               // 24: base.stat.v1.StatPlatformServiceCountQueryTemplatesRequest
-	(*StatPlatformServiceListQueryTemplatesRequest)(nil),                // 25: base.stat.v1.StatPlatformServiceListQueryTemplatesRequest
-	(*StatPlatformServiceEnableQueryTemplatesRequest)(nil),              // 26: base.stat.v1.StatPlatformServiceEnableQueryTemplatesRequest
-	(*StatPlatformServiceDisableQueryTemplatesRequest)(nil),             // 27: base.stat.v1.StatPlatformServiceDisableQueryTemplatesRequest
-	(*StatPlatformServiceCreateQueryTemplateDraftRequest)(nil),          // 28: base.stat.v1.StatPlatformServiceCreateQueryTemplateDraftRequest
-	(*StatPlatformServiceReplaceQueryTemplateDraftContentRequest)(nil),  // 29: base.stat.v1.StatPlatformServiceReplaceQueryTemplateDraftContentRequest
-	(*StatPlatformServicePublishQueryTemplateDraftRequest)(nil),         // 30: base.stat.v1.StatPlatformServicePublishQueryTemplateDraftRequest
-	(*StatPlatformServiceDiscardQueryTemplateDraftRequest)(nil),         // 31: base.stat.v1.StatPlatformServiceDiscardQueryTemplateDraftRequest
-	(*StatPlatformServiceDeprecateQueryTemplateVersionRequest)(nil),     // 32: base.stat.v1.StatPlatformServiceDeprecateQueryTemplateVersionRequest
-	(*StatPlatformServiceActivateQueryTemplateVersionRequest)(nil),      // 33: base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionRequest
-	(*StatPlatformServiceGetQueryTemplateVersionRequest)(nil),           // 34: base.stat.v1.StatPlatformServiceGetQueryTemplateVersionRequest
-	(*StatPlatformServiceBatchGetQueryTemplateVersionsRequest)(nil),     // 35: base.stat.v1.StatPlatformServiceBatchGetQueryTemplateVersionsRequest
-	(*StatPlatformServiceFindUniqueQueryTemplateVersionRequest)(nil),    // 36: base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateVersionRequest
-	(*StatPlatformServiceQueryQueryTemplateVersionRowsRequest)(nil),     // 37: base.stat.v1.StatPlatformServiceQueryQueryTemplateVersionRowsRequest
-	(*StatPlatformServiceCountQueryTemplateVersionsRequest)(nil),        // 38: base.stat.v1.StatPlatformServiceCountQueryTemplateVersionsRequest
-	(*StatPlatformServiceListQueryTemplateVersionsRequest)(nil),         // 39: base.stat.v1.StatPlatformServiceListQueryTemplateVersionsRequest
-	(*StatPlatformServiceSyncProjectionRequest)(nil),                    // 40: base.stat.v1.StatPlatformServiceSyncProjectionRequest
-	(*StatPlatformServiceSetQueryTemplateVisibilityRequest)(nil),        // 41: base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityRequest
-	(*StatPlatformServiceClearStatQueryCacheRequest)(nil),               // 42: base.stat.v1.StatPlatformServiceClearStatQueryCacheRequest
-	(*StatPlatformServiceHealthResponse)(nil),                           // 43: base.stat.v1.StatPlatformServiceHealthResponse
-	(*StatPlatformServiceGetCounterResponse)(nil),                       // 44: base.stat.v1.StatPlatformServiceGetCounterResponse
-	(*StatPlatformServiceBatchGetCountersResponse)(nil),                 // 45: base.stat.v1.StatPlatformServiceBatchGetCountersResponse
-	(*StatPlatformServiceFindUniqueCounterResponse)(nil),                // 46: base.stat.v1.StatPlatformServiceFindUniqueCounterResponse
-	(*StatPlatformServiceQueryCounterRowsResponse)(nil),                 // 47: base.stat.v1.StatPlatformServiceQueryCounterRowsResponse
-	(*StatPlatformServiceCountCountersResponse)(nil),                    // 48: base.stat.v1.StatPlatformServiceCountCountersResponse
-	(*StatPlatformServiceListCountersResponse)(nil),                     // 49: base.stat.v1.StatPlatformServiceListCountersResponse
-	(*StatPlatformServiceGetCounterMapResponse)(nil),                    // 50: base.stat.v1.StatPlatformServiceGetCounterMapResponse
-	(*StatPlatformServiceBatchGetCounterMapsResponse)(nil),              // 51: base.stat.v1.StatPlatformServiceBatchGetCounterMapsResponse
-	(*StatPlatformServiceFindUniqueCounterMapResponse)(nil),             // 52: base.stat.v1.StatPlatformServiceFindUniqueCounterMapResponse
-	(*StatPlatformServiceQueryCounterMapRowsResponse)(nil),              // 53: base.stat.v1.StatPlatformServiceQueryCounterMapRowsResponse
-	(*StatPlatformServiceCountCounterMapsResponse)(nil),                 // 54: base.stat.v1.StatPlatformServiceCountCounterMapsResponse
-	(*StatPlatformServiceListCounterMapsResponse)(nil),                  // 55: base.stat.v1.StatPlatformServiceListCounterMapsResponse
-	(*StatPlatformServiceGetProjectionResponse)(nil),                    // 56: base.stat.v1.StatPlatformServiceGetProjectionResponse
-	(*StatPlatformServiceBatchGetProjectionsResponse)(nil),              // 57: base.stat.v1.StatPlatformServiceBatchGetProjectionsResponse
-	(*StatPlatformServiceFindUniqueProjectionResponse)(nil),             // 58: base.stat.v1.StatPlatformServiceFindUniqueProjectionResponse
-	(*StatPlatformServiceQueryProjectionRowsResponse)(nil),              // 59: base.stat.v1.StatPlatformServiceQueryProjectionRowsResponse
-	(*StatPlatformServiceCountProjectionsResponse)(nil),                 // 60: base.stat.v1.StatPlatformServiceCountProjectionsResponse
-	(*StatPlatformServiceListProjectionsResponse)(nil),                  // 61: base.stat.v1.StatPlatformServiceListProjectionsResponse
-	(*StatPlatformServiceCreateQueryTemplateResponse)(nil),              // 62: base.stat.v1.StatPlatformServiceCreateQueryTemplateResponse
-	(*StatPlatformServiceGetQueryTemplateResponse)(nil),                 // 63: base.stat.v1.StatPlatformServiceGetQueryTemplateResponse
-	(*StatPlatformServiceBatchGetQueryTemplatesResponse)(nil),           // 64: base.stat.v1.StatPlatformServiceBatchGetQueryTemplatesResponse
-	(*StatPlatformServiceFindUniqueQueryTemplateResponse)(nil),          // 65: base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateResponse
-	(*StatPlatformServiceQueryQueryTemplateRowsResponse)(nil),           // 66: base.stat.v1.StatPlatformServiceQueryQueryTemplateRowsResponse
-	(*StatPlatformServiceCountQueryTemplatesResponse)(nil),              // 67: base.stat.v1.StatPlatformServiceCountQueryTemplatesResponse
-	(*StatPlatformServiceListQueryTemplatesResponse)(nil),               // 68: base.stat.v1.StatPlatformServiceListQueryTemplatesResponse
-	(*StatPlatformServiceEnableQueryTemplatesResponse)(nil),             // 69: base.stat.v1.StatPlatformServiceEnableQueryTemplatesResponse
-	(*StatPlatformServiceDisableQueryTemplatesResponse)(nil),            // 70: base.stat.v1.StatPlatformServiceDisableQueryTemplatesResponse
-	(*StatPlatformServiceCreateQueryTemplateDraftResponse)(nil),         // 71: base.stat.v1.StatPlatformServiceCreateQueryTemplateDraftResponse
-	(*StatPlatformServiceReplaceQueryTemplateDraftContentResponse)(nil), // 72: base.stat.v1.StatPlatformServiceReplaceQueryTemplateDraftContentResponse
-	(*StatPlatformServicePublishQueryTemplateDraftResponse)(nil),        // 73: base.stat.v1.StatPlatformServicePublishQueryTemplateDraftResponse
-	(*StatPlatformServiceDiscardQueryTemplateDraftResponse)(nil),        // 74: base.stat.v1.StatPlatformServiceDiscardQueryTemplateDraftResponse
-	(*StatPlatformServiceDeprecateQueryTemplateVersionResponse)(nil),    // 75: base.stat.v1.StatPlatformServiceDeprecateQueryTemplateVersionResponse
-	(*StatPlatformServiceActivateQueryTemplateVersionResponse)(nil),     // 76: base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionResponse
-	(*StatPlatformServiceGetQueryTemplateVersionResponse)(nil),          // 77: base.stat.v1.StatPlatformServiceGetQueryTemplateVersionResponse
-	(*StatPlatformServiceBatchGetQueryTemplateVersionsResponse)(nil),    // 78: base.stat.v1.StatPlatformServiceBatchGetQueryTemplateVersionsResponse
-	(*StatPlatformServiceFindUniqueQueryTemplateVersionResponse)(nil),   // 79: base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateVersionResponse
-	(*StatPlatformServiceQueryQueryTemplateVersionRowsResponse)(nil),    // 80: base.stat.v1.StatPlatformServiceQueryQueryTemplateVersionRowsResponse
-	(*StatPlatformServiceCountQueryTemplateVersionsResponse)(nil),       // 81: base.stat.v1.StatPlatformServiceCountQueryTemplateVersionsResponse
-	(*StatPlatformServiceListQueryTemplateVersionsResponse)(nil),        // 82: base.stat.v1.StatPlatformServiceListQueryTemplateVersionsResponse
-	(*StatPlatformServiceSyncProjectionResponse)(nil),                   // 83: base.stat.v1.StatPlatformServiceSyncProjectionResponse
-	(*StatPlatformServiceSetQueryTemplateVisibilityResponse)(nil),       // 84: base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityResponse
-	(*StatPlatformServiceClearStatQueryCacheResponse)(nil),              // 85: base.stat.v1.StatPlatformServiceClearStatQueryCacheResponse
+	(*StatPlatformServiceHealthRequest)(nil),                                   // 0: base.stat.v1.StatPlatformServiceHealthRequest
+	(*StatPlatformServiceGetCounterRequest)(nil),                               // 1: base.stat.v1.StatPlatformServiceGetCounterRequest
+	(*StatPlatformServiceBatchGetCountersRequest)(nil),                         // 2: base.stat.v1.StatPlatformServiceBatchGetCountersRequest
+	(*StatPlatformServiceFindUniqueCounterRequest)(nil),                        // 3: base.stat.v1.StatPlatformServiceFindUniqueCounterRequest
+	(*StatPlatformServiceQueryCounterRowsRequest)(nil),                         // 4: base.stat.v1.StatPlatformServiceQueryCounterRowsRequest
+	(*StatPlatformServiceCountCountersRequest)(nil),                            // 5: base.stat.v1.StatPlatformServiceCountCountersRequest
+	(*StatPlatformServiceListCountersRequest)(nil),                             // 6: base.stat.v1.StatPlatformServiceListCountersRequest
+	(*StatPlatformServiceGetCounterMapRequest)(nil),                            // 7: base.stat.v1.StatPlatformServiceGetCounterMapRequest
+	(*StatPlatformServiceBatchGetCounterMapsRequest)(nil),                      // 8: base.stat.v1.StatPlatformServiceBatchGetCounterMapsRequest
+	(*StatPlatformServiceFindUniqueCounterMapRequest)(nil),                     // 9: base.stat.v1.StatPlatformServiceFindUniqueCounterMapRequest
+	(*StatPlatformServiceQueryCounterMapRowsRequest)(nil),                      // 10: base.stat.v1.StatPlatformServiceQueryCounterMapRowsRequest
+	(*StatPlatformServiceCountCounterMapsRequest)(nil),                         // 11: base.stat.v1.StatPlatformServiceCountCounterMapsRequest
+	(*StatPlatformServiceListCounterMapsRequest)(nil),                          // 12: base.stat.v1.StatPlatformServiceListCounterMapsRequest
+	(*StatPlatformServiceGetProjectionRequest)(nil),                            // 13: base.stat.v1.StatPlatformServiceGetProjectionRequest
+	(*StatPlatformServiceBatchGetProjectionsRequest)(nil),                      // 14: base.stat.v1.StatPlatformServiceBatchGetProjectionsRequest
+	(*StatPlatformServiceFindUniqueProjectionRequest)(nil),                     // 15: base.stat.v1.StatPlatformServiceFindUniqueProjectionRequest
+	(*StatPlatformServiceQueryProjectionRowsRequest)(nil),                      // 16: base.stat.v1.StatPlatformServiceQueryProjectionRowsRequest
+	(*StatPlatformServiceCountProjectionsRequest)(nil),                         // 17: base.stat.v1.StatPlatformServiceCountProjectionsRequest
+	(*StatPlatformServiceListProjectionsRequest)(nil),                          // 18: base.stat.v1.StatPlatformServiceListProjectionsRequest
+	(*StatPlatformServiceCreateQueryTemplateRequest)(nil),                      // 19: base.stat.v1.StatPlatformServiceCreateQueryTemplateRequest
+	(*StatPlatformServiceGetQueryTemplateRequest)(nil),                         // 20: base.stat.v1.StatPlatformServiceGetQueryTemplateRequest
+	(*StatPlatformServiceBatchGetQueryTemplatesRequest)(nil),                   // 21: base.stat.v1.StatPlatformServiceBatchGetQueryTemplatesRequest
+	(*StatPlatformServiceFindUniqueQueryTemplateRequest)(nil),                  // 22: base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateRequest
+	(*StatPlatformServiceQueryQueryTemplateRowsRequest)(nil),                   // 23: base.stat.v1.StatPlatformServiceQueryQueryTemplateRowsRequest
+	(*StatPlatformServiceCountQueryTemplatesRequest)(nil),                      // 24: base.stat.v1.StatPlatformServiceCountQueryTemplatesRequest
+	(*StatPlatformServiceListQueryTemplatesRequest)(nil),                       // 25: base.stat.v1.StatPlatformServiceListQueryTemplatesRequest
+	(*StatPlatformServiceEnableQueryTemplatesRequest)(nil),                     // 26: base.stat.v1.StatPlatformServiceEnableQueryTemplatesRequest
+	(*StatPlatformServiceDisableQueryTemplatesRequest)(nil),                    // 27: base.stat.v1.StatPlatformServiceDisableQueryTemplatesRequest
+	(*StatPlatformServiceCreateQueryTemplateDraftRequest)(nil),                 // 28: base.stat.v1.StatPlatformServiceCreateQueryTemplateDraftRequest
+	(*StatPlatformServiceReplaceQueryTemplateDraftContentRequest)(nil),         // 29: base.stat.v1.StatPlatformServiceReplaceQueryTemplateDraftContentRequest
+	(*StatPlatformServicePublishQueryTemplateDraftRequest)(nil),                // 30: base.stat.v1.StatPlatformServicePublishQueryTemplateDraftRequest
+	(*StatPlatformServiceDiscardQueryTemplateDraftRequest)(nil),                // 31: base.stat.v1.StatPlatformServiceDiscardQueryTemplateDraftRequest
+	(*StatPlatformServiceDeprecateQueryTemplateVersionRequest)(nil),            // 32: base.stat.v1.StatPlatformServiceDeprecateQueryTemplateVersionRequest
+	(*StatPlatformServiceActivateQueryTemplateVersionRequest)(nil),             // 33: base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionRequest
+	(*StatPlatformServiceGetQueryTemplateVersionRequest)(nil),                  // 34: base.stat.v1.StatPlatformServiceGetQueryTemplateVersionRequest
+	(*StatPlatformServiceBatchGetQueryTemplateVersionsRequest)(nil),            // 35: base.stat.v1.StatPlatformServiceBatchGetQueryTemplateVersionsRequest
+	(*StatPlatformServiceFindUniqueQueryTemplateVersionRequest)(nil),           // 36: base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateVersionRequest
+	(*StatPlatformServiceQueryQueryTemplateVersionRowsRequest)(nil),            // 37: base.stat.v1.StatPlatformServiceQueryQueryTemplateVersionRowsRequest
+	(*StatPlatformServiceCountQueryTemplateVersionsRequest)(nil),               // 38: base.stat.v1.StatPlatformServiceCountQueryTemplateVersionsRequest
+	(*StatPlatformServiceListQueryTemplateVersionsRequest)(nil),                // 39: base.stat.v1.StatPlatformServiceListQueryTemplateVersionsRequest
+	(*StatPlatformServiceSyncProjectionRequest)(nil),                           // 40: base.stat.v1.StatPlatformServiceSyncProjectionRequest
+	(*StatPlatformServiceSetQueryTemplateVisibilityRequest)(nil),               // 41: base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityRequest
+	(*StatPlatformServiceClearStatQueryCacheRequest)(nil),                      // 42: base.stat.v1.StatPlatformServiceClearStatQueryCacheRequest
+	(*StatPlatformServiceGetQueryTemplateSummaryRequest)(nil),                  // 43: base.stat.v1.StatPlatformServiceGetQueryTemplateSummaryRequest
+	(*StatPlatformServiceGetQueryTemplateVersionSummaryRequest)(nil),           // 44: base.stat.v1.StatPlatformServiceGetQueryTemplateVersionSummaryRequest
+	(*StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest)(nil),  // 45: base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest
+	(*StatPlatformServiceHealthResponse)(nil),                                  // 46: base.stat.v1.StatPlatformServiceHealthResponse
+	(*StatPlatformServiceGetCounterResponse)(nil),                              // 47: base.stat.v1.StatPlatformServiceGetCounterResponse
+	(*StatPlatformServiceBatchGetCountersResponse)(nil),                        // 48: base.stat.v1.StatPlatformServiceBatchGetCountersResponse
+	(*StatPlatformServiceFindUniqueCounterResponse)(nil),                       // 49: base.stat.v1.StatPlatformServiceFindUniqueCounterResponse
+	(*StatPlatformServiceQueryCounterRowsResponse)(nil),                        // 50: base.stat.v1.StatPlatformServiceQueryCounterRowsResponse
+	(*StatPlatformServiceCountCountersResponse)(nil),                           // 51: base.stat.v1.StatPlatformServiceCountCountersResponse
+	(*StatPlatformServiceListCountersResponse)(nil),                            // 52: base.stat.v1.StatPlatformServiceListCountersResponse
+	(*StatPlatformServiceGetCounterMapResponse)(nil),                           // 53: base.stat.v1.StatPlatformServiceGetCounterMapResponse
+	(*StatPlatformServiceBatchGetCounterMapsResponse)(nil),                     // 54: base.stat.v1.StatPlatformServiceBatchGetCounterMapsResponse
+	(*StatPlatformServiceFindUniqueCounterMapResponse)(nil),                    // 55: base.stat.v1.StatPlatformServiceFindUniqueCounterMapResponse
+	(*StatPlatformServiceQueryCounterMapRowsResponse)(nil),                     // 56: base.stat.v1.StatPlatformServiceQueryCounterMapRowsResponse
+	(*StatPlatformServiceCountCounterMapsResponse)(nil),                        // 57: base.stat.v1.StatPlatformServiceCountCounterMapsResponse
+	(*StatPlatformServiceListCounterMapsResponse)(nil),                         // 58: base.stat.v1.StatPlatformServiceListCounterMapsResponse
+	(*StatPlatformServiceGetProjectionResponse)(nil),                           // 59: base.stat.v1.StatPlatformServiceGetProjectionResponse
+	(*StatPlatformServiceBatchGetProjectionsResponse)(nil),                     // 60: base.stat.v1.StatPlatformServiceBatchGetProjectionsResponse
+	(*StatPlatformServiceFindUniqueProjectionResponse)(nil),                    // 61: base.stat.v1.StatPlatformServiceFindUniqueProjectionResponse
+	(*StatPlatformServiceQueryProjectionRowsResponse)(nil),                     // 62: base.stat.v1.StatPlatformServiceQueryProjectionRowsResponse
+	(*StatPlatformServiceCountProjectionsResponse)(nil),                        // 63: base.stat.v1.StatPlatformServiceCountProjectionsResponse
+	(*StatPlatformServiceListProjectionsResponse)(nil),                         // 64: base.stat.v1.StatPlatformServiceListProjectionsResponse
+	(*StatPlatformServiceCreateQueryTemplateResponse)(nil),                     // 65: base.stat.v1.StatPlatformServiceCreateQueryTemplateResponse
+	(*StatPlatformServiceGetQueryTemplateResponse)(nil),                        // 66: base.stat.v1.StatPlatformServiceGetQueryTemplateResponse
+	(*StatPlatformServiceBatchGetQueryTemplatesResponse)(nil),                  // 67: base.stat.v1.StatPlatformServiceBatchGetQueryTemplatesResponse
+	(*StatPlatformServiceFindUniqueQueryTemplateResponse)(nil),                 // 68: base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateResponse
+	(*StatPlatformServiceQueryQueryTemplateRowsResponse)(nil),                  // 69: base.stat.v1.StatPlatformServiceQueryQueryTemplateRowsResponse
+	(*StatPlatformServiceCountQueryTemplatesResponse)(nil),                     // 70: base.stat.v1.StatPlatformServiceCountQueryTemplatesResponse
+	(*StatPlatformServiceListQueryTemplatesResponse)(nil),                      // 71: base.stat.v1.StatPlatformServiceListQueryTemplatesResponse
+	(*StatPlatformServiceEnableQueryTemplatesResponse)(nil),                    // 72: base.stat.v1.StatPlatformServiceEnableQueryTemplatesResponse
+	(*StatPlatformServiceDisableQueryTemplatesResponse)(nil),                   // 73: base.stat.v1.StatPlatformServiceDisableQueryTemplatesResponse
+	(*StatPlatformServiceCreateQueryTemplateDraftResponse)(nil),                // 74: base.stat.v1.StatPlatformServiceCreateQueryTemplateDraftResponse
+	(*StatPlatformServiceReplaceQueryTemplateDraftContentResponse)(nil),        // 75: base.stat.v1.StatPlatformServiceReplaceQueryTemplateDraftContentResponse
+	(*StatPlatformServicePublishQueryTemplateDraftResponse)(nil),               // 76: base.stat.v1.StatPlatformServicePublishQueryTemplateDraftResponse
+	(*StatPlatformServiceDiscardQueryTemplateDraftResponse)(nil),               // 77: base.stat.v1.StatPlatformServiceDiscardQueryTemplateDraftResponse
+	(*StatPlatformServiceDeprecateQueryTemplateVersionResponse)(nil),           // 78: base.stat.v1.StatPlatformServiceDeprecateQueryTemplateVersionResponse
+	(*StatPlatformServiceActivateQueryTemplateVersionResponse)(nil),            // 79: base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionResponse
+	(*StatPlatformServiceGetQueryTemplateVersionResponse)(nil),                 // 80: base.stat.v1.StatPlatformServiceGetQueryTemplateVersionResponse
+	(*StatPlatformServiceBatchGetQueryTemplateVersionsResponse)(nil),           // 81: base.stat.v1.StatPlatformServiceBatchGetQueryTemplateVersionsResponse
+	(*StatPlatformServiceFindUniqueQueryTemplateVersionResponse)(nil),          // 82: base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateVersionResponse
+	(*StatPlatformServiceQueryQueryTemplateVersionRowsResponse)(nil),           // 83: base.stat.v1.StatPlatformServiceQueryQueryTemplateVersionRowsResponse
+	(*StatPlatformServiceCountQueryTemplateVersionsResponse)(nil),              // 84: base.stat.v1.StatPlatformServiceCountQueryTemplateVersionsResponse
+	(*StatPlatformServiceListQueryTemplateVersionsResponse)(nil),               // 85: base.stat.v1.StatPlatformServiceListQueryTemplateVersionsResponse
+	(*StatPlatformServiceSyncProjectionResponse)(nil),                          // 86: base.stat.v1.StatPlatformServiceSyncProjectionResponse
+	(*StatPlatformServiceSetQueryTemplateVisibilityResponse)(nil),              // 87: base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityResponse
+	(*StatPlatformServiceClearStatQueryCacheResponse)(nil),                     // 88: base.stat.v1.StatPlatformServiceClearStatQueryCacheResponse
+	(*StatPlatformServiceGetQueryTemplateSummaryResponse)(nil),                 // 89: base.stat.v1.StatPlatformServiceGetQueryTemplateSummaryResponse
+	(*StatPlatformServiceGetQueryTemplateVersionSummaryResponse)(nil),          // 90: base.stat.v1.StatPlatformServiceGetQueryTemplateVersionSummaryResponse
+	(*StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse)(nil), // 91: base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse
 }
 var file_base_stat_v1_service_platform_proto_depIdxs = []int32{
 	0,  // 0: base.stat.v1.StatPlatformService.Health:input_type -> base.stat.v1.StatPlatformServiceHealthRequest
@@ -208,51 +217,57 @@ var file_base_stat_v1_service_platform_proto_depIdxs = []int32{
 	40, // 40: base.stat.v1.StatPlatformService.SyncProjection:input_type -> base.stat.v1.StatPlatformServiceSyncProjectionRequest
 	41, // 41: base.stat.v1.StatPlatformService.SetQueryTemplateVisibility:input_type -> base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityRequest
 	42, // 42: base.stat.v1.StatPlatformService.ClearStatQueryCache:input_type -> base.stat.v1.StatPlatformServiceClearStatQueryCacheRequest
-	43, // 43: base.stat.v1.StatPlatformService.Health:output_type -> base.stat.v1.StatPlatformServiceHealthResponse
-	44, // 44: base.stat.v1.StatPlatformService.GetCounter:output_type -> base.stat.v1.StatPlatformServiceGetCounterResponse
-	45, // 45: base.stat.v1.StatPlatformService.BatchGetCounters:output_type -> base.stat.v1.StatPlatformServiceBatchGetCountersResponse
-	46, // 46: base.stat.v1.StatPlatformService.FindUniqueCounter:output_type -> base.stat.v1.StatPlatformServiceFindUniqueCounterResponse
-	47, // 47: base.stat.v1.StatPlatformService.QueryCounterRows:output_type -> base.stat.v1.StatPlatformServiceQueryCounterRowsResponse
-	48, // 48: base.stat.v1.StatPlatformService.CountCounters:output_type -> base.stat.v1.StatPlatformServiceCountCountersResponse
-	49, // 49: base.stat.v1.StatPlatformService.ListCounters:output_type -> base.stat.v1.StatPlatformServiceListCountersResponse
-	50, // 50: base.stat.v1.StatPlatformService.GetCounterMap:output_type -> base.stat.v1.StatPlatformServiceGetCounterMapResponse
-	51, // 51: base.stat.v1.StatPlatformService.BatchGetCounterMaps:output_type -> base.stat.v1.StatPlatformServiceBatchGetCounterMapsResponse
-	52, // 52: base.stat.v1.StatPlatformService.FindUniqueCounterMap:output_type -> base.stat.v1.StatPlatformServiceFindUniqueCounterMapResponse
-	53, // 53: base.stat.v1.StatPlatformService.QueryCounterMapRows:output_type -> base.stat.v1.StatPlatformServiceQueryCounterMapRowsResponse
-	54, // 54: base.stat.v1.StatPlatformService.CountCounterMaps:output_type -> base.stat.v1.StatPlatformServiceCountCounterMapsResponse
-	55, // 55: base.stat.v1.StatPlatformService.ListCounterMaps:output_type -> base.stat.v1.StatPlatformServiceListCounterMapsResponse
-	56, // 56: base.stat.v1.StatPlatformService.GetProjection:output_type -> base.stat.v1.StatPlatformServiceGetProjectionResponse
-	57, // 57: base.stat.v1.StatPlatformService.BatchGetProjections:output_type -> base.stat.v1.StatPlatformServiceBatchGetProjectionsResponse
-	58, // 58: base.stat.v1.StatPlatformService.FindUniqueProjection:output_type -> base.stat.v1.StatPlatformServiceFindUniqueProjectionResponse
-	59, // 59: base.stat.v1.StatPlatformService.QueryProjectionRows:output_type -> base.stat.v1.StatPlatformServiceQueryProjectionRowsResponse
-	60, // 60: base.stat.v1.StatPlatformService.CountProjections:output_type -> base.stat.v1.StatPlatformServiceCountProjectionsResponse
-	61, // 61: base.stat.v1.StatPlatformService.ListProjections:output_type -> base.stat.v1.StatPlatformServiceListProjectionsResponse
-	62, // 62: base.stat.v1.StatPlatformService.CreateQueryTemplate:output_type -> base.stat.v1.StatPlatformServiceCreateQueryTemplateResponse
-	63, // 63: base.stat.v1.StatPlatformService.GetQueryTemplate:output_type -> base.stat.v1.StatPlatformServiceGetQueryTemplateResponse
-	64, // 64: base.stat.v1.StatPlatformService.BatchGetQueryTemplates:output_type -> base.stat.v1.StatPlatformServiceBatchGetQueryTemplatesResponse
-	65, // 65: base.stat.v1.StatPlatformService.FindUniqueQueryTemplate:output_type -> base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateResponse
-	66, // 66: base.stat.v1.StatPlatformService.QueryQueryTemplateRows:output_type -> base.stat.v1.StatPlatformServiceQueryQueryTemplateRowsResponse
-	67, // 67: base.stat.v1.StatPlatformService.CountQueryTemplates:output_type -> base.stat.v1.StatPlatformServiceCountQueryTemplatesResponse
-	68, // 68: base.stat.v1.StatPlatformService.ListQueryTemplates:output_type -> base.stat.v1.StatPlatformServiceListQueryTemplatesResponse
-	69, // 69: base.stat.v1.StatPlatformService.EnableQueryTemplates:output_type -> base.stat.v1.StatPlatformServiceEnableQueryTemplatesResponse
-	70, // 70: base.stat.v1.StatPlatformService.DisableQueryTemplates:output_type -> base.stat.v1.StatPlatformServiceDisableQueryTemplatesResponse
-	71, // 71: base.stat.v1.StatPlatformService.CreateQueryTemplateDraft:output_type -> base.stat.v1.StatPlatformServiceCreateQueryTemplateDraftResponse
-	72, // 72: base.stat.v1.StatPlatformService.ReplaceQueryTemplateDraftContent:output_type -> base.stat.v1.StatPlatformServiceReplaceQueryTemplateDraftContentResponse
-	73, // 73: base.stat.v1.StatPlatformService.PublishQueryTemplateDraft:output_type -> base.stat.v1.StatPlatformServicePublishQueryTemplateDraftResponse
-	74, // 74: base.stat.v1.StatPlatformService.DiscardQueryTemplateDraft:output_type -> base.stat.v1.StatPlatformServiceDiscardQueryTemplateDraftResponse
-	75, // 75: base.stat.v1.StatPlatformService.DeprecateQueryTemplateVersion:output_type -> base.stat.v1.StatPlatformServiceDeprecateQueryTemplateVersionResponse
-	76, // 76: base.stat.v1.StatPlatformService.ActivateQueryTemplateVersion:output_type -> base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionResponse
-	77, // 77: base.stat.v1.StatPlatformService.GetQueryTemplateVersion:output_type -> base.stat.v1.StatPlatformServiceGetQueryTemplateVersionResponse
-	78, // 78: base.stat.v1.StatPlatformService.BatchGetQueryTemplateVersions:output_type -> base.stat.v1.StatPlatformServiceBatchGetQueryTemplateVersionsResponse
-	79, // 79: base.stat.v1.StatPlatformService.FindUniqueQueryTemplateVersion:output_type -> base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateVersionResponse
-	80, // 80: base.stat.v1.StatPlatformService.QueryQueryTemplateVersionRows:output_type -> base.stat.v1.StatPlatformServiceQueryQueryTemplateVersionRowsResponse
-	81, // 81: base.stat.v1.StatPlatformService.CountQueryTemplateVersions:output_type -> base.stat.v1.StatPlatformServiceCountQueryTemplateVersionsResponse
-	82, // 82: base.stat.v1.StatPlatformService.ListQueryTemplateVersions:output_type -> base.stat.v1.StatPlatformServiceListQueryTemplateVersionsResponse
-	83, // 83: base.stat.v1.StatPlatformService.SyncProjection:output_type -> base.stat.v1.StatPlatformServiceSyncProjectionResponse
-	84, // 84: base.stat.v1.StatPlatformService.SetQueryTemplateVisibility:output_type -> base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityResponse
-	85, // 85: base.stat.v1.StatPlatformService.ClearStatQueryCache:output_type -> base.stat.v1.StatPlatformServiceClearStatQueryCacheResponse
-	43, // [43:86] is the sub-list for method output_type
-	0,  // [0:43] is the sub-list for method input_type
+	43, // 43: base.stat.v1.StatPlatformService.GetQueryTemplateSummary:input_type -> base.stat.v1.StatPlatformServiceGetQueryTemplateSummaryRequest
+	44, // 44: base.stat.v1.StatPlatformService.GetQueryTemplateVersionSummary:input_type -> base.stat.v1.StatPlatformServiceGetQueryTemplateVersionSummaryRequest
+	45, // 45: base.stat.v1.StatPlatformService.ActivateQueryTemplateVersionWithSummary:input_type -> base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest
+	46, // 46: base.stat.v1.StatPlatformService.Health:output_type -> base.stat.v1.StatPlatformServiceHealthResponse
+	47, // 47: base.stat.v1.StatPlatformService.GetCounter:output_type -> base.stat.v1.StatPlatformServiceGetCounterResponse
+	48, // 48: base.stat.v1.StatPlatformService.BatchGetCounters:output_type -> base.stat.v1.StatPlatformServiceBatchGetCountersResponse
+	49, // 49: base.stat.v1.StatPlatformService.FindUniqueCounter:output_type -> base.stat.v1.StatPlatformServiceFindUniqueCounterResponse
+	50, // 50: base.stat.v1.StatPlatformService.QueryCounterRows:output_type -> base.stat.v1.StatPlatformServiceQueryCounterRowsResponse
+	51, // 51: base.stat.v1.StatPlatformService.CountCounters:output_type -> base.stat.v1.StatPlatformServiceCountCountersResponse
+	52, // 52: base.stat.v1.StatPlatformService.ListCounters:output_type -> base.stat.v1.StatPlatformServiceListCountersResponse
+	53, // 53: base.stat.v1.StatPlatformService.GetCounterMap:output_type -> base.stat.v1.StatPlatformServiceGetCounterMapResponse
+	54, // 54: base.stat.v1.StatPlatformService.BatchGetCounterMaps:output_type -> base.stat.v1.StatPlatformServiceBatchGetCounterMapsResponse
+	55, // 55: base.stat.v1.StatPlatformService.FindUniqueCounterMap:output_type -> base.stat.v1.StatPlatformServiceFindUniqueCounterMapResponse
+	56, // 56: base.stat.v1.StatPlatformService.QueryCounterMapRows:output_type -> base.stat.v1.StatPlatformServiceQueryCounterMapRowsResponse
+	57, // 57: base.stat.v1.StatPlatformService.CountCounterMaps:output_type -> base.stat.v1.StatPlatformServiceCountCounterMapsResponse
+	58, // 58: base.stat.v1.StatPlatformService.ListCounterMaps:output_type -> base.stat.v1.StatPlatformServiceListCounterMapsResponse
+	59, // 59: base.stat.v1.StatPlatformService.GetProjection:output_type -> base.stat.v1.StatPlatformServiceGetProjectionResponse
+	60, // 60: base.stat.v1.StatPlatformService.BatchGetProjections:output_type -> base.stat.v1.StatPlatformServiceBatchGetProjectionsResponse
+	61, // 61: base.stat.v1.StatPlatformService.FindUniqueProjection:output_type -> base.stat.v1.StatPlatformServiceFindUniqueProjectionResponse
+	62, // 62: base.stat.v1.StatPlatformService.QueryProjectionRows:output_type -> base.stat.v1.StatPlatformServiceQueryProjectionRowsResponse
+	63, // 63: base.stat.v1.StatPlatformService.CountProjections:output_type -> base.stat.v1.StatPlatformServiceCountProjectionsResponse
+	64, // 64: base.stat.v1.StatPlatformService.ListProjections:output_type -> base.stat.v1.StatPlatformServiceListProjectionsResponse
+	65, // 65: base.stat.v1.StatPlatformService.CreateQueryTemplate:output_type -> base.stat.v1.StatPlatformServiceCreateQueryTemplateResponse
+	66, // 66: base.stat.v1.StatPlatformService.GetQueryTemplate:output_type -> base.stat.v1.StatPlatformServiceGetQueryTemplateResponse
+	67, // 67: base.stat.v1.StatPlatformService.BatchGetQueryTemplates:output_type -> base.stat.v1.StatPlatformServiceBatchGetQueryTemplatesResponse
+	68, // 68: base.stat.v1.StatPlatformService.FindUniqueQueryTemplate:output_type -> base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateResponse
+	69, // 69: base.stat.v1.StatPlatformService.QueryQueryTemplateRows:output_type -> base.stat.v1.StatPlatformServiceQueryQueryTemplateRowsResponse
+	70, // 70: base.stat.v1.StatPlatformService.CountQueryTemplates:output_type -> base.stat.v1.StatPlatformServiceCountQueryTemplatesResponse
+	71, // 71: base.stat.v1.StatPlatformService.ListQueryTemplates:output_type -> base.stat.v1.StatPlatformServiceListQueryTemplatesResponse
+	72, // 72: base.stat.v1.StatPlatformService.EnableQueryTemplates:output_type -> base.stat.v1.StatPlatformServiceEnableQueryTemplatesResponse
+	73, // 73: base.stat.v1.StatPlatformService.DisableQueryTemplates:output_type -> base.stat.v1.StatPlatformServiceDisableQueryTemplatesResponse
+	74, // 74: base.stat.v1.StatPlatformService.CreateQueryTemplateDraft:output_type -> base.stat.v1.StatPlatformServiceCreateQueryTemplateDraftResponse
+	75, // 75: base.stat.v1.StatPlatformService.ReplaceQueryTemplateDraftContent:output_type -> base.stat.v1.StatPlatformServiceReplaceQueryTemplateDraftContentResponse
+	76, // 76: base.stat.v1.StatPlatformService.PublishQueryTemplateDraft:output_type -> base.stat.v1.StatPlatformServicePublishQueryTemplateDraftResponse
+	77, // 77: base.stat.v1.StatPlatformService.DiscardQueryTemplateDraft:output_type -> base.stat.v1.StatPlatformServiceDiscardQueryTemplateDraftResponse
+	78, // 78: base.stat.v1.StatPlatformService.DeprecateQueryTemplateVersion:output_type -> base.stat.v1.StatPlatformServiceDeprecateQueryTemplateVersionResponse
+	79, // 79: base.stat.v1.StatPlatformService.ActivateQueryTemplateVersion:output_type -> base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionResponse
+	80, // 80: base.stat.v1.StatPlatformService.GetQueryTemplateVersion:output_type -> base.stat.v1.StatPlatformServiceGetQueryTemplateVersionResponse
+	81, // 81: base.stat.v1.StatPlatformService.BatchGetQueryTemplateVersions:output_type -> base.stat.v1.StatPlatformServiceBatchGetQueryTemplateVersionsResponse
+	82, // 82: base.stat.v1.StatPlatformService.FindUniqueQueryTemplateVersion:output_type -> base.stat.v1.StatPlatformServiceFindUniqueQueryTemplateVersionResponse
+	83, // 83: base.stat.v1.StatPlatformService.QueryQueryTemplateVersionRows:output_type -> base.stat.v1.StatPlatformServiceQueryQueryTemplateVersionRowsResponse
+	84, // 84: base.stat.v1.StatPlatformService.CountQueryTemplateVersions:output_type -> base.stat.v1.StatPlatformServiceCountQueryTemplateVersionsResponse
+	85, // 85: base.stat.v1.StatPlatformService.ListQueryTemplateVersions:output_type -> base.stat.v1.StatPlatformServiceListQueryTemplateVersionsResponse
+	86, // 86: base.stat.v1.StatPlatformService.SyncProjection:output_type -> base.stat.v1.StatPlatformServiceSyncProjectionResponse
+	87, // 87: base.stat.v1.StatPlatformService.SetQueryTemplateVisibility:output_type -> base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityResponse
+	88, // 88: base.stat.v1.StatPlatformService.ClearStatQueryCache:output_type -> base.stat.v1.StatPlatformServiceClearStatQueryCacheResponse
+	89, // 89: base.stat.v1.StatPlatformService.GetQueryTemplateSummary:output_type -> base.stat.v1.StatPlatformServiceGetQueryTemplateSummaryResponse
+	90, // 90: base.stat.v1.StatPlatformService.GetQueryTemplateVersionSummary:output_type -> base.stat.v1.StatPlatformServiceGetQueryTemplateVersionSummaryResponse
+	91, // 91: base.stat.v1.StatPlatformService.ActivateQueryTemplateVersionWithSummary:output_type -> base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse
+	46, // [46:92] is the sub-list for method output_type
+	0,  // [0:46] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

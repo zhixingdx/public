@@ -557,6 +557,64 @@ message PermissionResult { bool value = 1; }
 
 message RealmResult { string value = 1; }
 
+// 员工登录策略。自动开通只创建无角色员工，且必须通过相应的联系方式核验。
+message StaffLoginPolicy {
+  bool enable_password = 1;
+  bool enable_phone = 2;
+  bool enable_email = 3;
+  bool auto_create_phone = 4;
+  bool auto_create_email = 5;
+}
+
+// 匿名入口只投影当前目录和单位中可使用的登录方式。
+message AuthConfigReply {
+  StaffLoginPolicy login = 1;
+  repeated ThirdOAuthProviderItem oauth2 = 2;
+}
+
+message LoginSettingsReply {
+  StaffLoginPolicy login = 1;
+  int64 revision = 2;
+  bool code_available = 3;
+}
+
+message UpdateLoginSettingsRequest {
+  StaffLoginPolicy login = 1 [(buf.validate.field).required = true];
+  optional int64 expected_revision = 2 [(buf.validate.field).required = true, (buf.validate.field).int64.gte = 0];
+}
+
+message StaffImageRequest {
+  string purpose = 1 [(buf.validate.field).string = {in: ["", "login-code"]}];
+}
+
+message StaffPhoneChallengeRequest {
+  string phone_prefix = 1 [(buf.validate.field).string = {pattern: "^[1-9][0-9]{0,2}$"}];
+  string phone = 2 [(buf.validate.field).string = {pattern: "^[0-9]{4,14}$"}];
+  string captcha_id = 3 [(buf.validate.field).string = {min_bytes: 4, max_bytes: 128}];
+  string captcha_code = 4 [(buf.validate.field).string = {pattern: "^[0-9]{6}$"}];
+}
+
+message StaffMailChallengeRequest {
+  string mail = 1 [(buf.validate.field).string = {email: true, max_bytes: 254}];
+  string captcha_id = 2 [(buf.validate.field).string = {min_bytes: 4, max_bytes: 128}];
+  string captcha_code = 3 [(buf.validate.field).string = {pattern: "^[0-9]{6}$"}];
+}
+
+message StaffPhoneLoginRequest {
+  string phone_prefix = 1 [(buf.validate.field).string = {pattern: "^[1-9][0-9]{0,2}$"}];
+  string phone = 2 [(buf.validate.field).string = {pattern: "^[0-9]{4,14}$"}];
+  string challenge_id = 3 [(buf.validate.field).string = {min_bytes: 4, max_bytes: 128}];
+  string code = 4 [(buf.validate.field).string = {pattern: "^[0-9]{6}$"}];
+  string second_factor = 5 [(buf.validate.field).string.max_bytes = 128];
+}
+
+message StaffMailLoginRequest {
+  string mail = 1 [(buf.validate.field).string = {email: true, max_bytes: 254}];
+  string challenge_id = 2 [(buf.validate.field).string = {min_bytes: 4, max_bytes: 128}];
+  string code = 3 [(buf.validate.field).string = {pattern: "^[0-9]{6}$"}];
+  string second_factor = 4 [(buf.validate.field).string.max_bytes = 128];
+}
+
 // 按已知员工编号核对本单位回收结果，只返回本次操作号。
 message QueryRecycledStaffMembersRequest {
   repeated string account_ids = 1 [(buf.validate.field).repeated = {
@@ -616,6 +674,14 @@ message ResolveStaffClosuresResponse {
   repeated AccountClosure items = 3;
 }
 
+// 工作负载从已注册方法及权限映射构造请求，员工身份由 IAM 解析。
+message StaffOperationRequest {
+  string token = 1 [(buf.validate.field).string = {min_len: 1, max_len: 4096}];
+  string user_agent = 2 [(buf.validate.field).string = {max_len: 1024}];
+  string operation = 3 [(buf.validate.field).string = {min_len: 1, max_len: 511}];
+  string permission_path = 4 [(buf.validate.field).string = {min_len: 1, max_len: 511}];
+}
+
 // 由 PermissionResult 派生，供 ValidateActiveStaff 使用。
 message ValidateActiveStaffResponse { bool value = 1; }
 
@@ -644,6 +710,14 @@ message BatchGetNotificationRecipientsRequest {
     max_items : 1000,
     items : {string : {max_len : 63}}
   } ];
+}
+
+// 由 StaffOperationRequest 派生，供 AuthorizeStaffOperation 使用。
+message AuthorizeStaffOperationRequest {
+  string token = 1 [(buf.validate.field).string = {min_len: 1, max_len: 4096}];
+  string user_agent = 2 [(buf.validate.field).string = {max_len: 1024}];
+  string operation = 3 [(buf.validate.field).string = {min_len: 1, max_len: 511}];
+  string permission_path = 4 [(buf.validate.field).string = {min_len: 1, max_len: 511}];
 }
 
 // 由 StaffInfoRequest 派生，供 GetStaffInfo 使用。

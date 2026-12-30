@@ -950,4 +950,109 @@ service WorkflowPlatformService {
     };
     option (google.api.http) = {get: "/api/platform/v1/base/workflow/taskQueues:lookup"};
   }
+  // 读取实例绑定和状态摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc GetInstanceSummary(WorkflowPlatformServiceGetInstanceSummaryRequest) returns (WorkflowPlatformServiceGetInstanceSummaryResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {get: "/api/platform/v1/base/workflow/instanceSummaries/{id}"};
+  }
+  // 协作式取消实例，仅返回状态摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc CancelInstanceWithSummary(WorkflowPlatformServiceCancelInstanceWithSummaryRequest) returns (WorkflowPlatformServiceCancelInstanceWithSummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/workflow/instanceSummaries/{id}:cancel"
+      body: "*"
+    };
+  }
+  // 强制终止实例，仅返回状态摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc TerminateInstanceWithSummary(WorkflowPlatformServiceTerminateInstanceWithSummaryRequest) returns (WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/workflow/instanceSummaries/{id}:terminate"
+      body: "*"
+    };
+  }
+  // 回源刷新实例，仅返回状态摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc RefreshInstanceWithSummary(WorkflowPlatformServiceRefreshInstanceWithSummaryRequest) returns (WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/workflow/instanceSummaries/{id}:refresh"
+      body: "*"
+    };
+  }
+  // 按完整计划标识查询控制摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc GetScheduleSummary(WorkflowPlatformServiceGetScheduleSummaryRequest) returns (WorkflowPlatformServiceGetScheduleSummaryResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {get: "/api/platform/v1/base/workflow/scheduleSummaries:lookup"};
+  }
+  // 分页读取计划摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc ListScheduleSummaries(WorkflowPlatformServiceListScheduleSummariesRequest) returns (WorkflowPlatformServiceListScheduleSummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/workflow/scheduleSummaries:list"
+      body: "*"
+    };
+  }
+  // 暂停托管计划并返回控制摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc PauseScheduleWithSummary(WorkflowPlatformServicePauseScheduleWithSummaryRequest) returns (WorkflowPlatformServicePauseScheduleWithSummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/workflow/scheduleSummaries:pause"
+      body: "*"
+    };
+  }
+  // 恢复托管计划并返回控制摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc ResumeScheduleWithSummary(WorkflowPlatformServiceResumeScheduleWithSummaryRequest) returns (WorkflowPlatformServiceResumeScheduleWithSummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/workflow/scheduleSummaries:resume"
+      body: "*"
+    };
+  }
+  // 单次触发托管计划并返回控制摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc TriggerScheduleWithSummary(WorkflowPlatformServiceTriggerScheduleWithSummaryRequest) returns (WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/workflow/scheduleSummaries:trigger"
+      body: "*"
+    };
+  }
 }

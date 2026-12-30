@@ -28,7 +28,7 @@ var File_base_static_v1_service_platform_proto protoreflect.FileDescriptor
 
 const file_base_static_v1_service_platform_proto_rawDesc = "" +
 	"\n" +
-	"%base/static/v1/service_platform.proto\x12\x0ebase.static.v1\x1a\x19apicommon/v1/access.proto\x1a!base/static/v1/message_auto.proto\x1a\x1cgoogle/api/annotations.proto2ܷ\x01\n" +
+	"%base/static/v1/service_platform.proto\x12\x0ebase.static.v1\x1a\x19apicommon/v1/access.proto\x1a!base/static/v1/message_auto.proto\x1a)base/static/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2й\x01\n" +
 	"\x15StaticPlatformService\x12\xd8\x01\n" +
 	"\x06Health\x122.base.static.v1.StaticPlatformServiceHealthRequest\x1a3.base.static.v1.StaticPlatformServiceHealthResponse\"e\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02TZ-B+\n" +
 	"\x04HEAD\x12#/api/platform/v1/base/static/health\x12#/api/platform/v1/base/static/health\x12\xc3\x01\n" +
@@ -149,7 +149,8 @@ const file_base_static_v1_service_platform_proto_rawDesc = "" +
 	"\x16QueryVideoCategoryRows\x12B.base.static.v1.StaticPlatformServiceQueryVideoCategoryRowsRequest\x1aC.base.static.v1.StaticPlatformServiceQueryVideoCategoryRowsResponse\"L\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02;:\x01*\"6/api/platform/v1/base/static/videoCategories:queryRows\x12\xe5\x01\n" +
 	"\x14CountVideoCategories\x12@.base.static.v1.StaticPlatformServiceCountVideoCategoriesRequest\x1aA.base.static.v1.StaticPlatformServiceCountVideoCategoriesResponse\"H\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x027:\x01*\"2/api/platform/v1/base/static/videoCategories:count\x12\xe1\x01\n" +
 	"\x13ListVideoCategories\x12?.base.static.v1.StaticPlatformServiceListVideoCategoriesRequest\x1a@.base.static.v1.StaticPlatformServiceListVideoCategoriesResponse\"G\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x026:\x01*\"1/api/platform/v1/base/static/videoCategories:list\x12\xed\x01\n" +
-	"\x16ListAllVideoCategories\x12B.base.static.v1.StaticPlatformServiceListAllVideoCategoriesRequest\x1aC.base.static.v1.StaticPlatformServiceListAllVideoCategoriesResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x029:\x01*\"4/api/platform/v1/base/static/allVideoCategories:listB9Z7github.com/zhixingdx/public/api/base/static/v1;staticv1b\x06proto3"
+	"\x16ListAllVideoCategories\x12B.base.static.v1.StaticPlatformServiceListAllVideoCategoriesRequest\x1aC.base.static.v1.StaticPlatformServiceListAllVideoCategoriesResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x029:\x01*\"4/api/platform/v1/base/static/allVideoCategories:list\x12\xf1\x01\n" +
+	"\x17ListUploadTaskSummaries\x12C.base.static.v1.StaticPlatformServiceListUploadTaskSummariesRequest\x1aD.base.static.v1.StaticPlatformServiceListUploadTaskSummariesResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02::\x01*\"5/api/platform/v1/base/static/uploadTaskSummaries:listB9Z7github.com/zhixingdx/public/api/base/static/v1;staticv1b\x06proto3"
 
 var file_base_static_v1_service_platform_proto_goTypes = []any{
 	(*StaticPlatformServiceHealthRequest)(nil),                   // 0: base.static.v1.StaticPlatformServiceHealthRequest
@@ -263,117 +264,119 @@ var file_base_static_v1_service_platform_proto_goTypes = []any{
 	(*StaticPlatformServiceCountVideoCategoriesRequest)(nil),     // 108: base.static.v1.StaticPlatformServiceCountVideoCategoriesRequest
 	(*StaticPlatformServiceListVideoCategoriesRequest)(nil),      // 109: base.static.v1.StaticPlatformServiceListVideoCategoriesRequest
 	(*StaticPlatformServiceListAllVideoCategoriesRequest)(nil),   // 110: base.static.v1.StaticPlatformServiceListAllVideoCategoriesRequest
-	(*StaticPlatformServiceHealthResponse)(nil),                  // 111: base.static.v1.StaticPlatformServiceHealthResponse
-	(*StaticPlatformServiceRestoreAudioResponse)(nil),            // 112: base.static.v1.StaticPlatformServiceRestoreAudioResponse
-	(*StaticPlatformServiceCreateAudioResponse)(nil),             // 113: base.static.v1.StaticPlatformServiceCreateAudioResponse
-	(*StaticPlatformServiceUpdateAudioResponse)(nil),             // 114: base.static.v1.StaticPlatformServiceUpdateAudioResponse
-	(*StaticPlatformServiceGetAudioResponse)(nil),                // 115: base.static.v1.StaticPlatformServiceGetAudioResponse
-	(*StaticPlatformServiceBatchGetAudiosResponse)(nil),          // 116: base.static.v1.StaticPlatformServiceBatchGetAudiosResponse
-	(*StaticPlatformServiceDeleteAudiosResponse)(nil),            // 117: base.static.v1.StaticPlatformServiceDeleteAudiosResponse
-	(*StaticPlatformServiceFindUniqueAudioResponse)(nil),         // 118: base.static.v1.StaticPlatformServiceFindUniqueAudioResponse
-	(*StaticPlatformServiceQueryAudioRowsResponse)(nil),          // 119: base.static.v1.StaticPlatformServiceQueryAudioRowsResponse
-	(*StaticPlatformServiceCountAudiosResponse)(nil),             // 120: base.static.v1.StaticPlatformServiceCountAudiosResponse
-	(*StaticPlatformServiceListAudiosResponse)(nil),              // 121: base.static.v1.StaticPlatformServiceListAudiosResponse
-	(*StaticPlatformServiceRestoreAudioCategoryResponse)(nil),    // 122: base.static.v1.StaticPlatformServiceRestoreAudioCategoryResponse
-	(*StaticPlatformServiceCreateAudioCategoryResponse)(nil),     // 123: base.static.v1.StaticPlatformServiceCreateAudioCategoryResponse
-	(*StaticPlatformServiceUpdateAudioCategoryResponse)(nil),     // 124: base.static.v1.StaticPlatformServiceUpdateAudioCategoryResponse
-	(*StaticPlatformServiceGetAudioCategoryResponse)(nil),        // 125: base.static.v1.StaticPlatformServiceGetAudioCategoryResponse
-	(*StaticPlatformServiceBatchGetAudioCategoriesResponse)(nil), // 126: base.static.v1.StaticPlatformServiceBatchGetAudioCategoriesResponse
-	(*StaticPlatformServiceDeleteAudioCategoriesResponse)(nil),   // 127: base.static.v1.StaticPlatformServiceDeleteAudioCategoriesResponse
-	(*StaticPlatformServiceFindUniqueAudioCategoryResponse)(nil), // 128: base.static.v1.StaticPlatformServiceFindUniqueAudioCategoryResponse
-	(*StaticPlatformServiceQueryAudioCategoryRowsResponse)(nil),  // 129: base.static.v1.StaticPlatformServiceQueryAudioCategoryRowsResponse
-	(*StaticPlatformServiceCountAudioCategoriesResponse)(nil),    // 130: base.static.v1.StaticPlatformServiceCountAudioCategoriesResponse
-	(*StaticPlatformServiceListAudioCategoriesResponse)(nil),     // 131: base.static.v1.StaticPlatformServiceListAudioCategoriesResponse
-	(*StaticPlatformServiceListAllAudioCategoriesResponse)(nil),  // 132: base.static.v1.StaticPlatformServiceListAllAudioCategoriesResponse
-	(*StaticPlatformServiceRestoreFileResponse)(nil),             // 133: base.static.v1.StaticPlatformServiceRestoreFileResponse
-	(*StaticPlatformServiceCreateFileResponse)(nil),              // 134: base.static.v1.StaticPlatformServiceCreateFileResponse
-	(*StaticPlatformServiceUpdateFileResponse)(nil),              // 135: base.static.v1.StaticPlatformServiceUpdateFileResponse
-	(*StaticPlatformServiceGetFileResponse)(nil),                 // 136: base.static.v1.StaticPlatformServiceGetFileResponse
-	(*StaticPlatformServiceBatchGetFilesResponse)(nil),           // 137: base.static.v1.StaticPlatformServiceBatchGetFilesResponse
-	(*StaticPlatformServiceDeleteFilesResponse)(nil),             // 138: base.static.v1.StaticPlatformServiceDeleteFilesResponse
-	(*StaticPlatformServiceFindUniqueFileResponse)(nil),          // 139: base.static.v1.StaticPlatformServiceFindUniqueFileResponse
-	(*StaticPlatformServiceQueryFileRowsResponse)(nil),           // 140: base.static.v1.StaticPlatformServiceQueryFileRowsResponse
-	(*StaticPlatformServiceCountFilesResponse)(nil),              // 141: base.static.v1.StaticPlatformServiceCountFilesResponse
-	(*StaticPlatformServiceListFilesResponse)(nil),               // 142: base.static.v1.StaticPlatformServiceListFilesResponse
-	(*StaticPlatformServiceRestoreFileCategoryResponse)(nil),     // 143: base.static.v1.StaticPlatformServiceRestoreFileCategoryResponse
-	(*StaticPlatformServiceCreateFileCategoryResponse)(nil),      // 144: base.static.v1.StaticPlatformServiceCreateFileCategoryResponse
-	(*StaticPlatformServiceUpdateFileCategoryResponse)(nil),      // 145: base.static.v1.StaticPlatformServiceUpdateFileCategoryResponse
-	(*StaticPlatformServiceGetFileCategoryResponse)(nil),         // 146: base.static.v1.StaticPlatformServiceGetFileCategoryResponse
-	(*StaticPlatformServiceBatchGetFileCategoriesResponse)(nil),  // 147: base.static.v1.StaticPlatformServiceBatchGetFileCategoriesResponse
-	(*StaticPlatformServiceDeleteFileCategoriesResponse)(nil),    // 148: base.static.v1.StaticPlatformServiceDeleteFileCategoriesResponse
-	(*StaticPlatformServiceFindUniqueFileCategoryResponse)(nil),  // 149: base.static.v1.StaticPlatformServiceFindUniqueFileCategoryResponse
-	(*StaticPlatformServiceQueryFileCategoryRowsResponse)(nil),   // 150: base.static.v1.StaticPlatformServiceQueryFileCategoryRowsResponse
-	(*StaticPlatformServiceCountFileCategoriesResponse)(nil),     // 151: base.static.v1.StaticPlatformServiceCountFileCategoriesResponse
-	(*StaticPlatformServiceListFileCategoriesResponse)(nil),      // 152: base.static.v1.StaticPlatformServiceListFileCategoriesResponse
-	(*StaticPlatformServiceListAllFileCategoriesResponse)(nil),   // 153: base.static.v1.StaticPlatformServiceListAllFileCategoriesResponse
-	(*StaticPlatformServiceRestoreImageResponse)(nil),            // 154: base.static.v1.StaticPlatformServiceRestoreImageResponse
-	(*StaticPlatformServiceCreateImageResponse)(nil),             // 155: base.static.v1.StaticPlatformServiceCreateImageResponse
-	(*StaticPlatformServiceUpdateImageResponse)(nil),             // 156: base.static.v1.StaticPlatformServiceUpdateImageResponse
-	(*StaticPlatformServiceGetImageResponse)(nil),                // 157: base.static.v1.StaticPlatformServiceGetImageResponse
-	(*StaticPlatformServiceBatchGetImagesResponse)(nil),          // 158: base.static.v1.StaticPlatformServiceBatchGetImagesResponse
-	(*StaticPlatformServiceDeleteImagesResponse)(nil),            // 159: base.static.v1.StaticPlatformServiceDeleteImagesResponse
-	(*StaticPlatformServiceFindUniqueImageResponse)(nil),         // 160: base.static.v1.StaticPlatformServiceFindUniqueImageResponse
-	(*StaticPlatformServiceQueryImageRowsResponse)(nil),          // 161: base.static.v1.StaticPlatformServiceQueryImageRowsResponse
-	(*StaticPlatformServiceCountImagesResponse)(nil),             // 162: base.static.v1.StaticPlatformServiceCountImagesResponse
-	(*StaticPlatformServiceListImagesResponse)(nil),              // 163: base.static.v1.StaticPlatformServiceListImagesResponse
-	(*StaticPlatformServiceRestoreImageCategoryResponse)(nil),    // 164: base.static.v1.StaticPlatformServiceRestoreImageCategoryResponse
-	(*StaticPlatformServiceCreateImageCategoryResponse)(nil),     // 165: base.static.v1.StaticPlatformServiceCreateImageCategoryResponse
-	(*StaticPlatformServiceUpdateImageCategoryResponse)(nil),     // 166: base.static.v1.StaticPlatformServiceUpdateImageCategoryResponse
-	(*StaticPlatformServiceGetImageCategoryResponse)(nil),        // 167: base.static.v1.StaticPlatformServiceGetImageCategoryResponse
-	(*StaticPlatformServiceBatchGetImageCategoriesResponse)(nil), // 168: base.static.v1.StaticPlatformServiceBatchGetImageCategoriesResponse
-	(*StaticPlatformServiceDeleteImageCategoriesResponse)(nil),   // 169: base.static.v1.StaticPlatformServiceDeleteImageCategoriesResponse
-	(*StaticPlatformServiceFindUniqueImageCategoryResponse)(nil), // 170: base.static.v1.StaticPlatformServiceFindUniqueImageCategoryResponse
-	(*StaticPlatformServiceQueryImageCategoryRowsResponse)(nil),  // 171: base.static.v1.StaticPlatformServiceQueryImageCategoryRowsResponse
-	(*StaticPlatformServiceCountImageCategoriesResponse)(nil),    // 172: base.static.v1.StaticPlatformServiceCountImageCategoriesResponse
-	(*StaticPlatformServiceListImageCategoriesResponse)(nil),     // 173: base.static.v1.StaticPlatformServiceListImageCategoriesResponse
-	(*StaticPlatformServiceListAllImageCategoriesResponse)(nil),  // 174: base.static.v1.StaticPlatformServiceListAllImageCategoriesResponse
-	(*StaticPlatformServiceGetSecretResponse)(nil),               // 175: base.static.v1.StaticPlatformServiceGetSecretResponse
-	(*StaticPlatformServiceBatchGetSecretsResponse)(nil),         // 176: base.static.v1.StaticPlatformServiceBatchGetSecretsResponse
-	(*StaticPlatformServiceDeleteSecretsResponse)(nil),           // 177: base.static.v1.StaticPlatformServiceDeleteSecretsResponse
-	(*StaticPlatformServiceFindUniqueSecretResponse)(nil),        // 178: base.static.v1.StaticPlatformServiceFindUniqueSecretResponse
-	(*StaticPlatformServiceQuerySecretRowsResponse)(nil),         // 179: base.static.v1.StaticPlatformServiceQuerySecretRowsResponse
-	(*StaticPlatformServiceCountSecretsResponse)(nil),            // 180: base.static.v1.StaticPlatformServiceCountSecretsResponse
-	(*StaticPlatformServiceListSecretsResponse)(nil),             // 181: base.static.v1.StaticPlatformServiceListSecretsResponse
-	(*StaticPlatformServiceListAllSecretsResponse)(nil),          // 182: base.static.v1.StaticPlatformServiceListAllSecretsResponse
-	(*StaticPlatformServiceRestoreTagResponse)(nil),              // 183: base.static.v1.StaticPlatformServiceRestoreTagResponse
-	(*StaticPlatformServiceCreateTagResponse)(nil),               // 184: base.static.v1.StaticPlatformServiceCreateTagResponse
-	(*StaticPlatformServiceUpdateTagResponse)(nil),               // 185: base.static.v1.StaticPlatformServiceUpdateTagResponse
-	(*StaticPlatformServiceGetTagResponse)(nil),                  // 186: base.static.v1.StaticPlatformServiceGetTagResponse
-	(*StaticPlatformServiceBatchGetTagsResponse)(nil),            // 187: base.static.v1.StaticPlatformServiceBatchGetTagsResponse
-	(*StaticPlatformServiceDeleteTagsResponse)(nil),              // 188: base.static.v1.StaticPlatformServiceDeleteTagsResponse
-	(*StaticPlatformServiceFindUniqueTagResponse)(nil),           // 189: base.static.v1.StaticPlatformServiceFindUniqueTagResponse
-	(*StaticPlatformServiceQueryTagRowsResponse)(nil),            // 190: base.static.v1.StaticPlatformServiceQueryTagRowsResponse
-	(*StaticPlatformServiceCountTagsResponse)(nil),               // 191: base.static.v1.StaticPlatformServiceCountTagsResponse
-	(*StaticPlatformServiceListTagsResponse)(nil),                // 192: base.static.v1.StaticPlatformServiceListTagsResponse
-	(*StaticPlatformServiceListAllTagsResponse)(nil),             // 193: base.static.v1.StaticPlatformServiceListAllTagsResponse
-	(*StaticPlatformServiceGetUploadTaskResponse)(nil),           // 194: base.static.v1.StaticPlatformServiceGetUploadTaskResponse
-	(*StaticPlatformServiceBatchGetUploadTasksResponse)(nil),     // 195: base.static.v1.StaticPlatformServiceBatchGetUploadTasksResponse
-	(*StaticPlatformServiceDeleteUploadTasksResponse)(nil),       // 196: base.static.v1.StaticPlatformServiceDeleteUploadTasksResponse
-	(*StaticPlatformServiceFindUniqueUploadTaskResponse)(nil),    // 197: base.static.v1.StaticPlatformServiceFindUniqueUploadTaskResponse
-	(*StaticPlatformServiceQueryUploadTaskRowsResponse)(nil),     // 198: base.static.v1.StaticPlatformServiceQueryUploadTaskRowsResponse
-	(*StaticPlatformServiceCountUploadTasksResponse)(nil),        // 199: base.static.v1.StaticPlatformServiceCountUploadTasksResponse
-	(*StaticPlatformServiceListUploadTasksResponse)(nil),         // 200: base.static.v1.StaticPlatformServiceListUploadTasksResponse
-	(*StaticPlatformServiceRestoreVideoResponse)(nil),            // 201: base.static.v1.StaticPlatformServiceRestoreVideoResponse
-	(*StaticPlatformServiceCreateVideoResponse)(nil),             // 202: base.static.v1.StaticPlatformServiceCreateVideoResponse
-	(*StaticPlatformServiceUpdateVideoResponse)(nil),             // 203: base.static.v1.StaticPlatformServiceUpdateVideoResponse
-	(*StaticPlatformServiceGetVideoResponse)(nil),                // 204: base.static.v1.StaticPlatformServiceGetVideoResponse
-	(*StaticPlatformServiceBatchGetVideosResponse)(nil),          // 205: base.static.v1.StaticPlatformServiceBatchGetVideosResponse
-	(*StaticPlatformServiceDeleteVideosResponse)(nil),            // 206: base.static.v1.StaticPlatformServiceDeleteVideosResponse
-	(*StaticPlatformServiceFindUniqueVideoResponse)(nil),         // 207: base.static.v1.StaticPlatformServiceFindUniqueVideoResponse
-	(*StaticPlatformServiceQueryVideoRowsResponse)(nil),          // 208: base.static.v1.StaticPlatformServiceQueryVideoRowsResponse
-	(*StaticPlatformServiceCountVideosResponse)(nil),             // 209: base.static.v1.StaticPlatformServiceCountVideosResponse
-	(*StaticPlatformServiceListVideosResponse)(nil),              // 210: base.static.v1.StaticPlatformServiceListVideosResponse
-	(*StaticPlatformServiceRestoreVideoCategoryResponse)(nil),    // 211: base.static.v1.StaticPlatformServiceRestoreVideoCategoryResponse
-	(*StaticPlatformServiceCreateVideoCategoryResponse)(nil),     // 212: base.static.v1.StaticPlatformServiceCreateVideoCategoryResponse
-	(*StaticPlatformServiceUpdateVideoCategoryResponse)(nil),     // 213: base.static.v1.StaticPlatformServiceUpdateVideoCategoryResponse
-	(*StaticPlatformServiceGetVideoCategoryResponse)(nil),        // 214: base.static.v1.StaticPlatformServiceGetVideoCategoryResponse
-	(*StaticPlatformServiceBatchGetVideoCategoriesResponse)(nil), // 215: base.static.v1.StaticPlatformServiceBatchGetVideoCategoriesResponse
-	(*StaticPlatformServiceDeleteVideoCategoriesResponse)(nil),   // 216: base.static.v1.StaticPlatformServiceDeleteVideoCategoriesResponse
-	(*StaticPlatformServiceFindUniqueVideoCategoryResponse)(nil), // 217: base.static.v1.StaticPlatformServiceFindUniqueVideoCategoryResponse
-	(*StaticPlatformServiceQueryVideoCategoryRowsResponse)(nil),  // 218: base.static.v1.StaticPlatformServiceQueryVideoCategoryRowsResponse
-	(*StaticPlatformServiceCountVideoCategoriesResponse)(nil),    // 219: base.static.v1.StaticPlatformServiceCountVideoCategoriesResponse
-	(*StaticPlatformServiceListVideoCategoriesResponse)(nil),     // 220: base.static.v1.StaticPlatformServiceListVideoCategoriesResponse
-	(*StaticPlatformServiceListAllVideoCategoriesResponse)(nil),  // 221: base.static.v1.StaticPlatformServiceListAllVideoCategoriesResponse
+	(*StaticPlatformServiceListUploadTaskSummariesRequest)(nil),  // 111: base.static.v1.StaticPlatformServiceListUploadTaskSummariesRequest
+	(*StaticPlatformServiceHealthResponse)(nil),                  // 112: base.static.v1.StaticPlatformServiceHealthResponse
+	(*StaticPlatformServiceRestoreAudioResponse)(nil),            // 113: base.static.v1.StaticPlatformServiceRestoreAudioResponse
+	(*StaticPlatformServiceCreateAudioResponse)(nil),             // 114: base.static.v1.StaticPlatformServiceCreateAudioResponse
+	(*StaticPlatformServiceUpdateAudioResponse)(nil),             // 115: base.static.v1.StaticPlatformServiceUpdateAudioResponse
+	(*StaticPlatformServiceGetAudioResponse)(nil),                // 116: base.static.v1.StaticPlatformServiceGetAudioResponse
+	(*StaticPlatformServiceBatchGetAudiosResponse)(nil),          // 117: base.static.v1.StaticPlatformServiceBatchGetAudiosResponse
+	(*StaticPlatformServiceDeleteAudiosResponse)(nil),            // 118: base.static.v1.StaticPlatformServiceDeleteAudiosResponse
+	(*StaticPlatformServiceFindUniqueAudioResponse)(nil),         // 119: base.static.v1.StaticPlatformServiceFindUniqueAudioResponse
+	(*StaticPlatformServiceQueryAudioRowsResponse)(nil),          // 120: base.static.v1.StaticPlatformServiceQueryAudioRowsResponse
+	(*StaticPlatformServiceCountAudiosResponse)(nil),             // 121: base.static.v1.StaticPlatformServiceCountAudiosResponse
+	(*StaticPlatformServiceListAudiosResponse)(nil),              // 122: base.static.v1.StaticPlatformServiceListAudiosResponse
+	(*StaticPlatformServiceRestoreAudioCategoryResponse)(nil),    // 123: base.static.v1.StaticPlatformServiceRestoreAudioCategoryResponse
+	(*StaticPlatformServiceCreateAudioCategoryResponse)(nil),     // 124: base.static.v1.StaticPlatformServiceCreateAudioCategoryResponse
+	(*StaticPlatformServiceUpdateAudioCategoryResponse)(nil),     // 125: base.static.v1.StaticPlatformServiceUpdateAudioCategoryResponse
+	(*StaticPlatformServiceGetAudioCategoryResponse)(nil),        // 126: base.static.v1.StaticPlatformServiceGetAudioCategoryResponse
+	(*StaticPlatformServiceBatchGetAudioCategoriesResponse)(nil), // 127: base.static.v1.StaticPlatformServiceBatchGetAudioCategoriesResponse
+	(*StaticPlatformServiceDeleteAudioCategoriesResponse)(nil),   // 128: base.static.v1.StaticPlatformServiceDeleteAudioCategoriesResponse
+	(*StaticPlatformServiceFindUniqueAudioCategoryResponse)(nil), // 129: base.static.v1.StaticPlatformServiceFindUniqueAudioCategoryResponse
+	(*StaticPlatformServiceQueryAudioCategoryRowsResponse)(nil),  // 130: base.static.v1.StaticPlatformServiceQueryAudioCategoryRowsResponse
+	(*StaticPlatformServiceCountAudioCategoriesResponse)(nil),    // 131: base.static.v1.StaticPlatformServiceCountAudioCategoriesResponse
+	(*StaticPlatformServiceListAudioCategoriesResponse)(nil),     // 132: base.static.v1.StaticPlatformServiceListAudioCategoriesResponse
+	(*StaticPlatformServiceListAllAudioCategoriesResponse)(nil),  // 133: base.static.v1.StaticPlatformServiceListAllAudioCategoriesResponse
+	(*StaticPlatformServiceRestoreFileResponse)(nil),             // 134: base.static.v1.StaticPlatformServiceRestoreFileResponse
+	(*StaticPlatformServiceCreateFileResponse)(nil),              // 135: base.static.v1.StaticPlatformServiceCreateFileResponse
+	(*StaticPlatformServiceUpdateFileResponse)(nil),              // 136: base.static.v1.StaticPlatformServiceUpdateFileResponse
+	(*StaticPlatformServiceGetFileResponse)(nil),                 // 137: base.static.v1.StaticPlatformServiceGetFileResponse
+	(*StaticPlatformServiceBatchGetFilesResponse)(nil),           // 138: base.static.v1.StaticPlatformServiceBatchGetFilesResponse
+	(*StaticPlatformServiceDeleteFilesResponse)(nil),             // 139: base.static.v1.StaticPlatformServiceDeleteFilesResponse
+	(*StaticPlatformServiceFindUniqueFileResponse)(nil),          // 140: base.static.v1.StaticPlatformServiceFindUniqueFileResponse
+	(*StaticPlatformServiceQueryFileRowsResponse)(nil),           // 141: base.static.v1.StaticPlatformServiceQueryFileRowsResponse
+	(*StaticPlatformServiceCountFilesResponse)(nil),              // 142: base.static.v1.StaticPlatformServiceCountFilesResponse
+	(*StaticPlatformServiceListFilesResponse)(nil),               // 143: base.static.v1.StaticPlatformServiceListFilesResponse
+	(*StaticPlatformServiceRestoreFileCategoryResponse)(nil),     // 144: base.static.v1.StaticPlatformServiceRestoreFileCategoryResponse
+	(*StaticPlatformServiceCreateFileCategoryResponse)(nil),      // 145: base.static.v1.StaticPlatformServiceCreateFileCategoryResponse
+	(*StaticPlatformServiceUpdateFileCategoryResponse)(nil),      // 146: base.static.v1.StaticPlatformServiceUpdateFileCategoryResponse
+	(*StaticPlatformServiceGetFileCategoryResponse)(nil),         // 147: base.static.v1.StaticPlatformServiceGetFileCategoryResponse
+	(*StaticPlatformServiceBatchGetFileCategoriesResponse)(nil),  // 148: base.static.v1.StaticPlatformServiceBatchGetFileCategoriesResponse
+	(*StaticPlatformServiceDeleteFileCategoriesResponse)(nil),    // 149: base.static.v1.StaticPlatformServiceDeleteFileCategoriesResponse
+	(*StaticPlatformServiceFindUniqueFileCategoryResponse)(nil),  // 150: base.static.v1.StaticPlatformServiceFindUniqueFileCategoryResponse
+	(*StaticPlatformServiceQueryFileCategoryRowsResponse)(nil),   // 151: base.static.v1.StaticPlatformServiceQueryFileCategoryRowsResponse
+	(*StaticPlatformServiceCountFileCategoriesResponse)(nil),     // 152: base.static.v1.StaticPlatformServiceCountFileCategoriesResponse
+	(*StaticPlatformServiceListFileCategoriesResponse)(nil),      // 153: base.static.v1.StaticPlatformServiceListFileCategoriesResponse
+	(*StaticPlatformServiceListAllFileCategoriesResponse)(nil),   // 154: base.static.v1.StaticPlatformServiceListAllFileCategoriesResponse
+	(*StaticPlatformServiceRestoreImageResponse)(nil),            // 155: base.static.v1.StaticPlatformServiceRestoreImageResponse
+	(*StaticPlatformServiceCreateImageResponse)(nil),             // 156: base.static.v1.StaticPlatformServiceCreateImageResponse
+	(*StaticPlatformServiceUpdateImageResponse)(nil),             // 157: base.static.v1.StaticPlatformServiceUpdateImageResponse
+	(*StaticPlatformServiceGetImageResponse)(nil),                // 158: base.static.v1.StaticPlatformServiceGetImageResponse
+	(*StaticPlatformServiceBatchGetImagesResponse)(nil),          // 159: base.static.v1.StaticPlatformServiceBatchGetImagesResponse
+	(*StaticPlatformServiceDeleteImagesResponse)(nil),            // 160: base.static.v1.StaticPlatformServiceDeleteImagesResponse
+	(*StaticPlatformServiceFindUniqueImageResponse)(nil),         // 161: base.static.v1.StaticPlatformServiceFindUniqueImageResponse
+	(*StaticPlatformServiceQueryImageRowsResponse)(nil),          // 162: base.static.v1.StaticPlatformServiceQueryImageRowsResponse
+	(*StaticPlatformServiceCountImagesResponse)(nil),             // 163: base.static.v1.StaticPlatformServiceCountImagesResponse
+	(*StaticPlatformServiceListImagesResponse)(nil),              // 164: base.static.v1.StaticPlatformServiceListImagesResponse
+	(*StaticPlatformServiceRestoreImageCategoryResponse)(nil),    // 165: base.static.v1.StaticPlatformServiceRestoreImageCategoryResponse
+	(*StaticPlatformServiceCreateImageCategoryResponse)(nil),     // 166: base.static.v1.StaticPlatformServiceCreateImageCategoryResponse
+	(*StaticPlatformServiceUpdateImageCategoryResponse)(nil),     // 167: base.static.v1.StaticPlatformServiceUpdateImageCategoryResponse
+	(*StaticPlatformServiceGetImageCategoryResponse)(nil),        // 168: base.static.v1.StaticPlatformServiceGetImageCategoryResponse
+	(*StaticPlatformServiceBatchGetImageCategoriesResponse)(nil), // 169: base.static.v1.StaticPlatformServiceBatchGetImageCategoriesResponse
+	(*StaticPlatformServiceDeleteImageCategoriesResponse)(nil),   // 170: base.static.v1.StaticPlatformServiceDeleteImageCategoriesResponse
+	(*StaticPlatformServiceFindUniqueImageCategoryResponse)(nil), // 171: base.static.v1.StaticPlatformServiceFindUniqueImageCategoryResponse
+	(*StaticPlatformServiceQueryImageCategoryRowsResponse)(nil),  // 172: base.static.v1.StaticPlatformServiceQueryImageCategoryRowsResponse
+	(*StaticPlatformServiceCountImageCategoriesResponse)(nil),    // 173: base.static.v1.StaticPlatformServiceCountImageCategoriesResponse
+	(*StaticPlatformServiceListImageCategoriesResponse)(nil),     // 174: base.static.v1.StaticPlatformServiceListImageCategoriesResponse
+	(*StaticPlatformServiceListAllImageCategoriesResponse)(nil),  // 175: base.static.v1.StaticPlatformServiceListAllImageCategoriesResponse
+	(*StaticPlatformServiceGetSecretResponse)(nil),               // 176: base.static.v1.StaticPlatformServiceGetSecretResponse
+	(*StaticPlatformServiceBatchGetSecretsResponse)(nil),         // 177: base.static.v1.StaticPlatformServiceBatchGetSecretsResponse
+	(*StaticPlatformServiceDeleteSecretsResponse)(nil),           // 178: base.static.v1.StaticPlatformServiceDeleteSecretsResponse
+	(*StaticPlatformServiceFindUniqueSecretResponse)(nil),        // 179: base.static.v1.StaticPlatformServiceFindUniqueSecretResponse
+	(*StaticPlatformServiceQuerySecretRowsResponse)(nil),         // 180: base.static.v1.StaticPlatformServiceQuerySecretRowsResponse
+	(*StaticPlatformServiceCountSecretsResponse)(nil),            // 181: base.static.v1.StaticPlatformServiceCountSecretsResponse
+	(*StaticPlatformServiceListSecretsResponse)(nil),             // 182: base.static.v1.StaticPlatformServiceListSecretsResponse
+	(*StaticPlatformServiceListAllSecretsResponse)(nil),          // 183: base.static.v1.StaticPlatformServiceListAllSecretsResponse
+	(*StaticPlatformServiceRestoreTagResponse)(nil),              // 184: base.static.v1.StaticPlatformServiceRestoreTagResponse
+	(*StaticPlatformServiceCreateTagResponse)(nil),               // 185: base.static.v1.StaticPlatformServiceCreateTagResponse
+	(*StaticPlatformServiceUpdateTagResponse)(nil),               // 186: base.static.v1.StaticPlatformServiceUpdateTagResponse
+	(*StaticPlatformServiceGetTagResponse)(nil),                  // 187: base.static.v1.StaticPlatformServiceGetTagResponse
+	(*StaticPlatformServiceBatchGetTagsResponse)(nil),            // 188: base.static.v1.StaticPlatformServiceBatchGetTagsResponse
+	(*StaticPlatformServiceDeleteTagsResponse)(nil),              // 189: base.static.v1.StaticPlatformServiceDeleteTagsResponse
+	(*StaticPlatformServiceFindUniqueTagResponse)(nil),           // 190: base.static.v1.StaticPlatformServiceFindUniqueTagResponse
+	(*StaticPlatformServiceQueryTagRowsResponse)(nil),            // 191: base.static.v1.StaticPlatformServiceQueryTagRowsResponse
+	(*StaticPlatformServiceCountTagsResponse)(nil),               // 192: base.static.v1.StaticPlatformServiceCountTagsResponse
+	(*StaticPlatformServiceListTagsResponse)(nil),                // 193: base.static.v1.StaticPlatformServiceListTagsResponse
+	(*StaticPlatformServiceListAllTagsResponse)(nil),             // 194: base.static.v1.StaticPlatformServiceListAllTagsResponse
+	(*StaticPlatformServiceGetUploadTaskResponse)(nil),           // 195: base.static.v1.StaticPlatformServiceGetUploadTaskResponse
+	(*StaticPlatformServiceBatchGetUploadTasksResponse)(nil),     // 196: base.static.v1.StaticPlatformServiceBatchGetUploadTasksResponse
+	(*StaticPlatformServiceDeleteUploadTasksResponse)(nil),       // 197: base.static.v1.StaticPlatformServiceDeleteUploadTasksResponse
+	(*StaticPlatformServiceFindUniqueUploadTaskResponse)(nil),    // 198: base.static.v1.StaticPlatformServiceFindUniqueUploadTaskResponse
+	(*StaticPlatformServiceQueryUploadTaskRowsResponse)(nil),     // 199: base.static.v1.StaticPlatformServiceQueryUploadTaskRowsResponse
+	(*StaticPlatformServiceCountUploadTasksResponse)(nil),        // 200: base.static.v1.StaticPlatformServiceCountUploadTasksResponse
+	(*StaticPlatformServiceListUploadTasksResponse)(nil),         // 201: base.static.v1.StaticPlatformServiceListUploadTasksResponse
+	(*StaticPlatformServiceRestoreVideoResponse)(nil),            // 202: base.static.v1.StaticPlatformServiceRestoreVideoResponse
+	(*StaticPlatformServiceCreateVideoResponse)(nil),             // 203: base.static.v1.StaticPlatformServiceCreateVideoResponse
+	(*StaticPlatformServiceUpdateVideoResponse)(nil),             // 204: base.static.v1.StaticPlatformServiceUpdateVideoResponse
+	(*StaticPlatformServiceGetVideoResponse)(nil),                // 205: base.static.v1.StaticPlatformServiceGetVideoResponse
+	(*StaticPlatformServiceBatchGetVideosResponse)(nil),          // 206: base.static.v1.StaticPlatformServiceBatchGetVideosResponse
+	(*StaticPlatformServiceDeleteVideosResponse)(nil),            // 207: base.static.v1.StaticPlatformServiceDeleteVideosResponse
+	(*StaticPlatformServiceFindUniqueVideoResponse)(nil),         // 208: base.static.v1.StaticPlatformServiceFindUniqueVideoResponse
+	(*StaticPlatformServiceQueryVideoRowsResponse)(nil),          // 209: base.static.v1.StaticPlatformServiceQueryVideoRowsResponse
+	(*StaticPlatformServiceCountVideosResponse)(nil),             // 210: base.static.v1.StaticPlatformServiceCountVideosResponse
+	(*StaticPlatformServiceListVideosResponse)(nil),              // 211: base.static.v1.StaticPlatformServiceListVideosResponse
+	(*StaticPlatformServiceRestoreVideoCategoryResponse)(nil),    // 212: base.static.v1.StaticPlatformServiceRestoreVideoCategoryResponse
+	(*StaticPlatformServiceCreateVideoCategoryResponse)(nil),     // 213: base.static.v1.StaticPlatformServiceCreateVideoCategoryResponse
+	(*StaticPlatformServiceUpdateVideoCategoryResponse)(nil),     // 214: base.static.v1.StaticPlatformServiceUpdateVideoCategoryResponse
+	(*StaticPlatformServiceGetVideoCategoryResponse)(nil),        // 215: base.static.v1.StaticPlatformServiceGetVideoCategoryResponse
+	(*StaticPlatformServiceBatchGetVideoCategoriesResponse)(nil), // 216: base.static.v1.StaticPlatformServiceBatchGetVideoCategoriesResponse
+	(*StaticPlatformServiceDeleteVideoCategoriesResponse)(nil),   // 217: base.static.v1.StaticPlatformServiceDeleteVideoCategoriesResponse
+	(*StaticPlatformServiceFindUniqueVideoCategoryResponse)(nil), // 218: base.static.v1.StaticPlatformServiceFindUniqueVideoCategoryResponse
+	(*StaticPlatformServiceQueryVideoCategoryRowsResponse)(nil),  // 219: base.static.v1.StaticPlatformServiceQueryVideoCategoryRowsResponse
+	(*StaticPlatformServiceCountVideoCategoriesResponse)(nil),    // 220: base.static.v1.StaticPlatformServiceCountVideoCategoriesResponse
+	(*StaticPlatformServiceListVideoCategoriesResponse)(nil),     // 221: base.static.v1.StaticPlatformServiceListVideoCategoriesResponse
+	(*StaticPlatformServiceListAllVideoCategoriesResponse)(nil),  // 222: base.static.v1.StaticPlatformServiceListAllVideoCategoriesResponse
+	(*StaticPlatformServiceListUploadTaskSummariesResponse)(nil), // 223: base.static.v1.StaticPlatformServiceListUploadTaskSummariesResponse
 }
 var file_base_static_v1_service_platform_proto_depIdxs = []int32{
 	0,   // 0: base.static.v1.StaticPlatformService.Health:input_type -> base.static.v1.StaticPlatformServiceHealthRequest
@@ -487,119 +490,121 @@ var file_base_static_v1_service_platform_proto_depIdxs = []int32{
 	108, // 108: base.static.v1.StaticPlatformService.CountVideoCategories:input_type -> base.static.v1.StaticPlatformServiceCountVideoCategoriesRequest
 	109, // 109: base.static.v1.StaticPlatformService.ListVideoCategories:input_type -> base.static.v1.StaticPlatformServiceListVideoCategoriesRequest
 	110, // 110: base.static.v1.StaticPlatformService.ListAllVideoCategories:input_type -> base.static.v1.StaticPlatformServiceListAllVideoCategoriesRequest
-	111, // 111: base.static.v1.StaticPlatformService.Health:output_type -> base.static.v1.StaticPlatformServiceHealthResponse
-	112, // 112: base.static.v1.StaticPlatformService.RestoreAudio:output_type -> base.static.v1.StaticPlatformServiceRestoreAudioResponse
-	113, // 113: base.static.v1.StaticPlatformService.CreateAudio:output_type -> base.static.v1.StaticPlatformServiceCreateAudioResponse
-	114, // 114: base.static.v1.StaticPlatformService.UpdateAudio:output_type -> base.static.v1.StaticPlatformServiceUpdateAudioResponse
-	115, // 115: base.static.v1.StaticPlatformService.GetAudio:output_type -> base.static.v1.StaticPlatformServiceGetAudioResponse
-	116, // 116: base.static.v1.StaticPlatformService.BatchGetAudios:output_type -> base.static.v1.StaticPlatformServiceBatchGetAudiosResponse
-	117, // 117: base.static.v1.StaticPlatformService.DeleteAudios:output_type -> base.static.v1.StaticPlatformServiceDeleteAudiosResponse
-	118, // 118: base.static.v1.StaticPlatformService.FindUniqueAudio:output_type -> base.static.v1.StaticPlatformServiceFindUniqueAudioResponse
-	119, // 119: base.static.v1.StaticPlatformService.QueryAudioRows:output_type -> base.static.v1.StaticPlatformServiceQueryAudioRowsResponse
-	120, // 120: base.static.v1.StaticPlatformService.CountAudios:output_type -> base.static.v1.StaticPlatformServiceCountAudiosResponse
-	121, // 121: base.static.v1.StaticPlatformService.ListAudios:output_type -> base.static.v1.StaticPlatformServiceListAudiosResponse
-	122, // 122: base.static.v1.StaticPlatformService.RestoreAudioCategory:output_type -> base.static.v1.StaticPlatformServiceRestoreAudioCategoryResponse
-	123, // 123: base.static.v1.StaticPlatformService.CreateAudioCategory:output_type -> base.static.v1.StaticPlatformServiceCreateAudioCategoryResponse
-	124, // 124: base.static.v1.StaticPlatformService.UpdateAudioCategory:output_type -> base.static.v1.StaticPlatformServiceUpdateAudioCategoryResponse
-	125, // 125: base.static.v1.StaticPlatformService.GetAudioCategory:output_type -> base.static.v1.StaticPlatformServiceGetAudioCategoryResponse
-	126, // 126: base.static.v1.StaticPlatformService.BatchGetAudioCategories:output_type -> base.static.v1.StaticPlatformServiceBatchGetAudioCategoriesResponse
-	127, // 127: base.static.v1.StaticPlatformService.DeleteAudioCategories:output_type -> base.static.v1.StaticPlatformServiceDeleteAudioCategoriesResponse
-	128, // 128: base.static.v1.StaticPlatformService.FindUniqueAudioCategory:output_type -> base.static.v1.StaticPlatformServiceFindUniqueAudioCategoryResponse
-	129, // 129: base.static.v1.StaticPlatformService.QueryAudioCategoryRows:output_type -> base.static.v1.StaticPlatformServiceQueryAudioCategoryRowsResponse
-	130, // 130: base.static.v1.StaticPlatformService.CountAudioCategories:output_type -> base.static.v1.StaticPlatformServiceCountAudioCategoriesResponse
-	131, // 131: base.static.v1.StaticPlatformService.ListAudioCategories:output_type -> base.static.v1.StaticPlatformServiceListAudioCategoriesResponse
-	132, // 132: base.static.v1.StaticPlatformService.ListAllAudioCategories:output_type -> base.static.v1.StaticPlatformServiceListAllAudioCategoriesResponse
-	133, // 133: base.static.v1.StaticPlatformService.RestoreFile:output_type -> base.static.v1.StaticPlatformServiceRestoreFileResponse
-	134, // 134: base.static.v1.StaticPlatformService.CreateFile:output_type -> base.static.v1.StaticPlatformServiceCreateFileResponse
-	135, // 135: base.static.v1.StaticPlatformService.UpdateFile:output_type -> base.static.v1.StaticPlatformServiceUpdateFileResponse
-	136, // 136: base.static.v1.StaticPlatformService.GetFile:output_type -> base.static.v1.StaticPlatformServiceGetFileResponse
-	137, // 137: base.static.v1.StaticPlatformService.BatchGetFiles:output_type -> base.static.v1.StaticPlatformServiceBatchGetFilesResponse
-	138, // 138: base.static.v1.StaticPlatformService.DeleteFiles:output_type -> base.static.v1.StaticPlatformServiceDeleteFilesResponse
-	139, // 139: base.static.v1.StaticPlatformService.FindUniqueFile:output_type -> base.static.v1.StaticPlatformServiceFindUniqueFileResponse
-	140, // 140: base.static.v1.StaticPlatformService.QueryFileRows:output_type -> base.static.v1.StaticPlatformServiceQueryFileRowsResponse
-	141, // 141: base.static.v1.StaticPlatformService.CountFiles:output_type -> base.static.v1.StaticPlatformServiceCountFilesResponse
-	142, // 142: base.static.v1.StaticPlatformService.ListFiles:output_type -> base.static.v1.StaticPlatformServiceListFilesResponse
-	143, // 143: base.static.v1.StaticPlatformService.RestoreFileCategory:output_type -> base.static.v1.StaticPlatformServiceRestoreFileCategoryResponse
-	144, // 144: base.static.v1.StaticPlatformService.CreateFileCategory:output_type -> base.static.v1.StaticPlatformServiceCreateFileCategoryResponse
-	145, // 145: base.static.v1.StaticPlatformService.UpdateFileCategory:output_type -> base.static.v1.StaticPlatformServiceUpdateFileCategoryResponse
-	146, // 146: base.static.v1.StaticPlatformService.GetFileCategory:output_type -> base.static.v1.StaticPlatformServiceGetFileCategoryResponse
-	147, // 147: base.static.v1.StaticPlatformService.BatchGetFileCategories:output_type -> base.static.v1.StaticPlatformServiceBatchGetFileCategoriesResponse
-	148, // 148: base.static.v1.StaticPlatformService.DeleteFileCategories:output_type -> base.static.v1.StaticPlatformServiceDeleteFileCategoriesResponse
-	149, // 149: base.static.v1.StaticPlatformService.FindUniqueFileCategory:output_type -> base.static.v1.StaticPlatformServiceFindUniqueFileCategoryResponse
-	150, // 150: base.static.v1.StaticPlatformService.QueryFileCategoryRows:output_type -> base.static.v1.StaticPlatformServiceQueryFileCategoryRowsResponse
-	151, // 151: base.static.v1.StaticPlatformService.CountFileCategories:output_type -> base.static.v1.StaticPlatformServiceCountFileCategoriesResponse
-	152, // 152: base.static.v1.StaticPlatformService.ListFileCategories:output_type -> base.static.v1.StaticPlatformServiceListFileCategoriesResponse
-	153, // 153: base.static.v1.StaticPlatformService.ListAllFileCategories:output_type -> base.static.v1.StaticPlatformServiceListAllFileCategoriesResponse
-	154, // 154: base.static.v1.StaticPlatformService.RestoreImage:output_type -> base.static.v1.StaticPlatformServiceRestoreImageResponse
-	155, // 155: base.static.v1.StaticPlatformService.CreateImage:output_type -> base.static.v1.StaticPlatformServiceCreateImageResponse
-	156, // 156: base.static.v1.StaticPlatformService.UpdateImage:output_type -> base.static.v1.StaticPlatformServiceUpdateImageResponse
-	157, // 157: base.static.v1.StaticPlatformService.GetImage:output_type -> base.static.v1.StaticPlatformServiceGetImageResponse
-	158, // 158: base.static.v1.StaticPlatformService.BatchGetImages:output_type -> base.static.v1.StaticPlatformServiceBatchGetImagesResponse
-	159, // 159: base.static.v1.StaticPlatformService.DeleteImages:output_type -> base.static.v1.StaticPlatformServiceDeleteImagesResponse
-	160, // 160: base.static.v1.StaticPlatformService.FindUniqueImage:output_type -> base.static.v1.StaticPlatformServiceFindUniqueImageResponse
-	161, // 161: base.static.v1.StaticPlatformService.QueryImageRows:output_type -> base.static.v1.StaticPlatformServiceQueryImageRowsResponse
-	162, // 162: base.static.v1.StaticPlatformService.CountImages:output_type -> base.static.v1.StaticPlatformServiceCountImagesResponse
-	163, // 163: base.static.v1.StaticPlatformService.ListImages:output_type -> base.static.v1.StaticPlatformServiceListImagesResponse
-	164, // 164: base.static.v1.StaticPlatformService.RestoreImageCategory:output_type -> base.static.v1.StaticPlatformServiceRestoreImageCategoryResponse
-	165, // 165: base.static.v1.StaticPlatformService.CreateImageCategory:output_type -> base.static.v1.StaticPlatformServiceCreateImageCategoryResponse
-	166, // 166: base.static.v1.StaticPlatformService.UpdateImageCategory:output_type -> base.static.v1.StaticPlatformServiceUpdateImageCategoryResponse
-	167, // 167: base.static.v1.StaticPlatformService.GetImageCategory:output_type -> base.static.v1.StaticPlatformServiceGetImageCategoryResponse
-	168, // 168: base.static.v1.StaticPlatformService.BatchGetImageCategories:output_type -> base.static.v1.StaticPlatformServiceBatchGetImageCategoriesResponse
-	169, // 169: base.static.v1.StaticPlatformService.DeleteImageCategories:output_type -> base.static.v1.StaticPlatformServiceDeleteImageCategoriesResponse
-	170, // 170: base.static.v1.StaticPlatformService.FindUniqueImageCategory:output_type -> base.static.v1.StaticPlatformServiceFindUniqueImageCategoryResponse
-	171, // 171: base.static.v1.StaticPlatformService.QueryImageCategoryRows:output_type -> base.static.v1.StaticPlatformServiceQueryImageCategoryRowsResponse
-	172, // 172: base.static.v1.StaticPlatformService.CountImageCategories:output_type -> base.static.v1.StaticPlatformServiceCountImageCategoriesResponse
-	173, // 173: base.static.v1.StaticPlatformService.ListImageCategories:output_type -> base.static.v1.StaticPlatformServiceListImageCategoriesResponse
-	174, // 174: base.static.v1.StaticPlatformService.ListAllImageCategories:output_type -> base.static.v1.StaticPlatformServiceListAllImageCategoriesResponse
-	175, // 175: base.static.v1.StaticPlatformService.GetSecret:output_type -> base.static.v1.StaticPlatformServiceGetSecretResponse
-	176, // 176: base.static.v1.StaticPlatformService.BatchGetSecrets:output_type -> base.static.v1.StaticPlatformServiceBatchGetSecretsResponse
-	177, // 177: base.static.v1.StaticPlatformService.DeleteSecrets:output_type -> base.static.v1.StaticPlatformServiceDeleteSecretsResponse
-	178, // 178: base.static.v1.StaticPlatformService.FindUniqueSecret:output_type -> base.static.v1.StaticPlatformServiceFindUniqueSecretResponse
-	179, // 179: base.static.v1.StaticPlatformService.QuerySecretRows:output_type -> base.static.v1.StaticPlatformServiceQuerySecretRowsResponse
-	180, // 180: base.static.v1.StaticPlatformService.CountSecrets:output_type -> base.static.v1.StaticPlatformServiceCountSecretsResponse
-	181, // 181: base.static.v1.StaticPlatformService.ListSecrets:output_type -> base.static.v1.StaticPlatformServiceListSecretsResponse
-	182, // 182: base.static.v1.StaticPlatformService.ListAllSecrets:output_type -> base.static.v1.StaticPlatformServiceListAllSecretsResponse
-	183, // 183: base.static.v1.StaticPlatformService.RestoreTag:output_type -> base.static.v1.StaticPlatformServiceRestoreTagResponse
-	184, // 184: base.static.v1.StaticPlatformService.CreateTag:output_type -> base.static.v1.StaticPlatformServiceCreateTagResponse
-	185, // 185: base.static.v1.StaticPlatformService.UpdateTag:output_type -> base.static.v1.StaticPlatformServiceUpdateTagResponse
-	186, // 186: base.static.v1.StaticPlatformService.GetTag:output_type -> base.static.v1.StaticPlatformServiceGetTagResponse
-	187, // 187: base.static.v1.StaticPlatformService.BatchGetTags:output_type -> base.static.v1.StaticPlatformServiceBatchGetTagsResponse
-	188, // 188: base.static.v1.StaticPlatformService.DeleteTags:output_type -> base.static.v1.StaticPlatformServiceDeleteTagsResponse
-	189, // 189: base.static.v1.StaticPlatformService.FindUniqueTag:output_type -> base.static.v1.StaticPlatformServiceFindUniqueTagResponse
-	190, // 190: base.static.v1.StaticPlatformService.QueryTagRows:output_type -> base.static.v1.StaticPlatformServiceQueryTagRowsResponse
-	191, // 191: base.static.v1.StaticPlatformService.CountTags:output_type -> base.static.v1.StaticPlatformServiceCountTagsResponse
-	192, // 192: base.static.v1.StaticPlatformService.ListTags:output_type -> base.static.v1.StaticPlatformServiceListTagsResponse
-	193, // 193: base.static.v1.StaticPlatformService.ListAllTags:output_type -> base.static.v1.StaticPlatformServiceListAllTagsResponse
-	194, // 194: base.static.v1.StaticPlatformService.GetUploadTask:output_type -> base.static.v1.StaticPlatformServiceGetUploadTaskResponse
-	195, // 195: base.static.v1.StaticPlatformService.BatchGetUploadTasks:output_type -> base.static.v1.StaticPlatformServiceBatchGetUploadTasksResponse
-	196, // 196: base.static.v1.StaticPlatformService.DeleteUploadTasks:output_type -> base.static.v1.StaticPlatformServiceDeleteUploadTasksResponse
-	197, // 197: base.static.v1.StaticPlatformService.FindUniqueUploadTask:output_type -> base.static.v1.StaticPlatformServiceFindUniqueUploadTaskResponse
-	198, // 198: base.static.v1.StaticPlatformService.QueryUploadTaskRows:output_type -> base.static.v1.StaticPlatformServiceQueryUploadTaskRowsResponse
-	199, // 199: base.static.v1.StaticPlatformService.CountUploadTasks:output_type -> base.static.v1.StaticPlatformServiceCountUploadTasksResponse
-	200, // 200: base.static.v1.StaticPlatformService.ListUploadTasks:output_type -> base.static.v1.StaticPlatformServiceListUploadTasksResponse
-	201, // 201: base.static.v1.StaticPlatformService.RestoreVideo:output_type -> base.static.v1.StaticPlatformServiceRestoreVideoResponse
-	202, // 202: base.static.v1.StaticPlatformService.CreateVideo:output_type -> base.static.v1.StaticPlatformServiceCreateVideoResponse
-	203, // 203: base.static.v1.StaticPlatformService.UpdateVideo:output_type -> base.static.v1.StaticPlatformServiceUpdateVideoResponse
-	204, // 204: base.static.v1.StaticPlatformService.GetVideo:output_type -> base.static.v1.StaticPlatformServiceGetVideoResponse
-	205, // 205: base.static.v1.StaticPlatformService.BatchGetVideos:output_type -> base.static.v1.StaticPlatformServiceBatchGetVideosResponse
-	206, // 206: base.static.v1.StaticPlatformService.DeleteVideos:output_type -> base.static.v1.StaticPlatformServiceDeleteVideosResponse
-	207, // 207: base.static.v1.StaticPlatformService.FindUniqueVideo:output_type -> base.static.v1.StaticPlatformServiceFindUniqueVideoResponse
-	208, // 208: base.static.v1.StaticPlatformService.QueryVideoRows:output_type -> base.static.v1.StaticPlatformServiceQueryVideoRowsResponse
-	209, // 209: base.static.v1.StaticPlatformService.CountVideos:output_type -> base.static.v1.StaticPlatformServiceCountVideosResponse
-	210, // 210: base.static.v1.StaticPlatformService.ListVideos:output_type -> base.static.v1.StaticPlatformServiceListVideosResponse
-	211, // 211: base.static.v1.StaticPlatformService.RestoreVideoCategory:output_type -> base.static.v1.StaticPlatformServiceRestoreVideoCategoryResponse
-	212, // 212: base.static.v1.StaticPlatformService.CreateVideoCategory:output_type -> base.static.v1.StaticPlatformServiceCreateVideoCategoryResponse
-	213, // 213: base.static.v1.StaticPlatformService.UpdateVideoCategory:output_type -> base.static.v1.StaticPlatformServiceUpdateVideoCategoryResponse
-	214, // 214: base.static.v1.StaticPlatformService.GetVideoCategory:output_type -> base.static.v1.StaticPlatformServiceGetVideoCategoryResponse
-	215, // 215: base.static.v1.StaticPlatformService.BatchGetVideoCategories:output_type -> base.static.v1.StaticPlatformServiceBatchGetVideoCategoriesResponse
-	216, // 216: base.static.v1.StaticPlatformService.DeleteVideoCategories:output_type -> base.static.v1.StaticPlatformServiceDeleteVideoCategoriesResponse
-	217, // 217: base.static.v1.StaticPlatformService.FindUniqueVideoCategory:output_type -> base.static.v1.StaticPlatformServiceFindUniqueVideoCategoryResponse
-	218, // 218: base.static.v1.StaticPlatformService.QueryVideoCategoryRows:output_type -> base.static.v1.StaticPlatformServiceQueryVideoCategoryRowsResponse
-	219, // 219: base.static.v1.StaticPlatformService.CountVideoCategories:output_type -> base.static.v1.StaticPlatformServiceCountVideoCategoriesResponse
-	220, // 220: base.static.v1.StaticPlatformService.ListVideoCategories:output_type -> base.static.v1.StaticPlatformServiceListVideoCategoriesResponse
-	221, // 221: base.static.v1.StaticPlatformService.ListAllVideoCategories:output_type -> base.static.v1.StaticPlatformServiceListAllVideoCategoriesResponse
-	111, // [111:222] is the sub-list for method output_type
-	0,   // [0:111] is the sub-list for method input_type
+	111, // 111: base.static.v1.StaticPlatformService.ListUploadTaskSummaries:input_type -> base.static.v1.StaticPlatformServiceListUploadTaskSummariesRequest
+	112, // 112: base.static.v1.StaticPlatformService.Health:output_type -> base.static.v1.StaticPlatformServiceHealthResponse
+	113, // 113: base.static.v1.StaticPlatformService.RestoreAudio:output_type -> base.static.v1.StaticPlatformServiceRestoreAudioResponse
+	114, // 114: base.static.v1.StaticPlatformService.CreateAudio:output_type -> base.static.v1.StaticPlatformServiceCreateAudioResponse
+	115, // 115: base.static.v1.StaticPlatformService.UpdateAudio:output_type -> base.static.v1.StaticPlatformServiceUpdateAudioResponse
+	116, // 116: base.static.v1.StaticPlatformService.GetAudio:output_type -> base.static.v1.StaticPlatformServiceGetAudioResponse
+	117, // 117: base.static.v1.StaticPlatformService.BatchGetAudios:output_type -> base.static.v1.StaticPlatformServiceBatchGetAudiosResponse
+	118, // 118: base.static.v1.StaticPlatformService.DeleteAudios:output_type -> base.static.v1.StaticPlatformServiceDeleteAudiosResponse
+	119, // 119: base.static.v1.StaticPlatformService.FindUniqueAudio:output_type -> base.static.v1.StaticPlatformServiceFindUniqueAudioResponse
+	120, // 120: base.static.v1.StaticPlatformService.QueryAudioRows:output_type -> base.static.v1.StaticPlatformServiceQueryAudioRowsResponse
+	121, // 121: base.static.v1.StaticPlatformService.CountAudios:output_type -> base.static.v1.StaticPlatformServiceCountAudiosResponse
+	122, // 122: base.static.v1.StaticPlatformService.ListAudios:output_type -> base.static.v1.StaticPlatformServiceListAudiosResponse
+	123, // 123: base.static.v1.StaticPlatformService.RestoreAudioCategory:output_type -> base.static.v1.StaticPlatformServiceRestoreAudioCategoryResponse
+	124, // 124: base.static.v1.StaticPlatformService.CreateAudioCategory:output_type -> base.static.v1.StaticPlatformServiceCreateAudioCategoryResponse
+	125, // 125: base.static.v1.StaticPlatformService.UpdateAudioCategory:output_type -> base.static.v1.StaticPlatformServiceUpdateAudioCategoryResponse
+	126, // 126: base.static.v1.StaticPlatformService.GetAudioCategory:output_type -> base.static.v1.StaticPlatformServiceGetAudioCategoryResponse
+	127, // 127: base.static.v1.StaticPlatformService.BatchGetAudioCategories:output_type -> base.static.v1.StaticPlatformServiceBatchGetAudioCategoriesResponse
+	128, // 128: base.static.v1.StaticPlatformService.DeleteAudioCategories:output_type -> base.static.v1.StaticPlatformServiceDeleteAudioCategoriesResponse
+	129, // 129: base.static.v1.StaticPlatformService.FindUniqueAudioCategory:output_type -> base.static.v1.StaticPlatformServiceFindUniqueAudioCategoryResponse
+	130, // 130: base.static.v1.StaticPlatformService.QueryAudioCategoryRows:output_type -> base.static.v1.StaticPlatformServiceQueryAudioCategoryRowsResponse
+	131, // 131: base.static.v1.StaticPlatformService.CountAudioCategories:output_type -> base.static.v1.StaticPlatformServiceCountAudioCategoriesResponse
+	132, // 132: base.static.v1.StaticPlatformService.ListAudioCategories:output_type -> base.static.v1.StaticPlatformServiceListAudioCategoriesResponse
+	133, // 133: base.static.v1.StaticPlatformService.ListAllAudioCategories:output_type -> base.static.v1.StaticPlatformServiceListAllAudioCategoriesResponse
+	134, // 134: base.static.v1.StaticPlatformService.RestoreFile:output_type -> base.static.v1.StaticPlatformServiceRestoreFileResponse
+	135, // 135: base.static.v1.StaticPlatformService.CreateFile:output_type -> base.static.v1.StaticPlatformServiceCreateFileResponse
+	136, // 136: base.static.v1.StaticPlatformService.UpdateFile:output_type -> base.static.v1.StaticPlatformServiceUpdateFileResponse
+	137, // 137: base.static.v1.StaticPlatformService.GetFile:output_type -> base.static.v1.StaticPlatformServiceGetFileResponse
+	138, // 138: base.static.v1.StaticPlatformService.BatchGetFiles:output_type -> base.static.v1.StaticPlatformServiceBatchGetFilesResponse
+	139, // 139: base.static.v1.StaticPlatformService.DeleteFiles:output_type -> base.static.v1.StaticPlatformServiceDeleteFilesResponse
+	140, // 140: base.static.v1.StaticPlatformService.FindUniqueFile:output_type -> base.static.v1.StaticPlatformServiceFindUniqueFileResponse
+	141, // 141: base.static.v1.StaticPlatformService.QueryFileRows:output_type -> base.static.v1.StaticPlatformServiceQueryFileRowsResponse
+	142, // 142: base.static.v1.StaticPlatformService.CountFiles:output_type -> base.static.v1.StaticPlatformServiceCountFilesResponse
+	143, // 143: base.static.v1.StaticPlatformService.ListFiles:output_type -> base.static.v1.StaticPlatformServiceListFilesResponse
+	144, // 144: base.static.v1.StaticPlatformService.RestoreFileCategory:output_type -> base.static.v1.StaticPlatformServiceRestoreFileCategoryResponse
+	145, // 145: base.static.v1.StaticPlatformService.CreateFileCategory:output_type -> base.static.v1.StaticPlatformServiceCreateFileCategoryResponse
+	146, // 146: base.static.v1.StaticPlatformService.UpdateFileCategory:output_type -> base.static.v1.StaticPlatformServiceUpdateFileCategoryResponse
+	147, // 147: base.static.v1.StaticPlatformService.GetFileCategory:output_type -> base.static.v1.StaticPlatformServiceGetFileCategoryResponse
+	148, // 148: base.static.v1.StaticPlatformService.BatchGetFileCategories:output_type -> base.static.v1.StaticPlatformServiceBatchGetFileCategoriesResponse
+	149, // 149: base.static.v1.StaticPlatformService.DeleteFileCategories:output_type -> base.static.v1.StaticPlatformServiceDeleteFileCategoriesResponse
+	150, // 150: base.static.v1.StaticPlatformService.FindUniqueFileCategory:output_type -> base.static.v1.StaticPlatformServiceFindUniqueFileCategoryResponse
+	151, // 151: base.static.v1.StaticPlatformService.QueryFileCategoryRows:output_type -> base.static.v1.StaticPlatformServiceQueryFileCategoryRowsResponse
+	152, // 152: base.static.v1.StaticPlatformService.CountFileCategories:output_type -> base.static.v1.StaticPlatformServiceCountFileCategoriesResponse
+	153, // 153: base.static.v1.StaticPlatformService.ListFileCategories:output_type -> base.static.v1.StaticPlatformServiceListFileCategoriesResponse
+	154, // 154: base.static.v1.StaticPlatformService.ListAllFileCategories:output_type -> base.static.v1.StaticPlatformServiceListAllFileCategoriesResponse
+	155, // 155: base.static.v1.StaticPlatformService.RestoreImage:output_type -> base.static.v1.StaticPlatformServiceRestoreImageResponse
+	156, // 156: base.static.v1.StaticPlatformService.CreateImage:output_type -> base.static.v1.StaticPlatformServiceCreateImageResponse
+	157, // 157: base.static.v1.StaticPlatformService.UpdateImage:output_type -> base.static.v1.StaticPlatformServiceUpdateImageResponse
+	158, // 158: base.static.v1.StaticPlatformService.GetImage:output_type -> base.static.v1.StaticPlatformServiceGetImageResponse
+	159, // 159: base.static.v1.StaticPlatformService.BatchGetImages:output_type -> base.static.v1.StaticPlatformServiceBatchGetImagesResponse
+	160, // 160: base.static.v1.StaticPlatformService.DeleteImages:output_type -> base.static.v1.StaticPlatformServiceDeleteImagesResponse
+	161, // 161: base.static.v1.StaticPlatformService.FindUniqueImage:output_type -> base.static.v1.StaticPlatformServiceFindUniqueImageResponse
+	162, // 162: base.static.v1.StaticPlatformService.QueryImageRows:output_type -> base.static.v1.StaticPlatformServiceQueryImageRowsResponse
+	163, // 163: base.static.v1.StaticPlatformService.CountImages:output_type -> base.static.v1.StaticPlatformServiceCountImagesResponse
+	164, // 164: base.static.v1.StaticPlatformService.ListImages:output_type -> base.static.v1.StaticPlatformServiceListImagesResponse
+	165, // 165: base.static.v1.StaticPlatformService.RestoreImageCategory:output_type -> base.static.v1.StaticPlatformServiceRestoreImageCategoryResponse
+	166, // 166: base.static.v1.StaticPlatformService.CreateImageCategory:output_type -> base.static.v1.StaticPlatformServiceCreateImageCategoryResponse
+	167, // 167: base.static.v1.StaticPlatformService.UpdateImageCategory:output_type -> base.static.v1.StaticPlatformServiceUpdateImageCategoryResponse
+	168, // 168: base.static.v1.StaticPlatformService.GetImageCategory:output_type -> base.static.v1.StaticPlatformServiceGetImageCategoryResponse
+	169, // 169: base.static.v1.StaticPlatformService.BatchGetImageCategories:output_type -> base.static.v1.StaticPlatformServiceBatchGetImageCategoriesResponse
+	170, // 170: base.static.v1.StaticPlatformService.DeleteImageCategories:output_type -> base.static.v1.StaticPlatformServiceDeleteImageCategoriesResponse
+	171, // 171: base.static.v1.StaticPlatformService.FindUniqueImageCategory:output_type -> base.static.v1.StaticPlatformServiceFindUniqueImageCategoryResponse
+	172, // 172: base.static.v1.StaticPlatformService.QueryImageCategoryRows:output_type -> base.static.v1.StaticPlatformServiceQueryImageCategoryRowsResponse
+	173, // 173: base.static.v1.StaticPlatformService.CountImageCategories:output_type -> base.static.v1.StaticPlatformServiceCountImageCategoriesResponse
+	174, // 174: base.static.v1.StaticPlatformService.ListImageCategories:output_type -> base.static.v1.StaticPlatformServiceListImageCategoriesResponse
+	175, // 175: base.static.v1.StaticPlatformService.ListAllImageCategories:output_type -> base.static.v1.StaticPlatformServiceListAllImageCategoriesResponse
+	176, // 176: base.static.v1.StaticPlatformService.GetSecret:output_type -> base.static.v1.StaticPlatformServiceGetSecretResponse
+	177, // 177: base.static.v1.StaticPlatformService.BatchGetSecrets:output_type -> base.static.v1.StaticPlatformServiceBatchGetSecretsResponse
+	178, // 178: base.static.v1.StaticPlatformService.DeleteSecrets:output_type -> base.static.v1.StaticPlatformServiceDeleteSecretsResponse
+	179, // 179: base.static.v1.StaticPlatformService.FindUniqueSecret:output_type -> base.static.v1.StaticPlatformServiceFindUniqueSecretResponse
+	180, // 180: base.static.v1.StaticPlatformService.QuerySecretRows:output_type -> base.static.v1.StaticPlatformServiceQuerySecretRowsResponse
+	181, // 181: base.static.v1.StaticPlatformService.CountSecrets:output_type -> base.static.v1.StaticPlatformServiceCountSecretsResponse
+	182, // 182: base.static.v1.StaticPlatformService.ListSecrets:output_type -> base.static.v1.StaticPlatformServiceListSecretsResponse
+	183, // 183: base.static.v1.StaticPlatformService.ListAllSecrets:output_type -> base.static.v1.StaticPlatformServiceListAllSecretsResponse
+	184, // 184: base.static.v1.StaticPlatformService.RestoreTag:output_type -> base.static.v1.StaticPlatformServiceRestoreTagResponse
+	185, // 185: base.static.v1.StaticPlatformService.CreateTag:output_type -> base.static.v1.StaticPlatformServiceCreateTagResponse
+	186, // 186: base.static.v1.StaticPlatformService.UpdateTag:output_type -> base.static.v1.StaticPlatformServiceUpdateTagResponse
+	187, // 187: base.static.v1.StaticPlatformService.GetTag:output_type -> base.static.v1.StaticPlatformServiceGetTagResponse
+	188, // 188: base.static.v1.StaticPlatformService.BatchGetTags:output_type -> base.static.v1.StaticPlatformServiceBatchGetTagsResponse
+	189, // 189: base.static.v1.StaticPlatformService.DeleteTags:output_type -> base.static.v1.StaticPlatformServiceDeleteTagsResponse
+	190, // 190: base.static.v1.StaticPlatformService.FindUniqueTag:output_type -> base.static.v1.StaticPlatformServiceFindUniqueTagResponse
+	191, // 191: base.static.v1.StaticPlatformService.QueryTagRows:output_type -> base.static.v1.StaticPlatformServiceQueryTagRowsResponse
+	192, // 192: base.static.v1.StaticPlatformService.CountTags:output_type -> base.static.v1.StaticPlatformServiceCountTagsResponse
+	193, // 193: base.static.v1.StaticPlatformService.ListTags:output_type -> base.static.v1.StaticPlatformServiceListTagsResponse
+	194, // 194: base.static.v1.StaticPlatformService.ListAllTags:output_type -> base.static.v1.StaticPlatformServiceListAllTagsResponse
+	195, // 195: base.static.v1.StaticPlatformService.GetUploadTask:output_type -> base.static.v1.StaticPlatformServiceGetUploadTaskResponse
+	196, // 196: base.static.v1.StaticPlatformService.BatchGetUploadTasks:output_type -> base.static.v1.StaticPlatformServiceBatchGetUploadTasksResponse
+	197, // 197: base.static.v1.StaticPlatformService.DeleteUploadTasks:output_type -> base.static.v1.StaticPlatformServiceDeleteUploadTasksResponse
+	198, // 198: base.static.v1.StaticPlatformService.FindUniqueUploadTask:output_type -> base.static.v1.StaticPlatformServiceFindUniqueUploadTaskResponse
+	199, // 199: base.static.v1.StaticPlatformService.QueryUploadTaskRows:output_type -> base.static.v1.StaticPlatformServiceQueryUploadTaskRowsResponse
+	200, // 200: base.static.v1.StaticPlatformService.CountUploadTasks:output_type -> base.static.v1.StaticPlatformServiceCountUploadTasksResponse
+	201, // 201: base.static.v1.StaticPlatformService.ListUploadTasks:output_type -> base.static.v1.StaticPlatformServiceListUploadTasksResponse
+	202, // 202: base.static.v1.StaticPlatformService.RestoreVideo:output_type -> base.static.v1.StaticPlatformServiceRestoreVideoResponse
+	203, // 203: base.static.v1.StaticPlatformService.CreateVideo:output_type -> base.static.v1.StaticPlatformServiceCreateVideoResponse
+	204, // 204: base.static.v1.StaticPlatformService.UpdateVideo:output_type -> base.static.v1.StaticPlatformServiceUpdateVideoResponse
+	205, // 205: base.static.v1.StaticPlatformService.GetVideo:output_type -> base.static.v1.StaticPlatformServiceGetVideoResponse
+	206, // 206: base.static.v1.StaticPlatformService.BatchGetVideos:output_type -> base.static.v1.StaticPlatformServiceBatchGetVideosResponse
+	207, // 207: base.static.v1.StaticPlatformService.DeleteVideos:output_type -> base.static.v1.StaticPlatformServiceDeleteVideosResponse
+	208, // 208: base.static.v1.StaticPlatformService.FindUniqueVideo:output_type -> base.static.v1.StaticPlatformServiceFindUniqueVideoResponse
+	209, // 209: base.static.v1.StaticPlatformService.QueryVideoRows:output_type -> base.static.v1.StaticPlatformServiceQueryVideoRowsResponse
+	210, // 210: base.static.v1.StaticPlatformService.CountVideos:output_type -> base.static.v1.StaticPlatformServiceCountVideosResponse
+	211, // 211: base.static.v1.StaticPlatformService.ListVideos:output_type -> base.static.v1.StaticPlatformServiceListVideosResponse
+	212, // 212: base.static.v1.StaticPlatformService.RestoreVideoCategory:output_type -> base.static.v1.StaticPlatformServiceRestoreVideoCategoryResponse
+	213, // 213: base.static.v1.StaticPlatformService.CreateVideoCategory:output_type -> base.static.v1.StaticPlatformServiceCreateVideoCategoryResponse
+	214, // 214: base.static.v1.StaticPlatformService.UpdateVideoCategory:output_type -> base.static.v1.StaticPlatformServiceUpdateVideoCategoryResponse
+	215, // 215: base.static.v1.StaticPlatformService.GetVideoCategory:output_type -> base.static.v1.StaticPlatformServiceGetVideoCategoryResponse
+	216, // 216: base.static.v1.StaticPlatformService.BatchGetVideoCategories:output_type -> base.static.v1.StaticPlatformServiceBatchGetVideoCategoriesResponse
+	217, // 217: base.static.v1.StaticPlatformService.DeleteVideoCategories:output_type -> base.static.v1.StaticPlatformServiceDeleteVideoCategoriesResponse
+	218, // 218: base.static.v1.StaticPlatformService.FindUniqueVideoCategory:output_type -> base.static.v1.StaticPlatformServiceFindUniqueVideoCategoryResponse
+	219, // 219: base.static.v1.StaticPlatformService.QueryVideoCategoryRows:output_type -> base.static.v1.StaticPlatformServiceQueryVideoCategoryRowsResponse
+	220, // 220: base.static.v1.StaticPlatformService.CountVideoCategories:output_type -> base.static.v1.StaticPlatformServiceCountVideoCategoriesResponse
+	221, // 221: base.static.v1.StaticPlatformService.ListVideoCategories:output_type -> base.static.v1.StaticPlatformServiceListVideoCategoriesResponse
+	222, // 222: base.static.v1.StaticPlatformService.ListAllVideoCategories:output_type -> base.static.v1.StaticPlatformServiceListAllVideoCategoriesResponse
+	223, // 223: base.static.v1.StaticPlatformService.ListUploadTaskSummaries:output_type -> base.static.v1.StaticPlatformServiceListUploadTaskSummariesResponse
+	112, // [112:224] is the sub-list for method output_type
+	0,   // [0:112] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name
@@ -611,6 +616,7 @@ func file_base_static_v1_service_platform_proto_init() {
 		return
 	}
 	file_base_static_v1_message_auto_proto_init()
+	file_base_static_v1_message_command_auto_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

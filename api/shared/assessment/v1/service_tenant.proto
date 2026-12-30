@@ -84,7 +84,30 @@ service AssessmentTenantService {
       body: "*"
     };
   }
-  // 获取本人试卷列表
+  // 获取本人测评定义列表
+  // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc ListMyQuestionDrafts(AssessmentTenantServiceListMyQuestionDraftsRequest) returns (AssessmentTenantServiceListMyQuestionDraftsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/me/questionDrafts:list"
+      body: "*"
+    };
+  }
+  // 获取本人测评定义详情
+  // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc GetMyQuestionDraft(AssessmentTenantServiceGetMyQuestionDraftRequest) returns (AssessmentTenantServiceGetMyQuestionDraftResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/me/questionDrafts/{id}"};
+  }
+  // 获取本人测评定义列表
   // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
   rpc ListMyPaperDrafts(AssessmentTenantServiceListMyPaperDraftsRequest) returns (AssessmentTenantServiceListMyPaperDraftsResponse) {
     option (apicommon.v1.access) = {
@@ -97,7 +120,7 @@ service AssessmentTenantService {
       body: "*"
     };
   }
-  // 获取本人试卷详情
+  // 获取本人测评定义详情
   // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
   rpc GetMyPaperDraft(AssessmentTenantServiceGetMyPaperDraftRequest) returns (AssessmentTenantServiceGetMyPaperDraftResponse) {
     option (apicommon.v1.access) = {
@@ -106,6 +129,52 @@ service AssessmentTenantService {
     };
     option idempotency_level = NO_SIDE_EFFECTS;
     option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/me/paperDrafts/{id}"};
+  }
+  // 获取本人测评定义列表
+  // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc ListMyRubricDrafts(AssessmentTenantServiceListMyRubricDraftsRequest) returns (AssessmentTenantServiceListMyRubricDraftsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/me/rubricDrafts:list"
+      body: "*"
+    };
+  }
+  // 获取本人测评定义详情
+  // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc GetMyRubricDraft(AssessmentTenantServiceGetMyRubricDraftRequest) returns (AssessmentTenantServiceGetMyRubricDraftResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/me/rubricDrafts/{id}"};
+  }
+  // 获取本人测评定义列表
+  // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc ListMyReportTemplateDrafts(AssessmentTenantServiceListMyReportTemplateDraftsRequest) returns (AssessmentTenantServiceListMyReportTemplateDraftsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/me/reportTemplateDrafts:list"
+      body: "*"
+    };
+  }
+  // 获取本人测评定义详情
+  // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc GetMyReportTemplateDraft(AssessmentTenantServiceGetMyReportTemplateDraftRequest) returns (AssessmentTenantServiceGetMyReportTemplateDraftResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/me/reportTemplateDrafts/{id}"};
   }
   // 提交试卷审批申请
   // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -141,29 +210,6 @@ service AssessmentTenantService {
       body: "*"
     };
   }
-  // 获取本人题目列表
-  // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-  rpc ListMyQuestionDrafts(AssessmentTenantServiceListMyQuestionDraftsRequest) returns (AssessmentTenantServiceListMyQuestionDraftsResponse) {
-    option (apicommon.v1.access) = {
-      auth: AUTH_MODE_LOGIN_ONLY
-      tenant_scope: TENANT_SCOPE_SESSION
-    };
-    option idempotency_level = NO_SIDE_EFFECTS;
-    option (google.api.http) = {
-      post: "/api/tenant/v1/shared/assessment/me/questionDrafts:list"
-      body: "*"
-    };
-  }
-  // 获取本人题目详情
-  // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-  rpc GetMyQuestionDraft(AssessmentTenantServiceGetMyQuestionDraftRequest) returns (AssessmentTenantServiceGetMyQuestionDraftResponse) {
-    option (apicommon.v1.access) = {
-      auth: AUTH_MODE_LOGIN_ONLY
-      tenant_scope: TENANT_SCOPE_SESSION
-    };
-    option idempotency_level = NO_SIDE_EFFECTS;
-    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/me/questionDrafts/{id}"};
-  }
   // 提交题目审批申请
   // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc SubmitQuestionPublication(AssessmentTenantServiceSubmitQuestionPublicationRequest) returns (AssessmentTenantServiceSubmitQuestionPublicationResponse) {
@@ -198,28 +244,39 @@ service AssessmentTenantService {
       body: "*"
     };
   }
-  // 获取本人评分量规列表
-  // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-  rpc ListMyRubricDrafts(AssessmentTenantServiceListMyRubricDraftsRequest) returns (AssessmentTenantServiceListMyRubricDraftsResponse) {
+  // 提交报告模板审批申请
+  // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc SubmitReportTemplatePublication(AssessmentTenantServiceSubmitReportTemplatePublicationRequest) returns (AssessmentTenantServiceSubmitReportTemplatePublicationResponse) {
     option (apicommon.v1.access) = {
-      auth: AUTH_MODE_LOGIN_ONLY
+      auth: AUTH_MODE_RBAC
       tenant_scope: TENANT_SCOPE_SESSION
     };
-    option idempotency_level = NO_SIDE_EFFECTS;
     option (google.api.http) = {
-      post: "/api/tenant/v1/shared/assessment/me/rubricDrafts:list"
+      post: "/api/tenant/v1/shared/assessment/reportTemplates:submit"
       body: "*"
     };
   }
-  // 获取本人评分量规详情
-  // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-  rpc GetMyRubricDraft(AssessmentTenantServiceGetMyRubricDraftRequest) returns (AssessmentTenantServiceGetMyRubricDraftResponse) {
+  // 查询报告模板审批申请
+  // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc GetReportTemplatePublication(AssessmentTenantServiceGetReportTemplatePublicationRequest) returns (AssessmentTenantServiceGetReportTemplatePublicationResponse) {
     option (apicommon.v1.access) = {
-      auth: AUTH_MODE_LOGIN_ONLY
+      auth: AUTH_MODE_RBAC
       tenant_scope: TENANT_SCOPE_SESSION
     };
     option idempotency_level = NO_SIDE_EFFECTS;
-    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/me/rubricDrafts/{id}"};
+    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/reportTemplatePublications/{application_id}"};
+  }
+  // 撤回报告模板审批申请
+  // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc WithdrawReportTemplatePublication(AssessmentTenantServiceWithdrawReportTemplatePublicationRequest) returns (AssessmentTenantServiceWithdrawReportTemplatePublicationResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/reportTemplates:withdraw"
+      body: "*"
+    };
   }
   // 提交量规审批申请
   // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -717,7 +774,7 @@ service AssessmentTenantService {
       auth: AUTH_MODE_RBAC
       tenant_scope: TENANT_SCOPE_SESSION
     };
-    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/participantSubmissions/{submission_id}"};
+    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/participantSubmissions/{attempt_id}"};
   }
   // 分页查询场次成绩。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -1103,5 +1160,292 @@ service AssessmentTenantService {
       tenant_scope: TENANT_SCOPE_SESSION
     };
     option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/assignments/{id}/gradingEffects"};
+  }
+  // 保存报告模板草稿。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc SaveReportTemplateDraft(AssessmentTenantServiceSaveReportTemplateDraftRequest) returns (AssessmentTenantServiceSaveReportTemplateDraftResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/reportTemplateDrafts:save"
+      body: "*"
+    };
+  }
+  // 丢弃本人报告模板草稿。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc DiscardReportTemplateDraft(AssessmentTenantServiceDiscardReportTemplateDraftRequest) returns (AssessmentTenantServiceDiscardReportTemplateDraftResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/reportTemplateDrafts:discard"
+      body: "*"
+    };
+  }
+  // 查询报告模板版本历史。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ListReportTemplateVersions(AssessmentTenantServiceListReportTemplateVersionsRequest) returns (AssessmentTenantServiceListReportTemplateVersionsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/reportTemplateVersions:list"
+      body: "*"
+    };
+  }
+  // 查看指定报告模板版本。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc GetReportTemplateVersion(AssessmentTenantServiceGetReportTemplateVersionRequest) returns (AssessmentTenantServiceGetReportTemplateVersionResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/reportTemplates/{resource_id}/versions/{version_id}"};
+  }
+  // 收窄报告模板授权或停用。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc RestrictReportTemplate(AssessmentTenantServiceRestrictReportTemplateRequest) returns (AssessmentTenantServiceRestrictReportTemplateResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/reportTemplates:restrict"
+      body: "*"
+    };
+  }
+  // 查询可管理的报告模板。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ListManagedReportTemplates(AssessmentTenantServiceListManagedReportTemplatesRequest) returns (AssessmentTenantServiceListManagedReportTemplatesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/managed/reportTemplates:list"
+      body: "*"
+    };
+  }
+  // 按批准的映射及计划合成并公布目标结果。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ComposeResult(AssessmentTenantServiceComposeResultRequest) returns (AssessmentTenantServiceComposeResultResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/results:compose"
+      body: "*"
+    };
+  }
+  // 撤回指定公布版并按实际有效结果重新择优。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc RevokeResult(AssessmentTenantServiceRevokeResultRequest) returns (AssessmentTenantServiceRevokeResultResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/results:revoke"
+      body: "*"
+    };
+  }
+  // 负责人读取批次内当前有效的公布版。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc GetResult(AssessmentTenantServiceGetResultRequest) returns (AssessmentTenantServiceGetResultResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/results/{result_id}"};
+  }
+  // 查询本人可办理的独立评分任务。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc ListMyEvaluationTasks(AssessmentTenantServiceListMyEvaluationTasksRequest) returns (AssessmentTenantServiceListMyEvaluationTasksResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/me/evaluations:list"
+      body: "*"
+    };
+  }
+  // 回读本人的评分表、草稿与交分。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc GetMyEvaluationTask(AssessmentTenantServiceGetMyEvaluationTaskRequest) returns (AssessmentTenantServiceGetMyEvaluationTaskResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/me/evaluations:detail"
+      body: "*"
+    };
+  }
+  // 保存本人评分草稿。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc SaveMyRating(AssessmentTenantServiceSaveMyRatingRequest) returns (AssessmentTenantServiceSaveMyRatingResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/me/evaluations:save"
+      body: "*"
+    };
+  }
+  // 正式交分并封存原件。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc SubmitMyRating(AssessmentTenantServiceSubmitMyRatingRequest) returns (AssessmentTenantServiceSubmitMyRatingResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/me/evaluations:submit"
+      body: "*"
+    };
+  }
+  // 在本批次内查询待复核的评价。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ListRatingReviews(AssessmentTenantServiceListRatingReviewsRequest) returns (AssessmentTenantServiceListRatingReviewsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/ratingReviews:list"
+      body: "*"
+    };
+  }
+  // 查看获准复核的评分原件。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc GetRatingReview(AssessmentTenantServiceGetRatingReviewRequest) returns (AssessmentTenantServiceGetRatingReviewResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/ratingReviews:detail"
+      body: "*"
+    };
+  }
+  // 独立复核或退回并开启新轮次。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ReviewRating(AssessmentTenantServiceReviewRatingRequest) returns (AssessmentTenantServiceReviewRatingResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/ratingReviews:decide"
+      body: "*"
+    };
+  }
+  // 按生效规则汇总已采纳的评价。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc CalculateEvaluation(AssessmentTenantServiceCalculateEvaluationRequest) returns (AssessmentTenantServiceCalculateEvaluationResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/evaluations:calculate"
+      body: "*"
+    };
+  }
+  // 按已公布结果签发报告并锁定输入。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc IssueReport(AssessmentTenantServiceIssueReportRequest) returns (AssessmentTenantServiceIssueReportResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/reports:issue"
+      body: "*"
+    };
+  }
+  // 为指定读者授权或撤回报告。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc SetReportDisclosure(AssessmentTenantServiceSetReportDisclosureRequest) returns (AssessmentTenantServiceSetReportDisclosureResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/reportDisclosures:set"
+      body: "*"
+    };
+  }
+  // 为本人已公布的作答生成私有报告。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc IssueMyReport(AssessmentTenantServiceIssueMyReportRequest) returns (AssessmentTenantServiceIssueMyReportResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/me/reports:issue"
+      body: "*"
+    };
+  }
+  // 列出当前仍有权读取的签发版。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc ListMyReports(AssessmentTenantServiceListMyReportsRequest) returns (AssessmentTenantServiceListMyReportsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/me/reports:list"
+      body: "*"
+    };
+  }
+  // 重新核验报告依赖并审计本人读取。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc GetMyReport(AssessmentTenantServiceGetMyReportRequest) returns (AssessmentTenantServiceGetMyReportResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/me/reports/{edition_id}"};
+  }
+  // 按授权生成短期报告文件或压缩包。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc ExportMyReports(AssessmentTenantServiceExportMyReportsRequest) returns (AssessmentTenantServiceExportMyReportsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/assessment/me/reports:export"
+      body: "*"
+    };
+  }
+  // 下载前逐份复核授权、有效期和输入版本。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc DownloadMyReport(AssessmentTenantServiceDownloadMyReportRequest) returns (AssessmentTenantServiceDownloadMyReportResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {get: "/api/tenant/v1/shared/assessment/me/reportArtifacts/{artifact_id}"};
   }
 }

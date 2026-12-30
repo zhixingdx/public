@@ -13,6 +13,7 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -362,6 +363,466 @@ func (x *StatPlatformServiceClearStatQueryCacheResponse) GetValue() bool {
 	return false
 }
 
+type StatPlatformServiceGetQueryTemplateSummaryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryRequest) Reset() {
+	*x = StatPlatformServiceGetQueryTemplateSummaryRequest{}
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatPlatformServiceGetQueryTemplateSummaryRequest) ProtoMessage() {}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatPlatformServiceGetQueryTemplateSummaryRequest.ProtoReflect.Descriptor instead.
+func (*StatPlatformServiceGetQueryTemplateSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type StatPlatformServiceGetQueryTemplateSummaryResponse struct {
+	state              protoimpl.MessageState       `protogen:"open.v1"`
+	Id                 string                       `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Code               string                       `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	Switch             bool                         `protobuf:"varint,3,opt,name=switch,proto3" json:"switch,omitempty"`
+	VisibilityScope    *string                      `protobuf:"bytes,4,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
+	DraftVersionId     *string                      `protobuf:"bytes,5,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
+	PublishedVersionId *string                      `protobuf:"bytes,6,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	DraftVersion       *QueryTemplateVersionSummary `protobuf:"bytes,7,opt,name=draft_version,json=draftVersion,proto3" json:"draft_version,omitempty"`
+	PublishedVersion   *QueryTemplateVersionSummary `protobuf:"bytes,8,opt,name=published_version,json=publishedVersion,proto3" json:"published_version,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryResponse) Reset() {
+	*x = StatPlatformServiceGetQueryTemplateSummaryResponse{}
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatPlatformServiceGetQueryTemplateSummaryResponse) ProtoMessage() {}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatPlatformServiceGetQueryTemplateSummaryResponse.ProtoReflect.Descriptor instead.
+func (*StatPlatformServiceGetQueryTemplateSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryResponse) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryResponse) GetSwitch() bool {
+	if x != nil {
+		return x.Switch
+	}
+	return false
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryResponse) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryResponse) GetDraftVersionId() string {
+	if x != nil && x.DraftVersionId != nil {
+		return *x.DraftVersionId
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryResponse) GetPublishedVersionId() string {
+	if x != nil && x.PublishedVersionId != nil {
+		return *x.PublishedVersionId
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryResponse) GetDraftVersion() *QueryTemplateVersionSummary {
+	if x != nil {
+		return x.DraftVersion
+	}
+	return nil
+}
+
+func (x *StatPlatformServiceGetQueryTemplateSummaryResponse) GetPublishedVersion() *QueryTemplateVersionSummary {
+	if x != nil {
+		return x.PublishedVersion
+	}
+	return nil
+}
+
+type StatPlatformServiceGetQueryTemplateVersionSummaryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryRequest) Reset() {
+	*x = StatPlatformServiceGetQueryTemplateVersionSummaryRequest{}
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatPlatformServiceGetQueryTemplateVersionSummaryRequest) ProtoMessage() {}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatPlatformServiceGetQueryTemplateVersionSummaryRequest.ProtoReflect.Descriptor instead.
+func (*StatPlatformServiceGetQueryTemplateVersionSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type StatPlatformServiceGetQueryTemplateVersionSummaryResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	QueryTemplateId string                 `protobuf:"bytes,2,opt,name=query_template_id,json=queryTemplateId,proto3" json:"query_template_id,omitempty"`
+	Title           string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	DataSource      string                 `protobuf:"bytes,4,opt,name=data_source,json=dataSource,proto3" json:"data_source,omitempty"`
+	ResultMode      string                 `protobuf:"bytes,5,opt,name=result_mode,json=resultMode,proto3" json:"result_mode,omitempty"`
+	DataScope       string                 `protobuf:"bytes,6,opt,name=data_scope,json=dataScope,proto3" json:"data_scope,omitempty"`
+	Revision        int64                  `protobuf:"varint,7,opt,name=revision,proto3" json:"revision,omitempty"`
+	Status          string                 `protobuf:"bytes,8,opt,name=status,proto3" json:"status,omitempty"`
+	ContentHash     string                 `protobuf:"bytes,9,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
+	PublishedTime   *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) Reset() {
+	*x = StatPlatformServiceGetQueryTemplateVersionSummaryResponse{}
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatPlatformServiceGetQueryTemplateVersionSummaryResponse) ProtoMessage() {}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatPlatformServiceGetQueryTemplateVersionSummaryResponse.ProtoReflect.Descriptor instead.
+func (*StatPlatformServiceGetQueryTemplateVersionSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) GetQueryTemplateId() string {
+	if x != nil {
+		return x.QueryTemplateId
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) GetDataSource() string {
+	if x != nil {
+		return x.DataSource
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) GetResultMode() string {
+	if x != nil {
+		return x.ResultMode
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) GetDataScope() string {
+	if x != nil {
+		return x.DataScope
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceGetQueryTemplateVersionSummaryResponse) GetPublishedTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PublishedTime
+	}
+	return nil
+}
+
+type StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 目标历史版本 ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 操作开始时观察到的生效版本，防止并发覆盖。
+	ExpectedPublishedVersionId string `protobuf:"bytes,2,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest) Reset() {
+	*x = StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest{}
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest) ProtoMessage() {}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest.ProtoReflect.Descriptor instead.
+func (*StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest) GetExpectedPublishedVersionId() string {
+	if x != nil {
+		return x.ExpectedPublishedVersionId
+	}
+	return ""
+}
+
+type StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse struct {
+	state              protoimpl.MessageState       `protogen:"open.v1"`
+	Id                 string                       `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Code               string                       `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	Switch             bool                         `protobuf:"varint,3,opt,name=switch,proto3" json:"switch,omitempty"`
+	VisibilityScope    *string                      `protobuf:"bytes,4,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
+	DraftVersionId     *string                      `protobuf:"bytes,5,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
+	PublishedVersionId *string                      `protobuf:"bytes,6,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	DraftVersion       *QueryTemplateVersionSummary `protobuf:"bytes,7,opt,name=draft_version,json=draftVersion,proto3" json:"draft_version,omitempty"`
+	PublishedVersion   *QueryTemplateVersionSummary `protobuf:"bytes,8,opt,name=published_version,json=publishedVersion,proto3" json:"published_version,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) Reset() {
+	*x = StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse{}
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) ProtoMessage() {}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse.ProtoReflect.Descriptor instead.
+func (*StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) GetSwitch() bool {
+	if x != nil {
+		return x.Switch
+	}
+	return false
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) GetDraftVersionId() string {
+	if x != nil && x.DraftVersionId != nil {
+		return *x.DraftVersionId
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) GetPublishedVersionId() string {
+	if x != nil && x.PublishedVersionId != nil {
+		return *x.PublishedVersionId
+	}
+	return ""
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) GetDraftVersion() *QueryTemplateVersionSummary {
+	if x != nil {
+		return x.DraftVersion
+	}
+	return nil
+}
+
+func (x *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) GetPublishedVersion() *QueryTemplateVersionSummary {
+	if x != nil {
+		return x.PublishedVersion
+	}
+	return nil
+}
+
 type StatTenantServiceExecuteStatQueryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 模板的稳定编码。
@@ -374,7 +835,7 @@ type StatTenantServiceExecuteStatQueryRequest struct {
 
 func (x *StatTenantServiceExecuteStatQueryRequest) Reset() {
 	*x = StatTenantServiceExecuteStatQueryRequest{}
-	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -386,7 +847,7 @@ func (x *StatTenantServiceExecuteStatQueryRequest) String() string {
 func (*StatTenantServiceExecuteStatQueryRequest) ProtoMessage() {}
 
 func (x *StatTenantServiceExecuteStatQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -399,7 +860,7 @@ func (x *StatTenantServiceExecuteStatQueryRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use StatTenantServiceExecuteStatQueryRequest.ProtoReflect.Descriptor instead.
 func (*StatTenantServiceExecuteStatQueryRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
+	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *StatTenantServiceExecuteStatQueryRequest) GetCode() string {
@@ -432,7 +893,7 @@ type StatTenantServiceExecuteStatQueryResponse struct {
 
 func (x *StatTenantServiceExecuteStatQueryResponse) Reset() {
 	*x = StatTenantServiceExecuteStatQueryResponse{}
-	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -444,7 +905,7 @@ func (x *StatTenantServiceExecuteStatQueryResponse) String() string {
 func (*StatTenantServiceExecuteStatQueryResponse) ProtoMessage() {}
 
 func (x *StatTenantServiceExecuteStatQueryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -457,7 +918,7 @@ func (x *StatTenantServiceExecuteStatQueryResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use StatTenantServiceExecuteStatQueryResponse.ProtoReflect.Descriptor instead.
 func (*StatTenantServiceExecuteStatQueryResponse) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
+	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *StatTenantServiceExecuteStatQueryResponse) GetData() *structpb.Struct {
@@ -500,7 +961,7 @@ type StatTenantServiceExecutePublicStatQueryRequest struct {
 
 func (x *StatTenantServiceExecutePublicStatQueryRequest) Reset() {
 	*x = StatTenantServiceExecutePublicStatQueryRequest{}
-	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -512,7 +973,7 @@ func (x *StatTenantServiceExecutePublicStatQueryRequest) String() string {
 func (*StatTenantServiceExecutePublicStatQueryRequest) ProtoMessage() {}
 
 func (x *StatTenantServiceExecutePublicStatQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -525,7 +986,7 @@ func (x *StatTenantServiceExecutePublicStatQueryRequest) ProtoReflect() protoref
 
 // Deprecated: Use StatTenantServiceExecutePublicStatQueryRequest.ProtoReflect.Descriptor instead.
 func (*StatTenantServiceExecutePublicStatQueryRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
+	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *StatTenantServiceExecutePublicStatQueryRequest) GetCode() string {
@@ -558,7 +1019,7 @@ type StatTenantServiceExecutePublicStatQueryResponse struct {
 
 func (x *StatTenantServiceExecutePublicStatQueryResponse) Reset() {
 	*x = StatTenantServiceExecutePublicStatQueryResponse{}
-	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -570,7 +1031,7 @@ func (x *StatTenantServiceExecutePublicStatQueryResponse) String() string {
 func (*StatTenantServiceExecutePublicStatQueryResponse) ProtoMessage() {}
 
 func (x *StatTenantServiceExecutePublicStatQueryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_base_stat_v1_message_command_auto_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -583,7 +1044,7 @@ func (x *StatTenantServiceExecutePublicStatQueryResponse) ProtoReflect() protore
 
 // Deprecated: Use StatTenantServiceExecutePublicStatQueryResponse.ProtoReflect.Descriptor instead.
 func (*StatTenantServiceExecutePublicStatQueryResponse) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
+	return file_base_stat_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *StatTenantServiceExecutePublicStatQueryResponse) GetData() *structpb.Struct {
@@ -618,7 +1079,7 @@ var File_base_stat_v1_message_command_auto_proto protoreflect.FileDescriptor
 
 const file_base_stat_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
-	"'base/stat/v1/message_command_auto.proto\x12\fbase.stat.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xe6\x02\n" +
+	"'base/stat/v1/message_command_auto.proto\x12\fbase.stat.v1\x1a\"base/stat/v1/message_summary.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe6\x02\n" +
 	"(StatPlatformServiceSyncProjectionRequest\x12F\n" +
 	"\aservice\x18\x01 \x01(\tB,\xbaH)r' \x01(?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\aservice\x12D\n" +
 	"\x06action\x18\x02 \x01(\tB,\xbaH)r' \x01(?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\x06action\x12(\n" +
@@ -643,7 +1104,53 @@ const file_base_stat_v1_message_command_auto_proto_rawDesc = "" +
 	"-StatPlatformServiceClearStatQueryCacheRequest\x12\x1b\n" +
 	"\x04code\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\x04code\"F\n" +
 	".StatPlatformServiceClearStatQueryCacheResponse\x12\x14\n" +
-	"\x05value\x18\x01 \x01(\bR\x05value\"\x94\x01\n" +
+	"\x05value\x18\x01 \x01(\bR\x05value\"L\n" +
+	"1StatPlatformServiceGetQueryTemplateSummaryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\xf1\x03\n" +
+	"2StatPlatformServiceGetQueryTemplateSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\tR\x04code\x12\x16\n" +
+	"\x06switch\x18\x03 \x01(\bR\x06switch\x12.\n" +
+	"\x10visibility_scope\x18\x04 \x01(\tH\x00R\x0fvisibilityScope\x88\x01\x01\x12-\n" +
+	"\x10draft_version_id\x18\x05 \x01(\tH\x01R\x0edraftVersionId\x88\x01\x01\x125\n" +
+	"\x14published_version_id\x18\x06 \x01(\tH\x02R\x12publishedVersionId\x88\x01\x01\x12N\n" +
+	"\rdraft_version\x18\a \x01(\v2).base.stat.v1.QueryTemplateVersionSummaryR\fdraftVersion\x12V\n" +
+	"\x11published_version\x18\b \x01(\v2).base.stat.v1.QueryTemplateVersionSummaryR\x10publishedVersionB\x13\n" +
+	"\x11_visibility_scopeB\x13\n" +
+	"\x11_draft_version_idB\x17\n" +
+	"\x15_published_version_id\"S\n" +
+	"8StatPlatformServiceGetQueryTemplateVersionSummaryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x88\x03\n" +
+	"9StatPlatformServiceGetQueryTemplateVersionSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12*\n" +
+	"\x11query_template_id\x18\x02 \x01(\tR\x0fqueryTemplateId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x1f\n" +
+	"\vdata_source\x18\x04 \x01(\tR\n" +
+	"dataSource\x12\x1f\n" +
+	"\vresult_mode\x18\x05 \x01(\tR\n" +
+	"resultMode\x12\x1d\n" +
+	"\n" +
+	"data_scope\x18\x06 \x01(\tR\tdataScope\x12\x1a\n" +
+	"\brevision\x18\a \x01(\x03R\brevision\x12\x16\n" +
+	"\x06status\x18\b \x01(\tR\x06status\x12!\n" +
+	"\fcontent_hash\x18\t \x01(\tR\vcontentHash\x12A\n" +
+	"\x0epublished_time\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\"\xa8\x01\n" +
+	"AStatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12J\n" +
+	"\x1dexpected_published_version_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionId\"\x81\x04\n" +
+	"BStatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\tR\x04code\x12\x16\n" +
+	"\x06switch\x18\x03 \x01(\bR\x06switch\x12.\n" +
+	"\x10visibility_scope\x18\x04 \x01(\tH\x00R\x0fvisibilityScope\x88\x01\x01\x12-\n" +
+	"\x10draft_version_id\x18\x05 \x01(\tH\x01R\x0edraftVersionId\x88\x01\x01\x125\n" +
+	"\x14published_version_id\x18\x06 \x01(\tH\x02R\x12publishedVersionId\x88\x01\x01\x12N\n" +
+	"\rdraft_version\x18\a \x01(\v2).base.stat.v1.QueryTemplateVersionSummaryR\fdraftVersion\x12V\n" +
+	"\x11published_version\x18\b \x01(\v2).base.stat.v1.QueryTemplateVersionSummaryR\x10publishedVersionB\x13\n" +
+	"\x11_visibility_scopeB\x13\n" +
+	"\x11_draft_version_idB\x17\n" +
+	"\x15_published_version_id\"\x94\x01\n" +
 	"(StatTenantServiceExecuteStatQueryRequest\x127\n" +
 	"\x04code\x18\x01 \x01(\tB#\xbaH r\x1e\x10\x01\x18?2\x18^[a-z][a-z0-9._-]{0,62}$R\x04code\x12/\n" +
 	"\x06params\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x06params\"\xac\x01\n" +
@@ -677,30 +1184,43 @@ func file_base_stat_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_base_stat_v1_message_command_auto_proto_rawDescData
 }
 
-var file_base_stat_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_base_stat_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_base_stat_v1_message_command_auto_proto_goTypes = []any{
-	(*StatPlatformServiceSyncProjectionRequest)(nil),              // 0: base.stat.v1.StatPlatformServiceSyncProjectionRequest
-	(*StatPlatformServiceSyncProjectionResponse)(nil),             // 1: base.stat.v1.StatPlatformServiceSyncProjectionResponse
-	(*StatPlatformServiceSetQueryTemplateVisibilityRequest)(nil),  // 2: base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityRequest
-	(*StatPlatformServiceSetQueryTemplateVisibilityResponse)(nil), // 3: base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityResponse
-	(*StatPlatformServiceClearStatQueryCacheRequest)(nil),         // 4: base.stat.v1.StatPlatformServiceClearStatQueryCacheRequest
-	(*StatPlatformServiceClearStatQueryCacheResponse)(nil),        // 5: base.stat.v1.StatPlatformServiceClearStatQueryCacheResponse
-	(*StatTenantServiceExecuteStatQueryRequest)(nil),              // 6: base.stat.v1.StatTenantServiceExecuteStatQueryRequest
-	(*StatTenantServiceExecuteStatQueryResponse)(nil),             // 7: base.stat.v1.StatTenantServiceExecuteStatQueryResponse
-	(*StatTenantServiceExecutePublicStatQueryRequest)(nil),        // 8: base.stat.v1.StatTenantServiceExecutePublicStatQueryRequest
-	(*StatTenantServiceExecutePublicStatQueryResponse)(nil),       // 9: base.stat.v1.StatTenantServiceExecutePublicStatQueryResponse
-	(*structpb.Struct)(nil),                                       // 10: google.protobuf.Struct
+	(*StatPlatformServiceSyncProjectionRequest)(nil),                           // 0: base.stat.v1.StatPlatformServiceSyncProjectionRequest
+	(*StatPlatformServiceSyncProjectionResponse)(nil),                          // 1: base.stat.v1.StatPlatformServiceSyncProjectionResponse
+	(*StatPlatformServiceSetQueryTemplateVisibilityRequest)(nil),               // 2: base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityRequest
+	(*StatPlatformServiceSetQueryTemplateVisibilityResponse)(nil),              // 3: base.stat.v1.StatPlatformServiceSetQueryTemplateVisibilityResponse
+	(*StatPlatformServiceClearStatQueryCacheRequest)(nil),                      // 4: base.stat.v1.StatPlatformServiceClearStatQueryCacheRequest
+	(*StatPlatformServiceClearStatQueryCacheResponse)(nil),                     // 5: base.stat.v1.StatPlatformServiceClearStatQueryCacheResponse
+	(*StatPlatformServiceGetQueryTemplateSummaryRequest)(nil),                  // 6: base.stat.v1.StatPlatformServiceGetQueryTemplateSummaryRequest
+	(*StatPlatformServiceGetQueryTemplateSummaryResponse)(nil),                 // 7: base.stat.v1.StatPlatformServiceGetQueryTemplateSummaryResponse
+	(*StatPlatformServiceGetQueryTemplateVersionSummaryRequest)(nil),           // 8: base.stat.v1.StatPlatformServiceGetQueryTemplateVersionSummaryRequest
+	(*StatPlatformServiceGetQueryTemplateVersionSummaryResponse)(nil),          // 9: base.stat.v1.StatPlatformServiceGetQueryTemplateVersionSummaryResponse
+	(*StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest)(nil),  // 10: base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest
+	(*StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse)(nil), // 11: base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse
+	(*StatTenantServiceExecuteStatQueryRequest)(nil),                           // 12: base.stat.v1.StatTenantServiceExecuteStatQueryRequest
+	(*StatTenantServiceExecuteStatQueryResponse)(nil),                          // 13: base.stat.v1.StatTenantServiceExecuteStatQueryResponse
+	(*StatTenantServiceExecutePublicStatQueryRequest)(nil),                     // 14: base.stat.v1.StatTenantServiceExecutePublicStatQueryRequest
+	(*StatTenantServiceExecutePublicStatQueryResponse)(nil),                    // 15: base.stat.v1.StatTenantServiceExecutePublicStatQueryResponse
+	(*QueryTemplateVersionSummary)(nil),                                        // 16: base.stat.v1.QueryTemplateVersionSummary
+	(*timestamppb.Timestamp)(nil),                                              // 17: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                                                    // 18: google.protobuf.Struct
 }
 var file_base_stat_v1_message_command_auto_proto_depIdxs = []int32{
-	10, // 0: base.stat.v1.StatTenantServiceExecuteStatQueryRequest.params:type_name -> google.protobuf.Struct
-	10, // 1: base.stat.v1.StatTenantServiceExecuteStatQueryResponse.data:type_name -> google.protobuf.Struct
-	10, // 2: base.stat.v1.StatTenantServiceExecutePublicStatQueryRequest.params:type_name -> google.protobuf.Struct
-	10, // 3: base.stat.v1.StatTenantServiceExecutePublicStatQueryResponse.data:type_name -> google.protobuf.Struct
-	4,  // [4:4] is the sub-list for method output_type
-	4,  // [4:4] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	16, // 0: base.stat.v1.StatPlatformServiceGetQueryTemplateSummaryResponse.draft_version:type_name -> base.stat.v1.QueryTemplateVersionSummary
+	16, // 1: base.stat.v1.StatPlatformServiceGetQueryTemplateSummaryResponse.published_version:type_name -> base.stat.v1.QueryTemplateVersionSummary
+	17, // 2: base.stat.v1.StatPlatformServiceGetQueryTemplateVersionSummaryResponse.published_time:type_name -> google.protobuf.Timestamp
+	16, // 3: base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse.draft_version:type_name -> base.stat.v1.QueryTemplateVersionSummary
+	16, // 4: base.stat.v1.StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse.published_version:type_name -> base.stat.v1.QueryTemplateVersionSummary
+	18, // 5: base.stat.v1.StatTenantServiceExecuteStatQueryRequest.params:type_name -> google.protobuf.Struct
+	18, // 6: base.stat.v1.StatTenantServiceExecuteStatQueryResponse.data:type_name -> google.protobuf.Struct
+	18, // 7: base.stat.v1.StatTenantServiceExecutePublicStatQueryRequest.params:type_name -> google.protobuf.Struct
+	18, // 8: base.stat.v1.StatTenantServiceExecutePublicStatQueryResponse.data:type_name -> google.protobuf.Struct
+	9,  // [9:9] is the sub-list for method output_type
+	9,  // [9:9] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_base_stat_v1_message_command_auto_proto_init() }
@@ -708,13 +1228,16 @@ func file_base_stat_v1_message_command_auto_proto_init() {
 	if File_base_stat_v1_message_command_auto_proto != nil {
 		return
 	}
+	file_base_stat_v1_message_summary_proto_init()
+	file_base_stat_v1_message_command_auto_proto_msgTypes[7].OneofWrappers = []any{}
+	file_base_stat_v1_message_command_auto_proto_msgTypes[11].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_stat_v1_message_command_auto_proto_rawDesc), len(file_base_stat_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

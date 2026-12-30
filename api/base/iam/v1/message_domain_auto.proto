@@ -878,6 +878,41 @@ message ListGroupRelRequest {
 message GroupRelPortalSwitchRequest {
   optional bool switch = 1;
 }
+message LoginSettingDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 租户 ID
+  string tenant_id = 205;
+  // 边
+}
+message LoginSettingMultiReply {
+  repeated LoginSettingDetailReply data = 1;
+}
+message LoginSettingListReply {
+  // 数据
+  repeated LoginSettingDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OneLoginSettingRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiLoginSettingRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
 message OperationDetailReply {
   // ID
   string id = 1;
@@ -1919,6 +1954,66 @@ message AllPoliciesRequest {
 message TreePoliciesRequest {
   // 父级策略ID
   string parent_id = 6;
+}
+message PolicyChangeDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 边
+}
+message PolicyChangeMultiReply {
+  repeated PolicyChangeDetailReply data = 1;
+}
+message PolicyChangeListReply {
+  // 数据
+  repeated PolicyChangeDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OnePolicyChangeRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiPolicyChangeRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+message PolicyRevisionDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message PolicyRevisionMultiReply {
+  repeated PolicyRevisionDetailReply data = 1;
+}
+message PolicyRevisionListReply {
+  // 数据
+  repeated PolicyRevisionDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OnePolicyRevisionRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiPolicyRevisionRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 message PreferenceDetailReply {
   // ID
@@ -4843,6 +4938,32 @@ message GroupRelPortalListReply {
   int64 count = 4;
   int32 total_pages = 5;
 }
+message OneLoginSettingPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiLoginSettingPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+message LoginSettingPortalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message LoginSettingPortalMultiReply {
+  repeated LoginSettingPortalDetailReply data = 1;
+}
+message LoginSettingPortalListReply {
+  repeated LoginSettingPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
+}
 message AddOperationPortalRequest {
   // [必填] 操作项
   string name = 2 [
@@ -5360,6 +5481,10 @@ message PoliciesPortalTreeReply {
   // 数据
   repeated PoliciesPortalTreeItem data = 1;
 }
+// 查询字段相同 使用 PolicyChangeQueryRequest
+// 查询字段相同 使用 ListPolicyChangeRequest
+// 查询字段相同 使用 PolicyRevisionQueryRequest
+// 查询字段相同 使用 ListPolicyRevisionRequest
 message OnePreferencePortalRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];

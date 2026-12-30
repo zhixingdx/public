@@ -22,7 +22,8 @@ func NewTelemetry(conf *config.Config) (log.Logger, func(), error) {
 	if conf.GetServer() == nil {
 		return nil, nil, errors.New("初始化遥测需要 server 配置")
 	}
-	l, stopLog, err := logger.Open(conf)
+	res := otlp.NewResource(conf.Server)
+	l, stopLog, err := logger.Open(conf, res)
 	if err != nil {
 		return nil, nil, fmt.Errorf("初始化日志: %w", err)
 	}
@@ -39,7 +40,7 @@ func NewTelemetry(conf *config.Config) (log.Logger, func(), error) {
 	})
 	var tp *sdktrace.TracerProvider
 	if conf.Trace != nil {
-		tp, err = trace.NewTracerProvider(conf.Trace)
+		tp, err = trace.NewTracerProvider(conf.Trace, res)
 		if err != nil {
 			closeAll()
 			return nil, nil, fmt.Errorf("初始化追踪: %w", err)
@@ -47,7 +48,7 @@ func NewTelemetry(conf *config.Config) (log.Logger, func(), error) {
 		stops = append(stops, tp.Shutdown)
 	}
 	if conf.Metrics != nil {
-		stopMeter, err := metrics.Open(conf.Metrics)
+		stopMeter, err := metrics.Open(conf.Metrics, res)
 		if err != nil {
 			closeAll()
 			return nil, nil, fmt.Errorf("初始化指标: %w", err)
@@ -60,7 +61,7 @@ func NewTelemetry(conf *config.Config) (log.Logger, func(), error) {
 	return l, closeAll, nil
 }
 
-// 信号共用同一总预算。有些 SDK 会先等待已有导出结束，再检查 context。
+// shutdownSignals 让信号共用同一总预算。有些 SDK 会先等待已有导出结束，再检查 context。
 func shutdownSignals(ctx context.Context, stops []func(context.Context) error) error {
 	results := make(chan error, len(stops))
 	for _, stop := range stops {

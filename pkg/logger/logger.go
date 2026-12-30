@@ -3,14 +3,16 @@ package logger
 
 import (
 	"context"
-	"go.opentelemetry.io/otel/trace"
 	"io"
 	"os"
 	"regexp"
 	"strings"
 
 	"github.com/zhixingdx/public/api/config/v1"
+	"github.com/zhixingdx/public/pkg/internal/otlp"
 	"github.com/zhixingdx/public/pkg/logger/kratoslog"
+	"go.opentelemetry.io/otel/sdk/resource"
+	"go.opentelemetry.io/otel/trace"
 )
 
 var (
@@ -106,10 +108,10 @@ func redactSensitiveLogValues(regexps []*regexp.Regexp) log.FilterOption {
 }
 
 // Open 保留配置的过滤器和上下文关联，并将底层日志提供者的关闭交给应用生命周期。
-func Open(conf *config.Config) (log.Logger, func(context.Context) error, error) {
+func Open(conf *config.Config, res *resource.Resource) (log.Logger, func(context.Context) error, error) {
 	switch conf.GetLogger().GetProvider() {
 	case "otel":
-		sink, err := newOtelLogger(conf, conf.Server)
+		sink, err := newOtelLogger(conf, res)
 		if err != nil {
 			return nil, nil, err
 		}
@@ -127,7 +129,7 @@ func Open(conf *config.Config) (log.Logger, func(context.Context) error, error) 
 
 // GetLogger 供无需托管生命周期的调用方使用。
 func GetLogger(conf *config.Config) log.Logger {
-	logger, _, err := Open(conf)
+	logger, _, err := Open(conf, otlp.NewResource(conf.GetServer()))
 	if err != nil {
 		panic(err)
 	}
@@ -197,9 +199,10 @@ func getLogger(service *config.Server, logger log.Logger, loggerConf *config.Log
 		"ts", log.DefaultTimestamp,
 		"caller", log.Caller(8),
 		"service.id", service.GetId(),
+		"service.instance.id", otlp.InstanceID(),
 		"service.name", service.GetName(),
 		"service.version", service.GetVersion(),
-		"deployment.environment", service.GetEnv(),
+		"deployment.environment.name", service.GetEnv(),
 	}
 	if isWithCtx {
 		kvs = append(kvs, GetCtxKey, getCtx())

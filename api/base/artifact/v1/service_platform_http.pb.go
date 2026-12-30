@@ -23,6 +23,7 @@ const OperationArtifactPlatformServiceBatchGetPresets = "/base.artifact.v1.Artif
 const OperationArtifactPlatformServiceBatchGetProcessorDefinitions = "/base.artifact.v1.ArtifactPlatformService/BatchGetProcessorDefinitions"
 const OperationArtifactPlatformServiceBatchGetStorageProfiles = "/base.artifact.v1.ArtifactPlatformService/BatchGetStorageProfiles"
 const OperationArtifactPlatformServiceCancelTask = "/base.artifact.v1.ArtifactPlatformService/CancelTask"
+const OperationArtifactPlatformServiceCancelTaskSummary = "/base.artifact.v1.ArtifactPlatformService/CancelTaskSummary"
 const OperationArtifactPlatformServiceCountCallerPolicies = "/base.artifact.v1.ArtifactPlatformService/CountCallerPolicies"
 const OperationArtifactPlatformServiceCountPresets = "/base.artifact.v1.ArtifactPlatformService/CountPresets"
 const OperationArtifactPlatformServiceCountProcessorDefinitions = "/base.artifact.v1.ArtifactPlatformService/CountProcessorDefinitions"
@@ -55,17 +56,24 @@ const OperationArtifactPlatformServiceGetPreset = "/base.artifact.v1.ArtifactPla
 const OperationArtifactPlatformServiceGetProcessorDefinition = "/base.artifact.v1.ArtifactPlatformService/GetProcessorDefinition"
 const OperationArtifactPlatformServiceGetStorageProfile = "/base.artifact.v1.ArtifactPlatformService/GetStorageProfile"
 const OperationArtifactPlatformServiceGetTask = "/base.artifact.v1.ArtifactPlatformService/GetTask"
+const OperationArtifactPlatformServiceGetTaskSummary = "/base.artifact.v1.ArtifactPlatformService/GetTaskSummary"
 const OperationArtifactPlatformServiceHealth = "/base.artifact.v1.ArtifactPlatformService/Health"
 const OperationArtifactPlatformServiceListCallerPolicies = "/base.artifact.v1.ArtifactPlatformService/ListCallerPolicies"
+const OperationArtifactPlatformServiceListCallerPolicySummaries = "/base.artifact.v1.ArtifactPlatformService/ListCallerPolicySummaries"
+const OperationArtifactPlatformServiceListPresetSummaries = "/base.artifact.v1.ArtifactPlatformService/ListPresetSummaries"
 const OperationArtifactPlatformServiceListPresets = "/base.artifact.v1.ArtifactPlatformService/ListPresets"
 const OperationArtifactPlatformServiceListProcessorDefinitions = "/base.artifact.v1.ArtifactPlatformService/ListProcessorDefinitions"
+const OperationArtifactPlatformServiceListProcessorSummaries = "/base.artifact.v1.ArtifactPlatformService/ListProcessorSummaries"
+const OperationArtifactPlatformServiceListStorageProfileSummaries = "/base.artifact.v1.ArtifactPlatformService/ListStorageProfileSummaries"
 const OperationArtifactPlatformServiceListStorageProfiles = "/base.artifact.v1.ArtifactPlatformService/ListStorageProfiles"
+const OperationArtifactPlatformServiceListTaskSummaries = "/base.artifact.v1.ArtifactPlatformService/ListTaskSummaries"
 const OperationArtifactPlatformServiceListTasks = "/base.artifact.v1.ArtifactPlatformService/ListTasks"
 const OperationArtifactPlatformServiceQueryCallerPolicyRows = "/base.artifact.v1.ArtifactPlatformService/QueryCallerPolicyRows"
 const OperationArtifactPlatformServiceQueryPresetRows = "/base.artifact.v1.ArtifactPlatformService/QueryPresetRows"
 const OperationArtifactPlatformServiceQueryProcessorDefinitionRows = "/base.artifact.v1.ArtifactPlatformService/QueryProcessorDefinitionRows"
 const OperationArtifactPlatformServiceQueryStorageProfileRows = "/base.artifact.v1.ArtifactPlatformService/QueryStorageProfileRows"
 const OperationArtifactPlatformServiceRetryTask = "/base.artifact.v1.ArtifactPlatformService/RetryTask"
+const OperationArtifactPlatformServiceRetryTaskSummary = "/base.artifact.v1.ArtifactPlatformService/RetryTaskSummary"
 const OperationArtifactPlatformServiceTestStorageProfile = "/base.artifact.v1.ArtifactPlatformService/TestStorageProfile"
 const OperationArtifactPlatformServiceUpdateCallerPolicy = "/base.artifact.v1.ArtifactPlatformService/UpdateCallerPolicy"
 const OperationArtifactPlatformServiceUpdatePreset = "/base.artifact.v1.ArtifactPlatformService/UpdatePreset"
@@ -88,6 +96,9 @@ type ArtifactPlatformServiceHTTPServer interface {
 	// CancelTask 取消运行中的产物处理任务。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	CancelTask(context.Context, *ArtifactPlatformServiceCancelTaskRequest) (*ArtifactPlatformServiceCancelTaskResponse, error)
+	// CancelTaskSummary 取消本单位尚未结束的制品任务，只返回运维状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CancelTaskSummary(context.Context, *ArtifactPlatformServiceCancelTaskSummaryRequest) (*ArtifactPlatformServiceCancelTaskSummaryResponse, error)
 	// CountCallerPolicies 查询Artifact 调用方策略数量
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CountCallerPolicies(context.Context, *ArtifactPlatformServiceCountCallerPoliciesRequest) (*ArtifactPlatformServiceCountCallerPoliciesResponse, error)
@@ -184,21 +195,39 @@ type ArtifactPlatformServiceHTTPServer interface {
 	// GetTask 查询单个产物处理任务详情与运行状态。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	GetTask(context.Context, *ArtifactPlatformServiceGetTaskRequest) (*ArtifactPlatformServiceGetTaskResponse, error)
+	// GetTaskSummary 按单位与主键核验任务状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetTaskSummary(context.Context, *ArtifactPlatformServiceGetTaskSummaryRequest) (*ArtifactPlatformServiceGetTaskSummaryResponse, error)
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(context.Context, *ArtifactPlatformServiceHealthRequest) (*ArtifactPlatformServiceHealthResponse, error)
 	// ListCallerPolicies 获取Artifact 调用方策略列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListCallerPolicies(context.Context, *ArtifactPlatformServiceListCallerPoliciesRequest) (*ArtifactPlatformServiceListCallerPoliciesResponse, error)
+	// ListCallerPolicySummaries 查询全局调用策略运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListCallerPolicySummaries(context.Context, *ArtifactPlatformServiceListCallerPolicySummariesRequest) (*ArtifactPlatformServiceListCallerPolicySummariesResponse, error)
+	// ListPresetSummaries 查询全局处理预设运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListPresetSummaries(context.Context, *ArtifactPlatformServiceListPresetSummariesRequest) (*ArtifactPlatformServiceListPresetSummariesResponse, error)
 	// ListPresets 获取Artifact 处理预设列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListPresets(context.Context, *ArtifactPlatformServiceListPresetsRequest) (*ArtifactPlatformServiceListPresetsResponse, error)
 	// ListProcessorDefinitions 获取Artifact 处理器定义列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListProcessorDefinitions(context.Context, *ArtifactPlatformServiceListProcessorDefinitionsRequest) (*ArtifactPlatformServiceListProcessorDefinitionsResponse, error)
+	// ListProcessorSummaries 查询全局处理器运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListProcessorSummaries(context.Context, *ArtifactPlatformServiceListProcessorSummariesRequest) (*ArtifactPlatformServiceListProcessorSummariesResponse, error)
+	// ListStorageProfileSummaries 查询全局存储配置运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListStorageProfileSummaries(context.Context, *ArtifactPlatformServiceListStorageProfileSummariesRequest) (*ArtifactPlatformServiceListStorageProfileSummariesResponse, error)
 	// ListStorageProfiles 获取Artifact 存储配置列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListStorageProfiles(context.Context, *ArtifactPlatformServiceListStorageProfilesRequest) (*ArtifactPlatformServiceListStorageProfilesResponse, error)
+	// ListTaskSummaries 查询本单位制品任务的运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListTaskSummaries(context.Context, *ArtifactPlatformServiceListTaskSummariesRequest) (*ArtifactPlatformServiceListTaskSummariesResponse, error)
 	// ListTasks 获取Artifact 任务列表(跨租户)
 	// 需登录并具备对应的 IAM 权限。可在当前项目内跨租户查询，指定租户时只返回该租户的数据。
 	ListTasks(context.Context, *ArtifactPlatformServiceListTasksRequest) (*ArtifactPlatformServiceListTasksResponse, error)
@@ -217,6 +246,9 @@ type ArtifactPlatformServiceHTTPServer interface {
 	// RetryTask 按原任务记录的归属重试，不能改写资源租户。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	RetryTask(context.Context, *ArtifactPlatformServiceRetryTaskRequest) (*ArtifactPlatformServiceRetryTaskResponse, error)
+	// RetryTaskSummary 从原始快照重试终态任务，只返回新任务的运维状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	RetryTaskSummary(context.Context, *ArtifactPlatformServiceRetryTaskSummaryRequest) (*ArtifactPlatformServiceRetryTaskSummaryResponse, error)
 	// TestStorageProfile 连通性测试对象存储配置。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	TestStorageProfile(context.Context, *ArtifactPlatformServiceTestStorageProfileRequest) (*ArtifactPlatformServiceTestStorageProfileResponse, error)
@@ -290,6 +322,14 @@ func RegisterArtifactPlatformServiceHTTPServer(s *http.Server, srv ArtifactPlatf
 	r.Handle("GET", "/api/platform/v1/base/artifact/outputs/{id}/accessUrl", _ArtifactPlatformService_GetAccessURL0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/artifact/uploadUrls", _ArtifactPlatformService_CreateUploadURL0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/artifact/storageProfiles/{id}:test", _ArtifactPlatformService_TestStorageProfile0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/artifact/taskSummaries:list", _ArtifactPlatformService_ListTaskSummaries0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/platform/v1/base/artifact/taskSummaries/{id}", _ArtifactPlatformService_GetTaskSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/artifact/taskSummaries/{id}:cancel", _ArtifactPlatformService_CancelTaskSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/artifact/taskSummaries/{id}:retry", _ArtifactPlatformService_RetryTaskSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/artifact/processorSummaries:list", _ArtifactPlatformService_ListProcessorSummaries0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/artifact/presetSummaries:list", _ArtifactPlatformService_ListPresetSummaries0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/artifact/storageProfileSummaries:list", _ArtifactPlatformService_ListStorageProfileSummaries0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/artifact/callerPolicySummaries:list", _ArtifactPlatformService_ListCallerPolicySummaries0_HTTP_Handler(srv))
 }
 
 func _ArtifactPlatformService_Health0_HTTP_Handler(srv ArtifactPlatformServiceHTTPServer) func(ctx http.Context) error {
@@ -1357,6 +1397,167 @@ func _ArtifactPlatformService_TestStorageProfile0_HTTP_Handler(srv ArtifactPlatf
 	}
 }
 
+func _ArtifactPlatformService_ListTaskSummaries0_HTTP_Handler(srv ArtifactPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArtifactPlatformServiceListTaskSummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationArtifactPlatformServiceListTaskSummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTaskSummaries(ctx, req.(*ArtifactPlatformServiceListTaskSummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArtifactPlatformServiceListTaskSummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _ArtifactPlatformService_GetTaskSummary0_HTTP_Handler(srv ArtifactPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArtifactPlatformServiceGetTaskSummaryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationArtifactPlatformServiceGetTaskSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetTaskSummary(ctx, req.(*ArtifactPlatformServiceGetTaskSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArtifactPlatformServiceGetTaskSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _ArtifactPlatformService_CancelTaskSummary0_HTTP_Handler(srv ArtifactPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArtifactPlatformServiceCancelTaskSummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationArtifactPlatformServiceCancelTaskSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelTaskSummary(ctx, req.(*ArtifactPlatformServiceCancelTaskSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArtifactPlatformServiceCancelTaskSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _ArtifactPlatformService_RetryTaskSummary0_HTTP_Handler(srv ArtifactPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArtifactPlatformServiceRetryTaskSummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationArtifactPlatformServiceRetryTaskSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RetryTaskSummary(ctx, req.(*ArtifactPlatformServiceRetryTaskSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArtifactPlatformServiceRetryTaskSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _ArtifactPlatformService_ListProcessorSummaries0_HTTP_Handler(srv ArtifactPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArtifactPlatformServiceListProcessorSummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationArtifactPlatformServiceListProcessorSummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListProcessorSummaries(ctx, req.(*ArtifactPlatformServiceListProcessorSummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArtifactPlatformServiceListProcessorSummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _ArtifactPlatformService_ListPresetSummaries0_HTTP_Handler(srv ArtifactPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArtifactPlatformServiceListPresetSummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationArtifactPlatformServiceListPresetSummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListPresetSummaries(ctx, req.(*ArtifactPlatformServiceListPresetSummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArtifactPlatformServiceListPresetSummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _ArtifactPlatformService_ListStorageProfileSummaries0_HTTP_Handler(srv ArtifactPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArtifactPlatformServiceListStorageProfileSummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationArtifactPlatformServiceListStorageProfileSummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListStorageProfileSummaries(ctx, req.(*ArtifactPlatformServiceListStorageProfileSummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArtifactPlatformServiceListStorageProfileSummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _ArtifactPlatformService_ListCallerPolicySummaries0_HTTP_Handler(srv ArtifactPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArtifactPlatformServiceListCallerPolicySummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationArtifactPlatformServiceListCallerPolicySummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListCallerPolicySummaries(ctx, req.(*ArtifactPlatformServiceListCallerPolicySummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArtifactPlatformServiceListCallerPolicySummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type ArtifactPlatformServiceHTTPClient interface {
 	// BatchGetCallerPolicies 获取多个Artifact 调用方策略详情
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
@@ -1373,6 +1574,9 @@ type ArtifactPlatformServiceHTTPClient interface {
 	// CancelTask 取消运行中的产物处理任务。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	CancelTask(ctx context.Context, req *ArtifactPlatformServiceCancelTaskRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceCancelTaskResponse, err error)
+	// CancelTaskSummary 取消本单位尚未结束的制品任务，只返回运维状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CancelTaskSummary(ctx context.Context, req *ArtifactPlatformServiceCancelTaskSummaryRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceCancelTaskSummaryResponse, err error)
 	// CountCallerPolicies 查询Artifact 调用方策略数量
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CountCallerPolicies(ctx context.Context, req *ArtifactPlatformServiceCountCallerPoliciesRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceCountCallerPoliciesResponse, err error)
@@ -1469,21 +1673,39 @@ type ArtifactPlatformServiceHTTPClient interface {
 	// GetTask 查询单个产物处理任务详情与运行状态。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	GetTask(ctx context.Context, req *ArtifactPlatformServiceGetTaskRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceGetTaskResponse, err error)
+	// GetTaskSummary 按单位与主键核验任务状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetTaskSummary(ctx context.Context, req *ArtifactPlatformServiceGetTaskSummaryRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceGetTaskSummaryResponse, err error)
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(ctx context.Context, req *ArtifactPlatformServiceHealthRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceHealthResponse, err error)
 	// ListCallerPolicies 获取Artifact 调用方策略列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListCallerPolicies(ctx context.Context, req *ArtifactPlatformServiceListCallerPoliciesRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceListCallerPoliciesResponse, err error)
+	// ListCallerPolicySummaries 查询全局调用策略运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListCallerPolicySummaries(ctx context.Context, req *ArtifactPlatformServiceListCallerPolicySummariesRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceListCallerPolicySummariesResponse, err error)
+	// ListPresetSummaries 查询全局处理预设运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListPresetSummaries(ctx context.Context, req *ArtifactPlatformServiceListPresetSummariesRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceListPresetSummariesResponse, err error)
 	// ListPresets 获取Artifact 处理预设列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListPresets(ctx context.Context, req *ArtifactPlatformServiceListPresetsRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceListPresetsResponse, err error)
 	// ListProcessorDefinitions 获取Artifact 处理器定义列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListProcessorDefinitions(ctx context.Context, req *ArtifactPlatformServiceListProcessorDefinitionsRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceListProcessorDefinitionsResponse, err error)
+	// ListProcessorSummaries 查询全局处理器运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListProcessorSummaries(ctx context.Context, req *ArtifactPlatformServiceListProcessorSummariesRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceListProcessorSummariesResponse, err error)
+	// ListStorageProfileSummaries 查询全局存储配置运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListStorageProfileSummaries(ctx context.Context, req *ArtifactPlatformServiceListStorageProfileSummariesRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceListStorageProfileSummariesResponse, err error)
 	// ListStorageProfiles 获取Artifact 存储配置列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListStorageProfiles(ctx context.Context, req *ArtifactPlatformServiceListStorageProfilesRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceListStorageProfilesResponse, err error)
+	// ListTaskSummaries 查询本单位制品任务的运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListTaskSummaries(ctx context.Context, req *ArtifactPlatformServiceListTaskSummariesRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceListTaskSummariesResponse, err error)
 	// ListTasks 获取Artifact 任务列表(跨租户)
 	// 需登录并具备对应的 IAM 权限。可在当前项目内跨租户查询，指定租户时只返回该租户的数据。
 	ListTasks(ctx context.Context, req *ArtifactPlatformServiceListTasksRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceListTasksResponse, err error)
@@ -1502,6 +1724,9 @@ type ArtifactPlatformServiceHTTPClient interface {
 	// RetryTask 按原任务记录的归属重试，不能改写资源租户。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	RetryTask(ctx context.Context, req *ArtifactPlatformServiceRetryTaskRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceRetryTaskResponse, err error)
+	// RetryTaskSummary 从原始快照重试终态任务，只返回新任务的运维状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	RetryTaskSummary(ctx context.Context, req *ArtifactPlatformServiceRetryTaskSummaryRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceRetryTaskSummaryResponse, err error)
 	// TestStorageProfile 连通性测试对象存储配置。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	TestStorageProfile(ctx context.Context, req *ArtifactPlatformServiceTestStorageProfileRequest, opts ...http.CallOption) (rsp *ArtifactPlatformServiceTestStorageProfileResponse, err error)
@@ -1609,6 +1834,25 @@ func (c *ArtifactPlatformServiceHTTPClientImpl) CancelTask(ctx context.Context, 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationArtifactPlatformServiceCancelTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CancelTaskSummary 取消本单位尚未结束的制品任务，只返回运维状态。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *ArtifactPlatformServiceHTTPClientImpl) CancelTaskSummary(ctx context.Context, in *ArtifactPlatformServiceCancelTaskSummaryRequest, opts ...http.CallOption) (*ArtifactPlatformServiceCancelTaskSummaryResponse, error) {
+	var out ArtifactPlatformServiceCancelTaskSummaryResponse
+	pattern := "/api/platform/v1/base/artifact/taskSummaries/{id}:cancel"
+	path := "/api/platform/v1/base/artifact/taskSummaries/" + url.PathEscape(in.GetId()) + ":cancel"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationArtifactPlatformServiceCancelTaskSummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2220,6 +2464,24 @@ func (c *ArtifactPlatformServiceHTTPClientImpl) GetTask(ctx context.Context, in 
 	return &out, nil
 }
 
+// GetTaskSummary 按单位与主键核验任务状态。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *ArtifactPlatformServiceHTTPClientImpl) GetTaskSummary(ctx context.Context, in *ArtifactPlatformServiceGetTaskSummaryRequest, opts ...http.CallOption) (*ArtifactPlatformServiceGetTaskSummaryResponse, error) {
+	var out ArtifactPlatformServiceGetTaskSummaryResponse
+	pattern := "/api/platform/v1/base/artifact/taskSummaries/{id}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationArtifactPlatformServiceGetTaskSummary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // Health 健康检查
 // 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 func (c *ArtifactPlatformServiceHTTPClientImpl) Health(ctx context.Context, in *ArtifactPlatformServiceHealthRequest, opts ...http.CallOption) (*ArtifactPlatformServiceHealthResponse, error) {
@@ -2248,6 +2510,44 @@ func (c *ArtifactPlatformServiceHTTPClientImpl) ListCallerPolicies(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationArtifactPlatformServiceListCallerPolicies),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListCallerPolicySummaries 查询全局调用策略运维摘要，禁止返回参数和对象路径。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *ArtifactPlatformServiceHTTPClientImpl) ListCallerPolicySummaries(ctx context.Context, in *ArtifactPlatformServiceListCallerPolicySummariesRequest, opts ...http.CallOption) (*ArtifactPlatformServiceListCallerPolicySummariesResponse, error) {
+	var out ArtifactPlatformServiceListCallerPolicySummariesResponse
+	pattern := "/api/platform/v1/base/artifact/callerPolicySummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationArtifactPlatformServiceListCallerPolicySummaries),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListPresetSummaries 查询全局处理预设运维摘要，禁止返回参数和对象路径。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *ArtifactPlatformServiceHTTPClientImpl) ListPresetSummaries(ctx context.Context, in *ArtifactPlatformServiceListPresetSummariesRequest, opts ...http.CallOption) (*ArtifactPlatformServiceListPresetSummariesResponse, error) {
+	var out ArtifactPlatformServiceListPresetSummariesResponse
+	pattern := "/api/platform/v1/base/artifact/presetSummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationArtifactPlatformServiceListPresetSummaries),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2295,6 +2595,44 @@ func (c *ArtifactPlatformServiceHTTPClientImpl) ListProcessorDefinitions(ctx con
 	return &out, nil
 }
 
+// ListProcessorSummaries 查询全局处理器运维摘要，禁止返回参数和对象路径。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *ArtifactPlatformServiceHTTPClientImpl) ListProcessorSummaries(ctx context.Context, in *ArtifactPlatformServiceListProcessorSummariesRequest, opts ...http.CallOption) (*ArtifactPlatformServiceListProcessorSummariesResponse, error) {
+	var out ArtifactPlatformServiceListProcessorSummariesResponse
+	pattern := "/api/platform/v1/base/artifact/processorSummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationArtifactPlatformServiceListProcessorSummaries),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListStorageProfileSummaries 查询全局存储配置运维摘要，禁止返回参数和对象路径。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *ArtifactPlatformServiceHTTPClientImpl) ListStorageProfileSummaries(ctx context.Context, in *ArtifactPlatformServiceListStorageProfileSummariesRequest, opts ...http.CallOption) (*ArtifactPlatformServiceListStorageProfileSummariesResponse, error) {
+	var out ArtifactPlatformServiceListStorageProfileSummariesResponse
+	pattern := "/api/platform/v1/base/artifact/storageProfileSummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationArtifactPlatformServiceListStorageProfileSummaries),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListStorageProfiles 获取Artifact 存储配置列表
 // 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *ArtifactPlatformServiceHTTPClientImpl) ListStorageProfiles(ctx context.Context, in *ArtifactPlatformServiceListStorageProfilesRequest, opts ...http.CallOption) (*ArtifactPlatformServiceListStorageProfilesResponse, error) {
@@ -2305,6 +2643,25 @@ func (c *ArtifactPlatformServiceHTTPClientImpl) ListStorageProfiles(ctx context.
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationArtifactPlatformServiceListStorageProfiles),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTaskSummaries 查询本单位制品任务的运维摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *ArtifactPlatformServiceHTTPClientImpl) ListTaskSummaries(ctx context.Context, in *ArtifactPlatformServiceListTaskSummariesRequest, opts ...http.CallOption) (*ArtifactPlatformServiceListTaskSummariesResponse, error) {
+	var out ArtifactPlatformServiceListTaskSummariesResponse
+	pattern := "/api/platform/v1/base/artifact/taskSummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationArtifactPlatformServiceListTaskSummaries),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2419,6 +2776,25 @@ func (c *ArtifactPlatformServiceHTTPClientImpl) RetryTask(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationArtifactPlatformServiceRetryTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetryTaskSummary 从原始快照重试终态任务，只返回新任务的运维状态。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *ArtifactPlatformServiceHTTPClientImpl) RetryTaskSummary(ctx context.Context, in *ArtifactPlatformServiceRetryTaskSummaryRequest, opts ...http.CallOption) (*ArtifactPlatformServiceRetryTaskSummaryResponse, error) {
+	var out ArtifactPlatformServiceRetryTaskSummaryResponse
+	pattern := "/api/platform/v1/base/artifact/taskSummaries/{id}:retry"
+	path := "/api/platform/v1/base/artifact/taskSummaries/" + url.PathEscape(in.GetId()) + ":retry"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationArtifactPlatformServiceRetryTaskSummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -2,6 +2,7 @@ package metrics
 
 import (
 	"context"
+	"strings"
 	"sync/atomic"
 	"time"
 
@@ -13,31 +14,13 @@ import (
 	"go.opentelemetry.io/otel/metric"
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
 	"go.opentelemetry.io/otel/sdk/resource"
-	semconv "go.opentelemetry.io/otel/semconv/v1.4.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 )
 
 var meterName atomic.Pointer[string]
 
-// SetMeterProvider 设置全局 MeterProvider
-func SetMeterProvider(conf *config.Metrics) error {
-	_, err := Open(conf)
-	return err
-}
-
-// Open 注册全局指标并返回本次创建的 Provider 的关闭函数。
-func Open(conf *config.Metrics) (func(context.Context) error, error) {
-	mp, err := NewMeterProvider(conf)
-	if err != nil {
-		return nil, err
-	}
-	name := conf.Service
-	meterName.Store(&name)
-	otel.SetMeterProvider(mp)
-	return mp.Shutdown, nil
-}
-
-// NewMeterProvider 创建新的 MeterProvider
-func NewMeterProvider(conf *config.Metrics) (*sdkmetric.MeterProvider, error) {
+// Open 注册进程指标并将本次 Provider 的关停交给应用。
+func Open(conf *config.Metrics, res *resource.Resource) (func(context.Context) error, error) {
 	transport, err := otlp.Parse(conf.GetEndpoint(), conf.GetInsecure(), conf.GetHeaders(), otlp.Auth{})
 	if err != nil {
 		return nil, err
@@ -61,37 +44,42 @@ func NewMeterProvider(conf *config.Metrics) (*sdkmetric.MeterProvider, error) {
 	if err != nil {
 		return nil, err
 	}
-	// 构建资源属性，环境标识使用 OTel 语义约定 deployment.environment
-	attrs := []attribute.KeyValue{
-		semconv.ServiceNameKey.String(conf.Service),
+	// 指标专属维度不写入日志和追踪。
+	res = withMetricLabels(res, conf)
+	provider := sdkmetric.NewMeterProvider(
+		sdkmetric.WithReader(sdkmetric.NewPeriodicReader(metricsExporter, sdkmetric.WithInterval(time.Duration(interval)*time.Second))),
+		sdkmetric.WithResource(res),
+	)
+	service, _ := res.Set().Value(semconv.ServiceNameKey)
+	name := service.AsString()
+	meterName.Store(&name)
+	otel.SetMeterProvider(provider)
+	return provider.Shutdown, nil
+}
+
+// withMetricLabels 只在配置额外维度时扩展公共资源。即使本机没有 Pod 或容器信息，也禁止用标签伪造。
+func withMetricLabels(res *resource.Resource, conf *config.Metrics) *resource.Resource {
+	if conf.Namespace == "" && conf.Subsystem == "" && len(conf.Labels) == 0 {
+		return res
 	}
-	if conf.Env != "" {
-		attrs = append(attrs, semconv.DeploymentEnvironmentKey.String(conf.Env))
-	}
+	attrs := res.Attributes()
 	if conf.Namespace != "" {
 		attrs = append(attrs, attribute.String("namespace", conf.Namespace))
 	}
 	if conf.Subsystem != "" {
 		attrs = append(attrs, attribute.String("subsystem", conf.Subsystem))
 	}
-
-	// 添加自定义标签
 	for k, v := range conf.Labels {
+		prefix, _, dotted := strings.Cut(k, ".")
+		if dotted {
+			switch prefix {
+			case "service", "deployment", "host", "container", "k8s":
+				continue
+			}
+		}
 		attrs = append(attrs, attribute.String(k, v))
 	}
-
-	// 创建资源
-	res, err := resource.New(context.Background(), resource.WithAttributes(attrs...))
-	if err != nil {
-		return nil, err
-	}
-
-	// 创建 MeterProvider
-	provider := sdkmetric.NewMeterProvider(
-		sdkmetric.WithReader(sdkmetric.NewPeriodicReader(metricsExporter, sdkmetric.WithInterval(time.Duration(interval)*time.Second))),
-		sdkmetric.WithResource(res),
-	)
-	return provider, nil
+	return resource.NewSchemaless(attrs...)
 }
 
 // GetMeter 按当前 Provider 创建表计。未启用指标时 SDK 提供空实现。

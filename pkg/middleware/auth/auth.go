@@ -16,9 +16,10 @@ import (
 
 // ListConf 白名单和灰名单配置，用于配置不需要认证或特殊处理的路径。
 type ListConf struct {
-	White           []string // 白名单路径 - 完全跳过认证
-	Gray            []string // 灰名单路径 - 可选认证并跳过权限检查
-	PermissionWhite []string // 权限白名单 - 跳过权限检查
+	CombinedOperations []string // 只对明确登记的普通员工操作合并认证与授权
+	White              []string // 白名单路径 - 完全跳过认证
+	Gray               []string // 灰名单路径 - 可选认证并跳过权限检查
+	PermissionWhite    []string // 权限白名单 - 跳过权限检查
 }
 
 const TypeIam = "iam"
@@ -56,5 +57,5 @@ func NewAuthMiddlewareWithConn(c *config.Auth, conn *grpc.ClientConn, list *List
 		list = new(ListConf)
 	}
 	client := iam.NewIamInternalServiceClient(conn)
-	return AuthMiddleWithTenant(restrictedTenantID, client.GetStaffInfo, client.CheckStaffPermission, list.White, list.Gray, list.PermissionWhite, l), nil
+	return staffMiddleware(client.AuthorizeStaffOperation, list.CombinedOperations, restrictedTenantID, client.GetStaffInfo, client.CheckStaffPermission, list.White, list.Gray, list.PermissionWhite, l), nil
 }

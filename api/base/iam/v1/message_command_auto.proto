@@ -633,7 +633,111 @@ message IamTenantServiceLoginByUserResponse {
   google.protobuf.Timestamp access_expires_at = 6;
   google.protobuf.Timestamp expires_at = 7;
 }
-message IamTenantServiceCreateImageCaptchaRequest {}
+message IamTenantServiceGetAuthConfigRequest {}
+message IamTenantServiceGetAuthConfigResponse {
+  StaffLoginPolicy login = 1;
+  repeated ThirdOAuthProviderItem oauth2 = 2;
+}
+message IamTenantServiceGetLoginSettingsRequest {}
+message IamTenantServiceGetLoginSettingsResponse {
+  StaffLoginPolicy login = 1;
+  int64 revision = 2;
+  bool code_available = 3;
+}
+message IamTenantServiceUpdateLoginSettingsRequest {
+  StaffLoginPolicy login = 1 [(buf.validate.field).required = true];
+  optional int64 expected_revision = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int64.gte = 0
+  ];
+}
+message IamTenantServiceUpdateLoginSettingsResponse {
+  StaffLoginPolicy login = 1;
+  int64 revision = 2;
+  bool code_available = 3;
+}
+message IamTenantServiceSendPhoneCaptchaRequest {
+  string phone_prefix = 1 [(buf.validate.field).string = {pattern: "^[1-9][0-9]{0,2}$"}];
+  string phone = 2 [(buf.validate.field).string = {pattern: "^[0-9]{4,14}$"}];
+  string captcha_id = 3 [(buf.validate.field).string = {
+    min_bytes: 4
+    max_bytes: 128
+  }];
+  string captcha_code = 4 [(buf.validate.field).string = {pattern: "^[0-9]{6}$"}];
+}
+message IamTenantServiceSendPhoneCaptchaResponse {
+  string challenge_id = 1;
+  // 挑战过期时间，单位为 Unix 秒。
+  google.protobuf.Timestamp expires_at = 2;
+}
+message IamTenantServiceSendMailCaptchaRequest {
+  string mail = 1 [(buf.validate.field).string = {
+    email: true
+    max_bytes: 254
+  }];
+  string captcha_id = 2 [(buf.validate.field).string = {
+    min_bytes: 4
+    max_bytes: 128
+  }];
+  string captcha_code = 3 [(buf.validate.field).string = {pattern: "^[0-9]{6}$"}];
+}
+message IamTenantServiceSendMailCaptchaResponse {
+  string challenge_id = 1;
+  // 挑战过期时间，单位为 Unix 秒。
+  google.protobuf.Timestamp expires_at = 2;
+}
+message IamTenantServiceLoginByPhoneRequest {
+  string phone_prefix = 1 [(buf.validate.field).string = {pattern: "^[1-9][0-9]{0,2}$"}];
+  string phone = 2 [(buf.validate.field).string = {pattern: "^[0-9]{4,14}$"}];
+  string challenge_id = 3 [(buf.validate.field).string = {
+    min_bytes: 4
+    max_bytes: 128
+  }];
+  string code = 4 [(buf.validate.field).string = {pattern: "^[0-9]{6}$"}];
+  string second_factor = 5 [(buf.validate.field).string.max_bytes = 128];
+}
+message IamTenantServiceLoginByPhoneResponse {
+  StaffDetailReply staff = 1;
+  string token = 2;
+  optional string redirect = 3;
+  // 当通过第三方 OAuth 登录时，返回第三方的服务商和 clientID
+  optional string oauth_provider = 4;
+  optional string oauth_client_id = 5;
+  // 分别是访问凭证到期时间与本次会话的绝对截止时间。
+  google.protobuf.Timestamp access_expires_at = 6;
+  google.protobuf.Timestamp expires_at = 7;
+}
+message IamTenantServiceLoginByMailRequest {
+  string mail = 1 [(buf.validate.field).string = {
+    email: true
+    max_bytes: 254
+  }];
+  string challenge_id = 2 [(buf.validate.field).string = {
+    min_bytes: 4
+    max_bytes: 128
+  }];
+  string code = 3 [(buf.validate.field).string = {pattern: "^[0-9]{6}$"}];
+  string second_factor = 4 [(buf.validate.field).string.max_bytes = 128];
+}
+message IamTenantServiceLoginByMailResponse {
+  StaffDetailReply staff = 1;
+  string token = 2;
+  optional string redirect = 3;
+  // 当通过第三方 OAuth 登录时，返回第三方的服务商和 clientID
+  optional string oauth_provider = 4;
+  optional string oauth_client_id = 5;
+  // 分别是访问凭证到期时间与本次会话的绝对截止时间。
+  google.protobuf.Timestamp access_expires_at = 6;
+  google.protobuf.Timestamp expires_at = 7;
+}
+message IamTenantServiceCreateImageCaptchaRequest {
+  string purpose = 1 [(buf.validate.field).string = {
+    in: [
+      "",
+      "login-code"
+    ]
+  }];
+}
 message IamTenantServiceCreateImageCaptchaResponse {
   // PNG 图片的 Base64 Data URI。
   string image = 1 [(buf.validate.field).string = {min_len: 1}];
@@ -923,6 +1027,10 @@ message IamTenantServiceCreateIDResponse {
 message IamTenantServiceGetMyMenuRequest {}
 message IamTenantServiceGetMyMenuResponse {
   repeated MenuItem data = 1;
+}
+message IamTenantServiceGetMyOperationsRequest {}
+message IamTenantServiceGetMyOperationsResponse {
+  repeated string value = 1;
 }
 message IamTenantServiceCheckStaffPermissionRequest {
   string staff_id = 1 [(buf.validate.field).string = {

@@ -32,6 +32,7 @@ const (
 	IamInternalService_ValidateActiveStaff_FullMethodName             = "/base.iam.v1.IamInternalService/ValidateActiveStaff"
 	IamInternalService_ResolveTenantRealm_FullMethodName              = "/base.iam.v1.IamInternalService/ResolveTenantRealm"
 	IamInternalService_BatchGetNotificationRecipients_FullMethodName  = "/base.iam.v1.IamInternalService/BatchGetNotificationRecipients"
+	IamInternalService_AuthorizeStaffOperation_FullMethodName         = "/base.iam.v1.IamInternalService/AuthorizeStaffOperation"
 	IamInternalService_GetStaffInfo_FullMethodName                    = "/base.iam.v1.IamInternalService/GetStaffInfo"
 	IamInternalService_CheckStaffPermission_FullMethodName            = "/base.iam.v1.IamInternalService/CheckStaffPermission"
 	IamInternalService_QueryAccessibleStaffMembers_FullMethodName     = "/base.iam.v1.IamInternalService/QueryAccessibleStaffMembers"
@@ -77,6 +78,9 @@ type IamInternalServiceClient interface {
 	// 受控服务按员工 ID 集合跨租户读取员工身份。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	BatchGetNotificationRecipients(ctx context.Context, in *BatchGetNotificationRecipientsRequest, opts ...grpc.CallOption) (*BatchGetNotificationRecipientsResponse, error)
+	// 在线核验会话与操作权限，仅在允许时返回本人身份。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	AuthorizeStaffOperation(ctx context.Context, in *AuthorizeStaffOperationRequest, opts ...grpc.CallOption) (*AuthorizeStaffOperationResponse, error)
 	// 获取员工信息
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	GetStaffInfo(ctx context.Context, in *GetStaffInfoRequest, opts ...grpc.CallOption) (*GetStaffInfoResponse, error)
@@ -215,6 +219,16 @@ func (c *iamInternalServiceClient) BatchGetNotificationRecipients(ctx context.Co
 	return out, nil
 }
 
+func (c *iamInternalServiceClient) AuthorizeStaffOperation(ctx context.Context, in *AuthorizeStaffOperationRequest, opts ...grpc.CallOption) (*AuthorizeStaffOperationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AuthorizeStaffOperationResponse)
+	err := c.cc.Invoke(ctx, IamInternalService_AuthorizeStaffOperation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *iamInternalServiceClient) GetStaffInfo(ctx context.Context, in *GetStaffInfoRequest, opts ...grpc.CallOption) (*GetStaffInfoResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetStaffInfoResponse)
@@ -312,6 +326,9 @@ type IamInternalServiceServer interface {
 	// 受控服务按员工 ID 集合跨租户读取员工身份。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	BatchGetNotificationRecipients(context.Context, *BatchGetNotificationRecipientsRequest) (*BatchGetNotificationRecipientsResponse, error)
+	// 在线核验会话与操作权限，仅在允许时返回本人身份。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	AuthorizeStaffOperation(context.Context, *AuthorizeStaffOperationRequest) (*AuthorizeStaffOperationResponse, error)
 	// 获取员工信息
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	GetStaffInfo(context.Context, *GetStaffInfoRequest) (*GetStaffInfoResponse, error)
@@ -372,6 +389,9 @@ func (UnimplementedIamInternalServiceServer) ResolveTenantRealm(context.Context,
 }
 func (UnimplementedIamInternalServiceServer) BatchGetNotificationRecipients(context.Context, *BatchGetNotificationRecipientsRequest) (*BatchGetNotificationRecipientsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method BatchGetNotificationRecipients not implemented")
+}
+func (UnimplementedIamInternalServiceServer) AuthorizeStaffOperation(context.Context, *AuthorizeStaffOperationRequest) (*AuthorizeStaffOperationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AuthorizeStaffOperation not implemented")
 }
 func (UnimplementedIamInternalServiceServer) GetStaffInfo(context.Context, *GetStaffInfoRequest) (*GetStaffInfoResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStaffInfo not implemented")
@@ -610,6 +630,24 @@ func _IamInternalService_BatchGetNotificationRecipients_Handler(srv interface{},
 	return interceptor(ctx, in, info, handler)
 }
 
+func _IamInternalService_AuthorizeStaffOperation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AuthorizeStaffOperationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamInternalServiceServer).AuthorizeStaffOperation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamInternalService_AuthorizeStaffOperation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamInternalServiceServer).AuthorizeStaffOperation(ctx, req.(*AuthorizeStaffOperationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _IamInternalService_GetStaffInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetStaffInfoRequest)
 	if err := dec(in); err != nil {
@@ -768,6 +806,10 @@ var IamInternalService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BatchGetNotificationRecipients",
 			Handler:    _IamInternalService_BatchGetNotificationRecipients_Handler,
+		},
+		{
+			MethodName: "AuthorizeStaffOperation",
+			Handler:    _IamInternalService_AuthorizeStaffOperation_Handler,
 		},
 		{
 			MethodName: "GetStaffInfo",

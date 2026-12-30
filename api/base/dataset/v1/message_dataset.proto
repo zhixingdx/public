@@ -51,6 +51,12 @@ message RegionItemsReply {
   bool has_more = 2;
 }
 
+// VersionActivationSummary 仅返回资源标识和生效指针，不返回对象正文或 Schema 定义。
+message VersionActivationSummary {
+  string id = 1;
+  string published_version_id = 2;
+}
+
 // 由 PublishedDatasetReply 派生，供 GetDataset 使用。
 message GetDatasetResponse {
   string kind = 1;

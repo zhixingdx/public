@@ -21,49 +21,52 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	StatPlatformService_Health_FullMethodName                           = "/base.stat.v1.StatPlatformService/Health"
-	StatPlatformService_GetCounter_FullMethodName                       = "/base.stat.v1.StatPlatformService/GetCounter"
-	StatPlatformService_BatchGetCounters_FullMethodName                 = "/base.stat.v1.StatPlatformService/BatchGetCounters"
-	StatPlatformService_FindUniqueCounter_FullMethodName                = "/base.stat.v1.StatPlatformService/FindUniqueCounter"
-	StatPlatformService_QueryCounterRows_FullMethodName                 = "/base.stat.v1.StatPlatformService/QueryCounterRows"
-	StatPlatformService_CountCounters_FullMethodName                    = "/base.stat.v1.StatPlatformService/CountCounters"
-	StatPlatformService_ListCounters_FullMethodName                     = "/base.stat.v1.StatPlatformService/ListCounters"
-	StatPlatformService_GetCounterMap_FullMethodName                    = "/base.stat.v1.StatPlatformService/GetCounterMap"
-	StatPlatformService_BatchGetCounterMaps_FullMethodName              = "/base.stat.v1.StatPlatformService/BatchGetCounterMaps"
-	StatPlatformService_FindUniqueCounterMap_FullMethodName             = "/base.stat.v1.StatPlatformService/FindUniqueCounterMap"
-	StatPlatformService_QueryCounterMapRows_FullMethodName              = "/base.stat.v1.StatPlatformService/QueryCounterMapRows"
-	StatPlatformService_CountCounterMaps_FullMethodName                 = "/base.stat.v1.StatPlatformService/CountCounterMaps"
-	StatPlatformService_ListCounterMaps_FullMethodName                  = "/base.stat.v1.StatPlatformService/ListCounterMaps"
-	StatPlatformService_GetProjection_FullMethodName                    = "/base.stat.v1.StatPlatformService/GetProjection"
-	StatPlatformService_BatchGetProjections_FullMethodName              = "/base.stat.v1.StatPlatformService/BatchGetProjections"
-	StatPlatformService_FindUniqueProjection_FullMethodName             = "/base.stat.v1.StatPlatformService/FindUniqueProjection"
-	StatPlatformService_QueryProjectionRows_FullMethodName              = "/base.stat.v1.StatPlatformService/QueryProjectionRows"
-	StatPlatformService_CountProjections_FullMethodName                 = "/base.stat.v1.StatPlatformService/CountProjections"
-	StatPlatformService_ListProjections_FullMethodName                  = "/base.stat.v1.StatPlatformService/ListProjections"
-	StatPlatformService_CreateQueryTemplate_FullMethodName              = "/base.stat.v1.StatPlatformService/CreateQueryTemplate"
-	StatPlatformService_GetQueryTemplate_FullMethodName                 = "/base.stat.v1.StatPlatformService/GetQueryTemplate"
-	StatPlatformService_BatchGetQueryTemplates_FullMethodName           = "/base.stat.v1.StatPlatformService/BatchGetQueryTemplates"
-	StatPlatformService_FindUniqueQueryTemplate_FullMethodName          = "/base.stat.v1.StatPlatformService/FindUniqueQueryTemplate"
-	StatPlatformService_QueryQueryTemplateRows_FullMethodName           = "/base.stat.v1.StatPlatformService/QueryQueryTemplateRows"
-	StatPlatformService_CountQueryTemplates_FullMethodName              = "/base.stat.v1.StatPlatformService/CountQueryTemplates"
-	StatPlatformService_ListQueryTemplates_FullMethodName               = "/base.stat.v1.StatPlatformService/ListQueryTemplates"
-	StatPlatformService_EnableQueryTemplates_FullMethodName             = "/base.stat.v1.StatPlatformService/EnableQueryTemplates"
-	StatPlatformService_DisableQueryTemplates_FullMethodName            = "/base.stat.v1.StatPlatformService/DisableQueryTemplates"
-	StatPlatformService_CreateQueryTemplateDraft_FullMethodName         = "/base.stat.v1.StatPlatformService/CreateQueryTemplateDraft"
-	StatPlatformService_ReplaceQueryTemplateDraftContent_FullMethodName = "/base.stat.v1.StatPlatformService/ReplaceQueryTemplateDraftContent"
-	StatPlatformService_PublishQueryTemplateDraft_FullMethodName        = "/base.stat.v1.StatPlatformService/PublishQueryTemplateDraft"
-	StatPlatformService_DiscardQueryTemplateDraft_FullMethodName        = "/base.stat.v1.StatPlatformService/DiscardQueryTemplateDraft"
-	StatPlatformService_DeprecateQueryTemplateVersion_FullMethodName    = "/base.stat.v1.StatPlatformService/DeprecateQueryTemplateVersion"
-	StatPlatformService_ActivateQueryTemplateVersion_FullMethodName     = "/base.stat.v1.StatPlatformService/ActivateQueryTemplateVersion"
-	StatPlatformService_GetQueryTemplateVersion_FullMethodName          = "/base.stat.v1.StatPlatformService/GetQueryTemplateVersion"
-	StatPlatformService_BatchGetQueryTemplateVersions_FullMethodName    = "/base.stat.v1.StatPlatformService/BatchGetQueryTemplateVersions"
-	StatPlatformService_FindUniqueQueryTemplateVersion_FullMethodName   = "/base.stat.v1.StatPlatformService/FindUniqueQueryTemplateVersion"
-	StatPlatformService_QueryQueryTemplateVersionRows_FullMethodName    = "/base.stat.v1.StatPlatformService/QueryQueryTemplateVersionRows"
-	StatPlatformService_CountQueryTemplateVersions_FullMethodName       = "/base.stat.v1.StatPlatformService/CountQueryTemplateVersions"
-	StatPlatformService_ListQueryTemplateVersions_FullMethodName        = "/base.stat.v1.StatPlatformService/ListQueryTemplateVersions"
-	StatPlatformService_SyncProjection_FullMethodName                   = "/base.stat.v1.StatPlatformService/SyncProjection"
-	StatPlatformService_SetQueryTemplateVisibility_FullMethodName       = "/base.stat.v1.StatPlatformService/SetQueryTemplateVisibility"
-	StatPlatformService_ClearStatQueryCache_FullMethodName              = "/base.stat.v1.StatPlatformService/ClearStatQueryCache"
+	StatPlatformService_Health_FullMethodName                                  = "/base.stat.v1.StatPlatformService/Health"
+	StatPlatformService_GetCounter_FullMethodName                              = "/base.stat.v1.StatPlatformService/GetCounter"
+	StatPlatformService_BatchGetCounters_FullMethodName                        = "/base.stat.v1.StatPlatformService/BatchGetCounters"
+	StatPlatformService_FindUniqueCounter_FullMethodName                       = "/base.stat.v1.StatPlatformService/FindUniqueCounter"
+	StatPlatformService_QueryCounterRows_FullMethodName                        = "/base.stat.v1.StatPlatformService/QueryCounterRows"
+	StatPlatformService_CountCounters_FullMethodName                           = "/base.stat.v1.StatPlatformService/CountCounters"
+	StatPlatformService_ListCounters_FullMethodName                            = "/base.stat.v1.StatPlatformService/ListCounters"
+	StatPlatformService_GetCounterMap_FullMethodName                           = "/base.stat.v1.StatPlatformService/GetCounterMap"
+	StatPlatformService_BatchGetCounterMaps_FullMethodName                     = "/base.stat.v1.StatPlatformService/BatchGetCounterMaps"
+	StatPlatformService_FindUniqueCounterMap_FullMethodName                    = "/base.stat.v1.StatPlatformService/FindUniqueCounterMap"
+	StatPlatformService_QueryCounterMapRows_FullMethodName                     = "/base.stat.v1.StatPlatformService/QueryCounterMapRows"
+	StatPlatformService_CountCounterMaps_FullMethodName                        = "/base.stat.v1.StatPlatformService/CountCounterMaps"
+	StatPlatformService_ListCounterMaps_FullMethodName                         = "/base.stat.v1.StatPlatformService/ListCounterMaps"
+	StatPlatformService_GetProjection_FullMethodName                           = "/base.stat.v1.StatPlatformService/GetProjection"
+	StatPlatformService_BatchGetProjections_FullMethodName                     = "/base.stat.v1.StatPlatformService/BatchGetProjections"
+	StatPlatformService_FindUniqueProjection_FullMethodName                    = "/base.stat.v1.StatPlatformService/FindUniqueProjection"
+	StatPlatformService_QueryProjectionRows_FullMethodName                     = "/base.stat.v1.StatPlatformService/QueryProjectionRows"
+	StatPlatformService_CountProjections_FullMethodName                        = "/base.stat.v1.StatPlatformService/CountProjections"
+	StatPlatformService_ListProjections_FullMethodName                         = "/base.stat.v1.StatPlatformService/ListProjections"
+	StatPlatformService_CreateQueryTemplate_FullMethodName                     = "/base.stat.v1.StatPlatformService/CreateQueryTemplate"
+	StatPlatformService_GetQueryTemplate_FullMethodName                        = "/base.stat.v1.StatPlatformService/GetQueryTemplate"
+	StatPlatformService_BatchGetQueryTemplates_FullMethodName                  = "/base.stat.v1.StatPlatformService/BatchGetQueryTemplates"
+	StatPlatformService_FindUniqueQueryTemplate_FullMethodName                 = "/base.stat.v1.StatPlatformService/FindUniqueQueryTemplate"
+	StatPlatformService_QueryQueryTemplateRows_FullMethodName                  = "/base.stat.v1.StatPlatformService/QueryQueryTemplateRows"
+	StatPlatformService_CountQueryTemplates_FullMethodName                     = "/base.stat.v1.StatPlatformService/CountQueryTemplates"
+	StatPlatformService_ListQueryTemplates_FullMethodName                      = "/base.stat.v1.StatPlatformService/ListQueryTemplates"
+	StatPlatformService_EnableQueryTemplates_FullMethodName                    = "/base.stat.v1.StatPlatformService/EnableQueryTemplates"
+	StatPlatformService_DisableQueryTemplates_FullMethodName                   = "/base.stat.v1.StatPlatformService/DisableQueryTemplates"
+	StatPlatformService_CreateQueryTemplateDraft_FullMethodName                = "/base.stat.v1.StatPlatformService/CreateQueryTemplateDraft"
+	StatPlatformService_ReplaceQueryTemplateDraftContent_FullMethodName        = "/base.stat.v1.StatPlatformService/ReplaceQueryTemplateDraftContent"
+	StatPlatformService_PublishQueryTemplateDraft_FullMethodName               = "/base.stat.v1.StatPlatformService/PublishQueryTemplateDraft"
+	StatPlatformService_DiscardQueryTemplateDraft_FullMethodName               = "/base.stat.v1.StatPlatformService/DiscardQueryTemplateDraft"
+	StatPlatformService_DeprecateQueryTemplateVersion_FullMethodName           = "/base.stat.v1.StatPlatformService/DeprecateQueryTemplateVersion"
+	StatPlatformService_ActivateQueryTemplateVersion_FullMethodName            = "/base.stat.v1.StatPlatformService/ActivateQueryTemplateVersion"
+	StatPlatformService_GetQueryTemplateVersion_FullMethodName                 = "/base.stat.v1.StatPlatformService/GetQueryTemplateVersion"
+	StatPlatformService_BatchGetQueryTemplateVersions_FullMethodName           = "/base.stat.v1.StatPlatformService/BatchGetQueryTemplateVersions"
+	StatPlatformService_FindUniqueQueryTemplateVersion_FullMethodName          = "/base.stat.v1.StatPlatformService/FindUniqueQueryTemplateVersion"
+	StatPlatformService_QueryQueryTemplateVersionRows_FullMethodName           = "/base.stat.v1.StatPlatformService/QueryQueryTemplateVersionRows"
+	StatPlatformService_CountQueryTemplateVersions_FullMethodName              = "/base.stat.v1.StatPlatformService/CountQueryTemplateVersions"
+	StatPlatformService_ListQueryTemplateVersions_FullMethodName               = "/base.stat.v1.StatPlatformService/ListQueryTemplateVersions"
+	StatPlatformService_SyncProjection_FullMethodName                          = "/base.stat.v1.StatPlatformService/SyncProjection"
+	StatPlatformService_SetQueryTemplateVisibility_FullMethodName              = "/base.stat.v1.StatPlatformService/SetQueryTemplateVisibility"
+	StatPlatformService_ClearStatQueryCache_FullMethodName                     = "/base.stat.v1.StatPlatformService/ClearStatQueryCache"
+	StatPlatformService_GetQueryTemplateSummary_FullMethodName                 = "/base.stat.v1.StatPlatformService/GetQueryTemplateSummary"
+	StatPlatformService_GetQueryTemplateVersionSummary_FullMethodName          = "/base.stat.v1.StatPlatformService/GetQueryTemplateVersionSummary"
+	StatPlatformService_ActivateQueryTemplateVersionWithSummary_FullMethodName = "/base.stat.v1.StatPlatformService/ActivateQueryTemplateVersionWithSummary"
 )
 
 // StatPlatformServiceClient is the client API for StatPlatformService service.
@@ -199,6 +202,15 @@ type StatPlatformServiceClient interface {
 	// 清除统计查询缓存
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ClearStatQueryCache(ctx context.Context, in *StatPlatformServiceClearStatQueryCacheRequest, opts ...grpc.CallOption) (*StatPlatformServiceClearStatQueryCacheResponse, error)
+	// 按模板标识查询版本指针和摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetQueryTemplateSummary(ctx context.Context, in *StatPlatformServiceGetQueryTemplateSummaryRequest, opts ...grpc.CallOption) (*StatPlatformServiceGetQueryTemplateSummaryResponse, error)
+	// 按版本标识核对模板版本摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetQueryTemplateVersionSummary(ctx context.Context, in *StatPlatformServiceGetQueryTemplateVersionSummaryRequest, opts ...grpc.CallOption) (*StatPlatformServiceGetQueryTemplateVersionSummaryResponse, error)
+	// 以预期生效版本为前提切换指针，仅返回模板摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateQueryTemplateVersionWithSummary(ctx context.Context, in *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest, opts ...grpc.CallOption) (*StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse, error)
 }
 
 type statPlatformServiceClient struct {
@@ -639,6 +651,36 @@ func (c *statPlatformServiceClient) ClearStatQueryCache(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *statPlatformServiceClient) GetQueryTemplateSummary(ctx context.Context, in *StatPlatformServiceGetQueryTemplateSummaryRequest, opts ...grpc.CallOption) (*StatPlatformServiceGetQueryTemplateSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StatPlatformServiceGetQueryTemplateSummaryResponse)
+	err := c.cc.Invoke(ctx, StatPlatformService_GetQueryTemplateSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *statPlatformServiceClient) GetQueryTemplateVersionSummary(ctx context.Context, in *StatPlatformServiceGetQueryTemplateVersionSummaryRequest, opts ...grpc.CallOption) (*StatPlatformServiceGetQueryTemplateVersionSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StatPlatformServiceGetQueryTemplateVersionSummaryResponse)
+	err := c.cc.Invoke(ctx, StatPlatformService_GetQueryTemplateVersionSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *statPlatformServiceClient) ActivateQueryTemplateVersionWithSummary(ctx context.Context, in *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest, opts ...grpc.CallOption) (*StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse)
+	err := c.cc.Invoke(ctx, StatPlatformService_ActivateQueryTemplateVersionWithSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // StatPlatformServiceServer is the server API for StatPlatformService service.
 // All implementations must embed UnimplementedStatPlatformServiceServer
 // for forward compatibility.
@@ -772,6 +814,15 @@ type StatPlatformServiceServer interface {
 	// 清除统计查询缓存
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ClearStatQueryCache(context.Context, *StatPlatformServiceClearStatQueryCacheRequest) (*StatPlatformServiceClearStatQueryCacheResponse, error)
+	// 按模板标识查询版本指针和摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetQueryTemplateSummary(context.Context, *StatPlatformServiceGetQueryTemplateSummaryRequest) (*StatPlatformServiceGetQueryTemplateSummaryResponse, error)
+	// 按版本标识核对模板版本摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetQueryTemplateVersionSummary(context.Context, *StatPlatformServiceGetQueryTemplateVersionSummaryRequest) (*StatPlatformServiceGetQueryTemplateVersionSummaryResponse, error)
+	// 以预期生效版本为前提切换指针，仅返回模板摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateQueryTemplateVersionWithSummary(context.Context, *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest) (*StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse, error)
 	mustEmbedUnimplementedStatPlatformServiceServer()
 }
 
@@ -910,6 +961,15 @@ func (UnimplementedStatPlatformServiceServer) SetQueryTemplateVisibility(context
 }
 func (UnimplementedStatPlatformServiceServer) ClearStatQueryCache(context.Context, *StatPlatformServiceClearStatQueryCacheRequest) (*StatPlatformServiceClearStatQueryCacheResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ClearStatQueryCache not implemented")
+}
+func (UnimplementedStatPlatformServiceServer) GetQueryTemplateSummary(context.Context, *StatPlatformServiceGetQueryTemplateSummaryRequest) (*StatPlatformServiceGetQueryTemplateSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetQueryTemplateSummary not implemented")
+}
+func (UnimplementedStatPlatformServiceServer) GetQueryTemplateVersionSummary(context.Context, *StatPlatformServiceGetQueryTemplateVersionSummaryRequest) (*StatPlatformServiceGetQueryTemplateVersionSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetQueryTemplateVersionSummary not implemented")
+}
+func (UnimplementedStatPlatformServiceServer) ActivateQueryTemplateVersionWithSummary(context.Context, *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest) (*StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ActivateQueryTemplateVersionWithSummary not implemented")
 }
 func (UnimplementedStatPlatformServiceServer) mustEmbedUnimplementedStatPlatformServiceServer() {}
 func (UnimplementedStatPlatformServiceServer) testEmbeddedByValue()                             {}
@@ -1706,6 +1766,60 @@ func _StatPlatformService_ClearStatQueryCache_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _StatPlatformService_GetQueryTemplateSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StatPlatformServiceGetQueryTemplateSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StatPlatformServiceServer).GetQueryTemplateSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StatPlatformService_GetQueryTemplateSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StatPlatformServiceServer).GetQueryTemplateSummary(ctx, req.(*StatPlatformServiceGetQueryTemplateSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StatPlatformService_GetQueryTemplateVersionSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StatPlatformServiceGetQueryTemplateVersionSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StatPlatformServiceServer).GetQueryTemplateVersionSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StatPlatformService_GetQueryTemplateVersionSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StatPlatformServiceServer).GetQueryTemplateVersionSummary(ctx, req.(*StatPlatformServiceGetQueryTemplateVersionSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StatPlatformService_ActivateQueryTemplateVersionWithSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StatPlatformServiceServer).ActivateQueryTemplateVersionWithSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StatPlatformService_ActivateQueryTemplateVersionWithSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StatPlatformServiceServer).ActivateQueryTemplateVersionWithSummary(ctx, req.(*StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // StatPlatformService_ServiceDesc is the grpc.ServiceDesc for StatPlatformService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1884,6 +1998,18 @@ var StatPlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ClearStatQueryCache",
 			Handler:    _StatPlatformService_ClearStatQueryCache_Handler,
+		},
+		{
+			MethodName: "GetQueryTemplateSummary",
+			Handler:    _StatPlatformService_GetQueryTemplateSummary_Handler,
+		},
+		{
+			MethodName: "GetQueryTemplateVersionSummary",
+			Handler:    _StatPlatformService_GetQueryTemplateVersionSummary_Handler,
+		},
+		{
+			MethodName: "ActivateQueryTemplateVersionWithSummary",
+			Handler:    _StatPlatformService_ActivateQueryTemplateVersionWithSummary_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

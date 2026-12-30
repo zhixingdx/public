@@ -14,17 +14,15 @@ import (
 
 const (
 	// MaxBatch 是一次批量读取中互不重复的偏好对象上限。
-	MaxBatch      = 16
-	schemaVersion = 1
-	units         = "governance.access.units"
-	realms        = "governance.config.realms"
-	subscriptions = "governance.organization.subscriptions"
-	joins         = "settings.services.tenant.joins"
+	MaxBatch         = 16
+	schemaVersion    = 1
+	maxTableKeyBytes = 96
 )
 
 var (
 	identifier = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$`)
 	fieldName  = regexp.MustCompile(`^[a-zA-Z][a-zA-Z0-9_]{0,63}$`)
+	tableKey   = regexp.MustCompile(`^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+$`)
 	localPath  = regexp.MustCompile(`^(/[a-zA-Z0-9_-]+)+$`)
 )
 
@@ -50,7 +48,7 @@ func accountID(id string) bool {
 	return len(id) <= 15 && id != "0" && identifier.MatchString(id)
 }
 
-// resolve 只接受已登记的对象。可信端类型即使读取跨端 UI 也要核对，不能用 all 充当真实端。
+// resolve 按偏好类型校验业务键和归属。读取跨端 UI 也要核对真实端，不能传入 all。
 func resolve(o Owner, channel, kind, name string) (Key, error) {
 	if !o.valid() || !slices.Contains(dict.ChannelValues(), channel) {
 		return Key{}, ErrForbidden
@@ -70,9 +68,8 @@ func resolve(o Owner, channel, kind, name string) (Key, error) {
 		if o.Kind != identity.Staff || o.Directory != "platform" {
 			return Key{}, ErrForbidden
 		}
-		switch name {
-		case units, realms, subscriptions, subscriptions + ".changes", subscriptions + ".packs", joins, realms + ".versions":
-		default:
+		// 表格键由业务页面定义。持久化筛选值另由 validFilters 逐表校验。
+		if len(name) > maxTableKeyBytes || !tableKey.MatchString(name) {
 			return Key{}, ErrInvalid
 		}
 	default:

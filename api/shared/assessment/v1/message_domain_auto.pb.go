@@ -302,283 +302,6 @@ func (x *MultiAIGradeRunRequest) GetIds() []string {
 	return nil
 }
 
-type AnswerDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AnswerDetailReply) Reset() {
-	*x = AnswerDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AnswerDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AnswerDetailReply) ProtoMessage() {}
-
-func (x *AnswerDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AnswerDetailReply.ProtoReflect.Descriptor instead.
-func (*AnswerDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *AnswerDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *AnswerDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *AnswerDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-type AnswerMultiReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*AnswerDetailReply   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AnswerMultiReply) Reset() {
-	*x = AnswerMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AnswerMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AnswerMultiReply) ProtoMessage() {}
-
-func (x *AnswerMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AnswerMultiReply.ProtoReflect.Descriptor instead.
-func (*AnswerMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *AnswerMultiReply) GetData() []*AnswerDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type AnswerListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*AnswerDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AnswerListReply) Reset() {
-	*x = AnswerListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AnswerListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AnswerListReply) ProtoMessage() {}
-
-func (x *AnswerListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AnswerListReply.ProtoReflect.Descriptor instead.
-func (*AnswerListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *AnswerListReply) GetData() []*AnswerDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *AnswerListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *AnswerListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *AnswerListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *AnswerListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OneAnswerRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneAnswerRequest) Reset() {
-	*x = OneAnswerRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneAnswerRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneAnswerRequest) ProtoMessage() {}
-
-func (x *OneAnswerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneAnswerRequest.ProtoReflect.Descriptor instead.
-func (*OneAnswerRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *OneAnswerRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiAnswerRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiAnswerRequest) Reset() {
-	*x = MultiAnswerRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiAnswerRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiAnswerRequest) ProtoMessage() {}
-
-func (x *MultiAnswerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiAnswerRequest.ProtoReflect.Descriptor instead.
-func (*MultiAnswerRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *MultiAnswerRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
 type AppealDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -599,7 +322,7 @@ type AppealDetailReply struct {
 
 func (x *AppealDetailReply) Reset() {
 	*x = AppealDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[10]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -611,7 +334,7 @@ func (x *AppealDetailReply) String() string {
 func (*AppealDetailReply) ProtoMessage() {}
 
 func (x *AppealDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[10]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -624,7 +347,7 @@ func (x *AppealDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppealDetailReply.ProtoReflect.Descriptor instead.
 func (*AppealDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{10}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *AppealDetailReply) GetId() string {
@@ -678,7 +401,7 @@ type AppealMultiReply struct {
 
 func (x *AppealMultiReply) Reset() {
 	*x = AppealMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[11]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -690,7 +413,7 @@ func (x *AppealMultiReply) String() string {
 func (*AppealMultiReply) ProtoMessage() {}
 
 func (x *AppealMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[11]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -703,7 +426,7 @@ func (x *AppealMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppealMultiReply.ProtoReflect.Descriptor instead.
 func (*AppealMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{11}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *AppealMultiReply) GetData() []*AppealDetailReply {
@@ -731,7 +454,7 @@ type AppealListReply struct {
 
 func (x *AppealListReply) Reset() {
 	*x = AppealListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[12]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -743,7 +466,7 @@ func (x *AppealListReply) String() string {
 func (*AppealListReply) ProtoMessage() {}
 
 func (x *AppealListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[12]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -756,7 +479,7 @@ func (x *AppealListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppealListReply.ProtoReflect.Descriptor instead.
 func (*AppealListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{12}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *AppealListReply) GetData() []*AppealDetailReply {
@@ -804,7 +527,7 @@ type OneAppealRequest struct {
 
 func (x *OneAppealRequest) Reset() {
 	*x = OneAppealRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[13]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -816,7 +539,7 @@ func (x *OneAppealRequest) String() string {
 func (*OneAppealRequest) ProtoMessage() {}
 
 func (x *OneAppealRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[13]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -829,7 +552,7 @@ func (x *OneAppealRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAppealRequest.ProtoReflect.Descriptor instead.
 func (*OneAppealRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{13}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *OneAppealRequest) GetId() string {
@@ -848,7 +571,7 @@ type MultiAppealRequest struct {
 
 func (x *MultiAppealRequest) Reset() {
 	*x = MultiAppealRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[14]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -860,7 +583,7 @@ func (x *MultiAppealRequest) String() string {
 func (*MultiAppealRequest) ProtoMessage() {}
 
 func (x *MultiAppealRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[14]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -873,7 +596,7 @@ func (x *MultiAppealRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAppealRequest.ProtoReflect.Descriptor instead.
 func (*MultiAppealRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{14}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *MultiAppealRequest) GetIds() []string {
@@ -895,7 +618,7 @@ type ApprovalExecutionDetailReply struct {
 
 func (x *ApprovalExecutionDetailReply) Reset() {
 	*x = ApprovalExecutionDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[15]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -907,7 +630,7 @@ func (x *ApprovalExecutionDetailReply) String() string {
 func (*ApprovalExecutionDetailReply) ProtoMessage() {}
 
 func (x *ApprovalExecutionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[15]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -920,7 +643,7 @@ func (x *ApprovalExecutionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApprovalExecutionDetailReply.ProtoReflect.Descriptor instead.
 func (*ApprovalExecutionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{15}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ApprovalExecutionDetailReply) GetId() string {
@@ -946,7 +669,7 @@ type ApprovalExecutionMultiReply struct {
 
 func (x *ApprovalExecutionMultiReply) Reset() {
 	*x = ApprovalExecutionMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[16]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -958,7 +681,7 @@ func (x *ApprovalExecutionMultiReply) String() string {
 func (*ApprovalExecutionMultiReply) ProtoMessage() {}
 
 func (x *ApprovalExecutionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[16]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -971,7 +694,7 @@ func (x *ApprovalExecutionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApprovalExecutionMultiReply.ProtoReflect.Descriptor instead.
 func (*ApprovalExecutionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{16}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ApprovalExecutionMultiReply) GetData() []*ApprovalExecutionDetailReply {
@@ -999,7 +722,7 @@ type ApprovalExecutionListReply struct {
 
 func (x *ApprovalExecutionListReply) Reset() {
 	*x = ApprovalExecutionListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[17]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1011,7 +734,7 @@ func (x *ApprovalExecutionListReply) String() string {
 func (*ApprovalExecutionListReply) ProtoMessage() {}
 
 func (x *ApprovalExecutionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[17]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1024,7 +747,7 @@ func (x *ApprovalExecutionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApprovalExecutionListReply.ProtoReflect.Descriptor instead.
 func (*ApprovalExecutionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{17}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ApprovalExecutionListReply) GetData() []*ApprovalExecutionDetailReply {
@@ -1072,7 +795,7 @@ type OneApprovalExecutionRequest struct {
 
 func (x *OneApprovalExecutionRequest) Reset() {
 	*x = OneApprovalExecutionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[18]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1084,7 +807,7 @@ func (x *OneApprovalExecutionRequest) String() string {
 func (*OneApprovalExecutionRequest) ProtoMessage() {}
 
 func (x *OneApprovalExecutionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[18]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1097,7 +820,7 @@ func (x *OneApprovalExecutionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneApprovalExecutionRequest.ProtoReflect.Descriptor instead.
 func (*OneApprovalExecutionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{18}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *OneApprovalExecutionRequest) GetId() string {
@@ -1116,7 +839,7 @@ type MultiApprovalExecutionRequest struct {
 
 func (x *MultiApprovalExecutionRequest) Reset() {
 	*x = MultiApprovalExecutionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[19]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1128,7 +851,7 @@ func (x *MultiApprovalExecutionRequest) String() string {
 func (*MultiApprovalExecutionRequest) ProtoMessage() {}
 
 func (x *MultiApprovalExecutionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[19]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1141,7 +864,7 @@ func (x *MultiApprovalExecutionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiApprovalExecutionRequest.ProtoReflect.Descriptor instead.
 func (*MultiApprovalExecutionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{19}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *MultiApprovalExecutionRequest) GetIds() []string {
@@ -1179,7 +902,7 @@ type AssignmentDetailReply struct {
 
 func (x *AssignmentDetailReply) Reset() {
 	*x = AssignmentDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[20]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1191,7 +914,7 @@ func (x *AssignmentDetailReply) String() string {
 func (*AssignmentDetailReply) ProtoMessage() {}
 
 func (x *AssignmentDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[20]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1204,7 +927,7 @@ func (x *AssignmentDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentDetailReply.ProtoReflect.Descriptor instead.
 func (*AssignmentDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{20}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *AssignmentDetailReply) GetId() string {
@@ -1286,7 +1009,7 @@ type AssignmentMultiReply struct {
 
 func (x *AssignmentMultiReply) Reset() {
 	*x = AssignmentMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[21]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1298,7 +1021,7 @@ func (x *AssignmentMultiReply) String() string {
 func (*AssignmentMultiReply) ProtoMessage() {}
 
 func (x *AssignmentMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[21]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1311,7 +1034,7 @@ func (x *AssignmentMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentMultiReply.ProtoReflect.Descriptor instead.
 func (*AssignmentMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{21}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *AssignmentMultiReply) GetData() []*AssignmentDetailReply {
@@ -1339,7 +1062,7 @@ type AssignmentListReply struct {
 
 func (x *AssignmentListReply) Reset() {
 	*x = AssignmentListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[22]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1351,7 +1074,7 @@ func (x *AssignmentListReply) String() string {
 func (*AssignmentListReply) ProtoMessage() {}
 
 func (x *AssignmentListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[22]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1364,7 +1087,7 @@ func (x *AssignmentListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentListReply.ProtoReflect.Descriptor instead.
 func (*AssignmentListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{22}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *AssignmentListReply) GetData() []*AssignmentDetailReply {
@@ -1412,7 +1135,7 @@ type OneAssignmentRequest struct {
 
 func (x *OneAssignmentRequest) Reset() {
 	*x = OneAssignmentRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[23]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1424,7 +1147,7 @@ func (x *OneAssignmentRequest) String() string {
 func (*OneAssignmentRequest) ProtoMessage() {}
 
 func (x *OneAssignmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[23]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1437,7 +1160,7 @@ func (x *OneAssignmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAssignmentRequest.ProtoReflect.Descriptor instead.
 func (*OneAssignmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{23}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *OneAssignmentRequest) GetId() string {
@@ -1456,7 +1179,7 @@ type MultiAssignmentRequest struct {
 
 func (x *MultiAssignmentRequest) Reset() {
 	*x = MultiAssignmentRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[24]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1468,7 +1191,7 @@ func (x *MultiAssignmentRequest) String() string {
 func (*MultiAssignmentRequest) ProtoMessage() {}
 
 func (x *MultiAssignmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[24]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1481,287 +1204,10 @@ func (x *MultiAssignmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAssignmentRequest.ProtoReflect.Descriptor instead.
 func (*MultiAssignmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{24}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *MultiAssignmentRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-type AssignmentChangeDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AssignmentChangeDetailReply) Reset() {
-	*x = AssignmentChangeDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[25]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AssignmentChangeDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AssignmentChangeDetailReply) ProtoMessage() {}
-
-func (x *AssignmentChangeDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[25]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AssignmentChangeDetailReply.ProtoReflect.Descriptor instead.
-func (*AssignmentChangeDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{25}
-}
-
-func (x *AssignmentChangeDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *AssignmentChangeDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *AssignmentChangeDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-type AssignmentChangeMultiReply struct {
-	state         protoimpl.MessageState         `protogen:"open.v1"`
-	Data          []*AssignmentChangeDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AssignmentChangeMultiReply) Reset() {
-	*x = AssignmentChangeMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[26]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AssignmentChangeMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AssignmentChangeMultiReply) ProtoMessage() {}
-
-func (x *AssignmentChangeMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[26]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AssignmentChangeMultiReply.ProtoReflect.Descriptor instead.
-func (*AssignmentChangeMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{26}
-}
-
-func (x *AssignmentChangeMultiReply) GetData() []*AssignmentChangeDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type AssignmentChangeListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*AssignmentChangeDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AssignmentChangeListReply) Reset() {
-	*x = AssignmentChangeListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[27]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AssignmentChangeListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AssignmentChangeListReply) ProtoMessage() {}
-
-func (x *AssignmentChangeListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[27]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AssignmentChangeListReply.ProtoReflect.Descriptor instead.
-func (*AssignmentChangeListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{27}
-}
-
-func (x *AssignmentChangeListReply) GetData() []*AssignmentChangeDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *AssignmentChangeListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *AssignmentChangeListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *AssignmentChangeListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *AssignmentChangeListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OneAssignmentChangeRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneAssignmentChangeRequest) Reset() {
-	*x = OneAssignmentChangeRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[28]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneAssignmentChangeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneAssignmentChangeRequest) ProtoMessage() {}
-
-func (x *OneAssignmentChangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[28]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneAssignmentChangeRequest.ProtoReflect.Descriptor instead.
-func (*OneAssignmentChangeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{28}
-}
-
-func (x *OneAssignmentChangeRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiAssignmentChangeRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiAssignmentChangeRequest) Reset() {
-	*x = MultiAssignmentChangeRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[29]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiAssignmentChangeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiAssignmentChangeRequest) ProtoMessage() {}
-
-func (x *MultiAssignmentChangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[29]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiAssignmentChangeRequest.ProtoReflect.Descriptor instead.
-func (*MultiAssignmentChangeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{29}
-}
-
-func (x *MultiAssignmentChangeRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -1786,7 +1232,7 @@ type AssignmentPublicationDetailReply struct {
 
 func (x *AssignmentPublicationDetailReply) Reset() {
 	*x = AssignmentPublicationDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[30]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1798,7 +1244,7 @@ func (x *AssignmentPublicationDetailReply) String() string {
 func (*AssignmentPublicationDetailReply) ProtoMessage() {}
 
 func (x *AssignmentPublicationDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[30]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1811,7 +1257,7 @@ func (x *AssignmentPublicationDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentPublicationDetailReply.ProtoReflect.Descriptor instead.
 func (*AssignmentPublicationDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{30}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *AssignmentPublicationDetailReply) GetId() string {
@@ -1858,7 +1304,7 @@ type AssignmentPublicationMultiReply struct {
 
 func (x *AssignmentPublicationMultiReply) Reset() {
 	*x = AssignmentPublicationMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[31]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1870,7 +1316,7 @@ func (x *AssignmentPublicationMultiReply) String() string {
 func (*AssignmentPublicationMultiReply) ProtoMessage() {}
 
 func (x *AssignmentPublicationMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[31]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1883,7 +1329,7 @@ func (x *AssignmentPublicationMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentPublicationMultiReply.ProtoReflect.Descriptor instead.
 func (*AssignmentPublicationMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{31}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AssignmentPublicationMultiReply) GetData() []*AssignmentPublicationDetailReply {
@@ -1911,7 +1357,7 @@ type AssignmentPublicationListReply struct {
 
 func (x *AssignmentPublicationListReply) Reset() {
 	*x = AssignmentPublicationListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[32]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1923,7 +1369,7 @@ func (x *AssignmentPublicationListReply) String() string {
 func (*AssignmentPublicationListReply) ProtoMessage() {}
 
 func (x *AssignmentPublicationListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[32]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1936,7 +1382,7 @@ func (x *AssignmentPublicationListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentPublicationListReply.ProtoReflect.Descriptor instead.
 func (*AssignmentPublicationListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{32}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AssignmentPublicationListReply) GetData() []*AssignmentPublicationDetailReply {
@@ -1984,7 +1430,7 @@ type OneAssignmentPublicationRequest struct {
 
 func (x *OneAssignmentPublicationRequest) Reset() {
 	*x = OneAssignmentPublicationRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[33]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1996,7 +1442,7 @@ func (x *OneAssignmentPublicationRequest) String() string {
 func (*OneAssignmentPublicationRequest) ProtoMessage() {}
 
 func (x *OneAssignmentPublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[33]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2009,7 +1455,7 @@ func (x *OneAssignmentPublicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAssignmentPublicationRequest.ProtoReflect.Descriptor instead.
 func (*OneAssignmentPublicationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{33}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *OneAssignmentPublicationRequest) GetId() string {
@@ -2028,7 +1474,7 @@ type MultiAssignmentPublicationRequest struct {
 
 func (x *MultiAssignmentPublicationRequest) Reset() {
 	*x = MultiAssignmentPublicationRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[34]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2040,7 +1486,7 @@ func (x *MultiAssignmentPublicationRequest) String() string {
 func (*MultiAssignmentPublicationRequest) ProtoMessage() {}
 
 func (x *MultiAssignmentPublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[34]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2053,10 +1499,287 @@ func (x *MultiAssignmentPublicationRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MultiAssignmentPublicationRequest.ProtoReflect.Descriptor instead.
 func (*MultiAssignmentPublicationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{34}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *MultiAssignmentPublicationRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type AssignmentRevisionDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssignmentRevisionDetailReply) Reset() {
+	*x = AssignmentRevisionDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssignmentRevisionDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssignmentRevisionDetailReply) ProtoMessage() {}
+
+func (x *AssignmentRevisionDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssignmentRevisionDetailReply.ProtoReflect.Descriptor instead.
+func (*AssignmentRevisionDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *AssignmentRevisionDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AssignmentRevisionDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *AssignmentRevisionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type AssignmentRevisionMultiReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*AssignmentRevisionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssignmentRevisionMultiReply) Reset() {
+	*x = AssignmentRevisionMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssignmentRevisionMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssignmentRevisionMultiReply) ProtoMessage() {}
+
+func (x *AssignmentRevisionMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssignmentRevisionMultiReply.ProtoReflect.Descriptor instead.
+func (*AssignmentRevisionMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *AssignmentRevisionMultiReply) GetData() []*AssignmentRevisionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type AssignmentRevisionListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*AssignmentRevisionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssignmentRevisionListReply) Reset() {
+	*x = AssignmentRevisionListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssignmentRevisionListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssignmentRevisionListReply) ProtoMessage() {}
+
+func (x *AssignmentRevisionListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssignmentRevisionListReply.ProtoReflect.Descriptor instead.
+func (*AssignmentRevisionListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *AssignmentRevisionListReply) GetData() []*AssignmentRevisionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AssignmentRevisionListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssignmentRevisionListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AssignmentRevisionListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *AssignmentRevisionListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneAssignmentRevisionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneAssignmentRevisionRequest) Reset() {
+	*x = OneAssignmentRevisionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneAssignmentRevisionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneAssignmentRevisionRequest) ProtoMessage() {}
+
+func (x *OneAssignmentRevisionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneAssignmentRevisionRequest.ProtoReflect.Descriptor instead.
+func (*OneAssignmentRevisionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *OneAssignmentRevisionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiAssignmentRevisionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiAssignmentRevisionRequest) Reset() {
+	*x = MultiAssignmentRevisionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiAssignmentRevisionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiAssignmentRevisionRequest) ProtoMessage() {}
+
+func (x *MultiAssignmentRevisionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiAssignmentRevisionRequest.ProtoReflect.Descriptor instead.
+func (*MultiAssignmentRevisionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *MultiAssignmentRevisionRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -2083,7 +1806,7 @@ type AttemptDetailReply struct {
 
 func (x *AttemptDetailReply) Reset() {
 	*x = AttemptDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[35]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2095,7 +1818,7 @@ func (x *AttemptDetailReply) String() string {
 func (*AttemptDetailReply) ProtoMessage() {}
 
 func (x *AttemptDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[35]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2108,7 +1831,7 @@ func (x *AttemptDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptDetailReply.ProtoReflect.Descriptor instead.
 func (*AttemptDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{35}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *AttemptDetailReply) GetId() string {
@@ -2162,7 +1885,7 @@ type AttemptMultiReply struct {
 
 func (x *AttemptMultiReply) Reset() {
 	*x = AttemptMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[36]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2174,7 +1897,7 @@ func (x *AttemptMultiReply) String() string {
 func (*AttemptMultiReply) ProtoMessage() {}
 
 func (x *AttemptMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[36]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2187,7 +1910,7 @@ func (x *AttemptMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptMultiReply.ProtoReflect.Descriptor instead.
 func (*AttemptMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{36}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *AttemptMultiReply) GetData() []*AttemptDetailReply {
@@ -2215,7 +1938,7 @@ type AttemptListReply struct {
 
 func (x *AttemptListReply) Reset() {
 	*x = AttemptListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[37]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2227,7 +1950,7 @@ func (x *AttemptListReply) String() string {
 func (*AttemptListReply) ProtoMessage() {}
 
 func (x *AttemptListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[37]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2240,7 +1963,7 @@ func (x *AttemptListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptListReply.ProtoReflect.Descriptor instead.
 func (*AttemptListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{37}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *AttemptListReply) GetData() []*AttemptDetailReply {
@@ -2288,7 +2011,7 @@ type OneAttemptRequest struct {
 
 func (x *OneAttemptRequest) Reset() {
 	*x = OneAttemptRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[38]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2300,7 +2023,7 @@ func (x *OneAttemptRequest) String() string {
 func (*OneAttemptRequest) ProtoMessage() {}
 
 func (x *OneAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[38]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2313,7 +2036,7 @@ func (x *OneAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAttemptRequest.ProtoReflect.Descriptor instead.
 func (*OneAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{38}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *OneAttemptRequest) GetId() string {
@@ -2332,7 +2055,7 @@ type MultiAttemptRequest struct {
 
 func (x *MultiAttemptRequest) Reset() {
 	*x = MultiAttemptRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[39]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2344,7 +2067,7 @@ func (x *MultiAttemptRequest) String() string {
 func (*MultiAttemptRequest) ProtoMessage() {}
 
 func (x *MultiAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[39]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2357,7 +2080,7 @@ func (x *MultiAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAttemptRequest.ProtoReflect.Descriptor instead.
 func (*MultiAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{39}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *MultiAttemptRequest) GetIds() []string {
@@ -2381,7 +2104,7 @@ type AttemptItemDetailReply struct {
 
 func (x *AttemptItemDetailReply) Reset() {
 	*x = AttemptItemDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[40]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2393,7 +2116,7 @@ func (x *AttemptItemDetailReply) String() string {
 func (*AttemptItemDetailReply) ProtoMessage() {}
 
 func (x *AttemptItemDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[40]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2406,7 +2129,7 @@ func (x *AttemptItemDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptItemDetailReply.ProtoReflect.Descriptor instead.
 func (*AttemptItemDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{40}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *AttemptItemDetailReply) GetId() string {
@@ -2439,7 +2162,7 @@ type AttemptItemMultiReply struct {
 
 func (x *AttemptItemMultiReply) Reset() {
 	*x = AttemptItemMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[41]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2451,7 +2174,7 @@ func (x *AttemptItemMultiReply) String() string {
 func (*AttemptItemMultiReply) ProtoMessage() {}
 
 func (x *AttemptItemMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[41]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2464,7 +2187,7 @@ func (x *AttemptItemMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptItemMultiReply.ProtoReflect.Descriptor instead.
 func (*AttemptItemMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{41}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *AttemptItemMultiReply) GetData() []*AttemptItemDetailReply {
@@ -2492,7 +2215,7 @@ type AttemptItemListReply struct {
 
 func (x *AttemptItemListReply) Reset() {
 	*x = AttemptItemListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[42]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2504,7 +2227,7 @@ func (x *AttemptItemListReply) String() string {
 func (*AttemptItemListReply) ProtoMessage() {}
 
 func (x *AttemptItemListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[42]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2517,7 +2240,7 @@ func (x *AttemptItemListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptItemListReply.ProtoReflect.Descriptor instead.
 func (*AttemptItemListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{42}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *AttemptItemListReply) GetData() []*AttemptItemDetailReply {
@@ -2565,7 +2288,7 @@ type OneAttemptItemRequest struct {
 
 func (x *OneAttemptItemRequest) Reset() {
 	*x = OneAttemptItemRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[43]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2577,7 +2300,7 @@ func (x *OneAttemptItemRequest) String() string {
 func (*OneAttemptItemRequest) ProtoMessage() {}
 
 func (x *OneAttemptItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[43]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2590,7 +2313,7 @@ func (x *OneAttemptItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAttemptItemRequest.ProtoReflect.Descriptor instead.
 func (*OneAttemptItemRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{43}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *OneAttemptItemRequest) GetId() string {
@@ -2609,7 +2332,7 @@ type MultiAttemptItemRequest struct {
 
 func (x *MultiAttemptItemRequest) Reset() {
 	*x = MultiAttemptItemRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[44]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2621,7 +2344,7 @@ func (x *MultiAttemptItemRequest) String() string {
 func (*MultiAttemptItemRequest) ProtoMessage() {}
 
 func (x *MultiAttemptItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[44]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2634,7 +2357,7 @@ func (x *MultiAttemptItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAttemptItemRequest.ProtoReflect.Descriptor instead.
 func (*MultiAttemptItemRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{44}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *MultiAttemptItemRequest) GetIds() []string {
@@ -2664,7 +2387,7 @@ type BankDetailReply struct {
 
 func (x *BankDetailReply) Reset() {
 	*x = BankDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[45]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2676,7 +2399,7 @@ func (x *BankDetailReply) String() string {
 func (*BankDetailReply) ProtoMessage() {}
 
 func (x *BankDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[45]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2689,7 +2412,7 @@ func (x *BankDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankDetailReply.ProtoReflect.Descriptor instead.
 func (*BankDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{45}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *BankDetailReply) GetId() string {
@@ -2743,7 +2466,7 @@ type BankMultiReply struct {
 
 func (x *BankMultiReply) Reset() {
 	*x = BankMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[46]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2755,7 +2478,7 @@ func (x *BankMultiReply) String() string {
 func (*BankMultiReply) ProtoMessage() {}
 
 func (x *BankMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[46]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2768,7 +2491,7 @@ func (x *BankMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankMultiReply.ProtoReflect.Descriptor instead.
 func (*BankMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{46}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *BankMultiReply) GetData() []*BankDetailReply {
@@ -2796,7 +2519,7 @@ type BankListReply struct {
 
 func (x *BankListReply) Reset() {
 	*x = BankListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[47]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2808,7 +2531,7 @@ func (x *BankListReply) String() string {
 func (*BankListReply) ProtoMessage() {}
 
 func (x *BankListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[47]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2821,7 +2544,7 @@ func (x *BankListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankListReply.ProtoReflect.Descriptor instead.
 func (*BankListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{47}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *BankListReply) GetData() []*BankDetailReply {
@@ -2869,7 +2592,7 @@ type OneBankRequest struct {
 
 func (x *OneBankRequest) Reset() {
 	*x = OneBankRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[48]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2881,7 +2604,7 @@ func (x *OneBankRequest) String() string {
 func (*OneBankRequest) ProtoMessage() {}
 
 func (x *OneBankRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[48]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2894,7 +2617,7 @@ func (x *OneBankRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneBankRequest.ProtoReflect.Descriptor instead.
 func (*OneBankRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{48}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *OneBankRequest) GetId() string {
@@ -2913,7 +2636,7 @@ type MultiBankRequest struct {
 
 func (x *MultiBankRequest) Reset() {
 	*x = MultiBankRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[49]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2925,7 +2648,7 @@ func (x *MultiBankRequest) String() string {
 func (*MultiBankRequest) ProtoMessage() {}
 
 func (x *MultiBankRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[49]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2938,7 +2661,7 @@ func (x *MultiBankRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiBankRequest.ProtoReflect.Descriptor instead.
 func (*MultiBankRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{49}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *MultiBankRequest) GetIds() []string {
@@ -2966,7 +2689,7 @@ type BankGrantDetailReply struct {
 
 func (x *BankGrantDetailReply) Reset() {
 	*x = BankGrantDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[50]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2978,7 +2701,7 @@ func (x *BankGrantDetailReply) String() string {
 func (*BankGrantDetailReply) ProtoMessage() {}
 
 func (x *BankGrantDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[50]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2991,7 +2714,7 @@ func (x *BankGrantDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankGrantDetailReply.ProtoReflect.Descriptor instead.
 func (*BankGrantDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{50}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *BankGrantDetailReply) GetId() string {
@@ -3038,7 +2761,7 @@ type BankGrantMultiReply struct {
 
 func (x *BankGrantMultiReply) Reset() {
 	*x = BankGrantMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[51]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3050,7 +2773,7 @@ func (x *BankGrantMultiReply) String() string {
 func (*BankGrantMultiReply) ProtoMessage() {}
 
 func (x *BankGrantMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[51]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3063,7 +2786,7 @@ func (x *BankGrantMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankGrantMultiReply.ProtoReflect.Descriptor instead.
 func (*BankGrantMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{51}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *BankGrantMultiReply) GetData() []*BankGrantDetailReply {
@@ -3091,7 +2814,7 @@ type BankGrantListReply struct {
 
 func (x *BankGrantListReply) Reset() {
 	*x = BankGrantListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[52]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3103,7 +2826,7 @@ func (x *BankGrantListReply) String() string {
 func (*BankGrantListReply) ProtoMessage() {}
 
 func (x *BankGrantListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[52]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3116,7 +2839,7 @@ func (x *BankGrantListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankGrantListReply.ProtoReflect.Descriptor instead.
 func (*BankGrantListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{52}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *BankGrantListReply) GetData() []*BankGrantDetailReply {
@@ -3164,7 +2887,7 @@ type OneBankGrantRequest struct {
 
 func (x *OneBankGrantRequest) Reset() {
 	*x = OneBankGrantRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[53]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3176,7 +2899,7 @@ func (x *OneBankGrantRequest) String() string {
 func (*OneBankGrantRequest) ProtoMessage() {}
 
 func (x *OneBankGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[53]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3189,7 +2912,7 @@ func (x *OneBankGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneBankGrantRequest.ProtoReflect.Descriptor instead.
 func (*OneBankGrantRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{53}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *OneBankGrantRequest) GetId() string {
@@ -3208,7 +2931,7 @@ type MultiBankGrantRequest struct {
 
 func (x *MultiBankGrantRequest) Reset() {
 	*x = MultiBankGrantRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[54]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3220,7 +2943,7 @@ func (x *MultiBankGrantRequest) String() string {
 func (*MultiBankGrantRequest) ProtoMessage() {}
 
 func (x *MultiBankGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[54]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3233,7 +2956,7 @@ func (x *MultiBankGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiBankGrantRequest.ProtoReflect.Descriptor instead.
 func (*MultiBankGrantRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{54}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *MultiBankGrantRequest) GetIds() []string {
@@ -3263,7 +2986,7 @@ type CandidateStateDetailReply struct {
 
 func (x *CandidateStateDetailReply) Reset() {
 	*x = CandidateStateDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[55]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3275,7 +2998,7 @@ func (x *CandidateStateDetailReply) String() string {
 func (*CandidateStateDetailReply) ProtoMessage() {}
 
 func (x *CandidateStateDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[55]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3288,7 +3011,7 @@ func (x *CandidateStateDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CandidateStateDetailReply.ProtoReflect.Descriptor instead.
 func (*CandidateStateDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{55}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *CandidateStateDetailReply) GetId() string {
@@ -3342,7 +3065,7 @@ type CandidateStateMultiReply struct {
 
 func (x *CandidateStateMultiReply) Reset() {
 	*x = CandidateStateMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[56]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3354,7 +3077,7 @@ func (x *CandidateStateMultiReply) String() string {
 func (*CandidateStateMultiReply) ProtoMessage() {}
 
 func (x *CandidateStateMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[56]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3367,7 +3090,7 @@ func (x *CandidateStateMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CandidateStateMultiReply.ProtoReflect.Descriptor instead.
 func (*CandidateStateMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{56}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *CandidateStateMultiReply) GetData() []*CandidateStateDetailReply {
@@ -3395,7 +3118,7 @@ type CandidateStateListReply struct {
 
 func (x *CandidateStateListReply) Reset() {
 	*x = CandidateStateListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[57]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3407,7 +3130,7 @@ func (x *CandidateStateListReply) String() string {
 func (*CandidateStateListReply) ProtoMessage() {}
 
 func (x *CandidateStateListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[57]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3420,7 +3143,7 @@ func (x *CandidateStateListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CandidateStateListReply.ProtoReflect.Descriptor instead.
 func (*CandidateStateListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{57}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *CandidateStateListReply) GetData() []*CandidateStateDetailReply {
@@ -3468,7 +3191,7 @@ type OneCandidateStateRequest struct {
 
 func (x *OneCandidateStateRequest) Reset() {
 	*x = OneCandidateStateRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[58]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3480,7 +3203,7 @@ func (x *OneCandidateStateRequest) String() string {
 func (*OneCandidateStateRequest) ProtoMessage() {}
 
 func (x *OneCandidateStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[58]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3493,7 +3216,7 @@ func (x *OneCandidateStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneCandidateStateRequest.ProtoReflect.Descriptor instead.
 func (*OneCandidateStateRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{58}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *OneCandidateStateRequest) GetId() string {
@@ -3512,7 +3235,7 @@ type MultiCandidateStateRequest struct {
 
 func (x *MultiCandidateStateRequest) Reset() {
 	*x = MultiCandidateStateRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[59]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3524,7 +3247,7 @@ func (x *MultiCandidateStateRequest) String() string {
 func (*MultiCandidateStateRequest) ProtoMessage() {}
 
 func (x *MultiCandidateStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[59]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3537,7 +3260,7 @@ func (x *MultiCandidateStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiCandidateStateRequest.ProtoReflect.Descriptor instead.
 func (*MultiCandidateStateRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{59}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *MultiCandidateStateRequest) GetIds() []string {
@@ -3561,7 +3284,7 @@ type CommandReceiptDetailReply struct {
 
 func (x *CommandReceiptDetailReply) Reset() {
 	*x = CommandReceiptDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[60]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3573,7 +3296,7 @@ func (x *CommandReceiptDetailReply) String() string {
 func (*CommandReceiptDetailReply) ProtoMessage() {}
 
 func (x *CommandReceiptDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[60]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3586,7 +3309,7 @@ func (x *CommandReceiptDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommandReceiptDetailReply.ProtoReflect.Descriptor instead.
 func (*CommandReceiptDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{60}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *CommandReceiptDetailReply) GetId() string {
@@ -3619,7 +3342,7 @@ type CommandReceiptMultiReply struct {
 
 func (x *CommandReceiptMultiReply) Reset() {
 	*x = CommandReceiptMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[61]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3631,7 +3354,7 @@ func (x *CommandReceiptMultiReply) String() string {
 func (*CommandReceiptMultiReply) ProtoMessage() {}
 
 func (x *CommandReceiptMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[61]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3644,7 +3367,7 @@ func (x *CommandReceiptMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommandReceiptMultiReply.ProtoReflect.Descriptor instead.
 func (*CommandReceiptMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{61}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *CommandReceiptMultiReply) GetData() []*CommandReceiptDetailReply {
@@ -3672,7 +3395,7 @@ type CommandReceiptListReply struct {
 
 func (x *CommandReceiptListReply) Reset() {
 	*x = CommandReceiptListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[62]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3684,7 +3407,7 @@ func (x *CommandReceiptListReply) String() string {
 func (*CommandReceiptListReply) ProtoMessage() {}
 
 func (x *CommandReceiptListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[62]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3697,7 +3420,7 @@ func (x *CommandReceiptListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommandReceiptListReply.ProtoReflect.Descriptor instead.
 func (*CommandReceiptListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{62}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *CommandReceiptListReply) GetData() []*CommandReceiptDetailReply {
@@ -3745,7 +3468,7 @@ type OneCommandReceiptRequest struct {
 
 func (x *OneCommandReceiptRequest) Reset() {
 	*x = OneCommandReceiptRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[63]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3757,7 +3480,7 @@ func (x *OneCommandReceiptRequest) String() string {
 func (*OneCommandReceiptRequest) ProtoMessage() {}
 
 func (x *OneCommandReceiptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[63]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3770,7 +3493,7 @@ func (x *OneCommandReceiptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneCommandReceiptRequest.ProtoReflect.Descriptor instead.
 func (*OneCommandReceiptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{63}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *OneCommandReceiptRequest) GetId() string {
@@ -3789,7 +3512,7 @@ type MultiCommandReceiptRequest struct {
 
 func (x *MultiCommandReceiptRequest) Reset() {
 	*x = MultiCommandReceiptRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[64]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3801,7 +3524,7 @@ func (x *MultiCommandReceiptRequest) String() string {
 func (*MultiCommandReceiptRequest) ProtoMessage() {}
 
 func (x *MultiCommandReceiptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[64]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3814,7 +3537,7 @@ func (x *MultiCommandReceiptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiCommandReceiptRequest.ProtoReflect.Descriptor instead.
 func (*MultiCommandReceiptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{64}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *MultiCommandReceiptRequest) GetIds() []string {
@@ -3824,33 +3547,71 @@ func (x *MultiCommandReceiptRequest) GetIds() []string {
 	return nil
 }
 
-type EffectiveResultChangeDetailReply struct {
+type DefinitionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 草稿版本
+	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
+	// 发布版本
+	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 题库
+	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
+	// 来源服务
+	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
+	// 来源对象
+	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
+	// 权限修订
+	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	// 在途申请
+	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
+	// 停止新引用
+	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
+	// 披露上限
+	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
+	// 不可变定义类型
+	ResourceKind string `protobuf:"bytes,12,opt,name=resource_kind,json=resourceKind,proto3" json:"resource_kind,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// 开关
+	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
+	// 租户可见范围
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"`
+	// 成员门户动作准入模式
+	MemberScope *string `protobuf:"bytes,251,opt,name=member_scope,json=memberScope,proto3,oneof" json:"member_scope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identity_codes,json=identityCodes,proto3" json:"identity_codes,omitempty"`
+	// 当前草稿版本
+	DraftVersion *DefinitionVersionDetailReply `protobuf:"bytes,20,opt,name=draft_version,json=draftVersion,proto3,oneof" json:"draft_version,omitempty"`
+	// 当前发布版本
+	PublishedVersion *DefinitionVersionDetailReply `protobuf:"bytes,21,opt,name=published_version,json=publishedVersion,proto3,oneof" json:"published_version,omitempty"` // 边
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
-func (x *EffectiveResultChangeDetailReply) Reset() {
-	*x = EffectiveResultChangeDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[65]
+func (x *DefinitionDetailReply) Reset() {
+	*x = DefinitionDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *EffectiveResultChangeDetailReply) String() string {
+func (x *DefinitionDetailReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*EffectiveResultChangeDetailReply) ProtoMessage() {}
+func (*DefinitionDetailReply) ProtoMessage() {}
 
-func (x *EffectiveResultChangeDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[65]
+func (x *DefinitionDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3861,54 +3622,187 @@ func (x *EffectiveResultChangeDetailReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use EffectiveResultChangeDetailReply.ProtoReflect.Descriptor instead.
-func (*EffectiveResultChangeDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{65}
+// Deprecated: Use DefinitionDetailReply.ProtoReflect.Descriptor instead.
+func (*DefinitionDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{60}
 }
 
-func (x *EffectiveResultChangeDetailReply) GetId() string {
+func (x *DefinitionDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *EffectiveResultChangeDetailReply) GetCreateTime() *timestamppb.Timestamp {
+func (x *DefinitionDetailReply) GetDraftVersionId() string {
+	if x != nil && x.DraftVersionId != nil {
+		return *x.DraftVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionDetailReply) GetPublishedVersionId() string {
+	if x != nil && x.PublishedVersionId != nil {
+		return *x.PublishedVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionDetailReply) GetBankId() string {
+	if x != nil {
+		return x.BankId
+	}
+	return ""
+}
+
+func (x *DefinitionDetailReply) GetSourceService() string {
+	if x != nil {
+		return x.SourceService
+	}
+	return ""
+}
+
+func (x *DefinitionDetailReply) GetSourceId() string {
+	if x != nil {
+		return x.SourceId
+	}
+	return ""
+}
+
+func (x *DefinitionDetailReply) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+func (x *DefinitionDetailReply) GetPendingId() string {
+	if x != nil {
+		return x.PendingId
+	}
+	return ""
+}
+
+func (x *DefinitionDetailReply) GetRetired() bool {
+	if x != nil {
+		return x.Retired
+	}
+	return false
+}
+
+func (x *DefinitionDetailReply) GetDisclosureCap() int32 {
+	if x != nil {
+		return x.DisclosureCap
+	}
+	return 0
+}
+
+func (x *DefinitionDetailReply) GetResourceKind() string {
+	if x != nil {
+		return x.ResourceKind
+	}
+	return ""
+}
+
+func (x *DefinitionDetailReply) GetCreateTime() *timestamppb.Timestamp {
 	if x != nil {
 		return x.CreateTime
 	}
 	return nil
 }
 
-func (x *EffectiveResultChangeDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+func (x *DefinitionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
 	if x != nil {
 		return x.UpdateTime
 	}
 	return nil
 }
 
-type EffectiveResultChangeMultiReply struct {
-	state         protoimpl.MessageState              `protogen:"open.v1"`
-	Data          []*EffectiveResultChangeDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+func (x *DefinitionDetailReply) GetSwitch() bool {
+	if x != nil {
+		return x.Switch
+	}
+	return false
+}
+
+func (x *DefinitionDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *DefinitionDetailReply) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *DefinitionDetailReply) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *DefinitionDetailReply) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *DefinitionDetailReply) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *DefinitionDetailReply) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *DefinitionDetailReply) GetDraftVersion() *DefinitionVersionDetailReply {
+	if x != nil {
+		return x.DraftVersion
+	}
+	return nil
+}
+
+func (x *DefinitionDetailReply) GetPublishedVersion() *DefinitionVersionDetailReply {
+	if x != nil {
+		return x.PublishedVersion
+	}
+	return nil
+}
+
+type DefinitionMultiReply struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Data          []*DefinitionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *EffectiveResultChangeMultiReply) Reset() {
-	*x = EffectiveResultChangeMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[66]
+func (x *DefinitionMultiReply) Reset() {
+	*x = DefinitionMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *EffectiveResultChangeMultiReply) String() string {
+func (x *DefinitionMultiReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*EffectiveResultChangeMultiReply) ProtoMessage() {}
+func (*DefinitionMultiReply) ProtoMessage() {}
 
-func (x *EffectiveResultChangeMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[66]
+func (x *DefinitionMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3919,22 +3813,300 @@ func (x *EffectiveResultChangeMultiReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use EffectiveResultChangeMultiReply.ProtoReflect.Descriptor instead.
-func (*EffectiveResultChangeMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{66}
+// Deprecated: Use DefinitionMultiReply.ProtoReflect.Descriptor instead.
+func (*DefinitionMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{61}
 }
 
-func (x *EffectiveResultChangeMultiReply) GetData() []*EffectiveResultChangeDetailReply {
+func (x *DefinitionMultiReply) GetData() []*DefinitionDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-type EffectiveResultChangeListReply struct {
+type DefinitionRowsItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 草稿版本
+	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
+	// 发布版本
+	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 题库
+	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
+	// 来源服务
+	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
+	// 来源对象
+	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
+	// 权限修订
+	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	// 在途申请
+	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
+	// 停止新引用
+	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
+	// 披露上限
+	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
+	// 不可变定义类型
+	ResourceKind string `protobuf:"bytes,12,opt,name=resource_kind,json=resourceKind,proto3" json:"resource_kind,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// 开关
+	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
+	// 租户可见范围
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"`
+	// 成员门户动作准入模式
+	MemberScope *string `protobuf:"bytes,251,opt,name=member_scope,json=memberScope,proto3,oneof" json:"member_scope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identity_codes,json=identityCodes,proto3" json:"identity_codes,omitempty"`
+	// 当前草稿版本
+	DraftVersion *DefinitionVersionRowsItem `protobuf:"bytes,20,opt,name=draft_version,json=draftVersion,proto3,oneof" json:"draft_version,omitempty"`
+	// 当前发布版本
+	PublishedVersion *DefinitionVersionRowsItem `protobuf:"bytes,21,opt,name=published_version,json=publishedVersion,proto3,oneof" json:"published_version,omitempty"` // 边
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *DefinitionRowsItem) Reset() {
+	*x = DefinitionRowsItem{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionRowsItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionRowsItem) ProtoMessage() {}
+
+func (x *DefinitionRowsItem) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionRowsItem.ProtoReflect.Descriptor instead.
+func (*DefinitionRowsItem) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *DefinitionRowsItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetDraftVersionId() string {
+	if x != nil && x.DraftVersionId != nil {
+		return *x.DraftVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetPublishedVersionId() string {
+	if x != nil && x.PublishedVersionId != nil {
+		return *x.PublishedVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetBankId() string {
+	if x != nil {
+		return x.BankId
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetSourceService() string {
+	if x != nil {
+		return x.SourceService
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetSourceId() string {
+	if x != nil {
+		return x.SourceId
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+func (x *DefinitionRowsItem) GetPendingId() string {
+	if x != nil {
+		return x.PendingId
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetRetired() bool {
+	if x != nil {
+		return x.Retired
+	}
+	return false
+}
+
+func (x *DefinitionRowsItem) GetDisclosureCap() int32 {
+	if x != nil {
+		return x.DisclosureCap
+	}
+	return 0
+}
+
+func (x *DefinitionRowsItem) GetResourceKind() string {
+	if x != nil {
+		return x.ResourceKind
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *DefinitionRowsItem) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *DefinitionRowsItem) GetSwitch() bool {
+	if x != nil {
+		return x.Switch
+	}
+	return false
+}
+
+func (x *DefinitionRowsItem) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *DefinitionRowsItem) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *DefinitionRowsItem) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *DefinitionRowsItem) GetDraftVersion() *DefinitionVersionRowsItem {
+	if x != nil {
+		return x.DraftVersion
+	}
+	return nil
+}
+
+func (x *DefinitionRowsItem) GetPublishedVersion() *DefinitionVersionRowsItem {
+	if x != nil {
+		return x.PublishedVersion
+	}
+	return nil
+}
+
+type DefinitionRowsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*DefinitionRowsItem  `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionRowsReply) Reset() {
+	*x = DefinitionRowsReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionRowsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionRowsReply) ProtoMessage() {}
+
+func (x *DefinitionRowsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionRowsReply.ProtoReflect.Descriptor instead.
+func (*DefinitionRowsReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{63}
+}
+
+func (x *DefinitionRowsReply) GetData() []*DefinitionRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type DefinitionListReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 数据
-	Data []*EffectiveResultChangeDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Data []*DefinitionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	// 当前页
 	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
 	// 每页条数
@@ -3947,21 +4119,21 @@ type EffectiveResultChangeListReply struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *EffectiveResultChangeListReply) Reset() {
-	*x = EffectiveResultChangeListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[67]
+func (x *DefinitionListReply) Reset() {
+	*x = DefinitionListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *EffectiveResultChangeListReply) String() string {
+func (x *DefinitionListReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*EffectiveResultChangeListReply) ProtoMessage() {}
+func (*DefinitionListReply) ProtoMessage() {}
 
-func (x *EffectiveResultChangeListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[67]
+func (x *DefinitionListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3972,47 +4144,47 @@ func (x *EffectiveResultChangeListReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use EffectiveResultChangeListReply.ProtoReflect.Descriptor instead.
-func (*EffectiveResultChangeListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{67}
+// Deprecated: Use DefinitionListReply.ProtoReflect.Descriptor instead.
+func (*DefinitionListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{64}
 }
 
-func (x *EffectiveResultChangeListReply) GetData() []*EffectiveResultChangeDetailReply {
+func (x *DefinitionListReply) GetData() []*DefinitionRowsItem {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-func (x *EffectiveResultChangeListReply) GetPage() int32 {
+func (x *DefinitionListReply) GetPage() int32 {
 	if x != nil {
 		return x.Page
 	}
 	return 0
 }
 
-func (x *EffectiveResultChangeListReply) GetPageSize() int32 {
+func (x *DefinitionListReply) GetPageSize() int32 {
 	if x != nil {
 		return x.PageSize
 	}
 	return 0
 }
 
-func (x *EffectiveResultChangeListReply) GetCount() int64 {
+func (x *DefinitionListReply) GetCount() int64 {
 	if x != nil {
 		return x.Count
 	}
 	return 0
 }
 
-func (x *EffectiveResultChangeListReply) GetTotalPages() int32 {
+func (x *DefinitionListReply) GetTotalPages() int32 {
 	if x != nil {
 		return x.TotalPages
 	}
 	return 0
 }
 
-type OneEffectiveResultChangeRequest struct {
+type OneDefinitionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -4020,21 +4192,21 @@ type OneEffectiveResultChangeRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *OneEffectiveResultChangeRequest) Reset() {
-	*x = OneEffectiveResultChangeRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[68]
+func (x *OneDefinitionRequest) Reset() {
+	*x = OneDefinitionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *OneEffectiveResultChangeRequest) String() string {
+func (x *OneDefinitionRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*OneEffectiveResultChangeRequest) ProtoMessage() {}
+func (*OneDefinitionRequest) ProtoMessage() {}
 
-func (x *OneEffectiveResultChangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[68]
+func (x *OneDefinitionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4045,39 +4217,364 @@ func (x *OneEffectiveResultChangeRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use OneEffectiveResultChangeRequest.ProtoReflect.Descriptor instead.
-func (*OneEffectiveResultChangeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{68}
+// Deprecated: Use OneDefinitionRequest.ProtoReflect.Descriptor instead.
+func (*OneDefinitionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{65}
 }
 
-func (x *OneEffectiveResultChangeRequest) GetId() string {
+func (x *OneDefinitionRequest) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-type MultiEffectiveResultChangeRequest struct {
+type MultiDefinitionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *MultiEffectiveResultChangeRequest) Reset() {
-	*x = MultiEffectiveResultChangeRequest{}
+func (x *MultiDefinitionRequest) Reset() {
+	*x = MultiDefinitionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiDefinitionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiDefinitionRequest) ProtoMessage() {}
+
+func (x *MultiDefinitionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiDefinitionRequest.ProtoReflect.Descriptor instead.
+func (*MultiDefinitionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *MultiDefinitionRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type DefinitionDraftInput struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// [必填] 聚合内容摘要
+	AggregateHash string `protobuf:"bytes,9,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
+	// 基准版本
+	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
+	// [必填] 分类型的版本正文，不含答案依据、元数据和独立题位
+	Body string `protobuf:"bytes,13,opt,name=body,proto3" json:"body,omitempty"`
+	// 派生来源版本
+	DerivedFromVersionId string `protobuf:"bytes,6,opt,name=derived_from_version_id,json=derivedFromVersionId,proto3" json:"derived_from_version_id,omitempty"`
+	// [必填] 难度
+	Difficulty string `protobuf:"bytes,5,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
+	// [必填] 类型
+	Kind string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	// [必填] 来源与用途许可
+	RightsSpec string `protobuf:"bytes,8,opt,name=rights_spec,json=rightsSpec,proto3" json:"rights_spec,omitempty"`
+	// 结构版本
+	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
+	// [必填] 标题
+	Title         string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionDraftInput) Reset() {
+	*x = DefinitionDraftInput{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionDraftInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionDraftInput) ProtoMessage() {}
+
+func (x *DefinitionDraftInput) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionDraftInput.ProtoReflect.Descriptor instead.
+func (*DefinitionDraftInput) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *DefinitionDraftInput) GetAggregateHash() string {
+	if x != nil {
+		return x.AggregateHash
+	}
+	return ""
+}
+
+func (x *DefinitionDraftInput) GetBaseVersionId() string {
+	if x != nil {
+		return x.BaseVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionDraftInput) GetBody() string {
+	if x != nil {
+		return x.Body
+	}
+	return ""
+}
+
+func (x *DefinitionDraftInput) GetDerivedFromVersionId() string {
+	if x != nil {
+		return x.DerivedFromVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionDraftInput) GetDifficulty() string {
+	if x != nil {
+		return x.Difficulty
+	}
+	return ""
+}
+
+func (x *DefinitionDraftInput) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *DefinitionDraftInput) GetRightsSpec() string {
+	if x != nil {
+		return x.RightsSpec
+	}
+	return ""
+}
+
+func (x *DefinitionDraftInput) GetSchemaVersion() int32 {
+	if x != nil {
+		return x.SchemaVersion
+	}
+	return 0
+}
+
+func (x *DefinitionDraftInput) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+type AddDefinitionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// [必填] 题库
+	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
+	// 来源服务
+	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
+	// 来源对象
+	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
+	// 权限修订
+	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	// 在途申请
+	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
+	// 停止新引用
+	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
+	// 披露上限
+	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
+	// [必填] 不可变定义类型
+	ResourceKind string `protobuf:"bytes,12,opt,name=resource_kind,json=resourceKind,proto3" json:"resource_kind,omitempty"`
+	// 开关
+	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
+	// 租户可见范围 取值:internal,cross,public,none
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=member_scope,json=memberScope,proto3,oneof" json:"member_scope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identity_codes,json=identityCodes,proto3" json:"identity_codes,omitempty"`
+	// 首个草稿完整 payload
+	Draft         *DefinitionDraftInput `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddDefinitionRequest) Reset() {
+	*x = AddDefinitionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddDefinitionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddDefinitionRequest) ProtoMessage() {}
+
+func (x *AddDefinitionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddDefinitionRequest.ProtoReflect.Descriptor instead.
+func (*AddDefinitionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{68}
+}
+
+func (x *AddDefinitionRequest) GetBankId() string {
+	if x != nil {
+		return x.BankId
+	}
+	return ""
+}
+
+func (x *AddDefinitionRequest) GetSourceService() string {
+	if x != nil {
+		return x.SourceService
+	}
+	return ""
+}
+
+func (x *AddDefinitionRequest) GetSourceId() string {
+	if x != nil {
+		return x.SourceId
+	}
+	return ""
+}
+
+func (x *AddDefinitionRequest) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+func (x *AddDefinitionRequest) GetPendingId() string {
+	if x != nil {
+		return x.PendingId
+	}
+	return ""
+}
+
+func (x *AddDefinitionRequest) GetRetired() bool {
+	if x != nil {
+		return x.Retired
+	}
+	return false
+}
+
+func (x *AddDefinitionRequest) GetDisclosureCap() int32 {
+	if x != nil {
+		return x.DisclosureCap
+	}
+	return 0
+}
+
+func (x *AddDefinitionRequest) GetResourceKind() string {
+	if x != nil {
+		return x.ResourceKind
+	}
+	return ""
+}
+
+func (x *AddDefinitionRequest) GetSwitch() bool {
+	if x != nil {
+		return x.Switch
+	}
+	return false
+}
+
+func (x *AddDefinitionRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *AddDefinitionRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *AddDefinitionRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *AddDefinitionRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *AddDefinitionRequest) GetDraft() *DefinitionDraftInput {
+	if x != nil {
+		return x.Draft
+	}
+	return nil
+}
+
+type AddDefinitionDraftRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	SourceVersionId *string                `protobuf:"bytes,2,opt,name=source_version_id,json=sourceVersionId,proto3,oneof" json:"source_version_id,omitempty"`
+	Draft           *DefinitionDraftInput  `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *AddDefinitionDraftRequest) Reset() {
+	*x = AddDefinitionDraftRequest{}
 	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *MultiEffectiveResultChangeRequest) String() string {
+func (x *AddDefinitionDraftRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*MultiEffectiveResultChangeRequest) ProtoMessage() {}
+func (*AddDefinitionDraftRequest) ProtoMessage() {}
 
-func (x *MultiEffectiveResultChangeRequest) ProtoReflect() protoreflect.Message {
+func (x *AddDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -4089,12 +4586,1470 @@ func (x *MultiEffectiveResultChangeRequest) ProtoReflect() protoreflect.Message 
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use MultiEffectiveResultChangeRequest.ProtoReflect.Descriptor instead.
-func (*MultiEffectiveResultChangeRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use AddDefinitionDraftRequest.ProtoReflect.Descriptor instead.
+func (*AddDefinitionDraftRequest) Descriptor() ([]byte, []int) {
 	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{69}
 }
 
-func (x *MultiEffectiveResultChangeRequest) GetIds() []string {
+func (x *AddDefinitionDraftRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AddDefinitionDraftRequest) GetSourceVersionId() string {
+	if x != nil && x.SourceVersionId != nil {
+		return *x.SourceVersionId
+	}
+	return ""
+}
+
+func (x *AddDefinitionDraftRequest) GetDraft() *DefinitionDraftInput {
+	if x != nil {
+		return x.Draft
+	}
+	return nil
+}
+
+type EditDefinitionDraftRequest struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
+	Draft               *DefinitionDraftInput  `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *EditDefinitionDraftRequest) Reset() {
+	*x = EditDefinitionDraftRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditDefinitionDraftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditDefinitionDraftRequest) ProtoMessage() {}
+
+func (x *EditDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditDefinitionDraftRequest.ProtoReflect.Descriptor instead.
+func (*EditDefinitionDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *EditDefinitionDraftRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditDefinitionDraftRequest) GetExpectedContentHash() string {
+	if x != nil {
+		return x.ExpectedContentHash
+	}
+	return ""
+}
+
+func (x *EditDefinitionDraftRequest) GetDraft() *DefinitionDraftInput {
+	if x != nil {
+		return x.Draft
+	}
+	return nil
+}
+
+type PublishDefinitionDraftRequest struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *PublishDefinitionDraftRequest) Reset() {
+	*x = PublishDefinitionDraftRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublishDefinitionDraftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublishDefinitionDraftRequest) ProtoMessage() {}
+
+func (x *PublishDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublishDefinitionDraftRequest.ProtoReflect.Descriptor instead.
+func (*PublishDefinitionDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *PublishDefinitionDraftRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PublishDefinitionDraftRequest) GetExpectedContentHash() string {
+	if x != nil {
+		return x.ExpectedContentHash
+	}
+	return ""
+}
+
+type DelDefinitionDraftRequest struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *DelDefinitionDraftRequest) Reset() {
+	*x = DelDefinitionDraftRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DelDefinitionDraftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DelDefinitionDraftRequest) ProtoMessage() {}
+
+func (x *DelDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DelDefinitionDraftRequest.ProtoReflect.Descriptor instead.
+func (*DelDefinitionDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *DelDefinitionDraftRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DelDefinitionDraftRequest) GetExpectedContentHash() string {
+	if x != nil {
+		return x.ExpectedContentHash
+	}
+	return ""
+}
+
+type ActivateDefinitionVersionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 目标历史版本 ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 操作开始时观察到的生效版本，防止并发覆盖。
+	ExpectedPublishedVersionId string `protobuf:"bytes,2,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *ActivateDefinitionVersionRequest) Reset() {
+	*x = ActivateDefinitionVersionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActivateDefinitionVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActivateDefinitionVersionRequest) ProtoMessage() {}
+
+func (x *ActivateDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActivateDefinitionVersionRequest.ProtoReflect.Descriptor instead.
+func (*ActivateDefinitionVersionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *ActivateDefinitionVersionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ActivateDefinitionVersionRequest) GetExpectedPublishedVersionId() string {
+	if x != nil {
+		return x.ExpectedPublishedVersionId
+	}
+	return ""
+}
+
+type DefinitionVersionDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 测评定义
+	DefinitionId string `protobuf:"bytes,2,opt,name=definition_id,json=definitionId,proto3" json:"definition_id,omitempty"`
+	// 类型
+	Kind string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	// 难度
+	Difficulty string `protobuf:"bytes,5,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
+	// 派生来源版本
+	DerivedFromVersionId string `protobuf:"bytes,6,opt,name=derived_from_version_id,json=derivedFromVersionId,proto3" json:"derived_from_version_id,omitempty"`
+	// 来源与用途许可
+	RightsSpec string `protobuf:"bytes,8,opt,name=rights_spec,json=rightsSpec,proto3" json:"rights_spec,omitempty"`
+	// 聚合内容摘要
+	AggregateHash string `protobuf:"bytes,9,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
+	// 基准版本
+	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
+	// 结构版本
+	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
+	// 分类型的版本正文，不含答案依据、元数据和独立题位
+	Body string `protobuf:"bytes,13,opt,name=body,proto3" json:"body,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// 标题
+	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
+	// 资源内单调递增修订号
+	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 版本生命周期
+	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
+	// 发布时间
+	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"`
+	// 发布员工 ID
+	PublishedByStaff *string `protobuf:"bytes,243,opt,name=published_by_staff,json=publishedByStaff,proto3,oneof" json:"published_by_staff,omitempty"` // 边
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *DefinitionVersionDetailReply) Reset() {
+	*x = DefinitionVersionDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionVersionDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionVersionDetailReply) ProtoMessage() {}
+
+func (x *DefinitionVersionDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionVersionDetailReply.ProtoReflect.Descriptor instead.
+func (*DefinitionVersionDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *DefinitionVersionDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetDefinitionId() string {
+	if x != nil {
+		return x.DefinitionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetDifficulty() string {
+	if x != nil {
+		return x.Difficulty
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetDerivedFromVersionId() string {
+	if x != nil {
+		return x.DerivedFromVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetRightsSpec() string {
+	if x != nil {
+		return x.RightsSpec
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetAggregateHash() string {
+	if x != nil {
+		return x.AggregateHash
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetBaseVersionId() string {
+	if x != nil {
+		return x.BaseVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetSchemaVersion() int32 {
+	if x != nil {
+		return x.SchemaVersion
+	}
+	return 0
+}
+
+func (x *DefinitionVersionDetailReply) GetBody() string {
+	if x != nil {
+		return x.Body
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *DefinitionVersionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *DefinitionVersionDetailReply) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *DefinitionVersionDetailReply) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *DefinitionVersionDetailReply) GetPublishedTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PublishedTime
+	}
+	return nil
+}
+
+func (x *DefinitionVersionDetailReply) GetPublishedByStaff() string {
+	if x != nil && x.PublishedByStaff != nil {
+		return *x.PublishedByStaff
+	}
+	return ""
+}
+
+type DefinitionVersionMultiReply struct {
+	state         protoimpl.MessageState          `protogen:"open.v1"`
+	Data          []*DefinitionVersionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionVersionMultiReply) Reset() {
+	*x = DefinitionVersionMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionVersionMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionVersionMultiReply) ProtoMessage() {}
+
+func (x *DefinitionVersionMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionVersionMultiReply.ProtoReflect.Descriptor instead.
+func (*DefinitionVersionMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *DefinitionVersionMultiReply) GetData() []*DefinitionVersionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type DefinitionVersionRowsItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 测评定义
+	DefinitionId string `protobuf:"bytes,2,opt,name=definition_id,json=definitionId,proto3" json:"definition_id,omitempty"`
+	// 类型
+	Kind string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	// 难度
+	Difficulty string `protobuf:"bytes,5,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
+	// 派生来源版本
+	DerivedFromVersionId string `protobuf:"bytes,6,opt,name=derived_from_version_id,json=derivedFromVersionId,proto3" json:"derived_from_version_id,omitempty"`
+	// 聚合内容摘要
+	AggregateHash string `protobuf:"bytes,9,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
+	// 基准版本
+	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
+	// 结构版本
+	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// 标题
+	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
+	// 资源内单调递增修订号
+	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 版本生命周期
+	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
+	// 发布时间
+	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"`
+	// 发布员工 ID
+	PublishedByStaff *string `protobuf:"bytes,243,opt,name=published_by_staff,json=publishedByStaff,proto3,oneof" json:"published_by_staff,omitempty"` // 边
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *DefinitionVersionRowsItem) Reset() {
+	*x = DefinitionVersionRowsItem{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionVersionRowsItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionVersionRowsItem) ProtoMessage() {}
+
+func (x *DefinitionVersionRowsItem) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionVersionRowsItem.ProtoReflect.Descriptor instead.
+func (*DefinitionVersionRowsItem) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *DefinitionVersionRowsItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetDefinitionId() string {
+	if x != nil {
+		return x.DefinitionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetDifficulty() string {
+	if x != nil {
+		return x.Difficulty
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetDerivedFromVersionId() string {
+	if x != nil {
+		return x.DerivedFromVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetAggregateHash() string {
+	if x != nil {
+		return x.AggregateHash
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetBaseVersionId() string {
+	if x != nil {
+		return x.BaseVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetSchemaVersion() int32 {
+	if x != nil {
+		return x.SchemaVersion
+	}
+	return 0
+}
+
+func (x *DefinitionVersionRowsItem) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *DefinitionVersionRowsItem) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *DefinitionVersionRowsItem) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *DefinitionVersionRowsItem) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *DefinitionVersionRowsItem) GetPublishedTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PublishedTime
+	}
+	return nil
+}
+
+func (x *DefinitionVersionRowsItem) GetPublishedByStaff() string {
+	if x != nil && x.PublishedByStaff != nil {
+		return *x.PublishedByStaff
+	}
+	return ""
+}
+
+type DefinitionVersionRowsReply struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Data          []*DefinitionVersionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionVersionRowsReply) Reset() {
+	*x = DefinitionVersionRowsReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionVersionRowsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionVersionRowsReply) ProtoMessage() {}
+
+func (x *DefinitionVersionRowsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionVersionRowsReply.ProtoReflect.Descriptor instead.
+func (*DefinitionVersionRowsReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{77}
+}
+
+func (x *DefinitionVersionRowsReply) GetData() []*DefinitionVersionRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type DefinitionVersionListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*DefinitionVersionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionVersionListReply) Reset() {
+	*x = DefinitionVersionListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionVersionListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionVersionListReply) ProtoMessage() {}
+
+func (x *DefinitionVersionListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionVersionListReply.ProtoReflect.Descriptor instead.
+func (*DefinitionVersionListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{78}
+}
+
+func (x *DefinitionVersionListReply) GetData() []*DefinitionVersionRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *DefinitionVersionListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *DefinitionVersionListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *DefinitionVersionListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *DefinitionVersionListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneDefinitionVersionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneDefinitionVersionRequest) Reset() {
+	*x = OneDefinitionVersionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneDefinitionVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneDefinitionVersionRequest) ProtoMessage() {}
+
+func (x *OneDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneDefinitionVersionRequest.ProtoReflect.Descriptor instead.
+func (*OneDefinitionVersionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *OneDefinitionVersionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiDefinitionVersionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiDefinitionVersionRequest) Reset() {
+	*x = MultiDefinitionVersionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiDefinitionVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiDefinitionVersionRequest) ProtoMessage() {}
+
+func (x *MultiDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiDefinitionVersionRequest.ProtoReflect.Descriptor instead.
+func (*MultiDefinitionVersionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *MultiDefinitionVersionRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type EvaluationTargetDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvaluationTargetDetailReply) Reset() {
+	*x = EvaluationTargetDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluationTargetDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluationTargetDetailReply) ProtoMessage() {}
+
+func (x *EvaluationTargetDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluationTargetDetailReply.ProtoReflect.Descriptor instead.
+func (*EvaluationTargetDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *EvaluationTargetDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EvaluationTargetDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *EvaluationTargetDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type EvaluationTargetMultiReply struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Data          []*EvaluationTargetDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvaluationTargetMultiReply) Reset() {
+	*x = EvaluationTargetMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluationTargetMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluationTargetMultiReply) ProtoMessage() {}
+
+func (x *EvaluationTargetMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluationTargetMultiReply.ProtoReflect.Descriptor instead.
+func (*EvaluationTargetMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *EvaluationTargetMultiReply) GetData() []*EvaluationTargetDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type EvaluationTargetListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*EvaluationTargetDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvaluationTargetListReply) Reset() {
+	*x = EvaluationTargetListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[83]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluationTargetListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluationTargetListReply) ProtoMessage() {}
+
+func (x *EvaluationTargetListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[83]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluationTargetListReply.ProtoReflect.Descriptor instead.
+func (*EvaluationTargetListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{83}
+}
+
+func (x *EvaluationTargetListReply) GetData() []*EvaluationTargetDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *EvaluationTargetListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *EvaluationTargetListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *EvaluationTargetListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *EvaluationTargetListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneEvaluationTargetRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneEvaluationTargetRequest) Reset() {
+	*x = OneEvaluationTargetRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[84]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneEvaluationTargetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneEvaluationTargetRequest) ProtoMessage() {}
+
+func (x *OneEvaluationTargetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[84]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneEvaluationTargetRequest.ProtoReflect.Descriptor instead.
+func (*OneEvaluationTargetRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{84}
+}
+
+func (x *OneEvaluationTargetRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiEvaluationTargetRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiEvaluationTargetRequest) Reset() {
+	*x = MultiEvaluationTargetRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[85]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiEvaluationTargetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiEvaluationTargetRequest) ProtoMessage() {}
+
+func (x *MultiEvaluationTargetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[85]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiEvaluationTargetRequest.ProtoReflect.Descriptor instead.
+func (*MultiEvaluationTargetRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{85}
+}
+
+func (x *MultiEvaluationTargetRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type EvaluationTaskDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvaluationTaskDetailReply) Reset() {
+	*x = EvaluationTaskDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[86]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluationTaskDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluationTaskDetailReply) ProtoMessage() {}
+
+func (x *EvaluationTaskDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[86]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluationTaskDetailReply.ProtoReflect.Descriptor instead.
+func (*EvaluationTaskDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{86}
+}
+
+func (x *EvaluationTaskDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EvaluationTaskDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *EvaluationTaskDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type EvaluationTaskMultiReply struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Data          []*EvaluationTaskDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvaluationTaskMultiReply) Reset() {
+	*x = EvaluationTaskMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[87]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluationTaskMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluationTaskMultiReply) ProtoMessage() {}
+
+func (x *EvaluationTaskMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[87]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluationTaskMultiReply.ProtoReflect.Descriptor instead.
+func (*EvaluationTaskMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{87}
+}
+
+func (x *EvaluationTaskMultiReply) GetData() []*EvaluationTaskDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type EvaluationTaskListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*EvaluationTaskDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvaluationTaskListReply) Reset() {
+	*x = EvaluationTaskListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[88]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluationTaskListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluationTaskListReply) ProtoMessage() {}
+
+func (x *EvaluationTaskListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[88]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluationTaskListReply.ProtoReflect.Descriptor instead.
+func (*EvaluationTaskListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{88}
+}
+
+func (x *EvaluationTaskListReply) GetData() []*EvaluationTaskDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *EvaluationTaskListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *EvaluationTaskListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *EvaluationTaskListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *EvaluationTaskListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneEvaluationTaskRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneEvaluationTaskRequest) Reset() {
+	*x = OneEvaluationTaskRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[89]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneEvaluationTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneEvaluationTaskRequest) ProtoMessage() {}
+
+func (x *OneEvaluationTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[89]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneEvaluationTaskRequest.ProtoReflect.Descriptor instead.
+func (*OneEvaluationTaskRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{89}
+}
+
+func (x *OneEvaluationTaskRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiEvaluationTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiEvaluationTaskRequest) Reset() {
+	*x = MultiEvaluationTaskRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[90]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiEvaluationTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiEvaluationTaskRequest) ProtoMessage() {}
+
+func (x *MultiEvaluationTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[90]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiEvaluationTaskRequest.ProtoReflect.Descriptor instead.
+func (*MultiEvaluationTaskRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{90}
+}
+
+func (x *MultiEvaluationTaskRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -4115,7 +6070,7 @@ type GradingRoundDetailReply struct {
 
 func (x *GradingRoundDetailReply) Reset() {
 	*x = GradingRoundDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[70]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4127,7 +6082,7 @@ func (x *GradingRoundDetailReply) String() string {
 func (*GradingRoundDetailReply) ProtoMessage() {}
 
 func (x *GradingRoundDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[70]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4140,7 +6095,7 @@ func (x *GradingRoundDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GradingRoundDetailReply.ProtoReflect.Descriptor instead.
 func (*GradingRoundDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{70}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *GradingRoundDetailReply) GetId() string {
@@ -4173,7 +6128,7 @@ type GradingRoundMultiReply struct {
 
 func (x *GradingRoundMultiReply) Reset() {
 	*x = GradingRoundMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[71]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4185,7 +6140,7 @@ func (x *GradingRoundMultiReply) String() string {
 func (*GradingRoundMultiReply) ProtoMessage() {}
 
 func (x *GradingRoundMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[71]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4198,7 +6153,7 @@ func (x *GradingRoundMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GradingRoundMultiReply.ProtoReflect.Descriptor instead.
 func (*GradingRoundMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{71}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *GradingRoundMultiReply) GetData() []*GradingRoundDetailReply {
@@ -4226,7 +6181,7 @@ type GradingRoundListReply struct {
 
 func (x *GradingRoundListReply) Reset() {
 	*x = GradingRoundListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[72]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4238,7 +6193,7 @@ func (x *GradingRoundListReply) String() string {
 func (*GradingRoundListReply) ProtoMessage() {}
 
 func (x *GradingRoundListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[72]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4251,7 +6206,7 @@ func (x *GradingRoundListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GradingRoundListReply.ProtoReflect.Descriptor instead.
 func (*GradingRoundListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{72}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *GradingRoundListReply) GetData() []*GradingRoundDetailReply {
@@ -4299,7 +6254,7 @@ type OneGradingRoundRequest struct {
 
 func (x *OneGradingRoundRequest) Reset() {
 	*x = OneGradingRoundRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[73]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4311,7 +6266,7 @@ func (x *OneGradingRoundRequest) String() string {
 func (*OneGradingRoundRequest) ProtoMessage() {}
 
 func (x *OneGradingRoundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[73]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4324,7 +6279,7 @@ func (x *OneGradingRoundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneGradingRoundRequest.ProtoReflect.Descriptor instead.
 func (*OneGradingRoundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{73}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *OneGradingRoundRequest) GetId() string {
@@ -4343,7 +6298,7 @@ type MultiGradingRoundRequest struct {
 
 func (x *MultiGradingRoundRequest) Reset() {
 	*x = MultiGradingRoundRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[74]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4355,7 +6310,7 @@ func (x *MultiGradingRoundRequest) String() string {
 func (*MultiGradingRoundRequest) ProtoMessage() {}
 
 func (x *MultiGradingRoundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[74]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4368,287 +6323,10 @@ func (x *MultiGradingRoundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiGradingRoundRequest.ProtoReflect.Descriptor instead.
 func (*MultiGradingRoundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{74}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *MultiGradingRoundRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-type ItemDecisionDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ItemDecisionDetailReply) Reset() {
-	*x = ItemDecisionDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[75]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ItemDecisionDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ItemDecisionDetailReply) ProtoMessage() {}
-
-func (x *ItemDecisionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[75]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ItemDecisionDetailReply.ProtoReflect.Descriptor instead.
-func (*ItemDecisionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{75}
-}
-
-func (x *ItemDecisionDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *ItemDecisionDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *ItemDecisionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-type ItemDecisionMultiReply struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*ItemDecisionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ItemDecisionMultiReply) Reset() {
-	*x = ItemDecisionMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[76]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ItemDecisionMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ItemDecisionMultiReply) ProtoMessage() {}
-
-func (x *ItemDecisionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[76]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ItemDecisionMultiReply.ProtoReflect.Descriptor instead.
-func (*ItemDecisionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{76}
-}
-
-func (x *ItemDecisionMultiReply) GetData() []*ItemDecisionDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type ItemDecisionListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*ItemDecisionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ItemDecisionListReply) Reset() {
-	*x = ItemDecisionListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[77]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ItemDecisionListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ItemDecisionListReply) ProtoMessage() {}
-
-func (x *ItemDecisionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[77]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ItemDecisionListReply.ProtoReflect.Descriptor instead.
-func (*ItemDecisionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{77}
-}
-
-func (x *ItemDecisionListReply) GetData() []*ItemDecisionDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *ItemDecisionListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *ItemDecisionListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *ItemDecisionListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *ItemDecisionListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OneItemDecisionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneItemDecisionRequest) Reset() {
-	*x = OneItemDecisionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[78]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneItemDecisionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneItemDecisionRequest) ProtoMessage() {}
-
-func (x *OneItemDecisionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[78]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneItemDecisionRequest.ProtoReflect.Descriptor instead.
-func (*OneItemDecisionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{78}
-}
-
-func (x *OneItemDecisionRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiItemDecisionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiItemDecisionRequest) Reset() {
-	*x = MultiItemDecisionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[79]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiItemDecisionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiItemDecisionRequest) ProtoMessage() {}
-
-func (x *MultiItemDecisionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[79]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiItemDecisionRequest.ProtoReflect.Descriptor instead.
-func (*MultiItemDecisionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{79}
-}
-
-func (x *MultiItemDecisionRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -4675,7 +6353,7 @@ type MistakeEntryDetailReply struct {
 
 func (x *MistakeEntryDetailReply) Reset() {
 	*x = MistakeEntryDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[80]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4687,7 +6365,7 @@ func (x *MistakeEntryDetailReply) String() string {
 func (*MistakeEntryDetailReply) ProtoMessage() {}
 
 func (x *MistakeEntryDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[80]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4700,7 +6378,7 @@ func (x *MistakeEntryDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeEntryDetailReply.ProtoReflect.Descriptor instead.
 func (*MistakeEntryDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{80}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *MistakeEntryDetailReply) GetId() string {
@@ -4754,7 +6432,7 @@ type MistakeEntryMultiReply struct {
 
 func (x *MistakeEntryMultiReply) Reset() {
 	*x = MistakeEntryMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[81]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4766,7 +6444,7 @@ func (x *MistakeEntryMultiReply) String() string {
 func (*MistakeEntryMultiReply) ProtoMessage() {}
 
 func (x *MistakeEntryMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[81]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4779,7 +6457,7 @@ func (x *MistakeEntryMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeEntryMultiReply.ProtoReflect.Descriptor instead.
 func (*MistakeEntryMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{81}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *MistakeEntryMultiReply) GetData() []*MistakeEntryDetailReply {
@@ -4807,7 +6485,7 @@ type MistakeEntryListReply struct {
 
 func (x *MistakeEntryListReply) Reset() {
 	*x = MistakeEntryListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[82]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4819,7 +6497,7 @@ func (x *MistakeEntryListReply) String() string {
 func (*MistakeEntryListReply) ProtoMessage() {}
 
 func (x *MistakeEntryListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[82]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4832,7 +6510,7 @@ func (x *MistakeEntryListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeEntryListReply.ProtoReflect.Descriptor instead.
 func (*MistakeEntryListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{82}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *MistakeEntryListReply) GetData() []*MistakeEntryDetailReply {
@@ -4880,7 +6558,7 @@ type OneMistakeEntryRequest struct {
 
 func (x *OneMistakeEntryRequest) Reset() {
 	*x = OneMistakeEntryRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[83]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4892,7 +6570,7 @@ func (x *OneMistakeEntryRequest) String() string {
 func (*OneMistakeEntryRequest) ProtoMessage() {}
 
 func (x *OneMistakeEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[83]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4905,7 +6583,7 @@ func (x *OneMistakeEntryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneMistakeEntryRequest.ProtoReflect.Descriptor instead.
 func (*OneMistakeEntryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{83}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *OneMistakeEntryRequest) GetId() string {
@@ -4924,7 +6602,7 @@ type MultiMistakeEntryRequest struct {
 
 func (x *MultiMistakeEntryRequest) Reset() {
 	*x = MultiMistakeEntryRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[84]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4936,7 +6614,7 @@ func (x *MultiMistakeEntryRequest) String() string {
 func (*MultiMistakeEntryRequest) ProtoMessage() {}
 
 func (x *MultiMistakeEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[84]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4949,7 +6627,7 @@ func (x *MultiMistakeEntryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiMistakeEntryRequest.ProtoReflect.Descriptor instead.
 func (*MultiMistakeEntryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{84}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *MultiMistakeEntryRequest) GetIds() []string {
@@ -4973,7 +6651,7 @@ type MistakeFactDetailReply struct {
 
 func (x *MistakeFactDetailReply) Reset() {
 	*x = MistakeFactDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[85]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4985,7 +6663,7 @@ func (x *MistakeFactDetailReply) String() string {
 func (*MistakeFactDetailReply) ProtoMessage() {}
 
 func (x *MistakeFactDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[85]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4998,7 +6676,7 @@ func (x *MistakeFactDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeFactDetailReply.ProtoReflect.Descriptor instead.
 func (*MistakeFactDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{85}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *MistakeFactDetailReply) GetId() string {
@@ -5031,7 +6709,7 @@ type MistakeFactMultiReply struct {
 
 func (x *MistakeFactMultiReply) Reset() {
 	*x = MistakeFactMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[86]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5043,7 +6721,7 @@ func (x *MistakeFactMultiReply) String() string {
 func (*MistakeFactMultiReply) ProtoMessage() {}
 
 func (x *MistakeFactMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[86]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5056,7 +6734,7 @@ func (x *MistakeFactMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeFactMultiReply.ProtoReflect.Descriptor instead.
 func (*MistakeFactMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{86}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *MistakeFactMultiReply) GetData() []*MistakeFactDetailReply {
@@ -5084,7 +6762,7 @@ type MistakeFactListReply struct {
 
 func (x *MistakeFactListReply) Reset() {
 	*x = MistakeFactListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[87]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5096,7 +6774,7 @@ func (x *MistakeFactListReply) String() string {
 func (*MistakeFactListReply) ProtoMessage() {}
 
 func (x *MistakeFactListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[87]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5109,7 +6787,7 @@ func (x *MistakeFactListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeFactListReply.ProtoReflect.Descriptor instead.
 func (*MistakeFactListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{87}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *MistakeFactListReply) GetData() []*MistakeFactDetailReply {
@@ -5157,7 +6835,7 @@ type OneMistakeFactRequest struct {
 
 func (x *OneMistakeFactRequest) Reset() {
 	*x = OneMistakeFactRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[88]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5169,7 +6847,7 @@ func (x *OneMistakeFactRequest) String() string {
 func (*OneMistakeFactRequest) ProtoMessage() {}
 
 func (x *OneMistakeFactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[88]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5182,7 +6860,7 @@ func (x *OneMistakeFactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneMistakeFactRequest.ProtoReflect.Descriptor instead.
 func (*OneMistakeFactRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{88}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *OneMistakeFactRequest) GetId() string {
@@ -5201,7 +6879,7 @@ type MultiMistakeFactRequest struct {
 
 func (x *MultiMistakeFactRequest) Reset() {
 	*x = MultiMistakeFactRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[89]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5213,7 +6891,7 @@ func (x *MultiMistakeFactRequest) String() string {
 func (*MultiMistakeFactRequest) ProtoMessage() {}
 
 func (x *MultiMistakeFactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[89]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5226,7 +6904,7 @@ func (x *MultiMistakeFactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiMistakeFactRequest.ProtoReflect.Descriptor instead.
 func (*MultiMistakeFactRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{89}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *MultiMistakeFactRequest) GetIds() []string {
@@ -5250,7 +6928,7 @@ type OutboxDetailReply struct {
 
 func (x *OutboxDetailReply) Reset() {
 	*x = OutboxDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[90]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5262,7 +6940,7 @@ func (x *OutboxDetailReply) String() string {
 func (*OutboxDetailReply) ProtoMessage() {}
 
 func (x *OutboxDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[90]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5275,7 +6953,7 @@ func (x *OutboxDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OutboxDetailReply.ProtoReflect.Descriptor instead.
 func (*OutboxDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{90}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *OutboxDetailReply) GetId() string {
@@ -5308,7 +6986,7 @@ type OutboxMultiReply struct {
 
 func (x *OutboxMultiReply) Reset() {
 	*x = OutboxMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[91]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5320,7 +6998,7 @@ func (x *OutboxMultiReply) String() string {
 func (*OutboxMultiReply) ProtoMessage() {}
 
 func (x *OutboxMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[91]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5333,7 +7011,7 @@ func (x *OutboxMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OutboxMultiReply.ProtoReflect.Descriptor instead.
 func (*OutboxMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{91}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *OutboxMultiReply) GetData() []*OutboxDetailReply {
@@ -5361,7 +7039,7 @@ type OutboxListReply struct {
 
 func (x *OutboxListReply) Reset() {
 	*x = OutboxListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[92]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5373,7 +7051,7 @@ func (x *OutboxListReply) String() string {
 func (*OutboxListReply) ProtoMessage() {}
 
 func (x *OutboxListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[92]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5386,7 +7064,7 @@ func (x *OutboxListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OutboxListReply.ProtoReflect.Descriptor instead.
 func (*OutboxListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{92}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *OutboxListReply) GetData() []*OutboxDetailReply {
@@ -5434,7 +7112,7 @@ type OneOutboxRequest struct {
 
 func (x *OneOutboxRequest) Reset() {
 	*x = OneOutboxRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[93]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5446,7 +7124,7 @@ func (x *OneOutboxRequest) String() string {
 func (*OneOutboxRequest) ProtoMessage() {}
 
 func (x *OneOutboxRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[93]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5459,7 +7137,7 @@ func (x *OneOutboxRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneOutboxRequest.ProtoReflect.Descriptor instead.
 func (*OneOutboxRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{93}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *OneOutboxRequest) GetId() string {
@@ -5478,7 +7156,7 @@ type MultiOutboxRequest struct {
 
 func (x *MultiOutboxRequest) Reset() {
 	*x = MultiOutboxRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[94]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5490,7 +7168,7 @@ func (x *MultiOutboxRequest) String() string {
 func (*MultiOutboxRequest) ProtoMessage() {}
 
 func (x *MultiOutboxRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[94]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5503,7 +7181,7 @@ func (x *MultiOutboxRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiOutboxRequest.ProtoReflect.Descriptor instead.
 func (*MultiOutboxRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{94}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *MultiOutboxRequest) GetIds() []string {
@@ -5511,1280 +7189,6 @@ func (x *MultiOutboxRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
-}
-
-type PaperDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 草稿版本
-	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
-	// 发布版本
-	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
-	// 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 披露上限
-	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 开关
-	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 租户可见范围
-	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
-	// 可见租户
-	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"`
-	// 成员门户动作准入模式
-	MemberScope *string `protobuf:"bytes,251,opt,name=member_scope,json=memberScope,proto3,oneof" json:"member_scope,omitempty"`
-	// 允许的成员当前身份代码
-	IdentityCodes []string `protobuf:"bytes,252,rep,name=identity_codes,json=identityCodes,proto3" json:"identity_codes,omitempty"`
-	// 当前草稿版本
-	DraftVersion *PaperVersionDetailReply `protobuf:"bytes,20,opt,name=draft_version,json=draftVersion,proto3,oneof" json:"draft_version,omitempty"`
-	// 当前发布版本
-	PublishedVersion *PaperVersionDetailReply `protobuf:"bytes,21,opt,name=published_version,json=publishedVersion,proto3,oneof" json:"published_version,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *PaperDetailReply) Reset() {
-	*x = PaperDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[95]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperDetailReply) ProtoMessage() {}
-
-func (x *PaperDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[95]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperDetailReply.ProtoReflect.Descriptor instead.
-func (*PaperDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{95}
-}
-
-func (x *PaperDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PaperDetailReply) GetDraftVersionId() string {
-	if x != nil && x.DraftVersionId != nil {
-		return *x.DraftVersionId
-	}
-	return ""
-}
-
-func (x *PaperDetailReply) GetPublishedVersionId() string {
-	if x != nil && x.PublishedVersionId != nil {
-		return *x.PublishedVersionId
-	}
-	return ""
-}
-
-func (x *PaperDetailReply) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *PaperDetailReply) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *PaperDetailReply) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *PaperDetailReply) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *PaperDetailReply) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *PaperDetailReply) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *PaperDetailReply) GetDisclosureCap() int32 {
-	if x != nil {
-		return x.DisclosureCap
-	}
-	return 0
-}
-
-func (x *PaperDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *PaperDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *PaperDetailReply) GetSwitch() bool {
-	if x != nil {
-		return x.Switch
-	}
-	return false
-}
-
-func (x *PaperDetailReply) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *PaperDetailReply) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *PaperDetailReply) GetVisibilityScope() string {
-	if x != nil && x.VisibilityScope != nil {
-		return *x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *PaperDetailReply) GetVisibleTenants() []string {
-	if x != nil {
-		return x.VisibleTenants
-	}
-	return nil
-}
-
-func (x *PaperDetailReply) GetMemberScope() string {
-	if x != nil && x.MemberScope != nil {
-		return *x.MemberScope
-	}
-	return ""
-}
-
-func (x *PaperDetailReply) GetIdentityCodes() []string {
-	if x != nil {
-		return x.IdentityCodes
-	}
-	return nil
-}
-
-func (x *PaperDetailReply) GetDraftVersion() *PaperVersionDetailReply {
-	if x != nil {
-		return x.DraftVersion
-	}
-	return nil
-}
-
-func (x *PaperDetailReply) GetPublishedVersion() *PaperVersionDetailReply {
-	if x != nil {
-		return x.PublishedVersion
-	}
-	return nil
-}
-
-type PaperMultiReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*PaperDetailReply    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperMultiReply) Reset() {
-	*x = PaperMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[96]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperMultiReply) ProtoMessage() {}
-
-func (x *PaperMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[96]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperMultiReply.ProtoReflect.Descriptor instead.
-func (*PaperMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{96}
-}
-
-func (x *PaperMultiReply) GetData() []*PaperDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type PaperRowsItem struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 草稿版本
-	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
-	// 发布版本
-	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
-	// 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 披露上限
-	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 开关
-	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 租户可见范围
-	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
-	// 可见租户
-	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"`
-	// 成员门户动作准入模式
-	MemberScope *string `protobuf:"bytes,251,opt,name=member_scope,json=memberScope,proto3,oneof" json:"member_scope,omitempty"`
-	// 允许的成员当前身份代码
-	IdentityCodes []string `protobuf:"bytes,252,rep,name=identity_codes,json=identityCodes,proto3" json:"identity_codes,omitempty"`
-	// 当前草稿版本
-	DraftVersion *PaperVersionRowsItem `protobuf:"bytes,20,opt,name=draft_version,json=draftVersion,proto3,oneof" json:"draft_version,omitempty"`
-	// 当前发布版本
-	PublishedVersion *PaperVersionRowsItem `protobuf:"bytes,21,opt,name=published_version,json=publishedVersion,proto3,oneof" json:"published_version,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *PaperRowsItem) Reset() {
-	*x = PaperRowsItem{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[97]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperRowsItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperRowsItem) ProtoMessage() {}
-
-func (x *PaperRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[97]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperRowsItem.ProtoReflect.Descriptor instead.
-func (*PaperRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{97}
-}
-
-func (x *PaperRowsItem) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PaperRowsItem) GetDraftVersionId() string {
-	if x != nil && x.DraftVersionId != nil {
-		return *x.DraftVersionId
-	}
-	return ""
-}
-
-func (x *PaperRowsItem) GetPublishedVersionId() string {
-	if x != nil && x.PublishedVersionId != nil {
-		return *x.PublishedVersionId
-	}
-	return ""
-}
-
-func (x *PaperRowsItem) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *PaperRowsItem) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *PaperRowsItem) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *PaperRowsItem) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *PaperRowsItem) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *PaperRowsItem) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *PaperRowsItem) GetDisclosureCap() int32 {
-	if x != nil {
-		return x.DisclosureCap
-	}
-	return 0
-}
-
-func (x *PaperRowsItem) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *PaperRowsItem) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *PaperRowsItem) GetSwitch() bool {
-	if x != nil {
-		return x.Switch
-	}
-	return false
-}
-
-func (x *PaperRowsItem) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *PaperRowsItem) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *PaperRowsItem) GetVisibilityScope() string {
-	if x != nil && x.VisibilityScope != nil {
-		return *x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *PaperRowsItem) GetVisibleTenants() []string {
-	if x != nil {
-		return x.VisibleTenants
-	}
-	return nil
-}
-
-func (x *PaperRowsItem) GetMemberScope() string {
-	if x != nil && x.MemberScope != nil {
-		return *x.MemberScope
-	}
-	return ""
-}
-
-func (x *PaperRowsItem) GetIdentityCodes() []string {
-	if x != nil {
-		return x.IdentityCodes
-	}
-	return nil
-}
-
-func (x *PaperRowsItem) GetDraftVersion() *PaperVersionRowsItem {
-	if x != nil {
-		return x.DraftVersion
-	}
-	return nil
-}
-
-func (x *PaperRowsItem) GetPublishedVersion() *PaperVersionRowsItem {
-	if x != nil {
-		return x.PublishedVersion
-	}
-	return nil
-}
-
-type PaperRowsReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*PaperRowsItem       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperRowsReply) Reset() {
-	*x = PaperRowsReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[98]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperRowsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperRowsReply) ProtoMessage() {}
-
-func (x *PaperRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[98]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperRowsReply.ProtoReflect.Descriptor instead.
-func (*PaperRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{98}
-}
-
-func (x *PaperRowsReply) GetData() []*PaperRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type PaperListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*PaperRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperListReply) Reset() {
-	*x = PaperListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[99]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperListReply) ProtoMessage() {}
-
-func (x *PaperListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[99]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperListReply.ProtoReflect.Descriptor instead.
-func (*PaperListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{99}
-}
-
-func (x *PaperListReply) GetData() []*PaperRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *PaperListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *PaperListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *PaperListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *PaperListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OnePaperRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OnePaperRequest) Reset() {
-	*x = OnePaperRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[100]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OnePaperRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OnePaperRequest) ProtoMessage() {}
-
-func (x *OnePaperRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[100]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OnePaperRequest.ProtoReflect.Descriptor instead.
-func (*OnePaperRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{100}
-}
-
-func (x *OnePaperRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiPaperRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiPaperRequest) Reset() {
-	*x = MultiPaperRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[101]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiPaperRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiPaperRequest) ProtoMessage() {}
-
-func (x *MultiPaperRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[101]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiPaperRequest.ProtoReflect.Descriptor instead.
-func (*MultiPaperRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{101}
-}
-
-func (x *MultiPaperRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-type PaperDraftInput struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填] 聚合内容摘要
-	AggregateHash string `protobuf:"bytes,8,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
-	// [必填] 组卷与导航规则
-	AssemblySpec string `protobuf:"bytes,7,opt,name=assembly_spec,json=assemblySpec,proto3" json:"assembly_spec,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// [必填] 默认阅卷策略
-	DefaultGrader string `protobuf:"bytes,9,opt,name=default_grader,json=defaultGrader,proto3" json:"default_grader,omitempty"`
-	// [必填] 说明
-	Instructions string `protobuf:"bytes,5,opt,name=instructions,proto3" json:"instructions,omitempty"`
-	// [必填] 模式
-	Mode string `protobuf:"bytes,3,opt,name=mode,proto3" json:"mode,omitempty"`
-	// [必填] 测评标准支持版本
-	ProfileVersion string `protobuf:"bytes,12,opt,name=profile_version,json=profileVersion,proto3" json:"profile_version,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// [必填] 计分规则
-	ScoringSpec string `protobuf:"bytes,6,opt,name=scoring_spec,json=scoringSpec,proto3" json:"scoring_spec,omitempty"`
-	// [必填] 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// [必填] 总分单位
-	TotalUnits    int64 `protobuf:"varint,4,opt,name=total_units,json=totalUnits,proto3" json:"total_units,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperDraftInput) Reset() {
-	*x = PaperDraftInput{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[102]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperDraftInput) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperDraftInput) ProtoMessage() {}
-
-func (x *PaperDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[102]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperDraftInput.ProtoReflect.Descriptor instead.
-func (*PaperDraftInput) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{102}
-}
-
-func (x *PaperDraftInput) GetAggregateHash() string {
-	if x != nil {
-		return x.AggregateHash
-	}
-	return ""
-}
-
-func (x *PaperDraftInput) GetAssemblySpec() string {
-	if x != nil {
-		return x.AssemblySpec
-	}
-	return ""
-}
-
-func (x *PaperDraftInput) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *PaperDraftInput) GetDefaultGrader() string {
-	if x != nil {
-		return x.DefaultGrader
-	}
-	return ""
-}
-
-func (x *PaperDraftInput) GetInstructions() string {
-	if x != nil {
-		return x.Instructions
-	}
-	return ""
-}
-
-func (x *PaperDraftInput) GetMode() string {
-	if x != nil {
-		return x.Mode
-	}
-	return ""
-}
-
-func (x *PaperDraftInput) GetProfileVersion() string {
-	if x != nil {
-		return x.ProfileVersion
-	}
-	return ""
-}
-
-func (x *PaperDraftInput) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *PaperDraftInput) GetScoringSpec() string {
-	if x != nil {
-		return x.ScoringSpec
-	}
-	return ""
-}
-
-func (x *PaperDraftInput) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *PaperDraftInput) GetTotalUnits() int64 {
-	if x != nil {
-		return x.TotalUnits
-	}
-	return 0
-}
-
-type AddPaperRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填] 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 披露上限
-	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
-	// 开关
-	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public,none
-	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
-	// 可见租户
-	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"`
-	// 成员门户动作准入模式 取值:none,public,internal,identity
-	MemberScope *string `protobuf:"bytes,251,opt,name=member_scope,json=memberScope,proto3,oneof" json:"member_scope,omitempty"`
-	// 允许的成员当前身份代码
-	IdentityCodes []string `protobuf:"bytes,252,rep,name=identity_codes,json=identityCodes,proto3" json:"identity_codes,omitempty"`
-	// 首个草稿完整 payload
-	Draft         *PaperDraftInput `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AddPaperRequest) Reset() {
-	*x = AddPaperRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[103]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddPaperRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddPaperRequest) ProtoMessage() {}
-
-func (x *AddPaperRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[103]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddPaperRequest.ProtoReflect.Descriptor instead.
-func (*AddPaperRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{103}
-}
-
-func (x *AddPaperRequest) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *AddPaperRequest) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *AddPaperRequest) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *AddPaperRequest) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *AddPaperRequest) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *AddPaperRequest) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *AddPaperRequest) GetDisclosureCap() int32 {
-	if x != nil {
-		return x.DisclosureCap
-	}
-	return 0
-}
-
-func (x *AddPaperRequest) GetSwitch() bool {
-	if x != nil {
-		return x.Switch
-	}
-	return false
-}
-
-func (x *AddPaperRequest) GetVisibilityScope() string {
-	if x != nil && x.VisibilityScope != nil {
-		return *x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *AddPaperRequest) GetVisibleTenants() []string {
-	if x != nil {
-		return x.VisibleTenants
-	}
-	return nil
-}
-
-func (x *AddPaperRequest) GetMemberScope() string {
-	if x != nil && x.MemberScope != nil {
-		return *x.MemberScope
-	}
-	return ""
-}
-
-func (x *AddPaperRequest) GetIdentityCodes() []string {
-	if x != nil {
-		return x.IdentityCodes
-	}
-	return nil
-}
-
-func (x *AddPaperRequest) GetDraft() *PaperDraftInput {
-	if x != nil {
-		return x.Draft
-	}
-	return nil
-}
-
-type AddPaperDraftRequest struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	SourceVersionId *string                `protobuf:"bytes,2,opt,name=source_version_id,json=sourceVersionId,proto3,oneof" json:"source_version_id,omitempty"`
-	Draft           *PaperDraftInput       `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *AddPaperDraftRequest) Reset() {
-	*x = AddPaperDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[104]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddPaperDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddPaperDraftRequest) ProtoMessage() {}
-
-func (x *AddPaperDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[104]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddPaperDraftRequest.ProtoReflect.Descriptor instead.
-func (*AddPaperDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{104}
-}
-
-func (x *AddPaperDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *AddPaperDraftRequest) GetSourceVersionId() string {
-	if x != nil && x.SourceVersionId != nil {
-		return *x.SourceVersionId
-	}
-	return ""
-}
-
-func (x *AddPaperDraftRequest) GetDraft() *PaperDraftInput {
-	if x != nil {
-		return x.Draft
-	}
-	return nil
-}
-
-type EditPaperDraftRequest struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
-	Draft               *PaperDraftInput       `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *EditPaperDraftRequest) Reset() {
-	*x = EditPaperDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[105]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EditPaperDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EditPaperDraftRequest) ProtoMessage() {}
-
-func (x *EditPaperDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[105]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EditPaperDraftRequest.ProtoReflect.Descriptor instead.
-func (*EditPaperDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{105}
-}
-
-func (x *EditPaperDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *EditPaperDraftRequest) GetExpectedContentHash() string {
-	if x != nil {
-		return x.ExpectedContentHash
-	}
-	return ""
-}
-
-func (x *EditPaperDraftRequest) GetDraft() *PaperDraftInput {
-	if x != nil {
-		return x.Draft
-	}
-	return nil
-}
-
-type PublishPaperDraftRequest struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *PublishPaperDraftRequest) Reset() {
-	*x = PublishPaperDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[106]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PublishPaperDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PublishPaperDraftRequest) ProtoMessage() {}
-
-func (x *PublishPaperDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[106]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PublishPaperDraftRequest.ProtoReflect.Descriptor instead.
-func (*PublishPaperDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{106}
-}
-
-func (x *PublishPaperDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PublishPaperDraftRequest) GetExpectedContentHash() string {
-	if x != nil {
-		return x.ExpectedContentHash
-	}
-	return ""
-}
-
-type DelPaperDraftRequest struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *DelPaperDraftRequest) Reset() {
-	*x = DelPaperDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[107]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DelPaperDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DelPaperDraftRequest) ProtoMessage() {}
-
-func (x *DelPaperDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[107]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DelPaperDraftRequest.ProtoReflect.Descriptor instead.
-func (*DelPaperDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{107}
-}
-
-func (x *DelPaperDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *DelPaperDraftRequest) GetExpectedContentHash() string {
-	if x != nil {
-		return x.ExpectedContentHash
-	}
-	return ""
-}
-
-type ActivatePaperVersionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 目标历史版本 ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 操作开始时观察到的生效版本，防止并发覆盖。
-	ExpectedPublishedVersionId string `protobuf:"bytes,2,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
-}
-
-func (x *ActivatePaperVersionRequest) Reset() {
-	*x = ActivatePaperVersionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[108]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ActivatePaperVersionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ActivatePaperVersionRequest) ProtoMessage() {}
-
-func (x *ActivatePaperVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[108]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ActivatePaperVersionRequest.ProtoReflect.Descriptor instead.
-func (*ActivatePaperVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{108}
-}
-
-func (x *ActivatePaperVersionRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *ActivatePaperVersionRequest) GetExpectedPublishedVersionId() string {
-	if x != nil {
-		return x.ExpectedPublishedVersionId
-	}
-	return ""
 }
 
 type PaperItemDetailReply struct {
@@ -6801,7 +7205,7 @@ type PaperItemDetailReply struct {
 
 func (x *PaperItemDetailReply) Reset() {
 	*x = PaperItemDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[109]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6813,7 +7217,7 @@ func (x *PaperItemDetailReply) String() string {
 func (*PaperItemDetailReply) ProtoMessage() {}
 
 func (x *PaperItemDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[109]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6826,7 +7230,7 @@ func (x *PaperItemDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaperItemDetailReply.ProtoReflect.Descriptor instead.
 func (*PaperItemDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{109}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *PaperItemDetailReply) GetId() string {
@@ -6859,7 +7263,7 @@ type PaperItemMultiReply struct {
 
 func (x *PaperItemMultiReply) Reset() {
 	*x = PaperItemMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[110]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6871,7 +7275,7 @@ func (x *PaperItemMultiReply) String() string {
 func (*PaperItemMultiReply) ProtoMessage() {}
 
 func (x *PaperItemMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[110]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6884,7 +7288,7 @@ func (x *PaperItemMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaperItemMultiReply.ProtoReflect.Descriptor instead.
 func (*PaperItemMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{110}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *PaperItemMultiReply) GetData() []*PaperItemDetailReply {
@@ -6912,7 +7316,7 @@ type PaperItemListReply struct {
 
 func (x *PaperItemListReply) Reset() {
 	*x = PaperItemListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[111]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6924,7 +7328,7 @@ func (x *PaperItemListReply) String() string {
 func (*PaperItemListReply) ProtoMessage() {}
 
 func (x *PaperItemListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[111]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6937,7 +7341,7 @@ func (x *PaperItemListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaperItemListReply.ProtoReflect.Descriptor instead.
 func (*PaperItemListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{111}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *PaperItemListReply) GetData() []*PaperItemDetailReply {
@@ -6985,7 +7389,7 @@ type OnePaperItemRequest struct {
 
 func (x *OnePaperItemRequest) Reset() {
 	*x = OnePaperItemRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[112]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6997,7 +7401,7 @@ func (x *OnePaperItemRequest) String() string {
 func (*OnePaperItemRequest) ProtoMessage() {}
 
 func (x *OnePaperItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[112]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7010,7 +7414,7 @@ func (x *OnePaperItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnePaperItemRequest.ProtoReflect.Descriptor instead.
 func (*OnePaperItemRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{112}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *OnePaperItemRequest) GetId() string {
@@ -7029,7 +7433,7 @@ type MultiPaperItemRequest struct {
 
 func (x *MultiPaperItemRequest) Reset() {
 	*x = MultiPaperItemRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[113]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7041,7 +7445,7 @@ func (x *MultiPaperItemRequest) String() string {
 func (*MultiPaperItemRequest) ProtoMessage() {}
 
 func (x *MultiPaperItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[113]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7054,7 +7458,7 @@ func (x *MultiPaperItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiPaperItemRequest.ProtoReflect.Descriptor instead.
 func (*MultiPaperItemRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{113}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *MultiPaperItemRequest) GetIds() []string {
@@ -7082,7 +7486,7 @@ type PaperPublicationDetailReply struct {
 
 func (x *PaperPublicationDetailReply) Reset() {
 	*x = PaperPublicationDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[114]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7094,7 +7498,7 @@ func (x *PaperPublicationDetailReply) String() string {
 func (*PaperPublicationDetailReply) ProtoMessage() {}
 
 func (x *PaperPublicationDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[114]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7107,7 +7511,7 @@ func (x *PaperPublicationDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaperPublicationDetailReply.ProtoReflect.Descriptor instead.
 func (*PaperPublicationDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{114}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *PaperPublicationDetailReply) GetId() string {
@@ -7154,7 +7558,7 @@ type PaperPublicationMultiReply struct {
 
 func (x *PaperPublicationMultiReply) Reset() {
 	*x = PaperPublicationMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[115]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7166,7 +7570,7 @@ func (x *PaperPublicationMultiReply) String() string {
 func (*PaperPublicationMultiReply) ProtoMessage() {}
 
 func (x *PaperPublicationMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[115]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7179,7 +7583,7 @@ func (x *PaperPublicationMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaperPublicationMultiReply.ProtoReflect.Descriptor instead.
 func (*PaperPublicationMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{115}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *PaperPublicationMultiReply) GetData() []*PaperPublicationDetailReply {
@@ -7207,7 +7611,7 @@ type PaperPublicationListReply struct {
 
 func (x *PaperPublicationListReply) Reset() {
 	*x = PaperPublicationListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[116]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7219,7 +7623,7 @@ func (x *PaperPublicationListReply) String() string {
 func (*PaperPublicationListReply) ProtoMessage() {}
 
 func (x *PaperPublicationListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[116]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7232,7 +7636,7 @@ func (x *PaperPublicationListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaperPublicationListReply.ProtoReflect.Descriptor instead.
 func (*PaperPublicationListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{116}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *PaperPublicationListReply) GetData() []*PaperPublicationDetailReply {
@@ -7280,7 +7684,7 @@ type OnePaperPublicationRequest struct {
 
 func (x *OnePaperPublicationRequest) Reset() {
 	*x = OnePaperPublicationRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[117]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7292,7 +7696,7 @@ func (x *OnePaperPublicationRequest) String() string {
 func (*OnePaperPublicationRequest) ProtoMessage() {}
 
 func (x *OnePaperPublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[117]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7305,7 +7709,7 @@ func (x *OnePaperPublicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnePaperPublicationRequest.ProtoReflect.Descriptor instead.
 func (*OnePaperPublicationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{117}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *OnePaperPublicationRequest) GetId() string {
@@ -7324,7 +7728,7 @@ type MultiPaperPublicationRequest struct {
 
 func (x *MultiPaperPublicationRequest) Reset() {
 	*x = MultiPaperPublicationRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[118]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7336,7 +7740,7 @@ func (x *MultiPaperPublicationRequest) String() string {
 func (*MultiPaperPublicationRequest) ProtoMessage() {}
 
 func (x *MultiPaperPublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[118]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7349,2528 +7753,10 @@ func (x *MultiPaperPublicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiPaperPublicationRequest.ProtoReflect.Descriptor instead.
 func (*MultiPaperPublicationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{118}
-}
-
-func (x *MultiPaperPublicationRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-type PaperSectionDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperSectionDetailReply) Reset() {
-	*x = PaperSectionDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[119]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperSectionDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperSectionDetailReply) ProtoMessage() {}
-
-func (x *PaperSectionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[119]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperSectionDetailReply.ProtoReflect.Descriptor instead.
-func (*PaperSectionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{119}
-}
-
-func (x *PaperSectionDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PaperSectionDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *PaperSectionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-type PaperSectionMultiReply struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*PaperSectionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperSectionMultiReply) Reset() {
-	*x = PaperSectionMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[120]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperSectionMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperSectionMultiReply) ProtoMessage() {}
-
-func (x *PaperSectionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[120]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperSectionMultiReply.ProtoReflect.Descriptor instead.
-func (*PaperSectionMultiReply) Descriptor() ([]byte, []int) {
 	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{120}
 }
 
-func (x *PaperSectionMultiReply) GetData() []*PaperSectionDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type PaperSectionListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*PaperSectionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperSectionListReply) Reset() {
-	*x = PaperSectionListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[121]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperSectionListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperSectionListReply) ProtoMessage() {}
-
-func (x *PaperSectionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[121]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperSectionListReply.ProtoReflect.Descriptor instead.
-func (*PaperSectionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{121}
-}
-
-func (x *PaperSectionListReply) GetData() []*PaperSectionDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *PaperSectionListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *PaperSectionListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *PaperSectionListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *PaperSectionListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OnePaperSectionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OnePaperSectionRequest) Reset() {
-	*x = OnePaperSectionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[122]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OnePaperSectionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OnePaperSectionRequest) ProtoMessage() {}
-
-func (x *OnePaperSectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[122]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OnePaperSectionRequest.ProtoReflect.Descriptor instead.
-func (*OnePaperSectionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{122}
-}
-
-func (x *OnePaperSectionRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiPaperSectionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiPaperSectionRequest) Reset() {
-	*x = MultiPaperSectionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[123]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiPaperSectionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiPaperSectionRequest) ProtoMessage() {}
-
-func (x *MultiPaperSectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[123]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiPaperSectionRequest.ProtoReflect.Descriptor instead.
-func (*MultiPaperSectionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{123}
-}
-
-func (x *MultiPaperSectionRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-type PaperVersionDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 试卷
-	PaperId string `protobuf:"bytes,2,opt,name=paper_id,json=paperId,proto3" json:"paper_id,omitempty"`
-	// 模式
-	Mode string `protobuf:"bytes,3,opt,name=mode,proto3" json:"mode,omitempty"`
-	// 总分单位
-	TotalUnits int64 `protobuf:"varint,4,opt,name=total_units,json=totalUnits,proto3" json:"total_units,omitempty"`
-	// 说明
-	Instructions string `protobuf:"bytes,5,opt,name=instructions,proto3" json:"instructions,omitempty"`
-	// 计分规则
-	ScoringSpec string `protobuf:"bytes,6,opt,name=scoring_spec,json=scoringSpec,proto3" json:"scoring_spec,omitempty"`
-	// 组卷与导航规则
-	AssemblySpec string `protobuf:"bytes,7,opt,name=assembly_spec,json=assemblySpec,proto3" json:"assembly_spec,omitempty"`
-	// 聚合内容摘要
-	AggregateHash string `protobuf:"bytes,8,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
-	// 默认阅卷策略
-	DefaultGrader string `protobuf:"bytes,9,opt,name=default_grader,json=defaultGrader,proto3" json:"default_grader,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 测评标准支持版本
-	ProfileVersion string `protobuf:"bytes,12,opt,name=profile_version,json=profileVersion,proto3" json:"profile_version,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"`
-	// 发布员工 ID
-	PublishedByStaff *string `protobuf:"bytes,243,opt,name=published_by_staff,json=publishedByStaff,proto3,oneof" json:"published_by_staff,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *PaperVersionDetailReply) Reset() {
-	*x = PaperVersionDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[124]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperVersionDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperVersionDetailReply) ProtoMessage() {}
-
-func (x *PaperVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[124]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperVersionDetailReply.ProtoReflect.Descriptor instead.
-func (*PaperVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{124}
-}
-
-func (x *PaperVersionDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetPaperId() string {
-	if x != nil {
-		return x.PaperId
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetMode() string {
-	if x != nil {
-		return x.Mode
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetTotalUnits() int64 {
-	if x != nil {
-		return x.TotalUnits
-	}
-	return 0
-}
-
-func (x *PaperVersionDetailReply) GetInstructions() string {
-	if x != nil {
-		return x.Instructions
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetScoringSpec() string {
-	if x != nil {
-		return x.ScoringSpec
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetAssemblySpec() string {
-	if x != nil {
-		return x.AssemblySpec
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetAggregateHash() string {
-	if x != nil {
-		return x.AggregateHash
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetDefaultGrader() string {
-	if x != nil {
-		return x.DefaultGrader
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *PaperVersionDetailReply) GetProfileVersion() string {
-	if x != nil {
-		return x.ProfileVersion
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *PaperVersionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *PaperVersionDetailReply) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *PaperVersionDetailReply) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *PaperVersionDetailReply) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-func (x *PaperVersionDetailReply) GetPublishedByStaff() string {
-	if x != nil && x.PublishedByStaff != nil {
-		return *x.PublishedByStaff
-	}
-	return ""
-}
-
-type PaperVersionMultiReply struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*PaperVersionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperVersionMultiReply) Reset() {
-	*x = PaperVersionMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[125]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperVersionMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperVersionMultiReply) ProtoMessage() {}
-
-func (x *PaperVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[125]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperVersionMultiReply.ProtoReflect.Descriptor instead.
-func (*PaperVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{125}
-}
-
-func (x *PaperVersionMultiReply) GetData() []*PaperVersionDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type PaperVersionRowsItem struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 试卷
-	PaperId string `protobuf:"bytes,2,opt,name=paper_id,json=paperId,proto3" json:"paper_id,omitempty"`
-	// 模式
-	Mode string `protobuf:"bytes,3,opt,name=mode,proto3" json:"mode,omitempty"`
-	// 总分单位
-	TotalUnits int64 `protobuf:"varint,4,opt,name=total_units,json=totalUnits,proto3" json:"total_units,omitempty"`
-	// 聚合内容摘要
-	AggregateHash string `protobuf:"bytes,8,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 测评标准支持版本
-	ProfileVersion string `protobuf:"bytes,12,opt,name=profile_version,json=profileVersion,proto3" json:"profile_version,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"`
-	// 发布员工 ID
-	PublishedByStaff *string `protobuf:"bytes,243,opt,name=published_by_staff,json=publishedByStaff,proto3,oneof" json:"published_by_staff,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *PaperVersionRowsItem) Reset() {
-	*x = PaperVersionRowsItem{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[126]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperVersionRowsItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperVersionRowsItem) ProtoMessage() {}
-
-func (x *PaperVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[126]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperVersionRowsItem.ProtoReflect.Descriptor instead.
-func (*PaperVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{126}
-}
-
-func (x *PaperVersionRowsItem) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PaperVersionRowsItem) GetPaperId() string {
-	if x != nil {
-		return x.PaperId
-	}
-	return ""
-}
-
-func (x *PaperVersionRowsItem) GetMode() string {
-	if x != nil {
-		return x.Mode
-	}
-	return ""
-}
-
-func (x *PaperVersionRowsItem) GetTotalUnits() int64 {
-	if x != nil {
-		return x.TotalUnits
-	}
-	return 0
-}
-
-func (x *PaperVersionRowsItem) GetAggregateHash() string {
-	if x != nil {
-		return x.AggregateHash
-	}
-	return ""
-}
-
-func (x *PaperVersionRowsItem) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *PaperVersionRowsItem) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *PaperVersionRowsItem) GetProfileVersion() string {
-	if x != nil {
-		return x.ProfileVersion
-	}
-	return ""
-}
-
-func (x *PaperVersionRowsItem) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *PaperVersionRowsItem) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *PaperVersionRowsItem) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *PaperVersionRowsItem) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *PaperVersionRowsItem) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *PaperVersionRowsItem) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *PaperVersionRowsItem) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *PaperVersionRowsItem) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *PaperVersionRowsItem) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-func (x *PaperVersionRowsItem) GetPublishedByStaff() string {
-	if x != nil && x.PublishedByStaff != nil {
-		return *x.PublishedByStaff
-	}
-	return ""
-}
-
-type PaperVersionRowsReply struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Data          []*PaperVersionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperVersionRowsReply) Reset() {
-	*x = PaperVersionRowsReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[127]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperVersionRowsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperVersionRowsReply) ProtoMessage() {}
-
-func (x *PaperVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[127]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperVersionRowsReply.ProtoReflect.Descriptor instead.
-func (*PaperVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{127}
-}
-
-func (x *PaperVersionRowsReply) GetData() []*PaperVersionRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type PaperVersionListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*PaperVersionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperVersionListReply) Reset() {
-	*x = PaperVersionListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[128]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperVersionListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperVersionListReply) ProtoMessage() {}
-
-func (x *PaperVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[128]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperVersionListReply.ProtoReflect.Descriptor instead.
-func (*PaperVersionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{128}
-}
-
-func (x *PaperVersionListReply) GetData() []*PaperVersionRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *PaperVersionListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *PaperVersionListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *PaperVersionListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *PaperVersionListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OnePaperVersionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OnePaperVersionRequest) Reset() {
-	*x = OnePaperVersionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[129]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OnePaperVersionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OnePaperVersionRequest) ProtoMessage() {}
-
-func (x *OnePaperVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[129]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OnePaperVersionRequest.ProtoReflect.Descriptor instead.
-func (*OnePaperVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{129}
-}
-
-func (x *OnePaperVersionRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiPaperVersionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiPaperVersionRequest) Reset() {
-	*x = MultiPaperVersionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[130]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiPaperVersionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiPaperVersionRequest) ProtoMessage() {}
-
-func (x *MultiPaperVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[130]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiPaperVersionRequest.ProtoReflect.Descriptor instead.
-func (*MultiPaperVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{130}
-}
-
-func (x *MultiPaperVersionRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-type QuestionDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 草稿版本
-	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
-	// 发布版本
-	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
-	// 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 披露上限
-	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 开关
-	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 租户可见范围
-	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
-	// 可见租户
-	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"`
-	// 成员门户动作准入模式
-	MemberScope *string `protobuf:"bytes,251,opt,name=member_scope,json=memberScope,proto3,oneof" json:"member_scope,omitempty"`
-	// 允许的成员当前身份代码
-	IdentityCodes []string `protobuf:"bytes,252,rep,name=identity_codes,json=identityCodes,proto3" json:"identity_codes,omitempty"`
-	// 当前草稿版本
-	DraftVersion *QuestionVersionDetailReply `protobuf:"bytes,20,opt,name=draft_version,json=draftVersion,proto3,oneof" json:"draft_version,omitempty"`
-	// 当前发布版本
-	PublishedVersion *QuestionVersionDetailReply `protobuf:"bytes,21,opt,name=published_version,json=publishedVersion,proto3,oneof" json:"published_version,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *QuestionDetailReply) Reset() {
-	*x = QuestionDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[131]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionDetailReply) ProtoMessage() {}
-
-func (x *QuestionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[131]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionDetailReply.ProtoReflect.Descriptor instead.
-func (*QuestionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{131}
-}
-
-func (x *QuestionDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *QuestionDetailReply) GetDraftVersionId() string {
-	if x != nil && x.DraftVersionId != nil {
-		return *x.DraftVersionId
-	}
-	return ""
-}
-
-func (x *QuestionDetailReply) GetPublishedVersionId() string {
-	if x != nil && x.PublishedVersionId != nil {
-		return *x.PublishedVersionId
-	}
-	return ""
-}
-
-func (x *QuestionDetailReply) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *QuestionDetailReply) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *QuestionDetailReply) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *QuestionDetailReply) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *QuestionDetailReply) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *QuestionDetailReply) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *QuestionDetailReply) GetDisclosureCap() int32 {
-	if x != nil {
-		return x.DisclosureCap
-	}
-	return 0
-}
-
-func (x *QuestionDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *QuestionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *QuestionDetailReply) GetSwitch() bool {
-	if x != nil {
-		return x.Switch
-	}
-	return false
-}
-
-func (x *QuestionDetailReply) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *QuestionDetailReply) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *QuestionDetailReply) GetVisibilityScope() string {
-	if x != nil && x.VisibilityScope != nil {
-		return *x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *QuestionDetailReply) GetVisibleTenants() []string {
-	if x != nil {
-		return x.VisibleTenants
-	}
-	return nil
-}
-
-func (x *QuestionDetailReply) GetMemberScope() string {
-	if x != nil && x.MemberScope != nil {
-		return *x.MemberScope
-	}
-	return ""
-}
-
-func (x *QuestionDetailReply) GetIdentityCodes() []string {
-	if x != nil {
-		return x.IdentityCodes
-	}
-	return nil
-}
-
-func (x *QuestionDetailReply) GetDraftVersion() *QuestionVersionDetailReply {
-	if x != nil {
-		return x.DraftVersion
-	}
-	return nil
-}
-
-func (x *QuestionDetailReply) GetPublishedVersion() *QuestionVersionDetailReply {
-	if x != nil {
-		return x.PublishedVersion
-	}
-	return nil
-}
-
-type QuestionMultiReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*QuestionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionMultiReply) Reset() {
-	*x = QuestionMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[132]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionMultiReply) ProtoMessage() {}
-
-func (x *QuestionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[132]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionMultiReply.ProtoReflect.Descriptor instead.
-func (*QuestionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{132}
-}
-
-func (x *QuestionMultiReply) GetData() []*QuestionDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type QuestionRowsItem struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 草稿版本
-	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
-	// 发布版本
-	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
-	// 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 披露上限
-	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 开关
-	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 租户可见范围
-	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
-	// 可见租户
-	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"`
-	// 成员门户动作准入模式
-	MemberScope *string `protobuf:"bytes,251,opt,name=member_scope,json=memberScope,proto3,oneof" json:"member_scope,omitempty"`
-	// 允许的成员当前身份代码
-	IdentityCodes []string `protobuf:"bytes,252,rep,name=identity_codes,json=identityCodes,proto3" json:"identity_codes,omitempty"`
-	// 当前草稿版本
-	DraftVersion *QuestionVersionRowsItem `protobuf:"bytes,20,opt,name=draft_version,json=draftVersion,proto3,oneof" json:"draft_version,omitempty"`
-	// 当前发布版本
-	PublishedVersion *QuestionVersionRowsItem `protobuf:"bytes,21,opt,name=published_version,json=publishedVersion,proto3,oneof" json:"published_version,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *QuestionRowsItem) Reset() {
-	*x = QuestionRowsItem{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[133]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionRowsItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionRowsItem) ProtoMessage() {}
-
-func (x *QuestionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[133]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionRowsItem.ProtoReflect.Descriptor instead.
-func (*QuestionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{133}
-}
-
-func (x *QuestionRowsItem) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *QuestionRowsItem) GetDraftVersionId() string {
-	if x != nil && x.DraftVersionId != nil {
-		return *x.DraftVersionId
-	}
-	return ""
-}
-
-func (x *QuestionRowsItem) GetPublishedVersionId() string {
-	if x != nil && x.PublishedVersionId != nil {
-		return *x.PublishedVersionId
-	}
-	return ""
-}
-
-func (x *QuestionRowsItem) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *QuestionRowsItem) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *QuestionRowsItem) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *QuestionRowsItem) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *QuestionRowsItem) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *QuestionRowsItem) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *QuestionRowsItem) GetDisclosureCap() int32 {
-	if x != nil {
-		return x.DisclosureCap
-	}
-	return 0
-}
-
-func (x *QuestionRowsItem) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *QuestionRowsItem) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *QuestionRowsItem) GetSwitch() bool {
-	if x != nil {
-		return x.Switch
-	}
-	return false
-}
-
-func (x *QuestionRowsItem) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *QuestionRowsItem) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *QuestionRowsItem) GetVisibilityScope() string {
-	if x != nil && x.VisibilityScope != nil {
-		return *x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *QuestionRowsItem) GetVisibleTenants() []string {
-	if x != nil {
-		return x.VisibleTenants
-	}
-	return nil
-}
-
-func (x *QuestionRowsItem) GetMemberScope() string {
-	if x != nil && x.MemberScope != nil {
-		return *x.MemberScope
-	}
-	return ""
-}
-
-func (x *QuestionRowsItem) GetIdentityCodes() []string {
-	if x != nil {
-		return x.IdentityCodes
-	}
-	return nil
-}
-
-func (x *QuestionRowsItem) GetDraftVersion() *QuestionVersionRowsItem {
-	if x != nil {
-		return x.DraftVersion
-	}
-	return nil
-}
-
-func (x *QuestionRowsItem) GetPublishedVersion() *QuestionVersionRowsItem {
-	if x != nil {
-		return x.PublishedVersion
-	}
-	return nil
-}
-
-type QuestionRowsReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*QuestionRowsItem    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionRowsReply) Reset() {
-	*x = QuestionRowsReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[134]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionRowsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionRowsReply) ProtoMessage() {}
-
-func (x *QuestionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[134]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionRowsReply.ProtoReflect.Descriptor instead.
-func (*QuestionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{134}
-}
-
-func (x *QuestionRowsReply) GetData() []*QuestionRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type QuestionListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*QuestionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionListReply) Reset() {
-	*x = QuestionListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[135]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionListReply) ProtoMessage() {}
-
-func (x *QuestionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[135]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionListReply.ProtoReflect.Descriptor instead.
-func (*QuestionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{135}
-}
-
-func (x *QuestionListReply) GetData() []*QuestionRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *QuestionListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *QuestionListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *QuestionListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *QuestionListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OneQuestionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneQuestionRequest) Reset() {
-	*x = OneQuestionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[136]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneQuestionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneQuestionRequest) ProtoMessage() {}
-
-func (x *OneQuestionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[136]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneQuestionRequest.ProtoReflect.Descriptor instead.
-func (*OneQuestionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{136}
-}
-
-func (x *OneQuestionRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiQuestionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiQuestionRequest) Reset() {
-	*x = MultiQuestionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[137]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiQuestionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiQuestionRequest) ProtoMessage() {}
-
-func (x *MultiQuestionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[137]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiQuestionRequest.ProtoReflect.Descriptor instead.
-func (*MultiQuestionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{137}
-}
-
-func (x *MultiQuestionRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-type QuestionDraftInput struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填] 聚合内容摘要
-	AggregateHash string `protobuf:"bytes,9,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 派生来源版本
-	DerivedFromVersionId string `protobuf:"bytes,6,opt,name=derived_from_version_id,json=derivedFromVersionId,proto3" json:"derived_from_version_id,omitempty"`
-	// [必填] 难度
-	Difficulty string `protobuf:"bytes,5,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
-	// [必填] 建议答题秒数
-	EstimatedSeconds int32 `protobuf:"varint,7,opt,name=estimated_seconds,json=estimatedSeconds,proto3" json:"estimated_seconds,omitempty"`
-	// [必填] 类型
-	Kind string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
-	// [必填] 语言
-	Locale string `protobuf:"bytes,4,opt,name=locale,proto3" json:"locale,omitempty"`
-	// [必填] 测评标准支持版本
-	ProfileVersion string `protobuf:"bytes,12,opt,name=profile_version,json=profileVersion,proto3" json:"profile_version,omitempty"`
-	// [必填] 来源与用途许可
-	RightsSpec string `protobuf:"bytes,8,opt,name=rights_spec,json=rightsSpec,proto3" json:"rights_spec,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// [必填] 标题
-	Title         string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionDraftInput) Reset() {
-	*x = QuestionDraftInput{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[138]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionDraftInput) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionDraftInput) ProtoMessage() {}
-
-func (x *QuestionDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[138]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionDraftInput.ProtoReflect.Descriptor instead.
-func (*QuestionDraftInput) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{138}
-}
-
-func (x *QuestionDraftInput) GetAggregateHash() string {
-	if x != nil {
-		return x.AggregateHash
-	}
-	return ""
-}
-
-func (x *QuestionDraftInput) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *QuestionDraftInput) GetDerivedFromVersionId() string {
-	if x != nil {
-		return x.DerivedFromVersionId
-	}
-	return ""
-}
-
-func (x *QuestionDraftInput) GetDifficulty() string {
-	if x != nil {
-		return x.Difficulty
-	}
-	return ""
-}
-
-func (x *QuestionDraftInput) GetEstimatedSeconds() int32 {
-	if x != nil {
-		return x.EstimatedSeconds
-	}
-	return 0
-}
-
-func (x *QuestionDraftInput) GetKind() string {
-	if x != nil {
-		return x.Kind
-	}
-	return ""
-}
-
-func (x *QuestionDraftInput) GetLocale() string {
-	if x != nil {
-		return x.Locale
-	}
-	return ""
-}
-
-func (x *QuestionDraftInput) GetProfileVersion() string {
-	if x != nil {
-		return x.ProfileVersion
-	}
-	return ""
-}
-
-func (x *QuestionDraftInput) GetRightsSpec() string {
-	if x != nil {
-		return x.RightsSpec
-	}
-	return ""
-}
-
-func (x *QuestionDraftInput) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *QuestionDraftInput) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-type AddQuestionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填] 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 披露上限
-	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
-	// 开关
-	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public,none
-	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
-	// 可见租户
-	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"`
-	// 成员门户动作准入模式 取值:none,public,internal,identity
-	MemberScope *string `protobuf:"bytes,251,opt,name=member_scope,json=memberScope,proto3,oneof" json:"member_scope,omitempty"`
-	// 允许的成员当前身份代码
-	IdentityCodes []string `protobuf:"bytes,252,rep,name=identity_codes,json=identityCodes,proto3" json:"identity_codes,omitempty"`
-	// 首个草稿完整 payload
-	Draft         *QuestionDraftInput `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AddQuestionRequest) Reset() {
-	*x = AddQuestionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[139]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddQuestionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddQuestionRequest) ProtoMessage() {}
-
-func (x *AddQuestionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[139]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddQuestionRequest.ProtoReflect.Descriptor instead.
-func (*AddQuestionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{139}
-}
-
-func (x *AddQuestionRequest) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *AddQuestionRequest) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *AddQuestionRequest) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *AddQuestionRequest) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *AddQuestionRequest) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *AddQuestionRequest) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *AddQuestionRequest) GetDisclosureCap() int32 {
-	if x != nil {
-		return x.DisclosureCap
-	}
-	return 0
-}
-
-func (x *AddQuestionRequest) GetSwitch() bool {
-	if x != nil {
-		return x.Switch
-	}
-	return false
-}
-
-func (x *AddQuestionRequest) GetVisibilityScope() string {
-	if x != nil && x.VisibilityScope != nil {
-		return *x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *AddQuestionRequest) GetVisibleTenants() []string {
-	if x != nil {
-		return x.VisibleTenants
-	}
-	return nil
-}
-
-func (x *AddQuestionRequest) GetMemberScope() string {
-	if x != nil && x.MemberScope != nil {
-		return *x.MemberScope
-	}
-	return ""
-}
-
-func (x *AddQuestionRequest) GetIdentityCodes() []string {
-	if x != nil {
-		return x.IdentityCodes
-	}
-	return nil
-}
-
-func (x *AddQuestionRequest) GetDraft() *QuestionDraftInput {
-	if x != nil {
-		return x.Draft
-	}
-	return nil
-}
-
-type AddQuestionDraftRequest struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	SourceVersionId *string                `protobuf:"bytes,2,opt,name=source_version_id,json=sourceVersionId,proto3,oneof" json:"source_version_id,omitempty"`
-	Draft           *QuestionDraftInput    `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *AddQuestionDraftRequest) Reset() {
-	*x = AddQuestionDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[140]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddQuestionDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddQuestionDraftRequest) ProtoMessage() {}
-
-func (x *AddQuestionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[140]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddQuestionDraftRequest.ProtoReflect.Descriptor instead.
-func (*AddQuestionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{140}
-}
-
-func (x *AddQuestionDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *AddQuestionDraftRequest) GetSourceVersionId() string {
-	if x != nil && x.SourceVersionId != nil {
-		return *x.SourceVersionId
-	}
-	return ""
-}
-
-func (x *AddQuestionDraftRequest) GetDraft() *QuestionDraftInput {
-	if x != nil {
-		return x.Draft
-	}
-	return nil
-}
-
-type EditQuestionDraftRequest struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
-	Draft               *QuestionDraftInput    `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *EditQuestionDraftRequest) Reset() {
-	*x = EditQuestionDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[141]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EditQuestionDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EditQuestionDraftRequest) ProtoMessage() {}
-
-func (x *EditQuestionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[141]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EditQuestionDraftRequest.ProtoReflect.Descriptor instead.
-func (*EditQuestionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{141}
-}
-
-func (x *EditQuestionDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *EditQuestionDraftRequest) GetExpectedContentHash() string {
-	if x != nil {
-		return x.ExpectedContentHash
-	}
-	return ""
-}
-
-func (x *EditQuestionDraftRequest) GetDraft() *QuestionDraftInput {
-	if x != nil {
-		return x.Draft
-	}
-	return nil
-}
-
-type PublishQuestionDraftRequest struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *PublishQuestionDraftRequest) Reset() {
-	*x = PublishQuestionDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[142]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PublishQuestionDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PublishQuestionDraftRequest) ProtoMessage() {}
-
-func (x *PublishQuestionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[142]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PublishQuestionDraftRequest.ProtoReflect.Descriptor instead.
-func (*PublishQuestionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{142}
-}
-
-func (x *PublishQuestionDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PublishQuestionDraftRequest) GetExpectedContentHash() string {
-	if x != nil {
-		return x.ExpectedContentHash
-	}
-	return ""
-}
-
-type DelQuestionDraftRequest struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *DelQuestionDraftRequest) Reset() {
-	*x = DelQuestionDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[143]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DelQuestionDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DelQuestionDraftRequest) ProtoMessage() {}
-
-func (x *DelQuestionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[143]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DelQuestionDraftRequest.ProtoReflect.Descriptor instead.
-func (*DelQuestionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{143}
-}
-
-func (x *DelQuestionDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *DelQuestionDraftRequest) GetExpectedContentHash() string {
-	if x != nil {
-		return x.ExpectedContentHash
-	}
-	return ""
-}
-
-type ActivateQuestionVersionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 目标历史版本 ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 操作开始时观察到的生效版本，防止并发覆盖。
-	ExpectedPublishedVersionId string `protobuf:"bytes,2,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
-}
-
-func (x *ActivateQuestionVersionRequest) Reset() {
-	*x = ActivateQuestionVersionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[144]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ActivateQuestionVersionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ActivateQuestionVersionRequest) ProtoMessage() {}
-
-func (x *ActivateQuestionVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[144]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ActivateQuestionVersionRequest.ProtoReflect.Descriptor instead.
-func (*ActivateQuestionVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{144}
-}
-
-func (x *ActivateQuestionVersionRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *ActivateQuestionVersionRequest) GetExpectedPublishedVersionId() string {
-	if x != nil {
-		return x.ExpectedPublishedVersionId
-	}
-	return ""
-}
-
-type QuestionNodeDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionNodeDetailReply) Reset() {
-	*x = QuestionNodeDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[145]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionNodeDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionNodeDetailReply) ProtoMessage() {}
-
-func (x *QuestionNodeDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[145]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionNodeDetailReply.ProtoReflect.Descriptor instead.
-func (*QuestionNodeDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{145}
-}
-
-func (x *QuestionNodeDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *QuestionNodeDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *QuestionNodeDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-type QuestionNodeMultiReply struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*QuestionNodeDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionNodeMultiReply) Reset() {
-	*x = QuestionNodeMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[146]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionNodeMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionNodeMultiReply) ProtoMessage() {}
-
-func (x *QuestionNodeMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[146]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionNodeMultiReply.ProtoReflect.Descriptor instead.
-func (*QuestionNodeMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{146}
-}
-
-func (x *QuestionNodeMultiReply) GetData() []*QuestionNodeDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type QuestionNodeListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*QuestionNodeDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionNodeListReply) Reset() {
-	*x = QuestionNodeListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[147]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionNodeListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionNodeListReply) ProtoMessage() {}
-
-func (x *QuestionNodeListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[147]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionNodeListReply.ProtoReflect.Descriptor instead.
-func (*QuestionNodeListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{147}
-}
-
-func (x *QuestionNodeListReply) GetData() []*QuestionNodeDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *QuestionNodeListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *QuestionNodeListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *QuestionNodeListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *QuestionNodeListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OneQuestionNodeRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneQuestionNodeRequest) Reset() {
-	*x = OneQuestionNodeRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[148]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneQuestionNodeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneQuestionNodeRequest) ProtoMessage() {}
-
-func (x *OneQuestionNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[148]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneQuestionNodeRequest.ProtoReflect.Descriptor instead.
-func (*OneQuestionNodeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{148}
-}
-
-func (x *OneQuestionNodeRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiQuestionNodeRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiQuestionNodeRequest) Reset() {
-	*x = MultiQuestionNodeRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[149]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiQuestionNodeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiQuestionNodeRequest) ProtoMessage() {}
-
-func (x *MultiQuestionNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[149]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiQuestionNodeRequest.ProtoReflect.Descriptor instead.
-func (*MultiQuestionNodeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{149}
-}
-
-func (x *MultiQuestionNodeRequest) GetIds() []string {
+func (x *MultiPaperPublicationRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -9895,7 +7781,7 @@ type QuestionPublicationDetailReply struct {
 
 func (x *QuestionPublicationDetailReply) Reset() {
 	*x = QuestionPublicationDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[150]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9907,7 +7793,7 @@ func (x *QuestionPublicationDetailReply) String() string {
 func (*QuestionPublicationDetailReply) ProtoMessage() {}
 
 func (x *QuestionPublicationDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[150]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9920,7 +7806,7 @@ func (x *QuestionPublicationDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuestionPublicationDetailReply.ProtoReflect.Descriptor instead.
 func (*QuestionPublicationDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{150}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *QuestionPublicationDetailReply) GetId() string {
@@ -9967,7 +7853,7 @@ type QuestionPublicationMultiReply struct {
 
 func (x *QuestionPublicationMultiReply) Reset() {
 	*x = QuestionPublicationMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[151]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9979,7 +7865,7 @@ func (x *QuestionPublicationMultiReply) String() string {
 func (*QuestionPublicationMultiReply) ProtoMessage() {}
 
 func (x *QuestionPublicationMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[151]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9992,7 +7878,7 @@ func (x *QuestionPublicationMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuestionPublicationMultiReply.ProtoReflect.Descriptor instead.
 func (*QuestionPublicationMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{151}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *QuestionPublicationMultiReply) GetData() []*QuestionPublicationDetailReply {
@@ -10020,7 +7906,7 @@ type QuestionPublicationListReply struct {
 
 func (x *QuestionPublicationListReply) Reset() {
 	*x = QuestionPublicationListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[152]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10032,7 +7918,7 @@ func (x *QuestionPublicationListReply) String() string {
 func (*QuestionPublicationListReply) ProtoMessage() {}
 
 func (x *QuestionPublicationListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[152]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10045,7 +7931,7 @@ func (x *QuestionPublicationListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuestionPublicationListReply.ProtoReflect.Descriptor instead.
 func (*QuestionPublicationListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{152}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *QuestionPublicationListReply) GetData() []*QuestionPublicationDetailReply {
@@ -10093,7 +7979,7 @@ type OneQuestionPublicationRequest struct {
 
 func (x *OneQuestionPublicationRequest) Reset() {
 	*x = OneQuestionPublicationRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[153]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10105,7 +7991,7 @@ func (x *OneQuestionPublicationRequest) String() string {
 func (*OneQuestionPublicationRequest) ProtoMessage() {}
 
 func (x *OneQuestionPublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[153]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10118,7 +8004,7 @@ func (x *OneQuestionPublicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneQuestionPublicationRequest.ProtoReflect.Descriptor instead.
 func (*OneQuestionPublicationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{153}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *OneQuestionPublicationRequest) GetId() string {
@@ -10137,7 +8023,7 @@ type MultiQuestionPublicationRequest struct {
 
 func (x *MultiQuestionPublicationRequest) Reset() {
 	*x = MultiQuestionPublicationRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[154]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10149,7 +8035,7 @@ func (x *MultiQuestionPublicationRequest) String() string {
 func (*MultiQuestionPublicationRequest) ProtoMessage() {}
 
 func (x *MultiQuestionPublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[154]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10162,7 +8048,7 @@ func (x *MultiQuestionPublicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiQuestionPublicationRequest.ProtoReflect.Descriptor instead.
 func (*MultiQuestionPublicationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{154}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *MultiQuestionPublicationRequest) GetIds() []string {
@@ -10186,7 +8072,7 @@ type QuestionSecretDetailReply struct {
 
 func (x *QuestionSecretDetailReply) Reset() {
 	*x = QuestionSecretDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[155]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10198,7 +8084,7 @@ func (x *QuestionSecretDetailReply) String() string {
 func (*QuestionSecretDetailReply) ProtoMessage() {}
 
 func (x *QuestionSecretDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[155]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10211,7 +8097,7 @@ func (x *QuestionSecretDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuestionSecretDetailReply.ProtoReflect.Descriptor instead.
 func (*QuestionSecretDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{155}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *QuestionSecretDetailReply) GetId() string {
@@ -10244,7 +8130,7 @@ type QuestionSecretMultiReply struct {
 
 func (x *QuestionSecretMultiReply) Reset() {
 	*x = QuestionSecretMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[156]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10256,7 +8142,7 @@ func (x *QuestionSecretMultiReply) String() string {
 func (*QuestionSecretMultiReply) ProtoMessage() {}
 
 func (x *QuestionSecretMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[156]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10269,7 +8155,7 @@ func (x *QuestionSecretMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuestionSecretMultiReply.ProtoReflect.Descriptor instead.
 func (*QuestionSecretMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{156}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *QuestionSecretMultiReply) GetData() []*QuestionSecretDetailReply {
@@ -10297,7 +8183,7 @@ type QuestionSecretListReply struct {
 
 func (x *QuestionSecretListReply) Reset() {
 	*x = QuestionSecretListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[157]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10309,7 +8195,7 @@ func (x *QuestionSecretListReply) String() string {
 func (*QuestionSecretListReply) ProtoMessage() {}
 
 func (x *QuestionSecretListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[157]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10322,7 +8208,7 @@ func (x *QuestionSecretListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuestionSecretListReply.ProtoReflect.Descriptor instead.
 func (*QuestionSecretListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{157}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *QuestionSecretListReply) GetData() []*QuestionSecretDetailReply {
@@ -10370,7 +8256,7 @@ type OneQuestionSecretRequest struct {
 
 func (x *OneQuestionSecretRequest) Reset() {
 	*x = OneQuestionSecretRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[158]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10382,7 +8268,7 @@ func (x *OneQuestionSecretRequest) String() string {
 func (*OneQuestionSecretRequest) ProtoMessage() {}
 
 func (x *OneQuestionSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[158]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10395,7 +8281,7 @@ func (x *OneQuestionSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneQuestionSecretRequest.ProtoReflect.Descriptor instead.
 func (*OneQuestionSecretRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{158}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *OneQuestionSecretRequest) GetId() string {
@@ -10414,7 +8300,7 @@ type MultiQuestionSecretRequest struct {
 
 func (x *MultiQuestionSecretRequest) Reset() {
 	*x = MultiQuestionSecretRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[159]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10426,7 +8312,7 @@ func (x *MultiQuestionSecretRequest) String() string {
 func (*MultiQuestionSecretRequest) ProtoMessage() {}
 
 func (x *MultiQuestionSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[159]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10439,7 +8325,7 @@ func (x *MultiQuestionSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiQuestionSecretRequest.ProtoReflect.Descriptor instead.
 func (*MultiQuestionSecretRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{159}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *MultiQuestionSecretRequest) GetIds() []string {
@@ -10449,71 +8335,33 @@ func (x *MultiQuestionSecretRequest) GetIds() []string {
 	return nil
 }
 
-type QuestionVersionDetailReply struct {
+type RatingDecisionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 题目
-	QuestionId string `protobuf:"bytes,2,opt,name=question_id,json=questionId,proto3" json:"question_id,omitempty"`
-	// 类型
-	Kind string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
-	// 语言
-	Locale string `protobuf:"bytes,4,opt,name=locale,proto3" json:"locale,omitempty"`
-	// 难度
-	Difficulty string `protobuf:"bytes,5,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
-	// 派生来源版本
-	DerivedFromVersionId string `protobuf:"bytes,6,opt,name=derived_from_version_id,json=derivedFromVersionId,proto3" json:"derived_from_version_id,omitempty"`
-	// 建议答题秒数
-	EstimatedSeconds int32 `protobuf:"varint,7,opt,name=estimated_seconds,json=estimatedSeconds,proto3" json:"estimated_seconds,omitempty"`
-	// 来源与用途许可
-	RightsSpec string `protobuf:"bytes,8,opt,name=rights_spec,json=rightsSpec,proto3" json:"rights_spec,omitempty"`
-	// 聚合内容摘要
-	AggregateHash string `protobuf:"bytes,9,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 测评标准支持版本
-	ProfileVersion string `protobuf:"bytes,12,opt,name=profile_version,json=profileVersion,proto3" json:"profile_version,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"`
-	// 发布员工 ID
-	PublishedByStaff *string `protobuf:"bytes,243,opt,name=published_by_staff,json=publishedByStaff,proto3,oneof" json:"published_by_staff,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
-func (x *QuestionVersionDetailReply) Reset() {
-	*x = QuestionVersionDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[160]
+func (x *RatingDecisionDetailReply) Reset() {
+	*x = RatingDecisionDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *QuestionVersionDetailReply) String() string {
+func (x *RatingDecisionDetailReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*QuestionVersionDetailReply) ProtoMessage() {}
+func (*RatingDecisionDetailReply) ProtoMessage() {}
 
-func (x *QuestionVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[160]
+func (x *RatingDecisionDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10524,187 +8372,54 @@ func (x *QuestionVersionDetailReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use QuestionVersionDetailReply.ProtoReflect.Descriptor instead.
-func (*QuestionVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{160}
+// Deprecated: Use RatingDecisionDetailReply.ProtoReflect.Descriptor instead.
+func (*RatingDecisionDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{131}
 }
 
-func (x *QuestionVersionDetailReply) GetId() string {
+func (x *RatingDecisionDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *QuestionVersionDetailReply) GetQuestionId() string {
-	if x != nil {
-		return x.QuestionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetKind() string {
-	if x != nil {
-		return x.Kind
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetLocale() string {
-	if x != nil {
-		return x.Locale
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetDifficulty() string {
-	if x != nil {
-		return x.Difficulty
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetDerivedFromVersionId() string {
-	if x != nil {
-		return x.DerivedFromVersionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetEstimatedSeconds() int32 {
-	if x != nil {
-		return x.EstimatedSeconds
-	}
-	return 0
-}
-
-func (x *QuestionVersionDetailReply) GetRightsSpec() string {
-	if x != nil {
-		return x.RightsSpec
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetAggregateHash() string {
-	if x != nil {
-		return x.AggregateHash
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *QuestionVersionDetailReply) GetProfileVersion() string {
-	if x != nil {
-		return x.ProfileVersion
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetCreateTime() *timestamppb.Timestamp {
+func (x *RatingDecisionDetailReply) GetCreateTime() *timestamppb.Timestamp {
 	if x != nil {
 		return x.CreateTime
 	}
 	return nil
 }
 
-func (x *QuestionVersionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+func (x *RatingDecisionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
 	if x != nil {
 		return x.UpdateTime
 	}
 	return nil
 }
 
-func (x *QuestionVersionDetailReply) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *QuestionVersionDetailReply) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *QuestionVersionDetailReply) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-func (x *QuestionVersionDetailReply) GetPublishedByStaff() string {
-	if x != nil && x.PublishedByStaff != nil {
-		return *x.PublishedByStaff
-	}
-	return ""
-}
-
-type QuestionVersionMultiReply struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	Data          []*QuestionVersionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+type RatingDecisionMultiReply struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Data          []*RatingDecisionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *QuestionVersionMultiReply) Reset() {
-	*x = QuestionVersionMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[161]
+func (x *RatingDecisionMultiReply) Reset() {
+	*x = RatingDecisionMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *QuestionVersionMultiReply) String() string {
+func (x *RatingDecisionMultiReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*QuestionVersionMultiReply) ProtoMessage() {}
+func (*RatingDecisionMultiReply) ProtoMessage() {}
 
-func (x *QuestionVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[161]
+func (x *RatingDecisionMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10715,291 +8430,22 @@ func (x *QuestionVersionMultiReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use QuestionVersionMultiReply.ProtoReflect.Descriptor instead.
-func (*QuestionVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{161}
+// Deprecated: Use RatingDecisionMultiReply.ProtoReflect.Descriptor instead.
+func (*RatingDecisionMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{132}
 }
 
-func (x *QuestionVersionMultiReply) GetData() []*QuestionVersionDetailReply {
+func (x *RatingDecisionMultiReply) GetData() []*RatingDecisionDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-type QuestionVersionRowsItem struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 题目
-	QuestionId string `protobuf:"bytes,2,opt,name=question_id,json=questionId,proto3" json:"question_id,omitempty"`
-	// 类型
-	Kind string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
-	// 语言
-	Locale string `protobuf:"bytes,4,opt,name=locale,proto3" json:"locale,omitempty"`
-	// 难度
-	Difficulty string `protobuf:"bytes,5,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
-	// 派生来源版本
-	DerivedFromVersionId string `protobuf:"bytes,6,opt,name=derived_from_version_id,json=derivedFromVersionId,proto3" json:"derived_from_version_id,omitempty"`
-	// 建议答题秒数
-	EstimatedSeconds int32 `protobuf:"varint,7,opt,name=estimated_seconds,json=estimatedSeconds,proto3" json:"estimated_seconds,omitempty"`
-	// 聚合内容摘要
-	AggregateHash string `protobuf:"bytes,9,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 测评标准支持版本
-	ProfileVersion string `protobuf:"bytes,12,opt,name=profile_version,json=profileVersion,proto3" json:"profile_version,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"`
-	// 发布员工 ID
-	PublishedByStaff *string `protobuf:"bytes,243,opt,name=published_by_staff,json=publishedByStaff,proto3,oneof" json:"published_by_staff,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *QuestionVersionRowsItem) Reset() {
-	*x = QuestionVersionRowsItem{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[162]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionVersionRowsItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionVersionRowsItem) ProtoMessage() {}
-
-func (x *QuestionVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[162]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionVersionRowsItem.ProtoReflect.Descriptor instead.
-func (*QuestionVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{162}
-}
-
-func (x *QuestionVersionRowsItem) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetQuestionId() string {
-	if x != nil {
-		return x.QuestionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetKind() string {
-	if x != nil {
-		return x.Kind
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetLocale() string {
-	if x != nil {
-		return x.Locale
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetDifficulty() string {
-	if x != nil {
-		return x.Difficulty
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetDerivedFromVersionId() string {
-	if x != nil {
-		return x.DerivedFromVersionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetEstimatedSeconds() int32 {
-	if x != nil {
-		return x.EstimatedSeconds
-	}
-	return 0
-}
-
-func (x *QuestionVersionRowsItem) GetAggregateHash() string {
-	if x != nil {
-		return x.AggregateHash
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *QuestionVersionRowsItem) GetProfileVersion() string {
-	if x != nil {
-		return x.ProfileVersion
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *QuestionVersionRowsItem) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *QuestionVersionRowsItem) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *QuestionVersionRowsItem) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *QuestionVersionRowsItem) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-func (x *QuestionVersionRowsItem) GetPublishedByStaff() string {
-	if x != nil && x.PublishedByStaff != nil {
-		return *x.PublishedByStaff
-	}
-	return ""
-}
-
-type QuestionVersionRowsReply struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*QuestionVersionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionVersionRowsReply) Reset() {
-	*x = QuestionVersionRowsReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[163]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionVersionRowsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionVersionRowsReply) ProtoMessage() {}
-
-func (x *QuestionVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[163]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionVersionRowsReply.ProtoReflect.Descriptor instead.
-func (*QuestionVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{163}
-}
-
-func (x *QuestionVersionRowsReply) GetData() []*QuestionVersionRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type QuestionVersionListReply struct {
+type RatingDecisionListReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 数据
-	Data []*QuestionVersionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Data []*RatingDecisionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	// 当前页
 	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
 	// 每页条数
@@ -11012,21 +8458,21 @@ type QuestionVersionListReply struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *QuestionVersionListReply) Reset() {
-	*x = QuestionVersionListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[164]
+func (x *RatingDecisionListReply) Reset() {
+	*x = RatingDecisionListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *QuestionVersionListReply) String() string {
+func (x *RatingDecisionListReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*QuestionVersionListReply) ProtoMessage() {}
+func (*RatingDecisionListReply) ProtoMessage() {}
 
-func (x *QuestionVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[164]
+func (x *RatingDecisionListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11037,47 +8483,47 @@ func (x *QuestionVersionListReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use QuestionVersionListReply.ProtoReflect.Descriptor instead.
-func (*QuestionVersionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{164}
+// Deprecated: Use RatingDecisionListReply.ProtoReflect.Descriptor instead.
+func (*RatingDecisionListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{133}
 }
 
-func (x *QuestionVersionListReply) GetData() []*QuestionVersionRowsItem {
+func (x *RatingDecisionListReply) GetData() []*RatingDecisionDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-func (x *QuestionVersionListReply) GetPage() int32 {
+func (x *RatingDecisionListReply) GetPage() int32 {
 	if x != nil {
 		return x.Page
 	}
 	return 0
 }
 
-func (x *QuestionVersionListReply) GetPageSize() int32 {
+func (x *RatingDecisionListReply) GetPageSize() int32 {
 	if x != nil {
 		return x.PageSize
 	}
 	return 0
 }
 
-func (x *QuestionVersionListReply) GetCount() int64 {
+func (x *RatingDecisionListReply) GetCount() int64 {
 	if x != nil {
 		return x.Count
 	}
 	return 0
 }
 
-func (x *QuestionVersionListReply) GetTotalPages() int32 {
+func (x *RatingDecisionListReply) GetTotalPages() int32 {
 	if x != nil {
 		return x.TotalPages
 	}
 	return 0
 }
 
-type OneQuestionVersionRequest struct {
+type OneRatingDecisionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -11085,21 +8531,21 @@ type OneQuestionVersionRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *OneQuestionVersionRequest) Reset() {
-	*x = OneQuestionVersionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[165]
+func (x *OneRatingDecisionRequest) Reset() {
+	*x = OneRatingDecisionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *OneQuestionVersionRequest) String() string {
+func (x *OneRatingDecisionRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*OneQuestionVersionRequest) ProtoMessage() {}
+func (*OneRatingDecisionRequest) ProtoMessage() {}
 
-func (x *OneQuestionVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[165]
+func (x *OneRatingDecisionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11110,40 +8556,40 @@ func (x *OneQuestionVersionRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use OneQuestionVersionRequest.ProtoReflect.Descriptor instead.
-func (*OneQuestionVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{165}
+// Deprecated: Use OneRatingDecisionRequest.ProtoReflect.Descriptor instead.
+func (*OneRatingDecisionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{134}
 }
 
-func (x *OneQuestionVersionRequest) GetId() string {
+func (x *OneRatingDecisionRequest) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-type MultiQuestionVersionRequest struct {
+type MultiRatingDecisionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *MultiQuestionVersionRequest) Reset() {
-	*x = MultiQuestionVersionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[166]
+func (x *MultiRatingDecisionRequest) Reset() {
+	*x = MultiRatingDecisionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *MultiQuestionVersionRequest) String() string {
+func (x *MultiRatingDecisionRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*MultiQuestionVersionRequest) ProtoMessage() {}
+func (*MultiRatingDecisionRequest) ProtoMessage() {}
 
-func (x *MultiQuestionVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[166]
+func (x *MultiRatingDecisionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11154,12 +8600,12 @@ func (x *MultiQuestionVersionRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use MultiQuestionVersionRequest.ProtoReflect.Descriptor instead.
-func (*MultiQuestionVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{166}
+// Deprecated: Use MultiRatingDecisionRequest.ProtoReflect.Descriptor instead.
+func (*MultiRatingDecisionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{135}
 }
 
-func (x *MultiQuestionVersionRequest) GetIds() []string {
+func (x *MultiRatingDecisionRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -11184,7 +8630,7 @@ type RegradeBatchDetailReply struct {
 
 func (x *RegradeBatchDetailReply) Reset() {
 	*x = RegradeBatchDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[167]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11196,7 +8642,7 @@ func (x *RegradeBatchDetailReply) String() string {
 func (*RegradeBatchDetailReply) ProtoMessage() {}
 
 func (x *RegradeBatchDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[167]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11209,7 +8655,7 @@ func (x *RegradeBatchDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeBatchDetailReply.ProtoReflect.Descriptor instead.
 func (*RegradeBatchDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{167}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *RegradeBatchDetailReply) GetId() string {
@@ -11256,7 +8702,7 @@ type RegradeBatchMultiReply struct {
 
 func (x *RegradeBatchMultiReply) Reset() {
 	*x = RegradeBatchMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[168]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11268,7 +8714,7 @@ func (x *RegradeBatchMultiReply) String() string {
 func (*RegradeBatchMultiReply) ProtoMessage() {}
 
 func (x *RegradeBatchMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[168]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11281,7 +8727,7 @@ func (x *RegradeBatchMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeBatchMultiReply.ProtoReflect.Descriptor instead.
 func (*RegradeBatchMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{168}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *RegradeBatchMultiReply) GetData() []*RegradeBatchDetailReply {
@@ -11309,7 +8755,7 @@ type RegradeBatchListReply struct {
 
 func (x *RegradeBatchListReply) Reset() {
 	*x = RegradeBatchListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[169]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11321,7 +8767,7 @@ func (x *RegradeBatchListReply) String() string {
 func (*RegradeBatchListReply) ProtoMessage() {}
 
 func (x *RegradeBatchListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[169]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11334,7 +8780,7 @@ func (x *RegradeBatchListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeBatchListReply.ProtoReflect.Descriptor instead.
 func (*RegradeBatchListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{169}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *RegradeBatchListReply) GetData() []*RegradeBatchDetailReply {
@@ -11382,7 +8828,7 @@ type OneRegradeBatchRequest struct {
 
 func (x *OneRegradeBatchRequest) Reset() {
 	*x = OneRegradeBatchRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[170]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11394,7 +8840,7 @@ func (x *OneRegradeBatchRequest) String() string {
 func (*OneRegradeBatchRequest) ProtoMessage() {}
 
 func (x *OneRegradeBatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[170]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11407,7 +8853,7 @@ func (x *OneRegradeBatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneRegradeBatchRequest.ProtoReflect.Descriptor instead.
 func (*OneRegradeBatchRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{170}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *OneRegradeBatchRequest) GetId() string {
@@ -11426,7 +8872,7 @@ type MultiRegradeBatchRequest struct {
 
 func (x *MultiRegradeBatchRequest) Reset() {
 	*x = MultiRegradeBatchRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[171]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11438,7 +8884,7 @@ func (x *MultiRegradeBatchRequest) String() string {
 func (*MultiRegradeBatchRequest) ProtoMessage() {}
 
 func (x *MultiRegradeBatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[171]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11451,7 +8897,7 @@ func (x *MultiRegradeBatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRegradeBatchRequest.ProtoReflect.Descriptor instead.
 func (*MultiRegradeBatchRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{171}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *MultiRegradeBatchRequest) GetIds() []string {
@@ -11475,7 +8921,7 @@ type RegradeTargetDetailReply struct {
 
 func (x *RegradeTargetDetailReply) Reset() {
 	*x = RegradeTargetDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[172]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11487,7 +8933,7 @@ func (x *RegradeTargetDetailReply) String() string {
 func (*RegradeTargetDetailReply) ProtoMessage() {}
 
 func (x *RegradeTargetDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[172]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11500,7 +8946,7 @@ func (x *RegradeTargetDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeTargetDetailReply.ProtoReflect.Descriptor instead.
 func (*RegradeTargetDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{172}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *RegradeTargetDetailReply) GetId() string {
@@ -11533,7 +8979,7 @@ type RegradeTargetMultiReply struct {
 
 func (x *RegradeTargetMultiReply) Reset() {
 	*x = RegradeTargetMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[173]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11545,7 +8991,7 @@ func (x *RegradeTargetMultiReply) String() string {
 func (*RegradeTargetMultiReply) ProtoMessage() {}
 
 func (x *RegradeTargetMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[173]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11558,7 +9004,7 @@ func (x *RegradeTargetMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeTargetMultiReply.ProtoReflect.Descriptor instead.
 func (*RegradeTargetMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{173}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *RegradeTargetMultiReply) GetData() []*RegradeTargetDetailReply {
@@ -11586,7 +9032,7 @@ type RegradeTargetListReply struct {
 
 func (x *RegradeTargetListReply) Reset() {
 	*x = RegradeTargetListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[174]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11598,7 +9044,7 @@ func (x *RegradeTargetListReply) String() string {
 func (*RegradeTargetListReply) ProtoMessage() {}
 
 func (x *RegradeTargetListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[174]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11611,7 +9057,7 @@ func (x *RegradeTargetListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeTargetListReply.ProtoReflect.Descriptor instead.
 func (*RegradeTargetListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{174}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *RegradeTargetListReply) GetData() []*RegradeTargetDetailReply {
@@ -11659,7 +9105,7 @@ type OneRegradeTargetRequest struct {
 
 func (x *OneRegradeTargetRequest) Reset() {
 	*x = OneRegradeTargetRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[175]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11671,7 +9117,7 @@ func (x *OneRegradeTargetRequest) String() string {
 func (*OneRegradeTargetRequest) ProtoMessage() {}
 
 func (x *OneRegradeTargetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[175]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11684,7 +9130,7 @@ func (x *OneRegradeTargetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneRegradeTargetRequest.ProtoReflect.Descriptor instead.
 func (*OneRegradeTargetRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{175}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *OneRegradeTargetRequest) GetId() string {
@@ -11703,7 +9149,7 @@ type MultiRegradeTargetRequest struct {
 
 func (x *MultiRegradeTargetRequest) Reset() {
 	*x = MultiRegradeTargetRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[176]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11715,7 +9161,7 @@ func (x *MultiRegradeTargetRequest) String() string {
 func (*MultiRegradeTargetRequest) ProtoMessage() {}
 
 func (x *MultiRegradeTargetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[176]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11728,10 +9174,2244 @@ func (x *MultiRegradeTargetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRegradeTargetRequest.ProtoReflect.Descriptor instead.
 func (*MultiRegradeTargetRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{176}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *MultiRegradeTargetRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ReportArtifactDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportArtifactDetailReply) Reset() {
+	*x = ReportArtifactDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[146]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportArtifactDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportArtifactDetailReply) ProtoMessage() {}
+
+func (x *ReportArtifactDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[146]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportArtifactDetailReply.ProtoReflect.Descriptor instead.
+func (*ReportArtifactDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{146}
+}
+
+func (x *ReportArtifactDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReportArtifactDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *ReportArtifactDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ReportArtifactMultiReply struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Data          []*ReportArtifactDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportArtifactMultiReply) Reset() {
+	*x = ReportArtifactMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[147]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportArtifactMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportArtifactMultiReply) ProtoMessage() {}
+
+func (x *ReportArtifactMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[147]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportArtifactMultiReply.ProtoReflect.Descriptor instead.
+func (*ReportArtifactMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{147}
+}
+
+func (x *ReportArtifactMultiReply) GetData() []*ReportArtifactDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReportArtifactListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ReportArtifactDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportArtifactListReply) Reset() {
+	*x = ReportArtifactListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[148]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportArtifactListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportArtifactListReply) ProtoMessage() {}
+
+func (x *ReportArtifactListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[148]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportArtifactListReply.ProtoReflect.Descriptor instead.
+func (*ReportArtifactListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{148}
+}
+
+func (x *ReportArtifactListReply) GetData() []*ReportArtifactDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReportArtifactListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReportArtifactListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReportArtifactListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReportArtifactListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneReportArtifactRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneReportArtifactRequest) Reset() {
+	*x = OneReportArtifactRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[149]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneReportArtifactRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneReportArtifactRequest) ProtoMessage() {}
+
+func (x *OneReportArtifactRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[149]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneReportArtifactRequest.ProtoReflect.Descriptor instead.
+func (*OneReportArtifactRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{149}
+}
+
+func (x *OneReportArtifactRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiReportArtifactRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiReportArtifactRequest) Reset() {
+	*x = MultiReportArtifactRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[150]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiReportArtifactRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiReportArtifactRequest) ProtoMessage() {}
+
+func (x *MultiReportArtifactRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[150]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiReportArtifactRequest.ProtoReflect.Descriptor instead.
+func (*MultiReportArtifactRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{150}
+}
+
+func (x *MultiReportArtifactRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ReportDisclosureDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportDisclosureDetailReply) Reset() {
+	*x = ReportDisclosureDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[151]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportDisclosureDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportDisclosureDetailReply) ProtoMessage() {}
+
+func (x *ReportDisclosureDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[151]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportDisclosureDetailReply.ProtoReflect.Descriptor instead.
+func (*ReportDisclosureDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{151}
+}
+
+func (x *ReportDisclosureDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReportDisclosureDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *ReportDisclosureDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ReportDisclosureMultiReply struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Data          []*ReportDisclosureDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportDisclosureMultiReply) Reset() {
+	*x = ReportDisclosureMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[152]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportDisclosureMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportDisclosureMultiReply) ProtoMessage() {}
+
+func (x *ReportDisclosureMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[152]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportDisclosureMultiReply.ProtoReflect.Descriptor instead.
+func (*ReportDisclosureMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{152}
+}
+
+func (x *ReportDisclosureMultiReply) GetData() []*ReportDisclosureDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReportDisclosureListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ReportDisclosureDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportDisclosureListReply) Reset() {
+	*x = ReportDisclosureListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[153]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportDisclosureListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportDisclosureListReply) ProtoMessage() {}
+
+func (x *ReportDisclosureListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[153]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportDisclosureListReply.ProtoReflect.Descriptor instead.
+func (*ReportDisclosureListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{153}
+}
+
+func (x *ReportDisclosureListReply) GetData() []*ReportDisclosureDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReportDisclosureListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReportDisclosureListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReportDisclosureListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReportDisclosureListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneReportDisclosureRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneReportDisclosureRequest) Reset() {
+	*x = OneReportDisclosureRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[154]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneReportDisclosureRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneReportDisclosureRequest) ProtoMessage() {}
+
+func (x *OneReportDisclosureRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[154]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneReportDisclosureRequest.ProtoReflect.Descriptor instead.
+func (*OneReportDisclosureRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{154}
+}
+
+func (x *OneReportDisclosureRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiReportDisclosureRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiReportDisclosureRequest) Reset() {
+	*x = MultiReportDisclosureRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[155]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiReportDisclosureRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiReportDisclosureRequest) ProtoMessage() {}
+
+func (x *MultiReportDisclosureRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[155]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiReportDisclosureRequest.ProtoReflect.Descriptor instead.
+func (*MultiReportDisclosureRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{155}
+}
+
+func (x *MultiReportDisclosureRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ReportEditionDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportEditionDetailReply) Reset() {
+	*x = ReportEditionDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[156]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportEditionDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportEditionDetailReply) ProtoMessage() {}
+
+func (x *ReportEditionDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[156]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportEditionDetailReply.ProtoReflect.Descriptor instead.
+func (*ReportEditionDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{156}
+}
+
+func (x *ReportEditionDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReportEditionDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *ReportEditionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ReportEditionMultiReply struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Data          []*ReportEditionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportEditionMultiReply) Reset() {
+	*x = ReportEditionMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[157]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportEditionMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportEditionMultiReply) ProtoMessage() {}
+
+func (x *ReportEditionMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[157]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportEditionMultiReply.ProtoReflect.Descriptor instead.
+func (*ReportEditionMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{157}
+}
+
+func (x *ReportEditionMultiReply) GetData() []*ReportEditionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReportEditionListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ReportEditionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportEditionListReply) Reset() {
+	*x = ReportEditionListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[158]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportEditionListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportEditionListReply) ProtoMessage() {}
+
+func (x *ReportEditionListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[158]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportEditionListReply.ProtoReflect.Descriptor instead.
+func (*ReportEditionListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{158}
+}
+
+func (x *ReportEditionListReply) GetData() []*ReportEditionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReportEditionListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReportEditionListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReportEditionListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReportEditionListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneReportEditionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneReportEditionRequest) Reset() {
+	*x = OneReportEditionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[159]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneReportEditionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneReportEditionRequest) ProtoMessage() {}
+
+func (x *OneReportEditionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[159]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneReportEditionRequest.ProtoReflect.Descriptor instead.
+func (*OneReportEditionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{159}
+}
+
+func (x *OneReportEditionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiReportEditionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiReportEditionRequest) Reset() {
+	*x = MultiReportEditionRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[160]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiReportEditionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiReportEditionRequest) ProtoMessage() {}
+
+func (x *MultiReportEditionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[160]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiReportEditionRequest.ProtoReflect.Descriptor instead.
+func (*MultiReportEditionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{160}
+}
+
+func (x *MultiReportEditionRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ReportInputDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportInputDetailReply) Reset() {
+	*x = ReportInputDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[161]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportInputDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportInputDetailReply) ProtoMessage() {}
+
+func (x *ReportInputDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[161]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportInputDetailReply.ProtoReflect.Descriptor instead.
+func (*ReportInputDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{161}
+}
+
+func (x *ReportInputDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReportInputDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *ReportInputDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ReportInputMultiReply struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Data          []*ReportInputDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportInputMultiReply) Reset() {
+	*x = ReportInputMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[162]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportInputMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportInputMultiReply) ProtoMessage() {}
+
+func (x *ReportInputMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[162]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportInputMultiReply.ProtoReflect.Descriptor instead.
+func (*ReportInputMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{162}
+}
+
+func (x *ReportInputMultiReply) GetData() []*ReportInputDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReportInputListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ReportInputDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportInputListReply) Reset() {
+	*x = ReportInputListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[163]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportInputListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportInputListReply) ProtoMessage() {}
+
+func (x *ReportInputListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[163]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportInputListReply.ProtoReflect.Descriptor instead.
+func (*ReportInputListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{163}
+}
+
+func (x *ReportInputListReply) GetData() []*ReportInputDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReportInputListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReportInputListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReportInputListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReportInputListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneReportInputRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneReportInputRequest) Reset() {
+	*x = OneReportInputRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[164]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneReportInputRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneReportInputRequest) ProtoMessage() {}
+
+func (x *OneReportInputRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[164]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneReportInputRequest.ProtoReflect.Descriptor instead.
+func (*OneReportInputRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{164}
+}
+
+func (x *OneReportInputRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiReportInputRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiReportInputRequest) Reset() {
+	*x = MultiReportInputRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[165]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiReportInputRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiReportInputRequest) ProtoMessage() {}
+
+func (x *MultiReportInputRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[165]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiReportInputRequest.ProtoReflect.Descriptor instead.
+func (*MultiReportInputRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{165}
+}
+
+func (x *MultiReportInputRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ReportTemplatePublicationDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"` // 边
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ReportTemplatePublicationDetailReply) Reset() {
+	*x = ReportTemplatePublicationDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[166]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportTemplatePublicationDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportTemplatePublicationDetailReply) ProtoMessage() {}
+
+func (x *ReportTemplatePublicationDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[166]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportTemplatePublicationDetailReply.ProtoReflect.Descriptor instead.
+func (*ReportTemplatePublicationDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{166}
+}
+
+func (x *ReportTemplatePublicationDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReportTemplatePublicationDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *ReportTemplatePublicationDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *ReportTemplatePublicationDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *ReportTemplatePublicationDetailReply) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+type ReportTemplatePublicationMultiReply struct {
+	state         protoimpl.MessageState                  `protogen:"open.v1"`
+	Data          []*ReportTemplatePublicationDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportTemplatePublicationMultiReply) Reset() {
+	*x = ReportTemplatePublicationMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[167]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportTemplatePublicationMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportTemplatePublicationMultiReply) ProtoMessage() {}
+
+func (x *ReportTemplatePublicationMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[167]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportTemplatePublicationMultiReply.ProtoReflect.Descriptor instead.
+func (*ReportTemplatePublicationMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{167}
+}
+
+func (x *ReportTemplatePublicationMultiReply) GetData() []*ReportTemplatePublicationDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReportTemplatePublicationListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ReportTemplatePublicationDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportTemplatePublicationListReply) Reset() {
+	*x = ReportTemplatePublicationListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[168]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportTemplatePublicationListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportTemplatePublicationListReply) ProtoMessage() {}
+
+func (x *ReportTemplatePublicationListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[168]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportTemplatePublicationListReply.ProtoReflect.Descriptor instead.
+func (*ReportTemplatePublicationListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{168}
+}
+
+func (x *ReportTemplatePublicationListReply) GetData() []*ReportTemplatePublicationDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReportTemplatePublicationListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReportTemplatePublicationListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReportTemplatePublicationListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReportTemplatePublicationListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneReportTemplatePublicationRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneReportTemplatePublicationRequest) Reset() {
+	*x = OneReportTemplatePublicationRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[169]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneReportTemplatePublicationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneReportTemplatePublicationRequest) ProtoMessage() {}
+
+func (x *OneReportTemplatePublicationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[169]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneReportTemplatePublicationRequest.ProtoReflect.Descriptor instead.
+func (*OneReportTemplatePublicationRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{169}
+}
+
+func (x *OneReportTemplatePublicationRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiReportTemplatePublicationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiReportTemplatePublicationRequest) Reset() {
+	*x = MultiReportTemplatePublicationRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[170]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiReportTemplatePublicationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiReportTemplatePublicationRequest) ProtoMessage() {}
+
+func (x *MultiReportTemplatePublicationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[170]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiReportTemplatePublicationRequest.ProtoReflect.Descriptor instead.
+func (*MultiReportTemplatePublicationRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{170}
+}
+
+func (x *MultiReportTemplatePublicationRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ResultDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultDetailReply) Reset() {
+	*x = ResultDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[171]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultDetailReply) ProtoMessage() {}
+
+func (x *ResultDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[171]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultDetailReply.ProtoReflect.Descriptor instead.
+func (*ResultDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{171}
+}
+
+func (x *ResultDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ResultDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *ResultDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ResultMultiReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ResultDetailReply   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultMultiReply) Reset() {
+	*x = ResultMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[172]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultMultiReply) ProtoMessage() {}
+
+func (x *ResultMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[172]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultMultiReply.ProtoReflect.Descriptor instead.
+func (*ResultMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{172}
+}
+
+func (x *ResultMultiReply) GetData() []*ResultDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ResultListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ResultDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultListReply) Reset() {
+	*x = ResultListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[173]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultListReply) ProtoMessage() {}
+
+func (x *ResultListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[173]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultListReply.ProtoReflect.Descriptor instead.
+func (*ResultListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{173}
+}
+
+func (x *ResultListReply) GetData() []*ResultDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ResultListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ResultListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ResultListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ResultListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneResultRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneResultRequest) Reset() {
+	*x = OneResultRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[174]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneResultRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneResultRequest) ProtoMessage() {}
+
+func (x *OneResultRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[174]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneResultRequest.ProtoReflect.Descriptor instead.
+func (*OneResultRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{174}
+}
+
+func (x *OneResultRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiResultRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiResultRequest) Reset() {
+	*x = MultiResultRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[175]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiResultRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiResultRequest) ProtoMessage() {}
+
+func (x *MultiResultRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[175]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiResultRequest.ProtoReflect.Descriptor instead.
+func (*MultiResultRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{175}
+}
+
+func (x *MultiResultRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ResultChangeDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultChangeDetailReply) Reset() {
+	*x = ResultChangeDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[176]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultChangeDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultChangeDetailReply) ProtoMessage() {}
+
+func (x *ResultChangeDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[176]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultChangeDetailReply.ProtoReflect.Descriptor instead.
+func (*ResultChangeDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{176}
+}
+
+func (x *ResultChangeDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ResultChangeDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *ResultChangeDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ResultChangeMultiReply struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Data          []*ResultChangeDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultChangeMultiReply) Reset() {
+	*x = ResultChangeMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[177]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultChangeMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultChangeMultiReply) ProtoMessage() {}
+
+func (x *ResultChangeMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[177]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultChangeMultiReply.ProtoReflect.Descriptor instead.
+func (*ResultChangeMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{177}
+}
+
+func (x *ResultChangeMultiReply) GetData() []*ResultChangeDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ResultChangeListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ResultChangeDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultChangeListReply) Reset() {
+	*x = ResultChangeListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[178]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultChangeListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultChangeListReply) ProtoMessage() {}
+
+func (x *ResultChangeListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[178]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultChangeListReply.ProtoReflect.Descriptor instead.
+func (*ResultChangeListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{178}
+}
+
+func (x *ResultChangeListReply) GetData() []*ResultChangeDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ResultChangeListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ResultChangeListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ResultChangeListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ResultChangeListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneResultChangeRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneResultChangeRequest) Reset() {
+	*x = OneResultChangeRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[179]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneResultChangeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneResultChangeRequest) ProtoMessage() {}
+
+func (x *OneResultChangeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[179]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneResultChangeRequest.ProtoReflect.Descriptor instead.
+func (*OneResultChangeRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{179}
+}
+
+func (x *OneResultChangeRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiResultChangeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiResultChangeRequest) Reset() {
+	*x = MultiResultChangeRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[180]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiResultChangeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiResultChangeRequest) ProtoMessage() {}
+
+func (x *MultiResultChangeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[180]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiResultChangeRequest.ProtoReflect.Descriptor instead.
+func (*MultiResultChangeRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{180}
+}
+
+func (x *MultiResultChangeRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ResultInputDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultInputDetailReply) Reset() {
+	*x = ResultInputDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[181]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultInputDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultInputDetailReply) ProtoMessage() {}
+
+func (x *ResultInputDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[181]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultInputDetailReply.ProtoReflect.Descriptor instead.
+func (*ResultInputDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{181}
+}
+
+func (x *ResultInputDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ResultInputDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *ResultInputDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ResultInputMultiReply struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Data          []*ResultInputDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultInputMultiReply) Reset() {
+	*x = ResultInputMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[182]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultInputMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultInputMultiReply) ProtoMessage() {}
+
+func (x *ResultInputMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[182]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultInputMultiReply.ProtoReflect.Descriptor instead.
+func (*ResultInputMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{182}
+}
+
+func (x *ResultInputMultiReply) GetData() []*ResultInputDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ResultInputListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ResultInputDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultInputListReply) Reset() {
+	*x = ResultInputListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[183]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultInputListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultInputListReply) ProtoMessage() {}
+
+func (x *ResultInputListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[183]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultInputListReply.ProtoReflect.Descriptor instead.
+func (*ResultInputListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{183}
+}
+
+func (x *ResultInputListReply) GetData() []*ResultInputDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ResultInputListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ResultInputListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ResultInputListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ResultInputListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneResultInputRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneResultInputRequest) Reset() {
+	*x = OneResultInputRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[184]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneResultInputRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneResultInputRequest) ProtoMessage() {}
+
+func (x *OneResultInputRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[184]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneResultInputRequest.ProtoReflect.Descriptor instead.
+func (*OneResultInputRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{184}
+}
+
+func (x *OneResultInputRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiResultInputRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiResultInputRequest) Reset() {
+	*x = MultiResultInputRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[185]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiResultInputRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiResultInputRequest) ProtoMessage() {}
+
+func (x *MultiResultInputRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[185]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiResultInputRequest.ProtoReflect.Descriptor instead.
+func (*MultiResultInputRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{185}
+}
+
+func (x *MultiResultInputRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -11752,7 +11432,7 @@ type ResultRevisionDetailReply struct {
 
 func (x *ResultRevisionDetailReply) Reset() {
 	*x = ResultRevisionDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[177]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11764,7 +11444,7 @@ func (x *ResultRevisionDetailReply) String() string {
 func (*ResultRevisionDetailReply) ProtoMessage() {}
 
 func (x *ResultRevisionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[177]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11777,7 +11457,7 @@ func (x *ResultRevisionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResultRevisionDetailReply.ProtoReflect.Descriptor instead.
 func (*ResultRevisionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{177}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *ResultRevisionDetailReply) GetId() string {
@@ -11810,7 +11490,7 @@ type ResultRevisionMultiReply struct {
 
 func (x *ResultRevisionMultiReply) Reset() {
 	*x = ResultRevisionMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[178]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11822,7 +11502,7 @@ func (x *ResultRevisionMultiReply) String() string {
 func (*ResultRevisionMultiReply) ProtoMessage() {}
 
 func (x *ResultRevisionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[178]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11835,7 +11515,7 @@ func (x *ResultRevisionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResultRevisionMultiReply.ProtoReflect.Descriptor instead.
 func (*ResultRevisionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{178}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *ResultRevisionMultiReply) GetData() []*ResultRevisionDetailReply {
@@ -11863,7 +11543,7 @@ type ResultRevisionListReply struct {
 
 func (x *ResultRevisionListReply) Reset() {
 	*x = ResultRevisionListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[179]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11875,7 +11555,7 @@ func (x *ResultRevisionListReply) String() string {
 func (*ResultRevisionListReply) ProtoMessage() {}
 
 func (x *ResultRevisionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[179]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11888,7 +11568,7 @@ func (x *ResultRevisionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResultRevisionListReply.ProtoReflect.Descriptor instead.
 func (*ResultRevisionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{179}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *ResultRevisionListReply) GetData() []*ResultRevisionDetailReply {
@@ -11936,7 +11616,7 @@ type OneResultRevisionRequest struct {
 
 func (x *OneResultRevisionRequest) Reset() {
 	*x = OneResultRevisionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[180]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11948,7 +11628,7 @@ func (x *OneResultRevisionRequest) String() string {
 func (*OneResultRevisionRequest) ProtoMessage() {}
 
 func (x *OneResultRevisionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[180]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11961,7 +11641,7 @@ func (x *OneResultRevisionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneResultRevisionRequest.ProtoReflect.Descriptor instead.
 func (*OneResultRevisionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{180}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *OneResultRevisionRequest) GetId() string {
@@ -11980,7 +11660,7 @@ type MultiResultRevisionRequest struct {
 
 func (x *MultiResultRevisionRequest) Reset() {
 	*x = MultiResultRevisionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[181]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11992,7 +11672,7 @@ func (x *MultiResultRevisionRequest) String() string {
 func (*MultiResultRevisionRequest) ProtoMessage() {}
 
 func (x *MultiResultRevisionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[181]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12005,10 +11685,287 @@ func (x *MultiResultRevisionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiResultRevisionRequest.ProtoReflect.Descriptor instead.
 func (*MultiResultRevisionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{181}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *MultiResultRevisionRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ResultValueDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultValueDetailReply) Reset() {
+	*x = ResultValueDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[191]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultValueDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultValueDetailReply) ProtoMessage() {}
+
+func (x *ResultValueDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[191]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultValueDetailReply.ProtoReflect.Descriptor instead.
+func (*ResultValueDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{191}
+}
+
+func (x *ResultValueDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ResultValueDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *ResultValueDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ResultValueMultiReply struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Data          []*ResultValueDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultValueMultiReply) Reset() {
+	*x = ResultValueMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[192]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultValueMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultValueMultiReply) ProtoMessage() {}
+
+func (x *ResultValueMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[192]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultValueMultiReply.ProtoReflect.Descriptor instead.
+func (*ResultValueMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{192}
+}
+
+func (x *ResultValueMultiReply) GetData() []*ResultValueDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ResultValueListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*ResultValueDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResultValueListReply) Reset() {
+	*x = ResultValueListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[193]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResultValueListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResultValueListReply) ProtoMessage() {}
+
+func (x *ResultValueListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[193]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResultValueListReply.ProtoReflect.Descriptor instead.
+func (*ResultValueListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{193}
+}
+
+func (x *ResultValueListReply) GetData() []*ResultValueDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ResultValueListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ResultValueListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ResultValueListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ResultValueListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneResultValueRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneResultValueRequest) Reset() {
+	*x = OneResultValueRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[194]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneResultValueRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneResultValueRequest) ProtoMessage() {}
+
+func (x *OneResultValueRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[194]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneResultValueRequest.ProtoReflect.Descriptor instead.
+func (*OneResultValueRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{194}
+}
+
+func (x *OneResultValueRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiResultValueRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiResultValueRequest) Reset() {
+	*x = MultiResultValueRequest{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[195]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiResultValueRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiResultValueRequest) ProtoMessage() {}
+
+func (x *MultiResultValueRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[195]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiResultValueRequest.ProtoReflect.Descriptor instead.
+func (*MultiResultValueRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{195}
+}
+
+func (x *MultiResultValueRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -12029,7 +11986,7 @@ type ReviewTaskDetailReply struct {
 
 func (x *ReviewTaskDetailReply) Reset() {
 	*x = ReviewTaskDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[182]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12041,7 +11998,7 @@ func (x *ReviewTaskDetailReply) String() string {
 func (*ReviewTaskDetailReply) ProtoMessage() {}
 
 func (x *ReviewTaskDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[182]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12054,7 +12011,7 @@ func (x *ReviewTaskDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewTaskDetailReply.ProtoReflect.Descriptor instead.
 func (*ReviewTaskDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{182}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *ReviewTaskDetailReply) GetId() string {
@@ -12087,7 +12044,7 @@ type ReviewTaskMultiReply struct {
 
 func (x *ReviewTaskMultiReply) Reset() {
 	*x = ReviewTaskMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[183]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12099,7 +12056,7 @@ func (x *ReviewTaskMultiReply) String() string {
 func (*ReviewTaskMultiReply) ProtoMessage() {}
 
 func (x *ReviewTaskMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[183]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12112,7 +12069,7 @@ func (x *ReviewTaskMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewTaskMultiReply.ProtoReflect.Descriptor instead.
 func (*ReviewTaskMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{183}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *ReviewTaskMultiReply) GetData() []*ReviewTaskDetailReply {
@@ -12140,7 +12097,7 @@ type ReviewTaskListReply struct {
 
 func (x *ReviewTaskListReply) Reset() {
 	*x = ReviewTaskListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[184]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12152,7 +12109,7 @@ func (x *ReviewTaskListReply) String() string {
 func (*ReviewTaskListReply) ProtoMessage() {}
 
 func (x *ReviewTaskListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[184]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12165,7 +12122,7 @@ func (x *ReviewTaskListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewTaskListReply.ProtoReflect.Descriptor instead.
 func (*ReviewTaskListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{184}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *ReviewTaskListReply) GetData() []*ReviewTaskDetailReply {
@@ -12213,7 +12170,7 @@ type OneReviewTaskRequest struct {
 
 func (x *OneReviewTaskRequest) Reset() {
 	*x = OneReviewTaskRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[185]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12225,7 +12182,7 @@ func (x *OneReviewTaskRequest) String() string {
 func (*OneReviewTaskRequest) ProtoMessage() {}
 
 func (x *OneReviewTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[185]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12238,7 +12195,7 @@ func (x *OneReviewTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneReviewTaskRequest.ProtoReflect.Descriptor instead.
 func (*OneReviewTaskRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{185}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *OneReviewTaskRequest) GetId() string {
@@ -12257,7 +12214,7 @@ type MultiReviewTaskRequest struct {
 
 func (x *MultiReviewTaskRequest) Reset() {
 	*x = MultiReviewTaskRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[186]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12269,7 +12226,7 @@ func (x *MultiReviewTaskRequest) String() string {
 func (*MultiReviewTaskRequest) ProtoMessage() {}
 
 func (x *MultiReviewTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[186]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12282,7 +12239,7 @@ func (x *MultiReviewTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiReviewTaskRequest.ProtoReflect.Descriptor instead.
 func (*MultiReviewTaskRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{186}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{200}
 }
 
 func (x *MultiReviewTaskRequest) GetIds() []string {
@@ -12306,7 +12263,7 @@ type RosterBatchDetailReply struct {
 
 func (x *RosterBatchDetailReply) Reset() {
 	*x = RosterBatchDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[187]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12318,7 +12275,7 @@ func (x *RosterBatchDetailReply) String() string {
 func (*RosterBatchDetailReply) ProtoMessage() {}
 
 func (x *RosterBatchDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[187]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12331,7 +12288,7 @@ func (x *RosterBatchDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterBatchDetailReply.ProtoReflect.Descriptor instead.
 func (*RosterBatchDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{187}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *RosterBatchDetailReply) GetId() string {
@@ -12364,7 +12321,7 @@ type RosterBatchMultiReply struct {
 
 func (x *RosterBatchMultiReply) Reset() {
 	*x = RosterBatchMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[188]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12376,7 +12333,7 @@ func (x *RosterBatchMultiReply) String() string {
 func (*RosterBatchMultiReply) ProtoMessage() {}
 
 func (x *RosterBatchMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[188]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12389,7 +12346,7 @@ func (x *RosterBatchMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterBatchMultiReply.ProtoReflect.Descriptor instead.
 func (*RosterBatchMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{188}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *RosterBatchMultiReply) GetData() []*RosterBatchDetailReply {
@@ -12417,7 +12374,7 @@ type RosterBatchListReply struct {
 
 func (x *RosterBatchListReply) Reset() {
 	*x = RosterBatchListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[189]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12429,7 +12386,7 @@ func (x *RosterBatchListReply) String() string {
 func (*RosterBatchListReply) ProtoMessage() {}
 
 func (x *RosterBatchListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[189]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12442,7 +12399,7 @@ func (x *RosterBatchListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterBatchListReply.ProtoReflect.Descriptor instead.
 func (*RosterBatchListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{189}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *RosterBatchListReply) GetData() []*RosterBatchDetailReply {
@@ -12490,7 +12447,7 @@ type OneRosterBatchRequest struct {
 
 func (x *OneRosterBatchRequest) Reset() {
 	*x = OneRosterBatchRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[190]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12502,7 +12459,7 @@ func (x *OneRosterBatchRequest) String() string {
 func (*OneRosterBatchRequest) ProtoMessage() {}
 
 func (x *OneRosterBatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[190]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12515,7 +12472,7 @@ func (x *OneRosterBatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneRosterBatchRequest.ProtoReflect.Descriptor instead.
 func (*OneRosterBatchRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{190}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *OneRosterBatchRequest) GetId() string {
@@ -12534,7 +12491,7 @@ type MultiRosterBatchRequest struct {
 
 func (x *MultiRosterBatchRequest) Reset() {
 	*x = MultiRosterBatchRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[191]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12546,7 +12503,7 @@ func (x *MultiRosterBatchRequest) String() string {
 func (*MultiRosterBatchRequest) ProtoMessage() {}
 
 func (x *MultiRosterBatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[191]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12559,7 +12516,7 @@ func (x *MultiRosterBatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRosterBatchRequest.ProtoReflect.Descriptor instead.
 func (*MultiRosterBatchRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{191}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *MultiRosterBatchRequest) GetIds() []string {
@@ -12589,7 +12546,7 @@ type RosterEntryDetailReply struct {
 
 func (x *RosterEntryDetailReply) Reset() {
 	*x = RosterEntryDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[192]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12601,7 +12558,7 @@ func (x *RosterEntryDetailReply) String() string {
 func (*RosterEntryDetailReply) ProtoMessage() {}
 
 func (x *RosterEntryDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[192]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12614,7 +12571,7 @@ func (x *RosterEntryDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterEntryDetailReply.ProtoReflect.Descriptor instead.
 func (*RosterEntryDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{192}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *RosterEntryDetailReply) GetId() string {
@@ -12668,7 +12625,7 @@ type RosterEntryMultiReply struct {
 
 func (x *RosterEntryMultiReply) Reset() {
 	*x = RosterEntryMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[193]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12680,7 +12637,7 @@ func (x *RosterEntryMultiReply) String() string {
 func (*RosterEntryMultiReply) ProtoMessage() {}
 
 func (x *RosterEntryMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[193]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12693,7 +12650,7 @@ func (x *RosterEntryMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterEntryMultiReply.ProtoReflect.Descriptor instead.
 func (*RosterEntryMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{193}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *RosterEntryMultiReply) GetData() []*RosterEntryDetailReply {
@@ -12721,7 +12678,7 @@ type RosterEntryListReply struct {
 
 func (x *RosterEntryListReply) Reset() {
 	*x = RosterEntryListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[194]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12733,7 +12690,7 @@ func (x *RosterEntryListReply) String() string {
 func (*RosterEntryListReply) ProtoMessage() {}
 
 func (x *RosterEntryListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[194]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12746,7 +12703,7 @@ func (x *RosterEntryListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterEntryListReply.ProtoReflect.Descriptor instead.
 func (*RosterEntryListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{194}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{208}
 }
 
 func (x *RosterEntryListReply) GetData() []*RosterEntryDetailReply {
@@ -12794,7 +12751,7 @@ type OneRosterEntryRequest struct {
 
 func (x *OneRosterEntryRequest) Reset() {
 	*x = OneRosterEntryRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[195]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12806,7 +12763,7 @@ func (x *OneRosterEntryRequest) String() string {
 func (*OneRosterEntryRequest) ProtoMessage() {}
 
 func (x *OneRosterEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[195]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12819,7 +12776,7 @@ func (x *OneRosterEntryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneRosterEntryRequest.ProtoReflect.Descriptor instead.
 func (*OneRosterEntryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{195}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{209}
 }
 
 func (x *OneRosterEntryRequest) GetId() string {
@@ -12838,7 +12795,7 @@ type MultiRosterEntryRequest struct {
 
 func (x *MultiRosterEntryRequest) Reset() {
 	*x = MultiRosterEntryRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[196]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12850,7 +12807,7 @@ func (x *MultiRosterEntryRequest) String() string {
 func (*MultiRosterEntryRequest) ProtoMessage() {}
 
 func (x *MultiRosterEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[196]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12863,7 +12820,7 @@ func (x *MultiRosterEntryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRosterEntryRequest.ProtoReflect.Descriptor instead.
 func (*MultiRosterEntryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{196}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{210}
 }
 
 func (x *MultiRosterEntryRequest) GetIds() []string {
@@ -12871,1100 +12828,6 @@ func (x *MultiRosterEntryRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
-}
-
-type RubricDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 草稿版本
-	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
-	// 发布版本
-	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
-	// 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 开关
-	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 当前草稿版本
-	DraftVersion *RubricVersionDetailReply `protobuf:"bytes,20,opt,name=draft_version,json=draftVersion,proto3,oneof" json:"draft_version,omitempty"`
-	// 当前发布版本
-	PublishedVersion *RubricVersionDetailReply `protobuf:"bytes,21,opt,name=published_version,json=publishedVersion,proto3,oneof" json:"published_version,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *RubricDetailReply) Reset() {
-	*x = RubricDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[197]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricDetailReply) ProtoMessage() {}
-
-func (x *RubricDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[197]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricDetailReply.ProtoReflect.Descriptor instead.
-func (*RubricDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{197}
-}
-
-func (x *RubricDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *RubricDetailReply) GetDraftVersionId() string {
-	if x != nil && x.DraftVersionId != nil {
-		return *x.DraftVersionId
-	}
-	return ""
-}
-
-func (x *RubricDetailReply) GetPublishedVersionId() string {
-	if x != nil && x.PublishedVersionId != nil {
-		return *x.PublishedVersionId
-	}
-	return ""
-}
-
-func (x *RubricDetailReply) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *RubricDetailReply) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *RubricDetailReply) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *RubricDetailReply) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *RubricDetailReply) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *RubricDetailReply) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *RubricDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *RubricDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *RubricDetailReply) GetSwitch() bool {
-	if x != nil {
-		return x.Switch
-	}
-	return false
-}
-
-func (x *RubricDetailReply) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *RubricDetailReply) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *RubricDetailReply) GetDraftVersion() *RubricVersionDetailReply {
-	if x != nil {
-		return x.DraftVersion
-	}
-	return nil
-}
-
-func (x *RubricDetailReply) GetPublishedVersion() *RubricVersionDetailReply {
-	if x != nil {
-		return x.PublishedVersion
-	}
-	return nil
-}
-
-type RubricMultiReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*RubricDetailReply   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricMultiReply) Reset() {
-	*x = RubricMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[198]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricMultiReply) ProtoMessage() {}
-
-func (x *RubricMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[198]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricMultiReply.ProtoReflect.Descriptor instead.
-func (*RubricMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{198}
-}
-
-func (x *RubricMultiReply) GetData() []*RubricDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RubricRowsItem struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 草稿版本
-	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
-	// 发布版本
-	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
-	// 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 开关
-	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 当前草稿版本
-	DraftVersion *RubricVersionRowsItem `protobuf:"bytes,20,opt,name=draft_version,json=draftVersion,proto3,oneof" json:"draft_version,omitempty"`
-	// 当前发布版本
-	PublishedVersion *RubricVersionRowsItem `protobuf:"bytes,21,opt,name=published_version,json=publishedVersion,proto3,oneof" json:"published_version,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *RubricRowsItem) Reset() {
-	*x = RubricRowsItem{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[199]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricRowsItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricRowsItem) ProtoMessage() {}
-
-func (x *RubricRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[199]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricRowsItem.ProtoReflect.Descriptor instead.
-func (*RubricRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{199}
-}
-
-func (x *RubricRowsItem) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *RubricRowsItem) GetDraftVersionId() string {
-	if x != nil && x.DraftVersionId != nil {
-		return *x.DraftVersionId
-	}
-	return ""
-}
-
-func (x *RubricRowsItem) GetPublishedVersionId() string {
-	if x != nil && x.PublishedVersionId != nil {
-		return *x.PublishedVersionId
-	}
-	return ""
-}
-
-func (x *RubricRowsItem) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *RubricRowsItem) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *RubricRowsItem) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *RubricRowsItem) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *RubricRowsItem) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *RubricRowsItem) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *RubricRowsItem) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *RubricRowsItem) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *RubricRowsItem) GetSwitch() bool {
-	if x != nil {
-		return x.Switch
-	}
-	return false
-}
-
-func (x *RubricRowsItem) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *RubricRowsItem) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *RubricRowsItem) GetDraftVersion() *RubricVersionRowsItem {
-	if x != nil {
-		return x.DraftVersion
-	}
-	return nil
-}
-
-func (x *RubricRowsItem) GetPublishedVersion() *RubricVersionRowsItem {
-	if x != nil {
-		return x.PublishedVersion
-	}
-	return nil
-}
-
-type RubricRowsReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*RubricRowsItem      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricRowsReply) Reset() {
-	*x = RubricRowsReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[200]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricRowsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricRowsReply) ProtoMessage() {}
-
-func (x *RubricRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[200]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricRowsReply.ProtoReflect.Descriptor instead.
-func (*RubricRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{200}
-}
-
-func (x *RubricRowsReply) GetData() []*RubricRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RubricListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*RubricRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricListReply) Reset() {
-	*x = RubricListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[201]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricListReply) ProtoMessage() {}
-
-func (x *RubricListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[201]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricListReply.ProtoReflect.Descriptor instead.
-func (*RubricListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{201}
-}
-
-func (x *RubricListReply) GetData() []*RubricRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *RubricListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *RubricListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *RubricListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *RubricListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OneRubricRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneRubricRequest) Reset() {
-	*x = OneRubricRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[202]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneRubricRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneRubricRequest) ProtoMessage() {}
-
-func (x *OneRubricRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[202]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneRubricRequest.ProtoReflect.Descriptor instead.
-func (*OneRubricRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{202}
-}
-
-func (x *OneRubricRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiRubricRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiRubricRequest) Reset() {
-	*x = MultiRubricRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[203]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiRubricRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiRubricRequest) ProtoMessage() {}
-
-func (x *MultiRubricRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[203]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiRubricRequest.ProtoReflect.Descriptor instead.
-func (*MultiRubricRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{203}
-}
-
-func (x *MultiRubricRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-type RubricDraftInput struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,6,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// [必填] 评分维度与等级
-	CriteriaSpec string `protobuf:"bytes,4,opt,name=criteria_spec,json=criteriaSpec,proto3" json:"criteria_spec,omitempty"`
-	// [必填] 满分单位
-	MaxUnits int64 `protobuf:"varint,3,opt,name=max_units,json=maxUnits,proto3" json:"max_units,omitempty"`
-	// [必填] 取整规则
-	Rounding string `protobuf:"bytes,5,opt,name=rounding,proto3" json:"rounding,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,7,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// [必填] 标题
-	Title         string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricDraftInput) Reset() {
-	*x = RubricDraftInput{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[204]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricDraftInput) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricDraftInput) ProtoMessage() {}
-
-func (x *RubricDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[204]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricDraftInput.ProtoReflect.Descriptor instead.
-func (*RubricDraftInput) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{204}
-}
-
-func (x *RubricDraftInput) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *RubricDraftInput) GetCriteriaSpec() string {
-	if x != nil {
-		return x.CriteriaSpec
-	}
-	return ""
-}
-
-func (x *RubricDraftInput) GetMaxUnits() int64 {
-	if x != nil {
-		return x.MaxUnits
-	}
-	return 0
-}
-
-func (x *RubricDraftInput) GetRounding() string {
-	if x != nil {
-		return x.Rounding
-	}
-	return ""
-}
-
-func (x *RubricDraftInput) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *RubricDraftInput) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-type AddRubricRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填] 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 开关
-	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 首个草稿完整 payload
-	Draft         *RubricDraftInput `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AddRubricRequest) Reset() {
-	*x = AddRubricRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[205]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddRubricRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddRubricRequest) ProtoMessage() {}
-
-func (x *AddRubricRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[205]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddRubricRequest.ProtoReflect.Descriptor instead.
-func (*AddRubricRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{205}
-}
-
-func (x *AddRubricRequest) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *AddRubricRequest) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *AddRubricRequest) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *AddRubricRequest) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *AddRubricRequest) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *AddRubricRequest) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *AddRubricRequest) GetSwitch() bool {
-	if x != nil {
-		return x.Switch
-	}
-	return false
-}
-
-func (x *AddRubricRequest) GetDraft() *RubricDraftInput {
-	if x != nil {
-		return x.Draft
-	}
-	return nil
-}
-
-type AddRubricDraftRequest struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	SourceVersionId *string                `protobuf:"bytes,2,opt,name=source_version_id,json=sourceVersionId,proto3,oneof" json:"source_version_id,omitempty"`
-	Draft           *RubricDraftInput      `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *AddRubricDraftRequest) Reset() {
-	*x = AddRubricDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[206]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddRubricDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddRubricDraftRequest) ProtoMessage() {}
-
-func (x *AddRubricDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[206]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddRubricDraftRequest.ProtoReflect.Descriptor instead.
-func (*AddRubricDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{206}
-}
-
-func (x *AddRubricDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *AddRubricDraftRequest) GetSourceVersionId() string {
-	if x != nil && x.SourceVersionId != nil {
-		return *x.SourceVersionId
-	}
-	return ""
-}
-
-func (x *AddRubricDraftRequest) GetDraft() *RubricDraftInput {
-	if x != nil {
-		return x.Draft
-	}
-	return nil
-}
-
-type EditRubricDraftRequest struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
-	Draft               *RubricDraftInput      `protobuf:"bytes,20,opt,name=draft,proto3" json:"draft,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *EditRubricDraftRequest) Reset() {
-	*x = EditRubricDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[207]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EditRubricDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EditRubricDraftRequest) ProtoMessage() {}
-
-func (x *EditRubricDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[207]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EditRubricDraftRequest.ProtoReflect.Descriptor instead.
-func (*EditRubricDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{207}
-}
-
-func (x *EditRubricDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *EditRubricDraftRequest) GetExpectedContentHash() string {
-	if x != nil {
-		return x.ExpectedContentHash
-	}
-	return ""
-}
-
-func (x *EditRubricDraftRequest) GetDraft() *RubricDraftInput {
-	if x != nil {
-		return x.Draft
-	}
-	return nil
-}
-
-type PublishRubricDraftRequest struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *PublishRubricDraftRequest) Reset() {
-	*x = PublishRubricDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[208]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PublishRubricDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PublishRubricDraftRequest) ProtoMessage() {}
-
-func (x *PublishRubricDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[208]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PublishRubricDraftRequest.ProtoReflect.Descriptor instead.
-func (*PublishRubricDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{208}
-}
-
-func (x *PublishRubricDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PublishRubricDraftRequest) GetExpectedContentHash() string {
-	if x != nil {
-		return x.ExpectedContentHash
-	}
-	return ""
-}
-
-type DelRubricDraftRequest struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *DelRubricDraftRequest) Reset() {
-	*x = DelRubricDraftRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[209]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DelRubricDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DelRubricDraftRequest) ProtoMessage() {}
-
-func (x *DelRubricDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[209]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DelRubricDraftRequest.ProtoReflect.Descriptor instead.
-func (*DelRubricDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{209}
-}
-
-func (x *DelRubricDraftRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *DelRubricDraftRequest) GetExpectedContentHash() string {
-	if x != nil {
-		return x.ExpectedContentHash
-	}
-	return ""
-}
-
-type ActivateRubricVersionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 目标历史版本 ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 操作开始时观察到的生效版本，防止并发覆盖。
-	ExpectedPublishedVersionId string `protobuf:"bytes,2,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
-}
-
-func (x *ActivateRubricVersionRequest) Reset() {
-	*x = ActivateRubricVersionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[210]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ActivateRubricVersionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ActivateRubricVersionRequest) ProtoMessage() {}
-
-func (x *ActivateRubricVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[210]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ActivateRubricVersionRequest.ProtoReflect.Descriptor instead.
-func (*ActivateRubricVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{210}
-}
-
-func (x *ActivateRubricVersionRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *ActivateRubricVersionRequest) GetExpectedPublishedVersionId() string {
-	if x != nil {
-		return x.ExpectedPublishedVersionId
-	}
-	return ""
 }
 
 type RubricPublicationDetailReply struct {
@@ -14262,633 +13125,6 @@ func (x *MultiRubricPublicationRequest) GetIds() []string {
 	return nil
 }
 
-type RubricVersionDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 量规
-	RubricId string `protobuf:"bytes,2,opt,name=rubric_id,json=rubricId,proto3" json:"rubric_id,omitempty"`
-	// 满分单位
-	MaxUnits int64 `protobuf:"varint,3,opt,name=max_units,json=maxUnits,proto3" json:"max_units,omitempty"`
-	// 评分维度与等级
-	CriteriaSpec string `protobuf:"bytes,4,opt,name=criteria_spec,json=criteriaSpec,proto3" json:"criteria_spec,omitempty"`
-	// 取整规则
-	Rounding string `protobuf:"bytes,5,opt,name=rounding,proto3" json:"rounding,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,6,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,7,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"`
-	// 发布员工 ID
-	PublishedByStaff *string `protobuf:"bytes,243,opt,name=published_by_staff,json=publishedByStaff,proto3,oneof" json:"published_by_staff,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *RubricVersionDetailReply) Reset() {
-	*x = RubricVersionDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[216]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricVersionDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricVersionDetailReply) ProtoMessage() {}
-
-func (x *RubricVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[216]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricVersionDetailReply.ProtoReflect.Descriptor instead.
-func (*RubricVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{216}
-}
-
-func (x *RubricVersionDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *RubricVersionDetailReply) GetRubricId() string {
-	if x != nil {
-		return x.RubricId
-	}
-	return ""
-}
-
-func (x *RubricVersionDetailReply) GetMaxUnits() int64 {
-	if x != nil {
-		return x.MaxUnits
-	}
-	return 0
-}
-
-func (x *RubricVersionDetailReply) GetCriteriaSpec() string {
-	if x != nil {
-		return x.CriteriaSpec
-	}
-	return ""
-}
-
-func (x *RubricVersionDetailReply) GetRounding() string {
-	if x != nil {
-		return x.Rounding
-	}
-	return ""
-}
-
-func (x *RubricVersionDetailReply) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *RubricVersionDetailReply) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *RubricVersionDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *RubricVersionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *RubricVersionDetailReply) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *RubricVersionDetailReply) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *RubricVersionDetailReply) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *RubricVersionDetailReply) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *RubricVersionDetailReply) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *RubricVersionDetailReply) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *RubricVersionDetailReply) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-func (x *RubricVersionDetailReply) GetPublishedByStaff() string {
-	if x != nil && x.PublishedByStaff != nil {
-		return *x.PublishedByStaff
-	}
-	return ""
-}
-
-type RubricVersionMultiReply struct {
-	state         protoimpl.MessageState      `protogen:"open.v1"`
-	Data          []*RubricVersionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricVersionMultiReply) Reset() {
-	*x = RubricVersionMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[217]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricVersionMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricVersionMultiReply) ProtoMessage() {}
-
-func (x *RubricVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[217]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricVersionMultiReply.ProtoReflect.Descriptor instead.
-func (*RubricVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{217}
-}
-
-func (x *RubricVersionMultiReply) GetData() []*RubricVersionDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RubricVersionRowsItem struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 量规
-	RubricId string `protobuf:"bytes,2,opt,name=rubric_id,json=rubricId,proto3" json:"rubric_id,omitempty"`
-	// 满分单位
-	MaxUnits int64 `protobuf:"varint,3,opt,name=max_units,json=maxUnits,proto3" json:"max_units,omitempty"`
-	// 取整规则
-	Rounding string `protobuf:"bytes,5,opt,name=rounding,proto3" json:"rounding,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,6,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,7,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creator_by_staff,json=creatorByStaff,proto3,oneof" json:"creator_by_staff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updater_by_staff,json=updaterByStaff,proto3,oneof" json:"updater_by_staff,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"`
-	// 发布员工 ID
-	PublishedByStaff *string `protobuf:"bytes,243,opt,name=published_by_staff,json=publishedByStaff,proto3,oneof" json:"published_by_staff,omitempty"` // 边
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *RubricVersionRowsItem) Reset() {
-	*x = RubricVersionRowsItem{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[218]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricVersionRowsItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricVersionRowsItem) ProtoMessage() {}
-
-func (x *RubricVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[218]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricVersionRowsItem.ProtoReflect.Descriptor instead.
-func (*RubricVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{218}
-}
-
-func (x *RubricVersionRowsItem) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *RubricVersionRowsItem) GetRubricId() string {
-	if x != nil {
-		return x.RubricId
-	}
-	return ""
-}
-
-func (x *RubricVersionRowsItem) GetMaxUnits() int64 {
-	if x != nil {
-		return x.MaxUnits
-	}
-	return 0
-}
-
-func (x *RubricVersionRowsItem) GetRounding() string {
-	if x != nil {
-		return x.Rounding
-	}
-	return ""
-}
-
-func (x *RubricVersionRowsItem) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *RubricVersionRowsItem) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *RubricVersionRowsItem) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *RubricVersionRowsItem) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *RubricVersionRowsItem) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *RubricVersionRowsItem) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *RubricVersionRowsItem) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *RubricVersionRowsItem) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *RubricVersionRowsItem) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *RubricVersionRowsItem) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *RubricVersionRowsItem) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-func (x *RubricVersionRowsItem) GetPublishedByStaff() string {
-	if x != nil && x.PublishedByStaff != nil {
-		return *x.PublishedByStaff
-	}
-	return ""
-}
-
-type RubricVersionRowsReply struct {
-	state         protoimpl.MessageState   `protogen:"open.v1"`
-	Data          []*RubricVersionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricVersionRowsReply) Reset() {
-	*x = RubricVersionRowsReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[219]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricVersionRowsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricVersionRowsReply) ProtoMessage() {}
-
-func (x *RubricVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[219]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricVersionRowsReply.ProtoReflect.Descriptor instead.
-func (*RubricVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{219}
-}
-
-func (x *RubricVersionRowsReply) GetData() []*RubricVersionRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RubricVersionListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*RubricVersionRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricVersionListReply) Reset() {
-	*x = RubricVersionListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[220]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricVersionListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricVersionListReply) ProtoMessage() {}
-
-func (x *RubricVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[220]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricVersionListReply.ProtoReflect.Descriptor instead.
-func (*RubricVersionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{220}
-}
-
-func (x *RubricVersionListReply) GetData() []*RubricVersionRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *RubricVersionListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *RubricVersionListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *RubricVersionListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *RubricVersionListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OneRubricVersionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneRubricVersionRequest) Reset() {
-	*x = OneRubricVersionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[221]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneRubricVersionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneRubricVersionRequest) ProtoMessage() {}
-
-func (x *OneRubricVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[221]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneRubricVersionRequest.ProtoReflect.Descriptor instead.
-func (*OneRubricVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{221}
-}
-
-func (x *OneRubricVersionRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiRubricVersionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiRubricVersionRequest) Reset() {
-	*x = MultiRubricVersionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[222]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiRubricVersionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiRubricVersionRequest) ProtoMessage() {}
-
-func (x *MultiRubricVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[222]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiRubricVersionRequest.ProtoReflect.Descriptor instead.
-func (*MultiRubricVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{222}
-}
-
-func (x *MultiRubricVersionRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
 type SourceBindingDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -14909,7 +13145,7 @@ type SourceBindingDetailReply struct {
 
 func (x *SourceBindingDetailReply) Reset() {
 	*x = SourceBindingDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[223]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[216]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14921,7 +13157,7 @@ func (x *SourceBindingDetailReply) String() string {
 func (*SourceBindingDetailReply) ProtoMessage() {}
 
 func (x *SourceBindingDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[223]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[216]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14934,7 +13170,7 @@ func (x *SourceBindingDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceBindingDetailReply.ProtoReflect.Descriptor instead.
 func (*SourceBindingDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{223}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{216}
 }
 
 func (x *SourceBindingDetailReply) GetId() string {
@@ -14988,7 +13224,7 @@ type SourceBindingMultiReply struct {
 
 func (x *SourceBindingMultiReply) Reset() {
 	*x = SourceBindingMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[224]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[217]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15000,7 +13236,7 @@ func (x *SourceBindingMultiReply) String() string {
 func (*SourceBindingMultiReply) ProtoMessage() {}
 
 func (x *SourceBindingMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[224]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[217]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15013,7 +13249,7 @@ func (x *SourceBindingMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceBindingMultiReply.ProtoReflect.Descriptor instead.
 func (*SourceBindingMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{224}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{217}
 }
 
 func (x *SourceBindingMultiReply) GetData() []*SourceBindingDetailReply {
@@ -15041,7 +13277,7 @@ type SourceBindingListReply struct {
 
 func (x *SourceBindingListReply) Reset() {
 	*x = SourceBindingListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[225]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[218]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15053,7 +13289,7 @@ func (x *SourceBindingListReply) String() string {
 func (*SourceBindingListReply) ProtoMessage() {}
 
 func (x *SourceBindingListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[225]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[218]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15066,7 +13302,7 @@ func (x *SourceBindingListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceBindingListReply.ProtoReflect.Descriptor instead.
 func (*SourceBindingListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{225}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{218}
 }
 
 func (x *SourceBindingListReply) GetData() []*SourceBindingDetailReply {
@@ -15114,7 +13350,7 @@ type OneSourceBindingRequest struct {
 
 func (x *OneSourceBindingRequest) Reset() {
 	*x = OneSourceBindingRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[226]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[219]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15126,7 +13362,7 @@ func (x *OneSourceBindingRequest) String() string {
 func (*OneSourceBindingRequest) ProtoMessage() {}
 
 func (x *OneSourceBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[226]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[219]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15139,7 +13375,7 @@ func (x *OneSourceBindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSourceBindingRequest.ProtoReflect.Descriptor instead.
 func (*OneSourceBindingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{226}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{219}
 }
 
 func (x *OneSourceBindingRequest) GetId() string {
@@ -15158,7 +13394,7 @@ type MultiSourceBindingRequest struct {
 
 func (x *MultiSourceBindingRequest) Reset() {
 	*x = MultiSourceBindingRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[227]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[220]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15170,7 +13406,7 @@ func (x *MultiSourceBindingRequest) String() string {
 func (*MultiSourceBindingRequest) ProtoMessage() {}
 
 func (x *MultiSourceBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[227]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[220]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15183,287 +13419,10 @@ func (x *MultiSourceBindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSourceBindingRequest.ProtoReflect.Descriptor instead.
 func (*MultiSourceBindingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{227}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{220}
 }
 
 func (x *MultiSourceBindingRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-type SubmissionDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SubmissionDetailReply) Reset() {
-	*x = SubmissionDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[228]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SubmissionDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SubmissionDetailReply) ProtoMessage() {}
-
-func (x *SubmissionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[228]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SubmissionDetailReply.ProtoReflect.Descriptor instead.
-func (*SubmissionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{228}
-}
-
-func (x *SubmissionDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *SubmissionDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *SubmissionDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-type SubmissionMultiReply struct {
-	state         protoimpl.MessageState   `protogen:"open.v1"`
-	Data          []*SubmissionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SubmissionMultiReply) Reset() {
-	*x = SubmissionMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[229]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SubmissionMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SubmissionMultiReply) ProtoMessage() {}
-
-func (x *SubmissionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[229]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SubmissionMultiReply.ProtoReflect.Descriptor instead.
-func (*SubmissionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{229}
-}
-
-func (x *SubmissionMultiReply) GetData() []*SubmissionDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type SubmissionListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*SubmissionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SubmissionListReply) Reset() {
-	*x = SubmissionListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[230]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SubmissionListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SubmissionListReply) ProtoMessage() {}
-
-func (x *SubmissionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[230]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SubmissionListReply.ProtoReflect.Descriptor instead.
-func (*SubmissionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{230}
-}
-
-func (x *SubmissionListReply) GetData() []*SubmissionDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *SubmissionListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *SubmissionListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *SubmissionListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *SubmissionListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OneSubmissionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneSubmissionRequest) Reset() {
-	*x = OneSubmissionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[231]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneSubmissionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneSubmissionRequest) ProtoMessage() {}
-
-func (x *OneSubmissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[231]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneSubmissionRequest.ProtoReflect.Descriptor instead.
-func (*OneSubmissionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{231}
-}
-
-func (x *OneSubmissionRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiSubmissionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiSubmissionRequest) Reset() {
-	*x = MultiSubmissionRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[232]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiSubmissionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiSubmissionRequest) ProtoMessage() {}
-
-func (x *MultiSubmissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[232]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiSubmissionRequest.ProtoReflect.Descriptor instead.
-func (*MultiSubmissionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{232}
-}
-
-func (x *MultiSubmissionRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -15488,7 +13447,7 @@ type VersionHoldDetailReply struct {
 
 func (x *VersionHoldDetailReply) Reset() {
 	*x = VersionHoldDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[233]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[221]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15500,7 +13459,7 @@ func (x *VersionHoldDetailReply) String() string {
 func (*VersionHoldDetailReply) ProtoMessage() {}
 
 func (x *VersionHoldDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[233]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[221]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15513,7 +13472,7 @@ func (x *VersionHoldDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionHoldDetailReply.ProtoReflect.Descriptor instead.
 func (*VersionHoldDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{233}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{221}
 }
 
 func (x *VersionHoldDetailReply) GetId() string {
@@ -15560,7 +13519,7 @@ type VersionHoldMultiReply struct {
 
 func (x *VersionHoldMultiReply) Reset() {
 	*x = VersionHoldMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[234]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[222]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15572,7 +13531,7 @@ func (x *VersionHoldMultiReply) String() string {
 func (*VersionHoldMultiReply) ProtoMessage() {}
 
 func (x *VersionHoldMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[234]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[222]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15585,7 +13544,7 @@ func (x *VersionHoldMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionHoldMultiReply.ProtoReflect.Descriptor instead.
 func (*VersionHoldMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{234}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{222}
 }
 
 func (x *VersionHoldMultiReply) GetData() []*VersionHoldDetailReply {
@@ -15613,7 +13572,7 @@ type VersionHoldListReply struct {
 
 func (x *VersionHoldListReply) Reset() {
 	*x = VersionHoldListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[235]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[223]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15625,7 +13584,7 @@ func (x *VersionHoldListReply) String() string {
 func (*VersionHoldListReply) ProtoMessage() {}
 
 func (x *VersionHoldListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[235]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[223]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15638,7 +13597,7 @@ func (x *VersionHoldListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionHoldListReply.ProtoReflect.Descriptor instead.
 func (*VersionHoldListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{235}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{223}
 }
 
 func (x *VersionHoldListReply) GetData() []*VersionHoldDetailReply {
@@ -15686,7 +13645,7 @@ type OneVersionHoldRequest struct {
 
 func (x *OneVersionHoldRequest) Reset() {
 	*x = OneVersionHoldRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[236]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[224]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15698,7 +13657,7 @@ func (x *OneVersionHoldRequest) String() string {
 func (*OneVersionHoldRequest) ProtoMessage() {}
 
 func (x *OneVersionHoldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[236]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[224]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15711,7 +13670,7 @@ func (x *OneVersionHoldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneVersionHoldRequest.ProtoReflect.Descriptor instead.
 func (*OneVersionHoldRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{236}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{224}
 }
 
 func (x *OneVersionHoldRequest) GetId() string {
@@ -15730,7 +13689,7 @@ type MultiVersionHoldRequest struct {
 
 func (x *MultiVersionHoldRequest) Reset() {
 	*x = MultiVersionHoldRequest{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[237]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[225]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15742,7 +13701,7 @@ func (x *MultiVersionHoldRequest) String() string {
 func (*MultiVersionHoldRequest) ProtoMessage() {}
 
 func (x *MultiVersionHoldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[237]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[225]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15755,7 +13714,7 @@ func (x *MultiVersionHoldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiVersionHoldRequest.ProtoReflect.Descriptor instead.
 func (*MultiVersionHoldRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{237}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{225}
 }
 
 func (x *MultiVersionHoldRequest) GetIds() []string {
@@ -15767,8 +13726,6 @@ func (x *MultiVersionHoldRequest) GetIds() []string {
 
 // 查询字段相同 使用 AIGradeRunQueryRequest
 // 查询字段相同 使用 ListAIGradeRunRequest
-// 查询字段相同 使用 AnswerQueryRequest
-// 查询字段相同 使用 ListAnswerRequest
 type AppealPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -15783,7 +13740,7 @@ type AppealPortalDetailReply struct {
 
 func (x *AppealPortalDetailReply) Reset() {
 	*x = AppealPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[238]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[226]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15795,7 +13752,7 @@ func (x *AppealPortalDetailReply) String() string {
 func (*AppealPortalDetailReply) ProtoMessage() {}
 
 func (x *AppealPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[238]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[226]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15808,7 +13765,7 @@ func (x *AppealPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppealPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*AppealPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{238}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{226}
 }
 
 func (x *AppealPortalDetailReply) GetId() string {
@@ -15841,7 +13798,7 @@ type AppealPortalMultiReply struct {
 
 func (x *AppealPortalMultiReply) Reset() {
 	*x = AppealPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[239]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[227]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15853,7 +13810,7 @@ func (x *AppealPortalMultiReply) String() string {
 func (*AppealPortalMultiReply) ProtoMessage() {}
 
 func (x *AppealPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[239]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[227]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15866,7 +13823,7 @@ func (x *AppealPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppealPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*AppealPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{239}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{227}
 }
 
 func (x *AppealPortalMultiReply) GetData() []*AppealPortalDetailReply {
@@ -15889,7 +13846,7 @@ type AppealPortalListReply struct {
 
 func (x *AppealPortalListReply) Reset() {
 	*x = AppealPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[240]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[228]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15901,7 +13858,7 @@ func (x *AppealPortalListReply) String() string {
 func (*AppealPortalListReply) ProtoMessage() {}
 
 func (x *AppealPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[240]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[228]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15914,7 +13871,7 @@ func (x *AppealPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppealPortalListReply.ProtoReflect.Descriptor instead.
 func (*AppealPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{240}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{228}
 }
 
 func (x *AppealPortalListReply) GetData() []*AppealPortalDetailReply {
@@ -15972,7 +13929,7 @@ type AssignmentPortalDetailReply struct {
 
 func (x *AssignmentPortalDetailReply) Reset() {
 	*x = AssignmentPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[241]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[229]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15984,7 +13941,7 @@ func (x *AssignmentPortalDetailReply) String() string {
 func (*AssignmentPortalDetailReply) ProtoMessage() {}
 
 func (x *AssignmentPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[241]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[229]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15997,7 +13954,7 @@ func (x *AssignmentPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*AssignmentPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{241}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{229}
 }
 
 func (x *AssignmentPortalDetailReply) GetId() string {
@@ -16044,7 +14001,7 @@ type AssignmentPortalMultiReply struct {
 
 func (x *AssignmentPortalMultiReply) Reset() {
 	*x = AssignmentPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[242]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[230]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16056,7 +14013,7 @@ func (x *AssignmentPortalMultiReply) String() string {
 func (*AssignmentPortalMultiReply) ProtoMessage() {}
 
 func (x *AssignmentPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[242]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[230]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16069,7 +14026,7 @@ func (x *AssignmentPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*AssignmentPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{242}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{230}
 }
 
 func (x *AssignmentPortalMultiReply) GetData() []*AssignmentPortalDetailReply {
@@ -16092,7 +14049,7 @@ type AssignmentPortalListReply struct {
 
 func (x *AssignmentPortalListReply) Reset() {
 	*x = AssignmentPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[243]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16104,7 +14061,7 @@ func (x *AssignmentPortalListReply) String() string {
 func (*AssignmentPortalListReply) ProtoMessage() {}
 
 func (x *AssignmentPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[243]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16117,7 +14074,7 @@ func (x *AssignmentPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentPortalListReply.ProtoReflect.Descriptor instead.
 func (*AssignmentPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{243}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{231}
 }
 
 func (x *AssignmentPortalListReply) GetData() []*AssignmentPortalDetailReply {
@@ -16155,8 +14112,6 @@ func (x *AssignmentPortalListReply) GetTotalPages() int32 {
 	return 0
 }
 
-// 查询字段相同 使用 AssignmentChangeQueryRequest
-// 查询字段相同 使用 ListAssignmentChangeRequest
 type AssignmentPublicationPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -16171,7 +14126,7 @@ type AssignmentPublicationPortalDetailReply struct {
 
 func (x *AssignmentPublicationPortalDetailReply) Reset() {
 	*x = AssignmentPublicationPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[244]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16183,7 +14138,7 @@ func (x *AssignmentPublicationPortalDetailReply) String() string {
 func (*AssignmentPublicationPortalDetailReply) ProtoMessage() {}
 
 func (x *AssignmentPublicationPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[244]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16196,7 +14151,7 @@ func (x *AssignmentPublicationPortalDetailReply) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AssignmentPublicationPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*AssignmentPublicationPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{244}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{232}
 }
 
 func (x *AssignmentPublicationPortalDetailReply) GetId() string {
@@ -16229,7 +14184,7 @@ type AssignmentPublicationPortalMultiReply struct {
 
 func (x *AssignmentPublicationPortalMultiReply) Reset() {
 	*x = AssignmentPublicationPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[245]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16241,7 +14196,7 @@ func (x *AssignmentPublicationPortalMultiReply) String() string {
 func (*AssignmentPublicationPortalMultiReply) ProtoMessage() {}
 
 func (x *AssignmentPublicationPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[245]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16254,7 +14209,7 @@ func (x *AssignmentPublicationPortalMultiReply) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AssignmentPublicationPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*AssignmentPublicationPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{245}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{233}
 }
 
 func (x *AssignmentPublicationPortalMultiReply) GetData() []*AssignmentPublicationPortalDetailReply {
@@ -16277,7 +14232,7 @@ type AssignmentPublicationPortalListReply struct {
 
 func (x *AssignmentPublicationPortalListReply) Reset() {
 	*x = AssignmentPublicationPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[246]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16289,7 +14244,7 @@ func (x *AssignmentPublicationPortalListReply) String() string {
 func (*AssignmentPublicationPortalListReply) ProtoMessage() {}
 
 func (x *AssignmentPublicationPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[246]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16302,7 +14257,7 @@ func (x *AssignmentPublicationPortalListReply) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AssignmentPublicationPortalListReply.ProtoReflect.Descriptor instead.
 func (*AssignmentPublicationPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{246}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{234}
 }
 
 func (x *AssignmentPublicationPortalListReply) GetData() []*AssignmentPublicationPortalDetailReply {
@@ -16340,6 +14295,8 @@ func (x *AssignmentPublicationPortalListReply) GetTotalPages() int32 {
 	return 0
 }
 
+// 查询字段相同 使用 AssignmentRevisionQueryRequest
+// 查询字段相同 使用 ListAssignmentRevisionRequest
 type AttemptPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -16354,7 +14311,7 @@ type AttemptPortalDetailReply struct {
 
 func (x *AttemptPortalDetailReply) Reset() {
 	*x = AttemptPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[247]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16366,7 +14323,7 @@ func (x *AttemptPortalDetailReply) String() string {
 func (*AttemptPortalDetailReply) ProtoMessage() {}
 
 func (x *AttemptPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[247]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16379,7 +14336,7 @@ func (x *AttemptPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*AttemptPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{247}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{235}
 }
 
 func (x *AttemptPortalDetailReply) GetId() string {
@@ -16412,7 +14369,7 @@ type AttemptPortalMultiReply struct {
 
 func (x *AttemptPortalMultiReply) Reset() {
 	*x = AttemptPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[248]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16424,7 +14381,7 @@ func (x *AttemptPortalMultiReply) String() string {
 func (*AttemptPortalMultiReply) ProtoMessage() {}
 
 func (x *AttemptPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[248]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16437,7 +14394,7 @@ func (x *AttemptPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*AttemptPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{248}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{236}
 }
 
 func (x *AttemptPortalMultiReply) GetData() []*AttemptPortalDetailReply {
@@ -16460,7 +14417,7 @@ type AttemptPortalListReply struct {
 
 func (x *AttemptPortalListReply) Reset() {
 	*x = AttemptPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[249]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16472,7 +14429,7 @@ func (x *AttemptPortalListReply) String() string {
 func (*AttemptPortalListReply) ProtoMessage() {}
 
 func (x *AttemptPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[249]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16485,7 +14442,7 @@ func (x *AttemptPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptPortalListReply.ProtoReflect.Descriptor instead.
 func (*AttemptPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{249}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{237}
 }
 
 func (x *AttemptPortalListReply) GetData() []*AttemptPortalDetailReply {
@@ -16539,7 +14496,7 @@ type BankPortalDetailReply struct {
 
 func (x *BankPortalDetailReply) Reset() {
 	*x = BankPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[250]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16551,7 +14508,7 @@ func (x *BankPortalDetailReply) String() string {
 func (*BankPortalDetailReply) ProtoMessage() {}
 
 func (x *BankPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[250]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16564,7 +14521,7 @@ func (x *BankPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*BankPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{250}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{238}
 }
 
 func (x *BankPortalDetailReply) GetId() string {
@@ -16597,7 +14554,7 @@ type BankPortalMultiReply struct {
 
 func (x *BankPortalMultiReply) Reset() {
 	*x = BankPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[251]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16609,7 +14566,7 @@ func (x *BankPortalMultiReply) String() string {
 func (*BankPortalMultiReply) ProtoMessage() {}
 
 func (x *BankPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[251]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16622,7 +14579,7 @@ func (x *BankPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*BankPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{251}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{239}
 }
 
 func (x *BankPortalMultiReply) GetData() []*BankPortalDetailReply {
@@ -16645,7 +14602,7 @@ type BankPortalListReply struct {
 
 func (x *BankPortalListReply) Reset() {
 	*x = BankPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[252]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16657,7 +14614,7 @@ func (x *BankPortalListReply) String() string {
 func (*BankPortalListReply) ProtoMessage() {}
 
 func (x *BankPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[252]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16670,7 +14627,7 @@ func (x *BankPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankPortalListReply.ProtoReflect.Descriptor instead.
 func (*BankPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{252}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{240}
 }
 
 func (x *BankPortalListReply) GetData() []*BankPortalDetailReply {
@@ -16722,7 +14679,7 @@ type BankGrantPortalDetailReply struct {
 
 func (x *BankGrantPortalDetailReply) Reset() {
 	*x = BankGrantPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[253]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16734,7 +14691,7 @@ func (x *BankGrantPortalDetailReply) String() string {
 func (*BankGrantPortalDetailReply) ProtoMessage() {}
 
 func (x *BankGrantPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[253]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16747,7 +14704,7 @@ func (x *BankGrantPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankGrantPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*BankGrantPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{253}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{241}
 }
 
 func (x *BankGrantPortalDetailReply) GetId() string {
@@ -16780,7 +14737,7 @@ type BankGrantPortalMultiReply struct {
 
 func (x *BankGrantPortalMultiReply) Reset() {
 	*x = BankGrantPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[254]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16792,7 +14749,7 @@ func (x *BankGrantPortalMultiReply) String() string {
 func (*BankGrantPortalMultiReply) ProtoMessage() {}
 
 func (x *BankGrantPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[254]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16805,7 +14762,7 @@ func (x *BankGrantPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankGrantPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*BankGrantPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{254}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{242}
 }
 
 func (x *BankGrantPortalMultiReply) GetData() []*BankGrantPortalDetailReply {
@@ -16828,7 +14785,7 @@ type BankGrantPortalListReply struct {
 
 func (x *BankGrantPortalListReply) Reset() {
 	*x = BankGrantPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[255]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16840,7 +14797,7 @@ func (x *BankGrantPortalListReply) String() string {
 func (*BankGrantPortalListReply) ProtoMessage() {}
 
 func (x *BankGrantPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[255]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16853,7 +14810,7 @@ func (x *BankGrantPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankGrantPortalListReply.ProtoReflect.Descriptor instead.
 func (*BankGrantPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{255}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{243}
 }
 
 func (x *BankGrantPortalListReply) GetData() []*BankGrantPortalDetailReply {
@@ -16905,7 +14862,7 @@ type CandidateStatePortalDetailReply struct {
 
 func (x *CandidateStatePortalDetailReply) Reset() {
 	*x = CandidateStatePortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[256]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16917,7 +14874,7 @@ func (x *CandidateStatePortalDetailReply) String() string {
 func (*CandidateStatePortalDetailReply) ProtoMessage() {}
 
 func (x *CandidateStatePortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[256]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16930,7 +14887,7 @@ func (x *CandidateStatePortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CandidateStatePortalDetailReply.ProtoReflect.Descriptor instead.
 func (*CandidateStatePortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{256}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{244}
 }
 
 func (x *CandidateStatePortalDetailReply) GetId() string {
@@ -16963,7 +14920,7 @@ type CandidateStatePortalMultiReply struct {
 
 func (x *CandidateStatePortalMultiReply) Reset() {
 	*x = CandidateStatePortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[257]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16975,7 +14932,7 @@ func (x *CandidateStatePortalMultiReply) String() string {
 func (*CandidateStatePortalMultiReply) ProtoMessage() {}
 
 func (x *CandidateStatePortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[257]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16988,7 +14945,7 @@ func (x *CandidateStatePortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CandidateStatePortalMultiReply.ProtoReflect.Descriptor instead.
 func (*CandidateStatePortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{257}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{245}
 }
 
 func (x *CandidateStatePortalMultiReply) GetData() []*CandidateStatePortalDetailReply {
@@ -17011,7 +14968,7 @@ type CandidateStatePortalListReply struct {
 
 func (x *CandidateStatePortalListReply) Reset() {
 	*x = CandidateStatePortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[258]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17023,7 +14980,7 @@ func (x *CandidateStatePortalListReply) String() string {
 func (*CandidateStatePortalListReply) ProtoMessage() {}
 
 func (x *CandidateStatePortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[258]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17036,7 +14993,7 @@ func (x *CandidateStatePortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CandidateStatePortalListReply.ProtoReflect.Descriptor instead.
 func (*CandidateStatePortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{258}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{246}
 }
 
 func (x *CandidateStatePortalListReply) GetData() []*CandidateStatePortalDetailReply {
@@ -17076,12 +15033,827 @@ func (x *CandidateStatePortalListReply) GetTotalPages() int32 {
 
 // 查询字段相同 使用 CommandReceiptQueryRequest
 // 查询字段相同 使用 ListCommandReceiptRequest
-// 查询字段相同 使用 EffectiveResultChangeQueryRequest
-// 查询字段相同 使用 ListEffectiveResultChangeRequest
+type DefinitionPortalDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 草稿版本
+	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
+	// 发布版本
+	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 题库
+	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
+	// 来源服务
+	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
+	// 来源对象
+	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
+	// 权限修订
+	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	// 在途申请
+	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
+	// 停止新引用
+	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
+	// 披露上限
+	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
+	// 不可变定义类型
+	ResourceKind string `protobuf:"bytes,12,opt,name=resource_kind,json=resourceKind,proto3" json:"resource_kind,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// 租户可见范围
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"` // 边
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *DefinitionPortalDetailReply) Reset() {
+	*x = DefinitionPortalDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[247]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionPortalDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionPortalDetailReply) ProtoMessage() {}
+
+func (x *DefinitionPortalDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[247]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionPortalDetailReply.ProtoReflect.Descriptor instead.
+func (*DefinitionPortalDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{247}
+}
+
+func (x *DefinitionPortalDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DefinitionPortalDetailReply) GetDraftVersionId() string {
+	if x != nil && x.DraftVersionId != nil {
+		return *x.DraftVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionPortalDetailReply) GetPublishedVersionId() string {
+	if x != nil && x.PublishedVersionId != nil {
+		return *x.PublishedVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionPortalDetailReply) GetBankId() string {
+	if x != nil {
+		return x.BankId
+	}
+	return ""
+}
+
+func (x *DefinitionPortalDetailReply) GetSourceService() string {
+	if x != nil {
+		return x.SourceService
+	}
+	return ""
+}
+
+func (x *DefinitionPortalDetailReply) GetSourceId() string {
+	if x != nil {
+		return x.SourceId
+	}
+	return ""
+}
+
+func (x *DefinitionPortalDetailReply) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+func (x *DefinitionPortalDetailReply) GetPendingId() string {
+	if x != nil {
+		return x.PendingId
+	}
+	return ""
+}
+
+func (x *DefinitionPortalDetailReply) GetRetired() bool {
+	if x != nil {
+		return x.Retired
+	}
+	return false
+}
+
+func (x *DefinitionPortalDetailReply) GetDisclosureCap() int32 {
+	if x != nil {
+		return x.DisclosureCap
+	}
+	return 0
+}
+
+func (x *DefinitionPortalDetailReply) GetResourceKind() string {
+	if x != nil {
+		return x.ResourceKind
+	}
+	return ""
+}
+
+func (x *DefinitionPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *DefinitionPortalDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *DefinitionPortalDetailReply) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *DefinitionPortalDetailReply) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+type DefinitionPortalMultiReply struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Data          []*DefinitionPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionPortalMultiReply) Reset() {
+	*x = DefinitionPortalMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[248]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionPortalMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionPortalMultiReply) ProtoMessage() {}
+
+func (x *DefinitionPortalMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[248]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionPortalMultiReply.ProtoReflect.Descriptor instead.
+func (*DefinitionPortalMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{248}
+}
+
+func (x *DefinitionPortalMultiReply) GetData() []*DefinitionPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type DefinitionPortalListReply struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Data          []*DefinitionPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                          `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                          `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                          `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                          `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionPortalListReply) Reset() {
+	*x = DefinitionPortalListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[249]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionPortalListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionPortalListReply) ProtoMessage() {}
+
+func (x *DefinitionPortalListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[249]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionPortalListReply.ProtoReflect.Descriptor instead.
+func (*DefinitionPortalListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{249}
+}
+
+func (x *DefinitionPortalListReply) GetData() []*DefinitionPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *DefinitionPortalListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *DefinitionPortalListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *DefinitionPortalListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *DefinitionPortalListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type DefinitionVersionPortalDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 测评定义
+	DefinitionId string `protobuf:"bytes,2,opt,name=definition_id,json=definitionId,proto3" json:"definition_id,omitempty"`
+	// 类型
+	Kind string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	// 难度
+	Difficulty string `protobuf:"bytes,5,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
+	// 派生来源版本
+	DerivedFromVersionId string `protobuf:"bytes,6,opt,name=derived_from_version_id,json=derivedFromVersionId,proto3" json:"derived_from_version_id,omitempty"`
+	// 来源与用途许可
+	RightsSpec string `protobuf:"bytes,8,opt,name=rights_spec,json=rightsSpec,proto3" json:"rights_spec,omitempty"`
+	// 聚合内容摘要
+	AggregateHash string `protobuf:"bytes,9,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
+	// 基准版本
+	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
+	// 结构版本
+	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
+	// 分类型的版本正文，不含答案依据、元数据和独立题位
+	Body string `protobuf:"bytes,13,opt,name=body,proto3" json:"body,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// 标题
+	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	// 资源内单调递增修订号
+	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 版本生命周期
+	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
+	// 发布时间
+	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionVersionPortalDetailReply) Reset() {
+	*x = DefinitionVersionPortalDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[250]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionVersionPortalDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionVersionPortalDetailReply) ProtoMessage() {}
+
+func (x *DefinitionVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[250]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionVersionPortalDetailReply.ProtoReflect.Descriptor instead.
+func (*DefinitionVersionPortalDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{250}
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetDefinitionId() string {
+	if x != nil {
+		return x.DefinitionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetDifficulty() string {
+	if x != nil {
+		return x.Difficulty
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetDerivedFromVersionId() string {
+	if x != nil {
+		return x.DerivedFromVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetRightsSpec() string {
+	if x != nil {
+		return x.RightsSpec
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetAggregateHash() string {
+	if x != nil {
+		return x.AggregateHash
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetBaseVersionId() string {
+	if x != nil {
+		return x.BaseVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetSchemaVersion() int32 {
+	if x != nil {
+		return x.SchemaVersion
+	}
+	return 0
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetBody() string {
+	if x != nil {
+		return x.Body
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalDetailReply) GetPublishedTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PublishedTime
+	}
+	return nil
+}
+
+type DefinitionVersionPortalMultiReply struct {
+	state         protoimpl.MessageState                `protogen:"open.v1"`
+	Data          []*DefinitionVersionPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionVersionPortalMultiReply) Reset() {
+	*x = DefinitionVersionPortalMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[251]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionVersionPortalMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionVersionPortalMultiReply) ProtoMessage() {}
+
+func (x *DefinitionVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[251]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionVersionPortalMultiReply.ProtoReflect.Descriptor instead.
+func (*DefinitionVersionPortalMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{251}
+}
+
+func (x *DefinitionVersionPortalMultiReply) GetData() []*DefinitionVersionPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type DefinitionVersionPortalRowsItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 测评定义
+	DefinitionId string `protobuf:"bytes,2,opt,name=definition_id,json=definitionId,proto3" json:"definition_id,omitempty"`
+	// 类型
+	Kind string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	// 难度
+	Difficulty string `protobuf:"bytes,5,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
+	// 派生来源版本
+	DerivedFromVersionId string `protobuf:"bytes,6,opt,name=derived_from_version_id,json=derivedFromVersionId,proto3" json:"derived_from_version_id,omitempty"`
+	// 聚合内容摘要
+	AggregateHash string `protobuf:"bytes,9,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
+	// 基准版本
+	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
+	// 结构版本
+	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// 标题
+	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	// 资源内单调递增修订号
+	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 版本生命周期
+	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
+	// 发布时间
+	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionVersionPortalRowsItem) Reset() {
+	*x = DefinitionVersionPortalRowsItem{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[252]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionVersionPortalRowsItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionVersionPortalRowsItem) ProtoMessage() {}
+
+func (x *DefinitionVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[252]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionVersionPortalRowsItem.ProtoReflect.Descriptor instead.
+func (*DefinitionVersionPortalRowsItem) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{252}
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetDefinitionId() string {
+	if x != nil {
+		return x.DefinitionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetDifficulty() string {
+	if x != nil {
+		return x.Difficulty
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetDerivedFromVersionId() string {
+	if x != nil {
+		return x.DerivedFromVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetAggregateHash() string {
+	if x != nil {
+		return x.AggregateHash
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetBaseVersionId() string {
+	if x != nil {
+		return x.BaseVersionId
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetSchemaVersion() int32 {
+	if x != nil {
+		return x.SchemaVersion
+	}
+	return 0
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *DefinitionVersionPortalRowsItem) GetPublishedTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PublishedTime
+	}
+	return nil
+}
+
+type DefinitionVersionPortalRowsReply struct {
+	state         protoimpl.MessageState             `protogen:"open.v1"`
+	Data          []*DefinitionVersionPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionVersionPortalRowsReply) Reset() {
+	*x = DefinitionVersionPortalRowsReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[253]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionVersionPortalRowsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionVersionPortalRowsReply) ProtoMessage() {}
+
+func (x *DefinitionVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[253]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionVersionPortalRowsReply.ProtoReflect.Descriptor instead.
+func (*DefinitionVersionPortalRowsReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{253}
+}
+
+func (x *DefinitionVersionPortalRowsReply) GetData() []*DefinitionVersionPortalRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type DefinitionVersionPortalListReply struct {
+	state         protoimpl.MessageState             `protogen:"open.v1"`
+	Data          []*DefinitionVersionPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                              `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                              `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                              `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                              `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionVersionPortalListReply) Reset() {
+	*x = DefinitionVersionPortalListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[254]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionVersionPortalListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionVersionPortalListReply) ProtoMessage() {}
+
+func (x *DefinitionVersionPortalListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[254]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionVersionPortalListReply.ProtoReflect.Descriptor instead.
+func (*DefinitionVersionPortalListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{254}
+}
+
+func (x *DefinitionVersionPortalListReply) GetData() []*DefinitionVersionPortalRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *DefinitionVersionPortalListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *DefinitionVersionPortalListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *DefinitionVersionPortalListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *DefinitionVersionPortalListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+// 查询字段相同 使用 EvaluationTargetQueryRequest
+// 查询字段相同 使用 ListEvaluationTargetRequest
+// 查询字段相同 使用 EvaluationTaskQueryRequest
+// 查询字段相同 使用 ListEvaluationTaskRequest
 // 查询字段相同 使用 GradingRoundQueryRequest
 // 查询字段相同 使用 ListGradingRoundRequest
-// 查询字段相同 使用 ItemDecisionQueryRequest
-// 查询字段相同 使用 ListItemDecisionRequest
 type MistakeEntryPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -17096,7 +15868,7 @@ type MistakeEntryPortalDetailReply struct {
 
 func (x *MistakeEntryPortalDetailReply) Reset() {
 	*x = MistakeEntryPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[259]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[255]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17108,7 +15880,7 @@ func (x *MistakeEntryPortalDetailReply) String() string {
 func (*MistakeEntryPortalDetailReply) ProtoMessage() {}
 
 func (x *MistakeEntryPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[259]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[255]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17121,7 +15893,7 @@ func (x *MistakeEntryPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeEntryPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*MistakeEntryPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{259}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{255}
 }
 
 func (x *MistakeEntryPortalDetailReply) GetId() string {
@@ -17154,7 +15926,7 @@ type MistakeEntryPortalMultiReply struct {
 
 func (x *MistakeEntryPortalMultiReply) Reset() {
 	*x = MistakeEntryPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[260]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[256]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17166,7 +15938,7 @@ func (x *MistakeEntryPortalMultiReply) String() string {
 func (*MistakeEntryPortalMultiReply) ProtoMessage() {}
 
 func (x *MistakeEntryPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[260]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[256]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17179,7 +15951,7 @@ func (x *MistakeEntryPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeEntryPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*MistakeEntryPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{260}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{256}
 }
 
 func (x *MistakeEntryPortalMultiReply) GetData() []*MistakeEntryPortalDetailReply {
@@ -17202,7 +15974,7 @@ type MistakeEntryPortalListReply struct {
 
 func (x *MistakeEntryPortalListReply) Reset() {
 	*x = MistakeEntryPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[261]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[257]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17214,7 +15986,7 @@ func (x *MistakeEntryPortalListReply) String() string {
 func (*MistakeEntryPortalListReply) ProtoMessage() {}
 
 func (x *MistakeEntryPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[261]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[257]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17227,7 +15999,7 @@ func (x *MistakeEntryPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeEntryPortalListReply.ProtoReflect.Descriptor instead.
 func (*MistakeEntryPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{261}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{257}
 }
 
 func (x *MistakeEntryPortalListReply) GetData() []*MistakeEntryPortalDetailReply {
@@ -17269,288 +16041,6 @@ func (x *MistakeEntryPortalListReply) GetTotalPages() int32 {
 // 查询字段相同 使用 ListMistakeFactRequest
 // 查询字段相同 使用 OutboxQueryRequest
 // 查询字段相同 使用 ListOutboxRequest
-type PaperPortalDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 草稿版本
-	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
-	// 发布版本
-	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
-	// 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 披露上限
-	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 租户可见范围
-	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
-	// 可见租户
-	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"` // 边
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *PaperPortalDetailReply) Reset() {
-	*x = PaperPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[262]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperPortalDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperPortalDetailReply) ProtoMessage() {}
-
-func (x *PaperPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[262]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperPortalDetailReply.ProtoReflect.Descriptor instead.
-func (*PaperPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{262}
-}
-
-func (x *PaperPortalDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PaperPortalDetailReply) GetDraftVersionId() string {
-	if x != nil && x.DraftVersionId != nil {
-		return *x.DraftVersionId
-	}
-	return ""
-}
-
-func (x *PaperPortalDetailReply) GetPublishedVersionId() string {
-	if x != nil && x.PublishedVersionId != nil {
-		return *x.PublishedVersionId
-	}
-	return ""
-}
-
-func (x *PaperPortalDetailReply) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *PaperPortalDetailReply) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *PaperPortalDetailReply) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *PaperPortalDetailReply) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *PaperPortalDetailReply) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *PaperPortalDetailReply) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *PaperPortalDetailReply) GetDisclosureCap() int32 {
-	if x != nil {
-		return x.DisclosureCap
-	}
-	return 0
-}
-
-func (x *PaperPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *PaperPortalDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *PaperPortalDetailReply) GetVisibilityScope() string {
-	if x != nil && x.VisibilityScope != nil {
-		return *x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *PaperPortalDetailReply) GetVisibleTenants() []string {
-	if x != nil {
-		return x.VisibleTenants
-	}
-	return nil
-}
-
-type PaperPortalMultiReply struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Data          []*PaperPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperPortalMultiReply) Reset() {
-	*x = PaperPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[263]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperPortalMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperPortalMultiReply) ProtoMessage() {}
-
-func (x *PaperPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[263]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperPortalMultiReply.ProtoReflect.Descriptor instead.
-func (*PaperPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{263}
-}
-
-func (x *PaperPortalMultiReply) GetData() []*PaperPortalDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type PaperPortalListReply struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Data          []*PaperPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Page          int32                     `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                     `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Count         int64                     `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	TotalPages    int32                     `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperPortalListReply) Reset() {
-	*x = PaperPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[264]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperPortalListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperPortalListReply) ProtoMessage() {}
-
-func (x *PaperPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[264]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperPortalListReply.ProtoReflect.Descriptor instead.
-func (*PaperPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{264}
-}
-
-func (x *PaperPortalListReply) GetData() []*PaperPortalDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *PaperPortalListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *PaperPortalListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *PaperPortalListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *PaperPortalListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
 // 查询字段相同 使用 PaperItemQueryRequest
 // 查询字段相同 使用 ListPaperItemRequest
 type PaperPublicationPortalDetailReply struct {
@@ -17567,7 +16057,7 @@ type PaperPublicationPortalDetailReply struct {
 
 func (x *PaperPublicationPortalDetailReply) Reset() {
 	*x = PaperPublicationPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[265]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[258]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17579,7 +16069,7 @@ func (x *PaperPublicationPortalDetailReply) String() string {
 func (*PaperPublicationPortalDetailReply) ProtoMessage() {}
 
 func (x *PaperPublicationPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[265]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[258]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17592,7 +16082,7 @@ func (x *PaperPublicationPortalDetailReply) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use PaperPublicationPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*PaperPublicationPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{265}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{258}
 }
 
 func (x *PaperPublicationPortalDetailReply) GetId() string {
@@ -17625,7 +16115,7 @@ type PaperPublicationPortalMultiReply struct {
 
 func (x *PaperPublicationPortalMultiReply) Reset() {
 	*x = PaperPublicationPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[266]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[259]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17637,7 +16127,7 @@ func (x *PaperPublicationPortalMultiReply) String() string {
 func (*PaperPublicationPortalMultiReply) ProtoMessage() {}
 
 func (x *PaperPublicationPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[266]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[259]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17650,7 +16140,7 @@ func (x *PaperPublicationPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaperPublicationPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*PaperPublicationPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{266}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{259}
 }
 
 func (x *PaperPublicationPortalMultiReply) GetData() []*PaperPublicationPortalDetailReply {
@@ -17673,7 +16163,7 @@ type PaperPublicationPortalListReply struct {
 
 func (x *PaperPublicationPortalListReply) Reset() {
 	*x = PaperPublicationPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[267]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[260]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17685,7 +16175,7 @@ func (x *PaperPublicationPortalListReply) String() string {
 func (*PaperPublicationPortalListReply) ProtoMessage() {}
 
 func (x *PaperPublicationPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[267]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[260]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17698,7 +16188,7 @@ func (x *PaperPublicationPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaperPublicationPortalListReply.ProtoReflect.Descriptor instead.
 func (*PaperPublicationPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{267}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{260}
 }
 
 func (x *PaperPublicationPortalListReply) GetData() []*PaperPublicationPortalDetailReply {
@@ -17736,834 +16226,6 @@ func (x *PaperPublicationPortalListReply) GetTotalPages() int32 {
 	return 0
 }
 
-// 查询字段相同 使用 PaperSectionQueryRequest
-// 查询字段相同 使用 ListPaperSectionRequest
-type PaperVersionPortalDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 试卷
-	PaperId string `protobuf:"bytes,2,opt,name=paper_id,json=paperId,proto3" json:"paper_id,omitempty"`
-	// 模式
-	Mode string `protobuf:"bytes,3,opt,name=mode,proto3" json:"mode,omitempty"`
-	// 总分单位
-	TotalUnits int64 `protobuf:"varint,4,opt,name=total_units,json=totalUnits,proto3" json:"total_units,omitempty"`
-	// 说明
-	Instructions string `protobuf:"bytes,5,opt,name=instructions,proto3" json:"instructions,omitempty"`
-	// 计分规则
-	ScoringSpec string `protobuf:"bytes,6,opt,name=scoring_spec,json=scoringSpec,proto3" json:"scoring_spec,omitempty"`
-	// 组卷与导航规则
-	AssemblySpec string `protobuf:"bytes,7,opt,name=assembly_spec,json=assemblySpec,proto3" json:"assembly_spec,omitempty"`
-	// 聚合内容摘要
-	AggregateHash string `protobuf:"bytes,8,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
-	// 默认阅卷策略
-	DefaultGrader string `protobuf:"bytes,9,opt,name=default_grader,json=defaultGrader,proto3" json:"default_grader,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 测评标准支持版本
-	ProfileVersion string `protobuf:"bytes,12,opt,name=profile_version,json=profileVersion,proto3" json:"profile_version,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperVersionPortalDetailReply) Reset() {
-	*x = PaperVersionPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[268]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperVersionPortalDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperVersionPortalDetailReply) ProtoMessage() {}
-
-func (x *PaperVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[268]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperVersionPortalDetailReply.ProtoReflect.Descriptor instead.
-func (*PaperVersionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{268}
-}
-
-func (x *PaperVersionPortalDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetPaperId() string {
-	if x != nil {
-		return x.PaperId
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetMode() string {
-	if x != nil {
-		return x.Mode
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetTotalUnits() int64 {
-	if x != nil {
-		return x.TotalUnits
-	}
-	return 0
-}
-
-func (x *PaperVersionPortalDetailReply) GetInstructions() string {
-	if x != nil {
-		return x.Instructions
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetScoringSpec() string {
-	if x != nil {
-		return x.ScoringSpec
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetAssemblySpec() string {
-	if x != nil {
-		return x.AssemblySpec
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetAggregateHash() string {
-	if x != nil {
-		return x.AggregateHash
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetDefaultGrader() string {
-	if x != nil {
-		return x.DefaultGrader
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *PaperVersionPortalDetailReply) GetProfileVersion() string {
-	if x != nil {
-		return x.ProfileVersion
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *PaperVersionPortalDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *PaperVersionPortalDetailReply) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *PaperVersionPortalDetailReply) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalDetailReply) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-type PaperVersionPortalMultiReply struct {
-	state         protoimpl.MessageState           `protogen:"open.v1"`
-	Data          []*PaperVersionPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperVersionPortalMultiReply) Reset() {
-	*x = PaperVersionPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[269]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperVersionPortalMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperVersionPortalMultiReply) ProtoMessage() {}
-
-func (x *PaperVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[269]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperVersionPortalMultiReply.ProtoReflect.Descriptor instead.
-func (*PaperVersionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{269}
-}
-
-func (x *PaperVersionPortalMultiReply) GetData() []*PaperVersionPortalDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type PaperVersionPortalRowsItem struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 试卷
-	PaperId string `protobuf:"bytes,2,opt,name=paper_id,json=paperId,proto3" json:"paper_id,omitempty"`
-	// 模式
-	Mode string `protobuf:"bytes,3,opt,name=mode,proto3" json:"mode,omitempty"`
-	// 总分单位
-	TotalUnits int64 `protobuf:"varint,4,opt,name=total_units,json=totalUnits,proto3" json:"total_units,omitempty"`
-	// 聚合内容摘要
-	AggregateHash string `protobuf:"bytes,8,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 测评标准支持版本
-	ProfileVersion string `protobuf:"bytes,12,opt,name=profile_version,json=profileVersion,proto3" json:"profile_version,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperVersionPortalRowsItem) Reset() {
-	*x = PaperVersionPortalRowsItem{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[270]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperVersionPortalRowsItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperVersionPortalRowsItem) ProtoMessage() {}
-
-func (x *PaperVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[270]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperVersionPortalRowsItem.ProtoReflect.Descriptor instead.
-func (*PaperVersionPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{270}
-}
-
-func (x *PaperVersionPortalRowsItem) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalRowsItem) GetPaperId() string {
-	if x != nil {
-		return x.PaperId
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalRowsItem) GetMode() string {
-	if x != nil {
-		return x.Mode
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalRowsItem) GetTotalUnits() int64 {
-	if x != nil {
-		return x.TotalUnits
-	}
-	return 0
-}
-
-func (x *PaperVersionPortalRowsItem) GetAggregateHash() string {
-	if x != nil {
-		return x.AggregateHash
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalRowsItem) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalRowsItem) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *PaperVersionPortalRowsItem) GetProfileVersion() string {
-	if x != nil {
-		return x.ProfileVersion
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalRowsItem) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *PaperVersionPortalRowsItem) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *PaperVersionPortalRowsItem) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalRowsItem) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *PaperVersionPortalRowsItem) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalRowsItem) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *PaperVersionPortalRowsItem) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-type PaperVersionPortalRowsReply struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	Data          []*PaperVersionPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperVersionPortalRowsReply) Reset() {
-	*x = PaperVersionPortalRowsReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[271]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperVersionPortalRowsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperVersionPortalRowsReply) ProtoMessage() {}
-
-func (x *PaperVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[271]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperVersionPortalRowsReply.ProtoReflect.Descriptor instead.
-func (*PaperVersionPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{271}
-}
-
-func (x *PaperVersionPortalRowsReply) GetData() []*PaperVersionPortalRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type PaperVersionPortalListReply struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	Data          []*PaperVersionPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Page          int32                         `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                         `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Count         int64                         `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	TotalPages    int32                         `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PaperVersionPortalListReply) Reset() {
-	*x = PaperVersionPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[272]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaperVersionPortalListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaperVersionPortalListReply) ProtoMessage() {}
-
-func (x *PaperVersionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[272]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaperVersionPortalListReply.ProtoReflect.Descriptor instead.
-func (*PaperVersionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{272}
-}
-
-func (x *PaperVersionPortalListReply) GetData() []*PaperVersionPortalRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *PaperVersionPortalListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *PaperVersionPortalListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *PaperVersionPortalListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *PaperVersionPortalListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type QuestionPortalDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 草稿版本
-	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
-	// 发布版本
-	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
-	// 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 披露上限
-	DisclosureCap int32 `protobuf:"varint,11,opt,name=disclosure_cap,json=disclosureCap,proto3" json:"disclosure_cap,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 租户可见范围
-	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibility_scope,json=visibilityScope,proto3,oneof" json:"visibility_scope,omitempty"`
-	// 可见租户
-	VisibleTenants []string `protobuf:"bytes,232,rep,name=visible_tenants,json=visibleTenants,proto3" json:"visible_tenants,omitempty"` // 边
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *QuestionPortalDetailReply) Reset() {
-	*x = QuestionPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[273]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionPortalDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionPortalDetailReply) ProtoMessage() {}
-
-func (x *QuestionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[273]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionPortalDetailReply.ProtoReflect.Descriptor instead.
-func (*QuestionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{273}
-}
-
-func (x *QuestionPortalDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *QuestionPortalDetailReply) GetDraftVersionId() string {
-	if x != nil && x.DraftVersionId != nil {
-		return *x.DraftVersionId
-	}
-	return ""
-}
-
-func (x *QuestionPortalDetailReply) GetPublishedVersionId() string {
-	if x != nil && x.PublishedVersionId != nil {
-		return *x.PublishedVersionId
-	}
-	return ""
-}
-
-func (x *QuestionPortalDetailReply) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *QuestionPortalDetailReply) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *QuestionPortalDetailReply) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *QuestionPortalDetailReply) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *QuestionPortalDetailReply) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *QuestionPortalDetailReply) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *QuestionPortalDetailReply) GetDisclosureCap() int32 {
-	if x != nil {
-		return x.DisclosureCap
-	}
-	return 0
-}
-
-func (x *QuestionPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *QuestionPortalDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *QuestionPortalDetailReply) GetVisibilityScope() string {
-	if x != nil && x.VisibilityScope != nil {
-		return *x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *QuestionPortalDetailReply) GetVisibleTenants() []string {
-	if x != nil {
-		return x.VisibleTenants
-	}
-	return nil
-}
-
-type QuestionPortalMultiReply struct {
-	state         protoimpl.MessageState       `protogen:"open.v1"`
-	Data          []*QuestionPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionPortalMultiReply) Reset() {
-	*x = QuestionPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[274]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionPortalMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionPortalMultiReply) ProtoMessage() {}
-
-func (x *QuestionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[274]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionPortalMultiReply.ProtoReflect.Descriptor instead.
-func (*QuestionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{274}
-}
-
-func (x *QuestionPortalMultiReply) GetData() []*QuestionPortalDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type QuestionPortalListReply struct {
-	state         protoimpl.MessageState       `protogen:"open.v1"`
-	Data          []*QuestionPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Page          int32                        `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                        `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Count         int64                        `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	TotalPages    int32                        `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionPortalListReply) Reset() {
-	*x = QuestionPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[275]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionPortalListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionPortalListReply) ProtoMessage() {}
-
-func (x *QuestionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[275]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionPortalListReply.ProtoReflect.Descriptor instead.
-func (*QuestionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{275}
-}
-
-func (x *QuestionPortalListReply) GetData() []*QuestionPortalDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *QuestionPortalListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *QuestionPortalListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *QuestionPortalListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *QuestionPortalListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-// 查询字段相同 使用 QuestionNodeQueryRequest
-// 查询字段相同 使用 ListQuestionNodeRequest
 type QuestionPublicationPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -18578,7 +16240,7 @@ type QuestionPublicationPortalDetailReply struct {
 
 func (x *QuestionPublicationPortalDetailReply) Reset() {
 	*x = QuestionPublicationPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[276]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[261]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18590,7 +16252,7 @@ func (x *QuestionPublicationPortalDetailReply) String() string {
 func (*QuestionPublicationPortalDetailReply) ProtoMessage() {}
 
 func (x *QuestionPublicationPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[276]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[261]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18603,7 +16265,7 @@ func (x *QuestionPublicationPortalDetailReply) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use QuestionPublicationPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*QuestionPublicationPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{276}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{261}
 }
 
 func (x *QuestionPublicationPortalDetailReply) GetId() string {
@@ -18636,7 +16298,7 @@ type QuestionPublicationPortalMultiReply struct {
 
 func (x *QuestionPublicationPortalMultiReply) Reset() {
 	*x = QuestionPublicationPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[277]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[262]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18648,7 +16310,7 @@ func (x *QuestionPublicationPortalMultiReply) String() string {
 func (*QuestionPublicationPortalMultiReply) ProtoMessage() {}
 
 func (x *QuestionPublicationPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[277]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[262]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18661,7 +16323,7 @@ func (x *QuestionPublicationPortalMultiReply) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use QuestionPublicationPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*QuestionPublicationPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{277}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{262}
 }
 
 func (x *QuestionPublicationPortalMultiReply) GetData() []*QuestionPublicationPortalDetailReply {
@@ -18684,7 +16346,7 @@ type QuestionPublicationPortalListReply struct {
 
 func (x *QuestionPublicationPortalListReply) Reset() {
 	*x = QuestionPublicationPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[278]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[263]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18696,7 +16358,7 @@ func (x *QuestionPublicationPortalListReply) String() string {
 func (*QuestionPublicationPortalListReply) ProtoMessage() {}
 
 func (x *QuestionPublicationPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[278]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[263]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18709,7 +16371,7 @@ func (x *QuestionPublicationPortalListReply) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use QuestionPublicationPortalListReply.ProtoReflect.Descriptor instead.
 func (*QuestionPublicationPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{278}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{263}
 }
 
 func (x *QuestionPublicationPortalListReply) GetData() []*QuestionPublicationPortalDetailReply {
@@ -18749,575 +16411,8 @@ func (x *QuestionPublicationPortalListReply) GetTotalPages() int32 {
 
 // 查询字段相同 使用 QuestionSecretQueryRequest
 // 查询字段相同 使用 ListQuestionSecretRequest
-type QuestionVersionPortalDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 题目
-	QuestionId string `protobuf:"bytes,2,opt,name=question_id,json=questionId,proto3" json:"question_id,omitempty"`
-	// 类型
-	Kind string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
-	// 语言
-	Locale string `protobuf:"bytes,4,opt,name=locale,proto3" json:"locale,omitempty"`
-	// 难度
-	Difficulty string `protobuf:"bytes,5,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
-	// 派生来源版本
-	DerivedFromVersionId string `protobuf:"bytes,6,opt,name=derived_from_version_id,json=derivedFromVersionId,proto3" json:"derived_from_version_id,omitempty"`
-	// 建议答题秒数
-	EstimatedSeconds int32 `protobuf:"varint,7,opt,name=estimated_seconds,json=estimatedSeconds,proto3" json:"estimated_seconds,omitempty"`
-	// 来源与用途许可
-	RightsSpec string `protobuf:"bytes,8,opt,name=rights_spec,json=rightsSpec,proto3" json:"rights_spec,omitempty"`
-	// 聚合内容摘要
-	AggregateHash string `protobuf:"bytes,9,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 测评标准支持版本
-	ProfileVersion string `protobuf:"bytes,12,opt,name=profile_version,json=profileVersion,proto3" json:"profile_version,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionVersionPortalDetailReply) Reset() {
-	*x = QuestionVersionPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[279]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionVersionPortalDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionVersionPortalDetailReply) ProtoMessage() {}
-
-func (x *QuestionVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[279]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionVersionPortalDetailReply.ProtoReflect.Descriptor instead.
-func (*QuestionVersionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{279}
-}
-
-func (x *QuestionVersionPortalDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetQuestionId() string {
-	if x != nil {
-		return x.QuestionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetKind() string {
-	if x != nil {
-		return x.Kind
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetLocale() string {
-	if x != nil {
-		return x.Locale
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetDifficulty() string {
-	if x != nil {
-		return x.Difficulty
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetDerivedFromVersionId() string {
-	if x != nil {
-		return x.DerivedFromVersionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetEstimatedSeconds() int32 {
-	if x != nil {
-		return x.EstimatedSeconds
-	}
-	return 0
-}
-
-func (x *QuestionVersionPortalDetailReply) GetRightsSpec() string {
-	if x != nil {
-		return x.RightsSpec
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetAggregateHash() string {
-	if x != nil {
-		return x.AggregateHash
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *QuestionVersionPortalDetailReply) GetProfileVersion() string {
-	if x != nil {
-		return x.ProfileVersion
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *QuestionVersionPortalDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *QuestionVersionPortalDetailReply) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *QuestionVersionPortalDetailReply) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalDetailReply) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-type QuestionVersionPortalMultiReply struct {
-	state         protoimpl.MessageState              `protogen:"open.v1"`
-	Data          []*QuestionVersionPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionVersionPortalMultiReply) Reset() {
-	*x = QuestionVersionPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[280]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionVersionPortalMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionVersionPortalMultiReply) ProtoMessage() {}
-
-func (x *QuestionVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[280]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionVersionPortalMultiReply.ProtoReflect.Descriptor instead.
-func (*QuestionVersionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{280}
-}
-
-func (x *QuestionVersionPortalMultiReply) GetData() []*QuestionVersionPortalDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type QuestionVersionPortalRowsItem struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 题目
-	QuestionId string `protobuf:"bytes,2,opt,name=question_id,json=questionId,proto3" json:"question_id,omitempty"`
-	// 类型
-	Kind string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
-	// 语言
-	Locale string `protobuf:"bytes,4,opt,name=locale,proto3" json:"locale,omitempty"`
-	// 难度
-	Difficulty string `protobuf:"bytes,5,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
-	// 派生来源版本
-	DerivedFromVersionId string `protobuf:"bytes,6,opt,name=derived_from_version_id,json=derivedFromVersionId,proto3" json:"derived_from_version_id,omitempty"`
-	// 建议答题秒数
-	EstimatedSeconds int32 `protobuf:"varint,7,opt,name=estimated_seconds,json=estimatedSeconds,proto3" json:"estimated_seconds,omitempty"`
-	// 聚合内容摘要
-	AggregateHash string `protobuf:"bytes,9,opt,name=aggregate_hash,json=aggregateHash,proto3" json:"aggregate_hash,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,10,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,11,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 测评标准支持版本
-	ProfileVersion string `protobuf:"bytes,12,opt,name=profile_version,json=profileVersion,proto3" json:"profile_version,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionVersionPortalRowsItem) Reset() {
-	*x = QuestionVersionPortalRowsItem{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[281]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionVersionPortalRowsItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionVersionPortalRowsItem) ProtoMessage() {}
-
-func (x *QuestionVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[281]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionVersionPortalRowsItem.ProtoReflect.Descriptor instead.
-func (*QuestionVersionPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{281}
-}
-
-func (x *QuestionVersionPortalRowsItem) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetQuestionId() string {
-	if x != nil {
-		return x.QuestionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetKind() string {
-	if x != nil {
-		return x.Kind
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetLocale() string {
-	if x != nil {
-		return x.Locale
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetDifficulty() string {
-	if x != nil {
-		return x.Difficulty
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetDerivedFromVersionId() string {
-	if x != nil {
-		return x.DerivedFromVersionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetEstimatedSeconds() int32 {
-	if x != nil {
-		return x.EstimatedSeconds
-	}
-	return 0
-}
-
-func (x *QuestionVersionPortalRowsItem) GetAggregateHash() string {
-	if x != nil {
-		return x.AggregateHash
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *QuestionVersionPortalRowsItem) GetProfileVersion() string {
-	if x != nil {
-		return x.ProfileVersion
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *QuestionVersionPortalRowsItem) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *QuestionVersionPortalRowsItem) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *QuestionVersionPortalRowsItem) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *QuestionVersionPortalRowsItem) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-type QuestionVersionPortalRowsReply struct {
-	state         protoimpl.MessageState           `protogen:"open.v1"`
-	Data          []*QuestionVersionPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionVersionPortalRowsReply) Reset() {
-	*x = QuestionVersionPortalRowsReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[282]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionVersionPortalRowsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionVersionPortalRowsReply) ProtoMessage() {}
-
-func (x *QuestionVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[282]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionVersionPortalRowsReply.ProtoReflect.Descriptor instead.
-func (*QuestionVersionPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{282}
-}
-
-func (x *QuestionVersionPortalRowsReply) GetData() []*QuestionVersionPortalRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type QuestionVersionPortalListReply struct {
-	state         protoimpl.MessageState           `protogen:"open.v1"`
-	Data          []*QuestionVersionPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Page          int32                            `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                            `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Count         int64                            `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	TotalPages    int32                            `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuestionVersionPortalListReply) Reset() {
-	*x = QuestionVersionPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[283]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuestionVersionPortalListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuestionVersionPortalListReply) ProtoMessage() {}
-
-func (x *QuestionVersionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[283]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuestionVersionPortalListReply.ProtoReflect.Descriptor instead.
-func (*QuestionVersionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{283}
-}
-
-func (x *QuestionVersionPortalListReply) GetData() []*QuestionVersionPortalRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *QuestionVersionPortalListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *QuestionVersionPortalListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *QuestionVersionPortalListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *QuestionVersionPortalListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
+// 查询字段相同 使用 RatingDecisionQueryRequest
+// 查询字段相同 使用 ListRatingDecisionRequest
 type RegradeBatchPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -19332,7 +16427,7 @@ type RegradeBatchPortalDetailReply struct {
 
 func (x *RegradeBatchPortalDetailReply) Reset() {
 	*x = RegradeBatchPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[284]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[264]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19344,7 +16439,7 @@ func (x *RegradeBatchPortalDetailReply) String() string {
 func (*RegradeBatchPortalDetailReply) ProtoMessage() {}
 
 func (x *RegradeBatchPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[284]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[264]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19357,7 +16452,7 @@ func (x *RegradeBatchPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeBatchPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*RegradeBatchPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{284}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{264}
 }
 
 func (x *RegradeBatchPortalDetailReply) GetId() string {
@@ -19390,7 +16485,7 @@ type RegradeBatchPortalMultiReply struct {
 
 func (x *RegradeBatchPortalMultiReply) Reset() {
 	*x = RegradeBatchPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[285]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[265]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19402,7 +16497,7 @@ func (x *RegradeBatchPortalMultiReply) String() string {
 func (*RegradeBatchPortalMultiReply) ProtoMessage() {}
 
 func (x *RegradeBatchPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[285]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[265]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19415,7 +16510,7 @@ func (x *RegradeBatchPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeBatchPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*RegradeBatchPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{285}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{265}
 }
 
 func (x *RegradeBatchPortalMultiReply) GetData() []*RegradeBatchPortalDetailReply {
@@ -19438,7 +16533,7 @@ type RegradeBatchPortalListReply struct {
 
 func (x *RegradeBatchPortalListReply) Reset() {
 	*x = RegradeBatchPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[286]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[266]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19450,7 +16545,7 @@ func (x *RegradeBatchPortalListReply) String() string {
 func (*RegradeBatchPortalListReply) ProtoMessage() {}
 
 func (x *RegradeBatchPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[286]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[266]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19463,7 +16558,7 @@ func (x *RegradeBatchPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeBatchPortalListReply.ProtoReflect.Descriptor instead.
 func (*RegradeBatchPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{286}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{266}
 }
 
 func (x *RegradeBatchPortalListReply) GetData() []*RegradeBatchPortalDetailReply {
@@ -19503,8 +16598,207 @@ func (x *RegradeBatchPortalListReply) GetTotalPages() int32 {
 
 // 查询字段相同 使用 RegradeTargetQueryRequest
 // 查询字段相同 使用 ListRegradeTargetRequest
+// 查询字段相同 使用 ReportArtifactQueryRequest
+// 查询字段相同 使用 ListReportArtifactRequest
+// 查询字段相同 使用 ReportDisclosureQueryRequest
+// 查询字段相同 使用 ListReportDisclosureRequest
+// 查询字段相同 使用 ReportEditionQueryRequest
+// 查询字段相同 使用 ListReportEditionRequest
+// 查询字段相同 使用 ReportInputQueryRequest
+// 查询字段相同 使用 ListReportInputRequest
+type ReportTemplatePublicationPortalDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportTemplatePublicationPortalDetailReply) Reset() {
+	*x = ReportTemplatePublicationPortalDetailReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[267]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportTemplatePublicationPortalDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportTemplatePublicationPortalDetailReply) ProtoMessage() {}
+
+func (x *ReportTemplatePublicationPortalDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[267]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportTemplatePublicationPortalDetailReply.ProtoReflect.Descriptor instead.
+func (*ReportTemplatePublicationPortalDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{267}
+}
+
+func (x *ReportTemplatePublicationPortalDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReportTemplatePublicationPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *ReportTemplatePublicationPortalDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ReportTemplatePublicationPortalMultiReply struct {
+	state         protoimpl.MessageState                        `protogen:"open.v1"`
+	Data          []*ReportTemplatePublicationPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportTemplatePublicationPortalMultiReply) Reset() {
+	*x = ReportTemplatePublicationPortalMultiReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[268]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportTemplatePublicationPortalMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportTemplatePublicationPortalMultiReply) ProtoMessage() {}
+
+func (x *ReportTemplatePublicationPortalMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[268]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportTemplatePublicationPortalMultiReply.ProtoReflect.Descriptor instead.
+func (*ReportTemplatePublicationPortalMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{268}
+}
+
+func (x *ReportTemplatePublicationPortalMultiReply) GetData() []*ReportTemplatePublicationPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReportTemplatePublicationPortalListReply struct {
+	state         protoimpl.MessageState                        `protogen:"open.v1"`
+	Data          []*ReportTemplatePublicationPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                                         `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                                         `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                                         `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                                         `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportTemplatePublicationPortalListReply) Reset() {
+	*x = ReportTemplatePublicationPortalListReply{}
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[269]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportTemplatePublicationPortalListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportTemplatePublicationPortalListReply) ProtoMessage() {}
+
+func (x *ReportTemplatePublicationPortalListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[269]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportTemplatePublicationPortalListReply.ProtoReflect.Descriptor instead.
+func (*ReportTemplatePublicationPortalListReply) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{269}
+}
+
+func (x *ReportTemplatePublicationPortalListReply) GetData() []*ReportTemplatePublicationPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ReportTemplatePublicationPortalListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ReportTemplatePublicationPortalListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ReportTemplatePublicationPortalListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReportTemplatePublicationPortalListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+// 查询字段相同 使用 ResultQueryRequest
+// 查询字段相同 使用 ListResultRequest
+// 查询字段相同 使用 ResultChangeQueryRequest
+// 查询字段相同 使用 ListResultChangeRequest
+// 查询字段相同 使用 ResultInputQueryRequest
+// 查询字段相同 使用 ListResultInputRequest
 // 查询字段相同 使用 ResultRevisionQueryRequest
 // 查询字段相同 使用 ListResultRevisionRequest
+// 查询字段相同 使用 ResultValueQueryRequest
+// 查询字段相同 使用 ListResultValueRequest
 // 查询字段相同 使用 ReviewTaskQueryRequest
 // 查询字段相同 使用 ListReviewTaskRequest
 // 查询字段相同 使用 RosterBatchQueryRequest
@@ -19523,7 +16817,7 @@ type RosterEntryPortalDetailReply struct {
 
 func (x *RosterEntryPortalDetailReply) Reset() {
 	*x = RosterEntryPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[287]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[270]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19535,7 +16829,7 @@ func (x *RosterEntryPortalDetailReply) String() string {
 func (*RosterEntryPortalDetailReply) ProtoMessage() {}
 
 func (x *RosterEntryPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[287]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[270]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19548,7 +16842,7 @@ func (x *RosterEntryPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterEntryPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*RosterEntryPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{287}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{270}
 }
 
 func (x *RosterEntryPortalDetailReply) GetId() string {
@@ -19581,7 +16875,7 @@ type RosterEntryPortalMultiReply struct {
 
 func (x *RosterEntryPortalMultiReply) Reset() {
 	*x = RosterEntryPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[288]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[271]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19593,7 +16887,7 @@ func (x *RosterEntryPortalMultiReply) String() string {
 func (*RosterEntryPortalMultiReply) ProtoMessage() {}
 
 func (x *RosterEntryPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[288]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[271]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19606,7 +16900,7 @@ func (x *RosterEntryPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterEntryPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*RosterEntryPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{288}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{271}
 }
 
 func (x *RosterEntryPortalMultiReply) GetData() []*RosterEntryPortalDetailReply {
@@ -19629,7 +16923,7 @@ type RosterEntryPortalListReply struct {
 
 func (x *RosterEntryPortalListReply) Reset() {
 	*x = RosterEntryPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[289]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[272]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19641,7 +16935,7 @@ func (x *RosterEntryPortalListReply) String() string {
 func (*RosterEntryPortalListReply) ProtoMessage() {}
 
 func (x *RosterEntryPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[289]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[272]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19654,7 +16948,7 @@ func (x *RosterEntryPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterEntryPortalListReply.ProtoReflect.Descriptor instead.
 func (*RosterEntryPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{289}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{272}
 }
 
 func (x *RosterEntryPortalListReply) GetData() []*RosterEntryPortalDetailReply {
@@ -19692,261 +16986,6 @@ func (x *RosterEntryPortalListReply) GetTotalPages() int32 {
 	return 0
 }
 
-type RubricPortalDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 草稿版本
-	DraftVersionId *string `protobuf:"bytes,2,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
-	// 发布版本
-	PublishedVersionId *string `protobuf:"bytes,3,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
-	// 题库
-	BankId string `protobuf:"bytes,5,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
-	// 来源服务
-	SourceService string `protobuf:"bytes,6,opt,name=source_service,json=sourceService,proto3" json:"source_service,omitempty"`
-	// 来源对象
-	SourceId string `protobuf:"bytes,7,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
-	// 权限修订
-	AccessRevision int64 `protobuf:"varint,8,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	// 在途申请
-	PendingId string `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
-	// 停止新引用
-	Retired bool `protobuf:"varint,10,opt,name=retired,proto3" json:"retired,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricPortalDetailReply) Reset() {
-	*x = RubricPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[290]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricPortalDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricPortalDetailReply) ProtoMessage() {}
-
-func (x *RubricPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[290]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricPortalDetailReply.ProtoReflect.Descriptor instead.
-func (*RubricPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{290}
-}
-
-func (x *RubricPortalDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *RubricPortalDetailReply) GetDraftVersionId() string {
-	if x != nil && x.DraftVersionId != nil {
-		return *x.DraftVersionId
-	}
-	return ""
-}
-
-func (x *RubricPortalDetailReply) GetPublishedVersionId() string {
-	if x != nil && x.PublishedVersionId != nil {
-		return *x.PublishedVersionId
-	}
-	return ""
-}
-
-func (x *RubricPortalDetailReply) GetBankId() string {
-	if x != nil {
-		return x.BankId
-	}
-	return ""
-}
-
-func (x *RubricPortalDetailReply) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *RubricPortalDetailReply) GetSourceId() string {
-	if x != nil {
-		return x.SourceId
-	}
-	return ""
-}
-
-func (x *RubricPortalDetailReply) GetAccessRevision() int64 {
-	if x != nil {
-		return x.AccessRevision
-	}
-	return 0
-}
-
-func (x *RubricPortalDetailReply) GetPendingId() string {
-	if x != nil {
-		return x.PendingId
-	}
-	return ""
-}
-
-func (x *RubricPortalDetailReply) GetRetired() bool {
-	if x != nil {
-		return x.Retired
-	}
-	return false
-}
-
-func (x *RubricPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *RubricPortalDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-type RubricPortalMultiReply struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*RubricPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricPortalMultiReply) Reset() {
-	*x = RubricPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[291]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricPortalMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricPortalMultiReply) ProtoMessage() {}
-
-func (x *RubricPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[291]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricPortalMultiReply.ProtoReflect.Descriptor instead.
-func (*RubricPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{291}
-}
-
-func (x *RubricPortalMultiReply) GetData() []*RubricPortalDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RubricPortalListReply struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*RubricPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Page          int32                      `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                      `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Count         int64                      `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	TotalPages    int32                      `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricPortalListReply) Reset() {
-	*x = RubricPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[292]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricPortalListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricPortalListReply) ProtoMessage() {}
-
-func (x *RubricPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[292]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricPortalListReply.ProtoReflect.Descriptor instead.
-func (*RubricPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{292}
-}
-
-func (x *RubricPortalListReply) GetData() []*RubricPortalDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *RubricPortalListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *RubricPortalListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *RubricPortalListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *RubricPortalListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
 type RubricPublicationPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -19961,7 +17000,7 @@ type RubricPublicationPortalDetailReply struct {
 
 func (x *RubricPublicationPortalDetailReply) Reset() {
 	*x = RubricPublicationPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[293]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[273]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19973,7 +17012,7 @@ func (x *RubricPublicationPortalDetailReply) String() string {
 func (*RubricPublicationPortalDetailReply) ProtoMessage() {}
 
 func (x *RubricPublicationPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[293]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[273]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19986,7 +17025,7 @@ func (x *RubricPublicationPortalDetailReply) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use RubricPublicationPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*RubricPublicationPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{293}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{273}
 }
 
 func (x *RubricPublicationPortalDetailReply) GetId() string {
@@ -20019,7 +17058,7 @@ type RubricPublicationPortalMultiReply struct {
 
 func (x *RubricPublicationPortalMultiReply) Reset() {
 	*x = RubricPublicationPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[294]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[274]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20031,7 +17070,7 @@ func (x *RubricPublicationPortalMultiReply) String() string {
 func (*RubricPublicationPortalMultiReply) ProtoMessage() {}
 
 func (x *RubricPublicationPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[294]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[274]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20044,7 +17083,7 @@ func (x *RubricPublicationPortalMultiReply) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RubricPublicationPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*RubricPublicationPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{294}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{274}
 }
 
 func (x *RubricPublicationPortalMultiReply) GetData() []*RubricPublicationPortalDetailReply {
@@ -20067,7 +17106,7 @@ type RubricPublicationPortalListReply struct {
 
 func (x *RubricPublicationPortalListReply) Reset() {
 	*x = RubricPublicationPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[295]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[275]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20079,7 +17118,7 @@ func (x *RubricPublicationPortalListReply) String() string {
 func (*RubricPublicationPortalListReply) ProtoMessage() {}
 
 func (x *RubricPublicationPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[295]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[275]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20092,7 +17131,7 @@ func (x *RubricPublicationPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RubricPublicationPortalListReply.ProtoReflect.Descriptor instead.
 func (*RubricPublicationPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{295}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{275}
 }
 
 func (x *RubricPublicationPortalListReply) GetData() []*RubricPublicationPortalDetailReply {
@@ -20130,485 +17169,6 @@ func (x *RubricPublicationPortalListReply) GetTotalPages() int32 {
 	return 0
 }
 
-type RubricVersionPortalDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 量规
-	RubricId string `protobuf:"bytes,2,opt,name=rubric_id,json=rubricId,proto3" json:"rubric_id,omitempty"`
-	// 满分单位
-	MaxUnits int64 `protobuf:"varint,3,opt,name=max_units,json=maxUnits,proto3" json:"max_units,omitempty"`
-	// 评分维度与等级
-	CriteriaSpec string `protobuf:"bytes,4,opt,name=criteria_spec,json=criteriaSpec,proto3" json:"criteria_spec,omitempty"`
-	// 取整规则
-	Rounding string `protobuf:"bytes,5,opt,name=rounding,proto3" json:"rounding,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,6,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,7,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricVersionPortalDetailReply) Reset() {
-	*x = RubricVersionPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[296]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricVersionPortalDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricVersionPortalDetailReply) ProtoMessage() {}
-
-func (x *RubricVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[296]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricVersionPortalDetailReply.ProtoReflect.Descriptor instead.
-func (*RubricVersionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{296}
-}
-
-func (x *RubricVersionPortalDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalDetailReply) GetRubricId() string {
-	if x != nil {
-		return x.RubricId
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalDetailReply) GetMaxUnits() int64 {
-	if x != nil {
-		return x.MaxUnits
-	}
-	return 0
-}
-
-func (x *RubricVersionPortalDetailReply) GetCriteriaSpec() string {
-	if x != nil {
-		return x.CriteriaSpec
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalDetailReply) GetRounding() string {
-	if x != nil {
-		return x.Rounding
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalDetailReply) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalDetailReply) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *RubricVersionPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *RubricVersionPortalDetailReply) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *RubricVersionPortalDetailReply) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalDetailReply) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *RubricVersionPortalDetailReply) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalDetailReply) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalDetailReply) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-type RubricVersionPortalMultiReply struct {
-	state         protoimpl.MessageState            `protogen:"open.v1"`
-	Data          []*RubricVersionPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricVersionPortalMultiReply) Reset() {
-	*x = RubricVersionPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[297]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricVersionPortalMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricVersionPortalMultiReply) ProtoMessage() {}
-
-func (x *RubricVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[297]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricVersionPortalMultiReply.ProtoReflect.Descriptor instead.
-func (*RubricVersionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{297}
-}
-
-func (x *RubricVersionPortalMultiReply) GetData() []*RubricVersionPortalDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RubricVersionPortalRowsItem struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 量规
-	RubricId string `protobuf:"bytes,2,opt,name=rubric_id,json=rubricId,proto3" json:"rubric_id,omitempty"`
-	// 满分单位
-	MaxUnits int64 `protobuf:"varint,3,opt,name=max_units,json=maxUnits,proto3" json:"max_units,omitempty"`
-	// 取整规则
-	Rounding string `protobuf:"bytes,5,opt,name=rounding,proto3" json:"rounding,omitempty"`
-	// 基准版本
-	BaseVersionId string `protobuf:"bytes,6,opt,name=base_version_id,json=baseVersionId,proto3" json:"base_version_id,omitempty"`
-	// 结构版本
-	SchemaVersion int32 `protobuf:"varint,7,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	// 创建时间
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// 更新时间
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// 标题
-	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
-	// 资源内单调递增修订号
-	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 版本生命周期
-	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash string `protobuf:"bytes,241,opt,name=content_hash,json=contentHash,proto3" json:"content_hash,omitempty"`
-	// 发布时间
-	PublishedTime *timestamppb.Timestamp `protobuf:"bytes,242,opt,name=published_time,json=publishedTime,proto3" json:"published_time,omitempty"` // 边
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricVersionPortalRowsItem) Reset() {
-	*x = RubricVersionPortalRowsItem{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[298]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricVersionPortalRowsItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricVersionPortalRowsItem) ProtoMessage() {}
-
-func (x *RubricVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[298]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricVersionPortalRowsItem.ProtoReflect.Descriptor instead.
-func (*RubricVersionPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{298}
-}
-
-func (x *RubricVersionPortalRowsItem) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalRowsItem) GetRubricId() string {
-	if x != nil {
-		return x.RubricId
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalRowsItem) GetMaxUnits() int64 {
-	if x != nil {
-		return x.MaxUnits
-	}
-	return 0
-}
-
-func (x *RubricVersionPortalRowsItem) GetRounding() string {
-	if x != nil {
-		return x.Rounding
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalRowsItem) GetBaseVersionId() string {
-	if x != nil {
-		return x.BaseVersionId
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalRowsItem) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *RubricVersionPortalRowsItem) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *RubricVersionPortalRowsItem) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return nil
-}
-
-func (x *RubricVersionPortalRowsItem) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalRowsItem) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *RubricVersionPortalRowsItem) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalRowsItem) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *RubricVersionPortalRowsItem) GetPublishedTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.PublishedTime
-	}
-	return nil
-}
-
-type RubricVersionPortalRowsReply struct {
-	state         protoimpl.MessageState         `protogen:"open.v1"`
-	Data          []*RubricVersionPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricVersionPortalRowsReply) Reset() {
-	*x = RubricVersionPortalRowsReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[299]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricVersionPortalRowsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricVersionPortalRowsReply) ProtoMessage() {}
-
-func (x *RubricVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[299]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricVersionPortalRowsReply.ProtoReflect.Descriptor instead.
-func (*RubricVersionPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{299}
-}
-
-func (x *RubricVersionPortalRowsReply) GetData() []*RubricVersionPortalRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RubricVersionPortalListReply struct {
-	state         protoimpl.MessageState         `protogen:"open.v1"`
-	Data          []*RubricVersionPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Page          int32                          `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                          `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Count         int64                          `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	TotalPages    int32                          `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricVersionPortalListReply) Reset() {
-	*x = RubricVersionPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[300]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricVersionPortalListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricVersionPortalListReply) ProtoMessage() {}
-
-func (x *RubricVersionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[300]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricVersionPortalListReply.ProtoReflect.Descriptor instead.
-func (*RubricVersionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{300}
-}
-
-func (x *RubricVersionPortalListReply) GetData() []*RubricVersionPortalRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *RubricVersionPortalListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *RubricVersionPortalListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *RubricVersionPortalListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *RubricVersionPortalListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
 type SourceBindingPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -20625,7 +17185,7 @@ type SourceBindingPortalDetailReply struct {
 
 func (x *SourceBindingPortalDetailReply) Reset() {
 	*x = SourceBindingPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[301]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[276]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20637,7 +17197,7 @@ func (x *SourceBindingPortalDetailReply) String() string {
 func (*SourceBindingPortalDetailReply) ProtoMessage() {}
 
 func (x *SourceBindingPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[301]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[276]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20650,7 +17210,7 @@ func (x *SourceBindingPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceBindingPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*SourceBindingPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{301}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{276}
 }
 
 func (x *SourceBindingPortalDetailReply) GetId() string {
@@ -20690,7 +17250,7 @@ type SourceBindingPortalMultiReply struct {
 
 func (x *SourceBindingPortalMultiReply) Reset() {
 	*x = SourceBindingPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[302]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[277]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20702,7 +17262,7 @@ func (x *SourceBindingPortalMultiReply) String() string {
 func (*SourceBindingPortalMultiReply) ProtoMessage() {}
 
 func (x *SourceBindingPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[302]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[277]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20715,7 +17275,7 @@ func (x *SourceBindingPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceBindingPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*SourceBindingPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{302}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{277}
 }
 
 func (x *SourceBindingPortalMultiReply) GetData() []*SourceBindingPortalDetailReply {
@@ -20738,7 +17298,7 @@ type SourceBindingPortalListReply struct {
 
 func (x *SourceBindingPortalListReply) Reset() {
 	*x = SourceBindingPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[303]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[278]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20750,7 +17310,7 @@ func (x *SourceBindingPortalListReply) String() string {
 func (*SourceBindingPortalListReply) ProtoMessage() {}
 
 func (x *SourceBindingPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[303]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[278]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20763,7 +17323,7 @@ func (x *SourceBindingPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceBindingPortalListReply.ProtoReflect.Descriptor instead.
 func (*SourceBindingPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{303}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{278}
 }
 
 func (x *SourceBindingPortalListReply) GetData() []*SourceBindingPortalDetailReply {
@@ -20801,8 +17361,6 @@ func (x *SourceBindingPortalListReply) GetTotalPages() int32 {
 	return 0
 }
 
-// 查询字段相同 使用 SubmissionQueryRequest
-// 查询字段相同 使用 ListSubmissionRequest
 type VersionHoldPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -20817,7 +17375,7 @@ type VersionHoldPortalDetailReply struct {
 
 func (x *VersionHoldPortalDetailReply) Reset() {
 	*x = VersionHoldPortalDetailReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[304]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[279]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20829,7 +17387,7 @@ func (x *VersionHoldPortalDetailReply) String() string {
 func (*VersionHoldPortalDetailReply) ProtoMessage() {}
 
 func (x *VersionHoldPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[304]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[279]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20842,7 +17400,7 @@ func (x *VersionHoldPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionHoldPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*VersionHoldPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{304}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{279}
 }
 
 func (x *VersionHoldPortalDetailReply) GetId() string {
@@ -20875,7 +17433,7 @@ type VersionHoldPortalMultiReply struct {
 
 func (x *VersionHoldPortalMultiReply) Reset() {
 	*x = VersionHoldPortalMultiReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[305]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[280]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20887,7 +17445,7 @@ func (x *VersionHoldPortalMultiReply) String() string {
 func (*VersionHoldPortalMultiReply) ProtoMessage() {}
 
 func (x *VersionHoldPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[305]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[280]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20900,7 +17458,7 @@ func (x *VersionHoldPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionHoldPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*VersionHoldPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{305}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{280}
 }
 
 func (x *VersionHoldPortalMultiReply) GetData() []*VersionHoldPortalDetailReply {
@@ -20923,7 +17481,7 @@ type VersionHoldPortalListReply struct {
 
 func (x *VersionHoldPortalListReply) Reset() {
 	*x = VersionHoldPortalListReply{}
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[306]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[281]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20935,7 +17493,7 @@ func (x *VersionHoldPortalListReply) String() string {
 func (*VersionHoldPortalListReply) ProtoMessage() {}
 
 func (x *VersionHoldPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[306]
+	mi := &file_shared_assessment_v1_message_domain_auto_proto_msgTypes[281]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20948,7 +17506,7 @@ func (x *VersionHoldPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionHoldPortalListReply.ProtoReflect.Descriptor instead.
 func (*VersionHoldPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{306}
+	return file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP(), []int{281}
 }
 
 func (x *VersionHoldPortalListReply) GetData() []*VersionHoldPortalDetailReply {
@@ -21009,25 +17567,6 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x14OneAIGradeRunRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x16MultiAIGradeRunRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9f\x01\n" +
-	"\x11AnswerDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"O\n" +
-	"\x10AnswerMultiReply\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.shared.assessment.v1.AnswerDetailReplyR\x04data\"\xb6\x01\n" +
-	"\x0fAnswerListReply\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.shared.assessment.v1.AnswerDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"+\n" +
-	"\x10OneAnswerRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
-	"\x12MultiAnswerRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9c\x02\n" +
 	"\x11AppealDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -21097,25 +17636,6 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x14OneAssignmentRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x16MultiAssignmentRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa9\x01\n" +
-	"\x1bAssignmentChangeDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"c\n" +
-	"\x1aAssignmentChangeMultiReply\x12E\n" +
-	"\x04data\x18\x01 \x03(\v21.shared.assessment.v1.AssignmentChangeDetailReplyR\x04data\"\xca\x01\n" +
-	"\x19AssignmentChangeListReply\x12E\n" +
-	"\x04data\x18\x01 \x03(\v21.shared.assessment.v1.AssignmentChangeDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"5\n" +
-	"\x1aOneAssignmentChangeRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
-	"\x1cMultiAssignmentChangeRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb8\x02\n" +
 	" AssignmentPublicationDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -21139,6 +17659,25 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x1fOneAssignmentPublicationRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"?\n" +
 	"!MultiAssignmentPublicationRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xab\x01\n" +
+	"\x1dAssignmentRevisionDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"g\n" +
+	"\x1cAssignmentRevisionMultiReply\x12G\n" +
+	"\x04data\x18\x01 \x03(\v23.shared.assessment.v1.AssignmentRevisionDetailReplyR\x04data\"\xce\x01\n" +
+	"\x1bAssignmentRevisionListReply\x12G\n" +
+	"\x04data\x18\x01 \x03(\v23.shared.assessment.v1.AssignmentRevisionDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"7\n" +
+	"\x1cOneAssignmentRevisionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
+	"\x1eMultiAssignmentRevisionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9d\x02\n" +
 	"\x12AttemptDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -21268,25 +17807,252 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x18OneCommandReceiptRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1aMultiCommandReceiptRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xae\x01\n" +
-	" EffectiveResultChangeDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa3\t\n" +
+	"\x15DefinitionDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
+	"\x10draft_version_id\x18\x02 \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
+	"\x14published_version_id\x18\x03 \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12\x17\n" +
+	"\abank_id\x18\x05 \x01(\tR\x06bankId\x12%\n" +
+	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
+	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
+	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
+	"\n" +
+	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
+	"\aretired\x18\n" +
+	" \x01(\bR\aretired\x12%\n" +
+	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12#\n" +
+	"\rresource_kind\x18\f \x01(\tR\fresourceKind\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"m\n" +
-	"\x1fEffectiveResultChangeMultiReply\x12J\n" +
-	"\x04data\x18\x01 \x03(\v26.shared.assessment.v1.EffectiveResultChangeDetailReplyR\x04data\"\xd4\x01\n" +
-	"\x1eEffectiveResultChangeListReply\x12J\n" +
-	"\x04data\x18\x01 \x03(\v26.shared.assessment.v1.EffectiveResultChangeDetailReplyR\x04data\x12\x12\n" +
+	"updateTime\x12\x17\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12.\n" +
+	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
+	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12/\n" +
+	"\x10visibility_scope\x18\xe7\x01 \x01(\tH\x04R\x0fvisibilityScope\x88\x01\x01\x12(\n" +
+	"\x0fvisible_tenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12'\n" +
+	"\fmember_scope\x18\xfb\x01 \x01(\tH\x05R\vmemberScope\x88\x01\x01\x12&\n" +
+	"\x0eidentity_codes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12\\\n" +
+	"\rdraft_version\x18\x14 \x01(\v22.shared.assessment.v1.DefinitionVersionDetailReplyH\x06R\fdraftVersion\x88\x01\x01\x12d\n" +
+	"\x11published_version\x18\x15 \x01(\v22.shared.assessment.v1.DefinitionVersionDetailReplyH\aR\x10publishedVersion\x88\x01\x01B\x13\n" +
+	"\x11_draft_version_idB\x17\n" +
+	"\x15_published_version_idB\x13\n" +
+	"\x11_creator_by_staffB\x13\n" +
+	"\x11_updater_by_staffB\x13\n" +
+	"\x11_visibility_scopeB\x0f\n" +
+	"\r_member_scopeB\x10\n" +
+	"\x0e_draft_versionB\x14\n" +
+	"\x12_published_version\"W\n" +
+	"\x14DefinitionMultiReply\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.shared.assessment.v1.DefinitionDetailReplyR\x04data\"\x9a\t\n" +
+	"\x12DefinitionRowsItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
+	"\x10draft_version_id\x18\x02 \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
+	"\x14published_version_id\x18\x03 \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12\x17\n" +
+	"\abank_id\x18\x05 \x01(\tR\x06bankId\x12%\n" +
+	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
+	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
+	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
+	"\n" +
+	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
+	"\aretired\x18\n" +
+	" \x01(\bR\aretired\x12%\n" +
+	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12#\n" +
+	"\rresource_kind\x18\f \x01(\tR\fresourceKind\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\x12\x17\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12.\n" +
+	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
+	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12/\n" +
+	"\x10visibility_scope\x18\xe7\x01 \x01(\tH\x04R\x0fvisibilityScope\x88\x01\x01\x12(\n" +
+	"\x0fvisible_tenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12'\n" +
+	"\fmember_scope\x18\xfb\x01 \x01(\tH\x05R\vmemberScope\x88\x01\x01\x12&\n" +
+	"\x0eidentity_codes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12Y\n" +
+	"\rdraft_version\x18\x14 \x01(\v2/.shared.assessment.v1.DefinitionVersionRowsItemH\x06R\fdraftVersion\x88\x01\x01\x12a\n" +
+	"\x11published_version\x18\x15 \x01(\v2/.shared.assessment.v1.DefinitionVersionRowsItemH\aR\x10publishedVersion\x88\x01\x01B\x13\n" +
+	"\x11_draft_version_idB\x17\n" +
+	"\x15_published_version_idB\x13\n" +
+	"\x11_creator_by_staffB\x13\n" +
+	"\x11_updater_by_staffB\x13\n" +
+	"\x11_visibility_scopeB\x0f\n" +
+	"\r_member_scopeB\x10\n" +
+	"\x0e_draft_versionB\x14\n" +
+	"\x12_published_version\"S\n" +
+	"\x13DefinitionRowsReply\x12<\n" +
+	"\x04data\x18\x01 \x03(\v2(.shared.assessment.v1.DefinitionRowsItemR\x04data\"\xbb\x01\n" +
+	"\x13DefinitionListReply\x12<\n" +
+	"\x04data\x18\x01 \x03(\v2(.shared.assessment.v1.DefinitionRowsItemR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\":\n" +
-	"\x1fOneEffectiveResultChangeRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"?\n" +
-	"!MultiEffectiveResultChangeRequest\x12\x1a\n" +
+	"totalPages\"/\n" +
+	"\x14OneDefinitionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x16MultiDefinitionRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf8\x02\n" +
+	"\x14DefinitionDraftInput\x12-\n" +
+	"\x0eaggregate_hash\x18\t \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\raggregateHash\x12&\n" +
+	"\x0fbase_version_id\x18\n" +
+	" \x01(\tR\rbaseVersionId\x12\x1a\n" +
+	"\x04body\x18\r \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04body\x125\n" +
+	"\x17derived_from_version_id\x18\x06 \x01(\tR\x14derivedFromVersionId\x12&\n" +
+	"\n" +
+	"difficulty\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\n" +
+	"difficulty\x12\x1a\n" +
+	"\x04kind\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04kind\x12'\n" +
+	"\vrights_spec\x18\b \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\n" +
+	"rightsSpec\x12%\n" +
+	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12\"\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\x88\x06\n" +
+	"\x14AddDefinitionRequest\x12\x1f\n" +
+	"\abank_id\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06bankId\x12%\n" +
+	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
+	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
+	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
+	"\n" +
+	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
+	"\aretired\x18\n" +
+	" \x01(\bR\aretired\x12%\n" +
+	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12+\n" +
+	"\rresource_kind\x18\f \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fresourceKind\x12\x17\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12U\n" +
+	"\x10visibility_scope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x00R\x0fvisibilityScope\x88\x01\x01\x12O\n" +
+	"\x0fvisible_tenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12P\n" +
+	"\fmember_scope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x01R\vmemberScope\x88\x01\x01\x12R\n" +
+	"\x0eidentity_codes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12H\n" +
+	"\x05draft\x18\x14 \x01(\v2*.shared.assessment.v1.DefinitionDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draftB\x13\n" +
+	"\x11_visibility_scopeB\x0f\n" +
+	"\r_member_scope\"\xc6\x01\n" +
+	"\x19AddDefinitionDraftRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x128\n" +
+	"\x11source_version_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01H\x00R\x0fsourceVersionId\x88\x01\x01\x12@\n" +
+	"\x05draft\x18\x14 \x01(\v2*.shared.assessment.v1.DefinitionDraftInputR\x05draftB\x14\n" +
+	"\x12_source_version_id\"\xbd\x01\n" +
+	"\x1aEditDefinitionDraftRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
+	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\x12H\n" +
+	"\x05draft\x18\x14 \x01(\v2*.shared.assessment.v1.DefinitionDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"v\n" +
+	"\x1dPublishDefinitionDraftRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
+	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"r\n" +
+	"\x19DelDefinitionDraftRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
+	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x87\x01\n" +
+	" ActivateDefinitionVersionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12J\n" +
+	"\x1dexpected_published_version_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionId\"\xef\x06\n" +
+	"\x1cDefinitionVersionDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\rdefinition_id\x18\x02 \x01(\tR\fdefinitionId\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x1e\n" +
+	"\n" +
+	"difficulty\x18\x05 \x01(\tR\n" +
+	"difficulty\x125\n" +
+	"\x17derived_from_version_id\x18\x06 \x01(\tR\x14derivedFromVersionId\x12\x1f\n" +
+	"\vrights_spec\x18\b \x01(\tR\n" +
+	"rightsSpec\x12%\n" +
+	"\x0eaggregate_hash\x18\t \x01(\tR\raggregateHash\x12&\n" +
+	"\x0fbase_version_id\x18\n" +
+	" \x01(\tR\rbaseVersionId\x12%\n" +
+	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12\x12\n" +
+	"\x04body\x18\r \x01(\tR\x04body\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\x12\x15\n" +
+	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12.\n" +
+	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
+	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
+	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
+	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
+	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
+	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\x122\n" +
+	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x02R\x10publishedByStaff\x88\x01\x01B\x13\n" +
+	"\x11_creator_by_staffB\x13\n" +
+	"\x11_updater_by_staffB\x15\n" +
+	"\x13_published_by_staff\"e\n" +
+	"\x1bDefinitionVersionMultiReply\x12F\n" +
+	"\x04data\x18\x01 \x03(\v22.shared.assessment.v1.DefinitionVersionDetailReplyR\x04data\"\xb7\x06\n" +
+	"\x19DefinitionVersionRowsItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\rdefinition_id\x18\x02 \x01(\tR\fdefinitionId\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x1e\n" +
+	"\n" +
+	"difficulty\x18\x05 \x01(\tR\n" +
+	"difficulty\x125\n" +
+	"\x17derived_from_version_id\x18\x06 \x01(\tR\x14derivedFromVersionId\x12%\n" +
+	"\x0eaggregate_hash\x18\t \x01(\tR\raggregateHash\x12&\n" +
+	"\x0fbase_version_id\x18\n" +
+	" \x01(\tR\rbaseVersionId\x12%\n" +
+	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\x12\x15\n" +
+	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12.\n" +
+	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
+	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
+	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
+	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
+	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
+	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\x122\n" +
+	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x02R\x10publishedByStaff\x88\x01\x01B\x13\n" +
+	"\x11_creator_by_staffB\x13\n" +
+	"\x11_updater_by_staffB\x15\n" +
+	"\x13_published_by_staff\"a\n" +
+	"\x1aDefinitionVersionRowsReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.shared.assessment.v1.DefinitionVersionRowsItemR\x04data\"\xc9\x01\n" +
+	"\x1aDefinitionVersionListReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.shared.assessment.v1.DefinitionVersionRowsItemR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"6\n" +
+	"\x1bOneDefinitionVersionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
+	"\x1dMultiDefinitionVersionRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa9\x01\n" +
+	"\x1bEvaluationTargetDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"c\n" +
+	"\x1aEvaluationTargetMultiReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.shared.assessment.v1.EvaluationTargetDetailReplyR\x04data\"\xca\x01\n" +
+	"\x19EvaluationTargetListReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.shared.assessment.v1.EvaluationTargetDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"5\n" +
+	"\x1aOneEvaluationTargetRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
+	"\x1cMultiEvaluationTargetRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa7\x01\n" +
+	"\x19EvaluationTaskDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"_\n" +
+	"\x18EvaluationTaskMultiReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.shared.assessment.v1.EvaluationTaskDetailReplyR\x04data\"\xc6\x01\n" +
+	"\x17EvaluationTaskListReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.shared.assessment.v1.EvaluationTaskDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"3\n" +
+	"\x18OneEvaluationTaskRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
+	"\x1aMultiEvaluationTaskRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa5\x01\n" +
 	"\x17GradingRoundDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -21306,25 +18072,6 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x16OneGradingRoundRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
 	"\x18MultiGradingRoundRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa5\x01\n" +
-	"\x17ItemDecisionDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"[\n" +
-	"\x16ItemDecisionMultiReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.ItemDecisionDetailReplyR\x04data\"\xc2\x01\n" +
-	"\x15ItemDecisionListReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.ItemDecisionDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"1\n" +
-	"\x16OneItemDecisionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
-	"\x18MultiItemDecisionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa2\x02\n" +
 	"\x17MistakeEntryDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -21385,140 +18132,7 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x10OneOutboxRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
 	"\x12MultiOutboxRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xef\b\n" +
-	"\x10PaperDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
-	"\x10draft_version_id\x18\x02 \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x03 \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12\x17\n" +
-	"\abank_id\x18\x05 \x01(\tR\x06bankId\x12%\n" +
-	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
-	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
-	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
-	"\n" +
-	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
-	"\aretired\x18\n" +
-	" \x01(\bR\aretired\x12%\n" +
-	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12/\n" +
-	"\x10visibility_scope\x18\xe7\x01 \x01(\tH\x04R\x0fvisibilityScope\x88\x01\x01\x12(\n" +
-	"\x0fvisible_tenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12'\n" +
-	"\fmember_scope\x18\xfb\x01 \x01(\tH\x05R\vmemberScope\x88\x01\x01\x12&\n" +
-	"\x0eidentity_codes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12W\n" +
-	"\rdraft_version\x18\x14 \x01(\v2-.shared.assessment.v1.PaperVersionDetailReplyH\x06R\fdraftVersion\x88\x01\x01\x12_\n" +
-	"\x11published_version\x18\x15 \x01(\v2-.shared.assessment.v1.PaperVersionDetailReplyH\aR\x10publishedVersion\x88\x01\x01B\x13\n" +
-	"\x11_draft_version_idB\x17\n" +
-	"\x15_published_version_idB\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x13\n" +
-	"\x11_visibility_scopeB\x0f\n" +
-	"\r_member_scopeB\x10\n" +
-	"\x0e_draft_versionB\x14\n" +
-	"\x12_published_version\"M\n" +
-	"\x0fPaperMultiReply\x12:\n" +
-	"\x04data\x18\x01 \x03(\v2&.shared.assessment.v1.PaperDetailReplyR\x04data\"\xe6\b\n" +
-	"\rPaperRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
-	"\x10draft_version_id\x18\x02 \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x03 \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12\x17\n" +
-	"\abank_id\x18\x05 \x01(\tR\x06bankId\x12%\n" +
-	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
-	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
-	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
-	"\n" +
-	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
-	"\aretired\x18\n" +
-	" \x01(\bR\aretired\x12%\n" +
-	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12/\n" +
-	"\x10visibility_scope\x18\xe7\x01 \x01(\tH\x04R\x0fvisibilityScope\x88\x01\x01\x12(\n" +
-	"\x0fvisible_tenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12'\n" +
-	"\fmember_scope\x18\xfb\x01 \x01(\tH\x05R\vmemberScope\x88\x01\x01\x12&\n" +
-	"\x0eidentity_codes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12T\n" +
-	"\rdraft_version\x18\x14 \x01(\v2*.shared.assessment.v1.PaperVersionRowsItemH\x06R\fdraftVersion\x88\x01\x01\x12\\\n" +
-	"\x11published_version\x18\x15 \x01(\v2*.shared.assessment.v1.PaperVersionRowsItemH\aR\x10publishedVersion\x88\x01\x01B\x13\n" +
-	"\x11_draft_version_idB\x17\n" +
-	"\x15_published_version_idB\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x13\n" +
-	"\x11_visibility_scopeB\x0f\n" +
-	"\r_member_scopeB\x10\n" +
-	"\x0e_draft_versionB\x14\n" +
-	"\x12_published_version\"I\n" +
-	"\x0ePaperRowsReply\x127\n" +
-	"\x04data\x18\x01 \x03(\v2#.shared.assessment.v1.PaperRowsItemR\x04data\"\xb1\x01\n" +
-	"\x0ePaperListReply\x127\n" +
-	"\x04data\x18\x01 \x03(\v2#.shared.assessment.v1.PaperRowsItemR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"*\n" +
-	"\x0fOnePaperRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
-	"\x11MultiPaperRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xdc\x03\n" +
-	"\x0fPaperDraftInput\x12-\n" +
-	"\x0eaggregate_hash\x18\b \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\raggregateHash\x12+\n" +
-	"\rassembly_spec\x18\a \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fassemblySpec\x12&\n" +
-	"\x0fbase_version_id\x18\n" +
-	" \x01(\tR\rbaseVersionId\x12-\n" +
-	"\x0edefault_grader\x18\t \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\rdefaultGrader\x12*\n" +
-	"\finstructions\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\finstructions\x12\x1a\n" +
-	"\x04mode\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04mode\x12/\n" +
-	"\x0fprofile_version\x18\f \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eprofileVersion\x12%\n" +
-	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12)\n" +
-	"\fscoring_spec\x18\x06 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\vscoringSpec\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12'\n" +
-	"\vtotal_units\x18\x04 \x01(\x03B\x06\xbaH\x03\xc8\x01\x01R\n" +
-	"totalUnits\"\xd1\x05\n" +
-	"\x0fAddPaperRequest\x12\x1f\n" +
-	"\abank_id\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06bankId\x12%\n" +
-	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
-	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
-	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
-	"\n" +
-	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
-	"\aretired\x18\n" +
-	" \x01(\bR\aretired\x12%\n" +
-	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12U\n" +
-	"\x10visibility_scope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x00R\x0fvisibilityScope\x88\x01\x01\x12O\n" +
-	"\x0fvisible_tenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12P\n" +
-	"\fmember_scope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x01R\vmemberScope\x88\x01\x01\x12R\n" +
-	"\x0eidentity_codes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12C\n" +
-	"\x05draft\x18\x14 \x01(\v2%.shared.assessment.v1.PaperDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draftB\x13\n" +
-	"\x11_visibility_scopeB\x0f\n" +
-	"\r_member_scope\"\xbc\x01\n" +
-	"\x14AddPaperDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x128\n" +
-	"\x11source_version_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01H\x00R\x0fsourceVersionId\x88\x01\x01\x12;\n" +
-	"\x05draft\x18\x14 \x01(\v2%.shared.assessment.v1.PaperDraftInputR\x05draftB\x14\n" +
-	"\x12_source_version_id\"\xb3\x01\n" +
-	"\x15EditPaperDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
-	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\x12C\n" +
-	"\x05draft\x18\x14 \x01(\v2%.shared.assessment.v1.PaperDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"q\n" +
-	"\x18PublishPaperDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
-	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"m\n" +
-	"\x14DelPaperDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
-	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x82\x01\n" +
-	"\x1bActivatePaperVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12J\n" +
-	"\x1dexpected_published_version_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionId\"\xa2\x01\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa2\x01\n" +
 	"\x14PaperItemDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -21560,250 +18174,6 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x1aOnePaperPublicationRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
 	"\x1cMultiPaperPublicationRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa5\x01\n" +
-	"\x17PaperSectionDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"[\n" +
-	"\x16PaperSectionMultiReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.PaperSectionDetailReplyR\x04data\"\xc2\x01\n" +
-	"\x15PaperSectionListReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.PaperSectionDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"1\n" +
-	"\x16OnePaperSectionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
-	"\x18MultiPaperSectionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb1\a\n" +
-	"\x17PaperVersionDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
-	"\bpaper_id\x18\x02 \x01(\tR\apaperId\x12\x12\n" +
-	"\x04mode\x18\x03 \x01(\tR\x04mode\x12\x1f\n" +
-	"\vtotal_units\x18\x04 \x01(\x03R\n" +
-	"totalUnits\x12\"\n" +
-	"\finstructions\x18\x05 \x01(\tR\finstructions\x12!\n" +
-	"\fscoring_spec\x18\x06 \x01(\tR\vscoringSpec\x12#\n" +
-	"\rassembly_spec\x18\a \x01(\tR\fassemblySpec\x12%\n" +
-	"\x0eaggregate_hash\x18\b \x01(\tR\raggregateHash\x12%\n" +
-	"\x0edefault_grader\x18\t \x01(\tR\rdefaultGrader\x12&\n" +
-	"\x0fbase_version_id\x18\n" +
-	" \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12'\n" +
-	"\x0fprofile_version\x18\f \x01(\tR\x0eprofileVersion\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\x122\n" +
-	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x02R\x10publishedByStaff\x88\x01\x01B\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x15\n" +
-	"\x13_published_by_staff\"[\n" +
-	"\x16PaperVersionMultiReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.PaperVersionDetailReplyR\x04data\"\x9b\x06\n" +
-	"\x14PaperVersionRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
-	"\bpaper_id\x18\x02 \x01(\tR\apaperId\x12\x12\n" +
-	"\x04mode\x18\x03 \x01(\tR\x04mode\x12\x1f\n" +
-	"\vtotal_units\x18\x04 \x01(\x03R\n" +
-	"totalUnits\x12%\n" +
-	"\x0eaggregate_hash\x18\b \x01(\tR\raggregateHash\x12&\n" +
-	"\x0fbase_version_id\x18\n" +
-	" \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12'\n" +
-	"\x0fprofile_version\x18\f \x01(\tR\x0eprofileVersion\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\x122\n" +
-	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x02R\x10publishedByStaff\x88\x01\x01B\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x15\n" +
-	"\x13_published_by_staff\"W\n" +
-	"\x15PaperVersionRowsReply\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2*.shared.assessment.v1.PaperVersionRowsItemR\x04data\"\xbf\x01\n" +
-	"\x15PaperVersionListReply\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2*.shared.assessment.v1.PaperVersionRowsItemR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"1\n" +
-	"\x16OnePaperVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
-	"\x18MultiPaperVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf8\b\n" +
-	"\x13QuestionDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
-	"\x10draft_version_id\x18\x02 \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x03 \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12\x17\n" +
-	"\abank_id\x18\x05 \x01(\tR\x06bankId\x12%\n" +
-	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
-	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
-	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
-	"\n" +
-	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
-	"\aretired\x18\n" +
-	" \x01(\bR\aretired\x12%\n" +
-	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12/\n" +
-	"\x10visibility_scope\x18\xe7\x01 \x01(\tH\x04R\x0fvisibilityScope\x88\x01\x01\x12(\n" +
-	"\x0fvisible_tenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12'\n" +
-	"\fmember_scope\x18\xfb\x01 \x01(\tH\x05R\vmemberScope\x88\x01\x01\x12&\n" +
-	"\x0eidentity_codes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12Z\n" +
-	"\rdraft_version\x18\x14 \x01(\v20.shared.assessment.v1.QuestionVersionDetailReplyH\x06R\fdraftVersion\x88\x01\x01\x12b\n" +
-	"\x11published_version\x18\x15 \x01(\v20.shared.assessment.v1.QuestionVersionDetailReplyH\aR\x10publishedVersion\x88\x01\x01B\x13\n" +
-	"\x11_draft_version_idB\x17\n" +
-	"\x15_published_version_idB\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x13\n" +
-	"\x11_visibility_scopeB\x0f\n" +
-	"\r_member_scopeB\x10\n" +
-	"\x0e_draft_versionB\x14\n" +
-	"\x12_published_version\"S\n" +
-	"\x12QuestionMultiReply\x12=\n" +
-	"\x04data\x18\x01 \x03(\v2).shared.assessment.v1.QuestionDetailReplyR\x04data\"\xef\b\n" +
-	"\x10QuestionRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
-	"\x10draft_version_id\x18\x02 \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x03 \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12\x17\n" +
-	"\abank_id\x18\x05 \x01(\tR\x06bankId\x12%\n" +
-	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
-	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
-	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
-	"\n" +
-	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
-	"\aretired\x18\n" +
-	" \x01(\bR\aretired\x12%\n" +
-	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12/\n" +
-	"\x10visibility_scope\x18\xe7\x01 \x01(\tH\x04R\x0fvisibilityScope\x88\x01\x01\x12(\n" +
-	"\x0fvisible_tenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12'\n" +
-	"\fmember_scope\x18\xfb\x01 \x01(\tH\x05R\vmemberScope\x88\x01\x01\x12&\n" +
-	"\x0eidentity_codes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12W\n" +
-	"\rdraft_version\x18\x14 \x01(\v2-.shared.assessment.v1.QuestionVersionRowsItemH\x06R\fdraftVersion\x88\x01\x01\x12_\n" +
-	"\x11published_version\x18\x15 \x01(\v2-.shared.assessment.v1.QuestionVersionRowsItemH\aR\x10publishedVersion\x88\x01\x01B\x13\n" +
-	"\x11_draft_version_idB\x17\n" +
-	"\x15_published_version_idB\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x13\n" +
-	"\x11_visibility_scopeB\x0f\n" +
-	"\r_member_scopeB\x10\n" +
-	"\x0e_draft_versionB\x14\n" +
-	"\x12_published_version\"O\n" +
-	"\x11QuestionRowsReply\x12:\n" +
-	"\x04data\x18\x01 \x03(\v2&.shared.assessment.v1.QuestionRowsItemR\x04data\"\xb7\x01\n" +
-	"\x11QuestionListReply\x12:\n" +
-	"\x04data\x18\x01 \x03(\v2&.shared.assessment.v1.QuestionRowsItemR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"-\n" +
-	"\x12OneQuestionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"2\n" +
-	"\x14MultiQuestionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe0\x03\n" +
-	"\x12QuestionDraftInput\x12-\n" +
-	"\x0eaggregate_hash\x18\t \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\raggregateHash\x12&\n" +
-	"\x0fbase_version_id\x18\n" +
-	" \x01(\tR\rbaseVersionId\x125\n" +
-	"\x17derived_from_version_id\x18\x06 \x01(\tR\x14derivedFromVersionId\x12&\n" +
-	"\n" +
-	"difficulty\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\n" +
-	"difficulty\x123\n" +
-	"\x11estimated_seconds\x18\a \x01(\x05B\x06\xbaH\x03\xc8\x01\x01R\x10estimatedSeconds\x12\x1a\n" +
-	"\x04kind\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04kind\x12\x1e\n" +
-	"\x06locale\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06locale\x12/\n" +
-	"\x0fprofile_version\x18\f \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eprofileVersion\x12'\n" +
-	"\vrights_spec\x18\b \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\n" +
-	"rightsSpec\x12%\n" +
-	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\xd7\x05\n" +
-	"\x12AddQuestionRequest\x12\x1f\n" +
-	"\abank_id\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06bankId\x12%\n" +
-	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
-	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
-	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
-	"\n" +
-	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
-	"\aretired\x18\n" +
-	" \x01(\bR\aretired\x12%\n" +
-	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12U\n" +
-	"\x10visibility_scope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x00R\x0fvisibilityScope\x88\x01\x01\x12O\n" +
-	"\x0fvisible_tenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12P\n" +
-	"\fmember_scope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x01R\vmemberScope\x88\x01\x01\x12R\n" +
-	"\x0eidentity_codes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12F\n" +
-	"\x05draft\x18\x14 \x01(\v2(.shared.assessment.v1.QuestionDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draftB\x13\n" +
-	"\x11_visibility_scopeB\x0f\n" +
-	"\r_member_scope\"\xc2\x01\n" +
-	"\x17AddQuestionDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x128\n" +
-	"\x11source_version_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01H\x00R\x0fsourceVersionId\x88\x01\x01\x12>\n" +
-	"\x05draft\x18\x14 \x01(\v2(.shared.assessment.v1.QuestionDraftInputR\x05draftB\x14\n" +
-	"\x12_source_version_id\"\xb9\x01\n" +
-	"\x18EditQuestionDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
-	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\x12F\n" +
-	"\x05draft\x18\x14 \x01(\v2(.shared.assessment.v1.QuestionDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"t\n" +
-	"\x1bPublishQuestionDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
-	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"p\n" +
-	"\x17DelQuestionDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
-	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x85\x01\n" +
-	"\x1eActivateQuestionVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12J\n" +
-	"\x1dexpected_published_version_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionId\"\xa5\x01\n" +
-	"\x17QuestionNodeDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"[\n" +
-	"\x16QuestionNodeMultiReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.QuestionNodeDetailReplyR\x04data\"\xc2\x01\n" +
-	"\x15QuestionNodeListReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.QuestionNodeDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"1\n" +
-	"\x16OneQuestionNodeRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
-	"\x18MultiQuestionNodeRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb6\x02\n" +
 	"\x1eQuestionPublicationDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -21846,85 +18216,25 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x18OneQuestionSecretRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1aMultiQuestionSecretRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc3\a\n" +
-	"\x1aQuestionVersionDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
-	"\vquestion_id\x18\x02 \x01(\tR\n" +
-	"questionId\x12\x12\n" +
-	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x16\n" +
-	"\x06locale\x18\x04 \x01(\tR\x06locale\x12\x1e\n" +
-	"\n" +
-	"difficulty\x18\x05 \x01(\tR\n" +
-	"difficulty\x125\n" +
-	"\x17derived_from_version_id\x18\x06 \x01(\tR\x14derivedFromVersionId\x12+\n" +
-	"\x11estimated_seconds\x18\a \x01(\x05R\x10estimatedSeconds\x12\x1f\n" +
-	"\vrights_spec\x18\b \x01(\tR\n" +
-	"rightsSpec\x12%\n" +
-	"\x0eaggregate_hash\x18\t \x01(\tR\raggregateHash\x12&\n" +
-	"\x0fbase_version_id\x18\n" +
-	" \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12'\n" +
-	"\x0fprofile_version\x18\f \x01(\tR\x0eprofileVersion\x12<\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa7\x01\n" +
+	"\x19RatingDecisionDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\x122\n" +
-	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x02R\x10publishedByStaff\x88\x01\x01B\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x15\n" +
-	"\x13_published_by_staff\"a\n" +
-	"\x19QuestionVersionMultiReply\x12D\n" +
-	"\x04data\x18\x01 \x03(\v20.shared.assessment.v1.QuestionVersionDetailReplyR\x04data\"\x9f\a\n" +
-	"\x17QuestionVersionRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
-	"\vquestion_id\x18\x02 \x01(\tR\n" +
-	"questionId\x12\x12\n" +
-	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x16\n" +
-	"\x06locale\x18\x04 \x01(\tR\x06locale\x12\x1e\n" +
-	"\n" +
-	"difficulty\x18\x05 \x01(\tR\n" +
-	"difficulty\x125\n" +
-	"\x17derived_from_version_id\x18\x06 \x01(\tR\x14derivedFromVersionId\x12+\n" +
-	"\x11estimated_seconds\x18\a \x01(\x05R\x10estimatedSeconds\x12%\n" +
-	"\x0eaggregate_hash\x18\t \x01(\tR\raggregateHash\x12&\n" +
-	"\x0fbase_version_id\x18\n" +
-	" \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12'\n" +
-	"\x0fprofile_version\x18\f \x01(\tR\x0eprofileVersion\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\x122\n" +
-	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x02R\x10publishedByStaff\x88\x01\x01B\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x15\n" +
-	"\x13_published_by_staff\"]\n" +
-	"\x18QuestionVersionRowsReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.QuestionVersionRowsItemR\x04data\"\xc5\x01\n" +
-	"\x18QuestionVersionListReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.QuestionVersionRowsItemR\x04data\x12\x12\n" +
+	"updateTime\"_\n" +
+	"\x18RatingDecisionMultiReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.shared.assessment.v1.RatingDecisionDetailReplyR\x04data\"\xc6\x01\n" +
+	"\x17RatingDecisionListReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.shared.assessment.v1.RatingDecisionDetailReplyR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"4\n" +
-	"\x19OneQuestionVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
-	"\x1bMultiQuestionVersionRequest\x12\x1a\n" +
+	"totalPages\"3\n" +
+	"\x18OneRatingDecisionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
+	"\x1aMultiRatingDecisionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xaf\x02\n" +
 	"\x17RegradeBatchDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -21968,6 +18278,162 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
 	"\x19MultiRegradeTargetRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa7\x01\n" +
+	"\x19ReportArtifactDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"_\n" +
+	"\x18ReportArtifactMultiReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.shared.assessment.v1.ReportArtifactDetailReplyR\x04data\"\xc6\x01\n" +
+	"\x17ReportArtifactListReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.shared.assessment.v1.ReportArtifactDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"3\n" +
+	"\x18OneReportArtifactRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
+	"\x1aMultiReportArtifactRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa9\x01\n" +
+	"\x1bReportDisclosureDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"c\n" +
+	"\x1aReportDisclosureMultiReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.shared.assessment.v1.ReportDisclosureDetailReplyR\x04data\"\xca\x01\n" +
+	"\x19ReportDisclosureListReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.shared.assessment.v1.ReportDisclosureDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"5\n" +
+	"\x1aOneReportDisclosureRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
+	"\x1cMultiReportDisclosureRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa6\x01\n" +
+	"\x18ReportEditionDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"]\n" +
+	"\x17ReportEditionMultiReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..shared.assessment.v1.ReportEditionDetailReplyR\x04data\"\xc4\x01\n" +
+	"\x16ReportEditionListReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..shared.assessment.v1.ReportEditionDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"2\n" +
+	"\x17OneReportEditionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x19MultiReportEditionRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa4\x01\n" +
+	"\x16ReportInputDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"Y\n" +
+	"\x15ReportInputMultiReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.shared.assessment.v1.ReportInputDetailReplyR\x04data\"\xc0\x01\n" +
+	"\x14ReportInputListReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.shared.assessment.v1.ReportInputDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"0\n" +
+	"\x15OneReportInputRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
+	"\x17MultiReportInputRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xbc\x02\n" +
+	"$ReportTemplatePublicationDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\x12.\n" +
+	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
+	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01B\x13\n" +
+	"\x11_creator_by_staffB\x13\n" +
+	"\x11_updater_by_staff\"u\n" +
+	"#ReportTemplatePublicationMultiReply\x12N\n" +
+	"\x04data\x18\x01 \x03(\v2:.shared.assessment.v1.ReportTemplatePublicationDetailReplyR\x04data\"\xdc\x01\n" +
+	"\"ReportTemplatePublicationListReply\x12N\n" +
+	"\x04data\x18\x01 \x03(\v2:.shared.assessment.v1.ReportTemplatePublicationDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\">\n" +
+	"#OneReportTemplatePublicationRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"C\n" +
+	"%MultiReportTemplatePublicationRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9f\x01\n" +
+	"\x11ResultDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"O\n" +
+	"\x10ResultMultiReply\x12;\n" +
+	"\x04data\x18\x01 \x03(\v2'.shared.assessment.v1.ResultDetailReplyR\x04data\"\xb6\x01\n" +
+	"\x0fResultListReply\x12;\n" +
+	"\x04data\x18\x01 \x03(\v2'.shared.assessment.v1.ResultDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"+\n" +
+	"\x10OneResultRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
+	"\x12MultiResultRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa5\x01\n" +
+	"\x17ResultChangeDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"[\n" +
+	"\x16ResultChangeMultiReply\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.ResultChangeDetailReplyR\x04data\"\xc2\x01\n" +
+	"\x15ResultChangeListReply\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.ResultChangeDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"1\n" +
+	"\x16OneResultChangeRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x18MultiResultChangeRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa4\x01\n" +
+	"\x16ResultInputDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"Y\n" +
+	"\x15ResultInputMultiReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.shared.assessment.v1.ResultInputDetailReplyR\x04data\"\xc0\x01\n" +
+	"\x14ResultInputListReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.shared.assessment.v1.ResultInputDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"0\n" +
+	"\x15OneResultInputRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
+	"\x17MultiResultInputRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa7\x01\n" +
 	"\x19ResultRevisionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -21986,6 +18452,25 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x18OneResultRevisionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1aMultiResultRevisionRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa4\x01\n" +
+	"\x16ResultValueDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"Y\n" +
+	"\x15ResultValueMultiReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.shared.assessment.v1.ResultValueDetailReplyR\x04data\"\xc0\x01\n" +
+	"\x14ResultValueListReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.shared.assessment.v1.ResultValueDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"0\n" +
+	"\x15OneResultValueRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
+	"\x17MultiResultValueRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa3\x01\n" +
 	"\x15ReviewTaskDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -22046,112 +18531,7 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x15OneRosterEntryRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
 	"\x17MultiRosterEntryRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf9\x06\n" +
-	"\x11RubricDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
-	"\x10draft_version_id\x18\x02 \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x03 \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12\x17\n" +
-	"\abank_id\x18\x05 \x01(\tR\x06bankId\x12%\n" +
-	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
-	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
-	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
-	"\n" +
-	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
-	"\aretired\x18\n" +
-	" \x01(\bR\aretired\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12X\n" +
-	"\rdraft_version\x18\x14 \x01(\v2..shared.assessment.v1.RubricVersionDetailReplyH\x04R\fdraftVersion\x88\x01\x01\x12`\n" +
-	"\x11published_version\x18\x15 \x01(\v2..shared.assessment.v1.RubricVersionDetailReplyH\x05R\x10publishedVersion\x88\x01\x01B\x13\n" +
-	"\x11_draft_version_idB\x17\n" +
-	"\x15_published_version_idB\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x10\n" +
-	"\x0e_draft_versionB\x14\n" +
-	"\x12_published_version\"O\n" +
-	"\x10RubricMultiReply\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.shared.assessment.v1.RubricDetailReplyR\x04data\"\xf0\x06\n" +
-	"\x0eRubricRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
-	"\x10draft_version_id\x18\x02 \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x03 \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12\x17\n" +
-	"\abank_id\x18\x05 \x01(\tR\x06bankId\x12%\n" +
-	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
-	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
-	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
-	"\n" +
-	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
-	"\aretired\x18\n" +
-	" \x01(\bR\aretired\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x02R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x03R\x0eupdaterByStaff\x88\x01\x01\x12U\n" +
-	"\rdraft_version\x18\x14 \x01(\v2+.shared.assessment.v1.RubricVersionRowsItemH\x04R\fdraftVersion\x88\x01\x01\x12]\n" +
-	"\x11published_version\x18\x15 \x01(\v2+.shared.assessment.v1.RubricVersionRowsItemH\x05R\x10publishedVersion\x88\x01\x01B\x13\n" +
-	"\x11_draft_version_idB\x17\n" +
-	"\x15_published_version_idB\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x10\n" +
-	"\x0e_draft_versionB\x14\n" +
-	"\x12_published_version\"K\n" +
-	"\x0fRubricRowsReply\x128\n" +
-	"\x04data\x18\x01 \x03(\v2$.shared.assessment.v1.RubricRowsItemR\x04data\"\xb3\x01\n" +
-	"\x0fRubricListReply\x128\n" +
-	"\x04data\x18\x01 \x03(\v2$.shared.assessment.v1.RubricRowsItemR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"+\n" +
-	"\x10OneRubricRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
-	"\x12MultiRubricRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xfb\x01\n" +
-	"\x10RubricDraftInput\x12&\n" +
-	"\x0fbase_version_id\x18\x06 \x01(\tR\rbaseVersionId\x12+\n" +
-	"\rcriteria_spec\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fcriteriaSpec\x12#\n" +
-	"\tmax_units\x18\x03 \x01(\x03B\x06\xbaH\x03\xc8\x01\x01R\bmaxUnits\x12\"\n" +
-	"\brounding\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\brounding\x12%\n" +
-	"\x0eschema_version\x18\a \x01(\x05R\rschemaVersion\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\xb8\x02\n" +
-	"\x10AddRubricRequest\x12\x1f\n" +
-	"\abank_id\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06bankId\x12%\n" +
-	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
-	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
-	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
-	"\n" +
-	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
-	"\aretired\x18\n" +
-	" \x01(\bR\aretired\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12D\n" +
-	"\x05draft\x18\x14 \x01(\v2&.shared.assessment.v1.RubricDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xbe\x01\n" +
-	"\x15AddRubricDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x128\n" +
-	"\x11source_version_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01H\x00R\x0fsourceVersionId\x88\x01\x01\x12<\n" +
-	"\x05draft\x18\x14 \x01(\v2&.shared.assessment.v1.RubricDraftInputR\x05draftB\x14\n" +
-	"\x12_source_version_id\"\xb5\x01\n" +
-	"\x16EditRubricDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
-	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\x12D\n" +
-	"\x05draft\x18\x14 \x01(\v2&.shared.assessment.v1.RubricDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"r\n" +
-	"\x19PublishRubricDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
-	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"n\n" +
-	"\x15DelRubricDraftRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12<\n" +
-	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x83\x01\n" +
-	"\x1cActivateRubricVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12J\n" +
-	"\x1dexpected_published_version_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionId\"\xb4\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb4\x02\n" +
 	"\x1cRubricPublicationDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -22174,66 +18554,6 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x1bOneRubricPublicationRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
 	"\x1dMultiRubricPublicationRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xfa\x05\n" +
-	"\x18RubricVersionDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
-	"\trubric_id\x18\x02 \x01(\tR\brubricId\x12\x1b\n" +
-	"\tmax_units\x18\x03 \x01(\x03R\bmaxUnits\x12#\n" +
-	"\rcriteria_spec\x18\x04 \x01(\tR\fcriteriaSpec\x12\x1a\n" +
-	"\brounding\x18\x05 \x01(\tR\brounding\x12&\n" +
-	"\x0fbase_version_id\x18\x06 \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\a \x01(\x05R\rschemaVersion\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\x122\n" +
-	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x02R\x10publishedByStaff\x88\x01\x01B\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x15\n" +
-	"\x13_published_by_staff\"]\n" +
-	"\x17RubricVersionMultiReply\x12B\n" +
-	"\x04data\x18\x01 \x03(\v2..shared.assessment.v1.RubricVersionDetailReplyR\x04data\"\xd2\x05\n" +
-	"\x15RubricVersionRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
-	"\trubric_id\x18\x02 \x01(\tR\brubricId\x12\x1b\n" +
-	"\tmax_units\x18\x03 \x01(\x03R\bmaxUnits\x12\x1a\n" +
-	"\brounding\x18\x05 \x01(\tR\brounding\x12&\n" +
-	"\x0fbase_version_id\x18\x06 \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\a \x01(\x05R\rschemaVersion\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\x122\n" +
-	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x02R\x10publishedByStaff\x88\x01\x01B\x13\n" +
-	"\x11_creator_by_staffB\x13\n" +
-	"\x11_updater_by_staffB\x15\n" +
-	"\x13_published_by_staff\"Y\n" +
-	"\x16RubricVersionRowsReply\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2+.shared.assessment.v1.RubricVersionRowsItemR\x04data\"\xc1\x01\n" +
-	"\x16RubricVersionListReply\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2+.shared.assessment.v1.RubricVersionRowsItemR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"2\n" +
-	"\x17OneRubricVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
-	"\x19MultiRubricVersionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x82\x02\n" +
 	"\x18SourceBindingDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -22257,25 +18577,6 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x17OneSourceBindingRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
 	"\x19MultiSourceBindingRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa3\x01\n" +
-	"\x15SubmissionDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"W\n" +
-	"\x14SubmissionMultiReply\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2+.shared.assessment.v1.SubmissionDetailReplyR\x04data\"\xbe\x01\n" +
-	"\x13SubmissionListReply\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2+.shared.assessment.v1.SubmissionDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"/\n" +
-	"\x14OneSubmissionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
-	"\x16MultiSubmissionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xae\x02\n" +
 	"\x16VersionHoldDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -22407,23 +18708,8 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\xab\x01\n" +
-	"\x1dMistakeEntryPortalDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"g\n" +
-	"\x1cMistakeEntryPortalMultiReply\x12G\n" +
-	"\x04data\x18\x01 \x03(\v23.shared.assessment.v1.MistakeEntryPortalDetailReplyR\x04data\"\xce\x01\n" +
-	"\x1bMistakeEntryPortalListReply\x12G\n" +
-	"\x04data\x18\x01 \x03(\v23.shared.assessment.v1.MistakeEntryPortalDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\x8e\x05\n" +
-	"\x16PaperPortalDetailReply\x12\x0e\n" +
+	"totalPages\"\xb8\x05\n" +
+	"\x1bDefinitionPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
 	"\x10draft_version_id\x18\x02 \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
 	"\x14published_version_id\x18\x03 \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12\x17\n" +
@@ -22435,7 +18721,8 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
 	"\aretired\x18\n" +
 	" \x01(\bR\aretired\x12%\n" +
-	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12<\n" +
+	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12#\n" +
+	"\rresource_kind\x18\f \x01(\tR\fresourceKind\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -22444,11 +18731,82 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0fvisible_tenants\x18\xe8\x01 \x03(\tR\x0evisibleTenantsB\x13\n" +
 	"\x11_draft_version_idB\x17\n" +
 	"\x15_published_version_idB\x13\n" +
-	"\x11_visibility_scope\"Y\n" +
-	"\x15PaperPortalMultiReply\x12@\n" +
-	"\x04data\x18\x01 \x03(\v2,.shared.assessment.v1.PaperPortalDetailReplyR\x04data\"\xc0\x01\n" +
-	"\x14PaperPortalListReply\x12@\n" +
-	"\x04data\x18\x01 \x03(\v2,.shared.assessment.v1.PaperPortalDetailReplyR\x04data\x12\x12\n" +
+	"\x11_visibility_scope\"c\n" +
+	"\x1aDefinitionPortalMultiReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.shared.assessment.v1.DefinitionPortalDetailReplyR\x04data\"\xca\x01\n" +
+	"\x19DefinitionPortalListReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.shared.assessment.v1.DefinitionPortalDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\xa0\x05\n" +
+	"\"DefinitionVersionPortalDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\rdefinition_id\x18\x02 \x01(\tR\fdefinitionId\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x1e\n" +
+	"\n" +
+	"difficulty\x18\x05 \x01(\tR\n" +
+	"difficulty\x125\n" +
+	"\x17derived_from_version_id\x18\x06 \x01(\tR\x14derivedFromVersionId\x12\x1f\n" +
+	"\vrights_spec\x18\b \x01(\tR\n" +
+	"rightsSpec\x12%\n" +
+	"\x0eaggregate_hash\x18\t \x01(\tR\raggregateHash\x12&\n" +
+	"\x0fbase_version_id\x18\n" +
+	" \x01(\tR\rbaseVersionId\x12%\n" +
+	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12\x12\n" +
+	"\x04body\x18\r \x01(\tR\x04body\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\x12\x15\n" +
+	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12\x1b\n" +
+	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
+	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
+	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
+	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\"q\n" +
+	"!DefinitionVersionPortalMultiReply\x12L\n" +
+	"\x04data\x18\x01 \x03(\v28.shared.assessment.v1.DefinitionVersionPortalDetailReplyR\x04data\"\xe8\x04\n" +
+	"\x1fDefinitionVersionPortalRowsItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\rdefinition_id\x18\x02 \x01(\tR\fdefinitionId\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x1e\n" +
+	"\n" +
+	"difficulty\x18\x05 \x01(\tR\n" +
+	"difficulty\x125\n" +
+	"\x17derived_from_version_id\x18\x06 \x01(\tR\x14derivedFromVersionId\x12%\n" +
+	"\x0eaggregate_hash\x18\t \x01(\tR\raggregateHash\x12&\n" +
+	"\x0fbase_version_id\x18\n" +
+	" \x01(\tR\rbaseVersionId\x12%\n" +
+	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\x12\x15\n" +
+	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12\x1b\n" +
+	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
+	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
+	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
+	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\"m\n" +
+	" DefinitionVersionPortalRowsReply\x12I\n" +
+	"\x04data\x18\x01 \x03(\v25.shared.assessment.v1.DefinitionVersionPortalRowsItemR\x04data\"\xd5\x01\n" +
+	" DefinitionVersionPortalListReply\x12I\n" +
+	"\x04data\x18\x01 \x03(\v25.shared.assessment.v1.DefinitionVersionPortalRowsItemR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\xab\x01\n" +
+	"\x1dMistakeEntryPortalDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"g\n" +
+	"\x1cMistakeEntryPortalMultiReply\x12G\n" +
+	"\x04data\x18\x01 \x03(\v23.shared.assessment.v1.MistakeEntryPortalDetailReplyR\x04data\"\xce\x01\n" +
+	"\x1bMistakeEntryPortalListReply\x12G\n" +
+	"\x04data\x18\x01 \x03(\v23.shared.assessment.v1.MistakeEntryPortalDetailReplyR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
@@ -22468,92 +18826,6 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\xe2\x05\n" +
-	"\x1dPaperVersionPortalDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
-	"\bpaper_id\x18\x02 \x01(\tR\apaperId\x12\x12\n" +
-	"\x04mode\x18\x03 \x01(\tR\x04mode\x12\x1f\n" +
-	"\vtotal_units\x18\x04 \x01(\x03R\n" +
-	"totalUnits\x12\"\n" +
-	"\finstructions\x18\x05 \x01(\tR\finstructions\x12!\n" +
-	"\fscoring_spec\x18\x06 \x01(\tR\vscoringSpec\x12#\n" +
-	"\rassembly_spec\x18\a \x01(\tR\fassemblySpec\x12%\n" +
-	"\x0eaggregate_hash\x18\b \x01(\tR\raggregateHash\x12%\n" +
-	"\x0edefault_grader\x18\t \x01(\tR\rdefaultGrader\x12&\n" +
-	"\x0fbase_version_id\x18\n" +
-	" \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12'\n" +
-	"\x0fprofile_version\x18\f \x01(\tR\x0eprofileVersion\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\"g\n" +
-	"\x1cPaperVersionPortalMultiReply\x12G\n" +
-	"\x04data\x18\x01 \x03(\v23.shared.assessment.v1.PaperVersionPortalDetailReplyR\x04data\"\xcc\x04\n" +
-	"\x1aPaperVersionPortalRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
-	"\bpaper_id\x18\x02 \x01(\tR\apaperId\x12\x12\n" +
-	"\x04mode\x18\x03 \x01(\tR\x04mode\x12\x1f\n" +
-	"\vtotal_units\x18\x04 \x01(\x03R\n" +
-	"totalUnits\x12%\n" +
-	"\x0eaggregate_hash\x18\b \x01(\tR\raggregateHash\x12&\n" +
-	"\x0fbase_version_id\x18\n" +
-	" \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12'\n" +
-	"\x0fprofile_version\x18\f \x01(\tR\x0eprofileVersion\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\"c\n" +
-	"\x1bPaperVersionPortalRowsReply\x12D\n" +
-	"\x04data\x18\x01 \x03(\v20.shared.assessment.v1.PaperVersionPortalRowsItemR\x04data\"\xcb\x01\n" +
-	"\x1bPaperVersionPortalListReply\x12D\n" +
-	"\x04data\x18\x01 \x03(\v20.shared.assessment.v1.PaperVersionPortalRowsItemR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\x91\x05\n" +
-	"\x19QuestionPortalDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
-	"\x10draft_version_id\x18\x02 \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x03 \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12\x17\n" +
-	"\abank_id\x18\x05 \x01(\tR\x06bankId\x12%\n" +
-	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
-	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
-	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
-	"\n" +
-	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
-	"\aretired\x18\n" +
-	" \x01(\bR\aretired\x12%\n" +
-	"\x0edisclosure_cap\x18\v \x01(\x05R\rdisclosureCap\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12/\n" +
-	"\x10visibility_scope\x18\xe7\x01 \x01(\tH\x02R\x0fvisibilityScope\x88\x01\x01\x12(\n" +
-	"\x0fvisible_tenants\x18\xe8\x01 \x03(\tR\x0evisibleTenantsB\x13\n" +
-	"\x11_draft_version_idB\x17\n" +
-	"\x15_published_version_idB\x13\n" +
-	"\x11_visibility_scope\"_\n" +
-	"\x18QuestionPortalMultiReply\x12C\n" +
-	"\x04data\x18\x01 \x03(\v2/.shared.assessment.v1.QuestionPortalDetailReplyR\x04data\"\xc6\x01\n" +
-	"\x17QuestionPortalListReply\x12C\n" +
-	"\x04data\x18\x01 \x03(\v2/.shared.assessment.v1.QuestionPortalDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"\xb2\x01\n" +
 	"$QuestionPublicationPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -22565,69 +18837,6 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2:.shared.assessment.v1.QuestionPublicationPortalDetailReplyR\x04data\"\xdc\x01\n" +
 	"\"QuestionPublicationPortalListReply\x12N\n" +
 	"\x04data\x18\x01 \x03(\v2:.shared.assessment.v1.QuestionPublicationPortalDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\xf4\x05\n" +
-	" QuestionVersionPortalDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
-	"\vquestion_id\x18\x02 \x01(\tR\n" +
-	"questionId\x12\x12\n" +
-	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x16\n" +
-	"\x06locale\x18\x04 \x01(\tR\x06locale\x12\x1e\n" +
-	"\n" +
-	"difficulty\x18\x05 \x01(\tR\n" +
-	"difficulty\x125\n" +
-	"\x17derived_from_version_id\x18\x06 \x01(\tR\x14derivedFromVersionId\x12+\n" +
-	"\x11estimated_seconds\x18\a \x01(\x05R\x10estimatedSeconds\x12\x1f\n" +
-	"\vrights_spec\x18\b \x01(\tR\n" +
-	"rightsSpec\x12%\n" +
-	"\x0eaggregate_hash\x18\t \x01(\tR\raggregateHash\x12&\n" +
-	"\x0fbase_version_id\x18\n" +
-	" \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12'\n" +
-	"\x0fprofile_version\x18\f \x01(\tR\x0eprofileVersion\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\"m\n" +
-	"\x1fQuestionVersionPortalMultiReply\x12J\n" +
-	"\x04data\x18\x01 \x03(\v26.shared.assessment.v1.QuestionVersionPortalDetailReplyR\x04data\"\xd0\x05\n" +
-	"\x1dQuestionVersionPortalRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
-	"\vquestion_id\x18\x02 \x01(\tR\n" +
-	"questionId\x12\x12\n" +
-	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x16\n" +
-	"\x06locale\x18\x04 \x01(\tR\x06locale\x12\x1e\n" +
-	"\n" +
-	"difficulty\x18\x05 \x01(\tR\n" +
-	"difficulty\x125\n" +
-	"\x17derived_from_version_id\x18\x06 \x01(\tR\x14derivedFromVersionId\x12+\n" +
-	"\x11estimated_seconds\x18\a \x01(\x05R\x10estimatedSeconds\x12%\n" +
-	"\x0eaggregate_hash\x18\t \x01(\tR\raggregateHash\x12&\n" +
-	"\x0fbase_version_id\x18\n" +
-	" \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\v \x01(\x05R\rschemaVersion\x12'\n" +
-	"\x0fprofile_version\x18\f \x01(\tR\x0eprofileVersion\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\"i\n" +
-	"\x1eQuestionVersionPortalRowsReply\x12G\n" +
-	"\x04data\x18\x01 \x03(\v23.shared.assessment.v1.QuestionVersionPortalRowsItemR\x04data\"\xd1\x01\n" +
-	"\x1eQuestionVersionPortalListReply\x12G\n" +
-	"\x04data\x18\x01 \x03(\v23.shared.assessment.v1.QuestionVersionPortalRowsItemR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
@@ -22647,6 +18856,21 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\xb8\x01\n" +
+	"*ReportTemplatePublicationPortalDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"\x81\x01\n" +
+	")ReportTemplatePublicationPortalMultiReply\x12T\n" +
+	"\x04data\x18\x01 \x03(\v2@.shared.assessment.v1.ReportTemplatePublicationPortalDetailReplyR\x04data\"\xe8\x01\n" +
+	"(ReportTemplatePublicationPortalListReply\x12T\n" +
+	"\x04data\x18\x01 \x03(\v2@.shared.assessment.v1.ReportTemplatePublicationPortalDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"\xaa\x01\n" +
 	"\x1cRosterEntryPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -22662,33 +18886,6 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\xf8\x03\n" +
-	"\x17RubricPortalDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
-	"\x10draft_version_id\x18\x02 \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x03 \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12\x17\n" +
-	"\abank_id\x18\x05 \x01(\tR\x06bankId\x12%\n" +
-	"\x0esource_service\x18\x06 \x01(\tR\rsourceService\x12\x1b\n" +
-	"\tsource_id\x18\a \x01(\tR\bsourceId\x12'\n" +
-	"\x0faccess_revision\x18\b \x01(\x03R\x0eaccessRevision\x12\x1d\n" +
-	"\n" +
-	"pending_id\x18\t \x01(\tR\tpendingId\x12\x18\n" +
-	"\aretired\x18\n" +
-	" \x01(\bR\aretired\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTimeB\x13\n" +
-	"\x11_draft_version_idB\x17\n" +
-	"\x15_published_version_id\"[\n" +
-	"\x16RubricPortalMultiReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.RubricPortalDetailReplyR\x04data\"\xc2\x01\n" +
-	"\x15RubricPortalListReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.shared.assessment.v1.RubricPortalDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"\xb0\x01\n" +
 	"\"RubricPublicationPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -22700,50 +18897,6 @@ const file_shared_assessment_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v28.shared.assessment.v1.RubricPublicationPortalDetailReplyR\x04data\"\xd8\x01\n" +
 	" RubricPublicationPortalListReply\x12L\n" +
 	"\x04data\x18\x01 \x03(\v28.shared.assessment.v1.RubricPublicationPortalDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
-	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\xab\x04\n" +
-	"\x1eRubricVersionPortalDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
-	"\trubric_id\x18\x02 \x01(\tR\brubricId\x12\x1b\n" +
-	"\tmax_units\x18\x03 \x01(\x03R\bmaxUnits\x12#\n" +
-	"\rcriteria_spec\x18\x04 \x01(\tR\fcriteriaSpec\x12\x1a\n" +
-	"\brounding\x18\x05 \x01(\tR\brounding\x12&\n" +
-	"\x0fbase_version_id\x18\x06 \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\a \x01(\x05R\rschemaVersion\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\"i\n" +
-	"\x1dRubricVersionPortalMultiReply\x12H\n" +
-	"\x04data\x18\x01 \x03(\v24.shared.assessment.v1.RubricVersionPortalDetailReplyR\x04data\"\x83\x04\n" +
-	"\x1bRubricVersionPortalRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
-	"\trubric_id\x18\x02 \x01(\tR\brubricId\x12\x1b\n" +
-	"\tmax_units\x18\x03 \x01(\x03R\bmaxUnits\x12\x1a\n" +
-	"\brounding\x18\x05 \x01(\tR\brounding\x12&\n" +
-	"\x0fbase_version_id\x18\x06 \x01(\tR\rbaseVersionId\x12%\n" +
-	"\x0eschema_version\x18\a \x01(\x05R\rschemaVersion\x12<\n" +
-	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x12<\n" +
-	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x12\x15\n" +
-	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12\x1b\n" +
-	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
-	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12\"\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tR\vcontentHash\x12B\n" +
-	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\"e\n" +
-	"\x1cRubricVersionPortalRowsReply\x12E\n" +
-	"\x04data\x18\x01 \x03(\v21.shared.assessment.v1.RubricVersionPortalRowsItemR\x04data\"\xcd\x01\n" +
-	"\x1cRubricVersionPortalListReply\x12E\n" +
-	"\x04data\x18\x01 \x03(\v21.shared.assessment.v1.RubricVersionPortalRowsItemR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
@@ -22794,630 +18947,561 @@ func file_shared_assessment_v1_message_domain_auto_proto_rawDescGZIP() []byte {
 	return file_shared_assessment_v1_message_domain_auto_proto_rawDescData
 }
 
-var file_shared_assessment_v1_message_domain_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 307)
+var file_shared_assessment_v1_message_domain_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 282)
 var file_shared_assessment_v1_message_domain_auto_proto_goTypes = []any{
-	(*AIGradeRunDetailReply)(nil),                  // 0: shared.assessment.v1.AIGradeRunDetailReply
-	(*AIGradeRunMultiReply)(nil),                   // 1: shared.assessment.v1.AIGradeRunMultiReply
-	(*AIGradeRunListReply)(nil),                    // 2: shared.assessment.v1.AIGradeRunListReply
-	(*OneAIGradeRunRequest)(nil),                   // 3: shared.assessment.v1.OneAIGradeRunRequest
-	(*MultiAIGradeRunRequest)(nil),                 // 4: shared.assessment.v1.MultiAIGradeRunRequest
-	(*AnswerDetailReply)(nil),                      // 5: shared.assessment.v1.AnswerDetailReply
-	(*AnswerMultiReply)(nil),                       // 6: shared.assessment.v1.AnswerMultiReply
-	(*AnswerListReply)(nil),                        // 7: shared.assessment.v1.AnswerListReply
-	(*OneAnswerRequest)(nil),                       // 8: shared.assessment.v1.OneAnswerRequest
-	(*MultiAnswerRequest)(nil),                     // 9: shared.assessment.v1.MultiAnswerRequest
-	(*AppealDetailReply)(nil),                      // 10: shared.assessment.v1.AppealDetailReply
-	(*AppealMultiReply)(nil),                       // 11: shared.assessment.v1.AppealMultiReply
-	(*AppealListReply)(nil),                        // 12: shared.assessment.v1.AppealListReply
-	(*OneAppealRequest)(nil),                       // 13: shared.assessment.v1.OneAppealRequest
-	(*MultiAppealRequest)(nil),                     // 14: shared.assessment.v1.MultiAppealRequest
-	(*ApprovalExecutionDetailReply)(nil),           // 15: shared.assessment.v1.ApprovalExecutionDetailReply
-	(*ApprovalExecutionMultiReply)(nil),            // 16: shared.assessment.v1.ApprovalExecutionMultiReply
-	(*ApprovalExecutionListReply)(nil),             // 17: shared.assessment.v1.ApprovalExecutionListReply
-	(*OneApprovalExecutionRequest)(nil),            // 18: shared.assessment.v1.OneApprovalExecutionRequest
-	(*MultiApprovalExecutionRequest)(nil),          // 19: shared.assessment.v1.MultiApprovalExecutionRequest
-	(*AssignmentDetailReply)(nil),                  // 20: shared.assessment.v1.AssignmentDetailReply
-	(*AssignmentMultiReply)(nil),                   // 21: shared.assessment.v1.AssignmentMultiReply
-	(*AssignmentListReply)(nil),                    // 22: shared.assessment.v1.AssignmentListReply
-	(*OneAssignmentRequest)(nil),                   // 23: shared.assessment.v1.OneAssignmentRequest
-	(*MultiAssignmentRequest)(nil),                 // 24: shared.assessment.v1.MultiAssignmentRequest
-	(*AssignmentChangeDetailReply)(nil),            // 25: shared.assessment.v1.AssignmentChangeDetailReply
-	(*AssignmentChangeMultiReply)(nil),             // 26: shared.assessment.v1.AssignmentChangeMultiReply
-	(*AssignmentChangeListReply)(nil),              // 27: shared.assessment.v1.AssignmentChangeListReply
-	(*OneAssignmentChangeRequest)(nil),             // 28: shared.assessment.v1.OneAssignmentChangeRequest
-	(*MultiAssignmentChangeRequest)(nil),           // 29: shared.assessment.v1.MultiAssignmentChangeRequest
-	(*AssignmentPublicationDetailReply)(nil),       // 30: shared.assessment.v1.AssignmentPublicationDetailReply
-	(*AssignmentPublicationMultiReply)(nil),        // 31: shared.assessment.v1.AssignmentPublicationMultiReply
-	(*AssignmentPublicationListReply)(nil),         // 32: shared.assessment.v1.AssignmentPublicationListReply
-	(*OneAssignmentPublicationRequest)(nil),        // 33: shared.assessment.v1.OneAssignmentPublicationRequest
-	(*MultiAssignmentPublicationRequest)(nil),      // 34: shared.assessment.v1.MultiAssignmentPublicationRequest
-	(*AttemptDetailReply)(nil),                     // 35: shared.assessment.v1.AttemptDetailReply
-	(*AttemptMultiReply)(nil),                      // 36: shared.assessment.v1.AttemptMultiReply
-	(*AttemptListReply)(nil),                       // 37: shared.assessment.v1.AttemptListReply
-	(*OneAttemptRequest)(nil),                      // 38: shared.assessment.v1.OneAttemptRequest
-	(*MultiAttemptRequest)(nil),                    // 39: shared.assessment.v1.MultiAttemptRequest
-	(*AttemptItemDetailReply)(nil),                 // 40: shared.assessment.v1.AttemptItemDetailReply
-	(*AttemptItemMultiReply)(nil),                  // 41: shared.assessment.v1.AttemptItemMultiReply
-	(*AttemptItemListReply)(nil),                   // 42: shared.assessment.v1.AttemptItemListReply
-	(*OneAttemptItemRequest)(nil),                  // 43: shared.assessment.v1.OneAttemptItemRequest
-	(*MultiAttemptItemRequest)(nil),                // 44: shared.assessment.v1.MultiAttemptItemRequest
-	(*BankDetailReply)(nil),                        // 45: shared.assessment.v1.BankDetailReply
-	(*BankMultiReply)(nil),                         // 46: shared.assessment.v1.BankMultiReply
-	(*BankListReply)(nil),                          // 47: shared.assessment.v1.BankListReply
-	(*OneBankRequest)(nil),                         // 48: shared.assessment.v1.OneBankRequest
-	(*MultiBankRequest)(nil),                       // 49: shared.assessment.v1.MultiBankRequest
-	(*BankGrantDetailReply)(nil),                   // 50: shared.assessment.v1.BankGrantDetailReply
-	(*BankGrantMultiReply)(nil),                    // 51: shared.assessment.v1.BankGrantMultiReply
-	(*BankGrantListReply)(nil),                     // 52: shared.assessment.v1.BankGrantListReply
-	(*OneBankGrantRequest)(nil),                    // 53: shared.assessment.v1.OneBankGrantRequest
-	(*MultiBankGrantRequest)(nil),                  // 54: shared.assessment.v1.MultiBankGrantRequest
-	(*CandidateStateDetailReply)(nil),              // 55: shared.assessment.v1.CandidateStateDetailReply
-	(*CandidateStateMultiReply)(nil),               // 56: shared.assessment.v1.CandidateStateMultiReply
-	(*CandidateStateListReply)(nil),                // 57: shared.assessment.v1.CandidateStateListReply
-	(*OneCandidateStateRequest)(nil),               // 58: shared.assessment.v1.OneCandidateStateRequest
-	(*MultiCandidateStateRequest)(nil),             // 59: shared.assessment.v1.MultiCandidateStateRequest
-	(*CommandReceiptDetailReply)(nil),              // 60: shared.assessment.v1.CommandReceiptDetailReply
-	(*CommandReceiptMultiReply)(nil),               // 61: shared.assessment.v1.CommandReceiptMultiReply
-	(*CommandReceiptListReply)(nil),                // 62: shared.assessment.v1.CommandReceiptListReply
-	(*OneCommandReceiptRequest)(nil),               // 63: shared.assessment.v1.OneCommandReceiptRequest
-	(*MultiCommandReceiptRequest)(nil),             // 64: shared.assessment.v1.MultiCommandReceiptRequest
-	(*EffectiveResultChangeDetailReply)(nil),       // 65: shared.assessment.v1.EffectiveResultChangeDetailReply
-	(*EffectiveResultChangeMultiReply)(nil),        // 66: shared.assessment.v1.EffectiveResultChangeMultiReply
-	(*EffectiveResultChangeListReply)(nil),         // 67: shared.assessment.v1.EffectiveResultChangeListReply
-	(*OneEffectiveResultChangeRequest)(nil),        // 68: shared.assessment.v1.OneEffectiveResultChangeRequest
-	(*MultiEffectiveResultChangeRequest)(nil),      // 69: shared.assessment.v1.MultiEffectiveResultChangeRequest
-	(*GradingRoundDetailReply)(nil),                // 70: shared.assessment.v1.GradingRoundDetailReply
-	(*GradingRoundMultiReply)(nil),                 // 71: shared.assessment.v1.GradingRoundMultiReply
-	(*GradingRoundListReply)(nil),                  // 72: shared.assessment.v1.GradingRoundListReply
-	(*OneGradingRoundRequest)(nil),                 // 73: shared.assessment.v1.OneGradingRoundRequest
-	(*MultiGradingRoundRequest)(nil),               // 74: shared.assessment.v1.MultiGradingRoundRequest
-	(*ItemDecisionDetailReply)(nil),                // 75: shared.assessment.v1.ItemDecisionDetailReply
-	(*ItemDecisionMultiReply)(nil),                 // 76: shared.assessment.v1.ItemDecisionMultiReply
-	(*ItemDecisionListReply)(nil),                  // 77: shared.assessment.v1.ItemDecisionListReply
-	(*OneItemDecisionRequest)(nil),                 // 78: shared.assessment.v1.OneItemDecisionRequest
-	(*MultiItemDecisionRequest)(nil),               // 79: shared.assessment.v1.MultiItemDecisionRequest
-	(*MistakeEntryDetailReply)(nil),                // 80: shared.assessment.v1.MistakeEntryDetailReply
-	(*MistakeEntryMultiReply)(nil),                 // 81: shared.assessment.v1.MistakeEntryMultiReply
-	(*MistakeEntryListReply)(nil),                  // 82: shared.assessment.v1.MistakeEntryListReply
-	(*OneMistakeEntryRequest)(nil),                 // 83: shared.assessment.v1.OneMistakeEntryRequest
-	(*MultiMistakeEntryRequest)(nil),               // 84: shared.assessment.v1.MultiMistakeEntryRequest
-	(*MistakeFactDetailReply)(nil),                 // 85: shared.assessment.v1.MistakeFactDetailReply
-	(*MistakeFactMultiReply)(nil),                  // 86: shared.assessment.v1.MistakeFactMultiReply
-	(*MistakeFactListReply)(nil),                   // 87: shared.assessment.v1.MistakeFactListReply
-	(*OneMistakeFactRequest)(nil),                  // 88: shared.assessment.v1.OneMistakeFactRequest
-	(*MultiMistakeFactRequest)(nil),                // 89: shared.assessment.v1.MultiMistakeFactRequest
-	(*OutboxDetailReply)(nil),                      // 90: shared.assessment.v1.OutboxDetailReply
-	(*OutboxMultiReply)(nil),                       // 91: shared.assessment.v1.OutboxMultiReply
-	(*OutboxListReply)(nil),                        // 92: shared.assessment.v1.OutboxListReply
-	(*OneOutboxRequest)(nil),                       // 93: shared.assessment.v1.OneOutboxRequest
-	(*MultiOutboxRequest)(nil),                     // 94: shared.assessment.v1.MultiOutboxRequest
-	(*PaperDetailReply)(nil),                       // 95: shared.assessment.v1.PaperDetailReply
-	(*PaperMultiReply)(nil),                        // 96: shared.assessment.v1.PaperMultiReply
-	(*PaperRowsItem)(nil),                          // 97: shared.assessment.v1.PaperRowsItem
-	(*PaperRowsReply)(nil),                         // 98: shared.assessment.v1.PaperRowsReply
-	(*PaperListReply)(nil),                         // 99: shared.assessment.v1.PaperListReply
-	(*OnePaperRequest)(nil),                        // 100: shared.assessment.v1.OnePaperRequest
-	(*MultiPaperRequest)(nil),                      // 101: shared.assessment.v1.MultiPaperRequest
-	(*PaperDraftInput)(nil),                        // 102: shared.assessment.v1.PaperDraftInput
-	(*AddPaperRequest)(nil),                        // 103: shared.assessment.v1.AddPaperRequest
-	(*AddPaperDraftRequest)(nil),                   // 104: shared.assessment.v1.AddPaperDraftRequest
-	(*EditPaperDraftRequest)(nil),                  // 105: shared.assessment.v1.EditPaperDraftRequest
-	(*PublishPaperDraftRequest)(nil),               // 106: shared.assessment.v1.PublishPaperDraftRequest
-	(*DelPaperDraftRequest)(nil),                   // 107: shared.assessment.v1.DelPaperDraftRequest
-	(*ActivatePaperVersionRequest)(nil),            // 108: shared.assessment.v1.ActivatePaperVersionRequest
-	(*PaperItemDetailReply)(nil),                   // 109: shared.assessment.v1.PaperItemDetailReply
-	(*PaperItemMultiReply)(nil),                    // 110: shared.assessment.v1.PaperItemMultiReply
-	(*PaperItemListReply)(nil),                     // 111: shared.assessment.v1.PaperItemListReply
-	(*OnePaperItemRequest)(nil),                    // 112: shared.assessment.v1.OnePaperItemRequest
-	(*MultiPaperItemRequest)(nil),                  // 113: shared.assessment.v1.MultiPaperItemRequest
-	(*PaperPublicationDetailReply)(nil),            // 114: shared.assessment.v1.PaperPublicationDetailReply
-	(*PaperPublicationMultiReply)(nil),             // 115: shared.assessment.v1.PaperPublicationMultiReply
-	(*PaperPublicationListReply)(nil),              // 116: shared.assessment.v1.PaperPublicationListReply
-	(*OnePaperPublicationRequest)(nil),             // 117: shared.assessment.v1.OnePaperPublicationRequest
-	(*MultiPaperPublicationRequest)(nil),           // 118: shared.assessment.v1.MultiPaperPublicationRequest
-	(*PaperSectionDetailReply)(nil),                // 119: shared.assessment.v1.PaperSectionDetailReply
-	(*PaperSectionMultiReply)(nil),                 // 120: shared.assessment.v1.PaperSectionMultiReply
-	(*PaperSectionListReply)(nil),                  // 121: shared.assessment.v1.PaperSectionListReply
-	(*OnePaperSectionRequest)(nil),                 // 122: shared.assessment.v1.OnePaperSectionRequest
-	(*MultiPaperSectionRequest)(nil),               // 123: shared.assessment.v1.MultiPaperSectionRequest
-	(*PaperVersionDetailReply)(nil),                // 124: shared.assessment.v1.PaperVersionDetailReply
-	(*PaperVersionMultiReply)(nil),                 // 125: shared.assessment.v1.PaperVersionMultiReply
-	(*PaperVersionRowsItem)(nil),                   // 126: shared.assessment.v1.PaperVersionRowsItem
-	(*PaperVersionRowsReply)(nil),                  // 127: shared.assessment.v1.PaperVersionRowsReply
-	(*PaperVersionListReply)(nil),                  // 128: shared.assessment.v1.PaperVersionListReply
-	(*OnePaperVersionRequest)(nil),                 // 129: shared.assessment.v1.OnePaperVersionRequest
-	(*MultiPaperVersionRequest)(nil),               // 130: shared.assessment.v1.MultiPaperVersionRequest
-	(*QuestionDetailReply)(nil),                    // 131: shared.assessment.v1.QuestionDetailReply
-	(*QuestionMultiReply)(nil),                     // 132: shared.assessment.v1.QuestionMultiReply
-	(*QuestionRowsItem)(nil),                       // 133: shared.assessment.v1.QuestionRowsItem
-	(*QuestionRowsReply)(nil),                      // 134: shared.assessment.v1.QuestionRowsReply
-	(*QuestionListReply)(nil),                      // 135: shared.assessment.v1.QuestionListReply
-	(*OneQuestionRequest)(nil),                     // 136: shared.assessment.v1.OneQuestionRequest
-	(*MultiQuestionRequest)(nil),                   // 137: shared.assessment.v1.MultiQuestionRequest
-	(*QuestionDraftInput)(nil),                     // 138: shared.assessment.v1.QuestionDraftInput
-	(*AddQuestionRequest)(nil),                     // 139: shared.assessment.v1.AddQuestionRequest
-	(*AddQuestionDraftRequest)(nil),                // 140: shared.assessment.v1.AddQuestionDraftRequest
-	(*EditQuestionDraftRequest)(nil),               // 141: shared.assessment.v1.EditQuestionDraftRequest
-	(*PublishQuestionDraftRequest)(nil),            // 142: shared.assessment.v1.PublishQuestionDraftRequest
-	(*DelQuestionDraftRequest)(nil),                // 143: shared.assessment.v1.DelQuestionDraftRequest
-	(*ActivateQuestionVersionRequest)(nil),         // 144: shared.assessment.v1.ActivateQuestionVersionRequest
-	(*QuestionNodeDetailReply)(nil),                // 145: shared.assessment.v1.QuestionNodeDetailReply
-	(*QuestionNodeMultiReply)(nil),                 // 146: shared.assessment.v1.QuestionNodeMultiReply
-	(*QuestionNodeListReply)(nil),                  // 147: shared.assessment.v1.QuestionNodeListReply
-	(*OneQuestionNodeRequest)(nil),                 // 148: shared.assessment.v1.OneQuestionNodeRequest
-	(*MultiQuestionNodeRequest)(nil),               // 149: shared.assessment.v1.MultiQuestionNodeRequest
-	(*QuestionPublicationDetailReply)(nil),         // 150: shared.assessment.v1.QuestionPublicationDetailReply
-	(*QuestionPublicationMultiReply)(nil),          // 151: shared.assessment.v1.QuestionPublicationMultiReply
-	(*QuestionPublicationListReply)(nil),           // 152: shared.assessment.v1.QuestionPublicationListReply
-	(*OneQuestionPublicationRequest)(nil),          // 153: shared.assessment.v1.OneQuestionPublicationRequest
-	(*MultiQuestionPublicationRequest)(nil),        // 154: shared.assessment.v1.MultiQuestionPublicationRequest
-	(*QuestionSecretDetailReply)(nil),              // 155: shared.assessment.v1.QuestionSecretDetailReply
-	(*QuestionSecretMultiReply)(nil),               // 156: shared.assessment.v1.QuestionSecretMultiReply
-	(*QuestionSecretListReply)(nil),                // 157: shared.assessment.v1.QuestionSecretListReply
-	(*OneQuestionSecretRequest)(nil),               // 158: shared.assessment.v1.OneQuestionSecretRequest
-	(*MultiQuestionSecretRequest)(nil),             // 159: shared.assessment.v1.MultiQuestionSecretRequest
-	(*QuestionVersionDetailReply)(nil),             // 160: shared.assessment.v1.QuestionVersionDetailReply
-	(*QuestionVersionMultiReply)(nil),              // 161: shared.assessment.v1.QuestionVersionMultiReply
-	(*QuestionVersionRowsItem)(nil),                // 162: shared.assessment.v1.QuestionVersionRowsItem
-	(*QuestionVersionRowsReply)(nil),               // 163: shared.assessment.v1.QuestionVersionRowsReply
-	(*QuestionVersionListReply)(nil),               // 164: shared.assessment.v1.QuestionVersionListReply
-	(*OneQuestionVersionRequest)(nil),              // 165: shared.assessment.v1.OneQuestionVersionRequest
-	(*MultiQuestionVersionRequest)(nil),            // 166: shared.assessment.v1.MultiQuestionVersionRequest
-	(*RegradeBatchDetailReply)(nil),                // 167: shared.assessment.v1.RegradeBatchDetailReply
-	(*RegradeBatchMultiReply)(nil),                 // 168: shared.assessment.v1.RegradeBatchMultiReply
-	(*RegradeBatchListReply)(nil),                  // 169: shared.assessment.v1.RegradeBatchListReply
-	(*OneRegradeBatchRequest)(nil),                 // 170: shared.assessment.v1.OneRegradeBatchRequest
-	(*MultiRegradeBatchRequest)(nil),               // 171: shared.assessment.v1.MultiRegradeBatchRequest
-	(*RegradeTargetDetailReply)(nil),               // 172: shared.assessment.v1.RegradeTargetDetailReply
-	(*RegradeTargetMultiReply)(nil),                // 173: shared.assessment.v1.RegradeTargetMultiReply
-	(*RegradeTargetListReply)(nil),                 // 174: shared.assessment.v1.RegradeTargetListReply
-	(*OneRegradeTargetRequest)(nil),                // 175: shared.assessment.v1.OneRegradeTargetRequest
-	(*MultiRegradeTargetRequest)(nil),              // 176: shared.assessment.v1.MultiRegradeTargetRequest
-	(*ResultRevisionDetailReply)(nil),              // 177: shared.assessment.v1.ResultRevisionDetailReply
-	(*ResultRevisionMultiReply)(nil),               // 178: shared.assessment.v1.ResultRevisionMultiReply
-	(*ResultRevisionListReply)(nil),                // 179: shared.assessment.v1.ResultRevisionListReply
-	(*OneResultRevisionRequest)(nil),               // 180: shared.assessment.v1.OneResultRevisionRequest
-	(*MultiResultRevisionRequest)(nil),             // 181: shared.assessment.v1.MultiResultRevisionRequest
-	(*ReviewTaskDetailReply)(nil),                  // 182: shared.assessment.v1.ReviewTaskDetailReply
-	(*ReviewTaskMultiReply)(nil),                   // 183: shared.assessment.v1.ReviewTaskMultiReply
-	(*ReviewTaskListReply)(nil),                    // 184: shared.assessment.v1.ReviewTaskListReply
-	(*OneReviewTaskRequest)(nil),                   // 185: shared.assessment.v1.OneReviewTaskRequest
-	(*MultiReviewTaskRequest)(nil),                 // 186: shared.assessment.v1.MultiReviewTaskRequest
-	(*RosterBatchDetailReply)(nil),                 // 187: shared.assessment.v1.RosterBatchDetailReply
-	(*RosterBatchMultiReply)(nil),                  // 188: shared.assessment.v1.RosterBatchMultiReply
-	(*RosterBatchListReply)(nil),                   // 189: shared.assessment.v1.RosterBatchListReply
-	(*OneRosterBatchRequest)(nil),                  // 190: shared.assessment.v1.OneRosterBatchRequest
-	(*MultiRosterBatchRequest)(nil),                // 191: shared.assessment.v1.MultiRosterBatchRequest
-	(*RosterEntryDetailReply)(nil),                 // 192: shared.assessment.v1.RosterEntryDetailReply
-	(*RosterEntryMultiReply)(nil),                  // 193: shared.assessment.v1.RosterEntryMultiReply
-	(*RosterEntryListReply)(nil),                   // 194: shared.assessment.v1.RosterEntryListReply
-	(*OneRosterEntryRequest)(nil),                  // 195: shared.assessment.v1.OneRosterEntryRequest
-	(*MultiRosterEntryRequest)(nil),                // 196: shared.assessment.v1.MultiRosterEntryRequest
-	(*RubricDetailReply)(nil),                      // 197: shared.assessment.v1.RubricDetailReply
-	(*RubricMultiReply)(nil),                       // 198: shared.assessment.v1.RubricMultiReply
-	(*RubricRowsItem)(nil),                         // 199: shared.assessment.v1.RubricRowsItem
-	(*RubricRowsReply)(nil),                        // 200: shared.assessment.v1.RubricRowsReply
-	(*RubricListReply)(nil),                        // 201: shared.assessment.v1.RubricListReply
-	(*OneRubricRequest)(nil),                       // 202: shared.assessment.v1.OneRubricRequest
-	(*MultiRubricRequest)(nil),                     // 203: shared.assessment.v1.MultiRubricRequest
-	(*RubricDraftInput)(nil),                       // 204: shared.assessment.v1.RubricDraftInput
-	(*AddRubricRequest)(nil),                       // 205: shared.assessment.v1.AddRubricRequest
-	(*AddRubricDraftRequest)(nil),                  // 206: shared.assessment.v1.AddRubricDraftRequest
-	(*EditRubricDraftRequest)(nil),                 // 207: shared.assessment.v1.EditRubricDraftRequest
-	(*PublishRubricDraftRequest)(nil),              // 208: shared.assessment.v1.PublishRubricDraftRequest
-	(*DelRubricDraftRequest)(nil),                  // 209: shared.assessment.v1.DelRubricDraftRequest
-	(*ActivateRubricVersionRequest)(nil),           // 210: shared.assessment.v1.ActivateRubricVersionRequest
-	(*RubricPublicationDetailReply)(nil),           // 211: shared.assessment.v1.RubricPublicationDetailReply
-	(*RubricPublicationMultiReply)(nil),            // 212: shared.assessment.v1.RubricPublicationMultiReply
-	(*RubricPublicationListReply)(nil),             // 213: shared.assessment.v1.RubricPublicationListReply
-	(*OneRubricPublicationRequest)(nil),            // 214: shared.assessment.v1.OneRubricPublicationRequest
-	(*MultiRubricPublicationRequest)(nil),          // 215: shared.assessment.v1.MultiRubricPublicationRequest
-	(*RubricVersionDetailReply)(nil),               // 216: shared.assessment.v1.RubricVersionDetailReply
-	(*RubricVersionMultiReply)(nil),                // 217: shared.assessment.v1.RubricVersionMultiReply
-	(*RubricVersionRowsItem)(nil),                  // 218: shared.assessment.v1.RubricVersionRowsItem
-	(*RubricVersionRowsReply)(nil),                 // 219: shared.assessment.v1.RubricVersionRowsReply
-	(*RubricVersionListReply)(nil),                 // 220: shared.assessment.v1.RubricVersionListReply
-	(*OneRubricVersionRequest)(nil),                // 221: shared.assessment.v1.OneRubricVersionRequest
-	(*MultiRubricVersionRequest)(nil),              // 222: shared.assessment.v1.MultiRubricVersionRequest
-	(*SourceBindingDetailReply)(nil),               // 223: shared.assessment.v1.SourceBindingDetailReply
-	(*SourceBindingMultiReply)(nil),                // 224: shared.assessment.v1.SourceBindingMultiReply
-	(*SourceBindingListReply)(nil),                 // 225: shared.assessment.v1.SourceBindingListReply
-	(*OneSourceBindingRequest)(nil),                // 226: shared.assessment.v1.OneSourceBindingRequest
-	(*MultiSourceBindingRequest)(nil),              // 227: shared.assessment.v1.MultiSourceBindingRequest
-	(*SubmissionDetailReply)(nil),                  // 228: shared.assessment.v1.SubmissionDetailReply
-	(*SubmissionMultiReply)(nil),                   // 229: shared.assessment.v1.SubmissionMultiReply
-	(*SubmissionListReply)(nil),                    // 230: shared.assessment.v1.SubmissionListReply
-	(*OneSubmissionRequest)(nil),                   // 231: shared.assessment.v1.OneSubmissionRequest
-	(*MultiSubmissionRequest)(nil),                 // 232: shared.assessment.v1.MultiSubmissionRequest
-	(*VersionHoldDetailReply)(nil),                 // 233: shared.assessment.v1.VersionHoldDetailReply
-	(*VersionHoldMultiReply)(nil),                  // 234: shared.assessment.v1.VersionHoldMultiReply
-	(*VersionHoldListReply)(nil),                   // 235: shared.assessment.v1.VersionHoldListReply
-	(*OneVersionHoldRequest)(nil),                  // 236: shared.assessment.v1.OneVersionHoldRequest
-	(*MultiVersionHoldRequest)(nil),                // 237: shared.assessment.v1.MultiVersionHoldRequest
-	(*AppealPortalDetailReply)(nil),                // 238: shared.assessment.v1.AppealPortalDetailReply
-	(*AppealPortalMultiReply)(nil),                 // 239: shared.assessment.v1.AppealPortalMultiReply
-	(*AppealPortalListReply)(nil),                  // 240: shared.assessment.v1.AppealPortalListReply
-	(*AssignmentPortalDetailReply)(nil),            // 241: shared.assessment.v1.AssignmentPortalDetailReply
-	(*AssignmentPortalMultiReply)(nil),             // 242: shared.assessment.v1.AssignmentPortalMultiReply
-	(*AssignmentPortalListReply)(nil),              // 243: shared.assessment.v1.AssignmentPortalListReply
-	(*AssignmentPublicationPortalDetailReply)(nil), // 244: shared.assessment.v1.AssignmentPublicationPortalDetailReply
-	(*AssignmentPublicationPortalMultiReply)(nil),  // 245: shared.assessment.v1.AssignmentPublicationPortalMultiReply
-	(*AssignmentPublicationPortalListReply)(nil),   // 246: shared.assessment.v1.AssignmentPublicationPortalListReply
-	(*AttemptPortalDetailReply)(nil),               // 247: shared.assessment.v1.AttemptPortalDetailReply
-	(*AttemptPortalMultiReply)(nil),                // 248: shared.assessment.v1.AttemptPortalMultiReply
-	(*AttemptPortalListReply)(nil),                 // 249: shared.assessment.v1.AttemptPortalListReply
-	(*BankPortalDetailReply)(nil),                  // 250: shared.assessment.v1.BankPortalDetailReply
-	(*BankPortalMultiReply)(nil),                   // 251: shared.assessment.v1.BankPortalMultiReply
-	(*BankPortalListReply)(nil),                    // 252: shared.assessment.v1.BankPortalListReply
-	(*BankGrantPortalDetailReply)(nil),             // 253: shared.assessment.v1.BankGrantPortalDetailReply
-	(*BankGrantPortalMultiReply)(nil),              // 254: shared.assessment.v1.BankGrantPortalMultiReply
-	(*BankGrantPortalListReply)(nil),               // 255: shared.assessment.v1.BankGrantPortalListReply
-	(*CandidateStatePortalDetailReply)(nil),        // 256: shared.assessment.v1.CandidateStatePortalDetailReply
-	(*CandidateStatePortalMultiReply)(nil),         // 257: shared.assessment.v1.CandidateStatePortalMultiReply
-	(*CandidateStatePortalListReply)(nil),          // 258: shared.assessment.v1.CandidateStatePortalListReply
-	(*MistakeEntryPortalDetailReply)(nil),          // 259: shared.assessment.v1.MistakeEntryPortalDetailReply
-	(*MistakeEntryPortalMultiReply)(nil),           // 260: shared.assessment.v1.MistakeEntryPortalMultiReply
-	(*MistakeEntryPortalListReply)(nil),            // 261: shared.assessment.v1.MistakeEntryPortalListReply
-	(*PaperPortalDetailReply)(nil),                 // 262: shared.assessment.v1.PaperPortalDetailReply
-	(*PaperPortalMultiReply)(nil),                  // 263: shared.assessment.v1.PaperPortalMultiReply
-	(*PaperPortalListReply)(nil),                   // 264: shared.assessment.v1.PaperPortalListReply
-	(*PaperPublicationPortalDetailReply)(nil),      // 265: shared.assessment.v1.PaperPublicationPortalDetailReply
-	(*PaperPublicationPortalMultiReply)(nil),       // 266: shared.assessment.v1.PaperPublicationPortalMultiReply
-	(*PaperPublicationPortalListReply)(nil),        // 267: shared.assessment.v1.PaperPublicationPortalListReply
-	(*PaperVersionPortalDetailReply)(nil),          // 268: shared.assessment.v1.PaperVersionPortalDetailReply
-	(*PaperVersionPortalMultiReply)(nil),           // 269: shared.assessment.v1.PaperVersionPortalMultiReply
-	(*PaperVersionPortalRowsItem)(nil),             // 270: shared.assessment.v1.PaperVersionPortalRowsItem
-	(*PaperVersionPortalRowsReply)(nil),            // 271: shared.assessment.v1.PaperVersionPortalRowsReply
-	(*PaperVersionPortalListReply)(nil),            // 272: shared.assessment.v1.PaperVersionPortalListReply
-	(*QuestionPortalDetailReply)(nil),              // 273: shared.assessment.v1.QuestionPortalDetailReply
-	(*QuestionPortalMultiReply)(nil),               // 274: shared.assessment.v1.QuestionPortalMultiReply
-	(*QuestionPortalListReply)(nil),                // 275: shared.assessment.v1.QuestionPortalListReply
-	(*QuestionPublicationPortalDetailReply)(nil),   // 276: shared.assessment.v1.QuestionPublicationPortalDetailReply
-	(*QuestionPublicationPortalMultiReply)(nil),    // 277: shared.assessment.v1.QuestionPublicationPortalMultiReply
-	(*QuestionPublicationPortalListReply)(nil),     // 278: shared.assessment.v1.QuestionPublicationPortalListReply
-	(*QuestionVersionPortalDetailReply)(nil),       // 279: shared.assessment.v1.QuestionVersionPortalDetailReply
-	(*QuestionVersionPortalMultiReply)(nil),        // 280: shared.assessment.v1.QuestionVersionPortalMultiReply
-	(*QuestionVersionPortalRowsItem)(nil),          // 281: shared.assessment.v1.QuestionVersionPortalRowsItem
-	(*QuestionVersionPortalRowsReply)(nil),         // 282: shared.assessment.v1.QuestionVersionPortalRowsReply
-	(*QuestionVersionPortalListReply)(nil),         // 283: shared.assessment.v1.QuestionVersionPortalListReply
-	(*RegradeBatchPortalDetailReply)(nil),          // 284: shared.assessment.v1.RegradeBatchPortalDetailReply
-	(*RegradeBatchPortalMultiReply)(nil),           // 285: shared.assessment.v1.RegradeBatchPortalMultiReply
-	(*RegradeBatchPortalListReply)(nil),            // 286: shared.assessment.v1.RegradeBatchPortalListReply
-	(*RosterEntryPortalDetailReply)(nil),           // 287: shared.assessment.v1.RosterEntryPortalDetailReply
-	(*RosterEntryPortalMultiReply)(nil),            // 288: shared.assessment.v1.RosterEntryPortalMultiReply
-	(*RosterEntryPortalListReply)(nil),             // 289: shared.assessment.v1.RosterEntryPortalListReply
-	(*RubricPortalDetailReply)(nil),                // 290: shared.assessment.v1.RubricPortalDetailReply
-	(*RubricPortalMultiReply)(nil),                 // 291: shared.assessment.v1.RubricPortalMultiReply
-	(*RubricPortalListReply)(nil),                  // 292: shared.assessment.v1.RubricPortalListReply
-	(*RubricPublicationPortalDetailReply)(nil),     // 293: shared.assessment.v1.RubricPublicationPortalDetailReply
-	(*RubricPublicationPortalMultiReply)(nil),      // 294: shared.assessment.v1.RubricPublicationPortalMultiReply
-	(*RubricPublicationPortalListReply)(nil),       // 295: shared.assessment.v1.RubricPublicationPortalListReply
-	(*RubricVersionPortalDetailReply)(nil),         // 296: shared.assessment.v1.RubricVersionPortalDetailReply
-	(*RubricVersionPortalMultiReply)(nil),          // 297: shared.assessment.v1.RubricVersionPortalMultiReply
-	(*RubricVersionPortalRowsItem)(nil),            // 298: shared.assessment.v1.RubricVersionPortalRowsItem
-	(*RubricVersionPortalRowsReply)(nil),           // 299: shared.assessment.v1.RubricVersionPortalRowsReply
-	(*RubricVersionPortalListReply)(nil),           // 300: shared.assessment.v1.RubricVersionPortalListReply
-	(*SourceBindingPortalDetailReply)(nil),         // 301: shared.assessment.v1.SourceBindingPortalDetailReply
-	(*SourceBindingPortalMultiReply)(nil),          // 302: shared.assessment.v1.SourceBindingPortalMultiReply
-	(*SourceBindingPortalListReply)(nil),           // 303: shared.assessment.v1.SourceBindingPortalListReply
-	(*VersionHoldPortalDetailReply)(nil),           // 304: shared.assessment.v1.VersionHoldPortalDetailReply
-	(*VersionHoldPortalMultiReply)(nil),            // 305: shared.assessment.v1.VersionHoldPortalMultiReply
-	(*VersionHoldPortalListReply)(nil),             // 306: shared.assessment.v1.VersionHoldPortalListReply
-	(*timestamppb.Timestamp)(nil),                  // 307: google.protobuf.Timestamp
+	(*AIGradeRunDetailReply)(nil),                      // 0: shared.assessment.v1.AIGradeRunDetailReply
+	(*AIGradeRunMultiReply)(nil),                       // 1: shared.assessment.v1.AIGradeRunMultiReply
+	(*AIGradeRunListReply)(nil),                        // 2: shared.assessment.v1.AIGradeRunListReply
+	(*OneAIGradeRunRequest)(nil),                       // 3: shared.assessment.v1.OneAIGradeRunRequest
+	(*MultiAIGradeRunRequest)(nil),                     // 4: shared.assessment.v1.MultiAIGradeRunRequest
+	(*AppealDetailReply)(nil),                          // 5: shared.assessment.v1.AppealDetailReply
+	(*AppealMultiReply)(nil),                           // 6: shared.assessment.v1.AppealMultiReply
+	(*AppealListReply)(nil),                            // 7: shared.assessment.v1.AppealListReply
+	(*OneAppealRequest)(nil),                           // 8: shared.assessment.v1.OneAppealRequest
+	(*MultiAppealRequest)(nil),                         // 9: shared.assessment.v1.MultiAppealRequest
+	(*ApprovalExecutionDetailReply)(nil),               // 10: shared.assessment.v1.ApprovalExecutionDetailReply
+	(*ApprovalExecutionMultiReply)(nil),                // 11: shared.assessment.v1.ApprovalExecutionMultiReply
+	(*ApprovalExecutionListReply)(nil),                 // 12: shared.assessment.v1.ApprovalExecutionListReply
+	(*OneApprovalExecutionRequest)(nil),                // 13: shared.assessment.v1.OneApprovalExecutionRequest
+	(*MultiApprovalExecutionRequest)(nil),              // 14: shared.assessment.v1.MultiApprovalExecutionRequest
+	(*AssignmentDetailReply)(nil),                      // 15: shared.assessment.v1.AssignmentDetailReply
+	(*AssignmentMultiReply)(nil),                       // 16: shared.assessment.v1.AssignmentMultiReply
+	(*AssignmentListReply)(nil),                        // 17: shared.assessment.v1.AssignmentListReply
+	(*OneAssignmentRequest)(nil),                       // 18: shared.assessment.v1.OneAssignmentRequest
+	(*MultiAssignmentRequest)(nil),                     // 19: shared.assessment.v1.MultiAssignmentRequest
+	(*AssignmentPublicationDetailReply)(nil),           // 20: shared.assessment.v1.AssignmentPublicationDetailReply
+	(*AssignmentPublicationMultiReply)(nil),            // 21: shared.assessment.v1.AssignmentPublicationMultiReply
+	(*AssignmentPublicationListReply)(nil),             // 22: shared.assessment.v1.AssignmentPublicationListReply
+	(*OneAssignmentPublicationRequest)(nil),            // 23: shared.assessment.v1.OneAssignmentPublicationRequest
+	(*MultiAssignmentPublicationRequest)(nil),          // 24: shared.assessment.v1.MultiAssignmentPublicationRequest
+	(*AssignmentRevisionDetailReply)(nil),              // 25: shared.assessment.v1.AssignmentRevisionDetailReply
+	(*AssignmentRevisionMultiReply)(nil),               // 26: shared.assessment.v1.AssignmentRevisionMultiReply
+	(*AssignmentRevisionListReply)(nil),                // 27: shared.assessment.v1.AssignmentRevisionListReply
+	(*OneAssignmentRevisionRequest)(nil),               // 28: shared.assessment.v1.OneAssignmentRevisionRequest
+	(*MultiAssignmentRevisionRequest)(nil),             // 29: shared.assessment.v1.MultiAssignmentRevisionRequest
+	(*AttemptDetailReply)(nil),                         // 30: shared.assessment.v1.AttemptDetailReply
+	(*AttemptMultiReply)(nil),                          // 31: shared.assessment.v1.AttemptMultiReply
+	(*AttemptListReply)(nil),                           // 32: shared.assessment.v1.AttemptListReply
+	(*OneAttemptRequest)(nil),                          // 33: shared.assessment.v1.OneAttemptRequest
+	(*MultiAttemptRequest)(nil),                        // 34: shared.assessment.v1.MultiAttemptRequest
+	(*AttemptItemDetailReply)(nil),                     // 35: shared.assessment.v1.AttemptItemDetailReply
+	(*AttemptItemMultiReply)(nil),                      // 36: shared.assessment.v1.AttemptItemMultiReply
+	(*AttemptItemListReply)(nil),                       // 37: shared.assessment.v1.AttemptItemListReply
+	(*OneAttemptItemRequest)(nil),                      // 38: shared.assessment.v1.OneAttemptItemRequest
+	(*MultiAttemptItemRequest)(nil),                    // 39: shared.assessment.v1.MultiAttemptItemRequest
+	(*BankDetailReply)(nil),                            // 40: shared.assessment.v1.BankDetailReply
+	(*BankMultiReply)(nil),                             // 41: shared.assessment.v1.BankMultiReply
+	(*BankListReply)(nil),                              // 42: shared.assessment.v1.BankListReply
+	(*OneBankRequest)(nil),                             // 43: shared.assessment.v1.OneBankRequest
+	(*MultiBankRequest)(nil),                           // 44: shared.assessment.v1.MultiBankRequest
+	(*BankGrantDetailReply)(nil),                       // 45: shared.assessment.v1.BankGrantDetailReply
+	(*BankGrantMultiReply)(nil),                        // 46: shared.assessment.v1.BankGrantMultiReply
+	(*BankGrantListReply)(nil),                         // 47: shared.assessment.v1.BankGrantListReply
+	(*OneBankGrantRequest)(nil),                        // 48: shared.assessment.v1.OneBankGrantRequest
+	(*MultiBankGrantRequest)(nil),                      // 49: shared.assessment.v1.MultiBankGrantRequest
+	(*CandidateStateDetailReply)(nil),                  // 50: shared.assessment.v1.CandidateStateDetailReply
+	(*CandidateStateMultiReply)(nil),                   // 51: shared.assessment.v1.CandidateStateMultiReply
+	(*CandidateStateListReply)(nil),                    // 52: shared.assessment.v1.CandidateStateListReply
+	(*OneCandidateStateRequest)(nil),                   // 53: shared.assessment.v1.OneCandidateStateRequest
+	(*MultiCandidateStateRequest)(nil),                 // 54: shared.assessment.v1.MultiCandidateStateRequest
+	(*CommandReceiptDetailReply)(nil),                  // 55: shared.assessment.v1.CommandReceiptDetailReply
+	(*CommandReceiptMultiReply)(nil),                   // 56: shared.assessment.v1.CommandReceiptMultiReply
+	(*CommandReceiptListReply)(nil),                    // 57: shared.assessment.v1.CommandReceiptListReply
+	(*OneCommandReceiptRequest)(nil),                   // 58: shared.assessment.v1.OneCommandReceiptRequest
+	(*MultiCommandReceiptRequest)(nil),                 // 59: shared.assessment.v1.MultiCommandReceiptRequest
+	(*DefinitionDetailReply)(nil),                      // 60: shared.assessment.v1.DefinitionDetailReply
+	(*DefinitionMultiReply)(nil),                       // 61: shared.assessment.v1.DefinitionMultiReply
+	(*DefinitionRowsItem)(nil),                         // 62: shared.assessment.v1.DefinitionRowsItem
+	(*DefinitionRowsReply)(nil),                        // 63: shared.assessment.v1.DefinitionRowsReply
+	(*DefinitionListReply)(nil),                        // 64: shared.assessment.v1.DefinitionListReply
+	(*OneDefinitionRequest)(nil),                       // 65: shared.assessment.v1.OneDefinitionRequest
+	(*MultiDefinitionRequest)(nil),                     // 66: shared.assessment.v1.MultiDefinitionRequest
+	(*DefinitionDraftInput)(nil),                       // 67: shared.assessment.v1.DefinitionDraftInput
+	(*AddDefinitionRequest)(nil),                       // 68: shared.assessment.v1.AddDefinitionRequest
+	(*AddDefinitionDraftRequest)(nil),                  // 69: shared.assessment.v1.AddDefinitionDraftRequest
+	(*EditDefinitionDraftRequest)(nil),                 // 70: shared.assessment.v1.EditDefinitionDraftRequest
+	(*PublishDefinitionDraftRequest)(nil),              // 71: shared.assessment.v1.PublishDefinitionDraftRequest
+	(*DelDefinitionDraftRequest)(nil),                  // 72: shared.assessment.v1.DelDefinitionDraftRequest
+	(*ActivateDefinitionVersionRequest)(nil),           // 73: shared.assessment.v1.ActivateDefinitionVersionRequest
+	(*DefinitionVersionDetailReply)(nil),               // 74: shared.assessment.v1.DefinitionVersionDetailReply
+	(*DefinitionVersionMultiReply)(nil),                // 75: shared.assessment.v1.DefinitionVersionMultiReply
+	(*DefinitionVersionRowsItem)(nil),                  // 76: shared.assessment.v1.DefinitionVersionRowsItem
+	(*DefinitionVersionRowsReply)(nil),                 // 77: shared.assessment.v1.DefinitionVersionRowsReply
+	(*DefinitionVersionListReply)(nil),                 // 78: shared.assessment.v1.DefinitionVersionListReply
+	(*OneDefinitionVersionRequest)(nil),                // 79: shared.assessment.v1.OneDefinitionVersionRequest
+	(*MultiDefinitionVersionRequest)(nil),              // 80: shared.assessment.v1.MultiDefinitionVersionRequest
+	(*EvaluationTargetDetailReply)(nil),                // 81: shared.assessment.v1.EvaluationTargetDetailReply
+	(*EvaluationTargetMultiReply)(nil),                 // 82: shared.assessment.v1.EvaluationTargetMultiReply
+	(*EvaluationTargetListReply)(nil),                  // 83: shared.assessment.v1.EvaluationTargetListReply
+	(*OneEvaluationTargetRequest)(nil),                 // 84: shared.assessment.v1.OneEvaluationTargetRequest
+	(*MultiEvaluationTargetRequest)(nil),               // 85: shared.assessment.v1.MultiEvaluationTargetRequest
+	(*EvaluationTaskDetailReply)(nil),                  // 86: shared.assessment.v1.EvaluationTaskDetailReply
+	(*EvaluationTaskMultiReply)(nil),                   // 87: shared.assessment.v1.EvaluationTaskMultiReply
+	(*EvaluationTaskListReply)(nil),                    // 88: shared.assessment.v1.EvaluationTaskListReply
+	(*OneEvaluationTaskRequest)(nil),                   // 89: shared.assessment.v1.OneEvaluationTaskRequest
+	(*MultiEvaluationTaskRequest)(nil),                 // 90: shared.assessment.v1.MultiEvaluationTaskRequest
+	(*GradingRoundDetailReply)(nil),                    // 91: shared.assessment.v1.GradingRoundDetailReply
+	(*GradingRoundMultiReply)(nil),                     // 92: shared.assessment.v1.GradingRoundMultiReply
+	(*GradingRoundListReply)(nil),                      // 93: shared.assessment.v1.GradingRoundListReply
+	(*OneGradingRoundRequest)(nil),                     // 94: shared.assessment.v1.OneGradingRoundRequest
+	(*MultiGradingRoundRequest)(nil),                   // 95: shared.assessment.v1.MultiGradingRoundRequest
+	(*MistakeEntryDetailReply)(nil),                    // 96: shared.assessment.v1.MistakeEntryDetailReply
+	(*MistakeEntryMultiReply)(nil),                     // 97: shared.assessment.v1.MistakeEntryMultiReply
+	(*MistakeEntryListReply)(nil),                      // 98: shared.assessment.v1.MistakeEntryListReply
+	(*OneMistakeEntryRequest)(nil),                     // 99: shared.assessment.v1.OneMistakeEntryRequest
+	(*MultiMistakeEntryRequest)(nil),                   // 100: shared.assessment.v1.MultiMistakeEntryRequest
+	(*MistakeFactDetailReply)(nil),                     // 101: shared.assessment.v1.MistakeFactDetailReply
+	(*MistakeFactMultiReply)(nil),                      // 102: shared.assessment.v1.MistakeFactMultiReply
+	(*MistakeFactListReply)(nil),                       // 103: shared.assessment.v1.MistakeFactListReply
+	(*OneMistakeFactRequest)(nil),                      // 104: shared.assessment.v1.OneMistakeFactRequest
+	(*MultiMistakeFactRequest)(nil),                    // 105: shared.assessment.v1.MultiMistakeFactRequest
+	(*OutboxDetailReply)(nil),                          // 106: shared.assessment.v1.OutboxDetailReply
+	(*OutboxMultiReply)(nil),                           // 107: shared.assessment.v1.OutboxMultiReply
+	(*OutboxListReply)(nil),                            // 108: shared.assessment.v1.OutboxListReply
+	(*OneOutboxRequest)(nil),                           // 109: shared.assessment.v1.OneOutboxRequest
+	(*MultiOutboxRequest)(nil),                         // 110: shared.assessment.v1.MultiOutboxRequest
+	(*PaperItemDetailReply)(nil),                       // 111: shared.assessment.v1.PaperItemDetailReply
+	(*PaperItemMultiReply)(nil),                        // 112: shared.assessment.v1.PaperItemMultiReply
+	(*PaperItemListReply)(nil),                         // 113: shared.assessment.v1.PaperItemListReply
+	(*OnePaperItemRequest)(nil),                        // 114: shared.assessment.v1.OnePaperItemRequest
+	(*MultiPaperItemRequest)(nil),                      // 115: shared.assessment.v1.MultiPaperItemRequest
+	(*PaperPublicationDetailReply)(nil),                // 116: shared.assessment.v1.PaperPublicationDetailReply
+	(*PaperPublicationMultiReply)(nil),                 // 117: shared.assessment.v1.PaperPublicationMultiReply
+	(*PaperPublicationListReply)(nil),                  // 118: shared.assessment.v1.PaperPublicationListReply
+	(*OnePaperPublicationRequest)(nil),                 // 119: shared.assessment.v1.OnePaperPublicationRequest
+	(*MultiPaperPublicationRequest)(nil),               // 120: shared.assessment.v1.MultiPaperPublicationRequest
+	(*QuestionPublicationDetailReply)(nil),             // 121: shared.assessment.v1.QuestionPublicationDetailReply
+	(*QuestionPublicationMultiReply)(nil),              // 122: shared.assessment.v1.QuestionPublicationMultiReply
+	(*QuestionPublicationListReply)(nil),               // 123: shared.assessment.v1.QuestionPublicationListReply
+	(*OneQuestionPublicationRequest)(nil),              // 124: shared.assessment.v1.OneQuestionPublicationRequest
+	(*MultiQuestionPublicationRequest)(nil),            // 125: shared.assessment.v1.MultiQuestionPublicationRequest
+	(*QuestionSecretDetailReply)(nil),                  // 126: shared.assessment.v1.QuestionSecretDetailReply
+	(*QuestionSecretMultiReply)(nil),                   // 127: shared.assessment.v1.QuestionSecretMultiReply
+	(*QuestionSecretListReply)(nil),                    // 128: shared.assessment.v1.QuestionSecretListReply
+	(*OneQuestionSecretRequest)(nil),                   // 129: shared.assessment.v1.OneQuestionSecretRequest
+	(*MultiQuestionSecretRequest)(nil),                 // 130: shared.assessment.v1.MultiQuestionSecretRequest
+	(*RatingDecisionDetailReply)(nil),                  // 131: shared.assessment.v1.RatingDecisionDetailReply
+	(*RatingDecisionMultiReply)(nil),                   // 132: shared.assessment.v1.RatingDecisionMultiReply
+	(*RatingDecisionListReply)(nil),                    // 133: shared.assessment.v1.RatingDecisionListReply
+	(*OneRatingDecisionRequest)(nil),                   // 134: shared.assessment.v1.OneRatingDecisionRequest
+	(*MultiRatingDecisionRequest)(nil),                 // 135: shared.assessment.v1.MultiRatingDecisionRequest
+	(*RegradeBatchDetailReply)(nil),                    // 136: shared.assessment.v1.RegradeBatchDetailReply
+	(*RegradeBatchMultiReply)(nil),                     // 137: shared.assessment.v1.RegradeBatchMultiReply
+	(*RegradeBatchListReply)(nil),                      // 138: shared.assessment.v1.RegradeBatchListReply
+	(*OneRegradeBatchRequest)(nil),                     // 139: shared.assessment.v1.OneRegradeBatchRequest
+	(*MultiRegradeBatchRequest)(nil),                   // 140: shared.assessment.v1.MultiRegradeBatchRequest
+	(*RegradeTargetDetailReply)(nil),                   // 141: shared.assessment.v1.RegradeTargetDetailReply
+	(*RegradeTargetMultiReply)(nil),                    // 142: shared.assessment.v1.RegradeTargetMultiReply
+	(*RegradeTargetListReply)(nil),                     // 143: shared.assessment.v1.RegradeTargetListReply
+	(*OneRegradeTargetRequest)(nil),                    // 144: shared.assessment.v1.OneRegradeTargetRequest
+	(*MultiRegradeTargetRequest)(nil),                  // 145: shared.assessment.v1.MultiRegradeTargetRequest
+	(*ReportArtifactDetailReply)(nil),                  // 146: shared.assessment.v1.ReportArtifactDetailReply
+	(*ReportArtifactMultiReply)(nil),                   // 147: shared.assessment.v1.ReportArtifactMultiReply
+	(*ReportArtifactListReply)(nil),                    // 148: shared.assessment.v1.ReportArtifactListReply
+	(*OneReportArtifactRequest)(nil),                   // 149: shared.assessment.v1.OneReportArtifactRequest
+	(*MultiReportArtifactRequest)(nil),                 // 150: shared.assessment.v1.MultiReportArtifactRequest
+	(*ReportDisclosureDetailReply)(nil),                // 151: shared.assessment.v1.ReportDisclosureDetailReply
+	(*ReportDisclosureMultiReply)(nil),                 // 152: shared.assessment.v1.ReportDisclosureMultiReply
+	(*ReportDisclosureListReply)(nil),                  // 153: shared.assessment.v1.ReportDisclosureListReply
+	(*OneReportDisclosureRequest)(nil),                 // 154: shared.assessment.v1.OneReportDisclosureRequest
+	(*MultiReportDisclosureRequest)(nil),               // 155: shared.assessment.v1.MultiReportDisclosureRequest
+	(*ReportEditionDetailReply)(nil),                   // 156: shared.assessment.v1.ReportEditionDetailReply
+	(*ReportEditionMultiReply)(nil),                    // 157: shared.assessment.v1.ReportEditionMultiReply
+	(*ReportEditionListReply)(nil),                     // 158: shared.assessment.v1.ReportEditionListReply
+	(*OneReportEditionRequest)(nil),                    // 159: shared.assessment.v1.OneReportEditionRequest
+	(*MultiReportEditionRequest)(nil),                  // 160: shared.assessment.v1.MultiReportEditionRequest
+	(*ReportInputDetailReply)(nil),                     // 161: shared.assessment.v1.ReportInputDetailReply
+	(*ReportInputMultiReply)(nil),                      // 162: shared.assessment.v1.ReportInputMultiReply
+	(*ReportInputListReply)(nil),                       // 163: shared.assessment.v1.ReportInputListReply
+	(*OneReportInputRequest)(nil),                      // 164: shared.assessment.v1.OneReportInputRequest
+	(*MultiReportInputRequest)(nil),                    // 165: shared.assessment.v1.MultiReportInputRequest
+	(*ReportTemplatePublicationDetailReply)(nil),       // 166: shared.assessment.v1.ReportTemplatePublicationDetailReply
+	(*ReportTemplatePublicationMultiReply)(nil),        // 167: shared.assessment.v1.ReportTemplatePublicationMultiReply
+	(*ReportTemplatePublicationListReply)(nil),         // 168: shared.assessment.v1.ReportTemplatePublicationListReply
+	(*OneReportTemplatePublicationRequest)(nil),        // 169: shared.assessment.v1.OneReportTemplatePublicationRequest
+	(*MultiReportTemplatePublicationRequest)(nil),      // 170: shared.assessment.v1.MultiReportTemplatePublicationRequest
+	(*ResultDetailReply)(nil),                          // 171: shared.assessment.v1.ResultDetailReply
+	(*ResultMultiReply)(nil),                           // 172: shared.assessment.v1.ResultMultiReply
+	(*ResultListReply)(nil),                            // 173: shared.assessment.v1.ResultListReply
+	(*OneResultRequest)(nil),                           // 174: shared.assessment.v1.OneResultRequest
+	(*MultiResultRequest)(nil),                         // 175: shared.assessment.v1.MultiResultRequest
+	(*ResultChangeDetailReply)(nil),                    // 176: shared.assessment.v1.ResultChangeDetailReply
+	(*ResultChangeMultiReply)(nil),                     // 177: shared.assessment.v1.ResultChangeMultiReply
+	(*ResultChangeListReply)(nil),                      // 178: shared.assessment.v1.ResultChangeListReply
+	(*OneResultChangeRequest)(nil),                     // 179: shared.assessment.v1.OneResultChangeRequest
+	(*MultiResultChangeRequest)(nil),                   // 180: shared.assessment.v1.MultiResultChangeRequest
+	(*ResultInputDetailReply)(nil),                     // 181: shared.assessment.v1.ResultInputDetailReply
+	(*ResultInputMultiReply)(nil),                      // 182: shared.assessment.v1.ResultInputMultiReply
+	(*ResultInputListReply)(nil),                       // 183: shared.assessment.v1.ResultInputListReply
+	(*OneResultInputRequest)(nil),                      // 184: shared.assessment.v1.OneResultInputRequest
+	(*MultiResultInputRequest)(nil),                    // 185: shared.assessment.v1.MultiResultInputRequest
+	(*ResultRevisionDetailReply)(nil),                  // 186: shared.assessment.v1.ResultRevisionDetailReply
+	(*ResultRevisionMultiReply)(nil),                   // 187: shared.assessment.v1.ResultRevisionMultiReply
+	(*ResultRevisionListReply)(nil),                    // 188: shared.assessment.v1.ResultRevisionListReply
+	(*OneResultRevisionRequest)(nil),                   // 189: shared.assessment.v1.OneResultRevisionRequest
+	(*MultiResultRevisionRequest)(nil),                 // 190: shared.assessment.v1.MultiResultRevisionRequest
+	(*ResultValueDetailReply)(nil),                     // 191: shared.assessment.v1.ResultValueDetailReply
+	(*ResultValueMultiReply)(nil),                      // 192: shared.assessment.v1.ResultValueMultiReply
+	(*ResultValueListReply)(nil),                       // 193: shared.assessment.v1.ResultValueListReply
+	(*OneResultValueRequest)(nil),                      // 194: shared.assessment.v1.OneResultValueRequest
+	(*MultiResultValueRequest)(nil),                    // 195: shared.assessment.v1.MultiResultValueRequest
+	(*ReviewTaskDetailReply)(nil),                      // 196: shared.assessment.v1.ReviewTaskDetailReply
+	(*ReviewTaskMultiReply)(nil),                       // 197: shared.assessment.v1.ReviewTaskMultiReply
+	(*ReviewTaskListReply)(nil),                        // 198: shared.assessment.v1.ReviewTaskListReply
+	(*OneReviewTaskRequest)(nil),                       // 199: shared.assessment.v1.OneReviewTaskRequest
+	(*MultiReviewTaskRequest)(nil),                     // 200: shared.assessment.v1.MultiReviewTaskRequest
+	(*RosterBatchDetailReply)(nil),                     // 201: shared.assessment.v1.RosterBatchDetailReply
+	(*RosterBatchMultiReply)(nil),                      // 202: shared.assessment.v1.RosterBatchMultiReply
+	(*RosterBatchListReply)(nil),                       // 203: shared.assessment.v1.RosterBatchListReply
+	(*OneRosterBatchRequest)(nil),                      // 204: shared.assessment.v1.OneRosterBatchRequest
+	(*MultiRosterBatchRequest)(nil),                    // 205: shared.assessment.v1.MultiRosterBatchRequest
+	(*RosterEntryDetailReply)(nil),                     // 206: shared.assessment.v1.RosterEntryDetailReply
+	(*RosterEntryMultiReply)(nil),                      // 207: shared.assessment.v1.RosterEntryMultiReply
+	(*RosterEntryListReply)(nil),                       // 208: shared.assessment.v1.RosterEntryListReply
+	(*OneRosterEntryRequest)(nil),                      // 209: shared.assessment.v1.OneRosterEntryRequest
+	(*MultiRosterEntryRequest)(nil),                    // 210: shared.assessment.v1.MultiRosterEntryRequest
+	(*RubricPublicationDetailReply)(nil),               // 211: shared.assessment.v1.RubricPublicationDetailReply
+	(*RubricPublicationMultiReply)(nil),                // 212: shared.assessment.v1.RubricPublicationMultiReply
+	(*RubricPublicationListReply)(nil),                 // 213: shared.assessment.v1.RubricPublicationListReply
+	(*OneRubricPublicationRequest)(nil),                // 214: shared.assessment.v1.OneRubricPublicationRequest
+	(*MultiRubricPublicationRequest)(nil),              // 215: shared.assessment.v1.MultiRubricPublicationRequest
+	(*SourceBindingDetailReply)(nil),                   // 216: shared.assessment.v1.SourceBindingDetailReply
+	(*SourceBindingMultiReply)(nil),                    // 217: shared.assessment.v1.SourceBindingMultiReply
+	(*SourceBindingListReply)(nil),                     // 218: shared.assessment.v1.SourceBindingListReply
+	(*OneSourceBindingRequest)(nil),                    // 219: shared.assessment.v1.OneSourceBindingRequest
+	(*MultiSourceBindingRequest)(nil),                  // 220: shared.assessment.v1.MultiSourceBindingRequest
+	(*VersionHoldDetailReply)(nil),                     // 221: shared.assessment.v1.VersionHoldDetailReply
+	(*VersionHoldMultiReply)(nil),                      // 222: shared.assessment.v1.VersionHoldMultiReply
+	(*VersionHoldListReply)(nil),                       // 223: shared.assessment.v1.VersionHoldListReply
+	(*OneVersionHoldRequest)(nil),                      // 224: shared.assessment.v1.OneVersionHoldRequest
+	(*MultiVersionHoldRequest)(nil),                    // 225: shared.assessment.v1.MultiVersionHoldRequest
+	(*AppealPortalDetailReply)(nil),                    // 226: shared.assessment.v1.AppealPortalDetailReply
+	(*AppealPortalMultiReply)(nil),                     // 227: shared.assessment.v1.AppealPortalMultiReply
+	(*AppealPortalListReply)(nil),                      // 228: shared.assessment.v1.AppealPortalListReply
+	(*AssignmentPortalDetailReply)(nil),                // 229: shared.assessment.v1.AssignmentPortalDetailReply
+	(*AssignmentPortalMultiReply)(nil),                 // 230: shared.assessment.v1.AssignmentPortalMultiReply
+	(*AssignmentPortalListReply)(nil),                  // 231: shared.assessment.v1.AssignmentPortalListReply
+	(*AssignmentPublicationPortalDetailReply)(nil),     // 232: shared.assessment.v1.AssignmentPublicationPortalDetailReply
+	(*AssignmentPublicationPortalMultiReply)(nil),      // 233: shared.assessment.v1.AssignmentPublicationPortalMultiReply
+	(*AssignmentPublicationPortalListReply)(nil),       // 234: shared.assessment.v1.AssignmentPublicationPortalListReply
+	(*AttemptPortalDetailReply)(nil),                   // 235: shared.assessment.v1.AttemptPortalDetailReply
+	(*AttemptPortalMultiReply)(nil),                    // 236: shared.assessment.v1.AttemptPortalMultiReply
+	(*AttemptPortalListReply)(nil),                     // 237: shared.assessment.v1.AttemptPortalListReply
+	(*BankPortalDetailReply)(nil),                      // 238: shared.assessment.v1.BankPortalDetailReply
+	(*BankPortalMultiReply)(nil),                       // 239: shared.assessment.v1.BankPortalMultiReply
+	(*BankPortalListReply)(nil),                        // 240: shared.assessment.v1.BankPortalListReply
+	(*BankGrantPortalDetailReply)(nil),                 // 241: shared.assessment.v1.BankGrantPortalDetailReply
+	(*BankGrantPortalMultiReply)(nil),                  // 242: shared.assessment.v1.BankGrantPortalMultiReply
+	(*BankGrantPortalListReply)(nil),                   // 243: shared.assessment.v1.BankGrantPortalListReply
+	(*CandidateStatePortalDetailReply)(nil),            // 244: shared.assessment.v1.CandidateStatePortalDetailReply
+	(*CandidateStatePortalMultiReply)(nil),             // 245: shared.assessment.v1.CandidateStatePortalMultiReply
+	(*CandidateStatePortalListReply)(nil),              // 246: shared.assessment.v1.CandidateStatePortalListReply
+	(*DefinitionPortalDetailReply)(nil),                // 247: shared.assessment.v1.DefinitionPortalDetailReply
+	(*DefinitionPortalMultiReply)(nil),                 // 248: shared.assessment.v1.DefinitionPortalMultiReply
+	(*DefinitionPortalListReply)(nil),                  // 249: shared.assessment.v1.DefinitionPortalListReply
+	(*DefinitionVersionPortalDetailReply)(nil),         // 250: shared.assessment.v1.DefinitionVersionPortalDetailReply
+	(*DefinitionVersionPortalMultiReply)(nil),          // 251: shared.assessment.v1.DefinitionVersionPortalMultiReply
+	(*DefinitionVersionPortalRowsItem)(nil),            // 252: shared.assessment.v1.DefinitionVersionPortalRowsItem
+	(*DefinitionVersionPortalRowsReply)(nil),           // 253: shared.assessment.v1.DefinitionVersionPortalRowsReply
+	(*DefinitionVersionPortalListReply)(nil),           // 254: shared.assessment.v1.DefinitionVersionPortalListReply
+	(*MistakeEntryPortalDetailReply)(nil),              // 255: shared.assessment.v1.MistakeEntryPortalDetailReply
+	(*MistakeEntryPortalMultiReply)(nil),               // 256: shared.assessment.v1.MistakeEntryPortalMultiReply
+	(*MistakeEntryPortalListReply)(nil),                // 257: shared.assessment.v1.MistakeEntryPortalListReply
+	(*PaperPublicationPortalDetailReply)(nil),          // 258: shared.assessment.v1.PaperPublicationPortalDetailReply
+	(*PaperPublicationPortalMultiReply)(nil),           // 259: shared.assessment.v1.PaperPublicationPortalMultiReply
+	(*PaperPublicationPortalListReply)(nil),            // 260: shared.assessment.v1.PaperPublicationPortalListReply
+	(*QuestionPublicationPortalDetailReply)(nil),       // 261: shared.assessment.v1.QuestionPublicationPortalDetailReply
+	(*QuestionPublicationPortalMultiReply)(nil),        // 262: shared.assessment.v1.QuestionPublicationPortalMultiReply
+	(*QuestionPublicationPortalListReply)(nil),         // 263: shared.assessment.v1.QuestionPublicationPortalListReply
+	(*RegradeBatchPortalDetailReply)(nil),              // 264: shared.assessment.v1.RegradeBatchPortalDetailReply
+	(*RegradeBatchPortalMultiReply)(nil),               // 265: shared.assessment.v1.RegradeBatchPortalMultiReply
+	(*RegradeBatchPortalListReply)(nil),                // 266: shared.assessment.v1.RegradeBatchPortalListReply
+	(*ReportTemplatePublicationPortalDetailReply)(nil), // 267: shared.assessment.v1.ReportTemplatePublicationPortalDetailReply
+	(*ReportTemplatePublicationPortalMultiReply)(nil),  // 268: shared.assessment.v1.ReportTemplatePublicationPortalMultiReply
+	(*ReportTemplatePublicationPortalListReply)(nil),   // 269: shared.assessment.v1.ReportTemplatePublicationPortalListReply
+	(*RosterEntryPortalDetailReply)(nil),               // 270: shared.assessment.v1.RosterEntryPortalDetailReply
+	(*RosterEntryPortalMultiReply)(nil),                // 271: shared.assessment.v1.RosterEntryPortalMultiReply
+	(*RosterEntryPortalListReply)(nil),                 // 272: shared.assessment.v1.RosterEntryPortalListReply
+	(*RubricPublicationPortalDetailReply)(nil),         // 273: shared.assessment.v1.RubricPublicationPortalDetailReply
+	(*RubricPublicationPortalMultiReply)(nil),          // 274: shared.assessment.v1.RubricPublicationPortalMultiReply
+	(*RubricPublicationPortalListReply)(nil),           // 275: shared.assessment.v1.RubricPublicationPortalListReply
+	(*SourceBindingPortalDetailReply)(nil),             // 276: shared.assessment.v1.SourceBindingPortalDetailReply
+	(*SourceBindingPortalMultiReply)(nil),              // 277: shared.assessment.v1.SourceBindingPortalMultiReply
+	(*SourceBindingPortalListReply)(nil),               // 278: shared.assessment.v1.SourceBindingPortalListReply
+	(*VersionHoldPortalDetailReply)(nil),               // 279: shared.assessment.v1.VersionHoldPortalDetailReply
+	(*VersionHoldPortalMultiReply)(nil),                // 280: shared.assessment.v1.VersionHoldPortalMultiReply
+	(*VersionHoldPortalListReply)(nil),                 // 281: shared.assessment.v1.VersionHoldPortalListReply
+	(*timestamppb.Timestamp)(nil),                      // 282: google.protobuf.Timestamp
 }
 var file_shared_assessment_v1_message_domain_auto_proto_depIdxs = []int32{
-	307, // 0: shared.assessment.v1.AIGradeRunDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 1: shared.assessment.v1.AIGradeRunDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	282, // 0: shared.assessment.v1.AIGradeRunDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 1: shared.assessment.v1.AIGradeRunDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	0,   // 2: shared.assessment.v1.AIGradeRunMultiReply.data:type_name -> shared.assessment.v1.AIGradeRunDetailReply
 	0,   // 3: shared.assessment.v1.AIGradeRunListReply.data:type_name -> shared.assessment.v1.AIGradeRunDetailReply
-	307, // 4: shared.assessment.v1.AnswerDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 5: shared.assessment.v1.AnswerDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	5,   // 6: shared.assessment.v1.AnswerMultiReply.data:type_name -> shared.assessment.v1.AnswerDetailReply
-	5,   // 7: shared.assessment.v1.AnswerListReply.data:type_name -> shared.assessment.v1.AnswerDetailReply
-	307, // 8: shared.assessment.v1.AppealDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 9: shared.assessment.v1.AppealDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	10,  // 10: shared.assessment.v1.AppealMultiReply.data:type_name -> shared.assessment.v1.AppealDetailReply
-	10,  // 11: shared.assessment.v1.AppealListReply.data:type_name -> shared.assessment.v1.AppealDetailReply
-	307, // 12: shared.assessment.v1.ApprovalExecutionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	15,  // 13: shared.assessment.v1.ApprovalExecutionMultiReply.data:type_name -> shared.assessment.v1.ApprovalExecutionDetailReply
-	15,  // 14: shared.assessment.v1.ApprovalExecutionListReply.data:type_name -> shared.assessment.v1.ApprovalExecutionDetailReply
-	307, // 15: shared.assessment.v1.AssignmentDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 16: shared.assessment.v1.AssignmentDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	20,  // 17: shared.assessment.v1.AssignmentMultiReply.data:type_name -> shared.assessment.v1.AssignmentDetailReply
-	20,  // 18: shared.assessment.v1.AssignmentListReply.data:type_name -> shared.assessment.v1.AssignmentDetailReply
-	307, // 19: shared.assessment.v1.AssignmentChangeDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 20: shared.assessment.v1.AssignmentChangeDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	25,  // 21: shared.assessment.v1.AssignmentChangeMultiReply.data:type_name -> shared.assessment.v1.AssignmentChangeDetailReply
-	25,  // 22: shared.assessment.v1.AssignmentChangeListReply.data:type_name -> shared.assessment.v1.AssignmentChangeDetailReply
-	307, // 23: shared.assessment.v1.AssignmentPublicationDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 24: shared.assessment.v1.AssignmentPublicationDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	30,  // 25: shared.assessment.v1.AssignmentPublicationMultiReply.data:type_name -> shared.assessment.v1.AssignmentPublicationDetailReply
-	30,  // 26: shared.assessment.v1.AssignmentPublicationListReply.data:type_name -> shared.assessment.v1.AssignmentPublicationDetailReply
-	307, // 27: shared.assessment.v1.AttemptDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 28: shared.assessment.v1.AttemptDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	35,  // 29: shared.assessment.v1.AttemptMultiReply.data:type_name -> shared.assessment.v1.AttemptDetailReply
-	35,  // 30: shared.assessment.v1.AttemptListReply.data:type_name -> shared.assessment.v1.AttemptDetailReply
-	307, // 31: shared.assessment.v1.AttemptItemDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 32: shared.assessment.v1.AttemptItemDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	40,  // 33: shared.assessment.v1.AttemptItemMultiReply.data:type_name -> shared.assessment.v1.AttemptItemDetailReply
-	40,  // 34: shared.assessment.v1.AttemptItemListReply.data:type_name -> shared.assessment.v1.AttemptItemDetailReply
-	307, // 35: shared.assessment.v1.BankDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 36: shared.assessment.v1.BankDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	45,  // 37: shared.assessment.v1.BankMultiReply.data:type_name -> shared.assessment.v1.BankDetailReply
-	45,  // 38: shared.assessment.v1.BankListReply.data:type_name -> shared.assessment.v1.BankDetailReply
-	307, // 39: shared.assessment.v1.BankGrantDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 40: shared.assessment.v1.BankGrantDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	50,  // 41: shared.assessment.v1.BankGrantMultiReply.data:type_name -> shared.assessment.v1.BankGrantDetailReply
-	50,  // 42: shared.assessment.v1.BankGrantListReply.data:type_name -> shared.assessment.v1.BankGrantDetailReply
-	307, // 43: shared.assessment.v1.CandidateStateDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 44: shared.assessment.v1.CandidateStateDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	55,  // 45: shared.assessment.v1.CandidateStateMultiReply.data:type_name -> shared.assessment.v1.CandidateStateDetailReply
-	55,  // 46: shared.assessment.v1.CandidateStateListReply.data:type_name -> shared.assessment.v1.CandidateStateDetailReply
-	307, // 47: shared.assessment.v1.CommandReceiptDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 48: shared.assessment.v1.CommandReceiptDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	60,  // 49: shared.assessment.v1.CommandReceiptMultiReply.data:type_name -> shared.assessment.v1.CommandReceiptDetailReply
-	60,  // 50: shared.assessment.v1.CommandReceiptListReply.data:type_name -> shared.assessment.v1.CommandReceiptDetailReply
-	307, // 51: shared.assessment.v1.EffectiveResultChangeDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 52: shared.assessment.v1.EffectiveResultChangeDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	65,  // 53: shared.assessment.v1.EffectiveResultChangeMultiReply.data:type_name -> shared.assessment.v1.EffectiveResultChangeDetailReply
-	65,  // 54: shared.assessment.v1.EffectiveResultChangeListReply.data:type_name -> shared.assessment.v1.EffectiveResultChangeDetailReply
-	307, // 55: shared.assessment.v1.GradingRoundDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 56: shared.assessment.v1.GradingRoundDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	70,  // 57: shared.assessment.v1.GradingRoundMultiReply.data:type_name -> shared.assessment.v1.GradingRoundDetailReply
-	70,  // 58: shared.assessment.v1.GradingRoundListReply.data:type_name -> shared.assessment.v1.GradingRoundDetailReply
-	307, // 59: shared.assessment.v1.ItemDecisionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 60: shared.assessment.v1.ItemDecisionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	75,  // 61: shared.assessment.v1.ItemDecisionMultiReply.data:type_name -> shared.assessment.v1.ItemDecisionDetailReply
-	75,  // 62: shared.assessment.v1.ItemDecisionListReply.data:type_name -> shared.assessment.v1.ItemDecisionDetailReply
-	307, // 63: shared.assessment.v1.MistakeEntryDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 64: shared.assessment.v1.MistakeEntryDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	80,  // 65: shared.assessment.v1.MistakeEntryMultiReply.data:type_name -> shared.assessment.v1.MistakeEntryDetailReply
-	80,  // 66: shared.assessment.v1.MistakeEntryListReply.data:type_name -> shared.assessment.v1.MistakeEntryDetailReply
-	307, // 67: shared.assessment.v1.MistakeFactDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 68: shared.assessment.v1.MistakeFactDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	85,  // 69: shared.assessment.v1.MistakeFactMultiReply.data:type_name -> shared.assessment.v1.MistakeFactDetailReply
-	85,  // 70: shared.assessment.v1.MistakeFactListReply.data:type_name -> shared.assessment.v1.MistakeFactDetailReply
-	307, // 71: shared.assessment.v1.OutboxDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 72: shared.assessment.v1.OutboxDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	90,  // 73: shared.assessment.v1.OutboxMultiReply.data:type_name -> shared.assessment.v1.OutboxDetailReply
-	90,  // 74: shared.assessment.v1.OutboxListReply.data:type_name -> shared.assessment.v1.OutboxDetailReply
-	307, // 75: shared.assessment.v1.PaperDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 76: shared.assessment.v1.PaperDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	124, // 77: shared.assessment.v1.PaperDetailReply.draft_version:type_name -> shared.assessment.v1.PaperVersionDetailReply
-	124, // 78: shared.assessment.v1.PaperDetailReply.published_version:type_name -> shared.assessment.v1.PaperVersionDetailReply
-	95,  // 79: shared.assessment.v1.PaperMultiReply.data:type_name -> shared.assessment.v1.PaperDetailReply
-	307, // 80: shared.assessment.v1.PaperRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	307, // 81: shared.assessment.v1.PaperRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	126, // 82: shared.assessment.v1.PaperRowsItem.draft_version:type_name -> shared.assessment.v1.PaperVersionRowsItem
-	126, // 83: shared.assessment.v1.PaperRowsItem.published_version:type_name -> shared.assessment.v1.PaperVersionRowsItem
-	97,  // 84: shared.assessment.v1.PaperRowsReply.data:type_name -> shared.assessment.v1.PaperRowsItem
-	97,  // 85: shared.assessment.v1.PaperListReply.data:type_name -> shared.assessment.v1.PaperRowsItem
-	102, // 86: shared.assessment.v1.AddPaperRequest.draft:type_name -> shared.assessment.v1.PaperDraftInput
-	102, // 87: shared.assessment.v1.AddPaperDraftRequest.draft:type_name -> shared.assessment.v1.PaperDraftInput
-	102, // 88: shared.assessment.v1.EditPaperDraftRequest.draft:type_name -> shared.assessment.v1.PaperDraftInput
-	307, // 89: shared.assessment.v1.PaperItemDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 90: shared.assessment.v1.PaperItemDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	109, // 91: shared.assessment.v1.PaperItemMultiReply.data:type_name -> shared.assessment.v1.PaperItemDetailReply
-	109, // 92: shared.assessment.v1.PaperItemListReply.data:type_name -> shared.assessment.v1.PaperItemDetailReply
-	307, // 93: shared.assessment.v1.PaperPublicationDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 94: shared.assessment.v1.PaperPublicationDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	114, // 95: shared.assessment.v1.PaperPublicationMultiReply.data:type_name -> shared.assessment.v1.PaperPublicationDetailReply
-	114, // 96: shared.assessment.v1.PaperPublicationListReply.data:type_name -> shared.assessment.v1.PaperPublicationDetailReply
-	307, // 97: shared.assessment.v1.PaperSectionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 98: shared.assessment.v1.PaperSectionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	119, // 99: shared.assessment.v1.PaperSectionMultiReply.data:type_name -> shared.assessment.v1.PaperSectionDetailReply
-	119, // 100: shared.assessment.v1.PaperSectionListReply.data:type_name -> shared.assessment.v1.PaperSectionDetailReply
-	307, // 101: shared.assessment.v1.PaperVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 102: shared.assessment.v1.PaperVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	307, // 103: shared.assessment.v1.PaperVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
-	124, // 104: shared.assessment.v1.PaperVersionMultiReply.data:type_name -> shared.assessment.v1.PaperVersionDetailReply
-	307, // 105: shared.assessment.v1.PaperVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	307, // 106: shared.assessment.v1.PaperVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	307, // 107: shared.assessment.v1.PaperVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
-	126, // 108: shared.assessment.v1.PaperVersionRowsReply.data:type_name -> shared.assessment.v1.PaperVersionRowsItem
-	126, // 109: shared.assessment.v1.PaperVersionListReply.data:type_name -> shared.assessment.v1.PaperVersionRowsItem
-	307, // 110: shared.assessment.v1.QuestionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 111: shared.assessment.v1.QuestionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	160, // 112: shared.assessment.v1.QuestionDetailReply.draft_version:type_name -> shared.assessment.v1.QuestionVersionDetailReply
-	160, // 113: shared.assessment.v1.QuestionDetailReply.published_version:type_name -> shared.assessment.v1.QuestionVersionDetailReply
-	131, // 114: shared.assessment.v1.QuestionMultiReply.data:type_name -> shared.assessment.v1.QuestionDetailReply
-	307, // 115: shared.assessment.v1.QuestionRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	307, // 116: shared.assessment.v1.QuestionRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	162, // 117: shared.assessment.v1.QuestionRowsItem.draft_version:type_name -> shared.assessment.v1.QuestionVersionRowsItem
-	162, // 118: shared.assessment.v1.QuestionRowsItem.published_version:type_name -> shared.assessment.v1.QuestionVersionRowsItem
-	133, // 119: shared.assessment.v1.QuestionRowsReply.data:type_name -> shared.assessment.v1.QuestionRowsItem
-	133, // 120: shared.assessment.v1.QuestionListReply.data:type_name -> shared.assessment.v1.QuestionRowsItem
-	138, // 121: shared.assessment.v1.AddQuestionRequest.draft:type_name -> shared.assessment.v1.QuestionDraftInput
-	138, // 122: shared.assessment.v1.AddQuestionDraftRequest.draft:type_name -> shared.assessment.v1.QuestionDraftInput
-	138, // 123: shared.assessment.v1.EditQuestionDraftRequest.draft:type_name -> shared.assessment.v1.QuestionDraftInput
-	307, // 124: shared.assessment.v1.QuestionNodeDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 125: shared.assessment.v1.QuestionNodeDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	145, // 126: shared.assessment.v1.QuestionNodeMultiReply.data:type_name -> shared.assessment.v1.QuestionNodeDetailReply
-	145, // 127: shared.assessment.v1.QuestionNodeListReply.data:type_name -> shared.assessment.v1.QuestionNodeDetailReply
-	307, // 128: shared.assessment.v1.QuestionPublicationDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 129: shared.assessment.v1.QuestionPublicationDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	150, // 130: shared.assessment.v1.QuestionPublicationMultiReply.data:type_name -> shared.assessment.v1.QuestionPublicationDetailReply
-	150, // 131: shared.assessment.v1.QuestionPublicationListReply.data:type_name -> shared.assessment.v1.QuestionPublicationDetailReply
-	307, // 132: shared.assessment.v1.QuestionSecretDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 133: shared.assessment.v1.QuestionSecretDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	155, // 134: shared.assessment.v1.QuestionSecretMultiReply.data:type_name -> shared.assessment.v1.QuestionSecretDetailReply
-	155, // 135: shared.assessment.v1.QuestionSecretListReply.data:type_name -> shared.assessment.v1.QuestionSecretDetailReply
-	307, // 136: shared.assessment.v1.QuestionVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 137: shared.assessment.v1.QuestionVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	307, // 138: shared.assessment.v1.QuestionVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
-	160, // 139: shared.assessment.v1.QuestionVersionMultiReply.data:type_name -> shared.assessment.v1.QuestionVersionDetailReply
-	307, // 140: shared.assessment.v1.QuestionVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	307, // 141: shared.assessment.v1.QuestionVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	307, // 142: shared.assessment.v1.QuestionVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
-	162, // 143: shared.assessment.v1.QuestionVersionRowsReply.data:type_name -> shared.assessment.v1.QuestionVersionRowsItem
-	162, // 144: shared.assessment.v1.QuestionVersionListReply.data:type_name -> shared.assessment.v1.QuestionVersionRowsItem
-	307, // 145: shared.assessment.v1.RegradeBatchDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 146: shared.assessment.v1.RegradeBatchDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	167, // 147: shared.assessment.v1.RegradeBatchMultiReply.data:type_name -> shared.assessment.v1.RegradeBatchDetailReply
-	167, // 148: shared.assessment.v1.RegradeBatchListReply.data:type_name -> shared.assessment.v1.RegradeBatchDetailReply
-	307, // 149: shared.assessment.v1.RegradeTargetDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 150: shared.assessment.v1.RegradeTargetDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	172, // 151: shared.assessment.v1.RegradeTargetMultiReply.data:type_name -> shared.assessment.v1.RegradeTargetDetailReply
-	172, // 152: shared.assessment.v1.RegradeTargetListReply.data:type_name -> shared.assessment.v1.RegradeTargetDetailReply
-	307, // 153: shared.assessment.v1.ResultRevisionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 154: shared.assessment.v1.ResultRevisionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	177, // 155: shared.assessment.v1.ResultRevisionMultiReply.data:type_name -> shared.assessment.v1.ResultRevisionDetailReply
-	177, // 156: shared.assessment.v1.ResultRevisionListReply.data:type_name -> shared.assessment.v1.ResultRevisionDetailReply
-	307, // 157: shared.assessment.v1.ReviewTaskDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 158: shared.assessment.v1.ReviewTaskDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	182, // 159: shared.assessment.v1.ReviewTaskMultiReply.data:type_name -> shared.assessment.v1.ReviewTaskDetailReply
-	182, // 160: shared.assessment.v1.ReviewTaskListReply.data:type_name -> shared.assessment.v1.ReviewTaskDetailReply
-	307, // 161: shared.assessment.v1.RosterBatchDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 162: shared.assessment.v1.RosterBatchDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	187, // 163: shared.assessment.v1.RosterBatchMultiReply.data:type_name -> shared.assessment.v1.RosterBatchDetailReply
-	187, // 164: shared.assessment.v1.RosterBatchListReply.data:type_name -> shared.assessment.v1.RosterBatchDetailReply
-	307, // 165: shared.assessment.v1.RosterEntryDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 166: shared.assessment.v1.RosterEntryDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	192, // 167: shared.assessment.v1.RosterEntryMultiReply.data:type_name -> shared.assessment.v1.RosterEntryDetailReply
-	192, // 168: shared.assessment.v1.RosterEntryListReply.data:type_name -> shared.assessment.v1.RosterEntryDetailReply
-	307, // 169: shared.assessment.v1.RubricDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 170: shared.assessment.v1.RubricDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	216, // 171: shared.assessment.v1.RubricDetailReply.draft_version:type_name -> shared.assessment.v1.RubricVersionDetailReply
-	216, // 172: shared.assessment.v1.RubricDetailReply.published_version:type_name -> shared.assessment.v1.RubricVersionDetailReply
-	197, // 173: shared.assessment.v1.RubricMultiReply.data:type_name -> shared.assessment.v1.RubricDetailReply
-	307, // 174: shared.assessment.v1.RubricRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	307, // 175: shared.assessment.v1.RubricRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	218, // 176: shared.assessment.v1.RubricRowsItem.draft_version:type_name -> shared.assessment.v1.RubricVersionRowsItem
-	218, // 177: shared.assessment.v1.RubricRowsItem.published_version:type_name -> shared.assessment.v1.RubricVersionRowsItem
-	199, // 178: shared.assessment.v1.RubricRowsReply.data:type_name -> shared.assessment.v1.RubricRowsItem
-	199, // 179: shared.assessment.v1.RubricListReply.data:type_name -> shared.assessment.v1.RubricRowsItem
-	204, // 180: shared.assessment.v1.AddRubricRequest.draft:type_name -> shared.assessment.v1.RubricDraftInput
-	204, // 181: shared.assessment.v1.AddRubricDraftRequest.draft:type_name -> shared.assessment.v1.RubricDraftInput
-	204, // 182: shared.assessment.v1.EditRubricDraftRequest.draft:type_name -> shared.assessment.v1.RubricDraftInput
-	307, // 183: shared.assessment.v1.RubricPublicationDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 184: shared.assessment.v1.RubricPublicationDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	211, // 185: shared.assessment.v1.RubricPublicationMultiReply.data:type_name -> shared.assessment.v1.RubricPublicationDetailReply
-	211, // 186: shared.assessment.v1.RubricPublicationListReply.data:type_name -> shared.assessment.v1.RubricPublicationDetailReply
-	307, // 187: shared.assessment.v1.RubricVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 188: shared.assessment.v1.RubricVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	307, // 189: shared.assessment.v1.RubricVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
-	216, // 190: shared.assessment.v1.RubricVersionMultiReply.data:type_name -> shared.assessment.v1.RubricVersionDetailReply
-	307, // 191: shared.assessment.v1.RubricVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	307, // 192: shared.assessment.v1.RubricVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	307, // 193: shared.assessment.v1.RubricVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
-	218, // 194: shared.assessment.v1.RubricVersionRowsReply.data:type_name -> shared.assessment.v1.RubricVersionRowsItem
-	218, // 195: shared.assessment.v1.RubricVersionListReply.data:type_name -> shared.assessment.v1.RubricVersionRowsItem
-	307, // 196: shared.assessment.v1.SourceBindingDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 197: shared.assessment.v1.SourceBindingDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	223, // 198: shared.assessment.v1.SourceBindingMultiReply.data:type_name -> shared.assessment.v1.SourceBindingDetailReply
-	223, // 199: shared.assessment.v1.SourceBindingListReply.data:type_name -> shared.assessment.v1.SourceBindingDetailReply
-	307, // 200: shared.assessment.v1.SubmissionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 201: shared.assessment.v1.SubmissionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	228, // 202: shared.assessment.v1.SubmissionMultiReply.data:type_name -> shared.assessment.v1.SubmissionDetailReply
-	228, // 203: shared.assessment.v1.SubmissionListReply.data:type_name -> shared.assessment.v1.SubmissionDetailReply
-	307, // 204: shared.assessment.v1.VersionHoldDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 205: shared.assessment.v1.VersionHoldDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	233, // 206: shared.assessment.v1.VersionHoldMultiReply.data:type_name -> shared.assessment.v1.VersionHoldDetailReply
-	233, // 207: shared.assessment.v1.VersionHoldListReply.data:type_name -> shared.assessment.v1.VersionHoldDetailReply
-	307, // 208: shared.assessment.v1.AppealPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 209: shared.assessment.v1.AppealPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	238, // 210: shared.assessment.v1.AppealPortalMultiReply.data:type_name -> shared.assessment.v1.AppealPortalDetailReply
-	238, // 211: shared.assessment.v1.AppealPortalListReply.data:type_name -> shared.assessment.v1.AppealPortalDetailReply
-	307, // 212: shared.assessment.v1.AssignmentPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 213: shared.assessment.v1.AssignmentPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	241, // 214: shared.assessment.v1.AssignmentPortalMultiReply.data:type_name -> shared.assessment.v1.AssignmentPortalDetailReply
-	241, // 215: shared.assessment.v1.AssignmentPortalListReply.data:type_name -> shared.assessment.v1.AssignmentPortalDetailReply
-	307, // 216: shared.assessment.v1.AssignmentPublicationPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 217: shared.assessment.v1.AssignmentPublicationPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	244, // 218: shared.assessment.v1.AssignmentPublicationPortalMultiReply.data:type_name -> shared.assessment.v1.AssignmentPublicationPortalDetailReply
-	244, // 219: shared.assessment.v1.AssignmentPublicationPortalListReply.data:type_name -> shared.assessment.v1.AssignmentPublicationPortalDetailReply
-	307, // 220: shared.assessment.v1.AttemptPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 221: shared.assessment.v1.AttemptPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	247, // 222: shared.assessment.v1.AttemptPortalMultiReply.data:type_name -> shared.assessment.v1.AttemptPortalDetailReply
-	247, // 223: shared.assessment.v1.AttemptPortalListReply.data:type_name -> shared.assessment.v1.AttemptPortalDetailReply
-	307, // 224: shared.assessment.v1.BankPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 225: shared.assessment.v1.BankPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	250, // 226: shared.assessment.v1.BankPortalMultiReply.data:type_name -> shared.assessment.v1.BankPortalDetailReply
-	250, // 227: shared.assessment.v1.BankPortalListReply.data:type_name -> shared.assessment.v1.BankPortalDetailReply
-	307, // 228: shared.assessment.v1.BankGrantPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 229: shared.assessment.v1.BankGrantPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	253, // 230: shared.assessment.v1.BankGrantPortalMultiReply.data:type_name -> shared.assessment.v1.BankGrantPortalDetailReply
-	253, // 231: shared.assessment.v1.BankGrantPortalListReply.data:type_name -> shared.assessment.v1.BankGrantPortalDetailReply
-	307, // 232: shared.assessment.v1.CandidateStatePortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 233: shared.assessment.v1.CandidateStatePortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	256, // 234: shared.assessment.v1.CandidateStatePortalMultiReply.data:type_name -> shared.assessment.v1.CandidateStatePortalDetailReply
-	256, // 235: shared.assessment.v1.CandidateStatePortalListReply.data:type_name -> shared.assessment.v1.CandidateStatePortalDetailReply
-	307, // 236: shared.assessment.v1.MistakeEntryPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 237: shared.assessment.v1.MistakeEntryPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	259, // 238: shared.assessment.v1.MistakeEntryPortalMultiReply.data:type_name -> shared.assessment.v1.MistakeEntryPortalDetailReply
-	259, // 239: shared.assessment.v1.MistakeEntryPortalListReply.data:type_name -> shared.assessment.v1.MistakeEntryPortalDetailReply
-	307, // 240: shared.assessment.v1.PaperPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 241: shared.assessment.v1.PaperPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	262, // 242: shared.assessment.v1.PaperPortalMultiReply.data:type_name -> shared.assessment.v1.PaperPortalDetailReply
-	262, // 243: shared.assessment.v1.PaperPortalListReply.data:type_name -> shared.assessment.v1.PaperPortalDetailReply
-	307, // 244: shared.assessment.v1.PaperPublicationPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 245: shared.assessment.v1.PaperPublicationPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	265, // 246: shared.assessment.v1.PaperPublicationPortalMultiReply.data:type_name -> shared.assessment.v1.PaperPublicationPortalDetailReply
-	265, // 247: shared.assessment.v1.PaperPublicationPortalListReply.data:type_name -> shared.assessment.v1.PaperPublicationPortalDetailReply
-	307, // 248: shared.assessment.v1.PaperVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 249: shared.assessment.v1.PaperVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	307, // 250: shared.assessment.v1.PaperVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
-	268, // 251: shared.assessment.v1.PaperVersionPortalMultiReply.data:type_name -> shared.assessment.v1.PaperVersionPortalDetailReply
-	307, // 252: shared.assessment.v1.PaperVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	307, // 253: shared.assessment.v1.PaperVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	307, // 254: shared.assessment.v1.PaperVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
-	270, // 255: shared.assessment.v1.PaperVersionPortalRowsReply.data:type_name -> shared.assessment.v1.PaperVersionPortalRowsItem
-	270, // 256: shared.assessment.v1.PaperVersionPortalListReply.data:type_name -> shared.assessment.v1.PaperVersionPortalRowsItem
-	307, // 257: shared.assessment.v1.QuestionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 258: shared.assessment.v1.QuestionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	273, // 259: shared.assessment.v1.QuestionPortalMultiReply.data:type_name -> shared.assessment.v1.QuestionPortalDetailReply
-	273, // 260: shared.assessment.v1.QuestionPortalListReply.data:type_name -> shared.assessment.v1.QuestionPortalDetailReply
-	307, // 261: shared.assessment.v1.QuestionPublicationPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 262: shared.assessment.v1.QuestionPublicationPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	276, // 263: shared.assessment.v1.QuestionPublicationPortalMultiReply.data:type_name -> shared.assessment.v1.QuestionPublicationPortalDetailReply
-	276, // 264: shared.assessment.v1.QuestionPublicationPortalListReply.data:type_name -> shared.assessment.v1.QuestionPublicationPortalDetailReply
-	307, // 265: shared.assessment.v1.QuestionVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 266: shared.assessment.v1.QuestionVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	307, // 267: shared.assessment.v1.QuestionVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
-	279, // 268: shared.assessment.v1.QuestionVersionPortalMultiReply.data:type_name -> shared.assessment.v1.QuestionVersionPortalDetailReply
-	307, // 269: shared.assessment.v1.QuestionVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	307, // 270: shared.assessment.v1.QuestionVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	307, // 271: shared.assessment.v1.QuestionVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
-	281, // 272: shared.assessment.v1.QuestionVersionPortalRowsReply.data:type_name -> shared.assessment.v1.QuestionVersionPortalRowsItem
-	281, // 273: shared.assessment.v1.QuestionVersionPortalListReply.data:type_name -> shared.assessment.v1.QuestionVersionPortalRowsItem
-	307, // 274: shared.assessment.v1.RegradeBatchPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 275: shared.assessment.v1.RegradeBatchPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	284, // 276: shared.assessment.v1.RegradeBatchPortalMultiReply.data:type_name -> shared.assessment.v1.RegradeBatchPortalDetailReply
-	284, // 277: shared.assessment.v1.RegradeBatchPortalListReply.data:type_name -> shared.assessment.v1.RegradeBatchPortalDetailReply
-	307, // 278: shared.assessment.v1.RosterEntryPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 279: shared.assessment.v1.RosterEntryPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	287, // 280: shared.assessment.v1.RosterEntryPortalMultiReply.data:type_name -> shared.assessment.v1.RosterEntryPortalDetailReply
-	287, // 281: shared.assessment.v1.RosterEntryPortalListReply.data:type_name -> shared.assessment.v1.RosterEntryPortalDetailReply
-	307, // 282: shared.assessment.v1.RubricPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 283: shared.assessment.v1.RubricPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	290, // 284: shared.assessment.v1.RubricPortalMultiReply.data:type_name -> shared.assessment.v1.RubricPortalDetailReply
-	290, // 285: shared.assessment.v1.RubricPortalListReply.data:type_name -> shared.assessment.v1.RubricPortalDetailReply
-	307, // 286: shared.assessment.v1.RubricPublicationPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 287: shared.assessment.v1.RubricPublicationPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	293, // 288: shared.assessment.v1.RubricPublicationPortalMultiReply.data:type_name -> shared.assessment.v1.RubricPublicationPortalDetailReply
-	293, // 289: shared.assessment.v1.RubricPublicationPortalListReply.data:type_name -> shared.assessment.v1.RubricPublicationPortalDetailReply
-	307, // 290: shared.assessment.v1.RubricVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 291: shared.assessment.v1.RubricVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	307, // 292: shared.assessment.v1.RubricVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
-	296, // 293: shared.assessment.v1.RubricVersionPortalMultiReply.data:type_name -> shared.assessment.v1.RubricVersionPortalDetailReply
-	307, // 294: shared.assessment.v1.RubricVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	307, // 295: shared.assessment.v1.RubricVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	307, // 296: shared.assessment.v1.RubricVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
-	298, // 297: shared.assessment.v1.RubricVersionPortalRowsReply.data:type_name -> shared.assessment.v1.RubricVersionPortalRowsItem
-	298, // 298: shared.assessment.v1.RubricVersionPortalListReply.data:type_name -> shared.assessment.v1.RubricVersionPortalRowsItem
-	307, // 299: shared.assessment.v1.SourceBindingPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 300: shared.assessment.v1.SourceBindingPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	301, // 301: shared.assessment.v1.SourceBindingPortalMultiReply.data:type_name -> shared.assessment.v1.SourceBindingPortalDetailReply
-	301, // 302: shared.assessment.v1.SourceBindingPortalListReply.data:type_name -> shared.assessment.v1.SourceBindingPortalDetailReply
-	307, // 303: shared.assessment.v1.VersionHoldPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	307, // 304: shared.assessment.v1.VersionHoldPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	304, // 305: shared.assessment.v1.VersionHoldPortalMultiReply.data:type_name -> shared.assessment.v1.VersionHoldPortalDetailReply
-	304, // 306: shared.assessment.v1.VersionHoldPortalListReply.data:type_name -> shared.assessment.v1.VersionHoldPortalDetailReply
-	307, // [307:307] is the sub-list for method output_type
-	307, // [307:307] is the sub-list for method input_type
-	307, // [307:307] is the sub-list for extension type_name
-	307, // [307:307] is the sub-list for extension extendee
-	0,   // [0:307] is the sub-list for field type_name
+	282, // 4: shared.assessment.v1.AppealDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 5: shared.assessment.v1.AppealDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	5,   // 6: shared.assessment.v1.AppealMultiReply.data:type_name -> shared.assessment.v1.AppealDetailReply
+	5,   // 7: shared.assessment.v1.AppealListReply.data:type_name -> shared.assessment.v1.AppealDetailReply
+	282, // 8: shared.assessment.v1.ApprovalExecutionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	10,  // 9: shared.assessment.v1.ApprovalExecutionMultiReply.data:type_name -> shared.assessment.v1.ApprovalExecutionDetailReply
+	10,  // 10: shared.assessment.v1.ApprovalExecutionListReply.data:type_name -> shared.assessment.v1.ApprovalExecutionDetailReply
+	282, // 11: shared.assessment.v1.AssignmentDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 12: shared.assessment.v1.AssignmentDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	15,  // 13: shared.assessment.v1.AssignmentMultiReply.data:type_name -> shared.assessment.v1.AssignmentDetailReply
+	15,  // 14: shared.assessment.v1.AssignmentListReply.data:type_name -> shared.assessment.v1.AssignmentDetailReply
+	282, // 15: shared.assessment.v1.AssignmentPublicationDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 16: shared.assessment.v1.AssignmentPublicationDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	20,  // 17: shared.assessment.v1.AssignmentPublicationMultiReply.data:type_name -> shared.assessment.v1.AssignmentPublicationDetailReply
+	20,  // 18: shared.assessment.v1.AssignmentPublicationListReply.data:type_name -> shared.assessment.v1.AssignmentPublicationDetailReply
+	282, // 19: shared.assessment.v1.AssignmentRevisionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 20: shared.assessment.v1.AssignmentRevisionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	25,  // 21: shared.assessment.v1.AssignmentRevisionMultiReply.data:type_name -> shared.assessment.v1.AssignmentRevisionDetailReply
+	25,  // 22: shared.assessment.v1.AssignmentRevisionListReply.data:type_name -> shared.assessment.v1.AssignmentRevisionDetailReply
+	282, // 23: shared.assessment.v1.AttemptDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 24: shared.assessment.v1.AttemptDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	30,  // 25: shared.assessment.v1.AttemptMultiReply.data:type_name -> shared.assessment.v1.AttemptDetailReply
+	30,  // 26: shared.assessment.v1.AttemptListReply.data:type_name -> shared.assessment.v1.AttemptDetailReply
+	282, // 27: shared.assessment.v1.AttemptItemDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 28: shared.assessment.v1.AttemptItemDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	35,  // 29: shared.assessment.v1.AttemptItemMultiReply.data:type_name -> shared.assessment.v1.AttemptItemDetailReply
+	35,  // 30: shared.assessment.v1.AttemptItemListReply.data:type_name -> shared.assessment.v1.AttemptItemDetailReply
+	282, // 31: shared.assessment.v1.BankDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 32: shared.assessment.v1.BankDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	40,  // 33: shared.assessment.v1.BankMultiReply.data:type_name -> shared.assessment.v1.BankDetailReply
+	40,  // 34: shared.assessment.v1.BankListReply.data:type_name -> shared.assessment.v1.BankDetailReply
+	282, // 35: shared.assessment.v1.BankGrantDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 36: shared.assessment.v1.BankGrantDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	45,  // 37: shared.assessment.v1.BankGrantMultiReply.data:type_name -> shared.assessment.v1.BankGrantDetailReply
+	45,  // 38: shared.assessment.v1.BankGrantListReply.data:type_name -> shared.assessment.v1.BankGrantDetailReply
+	282, // 39: shared.assessment.v1.CandidateStateDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 40: shared.assessment.v1.CandidateStateDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	50,  // 41: shared.assessment.v1.CandidateStateMultiReply.data:type_name -> shared.assessment.v1.CandidateStateDetailReply
+	50,  // 42: shared.assessment.v1.CandidateStateListReply.data:type_name -> shared.assessment.v1.CandidateStateDetailReply
+	282, // 43: shared.assessment.v1.CommandReceiptDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 44: shared.assessment.v1.CommandReceiptDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	55,  // 45: shared.assessment.v1.CommandReceiptMultiReply.data:type_name -> shared.assessment.v1.CommandReceiptDetailReply
+	55,  // 46: shared.assessment.v1.CommandReceiptListReply.data:type_name -> shared.assessment.v1.CommandReceiptDetailReply
+	282, // 47: shared.assessment.v1.DefinitionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 48: shared.assessment.v1.DefinitionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	74,  // 49: shared.assessment.v1.DefinitionDetailReply.draft_version:type_name -> shared.assessment.v1.DefinitionVersionDetailReply
+	74,  // 50: shared.assessment.v1.DefinitionDetailReply.published_version:type_name -> shared.assessment.v1.DefinitionVersionDetailReply
+	60,  // 51: shared.assessment.v1.DefinitionMultiReply.data:type_name -> shared.assessment.v1.DefinitionDetailReply
+	282, // 52: shared.assessment.v1.DefinitionRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	282, // 53: shared.assessment.v1.DefinitionRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	76,  // 54: shared.assessment.v1.DefinitionRowsItem.draft_version:type_name -> shared.assessment.v1.DefinitionVersionRowsItem
+	76,  // 55: shared.assessment.v1.DefinitionRowsItem.published_version:type_name -> shared.assessment.v1.DefinitionVersionRowsItem
+	62,  // 56: shared.assessment.v1.DefinitionRowsReply.data:type_name -> shared.assessment.v1.DefinitionRowsItem
+	62,  // 57: shared.assessment.v1.DefinitionListReply.data:type_name -> shared.assessment.v1.DefinitionRowsItem
+	67,  // 58: shared.assessment.v1.AddDefinitionRequest.draft:type_name -> shared.assessment.v1.DefinitionDraftInput
+	67,  // 59: shared.assessment.v1.AddDefinitionDraftRequest.draft:type_name -> shared.assessment.v1.DefinitionDraftInput
+	67,  // 60: shared.assessment.v1.EditDefinitionDraftRequest.draft:type_name -> shared.assessment.v1.DefinitionDraftInput
+	282, // 61: shared.assessment.v1.DefinitionVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 62: shared.assessment.v1.DefinitionVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	282, // 63: shared.assessment.v1.DefinitionVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	74,  // 64: shared.assessment.v1.DefinitionVersionMultiReply.data:type_name -> shared.assessment.v1.DefinitionVersionDetailReply
+	282, // 65: shared.assessment.v1.DefinitionVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	282, // 66: shared.assessment.v1.DefinitionVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	282, // 67: shared.assessment.v1.DefinitionVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
+	76,  // 68: shared.assessment.v1.DefinitionVersionRowsReply.data:type_name -> shared.assessment.v1.DefinitionVersionRowsItem
+	76,  // 69: shared.assessment.v1.DefinitionVersionListReply.data:type_name -> shared.assessment.v1.DefinitionVersionRowsItem
+	282, // 70: shared.assessment.v1.EvaluationTargetDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 71: shared.assessment.v1.EvaluationTargetDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	81,  // 72: shared.assessment.v1.EvaluationTargetMultiReply.data:type_name -> shared.assessment.v1.EvaluationTargetDetailReply
+	81,  // 73: shared.assessment.v1.EvaluationTargetListReply.data:type_name -> shared.assessment.v1.EvaluationTargetDetailReply
+	282, // 74: shared.assessment.v1.EvaluationTaskDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 75: shared.assessment.v1.EvaluationTaskDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	86,  // 76: shared.assessment.v1.EvaluationTaskMultiReply.data:type_name -> shared.assessment.v1.EvaluationTaskDetailReply
+	86,  // 77: shared.assessment.v1.EvaluationTaskListReply.data:type_name -> shared.assessment.v1.EvaluationTaskDetailReply
+	282, // 78: shared.assessment.v1.GradingRoundDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 79: shared.assessment.v1.GradingRoundDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	91,  // 80: shared.assessment.v1.GradingRoundMultiReply.data:type_name -> shared.assessment.v1.GradingRoundDetailReply
+	91,  // 81: shared.assessment.v1.GradingRoundListReply.data:type_name -> shared.assessment.v1.GradingRoundDetailReply
+	282, // 82: shared.assessment.v1.MistakeEntryDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 83: shared.assessment.v1.MistakeEntryDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	96,  // 84: shared.assessment.v1.MistakeEntryMultiReply.data:type_name -> shared.assessment.v1.MistakeEntryDetailReply
+	96,  // 85: shared.assessment.v1.MistakeEntryListReply.data:type_name -> shared.assessment.v1.MistakeEntryDetailReply
+	282, // 86: shared.assessment.v1.MistakeFactDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 87: shared.assessment.v1.MistakeFactDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	101, // 88: shared.assessment.v1.MistakeFactMultiReply.data:type_name -> shared.assessment.v1.MistakeFactDetailReply
+	101, // 89: shared.assessment.v1.MistakeFactListReply.data:type_name -> shared.assessment.v1.MistakeFactDetailReply
+	282, // 90: shared.assessment.v1.OutboxDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 91: shared.assessment.v1.OutboxDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	106, // 92: shared.assessment.v1.OutboxMultiReply.data:type_name -> shared.assessment.v1.OutboxDetailReply
+	106, // 93: shared.assessment.v1.OutboxListReply.data:type_name -> shared.assessment.v1.OutboxDetailReply
+	282, // 94: shared.assessment.v1.PaperItemDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 95: shared.assessment.v1.PaperItemDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	111, // 96: shared.assessment.v1.PaperItemMultiReply.data:type_name -> shared.assessment.v1.PaperItemDetailReply
+	111, // 97: shared.assessment.v1.PaperItemListReply.data:type_name -> shared.assessment.v1.PaperItemDetailReply
+	282, // 98: shared.assessment.v1.PaperPublicationDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 99: shared.assessment.v1.PaperPublicationDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	116, // 100: shared.assessment.v1.PaperPublicationMultiReply.data:type_name -> shared.assessment.v1.PaperPublicationDetailReply
+	116, // 101: shared.assessment.v1.PaperPublicationListReply.data:type_name -> shared.assessment.v1.PaperPublicationDetailReply
+	282, // 102: shared.assessment.v1.QuestionPublicationDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 103: shared.assessment.v1.QuestionPublicationDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	121, // 104: shared.assessment.v1.QuestionPublicationMultiReply.data:type_name -> shared.assessment.v1.QuestionPublicationDetailReply
+	121, // 105: shared.assessment.v1.QuestionPublicationListReply.data:type_name -> shared.assessment.v1.QuestionPublicationDetailReply
+	282, // 106: shared.assessment.v1.QuestionSecretDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 107: shared.assessment.v1.QuestionSecretDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	126, // 108: shared.assessment.v1.QuestionSecretMultiReply.data:type_name -> shared.assessment.v1.QuestionSecretDetailReply
+	126, // 109: shared.assessment.v1.QuestionSecretListReply.data:type_name -> shared.assessment.v1.QuestionSecretDetailReply
+	282, // 110: shared.assessment.v1.RatingDecisionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 111: shared.assessment.v1.RatingDecisionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	131, // 112: shared.assessment.v1.RatingDecisionMultiReply.data:type_name -> shared.assessment.v1.RatingDecisionDetailReply
+	131, // 113: shared.assessment.v1.RatingDecisionListReply.data:type_name -> shared.assessment.v1.RatingDecisionDetailReply
+	282, // 114: shared.assessment.v1.RegradeBatchDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 115: shared.assessment.v1.RegradeBatchDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	136, // 116: shared.assessment.v1.RegradeBatchMultiReply.data:type_name -> shared.assessment.v1.RegradeBatchDetailReply
+	136, // 117: shared.assessment.v1.RegradeBatchListReply.data:type_name -> shared.assessment.v1.RegradeBatchDetailReply
+	282, // 118: shared.assessment.v1.RegradeTargetDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 119: shared.assessment.v1.RegradeTargetDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	141, // 120: shared.assessment.v1.RegradeTargetMultiReply.data:type_name -> shared.assessment.v1.RegradeTargetDetailReply
+	141, // 121: shared.assessment.v1.RegradeTargetListReply.data:type_name -> shared.assessment.v1.RegradeTargetDetailReply
+	282, // 122: shared.assessment.v1.ReportArtifactDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 123: shared.assessment.v1.ReportArtifactDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	146, // 124: shared.assessment.v1.ReportArtifactMultiReply.data:type_name -> shared.assessment.v1.ReportArtifactDetailReply
+	146, // 125: shared.assessment.v1.ReportArtifactListReply.data:type_name -> shared.assessment.v1.ReportArtifactDetailReply
+	282, // 126: shared.assessment.v1.ReportDisclosureDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 127: shared.assessment.v1.ReportDisclosureDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	151, // 128: shared.assessment.v1.ReportDisclosureMultiReply.data:type_name -> shared.assessment.v1.ReportDisclosureDetailReply
+	151, // 129: shared.assessment.v1.ReportDisclosureListReply.data:type_name -> shared.assessment.v1.ReportDisclosureDetailReply
+	282, // 130: shared.assessment.v1.ReportEditionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 131: shared.assessment.v1.ReportEditionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	156, // 132: shared.assessment.v1.ReportEditionMultiReply.data:type_name -> shared.assessment.v1.ReportEditionDetailReply
+	156, // 133: shared.assessment.v1.ReportEditionListReply.data:type_name -> shared.assessment.v1.ReportEditionDetailReply
+	282, // 134: shared.assessment.v1.ReportInputDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 135: shared.assessment.v1.ReportInputDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	161, // 136: shared.assessment.v1.ReportInputMultiReply.data:type_name -> shared.assessment.v1.ReportInputDetailReply
+	161, // 137: shared.assessment.v1.ReportInputListReply.data:type_name -> shared.assessment.v1.ReportInputDetailReply
+	282, // 138: shared.assessment.v1.ReportTemplatePublicationDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 139: shared.assessment.v1.ReportTemplatePublicationDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	166, // 140: shared.assessment.v1.ReportTemplatePublicationMultiReply.data:type_name -> shared.assessment.v1.ReportTemplatePublicationDetailReply
+	166, // 141: shared.assessment.v1.ReportTemplatePublicationListReply.data:type_name -> shared.assessment.v1.ReportTemplatePublicationDetailReply
+	282, // 142: shared.assessment.v1.ResultDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 143: shared.assessment.v1.ResultDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	171, // 144: shared.assessment.v1.ResultMultiReply.data:type_name -> shared.assessment.v1.ResultDetailReply
+	171, // 145: shared.assessment.v1.ResultListReply.data:type_name -> shared.assessment.v1.ResultDetailReply
+	282, // 146: shared.assessment.v1.ResultChangeDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 147: shared.assessment.v1.ResultChangeDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	176, // 148: shared.assessment.v1.ResultChangeMultiReply.data:type_name -> shared.assessment.v1.ResultChangeDetailReply
+	176, // 149: shared.assessment.v1.ResultChangeListReply.data:type_name -> shared.assessment.v1.ResultChangeDetailReply
+	282, // 150: shared.assessment.v1.ResultInputDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 151: shared.assessment.v1.ResultInputDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	181, // 152: shared.assessment.v1.ResultInputMultiReply.data:type_name -> shared.assessment.v1.ResultInputDetailReply
+	181, // 153: shared.assessment.v1.ResultInputListReply.data:type_name -> shared.assessment.v1.ResultInputDetailReply
+	282, // 154: shared.assessment.v1.ResultRevisionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 155: shared.assessment.v1.ResultRevisionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	186, // 156: shared.assessment.v1.ResultRevisionMultiReply.data:type_name -> shared.assessment.v1.ResultRevisionDetailReply
+	186, // 157: shared.assessment.v1.ResultRevisionListReply.data:type_name -> shared.assessment.v1.ResultRevisionDetailReply
+	282, // 158: shared.assessment.v1.ResultValueDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 159: shared.assessment.v1.ResultValueDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	191, // 160: shared.assessment.v1.ResultValueMultiReply.data:type_name -> shared.assessment.v1.ResultValueDetailReply
+	191, // 161: shared.assessment.v1.ResultValueListReply.data:type_name -> shared.assessment.v1.ResultValueDetailReply
+	282, // 162: shared.assessment.v1.ReviewTaskDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 163: shared.assessment.v1.ReviewTaskDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	196, // 164: shared.assessment.v1.ReviewTaskMultiReply.data:type_name -> shared.assessment.v1.ReviewTaskDetailReply
+	196, // 165: shared.assessment.v1.ReviewTaskListReply.data:type_name -> shared.assessment.v1.ReviewTaskDetailReply
+	282, // 166: shared.assessment.v1.RosterBatchDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 167: shared.assessment.v1.RosterBatchDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	201, // 168: shared.assessment.v1.RosterBatchMultiReply.data:type_name -> shared.assessment.v1.RosterBatchDetailReply
+	201, // 169: shared.assessment.v1.RosterBatchListReply.data:type_name -> shared.assessment.v1.RosterBatchDetailReply
+	282, // 170: shared.assessment.v1.RosterEntryDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 171: shared.assessment.v1.RosterEntryDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	206, // 172: shared.assessment.v1.RosterEntryMultiReply.data:type_name -> shared.assessment.v1.RosterEntryDetailReply
+	206, // 173: shared.assessment.v1.RosterEntryListReply.data:type_name -> shared.assessment.v1.RosterEntryDetailReply
+	282, // 174: shared.assessment.v1.RubricPublicationDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 175: shared.assessment.v1.RubricPublicationDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	211, // 176: shared.assessment.v1.RubricPublicationMultiReply.data:type_name -> shared.assessment.v1.RubricPublicationDetailReply
+	211, // 177: shared.assessment.v1.RubricPublicationListReply.data:type_name -> shared.assessment.v1.RubricPublicationDetailReply
+	282, // 178: shared.assessment.v1.SourceBindingDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 179: shared.assessment.v1.SourceBindingDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	216, // 180: shared.assessment.v1.SourceBindingMultiReply.data:type_name -> shared.assessment.v1.SourceBindingDetailReply
+	216, // 181: shared.assessment.v1.SourceBindingListReply.data:type_name -> shared.assessment.v1.SourceBindingDetailReply
+	282, // 182: shared.assessment.v1.VersionHoldDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 183: shared.assessment.v1.VersionHoldDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	221, // 184: shared.assessment.v1.VersionHoldMultiReply.data:type_name -> shared.assessment.v1.VersionHoldDetailReply
+	221, // 185: shared.assessment.v1.VersionHoldListReply.data:type_name -> shared.assessment.v1.VersionHoldDetailReply
+	282, // 186: shared.assessment.v1.AppealPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 187: shared.assessment.v1.AppealPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	226, // 188: shared.assessment.v1.AppealPortalMultiReply.data:type_name -> shared.assessment.v1.AppealPortalDetailReply
+	226, // 189: shared.assessment.v1.AppealPortalListReply.data:type_name -> shared.assessment.v1.AppealPortalDetailReply
+	282, // 190: shared.assessment.v1.AssignmentPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 191: shared.assessment.v1.AssignmentPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	229, // 192: shared.assessment.v1.AssignmentPortalMultiReply.data:type_name -> shared.assessment.v1.AssignmentPortalDetailReply
+	229, // 193: shared.assessment.v1.AssignmentPortalListReply.data:type_name -> shared.assessment.v1.AssignmentPortalDetailReply
+	282, // 194: shared.assessment.v1.AssignmentPublicationPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 195: shared.assessment.v1.AssignmentPublicationPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	232, // 196: shared.assessment.v1.AssignmentPublicationPortalMultiReply.data:type_name -> shared.assessment.v1.AssignmentPublicationPortalDetailReply
+	232, // 197: shared.assessment.v1.AssignmentPublicationPortalListReply.data:type_name -> shared.assessment.v1.AssignmentPublicationPortalDetailReply
+	282, // 198: shared.assessment.v1.AttemptPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 199: shared.assessment.v1.AttemptPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	235, // 200: shared.assessment.v1.AttemptPortalMultiReply.data:type_name -> shared.assessment.v1.AttemptPortalDetailReply
+	235, // 201: shared.assessment.v1.AttemptPortalListReply.data:type_name -> shared.assessment.v1.AttemptPortalDetailReply
+	282, // 202: shared.assessment.v1.BankPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 203: shared.assessment.v1.BankPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	238, // 204: shared.assessment.v1.BankPortalMultiReply.data:type_name -> shared.assessment.v1.BankPortalDetailReply
+	238, // 205: shared.assessment.v1.BankPortalListReply.data:type_name -> shared.assessment.v1.BankPortalDetailReply
+	282, // 206: shared.assessment.v1.BankGrantPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 207: shared.assessment.v1.BankGrantPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	241, // 208: shared.assessment.v1.BankGrantPortalMultiReply.data:type_name -> shared.assessment.v1.BankGrantPortalDetailReply
+	241, // 209: shared.assessment.v1.BankGrantPortalListReply.data:type_name -> shared.assessment.v1.BankGrantPortalDetailReply
+	282, // 210: shared.assessment.v1.CandidateStatePortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 211: shared.assessment.v1.CandidateStatePortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	244, // 212: shared.assessment.v1.CandidateStatePortalMultiReply.data:type_name -> shared.assessment.v1.CandidateStatePortalDetailReply
+	244, // 213: shared.assessment.v1.CandidateStatePortalListReply.data:type_name -> shared.assessment.v1.CandidateStatePortalDetailReply
+	282, // 214: shared.assessment.v1.DefinitionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 215: shared.assessment.v1.DefinitionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	247, // 216: shared.assessment.v1.DefinitionPortalMultiReply.data:type_name -> shared.assessment.v1.DefinitionPortalDetailReply
+	247, // 217: shared.assessment.v1.DefinitionPortalListReply.data:type_name -> shared.assessment.v1.DefinitionPortalDetailReply
+	282, // 218: shared.assessment.v1.DefinitionVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 219: shared.assessment.v1.DefinitionVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	282, // 220: shared.assessment.v1.DefinitionVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	250, // 221: shared.assessment.v1.DefinitionVersionPortalMultiReply.data:type_name -> shared.assessment.v1.DefinitionVersionPortalDetailReply
+	282, // 222: shared.assessment.v1.DefinitionVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	282, // 223: shared.assessment.v1.DefinitionVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	282, // 224: shared.assessment.v1.DefinitionVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
+	252, // 225: shared.assessment.v1.DefinitionVersionPortalRowsReply.data:type_name -> shared.assessment.v1.DefinitionVersionPortalRowsItem
+	252, // 226: shared.assessment.v1.DefinitionVersionPortalListReply.data:type_name -> shared.assessment.v1.DefinitionVersionPortalRowsItem
+	282, // 227: shared.assessment.v1.MistakeEntryPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 228: shared.assessment.v1.MistakeEntryPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	255, // 229: shared.assessment.v1.MistakeEntryPortalMultiReply.data:type_name -> shared.assessment.v1.MistakeEntryPortalDetailReply
+	255, // 230: shared.assessment.v1.MistakeEntryPortalListReply.data:type_name -> shared.assessment.v1.MistakeEntryPortalDetailReply
+	282, // 231: shared.assessment.v1.PaperPublicationPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 232: shared.assessment.v1.PaperPublicationPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	258, // 233: shared.assessment.v1.PaperPublicationPortalMultiReply.data:type_name -> shared.assessment.v1.PaperPublicationPortalDetailReply
+	258, // 234: shared.assessment.v1.PaperPublicationPortalListReply.data:type_name -> shared.assessment.v1.PaperPublicationPortalDetailReply
+	282, // 235: shared.assessment.v1.QuestionPublicationPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 236: shared.assessment.v1.QuestionPublicationPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	261, // 237: shared.assessment.v1.QuestionPublicationPortalMultiReply.data:type_name -> shared.assessment.v1.QuestionPublicationPortalDetailReply
+	261, // 238: shared.assessment.v1.QuestionPublicationPortalListReply.data:type_name -> shared.assessment.v1.QuestionPublicationPortalDetailReply
+	282, // 239: shared.assessment.v1.RegradeBatchPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 240: shared.assessment.v1.RegradeBatchPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	264, // 241: shared.assessment.v1.RegradeBatchPortalMultiReply.data:type_name -> shared.assessment.v1.RegradeBatchPortalDetailReply
+	264, // 242: shared.assessment.v1.RegradeBatchPortalListReply.data:type_name -> shared.assessment.v1.RegradeBatchPortalDetailReply
+	282, // 243: shared.assessment.v1.ReportTemplatePublicationPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 244: shared.assessment.v1.ReportTemplatePublicationPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	267, // 245: shared.assessment.v1.ReportTemplatePublicationPortalMultiReply.data:type_name -> shared.assessment.v1.ReportTemplatePublicationPortalDetailReply
+	267, // 246: shared.assessment.v1.ReportTemplatePublicationPortalListReply.data:type_name -> shared.assessment.v1.ReportTemplatePublicationPortalDetailReply
+	282, // 247: shared.assessment.v1.RosterEntryPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 248: shared.assessment.v1.RosterEntryPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	270, // 249: shared.assessment.v1.RosterEntryPortalMultiReply.data:type_name -> shared.assessment.v1.RosterEntryPortalDetailReply
+	270, // 250: shared.assessment.v1.RosterEntryPortalListReply.data:type_name -> shared.assessment.v1.RosterEntryPortalDetailReply
+	282, // 251: shared.assessment.v1.RubricPublicationPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 252: shared.assessment.v1.RubricPublicationPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	273, // 253: shared.assessment.v1.RubricPublicationPortalMultiReply.data:type_name -> shared.assessment.v1.RubricPublicationPortalDetailReply
+	273, // 254: shared.assessment.v1.RubricPublicationPortalListReply.data:type_name -> shared.assessment.v1.RubricPublicationPortalDetailReply
+	282, // 255: shared.assessment.v1.SourceBindingPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 256: shared.assessment.v1.SourceBindingPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	276, // 257: shared.assessment.v1.SourceBindingPortalMultiReply.data:type_name -> shared.assessment.v1.SourceBindingPortalDetailReply
+	276, // 258: shared.assessment.v1.SourceBindingPortalListReply.data:type_name -> shared.assessment.v1.SourceBindingPortalDetailReply
+	282, // 259: shared.assessment.v1.VersionHoldPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	282, // 260: shared.assessment.v1.VersionHoldPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	279, // 261: shared.assessment.v1.VersionHoldPortalMultiReply.data:type_name -> shared.assessment.v1.VersionHoldPortalDetailReply
+	279, // 262: shared.assessment.v1.VersionHoldPortalListReply.data:type_name -> shared.assessment.v1.VersionHoldPortalDetailReply
+	263, // [263:263] is the sub-list for method output_type
+	263, // [263:263] is the sub-list for method input_type
+	263, // [263:263] is the sub-list for extension type_name
+	263, // [263:263] is the sub-list for extension extendee
+	0,   // [0:263] is the sub-list for field type_name
 }
 
 func init() { file_shared_assessment_v1_message_domain_auto_proto_init() }
@@ -23425,45 +19509,33 @@ func file_shared_assessment_v1_message_domain_auto_proto_init() {
 	if File_shared_assessment_v1_message_domain_auto_proto != nil {
 		return
 	}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[15].OneofWrappers = []any{}
 	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[20].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[30].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[40].OneofWrappers = []any{}
 	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[45].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[50].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[95].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[97].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[103].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[104].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[114].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[124].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[126].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[131].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[133].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[139].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[140].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[150].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[160].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[162].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[167].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[197].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[199].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[206].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[60].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[62].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[68].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[69].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[74].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[76].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[116].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[121].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[136].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[166].OneofWrappers = []any{}
 	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[211].OneofWrappers = []any{}
 	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[216].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[218].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[223].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[233].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[241].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[262].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[273].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[290].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[301].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[221].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[229].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[247].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_domain_auto_proto_msgTypes[276].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_assessment_v1_message_domain_auto_proto_rawDesc), len(file_shared_assessment_v1_message_domain_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   307,
+			NumMessages:   282,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

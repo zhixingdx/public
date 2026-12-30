@@ -38,6 +38,15 @@ const (
 	AssessmentMemberService_SetMyMistakeHidden_FullMethodName     = "/shared.assessment.v1.AssessmentMemberService/SetMyMistakeHidden"
 	AssessmentMemberService_StartMyPractice_FullMethodName        = "/shared.assessment.v1.AssessmentMemberService/StartMyPractice"
 	AssessmentMemberService_SignMyMedia_FullMethodName            = "/shared.assessment.v1.AssessmentMemberService/SignMyMedia"
+	AssessmentMemberService_ListMyEvaluationTasks_FullMethodName  = "/shared.assessment.v1.AssessmentMemberService/ListMyEvaluationTasks"
+	AssessmentMemberService_GetMyEvaluationTask_FullMethodName    = "/shared.assessment.v1.AssessmentMemberService/GetMyEvaluationTask"
+	AssessmentMemberService_SaveMyRating_FullMethodName           = "/shared.assessment.v1.AssessmentMemberService/SaveMyRating"
+	AssessmentMemberService_SubmitMyRating_FullMethodName         = "/shared.assessment.v1.AssessmentMemberService/SubmitMyRating"
+	AssessmentMemberService_IssueMyReport_FullMethodName          = "/shared.assessment.v1.AssessmentMemberService/IssueMyReport"
+	AssessmentMemberService_ListMyReports_FullMethodName          = "/shared.assessment.v1.AssessmentMemberService/ListMyReports"
+	AssessmentMemberService_GetMyReport_FullMethodName            = "/shared.assessment.v1.AssessmentMemberService/GetMyReport"
+	AssessmentMemberService_ExportMyReports_FullMethodName        = "/shared.assessment.v1.AssessmentMemberService/ExportMyReports"
+	AssessmentMemberService_DownloadMyReport_FullMethodName       = "/shared.assessment.v1.AssessmentMemberService/DownloadMyReport"
 )
 
 // AssessmentMemberServiceClient is the client API for AssessmentMemberService service.
@@ -95,6 +104,33 @@ type AssessmentMemberServiceClient interface {
 	// 获取本人作答题位的短时媒体凭证。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	SignMyMedia(ctx context.Context, in *AssessmentMemberServiceSignMyMediaRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceSignMyMediaResponse, error)
+	// 查询本人可办理的独立评分任务。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyEvaluationTasks(ctx context.Context, in *AssessmentMemberServiceListMyEvaluationTasksRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceListMyEvaluationTasksResponse, error)
+	// 回读本人的评分表、草稿与交分。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyEvaluationTask(ctx context.Context, in *AssessmentMemberServiceGetMyEvaluationTaskRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceGetMyEvaluationTaskResponse, error)
+	// 保存本人评分草稿。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SaveMyRating(ctx context.Context, in *AssessmentMemberServiceSaveMyRatingRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceSaveMyRatingResponse, error)
+	// 正式交分并封存原件。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SubmitMyRating(ctx context.Context, in *AssessmentMemberServiceSubmitMyRatingRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceSubmitMyRatingResponse, error)
+	// 为本人已公布的作答生成私有报告。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	IssueMyReport(ctx context.Context, in *AssessmentMemberServiceIssueMyReportRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceIssueMyReportResponse, error)
+	// 列出当前仍有权读取的签发版。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyReports(ctx context.Context, in *AssessmentMemberServiceListMyReportsRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceListMyReportsResponse, error)
+	// 重新核验报告依赖并审计本人读取。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyReport(ctx context.Context, in *AssessmentMemberServiceGetMyReportRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceGetMyReportResponse, error)
+	// 按授权生成短期报告文件或压缩包。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ExportMyReports(ctx context.Context, in *AssessmentMemberServiceExportMyReportsRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceExportMyReportsResponse, error)
+	// 下载前逐份复核授权、有效期和输入版本。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	DownloadMyReport(ctx context.Context, in *AssessmentMemberServiceDownloadMyReportRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceDownloadMyReportResponse, error)
 }
 
 type assessmentMemberServiceClient struct {
@@ -275,6 +311,96 @@ func (c *assessmentMemberServiceClient) SignMyMedia(ctx context.Context, in *Ass
 	return out, nil
 }
 
+func (c *assessmentMemberServiceClient) ListMyEvaluationTasks(ctx context.Context, in *AssessmentMemberServiceListMyEvaluationTasksRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceListMyEvaluationTasksResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentMemberServiceListMyEvaluationTasksResponse)
+	err := c.cc.Invoke(ctx, AssessmentMemberService_ListMyEvaluationTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentMemberServiceClient) GetMyEvaluationTask(ctx context.Context, in *AssessmentMemberServiceGetMyEvaluationTaskRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceGetMyEvaluationTaskResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentMemberServiceGetMyEvaluationTaskResponse)
+	err := c.cc.Invoke(ctx, AssessmentMemberService_GetMyEvaluationTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentMemberServiceClient) SaveMyRating(ctx context.Context, in *AssessmentMemberServiceSaveMyRatingRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceSaveMyRatingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentMemberServiceSaveMyRatingResponse)
+	err := c.cc.Invoke(ctx, AssessmentMemberService_SaveMyRating_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentMemberServiceClient) SubmitMyRating(ctx context.Context, in *AssessmentMemberServiceSubmitMyRatingRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceSubmitMyRatingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentMemberServiceSubmitMyRatingResponse)
+	err := c.cc.Invoke(ctx, AssessmentMemberService_SubmitMyRating_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentMemberServiceClient) IssueMyReport(ctx context.Context, in *AssessmentMemberServiceIssueMyReportRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceIssueMyReportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentMemberServiceIssueMyReportResponse)
+	err := c.cc.Invoke(ctx, AssessmentMemberService_IssueMyReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentMemberServiceClient) ListMyReports(ctx context.Context, in *AssessmentMemberServiceListMyReportsRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceListMyReportsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentMemberServiceListMyReportsResponse)
+	err := c.cc.Invoke(ctx, AssessmentMemberService_ListMyReports_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentMemberServiceClient) GetMyReport(ctx context.Context, in *AssessmentMemberServiceGetMyReportRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceGetMyReportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentMemberServiceGetMyReportResponse)
+	err := c.cc.Invoke(ctx, AssessmentMemberService_GetMyReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentMemberServiceClient) ExportMyReports(ctx context.Context, in *AssessmentMemberServiceExportMyReportsRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceExportMyReportsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentMemberServiceExportMyReportsResponse)
+	err := c.cc.Invoke(ctx, AssessmentMemberService_ExportMyReports_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentMemberServiceClient) DownloadMyReport(ctx context.Context, in *AssessmentMemberServiceDownloadMyReportRequest, opts ...grpc.CallOption) (*AssessmentMemberServiceDownloadMyReportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentMemberServiceDownloadMyReportResponse)
+	err := c.cc.Invoke(ctx, AssessmentMemberService_DownloadMyReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AssessmentMemberServiceServer is the server API for AssessmentMemberService service.
 // All implementations must embed UnimplementedAssessmentMemberServiceServer
 // for forward compatibility.
@@ -330,6 +456,33 @@ type AssessmentMemberServiceServer interface {
 	// 获取本人作答题位的短时媒体凭证。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	SignMyMedia(context.Context, *AssessmentMemberServiceSignMyMediaRequest) (*AssessmentMemberServiceSignMyMediaResponse, error)
+	// 查询本人可办理的独立评分任务。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyEvaluationTasks(context.Context, *AssessmentMemberServiceListMyEvaluationTasksRequest) (*AssessmentMemberServiceListMyEvaluationTasksResponse, error)
+	// 回读本人的评分表、草稿与交分。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyEvaluationTask(context.Context, *AssessmentMemberServiceGetMyEvaluationTaskRequest) (*AssessmentMemberServiceGetMyEvaluationTaskResponse, error)
+	// 保存本人评分草稿。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SaveMyRating(context.Context, *AssessmentMemberServiceSaveMyRatingRequest) (*AssessmentMemberServiceSaveMyRatingResponse, error)
+	// 正式交分并封存原件。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	SubmitMyRating(context.Context, *AssessmentMemberServiceSubmitMyRatingRequest) (*AssessmentMemberServiceSubmitMyRatingResponse, error)
+	// 为本人已公布的作答生成私有报告。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	IssueMyReport(context.Context, *AssessmentMemberServiceIssueMyReportRequest) (*AssessmentMemberServiceIssueMyReportResponse, error)
+	// 列出当前仍有权读取的签发版。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyReports(context.Context, *AssessmentMemberServiceListMyReportsRequest) (*AssessmentMemberServiceListMyReportsResponse, error)
+	// 重新核验报告依赖并审计本人读取。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyReport(context.Context, *AssessmentMemberServiceGetMyReportRequest) (*AssessmentMemberServiceGetMyReportResponse, error)
+	// 按授权生成短期报告文件或压缩包。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ExportMyReports(context.Context, *AssessmentMemberServiceExportMyReportsRequest) (*AssessmentMemberServiceExportMyReportsResponse, error)
+	// 下载前逐份复核授权、有效期和输入版本。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	DownloadMyReport(context.Context, *AssessmentMemberServiceDownloadMyReportRequest) (*AssessmentMemberServiceDownloadMyReportResponse, error)
 	mustEmbedUnimplementedAssessmentMemberServiceServer()
 }
 
@@ -390,6 +543,33 @@ func (UnimplementedAssessmentMemberServiceServer) StartMyPractice(context.Contex
 }
 func (UnimplementedAssessmentMemberServiceServer) SignMyMedia(context.Context, *AssessmentMemberServiceSignMyMediaRequest) (*AssessmentMemberServiceSignMyMediaResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SignMyMedia not implemented")
+}
+func (UnimplementedAssessmentMemberServiceServer) ListMyEvaluationTasks(context.Context, *AssessmentMemberServiceListMyEvaluationTasksRequest) (*AssessmentMemberServiceListMyEvaluationTasksResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyEvaluationTasks not implemented")
+}
+func (UnimplementedAssessmentMemberServiceServer) GetMyEvaluationTask(context.Context, *AssessmentMemberServiceGetMyEvaluationTaskRequest) (*AssessmentMemberServiceGetMyEvaluationTaskResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyEvaluationTask not implemented")
+}
+func (UnimplementedAssessmentMemberServiceServer) SaveMyRating(context.Context, *AssessmentMemberServiceSaveMyRatingRequest) (*AssessmentMemberServiceSaveMyRatingResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveMyRating not implemented")
+}
+func (UnimplementedAssessmentMemberServiceServer) SubmitMyRating(context.Context, *AssessmentMemberServiceSubmitMyRatingRequest) (*AssessmentMemberServiceSubmitMyRatingResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitMyRating not implemented")
+}
+func (UnimplementedAssessmentMemberServiceServer) IssueMyReport(context.Context, *AssessmentMemberServiceIssueMyReportRequest) (*AssessmentMemberServiceIssueMyReportResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueMyReport not implemented")
+}
+func (UnimplementedAssessmentMemberServiceServer) ListMyReports(context.Context, *AssessmentMemberServiceListMyReportsRequest) (*AssessmentMemberServiceListMyReportsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyReports not implemented")
+}
+func (UnimplementedAssessmentMemberServiceServer) GetMyReport(context.Context, *AssessmentMemberServiceGetMyReportRequest) (*AssessmentMemberServiceGetMyReportResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyReport not implemented")
+}
+func (UnimplementedAssessmentMemberServiceServer) ExportMyReports(context.Context, *AssessmentMemberServiceExportMyReportsRequest) (*AssessmentMemberServiceExportMyReportsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ExportMyReports not implemented")
+}
+func (UnimplementedAssessmentMemberServiceServer) DownloadMyReport(context.Context, *AssessmentMemberServiceDownloadMyReportRequest) (*AssessmentMemberServiceDownloadMyReportResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DownloadMyReport not implemented")
 }
 func (UnimplementedAssessmentMemberServiceServer) mustEmbedUnimplementedAssessmentMemberServiceServer() {
 }
@@ -719,6 +899,168 @@ func _AssessmentMemberService_SignMyMedia_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AssessmentMemberService_ListMyEvaluationTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentMemberServiceListMyEvaluationTasksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentMemberServiceServer).ListMyEvaluationTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentMemberService_ListMyEvaluationTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentMemberServiceServer).ListMyEvaluationTasks(ctx, req.(*AssessmentMemberServiceListMyEvaluationTasksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentMemberService_GetMyEvaluationTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentMemberServiceGetMyEvaluationTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentMemberServiceServer).GetMyEvaluationTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentMemberService_GetMyEvaluationTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentMemberServiceServer).GetMyEvaluationTask(ctx, req.(*AssessmentMemberServiceGetMyEvaluationTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentMemberService_SaveMyRating_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentMemberServiceSaveMyRatingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentMemberServiceServer).SaveMyRating(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentMemberService_SaveMyRating_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentMemberServiceServer).SaveMyRating(ctx, req.(*AssessmentMemberServiceSaveMyRatingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentMemberService_SubmitMyRating_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentMemberServiceSubmitMyRatingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentMemberServiceServer).SubmitMyRating(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentMemberService_SubmitMyRating_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentMemberServiceServer).SubmitMyRating(ctx, req.(*AssessmentMemberServiceSubmitMyRatingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentMemberService_IssueMyReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentMemberServiceIssueMyReportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentMemberServiceServer).IssueMyReport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentMemberService_IssueMyReport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentMemberServiceServer).IssueMyReport(ctx, req.(*AssessmentMemberServiceIssueMyReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentMemberService_ListMyReports_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentMemberServiceListMyReportsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentMemberServiceServer).ListMyReports(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentMemberService_ListMyReports_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentMemberServiceServer).ListMyReports(ctx, req.(*AssessmentMemberServiceListMyReportsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentMemberService_GetMyReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentMemberServiceGetMyReportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentMemberServiceServer).GetMyReport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentMemberService_GetMyReport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentMemberServiceServer).GetMyReport(ctx, req.(*AssessmentMemberServiceGetMyReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentMemberService_ExportMyReports_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentMemberServiceExportMyReportsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentMemberServiceServer).ExportMyReports(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentMemberService_ExportMyReports_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentMemberServiceServer).ExportMyReports(ctx, req.(*AssessmentMemberServiceExportMyReportsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentMemberService_DownloadMyReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentMemberServiceDownloadMyReportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentMemberServiceServer).DownloadMyReport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentMemberService_DownloadMyReport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentMemberServiceServer).DownloadMyReport(ctx, req.(*AssessmentMemberServiceDownloadMyReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AssessmentMemberService_ServiceDesc is the grpc.ServiceDesc for AssessmentMemberService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -793,6 +1135,42 @@ var AssessmentMemberService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SignMyMedia",
 			Handler:    _AssessmentMemberService_SignMyMedia_Handler,
+		},
+		{
+			MethodName: "ListMyEvaluationTasks",
+			Handler:    _AssessmentMemberService_ListMyEvaluationTasks_Handler,
+		},
+		{
+			MethodName: "GetMyEvaluationTask",
+			Handler:    _AssessmentMemberService_GetMyEvaluationTask_Handler,
+		},
+		{
+			MethodName: "SaveMyRating",
+			Handler:    _AssessmentMemberService_SaveMyRating_Handler,
+		},
+		{
+			MethodName: "SubmitMyRating",
+			Handler:    _AssessmentMemberService_SubmitMyRating_Handler,
+		},
+		{
+			MethodName: "IssueMyReport",
+			Handler:    _AssessmentMemberService_IssueMyReport_Handler,
+		},
+		{
+			MethodName: "ListMyReports",
+			Handler:    _AssessmentMemberService_ListMyReports_Handler,
+		},
+		{
+			MethodName: "GetMyReport",
+			Handler:    _AssessmentMemberService_GetMyReport_Handler,
+		},
+		{
+			MethodName: "ExportMyReports",
+			Handler:    _AssessmentMemberService_ExportMyReports_Handler,
+		},
+		{
+			MethodName: "DownloadMyReport",
+			Handler:    _AssessmentMemberService_DownloadMyReport_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

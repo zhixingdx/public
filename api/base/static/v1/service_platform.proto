@@ -4,6 +4,7 @@ package base.static.v1;
 
 import "apicommon/v1/access.proto";
 import "base/static/v1/message_auto.proto";
+import "base/static/v1/message_command_auto.proto";
 import "google/api/annotations.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/static/v1;staticv1";
@@ -1349,6 +1350,19 @@ service StaticPlatformService {
     option idempotency_level = NO_SIDE_EFFECTS;
     option (google.api.http) = {
       post: "/api/platform/v1/base/static/allVideoCategories:list"
+      body: "*"
+    };
+  }
+  // 查询本单位转存任务的运维摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc ListUploadTaskSummaries(StaticPlatformServiceListUploadTaskSummariesRequest) returns (StaticPlatformServiceListUploadTaskSummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/static/uploadTaskSummaries:list"
       body: "*"
     };
   }

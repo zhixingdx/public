@@ -28,7 +28,7 @@ var File_base_artifact_v1_service_platform_proto protoreflect.FileDescriptor
 
 const file_base_artifact_v1_service_platform_proto_rawDesc = "" +
 	"\n" +
-	"'base/artifact/v1/service_platform.proto\x12\x10base.artifact.v1\x1a\x19apicommon/v1/access.proto\x1a#base/artifact/v1/message_auto.proto\x1a+base/artifact/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\x8da\n" +
+	"'base/artifact/v1/service_platform.proto\x12\x10base.artifact.v1\x1a\x19apicommon/v1/access.proto\x1a#base/artifact/v1/message_auto.proto\x1a+base/artifact/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\x99p\n" +
 	"\x17ArtifactPlatformService\x12\xe4\x01\n" +
 	"\x06Health\x126.base.artifact.v1.ArtifactPlatformServiceHealthRequest\x1a7.base.artifact.v1.ArtifactPlatformServiceHealthResponse\"i\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02XZ/B-\n" +
 	"\x04HEAD\x12%/api/platform/v1/base/artifact/health\x12%/api/platform/v1/base/artifact/health\x12\xdf\x01\n" +
@@ -85,7 +85,15 @@ const file_base_artifact_v1_service_platform_proto_rawDesc = "" +
 	"\tRetryTask\x129.base.artifact.v1.ArtifactPlatformServiceRetryTaskRequest\x1a:.base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x024:\x01*\"//api/platform/v1/base/artifact/tasks/{id}:retry\x12\xd5\x01\n" +
 	"\fGetAccessURL\x12<.base.artifact.v1.ArtifactPlatformServiceGetAccessURLRequest\x1a=.base.artifact.v1.ArtifactPlatformServiceGetAccessURLResponse\"H\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x027\x125/api/platform/v1/base/artifact/outputs/{id}/accessUrl\x12\xd2\x01\n" +
 	"\x0fCreateUploadURL\x12?.base.artifact.v1.ArtifactPlatformServiceCreateUploadURLRequest\x1a@.base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse\"<\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02.:\x01*\")/api/platform/v1/base/artifact/uploadUrls\x12\xea\x01\n" +
-	"\x12TestStorageProfile\x12B.base.artifact.v1.ArtifactPlatformServiceTestStorageProfileRequest\x1aC.base.artifact.v1.ArtifactPlatformServiceTestStorageProfileResponse\"K\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02=:\x01*\"8/api/platform/v1/base/artifact/storageProfiles/{id}:testB=Z;github.com/zhixingdx/public/api/base/artifact/v1;artifactv1b\x06proto3"
+	"\x12TestStorageProfile\x12B.base.artifact.v1.ArtifactPlatformServiceTestStorageProfileRequest\x1aC.base.artifact.v1.ArtifactPlatformServiceTestStorageProfileResponse\"K\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02=:\x01*\"8/api/platform/v1/base/artifact/storageProfiles/{id}:test\x12\xe3\x01\n" +
+	"\x11ListTaskSummaries\x12A.base.artifact.v1.ArtifactPlatformServiceListTaskSummariesRequest\x1aB.base.artifact.v1.ArtifactPlatformServiceListTaskSummariesResponse\"G\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x026:\x01*\"1/api/platform/v1/base/artifact/taskSummaries:list\x12\xd7\x01\n" +
+	"\x0eGetTaskSummary\x12>.base.artifact.v1.ArtifactPlatformServiceGetTaskSummaryRequest\x1a?.base.artifact.v1.ArtifactPlatformServiceGetTaskSummaryResponse\"D\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x023\x121/api/platform/v1/base/artifact/taskSummaries/{id}\x12\xe7\x01\n" +
+	"\x11CancelTaskSummary\x12A.base.artifact.v1.ArtifactPlatformServiceCancelTaskSummaryRequest\x1aB.base.artifact.v1.ArtifactPlatformServiceCancelTaskSummaryResponse\"K\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02=:\x01*\"8/api/platform/v1/base/artifact/taskSummaries/{id}:cancel\x12\xe3\x01\n" +
+	"\x10RetryTaskSummary\x12@.base.artifact.v1.ArtifactPlatformServiceRetryTaskSummaryRequest\x1aA.base.artifact.v1.ArtifactPlatformServiceRetryTaskSummaryResponse\"J\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02<:\x01*\"7/api/platform/v1/base/artifact/taskSummaries/{id}:retry\x12\xf7\x01\n" +
+	"\x16ListProcessorSummaries\x12F.base.artifact.v1.ArtifactPlatformServiceListProcessorSummariesRequest\x1aG.base.artifact.v1.ArtifactPlatformServiceListProcessorSummariesResponse\"L\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02;:\x01*\"6/api/platform/v1/base/artifact/processorSummaries:list\x12\xeb\x01\n" +
+	"\x13ListPresetSummaries\x12C.base.artifact.v1.ArtifactPlatformServiceListPresetSummariesRequest\x1aD.base.artifact.v1.ArtifactPlatformServiceListPresetSummariesResponse\"I\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x028:\x01*\"3/api/platform/v1/base/artifact/presetSummaries:list\x12\x8b\x02\n" +
+	"\x1bListStorageProfileSummaries\x12K.base.artifact.v1.ArtifactPlatformServiceListStorageProfileSummariesRequest\x1aL.base.artifact.v1.ArtifactPlatformServiceListStorageProfileSummariesResponse\"Q\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02@:\x01*\";/api/platform/v1/base/artifact/storageProfileSummaries:list\x12\x83\x02\n" +
+	"\x19ListCallerPolicySummaries\x12I.base.artifact.v1.ArtifactPlatformServiceListCallerPolicySummariesRequest\x1aJ.base.artifact.v1.ArtifactPlatformServiceListCallerPolicySummariesResponse\"O\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02>:\x01*\"9/api/platform/v1/base/artifact/callerPolicySummaries:listB=Z;github.com/zhixingdx/public/api/base/artifact/v1;artifactv1b\x06proto3"
 
 var file_base_artifact_v1_service_platform_proto_goTypes = []any{
 	(*ArtifactPlatformServiceHealthRequest)(nil),                         // 0: base.artifact.v1.ArtifactPlatformServiceHealthRequest
@@ -141,59 +149,75 @@ var file_base_artifact_v1_service_platform_proto_goTypes = []any{
 	(*ArtifactPlatformServiceGetAccessURLRequest)(nil),                   // 50: base.artifact.v1.ArtifactPlatformServiceGetAccessURLRequest
 	(*ArtifactPlatformServiceCreateUploadURLRequest)(nil),                // 51: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLRequest
 	(*ArtifactPlatformServiceTestStorageProfileRequest)(nil),             // 52: base.artifact.v1.ArtifactPlatformServiceTestStorageProfileRequest
-	(*ArtifactPlatformServiceHealthResponse)(nil),                        // 53: base.artifact.v1.ArtifactPlatformServiceHealthResponse
-	(*ArtifactPlatformServiceCreateCallerPolicyResponse)(nil),            // 54: base.artifact.v1.ArtifactPlatformServiceCreateCallerPolicyResponse
-	(*ArtifactPlatformServiceUpdateCallerPolicyResponse)(nil),            // 55: base.artifact.v1.ArtifactPlatformServiceUpdateCallerPolicyResponse
-	(*ArtifactPlatformServiceGetCallerPolicyResponse)(nil),               // 56: base.artifact.v1.ArtifactPlatformServiceGetCallerPolicyResponse
-	(*ArtifactPlatformServiceBatchGetCallerPoliciesResponse)(nil),        // 57: base.artifact.v1.ArtifactPlatformServiceBatchGetCallerPoliciesResponse
-	(*ArtifactPlatformServiceDeleteCallerPoliciesResponse)(nil),          // 58: base.artifact.v1.ArtifactPlatformServiceDeleteCallerPoliciesResponse
-	(*ArtifactPlatformServiceFindUniqueCallerPolicyResponse)(nil),        // 59: base.artifact.v1.ArtifactPlatformServiceFindUniqueCallerPolicyResponse
-	(*ArtifactPlatformServiceQueryCallerPolicyRowsResponse)(nil),         // 60: base.artifact.v1.ArtifactPlatformServiceQueryCallerPolicyRowsResponse
-	(*ArtifactPlatformServiceCountCallerPoliciesResponse)(nil),           // 61: base.artifact.v1.ArtifactPlatformServiceCountCallerPoliciesResponse
-	(*ArtifactPlatformServiceListCallerPoliciesResponse)(nil),            // 62: base.artifact.v1.ArtifactPlatformServiceListCallerPoliciesResponse
-	(*ArtifactPlatformServiceEnableCallerPoliciesResponse)(nil),          // 63: base.artifact.v1.ArtifactPlatformServiceEnableCallerPoliciesResponse
-	(*ArtifactPlatformServiceDisableCallerPoliciesResponse)(nil),         // 64: base.artifact.v1.ArtifactPlatformServiceDisableCallerPoliciesResponse
-	(*ArtifactPlatformServiceCreatePresetResponse)(nil),                  // 65: base.artifact.v1.ArtifactPlatformServiceCreatePresetResponse
-	(*ArtifactPlatformServiceUpdatePresetResponse)(nil),                  // 66: base.artifact.v1.ArtifactPlatformServiceUpdatePresetResponse
-	(*ArtifactPlatformServiceGetPresetResponse)(nil),                     // 67: base.artifact.v1.ArtifactPlatformServiceGetPresetResponse
-	(*ArtifactPlatformServiceBatchGetPresetsResponse)(nil),               // 68: base.artifact.v1.ArtifactPlatformServiceBatchGetPresetsResponse
-	(*ArtifactPlatformServiceDeletePresetsResponse)(nil),                 // 69: base.artifact.v1.ArtifactPlatformServiceDeletePresetsResponse
-	(*ArtifactPlatformServiceFindUniquePresetResponse)(nil),              // 70: base.artifact.v1.ArtifactPlatformServiceFindUniquePresetResponse
-	(*ArtifactPlatformServiceQueryPresetRowsResponse)(nil),               // 71: base.artifact.v1.ArtifactPlatformServiceQueryPresetRowsResponse
-	(*ArtifactPlatformServiceCountPresetsResponse)(nil),                  // 72: base.artifact.v1.ArtifactPlatformServiceCountPresetsResponse
-	(*ArtifactPlatformServiceListPresetsResponse)(nil),                   // 73: base.artifact.v1.ArtifactPlatformServiceListPresetsResponse
-	(*ArtifactPlatformServiceEnablePresetsResponse)(nil),                 // 74: base.artifact.v1.ArtifactPlatformServiceEnablePresetsResponse
-	(*ArtifactPlatformServiceDisablePresetsResponse)(nil),                // 75: base.artifact.v1.ArtifactPlatformServiceDisablePresetsResponse
-	(*ArtifactPlatformServiceCreateProcessorDefinitionResponse)(nil),     // 76: base.artifact.v1.ArtifactPlatformServiceCreateProcessorDefinitionResponse
-	(*ArtifactPlatformServiceUpdateProcessorDefinitionResponse)(nil),     // 77: base.artifact.v1.ArtifactPlatformServiceUpdateProcessorDefinitionResponse
-	(*ArtifactPlatformServiceGetProcessorDefinitionResponse)(nil),        // 78: base.artifact.v1.ArtifactPlatformServiceGetProcessorDefinitionResponse
-	(*ArtifactPlatformServiceBatchGetProcessorDefinitionsResponse)(nil),  // 79: base.artifact.v1.ArtifactPlatformServiceBatchGetProcessorDefinitionsResponse
-	(*ArtifactPlatformServiceDeleteProcessorDefinitionsResponse)(nil),    // 80: base.artifact.v1.ArtifactPlatformServiceDeleteProcessorDefinitionsResponse
-	(*ArtifactPlatformServiceFindUniqueProcessorDefinitionResponse)(nil), // 81: base.artifact.v1.ArtifactPlatformServiceFindUniqueProcessorDefinitionResponse
-	(*ArtifactPlatformServiceQueryProcessorDefinitionRowsResponse)(nil),  // 82: base.artifact.v1.ArtifactPlatformServiceQueryProcessorDefinitionRowsResponse
-	(*ArtifactPlatformServiceCountProcessorDefinitionsResponse)(nil),     // 83: base.artifact.v1.ArtifactPlatformServiceCountProcessorDefinitionsResponse
-	(*ArtifactPlatformServiceListProcessorDefinitionsResponse)(nil),      // 84: base.artifact.v1.ArtifactPlatformServiceListProcessorDefinitionsResponse
-	(*ArtifactPlatformServiceEnableProcessorDefinitionsResponse)(nil),    // 85: base.artifact.v1.ArtifactPlatformServiceEnableProcessorDefinitionsResponse
-	(*ArtifactPlatformServiceDisableProcessorDefinitionsResponse)(nil),   // 86: base.artifact.v1.ArtifactPlatformServiceDisableProcessorDefinitionsResponse
-	(*ArtifactPlatformServiceCreateStorageProfileResponse)(nil),          // 87: base.artifact.v1.ArtifactPlatformServiceCreateStorageProfileResponse
-	(*ArtifactPlatformServiceUpdateStorageProfileResponse)(nil),          // 88: base.artifact.v1.ArtifactPlatformServiceUpdateStorageProfileResponse
-	(*ArtifactPlatformServiceGetStorageProfileResponse)(nil),             // 89: base.artifact.v1.ArtifactPlatformServiceGetStorageProfileResponse
-	(*ArtifactPlatformServiceBatchGetStorageProfilesResponse)(nil),       // 90: base.artifact.v1.ArtifactPlatformServiceBatchGetStorageProfilesResponse
-	(*ArtifactPlatformServiceDeleteStorageProfilesResponse)(nil),         // 91: base.artifact.v1.ArtifactPlatformServiceDeleteStorageProfilesResponse
-	(*ArtifactPlatformServiceFindUniqueStorageProfileResponse)(nil),      // 92: base.artifact.v1.ArtifactPlatformServiceFindUniqueStorageProfileResponse
-	(*ArtifactPlatformServiceQueryStorageProfileRowsResponse)(nil),       // 93: base.artifact.v1.ArtifactPlatformServiceQueryStorageProfileRowsResponse
-	(*ArtifactPlatformServiceCountStorageProfilesResponse)(nil),          // 94: base.artifact.v1.ArtifactPlatformServiceCountStorageProfilesResponse
-	(*ArtifactPlatformServiceListStorageProfilesResponse)(nil),           // 95: base.artifact.v1.ArtifactPlatformServiceListStorageProfilesResponse
-	(*ArtifactPlatformServiceEnableStorageProfilesResponse)(nil),         // 96: base.artifact.v1.ArtifactPlatformServiceEnableStorageProfilesResponse
-	(*ArtifactPlatformServiceDisableStorageProfilesResponse)(nil),        // 97: base.artifact.v1.ArtifactPlatformServiceDisableStorageProfilesResponse
-	(*ArtifactPlatformServiceListTasksResponse)(nil),                     // 98: base.artifact.v1.ArtifactPlatformServiceListTasksResponse
-	(*ArtifactPlatformServiceCreateTaskResponse)(nil),                    // 99: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse
-	(*ArtifactPlatformServiceGetTaskResponse)(nil),                       // 100: base.artifact.v1.ArtifactPlatformServiceGetTaskResponse
-	(*ArtifactPlatformServiceCancelTaskResponse)(nil),                    // 101: base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse
-	(*ArtifactPlatformServiceRetryTaskResponse)(nil),                     // 102: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse
-	(*ArtifactPlatformServiceGetAccessURLResponse)(nil),                  // 103: base.artifact.v1.ArtifactPlatformServiceGetAccessURLResponse
-	(*ArtifactPlatformServiceCreateUploadURLResponse)(nil),               // 104: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse
-	(*ArtifactPlatformServiceTestStorageProfileResponse)(nil),            // 105: base.artifact.v1.ArtifactPlatformServiceTestStorageProfileResponse
+	(*ArtifactPlatformServiceListTaskSummariesRequest)(nil),              // 53: base.artifact.v1.ArtifactPlatformServiceListTaskSummariesRequest
+	(*ArtifactPlatformServiceGetTaskSummaryRequest)(nil),                 // 54: base.artifact.v1.ArtifactPlatformServiceGetTaskSummaryRequest
+	(*ArtifactPlatformServiceCancelTaskSummaryRequest)(nil),              // 55: base.artifact.v1.ArtifactPlatformServiceCancelTaskSummaryRequest
+	(*ArtifactPlatformServiceRetryTaskSummaryRequest)(nil),               // 56: base.artifact.v1.ArtifactPlatformServiceRetryTaskSummaryRequest
+	(*ArtifactPlatformServiceListProcessorSummariesRequest)(nil),         // 57: base.artifact.v1.ArtifactPlatformServiceListProcessorSummariesRequest
+	(*ArtifactPlatformServiceListPresetSummariesRequest)(nil),            // 58: base.artifact.v1.ArtifactPlatformServiceListPresetSummariesRequest
+	(*ArtifactPlatformServiceListStorageProfileSummariesRequest)(nil),    // 59: base.artifact.v1.ArtifactPlatformServiceListStorageProfileSummariesRequest
+	(*ArtifactPlatformServiceListCallerPolicySummariesRequest)(nil),      // 60: base.artifact.v1.ArtifactPlatformServiceListCallerPolicySummariesRequest
+	(*ArtifactPlatformServiceHealthResponse)(nil),                        // 61: base.artifact.v1.ArtifactPlatformServiceHealthResponse
+	(*ArtifactPlatformServiceCreateCallerPolicyResponse)(nil),            // 62: base.artifact.v1.ArtifactPlatformServiceCreateCallerPolicyResponse
+	(*ArtifactPlatformServiceUpdateCallerPolicyResponse)(nil),            // 63: base.artifact.v1.ArtifactPlatformServiceUpdateCallerPolicyResponse
+	(*ArtifactPlatformServiceGetCallerPolicyResponse)(nil),               // 64: base.artifact.v1.ArtifactPlatformServiceGetCallerPolicyResponse
+	(*ArtifactPlatformServiceBatchGetCallerPoliciesResponse)(nil),        // 65: base.artifact.v1.ArtifactPlatformServiceBatchGetCallerPoliciesResponse
+	(*ArtifactPlatformServiceDeleteCallerPoliciesResponse)(nil),          // 66: base.artifact.v1.ArtifactPlatformServiceDeleteCallerPoliciesResponse
+	(*ArtifactPlatformServiceFindUniqueCallerPolicyResponse)(nil),        // 67: base.artifact.v1.ArtifactPlatformServiceFindUniqueCallerPolicyResponse
+	(*ArtifactPlatformServiceQueryCallerPolicyRowsResponse)(nil),         // 68: base.artifact.v1.ArtifactPlatformServiceQueryCallerPolicyRowsResponse
+	(*ArtifactPlatformServiceCountCallerPoliciesResponse)(nil),           // 69: base.artifact.v1.ArtifactPlatformServiceCountCallerPoliciesResponse
+	(*ArtifactPlatformServiceListCallerPoliciesResponse)(nil),            // 70: base.artifact.v1.ArtifactPlatformServiceListCallerPoliciesResponse
+	(*ArtifactPlatformServiceEnableCallerPoliciesResponse)(nil),          // 71: base.artifact.v1.ArtifactPlatformServiceEnableCallerPoliciesResponse
+	(*ArtifactPlatformServiceDisableCallerPoliciesResponse)(nil),         // 72: base.artifact.v1.ArtifactPlatformServiceDisableCallerPoliciesResponse
+	(*ArtifactPlatformServiceCreatePresetResponse)(nil),                  // 73: base.artifact.v1.ArtifactPlatformServiceCreatePresetResponse
+	(*ArtifactPlatformServiceUpdatePresetResponse)(nil),                  // 74: base.artifact.v1.ArtifactPlatformServiceUpdatePresetResponse
+	(*ArtifactPlatformServiceGetPresetResponse)(nil),                     // 75: base.artifact.v1.ArtifactPlatformServiceGetPresetResponse
+	(*ArtifactPlatformServiceBatchGetPresetsResponse)(nil),               // 76: base.artifact.v1.ArtifactPlatformServiceBatchGetPresetsResponse
+	(*ArtifactPlatformServiceDeletePresetsResponse)(nil),                 // 77: base.artifact.v1.ArtifactPlatformServiceDeletePresetsResponse
+	(*ArtifactPlatformServiceFindUniquePresetResponse)(nil),              // 78: base.artifact.v1.ArtifactPlatformServiceFindUniquePresetResponse
+	(*ArtifactPlatformServiceQueryPresetRowsResponse)(nil),               // 79: base.artifact.v1.ArtifactPlatformServiceQueryPresetRowsResponse
+	(*ArtifactPlatformServiceCountPresetsResponse)(nil),                  // 80: base.artifact.v1.ArtifactPlatformServiceCountPresetsResponse
+	(*ArtifactPlatformServiceListPresetsResponse)(nil),                   // 81: base.artifact.v1.ArtifactPlatformServiceListPresetsResponse
+	(*ArtifactPlatformServiceEnablePresetsResponse)(nil),                 // 82: base.artifact.v1.ArtifactPlatformServiceEnablePresetsResponse
+	(*ArtifactPlatformServiceDisablePresetsResponse)(nil),                // 83: base.artifact.v1.ArtifactPlatformServiceDisablePresetsResponse
+	(*ArtifactPlatformServiceCreateProcessorDefinitionResponse)(nil),     // 84: base.artifact.v1.ArtifactPlatformServiceCreateProcessorDefinitionResponse
+	(*ArtifactPlatformServiceUpdateProcessorDefinitionResponse)(nil),     // 85: base.artifact.v1.ArtifactPlatformServiceUpdateProcessorDefinitionResponse
+	(*ArtifactPlatformServiceGetProcessorDefinitionResponse)(nil),        // 86: base.artifact.v1.ArtifactPlatformServiceGetProcessorDefinitionResponse
+	(*ArtifactPlatformServiceBatchGetProcessorDefinitionsResponse)(nil),  // 87: base.artifact.v1.ArtifactPlatformServiceBatchGetProcessorDefinitionsResponse
+	(*ArtifactPlatformServiceDeleteProcessorDefinitionsResponse)(nil),    // 88: base.artifact.v1.ArtifactPlatformServiceDeleteProcessorDefinitionsResponse
+	(*ArtifactPlatformServiceFindUniqueProcessorDefinitionResponse)(nil), // 89: base.artifact.v1.ArtifactPlatformServiceFindUniqueProcessorDefinitionResponse
+	(*ArtifactPlatformServiceQueryProcessorDefinitionRowsResponse)(nil),  // 90: base.artifact.v1.ArtifactPlatformServiceQueryProcessorDefinitionRowsResponse
+	(*ArtifactPlatformServiceCountProcessorDefinitionsResponse)(nil),     // 91: base.artifact.v1.ArtifactPlatformServiceCountProcessorDefinitionsResponse
+	(*ArtifactPlatformServiceListProcessorDefinitionsResponse)(nil),      // 92: base.artifact.v1.ArtifactPlatformServiceListProcessorDefinitionsResponse
+	(*ArtifactPlatformServiceEnableProcessorDefinitionsResponse)(nil),    // 93: base.artifact.v1.ArtifactPlatformServiceEnableProcessorDefinitionsResponse
+	(*ArtifactPlatformServiceDisableProcessorDefinitionsResponse)(nil),   // 94: base.artifact.v1.ArtifactPlatformServiceDisableProcessorDefinitionsResponse
+	(*ArtifactPlatformServiceCreateStorageProfileResponse)(nil),          // 95: base.artifact.v1.ArtifactPlatformServiceCreateStorageProfileResponse
+	(*ArtifactPlatformServiceUpdateStorageProfileResponse)(nil),          // 96: base.artifact.v1.ArtifactPlatformServiceUpdateStorageProfileResponse
+	(*ArtifactPlatformServiceGetStorageProfileResponse)(nil),             // 97: base.artifact.v1.ArtifactPlatformServiceGetStorageProfileResponse
+	(*ArtifactPlatformServiceBatchGetStorageProfilesResponse)(nil),       // 98: base.artifact.v1.ArtifactPlatformServiceBatchGetStorageProfilesResponse
+	(*ArtifactPlatformServiceDeleteStorageProfilesResponse)(nil),         // 99: base.artifact.v1.ArtifactPlatformServiceDeleteStorageProfilesResponse
+	(*ArtifactPlatformServiceFindUniqueStorageProfileResponse)(nil),      // 100: base.artifact.v1.ArtifactPlatformServiceFindUniqueStorageProfileResponse
+	(*ArtifactPlatformServiceQueryStorageProfileRowsResponse)(nil),       // 101: base.artifact.v1.ArtifactPlatformServiceQueryStorageProfileRowsResponse
+	(*ArtifactPlatformServiceCountStorageProfilesResponse)(nil),          // 102: base.artifact.v1.ArtifactPlatformServiceCountStorageProfilesResponse
+	(*ArtifactPlatformServiceListStorageProfilesResponse)(nil),           // 103: base.artifact.v1.ArtifactPlatformServiceListStorageProfilesResponse
+	(*ArtifactPlatformServiceEnableStorageProfilesResponse)(nil),         // 104: base.artifact.v1.ArtifactPlatformServiceEnableStorageProfilesResponse
+	(*ArtifactPlatformServiceDisableStorageProfilesResponse)(nil),        // 105: base.artifact.v1.ArtifactPlatformServiceDisableStorageProfilesResponse
+	(*ArtifactPlatformServiceListTasksResponse)(nil),                     // 106: base.artifact.v1.ArtifactPlatformServiceListTasksResponse
+	(*ArtifactPlatformServiceCreateTaskResponse)(nil),                    // 107: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse
+	(*ArtifactPlatformServiceGetTaskResponse)(nil),                       // 108: base.artifact.v1.ArtifactPlatformServiceGetTaskResponse
+	(*ArtifactPlatformServiceCancelTaskResponse)(nil),                    // 109: base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse
+	(*ArtifactPlatformServiceRetryTaskResponse)(nil),                     // 110: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse
+	(*ArtifactPlatformServiceGetAccessURLResponse)(nil),                  // 111: base.artifact.v1.ArtifactPlatformServiceGetAccessURLResponse
+	(*ArtifactPlatformServiceCreateUploadURLResponse)(nil),               // 112: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse
+	(*ArtifactPlatformServiceTestStorageProfileResponse)(nil),            // 113: base.artifact.v1.ArtifactPlatformServiceTestStorageProfileResponse
+	(*ArtifactPlatformServiceListTaskSummariesResponse)(nil),             // 114: base.artifact.v1.ArtifactPlatformServiceListTaskSummariesResponse
+	(*ArtifactPlatformServiceGetTaskSummaryResponse)(nil),                // 115: base.artifact.v1.ArtifactPlatformServiceGetTaskSummaryResponse
+	(*ArtifactPlatformServiceCancelTaskSummaryResponse)(nil),             // 116: base.artifact.v1.ArtifactPlatformServiceCancelTaskSummaryResponse
+	(*ArtifactPlatformServiceRetryTaskSummaryResponse)(nil),              // 117: base.artifact.v1.ArtifactPlatformServiceRetryTaskSummaryResponse
+	(*ArtifactPlatformServiceListProcessorSummariesResponse)(nil),        // 118: base.artifact.v1.ArtifactPlatformServiceListProcessorSummariesResponse
+	(*ArtifactPlatformServiceListPresetSummariesResponse)(nil),           // 119: base.artifact.v1.ArtifactPlatformServiceListPresetSummariesResponse
+	(*ArtifactPlatformServiceListStorageProfileSummariesResponse)(nil),   // 120: base.artifact.v1.ArtifactPlatformServiceListStorageProfileSummariesResponse
+	(*ArtifactPlatformServiceListCallerPolicySummariesResponse)(nil),     // 121: base.artifact.v1.ArtifactPlatformServiceListCallerPolicySummariesResponse
 }
 var file_base_artifact_v1_service_platform_proto_depIdxs = []int32{
 	0,   // 0: base.artifact.v1.ArtifactPlatformService.Health:input_type -> base.artifact.v1.ArtifactPlatformServiceHealthRequest
@@ -249,61 +273,77 @@ var file_base_artifact_v1_service_platform_proto_depIdxs = []int32{
 	50,  // 50: base.artifact.v1.ArtifactPlatformService.GetAccessURL:input_type -> base.artifact.v1.ArtifactPlatformServiceGetAccessURLRequest
 	51,  // 51: base.artifact.v1.ArtifactPlatformService.CreateUploadURL:input_type -> base.artifact.v1.ArtifactPlatformServiceCreateUploadURLRequest
 	52,  // 52: base.artifact.v1.ArtifactPlatformService.TestStorageProfile:input_type -> base.artifact.v1.ArtifactPlatformServiceTestStorageProfileRequest
-	53,  // 53: base.artifact.v1.ArtifactPlatformService.Health:output_type -> base.artifact.v1.ArtifactPlatformServiceHealthResponse
-	54,  // 54: base.artifact.v1.ArtifactPlatformService.CreateCallerPolicy:output_type -> base.artifact.v1.ArtifactPlatformServiceCreateCallerPolicyResponse
-	55,  // 55: base.artifact.v1.ArtifactPlatformService.UpdateCallerPolicy:output_type -> base.artifact.v1.ArtifactPlatformServiceUpdateCallerPolicyResponse
-	56,  // 56: base.artifact.v1.ArtifactPlatformService.GetCallerPolicy:output_type -> base.artifact.v1.ArtifactPlatformServiceGetCallerPolicyResponse
-	57,  // 57: base.artifact.v1.ArtifactPlatformService.BatchGetCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceBatchGetCallerPoliciesResponse
-	58,  // 58: base.artifact.v1.ArtifactPlatformService.DeleteCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceDeleteCallerPoliciesResponse
-	59,  // 59: base.artifact.v1.ArtifactPlatformService.FindUniqueCallerPolicy:output_type -> base.artifact.v1.ArtifactPlatformServiceFindUniqueCallerPolicyResponse
-	60,  // 60: base.artifact.v1.ArtifactPlatformService.QueryCallerPolicyRows:output_type -> base.artifact.v1.ArtifactPlatformServiceQueryCallerPolicyRowsResponse
-	61,  // 61: base.artifact.v1.ArtifactPlatformService.CountCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceCountCallerPoliciesResponse
-	62,  // 62: base.artifact.v1.ArtifactPlatformService.ListCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceListCallerPoliciesResponse
-	63,  // 63: base.artifact.v1.ArtifactPlatformService.EnableCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceEnableCallerPoliciesResponse
-	64,  // 64: base.artifact.v1.ArtifactPlatformService.DisableCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceDisableCallerPoliciesResponse
-	65,  // 65: base.artifact.v1.ArtifactPlatformService.CreatePreset:output_type -> base.artifact.v1.ArtifactPlatformServiceCreatePresetResponse
-	66,  // 66: base.artifact.v1.ArtifactPlatformService.UpdatePreset:output_type -> base.artifact.v1.ArtifactPlatformServiceUpdatePresetResponse
-	67,  // 67: base.artifact.v1.ArtifactPlatformService.GetPreset:output_type -> base.artifact.v1.ArtifactPlatformServiceGetPresetResponse
-	68,  // 68: base.artifact.v1.ArtifactPlatformService.BatchGetPresets:output_type -> base.artifact.v1.ArtifactPlatformServiceBatchGetPresetsResponse
-	69,  // 69: base.artifact.v1.ArtifactPlatformService.DeletePresets:output_type -> base.artifact.v1.ArtifactPlatformServiceDeletePresetsResponse
-	70,  // 70: base.artifact.v1.ArtifactPlatformService.FindUniquePreset:output_type -> base.artifact.v1.ArtifactPlatformServiceFindUniquePresetResponse
-	71,  // 71: base.artifact.v1.ArtifactPlatformService.QueryPresetRows:output_type -> base.artifact.v1.ArtifactPlatformServiceQueryPresetRowsResponse
-	72,  // 72: base.artifact.v1.ArtifactPlatformService.CountPresets:output_type -> base.artifact.v1.ArtifactPlatformServiceCountPresetsResponse
-	73,  // 73: base.artifact.v1.ArtifactPlatformService.ListPresets:output_type -> base.artifact.v1.ArtifactPlatformServiceListPresetsResponse
-	74,  // 74: base.artifact.v1.ArtifactPlatformService.EnablePresets:output_type -> base.artifact.v1.ArtifactPlatformServiceEnablePresetsResponse
-	75,  // 75: base.artifact.v1.ArtifactPlatformService.DisablePresets:output_type -> base.artifact.v1.ArtifactPlatformServiceDisablePresetsResponse
-	76,  // 76: base.artifact.v1.ArtifactPlatformService.CreateProcessorDefinition:output_type -> base.artifact.v1.ArtifactPlatformServiceCreateProcessorDefinitionResponse
-	77,  // 77: base.artifact.v1.ArtifactPlatformService.UpdateProcessorDefinition:output_type -> base.artifact.v1.ArtifactPlatformServiceUpdateProcessorDefinitionResponse
-	78,  // 78: base.artifact.v1.ArtifactPlatformService.GetProcessorDefinition:output_type -> base.artifact.v1.ArtifactPlatformServiceGetProcessorDefinitionResponse
-	79,  // 79: base.artifact.v1.ArtifactPlatformService.BatchGetProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceBatchGetProcessorDefinitionsResponse
-	80,  // 80: base.artifact.v1.ArtifactPlatformService.DeleteProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceDeleteProcessorDefinitionsResponse
-	81,  // 81: base.artifact.v1.ArtifactPlatformService.FindUniqueProcessorDefinition:output_type -> base.artifact.v1.ArtifactPlatformServiceFindUniqueProcessorDefinitionResponse
-	82,  // 82: base.artifact.v1.ArtifactPlatformService.QueryProcessorDefinitionRows:output_type -> base.artifact.v1.ArtifactPlatformServiceQueryProcessorDefinitionRowsResponse
-	83,  // 83: base.artifact.v1.ArtifactPlatformService.CountProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceCountProcessorDefinitionsResponse
-	84,  // 84: base.artifact.v1.ArtifactPlatformService.ListProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceListProcessorDefinitionsResponse
-	85,  // 85: base.artifact.v1.ArtifactPlatformService.EnableProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceEnableProcessorDefinitionsResponse
-	86,  // 86: base.artifact.v1.ArtifactPlatformService.DisableProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceDisableProcessorDefinitionsResponse
-	87,  // 87: base.artifact.v1.ArtifactPlatformService.CreateStorageProfile:output_type -> base.artifact.v1.ArtifactPlatformServiceCreateStorageProfileResponse
-	88,  // 88: base.artifact.v1.ArtifactPlatformService.UpdateStorageProfile:output_type -> base.artifact.v1.ArtifactPlatformServiceUpdateStorageProfileResponse
-	89,  // 89: base.artifact.v1.ArtifactPlatformService.GetStorageProfile:output_type -> base.artifact.v1.ArtifactPlatformServiceGetStorageProfileResponse
-	90,  // 90: base.artifact.v1.ArtifactPlatformService.BatchGetStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceBatchGetStorageProfilesResponse
-	91,  // 91: base.artifact.v1.ArtifactPlatformService.DeleteStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceDeleteStorageProfilesResponse
-	92,  // 92: base.artifact.v1.ArtifactPlatformService.FindUniqueStorageProfile:output_type -> base.artifact.v1.ArtifactPlatformServiceFindUniqueStorageProfileResponse
-	93,  // 93: base.artifact.v1.ArtifactPlatformService.QueryStorageProfileRows:output_type -> base.artifact.v1.ArtifactPlatformServiceQueryStorageProfileRowsResponse
-	94,  // 94: base.artifact.v1.ArtifactPlatformService.CountStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceCountStorageProfilesResponse
-	95,  // 95: base.artifact.v1.ArtifactPlatformService.ListStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceListStorageProfilesResponse
-	96,  // 96: base.artifact.v1.ArtifactPlatformService.EnableStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceEnableStorageProfilesResponse
-	97,  // 97: base.artifact.v1.ArtifactPlatformService.DisableStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceDisableStorageProfilesResponse
-	98,  // 98: base.artifact.v1.ArtifactPlatformService.ListTasks:output_type -> base.artifact.v1.ArtifactPlatformServiceListTasksResponse
-	99,  // 99: base.artifact.v1.ArtifactPlatformService.CreateTask:output_type -> base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse
-	100, // 100: base.artifact.v1.ArtifactPlatformService.GetTask:output_type -> base.artifact.v1.ArtifactPlatformServiceGetTaskResponse
-	101, // 101: base.artifact.v1.ArtifactPlatformService.CancelTask:output_type -> base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse
-	102, // 102: base.artifact.v1.ArtifactPlatformService.RetryTask:output_type -> base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse
-	103, // 103: base.artifact.v1.ArtifactPlatformService.GetAccessURL:output_type -> base.artifact.v1.ArtifactPlatformServiceGetAccessURLResponse
-	104, // 104: base.artifact.v1.ArtifactPlatformService.CreateUploadURL:output_type -> base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse
-	105, // 105: base.artifact.v1.ArtifactPlatformService.TestStorageProfile:output_type -> base.artifact.v1.ArtifactPlatformServiceTestStorageProfileResponse
-	53,  // [53:106] is the sub-list for method output_type
-	0,   // [0:53] is the sub-list for method input_type
+	53,  // 53: base.artifact.v1.ArtifactPlatformService.ListTaskSummaries:input_type -> base.artifact.v1.ArtifactPlatformServiceListTaskSummariesRequest
+	54,  // 54: base.artifact.v1.ArtifactPlatformService.GetTaskSummary:input_type -> base.artifact.v1.ArtifactPlatformServiceGetTaskSummaryRequest
+	55,  // 55: base.artifact.v1.ArtifactPlatformService.CancelTaskSummary:input_type -> base.artifact.v1.ArtifactPlatformServiceCancelTaskSummaryRequest
+	56,  // 56: base.artifact.v1.ArtifactPlatformService.RetryTaskSummary:input_type -> base.artifact.v1.ArtifactPlatformServiceRetryTaskSummaryRequest
+	57,  // 57: base.artifact.v1.ArtifactPlatformService.ListProcessorSummaries:input_type -> base.artifact.v1.ArtifactPlatformServiceListProcessorSummariesRequest
+	58,  // 58: base.artifact.v1.ArtifactPlatformService.ListPresetSummaries:input_type -> base.artifact.v1.ArtifactPlatformServiceListPresetSummariesRequest
+	59,  // 59: base.artifact.v1.ArtifactPlatformService.ListStorageProfileSummaries:input_type -> base.artifact.v1.ArtifactPlatformServiceListStorageProfileSummariesRequest
+	60,  // 60: base.artifact.v1.ArtifactPlatformService.ListCallerPolicySummaries:input_type -> base.artifact.v1.ArtifactPlatformServiceListCallerPolicySummariesRequest
+	61,  // 61: base.artifact.v1.ArtifactPlatformService.Health:output_type -> base.artifact.v1.ArtifactPlatformServiceHealthResponse
+	62,  // 62: base.artifact.v1.ArtifactPlatformService.CreateCallerPolicy:output_type -> base.artifact.v1.ArtifactPlatformServiceCreateCallerPolicyResponse
+	63,  // 63: base.artifact.v1.ArtifactPlatformService.UpdateCallerPolicy:output_type -> base.artifact.v1.ArtifactPlatformServiceUpdateCallerPolicyResponse
+	64,  // 64: base.artifact.v1.ArtifactPlatformService.GetCallerPolicy:output_type -> base.artifact.v1.ArtifactPlatformServiceGetCallerPolicyResponse
+	65,  // 65: base.artifact.v1.ArtifactPlatformService.BatchGetCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceBatchGetCallerPoliciesResponse
+	66,  // 66: base.artifact.v1.ArtifactPlatformService.DeleteCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceDeleteCallerPoliciesResponse
+	67,  // 67: base.artifact.v1.ArtifactPlatformService.FindUniqueCallerPolicy:output_type -> base.artifact.v1.ArtifactPlatformServiceFindUniqueCallerPolicyResponse
+	68,  // 68: base.artifact.v1.ArtifactPlatformService.QueryCallerPolicyRows:output_type -> base.artifact.v1.ArtifactPlatformServiceQueryCallerPolicyRowsResponse
+	69,  // 69: base.artifact.v1.ArtifactPlatformService.CountCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceCountCallerPoliciesResponse
+	70,  // 70: base.artifact.v1.ArtifactPlatformService.ListCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceListCallerPoliciesResponse
+	71,  // 71: base.artifact.v1.ArtifactPlatformService.EnableCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceEnableCallerPoliciesResponse
+	72,  // 72: base.artifact.v1.ArtifactPlatformService.DisableCallerPolicies:output_type -> base.artifact.v1.ArtifactPlatformServiceDisableCallerPoliciesResponse
+	73,  // 73: base.artifact.v1.ArtifactPlatformService.CreatePreset:output_type -> base.artifact.v1.ArtifactPlatformServiceCreatePresetResponse
+	74,  // 74: base.artifact.v1.ArtifactPlatformService.UpdatePreset:output_type -> base.artifact.v1.ArtifactPlatformServiceUpdatePresetResponse
+	75,  // 75: base.artifact.v1.ArtifactPlatformService.GetPreset:output_type -> base.artifact.v1.ArtifactPlatformServiceGetPresetResponse
+	76,  // 76: base.artifact.v1.ArtifactPlatformService.BatchGetPresets:output_type -> base.artifact.v1.ArtifactPlatformServiceBatchGetPresetsResponse
+	77,  // 77: base.artifact.v1.ArtifactPlatformService.DeletePresets:output_type -> base.artifact.v1.ArtifactPlatformServiceDeletePresetsResponse
+	78,  // 78: base.artifact.v1.ArtifactPlatformService.FindUniquePreset:output_type -> base.artifact.v1.ArtifactPlatformServiceFindUniquePresetResponse
+	79,  // 79: base.artifact.v1.ArtifactPlatformService.QueryPresetRows:output_type -> base.artifact.v1.ArtifactPlatformServiceQueryPresetRowsResponse
+	80,  // 80: base.artifact.v1.ArtifactPlatformService.CountPresets:output_type -> base.artifact.v1.ArtifactPlatformServiceCountPresetsResponse
+	81,  // 81: base.artifact.v1.ArtifactPlatformService.ListPresets:output_type -> base.artifact.v1.ArtifactPlatformServiceListPresetsResponse
+	82,  // 82: base.artifact.v1.ArtifactPlatformService.EnablePresets:output_type -> base.artifact.v1.ArtifactPlatformServiceEnablePresetsResponse
+	83,  // 83: base.artifact.v1.ArtifactPlatformService.DisablePresets:output_type -> base.artifact.v1.ArtifactPlatformServiceDisablePresetsResponse
+	84,  // 84: base.artifact.v1.ArtifactPlatformService.CreateProcessorDefinition:output_type -> base.artifact.v1.ArtifactPlatformServiceCreateProcessorDefinitionResponse
+	85,  // 85: base.artifact.v1.ArtifactPlatformService.UpdateProcessorDefinition:output_type -> base.artifact.v1.ArtifactPlatformServiceUpdateProcessorDefinitionResponse
+	86,  // 86: base.artifact.v1.ArtifactPlatformService.GetProcessorDefinition:output_type -> base.artifact.v1.ArtifactPlatformServiceGetProcessorDefinitionResponse
+	87,  // 87: base.artifact.v1.ArtifactPlatformService.BatchGetProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceBatchGetProcessorDefinitionsResponse
+	88,  // 88: base.artifact.v1.ArtifactPlatformService.DeleteProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceDeleteProcessorDefinitionsResponse
+	89,  // 89: base.artifact.v1.ArtifactPlatformService.FindUniqueProcessorDefinition:output_type -> base.artifact.v1.ArtifactPlatformServiceFindUniqueProcessorDefinitionResponse
+	90,  // 90: base.artifact.v1.ArtifactPlatformService.QueryProcessorDefinitionRows:output_type -> base.artifact.v1.ArtifactPlatformServiceQueryProcessorDefinitionRowsResponse
+	91,  // 91: base.artifact.v1.ArtifactPlatformService.CountProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceCountProcessorDefinitionsResponse
+	92,  // 92: base.artifact.v1.ArtifactPlatformService.ListProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceListProcessorDefinitionsResponse
+	93,  // 93: base.artifact.v1.ArtifactPlatformService.EnableProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceEnableProcessorDefinitionsResponse
+	94,  // 94: base.artifact.v1.ArtifactPlatformService.DisableProcessorDefinitions:output_type -> base.artifact.v1.ArtifactPlatformServiceDisableProcessorDefinitionsResponse
+	95,  // 95: base.artifact.v1.ArtifactPlatformService.CreateStorageProfile:output_type -> base.artifact.v1.ArtifactPlatformServiceCreateStorageProfileResponse
+	96,  // 96: base.artifact.v1.ArtifactPlatformService.UpdateStorageProfile:output_type -> base.artifact.v1.ArtifactPlatformServiceUpdateStorageProfileResponse
+	97,  // 97: base.artifact.v1.ArtifactPlatformService.GetStorageProfile:output_type -> base.artifact.v1.ArtifactPlatformServiceGetStorageProfileResponse
+	98,  // 98: base.artifact.v1.ArtifactPlatformService.BatchGetStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceBatchGetStorageProfilesResponse
+	99,  // 99: base.artifact.v1.ArtifactPlatformService.DeleteStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceDeleteStorageProfilesResponse
+	100, // 100: base.artifact.v1.ArtifactPlatformService.FindUniqueStorageProfile:output_type -> base.artifact.v1.ArtifactPlatformServiceFindUniqueStorageProfileResponse
+	101, // 101: base.artifact.v1.ArtifactPlatformService.QueryStorageProfileRows:output_type -> base.artifact.v1.ArtifactPlatformServiceQueryStorageProfileRowsResponse
+	102, // 102: base.artifact.v1.ArtifactPlatformService.CountStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceCountStorageProfilesResponse
+	103, // 103: base.artifact.v1.ArtifactPlatformService.ListStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceListStorageProfilesResponse
+	104, // 104: base.artifact.v1.ArtifactPlatformService.EnableStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceEnableStorageProfilesResponse
+	105, // 105: base.artifact.v1.ArtifactPlatformService.DisableStorageProfiles:output_type -> base.artifact.v1.ArtifactPlatformServiceDisableStorageProfilesResponse
+	106, // 106: base.artifact.v1.ArtifactPlatformService.ListTasks:output_type -> base.artifact.v1.ArtifactPlatformServiceListTasksResponse
+	107, // 107: base.artifact.v1.ArtifactPlatformService.CreateTask:output_type -> base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse
+	108, // 108: base.artifact.v1.ArtifactPlatformService.GetTask:output_type -> base.artifact.v1.ArtifactPlatformServiceGetTaskResponse
+	109, // 109: base.artifact.v1.ArtifactPlatformService.CancelTask:output_type -> base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse
+	110, // 110: base.artifact.v1.ArtifactPlatformService.RetryTask:output_type -> base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse
+	111, // 111: base.artifact.v1.ArtifactPlatformService.GetAccessURL:output_type -> base.artifact.v1.ArtifactPlatformServiceGetAccessURLResponse
+	112, // 112: base.artifact.v1.ArtifactPlatformService.CreateUploadURL:output_type -> base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse
+	113, // 113: base.artifact.v1.ArtifactPlatformService.TestStorageProfile:output_type -> base.artifact.v1.ArtifactPlatformServiceTestStorageProfileResponse
+	114, // 114: base.artifact.v1.ArtifactPlatformService.ListTaskSummaries:output_type -> base.artifact.v1.ArtifactPlatformServiceListTaskSummariesResponse
+	115, // 115: base.artifact.v1.ArtifactPlatformService.GetTaskSummary:output_type -> base.artifact.v1.ArtifactPlatformServiceGetTaskSummaryResponse
+	116, // 116: base.artifact.v1.ArtifactPlatformService.CancelTaskSummary:output_type -> base.artifact.v1.ArtifactPlatformServiceCancelTaskSummaryResponse
+	117, // 117: base.artifact.v1.ArtifactPlatformService.RetryTaskSummary:output_type -> base.artifact.v1.ArtifactPlatformServiceRetryTaskSummaryResponse
+	118, // 118: base.artifact.v1.ArtifactPlatformService.ListProcessorSummaries:output_type -> base.artifact.v1.ArtifactPlatformServiceListProcessorSummariesResponse
+	119, // 119: base.artifact.v1.ArtifactPlatformService.ListPresetSummaries:output_type -> base.artifact.v1.ArtifactPlatformServiceListPresetSummariesResponse
+	120, // 120: base.artifact.v1.ArtifactPlatformService.ListStorageProfileSummaries:output_type -> base.artifact.v1.ArtifactPlatformServiceListStorageProfileSummariesResponse
+	121, // 121: base.artifact.v1.ArtifactPlatformService.ListCallerPolicySummaries:output_type -> base.artifact.v1.ArtifactPlatformServiceListCallerPolicySummariesResponse
+	61,  // [61:122] is the sub-list for method output_type
+	0,   // [0:61] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

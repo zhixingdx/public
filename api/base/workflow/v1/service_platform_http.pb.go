@@ -28,6 +28,7 @@ const OperationWorkflowPlatformServiceBatchGetNodeInstances = "/base.workflow.v1
 const OperationWorkflowPlatformServiceBatchGetNodeVersions = "/base.workflow.v1.WorkflowPlatformService/BatchGetNodeVersions"
 const OperationWorkflowPlatformServiceBatchGetNodes = "/base.workflow.v1.WorkflowPlatformService/BatchGetNodes"
 const OperationWorkflowPlatformServiceCancelInstance = "/base.workflow.v1.WorkflowPlatformService/CancelInstance"
+const OperationWorkflowPlatformServiceCancelInstanceWithSummary = "/base.workflow.v1.WorkflowPlatformService/CancelInstanceWithSummary"
 const OperationWorkflowPlatformServiceCountDefinitionVersions = "/base.workflow.v1.WorkflowPlatformService/CountDefinitionVersions"
 const OperationWorkflowPlatformServiceCountDefinitions = "/base.workflow.v1.WorkflowPlatformService/CountDefinitions"
 const OperationWorkflowPlatformServiceCountInstanceEvents = "/base.workflow.v1.WorkflowPlatformService/CountInstanceEvents"
@@ -61,10 +62,12 @@ const OperationWorkflowPlatformServiceGetDefinitionVersion = "/base.workflow.v1.
 const OperationWorkflowPlatformServiceGetInstance = "/base.workflow.v1.WorkflowPlatformService/GetInstance"
 const OperationWorkflowPlatformServiceGetInstanceEvent = "/base.workflow.v1.WorkflowPlatformService/GetInstanceEvent"
 const OperationWorkflowPlatformServiceGetInstanceRuntime = "/base.workflow.v1.WorkflowPlatformService/GetInstanceRuntime"
+const OperationWorkflowPlatformServiceGetInstanceSummary = "/base.workflow.v1.WorkflowPlatformService/GetInstanceSummary"
 const OperationWorkflowPlatformServiceGetNode = "/base.workflow.v1.WorkflowPlatformService/GetNode"
 const OperationWorkflowPlatformServiceGetNodeInstance = "/base.workflow.v1.WorkflowPlatformService/GetNodeInstance"
 const OperationWorkflowPlatformServiceGetNodeVersion = "/base.workflow.v1.WorkflowPlatformService/GetNodeVersion"
 const OperationWorkflowPlatformServiceGetSchedule = "/base.workflow.v1.WorkflowPlatformService/GetSchedule"
+const OperationWorkflowPlatformServiceGetScheduleSummary = "/base.workflow.v1.WorkflowPlatformService/GetScheduleSummary"
 const OperationWorkflowPlatformServiceGetTaskQueue = "/base.workflow.v1.WorkflowPlatformService/GetTaskQueue"
 const OperationWorkflowPlatformServiceHealth = "/base.workflow.v1.WorkflowPlatformService/Health"
 const OperationWorkflowPlatformServiceListDefinitionVersions = "/base.workflow.v1.WorkflowPlatformService/ListDefinitionVersions"
@@ -76,9 +79,11 @@ const OperationWorkflowPlatformServiceListInstances = "/base.workflow.v1.Workflo
 const OperationWorkflowPlatformServiceListNodeInstances = "/base.workflow.v1.WorkflowPlatformService/ListNodeInstances"
 const OperationWorkflowPlatformServiceListNodeVersions = "/base.workflow.v1.WorkflowPlatformService/ListNodeVersions"
 const OperationWorkflowPlatformServiceListNodes = "/base.workflow.v1.WorkflowPlatformService/ListNodes"
+const OperationWorkflowPlatformServiceListScheduleSummaries = "/base.workflow.v1.WorkflowPlatformService/ListScheduleSummaries"
 const OperationWorkflowPlatformServiceListSchedules = "/base.workflow.v1.WorkflowPlatformService/ListSchedules"
 const OperationWorkflowPlatformServiceListTaskQueues = "/base.workflow.v1.WorkflowPlatformService/ListTaskQueues"
 const OperationWorkflowPlatformServicePauseSchedule = "/base.workflow.v1.WorkflowPlatformService/PauseSchedule"
+const OperationWorkflowPlatformServicePauseScheduleWithSummary = "/base.workflow.v1.WorkflowPlatformService/PauseScheduleWithSummary"
 const OperationWorkflowPlatformServicePublishDefinitionDraft = "/base.workflow.v1.WorkflowPlatformService/PublishDefinitionDraft"
 const OperationWorkflowPlatformServicePublishNodeDraft = "/base.workflow.v1.WorkflowPlatformService/PublishNodeDraft"
 const OperationWorkflowPlatformServiceQueryDefinitionRows = "/base.workflow.v1.WorkflowPlatformService/QueryDefinitionRows"
@@ -89,13 +94,17 @@ const OperationWorkflowPlatformServiceQueryNodeInstanceRows = "/base.workflow.v1
 const OperationWorkflowPlatformServiceQueryNodeRows = "/base.workflow.v1.WorkflowPlatformService/QueryNodeRows"
 const OperationWorkflowPlatformServiceQueryNodeVersionRows = "/base.workflow.v1.WorkflowPlatformService/QueryNodeVersionRows"
 const OperationWorkflowPlatformServiceRefreshInstance = "/base.workflow.v1.WorkflowPlatformService/RefreshInstance"
+const OperationWorkflowPlatformServiceRefreshInstanceWithSummary = "/base.workflow.v1.WorkflowPlatformService/RefreshInstanceWithSummary"
 const OperationWorkflowPlatformServiceReplaceDefinitionDraftContent = "/base.workflow.v1.WorkflowPlatformService/ReplaceDefinitionDraftContent"
 const OperationWorkflowPlatformServiceReplaceNodeDraftContent = "/base.workflow.v1.WorkflowPlatformService/ReplaceNodeDraftContent"
 const OperationWorkflowPlatformServiceReplaceSchedule = "/base.workflow.v1.WorkflowPlatformService/ReplaceSchedule"
 const OperationWorkflowPlatformServiceResumeSchedule = "/base.workflow.v1.WorkflowPlatformService/ResumeSchedule"
+const OperationWorkflowPlatformServiceResumeScheduleWithSummary = "/base.workflow.v1.WorkflowPlatformService/ResumeScheduleWithSummary"
 const OperationWorkflowPlatformServiceStartInstance = "/base.workflow.v1.WorkflowPlatformService/StartInstance"
 const OperationWorkflowPlatformServiceTerminateInstance = "/base.workflow.v1.WorkflowPlatformService/TerminateInstance"
+const OperationWorkflowPlatformServiceTerminateInstanceWithSummary = "/base.workflow.v1.WorkflowPlatformService/TerminateInstanceWithSummary"
 const OperationWorkflowPlatformServiceTriggerSchedule = "/base.workflow.v1.WorkflowPlatformService/TriggerSchedule"
+const OperationWorkflowPlatformServiceTriggerScheduleWithSummary = "/base.workflow.v1.WorkflowPlatformService/TriggerScheduleWithSummary"
 
 type WorkflowPlatformServiceHTTPServer interface {
 	// ActivateDefinitionVersion 激活工作流定义历史版本
@@ -128,6 +137,9 @@ type WorkflowPlatformServiceHTTPServer interface {
 	// CancelInstance 请求协作式取消实例。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CancelInstance(context.Context, *WorkflowPlatformServiceCancelInstanceRequest) (*WorkflowPlatformServiceCancelInstanceResponse, error)
+	// CancelInstanceWithSummary 协作式取消实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CancelInstanceWithSummary(context.Context, *WorkflowPlatformServiceCancelInstanceWithSummaryRequest) (*WorkflowPlatformServiceCancelInstanceWithSummaryResponse, error)
 	// CountDefinitionVersions 查询定义版本数量
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CountDefinitionVersions(context.Context, *WorkflowPlatformServiceCountDefinitionVersionsRequest) (*WorkflowPlatformServiceCountDefinitionVersionsResponse, error)
@@ -227,6 +239,9 @@ type WorkflowPlatformServiceHTTPServer interface {
 	// GetInstanceRuntime 获取实例快照、节点状态与脱敏事件时间线。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetInstanceRuntime(context.Context, *WorkflowPlatformServiceGetInstanceRuntimeRequest) (*WorkflowPlatformServiceGetInstanceRuntimeResponse, error)
+	// GetInstanceSummary 读取实例绑定和状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetInstanceSummary(context.Context, *WorkflowPlatformServiceGetInstanceSummaryRequest) (*WorkflowPlatformServiceGetInstanceSummaryResponse, error)
 	// GetNode 获取工作流节点详情
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetNode(context.Context, *WorkflowPlatformServiceGetNodeRequest) (*WorkflowPlatformServiceGetNodeResponse, error)
@@ -239,6 +254,9 @@ type WorkflowPlatformServiceHTTPServer interface {
 	// GetSchedule 按完整计划 ID 查询 Temporal 计划，非托管计划只读。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetSchedule(context.Context, *WorkflowPlatformServiceGetScheduleRequest) (*WorkflowPlatformServiceGetScheduleResponse, error)
+	// GetScheduleSummary 按完整计划标识查询控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetScheduleSummary(context.Context, *WorkflowPlatformServiceGetScheduleSummaryRequest) (*WorkflowPlatformServiceGetScheduleSummaryResponse, error)
 	// GetTaskQueue 按完整队列名读取实时状态。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetTaskQueue(context.Context, *WorkflowPlatformServiceGetTaskQueueRequest) (*WorkflowPlatformServiceGetTaskQueueResponse, error)
@@ -272,6 +290,9 @@ type WorkflowPlatformServiceHTTPServer interface {
 	// ListNodes 获取工作流节点列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListNodes(context.Context, *WorkflowPlatformServiceListNodesRequest) (*WorkflowPlatformServiceListNodesResponse, error)
+	// ListScheduleSummaries 分页读取计划摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListScheduleSummaries(context.Context, *WorkflowPlatformServiceListScheduleSummariesRequest) (*WorkflowPlatformServiceListScheduleSummariesResponse, error)
 	// ListSchedules 分页查询 Temporal 计划。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListSchedules(context.Context, *WorkflowPlatformServiceListSchedulesRequest) (*WorkflowPlatformServiceListSchedulesResponse, error)
@@ -281,6 +302,9 @@ type WorkflowPlatformServiceHTTPServer interface {
 	// PauseSchedule 暂停平台托管的计划。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	PauseSchedule(context.Context, *WorkflowPlatformServicePauseScheduleRequest) (*WorkflowPlatformServicePauseScheduleResponse, error)
+	// PauseScheduleWithSummary 暂停托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	PauseScheduleWithSummary(context.Context, *WorkflowPlatformServicePauseScheduleWithSummaryRequest) (*WorkflowPlatformServicePauseScheduleWithSummaryResponse, error)
 	// PublishDefinitionDraft 发布工作流定义草稿
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	PublishDefinitionDraft(context.Context, *WorkflowPlatformServicePublishDefinitionDraftRequest) (*WorkflowPlatformServicePublishDefinitionDraftResponse, error)
@@ -311,6 +335,9 @@ type WorkflowPlatformServiceHTTPServer interface {
 	// RefreshInstance 从 Temporal 历史刷新实例投影。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RefreshInstance(context.Context, *WorkflowPlatformServiceRefreshInstanceRequest) (*WorkflowPlatformServiceRefreshInstanceResponse, error)
+	// RefreshInstanceWithSummary 回源刷新实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	RefreshInstanceWithSummary(context.Context, *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest) (*WorkflowPlatformServiceRefreshInstanceWithSummaryResponse, error)
 	// ReplaceDefinitionDraftContent 替换工作流定义草稿正文
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ReplaceDefinitionDraftContent(context.Context, *WorkflowPlatformServiceReplaceDefinitionDraftContentRequest) (*WorkflowPlatformServiceReplaceDefinitionDraftContentResponse, error)
@@ -323,15 +350,24 @@ type WorkflowPlatformServiceHTTPServer interface {
 	// ResumeSchedule 恢复平台托管的计划。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ResumeSchedule(context.Context, *WorkflowPlatformServiceResumeScheduleRequest) (*WorkflowPlatformServiceResumeScheduleResponse, error)
+	// ResumeScheduleWithSummary 恢复托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ResumeScheduleWithSummary(context.Context, *WorkflowPlatformServiceResumeScheduleWithSummaryRequest) (*WorkflowPlatformServiceResumeScheduleWithSummaryResponse, error)
 	// StartInstance 启动平台管理的工作流实例。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	StartInstance(context.Context, *WorkflowPlatformServiceStartInstanceRequest) (*WorkflowPlatformServiceStartInstanceResponse, error)
 	// TerminateInstance 强制终止实例。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	TerminateInstance(context.Context, *WorkflowPlatformServiceTerminateInstanceRequest) (*WorkflowPlatformServiceTerminateInstanceResponse, error)
+	// TerminateInstanceWithSummary 强制终止实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	TerminateInstanceWithSummary(context.Context, *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest) (*WorkflowPlatformServiceTerminateInstanceWithSummaryResponse, error)
 	// TriggerSchedule 立即触发一次托管计划。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	TriggerSchedule(context.Context, *WorkflowPlatformServiceTriggerScheduleRequest) (*WorkflowPlatformServiceTriggerScheduleResponse, error)
+	// TriggerScheduleWithSummary 单次触发托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	TriggerScheduleWithSummary(context.Context, *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest) (*WorkflowPlatformServiceTriggerScheduleWithSummaryResponse, error)
 }
 
 func RegisterWorkflowPlatformServiceHTTPServer(s *http.Server, srv WorkflowPlatformServiceHTTPServer) {
@@ -415,6 +451,15 @@ func RegisterWorkflowPlatformServiceHTTPServer(s *http.Server, srv WorkflowPlatf
 	r.Handle("POST", "/api/platform/v1/base/workflow/schedules:trigger", _WorkflowPlatformService_TriggerSchedule0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/workflow/taskQueues:list", _WorkflowPlatformService_ListTaskQueues0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/platform/v1/base/workflow/taskQueues:lookup", _WorkflowPlatformService_GetTaskQueue0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/platform/v1/base/workflow/instanceSummaries/{id}", _WorkflowPlatformService_GetInstanceSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/workflow/instanceSummaries/{id}:cancel", _WorkflowPlatformService_CancelInstanceWithSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/workflow/instanceSummaries/{id}:terminate", _WorkflowPlatformService_TerminateInstanceWithSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/workflow/instanceSummaries/{id}:refresh", _WorkflowPlatformService_RefreshInstanceWithSummary0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/platform/v1/base/workflow/scheduleSummaries:lookup", _WorkflowPlatformService_GetScheduleSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/workflow/scheduleSummaries:list", _WorkflowPlatformService_ListScheduleSummaries0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/workflow/scheduleSummaries:pause", _WorkflowPlatformService_PauseScheduleWithSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/workflow/scheduleSummaries:resume", _WorkflowPlatformService_ResumeScheduleWithSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/workflow/scheduleSummaries:trigger", _WorkflowPlatformService_TriggerScheduleWithSummary0_HTTP_Handler(srv))
 }
 
 func _WorkflowPlatformService_Health0_HTTP_Handler(srv WorkflowPlatformServiceHTTPServer) func(ctx http.Context) error {
@@ -1990,6 +2035,189 @@ func _WorkflowPlatformService_GetTaskQueue0_HTTP_Handler(srv WorkflowPlatformSer
 	}
 }
 
+func _WorkflowPlatformService_GetInstanceSummary0_HTTP_Handler(srv WorkflowPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkflowPlatformServiceGetInstanceSummaryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowPlatformServiceGetInstanceSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetInstanceSummary(ctx, req.(*WorkflowPlatformServiceGetInstanceSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkflowPlatformServiceGetInstanceSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowPlatformService_CancelInstanceWithSummary0_HTTP_Handler(srv WorkflowPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkflowPlatformServiceCancelInstanceWithSummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowPlatformServiceCancelInstanceWithSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelInstanceWithSummary(ctx, req.(*WorkflowPlatformServiceCancelInstanceWithSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkflowPlatformServiceCancelInstanceWithSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowPlatformService_TerminateInstanceWithSummary0_HTTP_Handler(srv WorkflowPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkflowPlatformServiceTerminateInstanceWithSummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowPlatformServiceTerminateInstanceWithSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.TerminateInstanceWithSummary(ctx, req.(*WorkflowPlatformServiceTerminateInstanceWithSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkflowPlatformServiceTerminateInstanceWithSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowPlatformService_RefreshInstanceWithSummary0_HTTP_Handler(srv WorkflowPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkflowPlatformServiceRefreshInstanceWithSummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowPlatformServiceRefreshInstanceWithSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RefreshInstanceWithSummary(ctx, req.(*WorkflowPlatformServiceRefreshInstanceWithSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkflowPlatformServiceRefreshInstanceWithSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowPlatformService_GetScheduleSummary0_HTTP_Handler(srv WorkflowPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkflowPlatformServiceGetScheduleSummaryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowPlatformServiceGetScheduleSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetScheduleSummary(ctx, req.(*WorkflowPlatformServiceGetScheduleSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkflowPlatformServiceGetScheduleSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowPlatformService_ListScheduleSummaries0_HTTP_Handler(srv WorkflowPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkflowPlatformServiceListScheduleSummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowPlatformServiceListScheduleSummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListScheduleSummaries(ctx, req.(*WorkflowPlatformServiceListScheduleSummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkflowPlatformServiceListScheduleSummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowPlatformService_PauseScheduleWithSummary0_HTTP_Handler(srv WorkflowPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkflowPlatformServicePauseScheduleWithSummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowPlatformServicePauseScheduleWithSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PauseScheduleWithSummary(ctx, req.(*WorkflowPlatformServicePauseScheduleWithSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkflowPlatformServicePauseScheduleWithSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowPlatformService_ResumeScheduleWithSummary0_HTTP_Handler(srv WorkflowPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkflowPlatformServiceResumeScheduleWithSummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowPlatformServiceResumeScheduleWithSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResumeScheduleWithSummary(ctx, req.(*WorkflowPlatformServiceResumeScheduleWithSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkflowPlatformServiceResumeScheduleWithSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowPlatformService_TriggerScheduleWithSummary0_HTTP_Handler(srv WorkflowPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkflowPlatformServiceTriggerScheduleWithSummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowPlatformServiceTriggerScheduleWithSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.TriggerScheduleWithSummary(ctx, req.(*WorkflowPlatformServiceTriggerScheduleWithSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkflowPlatformServiceTriggerScheduleWithSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type WorkflowPlatformServiceHTTPClient interface {
 	// ActivateDefinitionVersion 激活工作流定义历史版本
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
@@ -2021,6 +2249,9 @@ type WorkflowPlatformServiceHTTPClient interface {
 	// CancelInstance 请求协作式取消实例。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CancelInstance(ctx context.Context, req *WorkflowPlatformServiceCancelInstanceRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceCancelInstanceResponse, err error)
+	// CancelInstanceWithSummary 协作式取消实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CancelInstanceWithSummary(ctx context.Context, req *WorkflowPlatformServiceCancelInstanceWithSummaryRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceCancelInstanceWithSummaryResponse, err error)
 	// CountDefinitionVersions 查询定义版本数量
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CountDefinitionVersions(ctx context.Context, req *WorkflowPlatformServiceCountDefinitionVersionsRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceCountDefinitionVersionsResponse, err error)
@@ -2120,6 +2351,9 @@ type WorkflowPlatformServiceHTTPClient interface {
 	// GetInstanceRuntime 获取实例快照、节点状态与脱敏事件时间线。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetInstanceRuntime(ctx context.Context, req *WorkflowPlatformServiceGetInstanceRuntimeRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceGetInstanceRuntimeResponse, err error)
+	// GetInstanceSummary 读取实例绑定和状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetInstanceSummary(ctx context.Context, req *WorkflowPlatformServiceGetInstanceSummaryRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceGetInstanceSummaryResponse, err error)
 	// GetNode 获取工作流节点详情
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetNode(ctx context.Context, req *WorkflowPlatformServiceGetNodeRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceGetNodeResponse, err error)
@@ -2132,6 +2366,9 @@ type WorkflowPlatformServiceHTTPClient interface {
 	// GetSchedule 按完整计划 ID 查询 Temporal 计划，非托管计划只读。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetSchedule(ctx context.Context, req *WorkflowPlatformServiceGetScheduleRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceGetScheduleResponse, err error)
+	// GetScheduleSummary 按完整计划标识查询控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetScheduleSummary(ctx context.Context, req *WorkflowPlatformServiceGetScheduleSummaryRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceGetScheduleSummaryResponse, err error)
 	// GetTaskQueue 按完整队列名读取实时状态。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetTaskQueue(ctx context.Context, req *WorkflowPlatformServiceGetTaskQueueRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceGetTaskQueueResponse, err error)
@@ -2165,6 +2402,9 @@ type WorkflowPlatformServiceHTTPClient interface {
 	// ListNodes 获取工作流节点列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListNodes(ctx context.Context, req *WorkflowPlatformServiceListNodesRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceListNodesResponse, err error)
+	// ListScheduleSummaries 分页读取计划摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListScheduleSummaries(ctx context.Context, req *WorkflowPlatformServiceListScheduleSummariesRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceListScheduleSummariesResponse, err error)
 	// ListSchedules 分页查询 Temporal 计划。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListSchedules(ctx context.Context, req *WorkflowPlatformServiceListSchedulesRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceListSchedulesResponse, err error)
@@ -2174,6 +2414,9 @@ type WorkflowPlatformServiceHTTPClient interface {
 	// PauseSchedule 暂停平台托管的计划。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	PauseSchedule(ctx context.Context, req *WorkflowPlatformServicePauseScheduleRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServicePauseScheduleResponse, err error)
+	// PauseScheduleWithSummary 暂停托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	PauseScheduleWithSummary(ctx context.Context, req *WorkflowPlatformServicePauseScheduleWithSummaryRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServicePauseScheduleWithSummaryResponse, err error)
 	// PublishDefinitionDraft 发布工作流定义草稿
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	PublishDefinitionDraft(ctx context.Context, req *WorkflowPlatformServicePublishDefinitionDraftRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServicePublishDefinitionDraftResponse, err error)
@@ -2204,6 +2447,9 @@ type WorkflowPlatformServiceHTTPClient interface {
 	// RefreshInstance 从 Temporal 历史刷新实例投影。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RefreshInstance(ctx context.Context, req *WorkflowPlatformServiceRefreshInstanceRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceRefreshInstanceResponse, err error)
+	// RefreshInstanceWithSummary 回源刷新实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	RefreshInstanceWithSummary(ctx context.Context, req *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse, err error)
 	// ReplaceDefinitionDraftContent 替换工作流定义草稿正文
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ReplaceDefinitionDraftContent(ctx context.Context, req *WorkflowPlatformServiceReplaceDefinitionDraftContentRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceReplaceDefinitionDraftContentResponse, err error)
@@ -2216,15 +2462,24 @@ type WorkflowPlatformServiceHTTPClient interface {
 	// ResumeSchedule 恢复平台托管的计划。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ResumeSchedule(ctx context.Context, req *WorkflowPlatformServiceResumeScheduleRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceResumeScheduleResponse, err error)
+	// ResumeScheduleWithSummary 恢复托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ResumeScheduleWithSummary(ctx context.Context, req *WorkflowPlatformServiceResumeScheduleWithSummaryRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceResumeScheduleWithSummaryResponse, err error)
 	// StartInstance 启动平台管理的工作流实例。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	StartInstance(ctx context.Context, req *WorkflowPlatformServiceStartInstanceRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceStartInstanceResponse, err error)
 	// TerminateInstance 强制终止实例。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	TerminateInstance(ctx context.Context, req *WorkflowPlatformServiceTerminateInstanceRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceTerminateInstanceResponse, err error)
+	// TerminateInstanceWithSummary 强制终止实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	TerminateInstanceWithSummary(ctx context.Context, req *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse, err error)
 	// TriggerSchedule 立即触发一次托管计划。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	TriggerSchedule(ctx context.Context, req *WorkflowPlatformServiceTriggerScheduleRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceTriggerScheduleResponse, err error)
+	// TriggerScheduleWithSummary 单次触发托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	TriggerScheduleWithSummary(ctx context.Context, req *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest, opts ...http.CallOption) (rsp *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse, err error)
 }
 
 type WorkflowPlatformServiceHTTPClientImpl struct {
@@ -2409,6 +2664,25 @@ func (c *WorkflowPlatformServiceHTTPClientImpl) CancelInstance(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationWorkflowPlatformServiceCancelInstance),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CancelInstanceWithSummary 协作式取消实例，仅返回状态摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *WorkflowPlatformServiceHTTPClientImpl) CancelInstanceWithSummary(ctx context.Context, in *WorkflowPlatformServiceCancelInstanceWithSummaryRequest, opts ...http.CallOption) (*WorkflowPlatformServiceCancelInstanceWithSummaryResponse, error) {
+	var out WorkflowPlatformServiceCancelInstanceWithSummaryResponse
+	pattern := "/api/platform/v1/base/workflow/instanceSummaries/{id}:cancel"
+	path := "/api/platform/v1/base/workflow/instanceSummaries/" + url.PathEscape(in.GetId()) + ":cancel"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationWorkflowPlatformServiceCancelInstanceWithSummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3040,6 +3314,24 @@ func (c *WorkflowPlatformServiceHTTPClientImpl) GetInstanceRuntime(ctx context.C
 	return &out, nil
 }
 
+// GetInstanceSummary 读取实例绑定和状态摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *WorkflowPlatformServiceHTTPClientImpl) GetInstanceSummary(ctx context.Context, in *WorkflowPlatformServiceGetInstanceSummaryRequest, opts ...http.CallOption) (*WorkflowPlatformServiceGetInstanceSummaryResponse, error) {
+	var out WorkflowPlatformServiceGetInstanceSummaryResponse
+	pattern := "/api/platform/v1/base/workflow/instanceSummaries/{id}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationWorkflowPlatformServiceGetInstanceSummary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetNode 获取工作流节点详情
 // 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *WorkflowPlatformServiceHTTPClientImpl) GetNode(ctx context.Context, in *WorkflowPlatformServiceGetNodeRequest, opts ...http.CallOption) (*WorkflowPlatformServiceGetNodeResponse, error) {
@@ -3103,6 +3395,24 @@ func (c *WorkflowPlatformServiceHTTPClientImpl) GetSchedule(ctx context.Context,
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationWorkflowPlatformServiceGetSchedule),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetScheduleSummary 按完整计划标识查询控制摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *WorkflowPlatformServiceHTTPClientImpl) GetScheduleSummary(ctx context.Context, in *WorkflowPlatformServiceGetScheduleSummaryRequest, opts ...http.CallOption) (*WorkflowPlatformServiceGetScheduleSummaryResponse, error) {
+	var out WorkflowPlatformServiceGetScheduleSummaryResponse
+	pattern := "/api/platform/v1/base/workflow/scheduleSummaries:lookup"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationWorkflowPlatformServiceGetScheduleSummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -3319,6 +3629,25 @@ func (c *WorkflowPlatformServiceHTTPClientImpl) ListNodes(ctx context.Context, i
 	return &out, nil
 }
 
+// ListScheduleSummaries 分页读取计划摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *WorkflowPlatformServiceHTTPClientImpl) ListScheduleSummaries(ctx context.Context, in *WorkflowPlatformServiceListScheduleSummariesRequest, opts ...http.CallOption) (*WorkflowPlatformServiceListScheduleSummariesResponse, error) {
+	var out WorkflowPlatformServiceListScheduleSummariesResponse
+	pattern := "/api/platform/v1/base/workflow/scheduleSummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationWorkflowPlatformServiceListScheduleSummaries),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListSchedules 分页查询 Temporal 计划。
 // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *WorkflowPlatformServiceHTTPClientImpl) ListSchedules(ctx context.Context, in *WorkflowPlatformServiceListSchedulesRequest, opts ...http.CallOption) (*WorkflowPlatformServiceListSchedulesResponse, error) {
@@ -3367,6 +3696,25 @@ func (c *WorkflowPlatformServiceHTTPClientImpl) PauseSchedule(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationWorkflowPlatformServicePauseSchedule),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PauseScheduleWithSummary 暂停托管计划并返回控制摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *WorkflowPlatformServiceHTTPClientImpl) PauseScheduleWithSummary(ctx context.Context, in *WorkflowPlatformServicePauseScheduleWithSummaryRequest, opts ...http.CallOption) (*WorkflowPlatformServicePauseScheduleWithSummaryResponse, error) {
+	var out WorkflowPlatformServicePauseScheduleWithSummaryResponse
+	pattern := "/api/platform/v1/base/workflow/scheduleSummaries:pause"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationWorkflowPlatformServicePauseScheduleWithSummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3566,6 +3914,25 @@ func (c *WorkflowPlatformServiceHTTPClientImpl) RefreshInstance(ctx context.Cont
 	return &out, nil
 }
 
+// RefreshInstanceWithSummary 回源刷新实例，仅返回状态摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *WorkflowPlatformServiceHTTPClientImpl) RefreshInstanceWithSummary(ctx context.Context, in *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest, opts ...http.CallOption) (*WorkflowPlatformServiceRefreshInstanceWithSummaryResponse, error) {
+	var out WorkflowPlatformServiceRefreshInstanceWithSummaryResponse
+	pattern := "/api/platform/v1/base/workflow/instanceSummaries/{id}:refresh"
+	path := "/api/platform/v1/base/workflow/instanceSummaries/" + url.PathEscape(in.GetId()) + ":refresh"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationWorkflowPlatformServiceRefreshInstanceWithSummary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ReplaceDefinitionDraftContent 替换工作流定义草稿正文
 // 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *WorkflowPlatformServiceHTTPClientImpl) ReplaceDefinitionDraftContent(ctx context.Context, in *WorkflowPlatformServiceReplaceDefinitionDraftContentRequest, opts ...http.CallOption) (*WorkflowPlatformServiceReplaceDefinitionDraftContentResponse, error) {
@@ -3642,6 +4009,25 @@ func (c *WorkflowPlatformServiceHTTPClientImpl) ResumeSchedule(ctx context.Conte
 	return &out, nil
 }
 
+// ResumeScheduleWithSummary 恢复托管计划并返回控制摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *WorkflowPlatformServiceHTTPClientImpl) ResumeScheduleWithSummary(ctx context.Context, in *WorkflowPlatformServiceResumeScheduleWithSummaryRequest, opts ...http.CallOption) (*WorkflowPlatformServiceResumeScheduleWithSummaryResponse, error) {
+	var out WorkflowPlatformServiceResumeScheduleWithSummaryResponse
+	pattern := "/api/platform/v1/base/workflow/scheduleSummaries:resume"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationWorkflowPlatformServiceResumeScheduleWithSummary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // StartInstance 启动平台管理的工作流实例。
 // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *WorkflowPlatformServiceHTTPClientImpl) StartInstance(ctx context.Context, in *WorkflowPlatformServiceStartInstanceRequest, opts ...http.CallOption) (*WorkflowPlatformServiceStartInstanceResponse, error) {
@@ -3680,6 +4066,25 @@ func (c *WorkflowPlatformServiceHTTPClientImpl) TerminateInstance(ctx context.Co
 	return &out, nil
 }
 
+// TerminateInstanceWithSummary 强制终止实例，仅返回状态摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *WorkflowPlatformServiceHTTPClientImpl) TerminateInstanceWithSummary(ctx context.Context, in *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest, opts ...http.CallOption) (*WorkflowPlatformServiceTerminateInstanceWithSummaryResponse, error) {
+	var out WorkflowPlatformServiceTerminateInstanceWithSummaryResponse
+	pattern := "/api/platform/v1/base/workflow/instanceSummaries/{id}:terminate"
+	path := "/api/platform/v1/base/workflow/instanceSummaries/" + url.PathEscape(in.GetId()) + ":terminate"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationWorkflowPlatformServiceTerminateInstanceWithSummary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // TriggerSchedule 立即触发一次托管计划。
 // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *WorkflowPlatformServiceHTTPClientImpl) TriggerSchedule(ctx context.Context, in *WorkflowPlatformServiceTriggerScheduleRequest, opts ...http.CallOption) (*WorkflowPlatformServiceTriggerScheduleResponse, error) {
@@ -3690,6 +4095,25 @@ func (c *WorkflowPlatformServiceHTTPClientImpl) TriggerSchedule(ctx context.Cont
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationWorkflowPlatformServiceTriggerSchedule),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// TriggerScheduleWithSummary 单次触发托管计划并返回控制摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *WorkflowPlatformServiceHTTPClientImpl) TriggerScheduleWithSummary(ctx context.Context, in *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest, opts ...http.CallOption) (*WorkflowPlatformServiceTriggerScheduleWithSummaryResponse, error) {
+	var out WorkflowPlatformServiceTriggerScheduleWithSummaryResponse
+	pattern := "/api/platform/v1/base/workflow/scheduleSummaries:trigger"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationWorkflowPlatformServiceTriggerScheduleWithSummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -19,6 +19,7 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationStatPlatformServiceActivateQueryTemplateVersion = "/base.stat.v1.StatPlatformService/ActivateQueryTemplateVersion"
+const OperationStatPlatformServiceActivateQueryTemplateVersionWithSummary = "/base.stat.v1.StatPlatformService/ActivateQueryTemplateVersionWithSummary"
 const OperationStatPlatformServiceBatchGetCounterMaps = "/base.stat.v1.StatPlatformService/BatchGetCounterMaps"
 const OperationStatPlatformServiceBatchGetCounters = "/base.stat.v1.StatPlatformService/BatchGetCounters"
 const OperationStatPlatformServiceBatchGetProjections = "/base.stat.v1.StatPlatformService/BatchGetProjections"
@@ -45,7 +46,9 @@ const OperationStatPlatformServiceGetCounter = "/base.stat.v1.StatPlatformServic
 const OperationStatPlatformServiceGetCounterMap = "/base.stat.v1.StatPlatformService/GetCounterMap"
 const OperationStatPlatformServiceGetProjection = "/base.stat.v1.StatPlatformService/GetProjection"
 const OperationStatPlatformServiceGetQueryTemplate = "/base.stat.v1.StatPlatformService/GetQueryTemplate"
+const OperationStatPlatformServiceGetQueryTemplateSummary = "/base.stat.v1.StatPlatformService/GetQueryTemplateSummary"
 const OperationStatPlatformServiceGetQueryTemplateVersion = "/base.stat.v1.StatPlatformService/GetQueryTemplateVersion"
+const OperationStatPlatformServiceGetQueryTemplateVersionSummary = "/base.stat.v1.StatPlatformService/GetQueryTemplateVersionSummary"
 const OperationStatPlatformServiceHealth = "/base.stat.v1.StatPlatformService/Health"
 const OperationStatPlatformServiceListCounterMaps = "/base.stat.v1.StatPlatformService/ListCounterMaps"
 const OperationStatPlatformServiceListCounters = "/base.stat.v1.StatPlatformService/ListCounters"
@@ -66,6 +69,9 @@ type StatPlatformServiceHTTPServer interface {
 	// ActivateQueryTemplateVersion 激活统计查询模板历史版本
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ActivateQueryTemplateVersion(context.Context, *StatPlatformServiceActivateQueryTemplateVersionRequest) (*StatPlatformServiceActivateQueryTemplateVersionResponse, error)
+	// ActivateQueryTemplateVersionWithSummary 以预期生效版本为前提切换指针，仅返回模板摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateQueryTemplateVersionWithSummary(context.Context, *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest) (*StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse, error)
 	// BatchGetCounterMaps 获取多个计数 map详情
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	BatchGetCounterMaps(context.Context, *StatPlatformServiceBatchGetCounterMapsRequest) (*StatPlatformServiceBatchGetCounterMapsResponse, error)
@@ -144,9 +150,15 @@ type StatPlatformServiceHTTPServer interface {
 	// GetQueryTemplate 获取统计查询模板详情
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetQueryTemplate(context.Context, *StatPlatformServiceGetQueryTemplateRequest) (*StatPlatformServiceGetQueryTemplateResponse, error)
+	// GetQueryTemplateSummary 按模板标识查询版本指针和摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetQueryTemplateSummary(context.Context, *StatPlatformServiceGetQueryTemplateSummaryRequest) (*StatPlatformServiceGetQueryTemplateSummaryResponse, error)
 	// GetQueryTemplateVersion 获取统计查询模板版本详情
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetQueryTemplateVersion(context.Context, *StatPlatformServiceGetQueryTemplateVersionRequest) (*StatPlatformServiceGetQueryTemplateVersionResponse, error)
+	// GetQueryTemplateVersionSummary 按版本标识核对模板版本摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetQueryTemplateVersionSummary(context.Context, *StatPlatformServiceGetQueryTemplateVersionSummaryRequest) (*StatPlatformServiceGetQueryTemplateVersionSummaryResponse, error)
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(context.Context, *StatPlatformServiceHealthRequest) (*StatPlatformServiceHealthResponse, error)
@@ -240,6 +252,9 @@ func RegisterStatPlatformServiceHTTPServer(s *http.Server, srv StatPlatformServi
 	r.Handle("POST", "/api/platform/v1/base/stat/projections:sync", _StatPlatformService_SyncProjection0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/stat/queryTemplates/{id}:setVisibility", _StatPlatformService_SetQueryTemplateVisibility0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/stat/statQueries:clearCache", _StatPlatformService_ClearStatQueryCache0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/platform/v1/base/stat/queryTemplateSummaries/{id}", _StatPlatformService_GetQueryTemplateSummary0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/platform/v1/base/stat/queryTemplateVersionSummaries/{id}", _StatPlatformService_GetQueryTemplateVersionSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/stat/queryTemplateVersionSummaries/{id}:activate", _StatPlatformService_ActivateQueryTemplateVersionWithSummary0_HTTP_Handler(srv))
 }
 
 func _StatPlatformService_Health0_HTTP_Handler(srv StatPlatformServiceHTTPServer) func(ctx http.Context) error {
@@ -1114,10 +1129,79 @@ func _StatPlatformService_ClearStatQueryCache0_HTTP_Handler(srv StatPlatformServ
 	}
 }
 
+func _StatPlatformService_GetQueryTemplateSummary0_HTTP_Handler(srv StatPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in StatPlatformServiceGetQueryTemplateSummaryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationStatPlatformServiceGetQueryTemplateSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetQueryTemplateSummary(ctx, req.(*StatPlatformServiceGetQueryTemplateSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StatPlatformServiceGetQueryTemplateSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _StatPlatformService_GetQueryTemplateVersionSummary0_HTTP_Handler(srv StatPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in StatPlatformServiceGetQueryTemplateVersionSummaryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationStatPlatformServiceGetQueryTemplateVersionSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetQueryTemplateVersionSummary(ctx, req.(*StatPlatformServiceGetQueryTemplateVersionSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StatPlatformServiceGetQueryTemplateVersionSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _StatPlatformService_ActivateQueryTemplateVersionWithSummary0_HTTP_Handler(srv StatPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationStatPlatformServiceActivateQueryTemplateVersionWithSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateQueryTemplateVersionWithSummary(ctx, req.(*StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type StatPlatformServiceHTTPClient interface {
 	// ActivateQueryTemplateVersion 激活统计查询模板历史版本
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ActivateQueryTemplateVersion(ctx context.Context, req *StatPlatformServiceActivateQueryTemplateVersionRequest, opts ...http.CallOption) (rsp *StatPlatformServiceActivateQueryTemplateVersionResponse, err error)
+	// ActivateQueryTemplateVersionWithSummary 以预期生效版本为前提切换指针，仅返回模板摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateQueryTemplateVersionWithSummary(ctx context.Context, req *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest, opts ...http.CallOption) (rsp *StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse, err error)
 	// BatchGetCounterMaps 获取多个计数 map详情
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	BatchGetCounterMaps(ctx context.Context, req *StatPlatformServiceBatchGetCounterMapsRequest, opts ...http.CallOption) (rsp *StatPlatformServiceBatchGetCounterMapsResponse, err error)
@@ -1196,9 +1280,15 @@ type StatPlatformServiceHTTPClient interface {
 	// GetQueryTemplate 获取统计查询模板详情
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetQueryTemplate(ctx context.Context, req *StatPlatformServiceGetQueryTemplateRequest, opts ...http.CallOption) (rsp *StatPlatformServiceGetQueryTemplateResponse, err error)
+	// GetQueryTemplateSummary 按模板标识查询版本指针和摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetQueryTemplateSummary(ctx context.Context, req *StatPlatformServiceGetQueryTemplateSummaryRequest, opts ...http.CallOption) (rsp *StatPlatformServiceGetQueryTemplateSummaryResponse, err error)
 	// GetQueryTemplateVersion 获取统计查询模板版本详情
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetQueryTemplateVersion(ctx context.Context, req *StatPlatformServiceGetQueryTemplateVersionRequest, opts ...http.CallOption) (rsp *StatPlatformServiceGetQueryTemplateVersionResponse, err error)
+	// GetQueryTemplateVersionSummary 按版本标识核对模板版本摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetQueryTemplateVersionSummary(ctx context.Context, req *StatPlatformServiceGetQueryTemplateVersionSummaryRequest, opts ...http.CallOption) (rsp *StatPlatformServiceGetQueryTemplateVersionSummaryResponse, err error)
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(ctx context.Context, req *StatPlatformServiceHealthRequest, opts ...http.CallOption) (rsp *StatPlatformServiceHealthResponse, err error)
@@ -1264,6 +1354,25 @@ func (c *StatPlatformServiceHTTPClientImpl) ActivateQueryTemplateVersion(ctx con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationStatPlatformServiceActivateQueryTemplateVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateQueryTemplateVersionWithSummary 以预期生效版本为前提切换指针，仅返回模板摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *StatPlatformServiceHTTPClientImpl) ActivateQueryTemplateVersionWithSummary(ctx context.Context, in *StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest, opts ...http.CallOption) (*StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse, error) {
+	var out StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse
+	pattern := "/api/platform/v1/base/stat/queryTemplateVersionSummaries/{id}:activate"
+	path := "/api/platform/v1/base/stat/queryTemplateVersionSummaries/" + url.PathEscape(in.GetId()) + ":activate"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationStatPlatformServiceActivateQueryTemplateVersionWithSummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1758,6 +1867,24 @@ func (c *StatPlatformServiceHTTPClientImpl) GetQueryTemplate(ctx context.Context
 	return &out, nil
 }
 
+// GetQueryTemplateSummary 按模板标识查询版本指针和摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *StatPlatformServiceHTTPClientImpl) GetQueryTemplateSummary(ctx context.Context, in *StatPlatformServiceGetQueryTemplateSummaryRequest, opts ...http.CallOption) (*StatPlatformServiceGetQueryTemplateSummaryResponse, error) {
+	var out StatPlatformServiceGetQueryTemplateSummaryResponse
+	pattern := "/api/platform/v1/base/stat/queryTemplateSummaries/{id}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationStatPlatformServiceGetQueryTemplateSummary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetQueryTemplateVersion 获取统计查询模板版本详情
 // 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *StatPlatformServiceHTTPClientImpl) GetQueryTemplateVersion(ctx context.Context, in *StatPlatformServiceGetQueryTemplateVersionRequest, opts ...http.CallOption) (*StatPlatformServiceGetQueryTemplateVersionResponse, error) {
@@ -1767,6 +1894,24 @@ func (c *StatPlatformServiceHTTPClientImpl) GetQueryTemplateVersion(ctx context.
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationStatPlatformServiceGetQueryTemplateVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetQueryTemplateVersionSummary 按版本标识核对模板版本摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *StatPlatformServiceHTTPClientImpl) GetQueryTemplateVersionSummary(ctx context.Context, in *StatPlatformServiceGetQueryTemplateVersionSummaryRequest, opts ...http.CallOption) (*StatPlatformServiceGetQueryTemplateVersionSummaryResponse, error) {
+	var out StatPlatformServiceGetQueryTemplateVersionSummaryResponse
+	pattern := "/api/platform/v1/base/stat/queryTemplateVersionSummaries/{id}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationStatPlatformServiceGetQueryTemplateVersionSummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)

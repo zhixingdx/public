@@ -531,4 +531,36 @@ service StatPlatformService {
       body: "*"
     };
   }
+  // 按模板标识查询版本指针和摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc GetQueryTemplateSummary(StatPlatformServiceGetQueryTemplateSummaryRequest) returns (StatPlatformServiceGetQueryTemplateSummaryResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {get: "/api/platform/v1/base/stat/queryTemplateSummaries/{id}"};
+  }
+  // 按版本标识核对模板版本摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc GetQueryTemplateVersionSummary(StatPlatformServiceGetQueryTemplateVersionSummaryRequest) returns (StatPlatformServiceGetQueryTemplateVersionSummaryResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {get: "/api/platform/v1/base/stat/queryTemplateVersionSummaries/{id}"};
+  }
+  // 以预期生效版本为前提切换指针，仅返回模板摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc ActivateQueryTemplateVersionWithSummary(StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest) returns (StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/stat/queryTemplateVersionSummaries/{id}:activate"
+      body: "*"
+    };
+  }
 }

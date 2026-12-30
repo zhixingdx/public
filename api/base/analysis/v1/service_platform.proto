@@ -700,6 +700,43 @@ service AnalysisPlatformService {
       body: "*"
     };
   }
+  // 查询指定单位任务的运维摘要，独立于任务详情和产物权限。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc ListJobSummaries(AnalysisPlatformServiceListJobSummariesRequest) returns (AnalysisPlatformServiceListJobSummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/analysis/jobSummaries:list"
+      body: "*"
+    };
+  }
+  // 取消指定单位的任务，只返回运维摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc CancelJobBySummary(AnalysisPlatformServiceCancelJobBySummaryRequest) returns (AnalysisPlatformServiceCancelJobBySummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/analysis/jobSummaries/{id}:cancel"
+      body: "*"
+    };
+  }
+  // 沿用原调用策略重试普通任务，不返回原始输入、来源和内部错误。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc RetryJobBySummary(AnalysisPlatformServiceRetryJobBySummaryRequest) returns (AnalysisPlatformServiceRetryJobBySummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/analysis/jobSummaries/{id}:retry"
+      body: "*"
+    };
+  }
   // 提交平台管理侧分析任务。
   // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
   rpc SubmitJob(AnalysisPlatformServiceSubmitJobRequest) returns (AnalysisPlatformServiceSubmitJobResponse) {

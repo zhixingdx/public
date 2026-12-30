@@ -5,6 +5,8 @@ package shared.assessment.v1;
 import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
 import "shared/assessment/v1/message_assessment.proto";
+import "shared/assessment/v1/message_evaluation.proto";
+import "shared/assessment/v1/message_result.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/assessment/v1;assessmentv1";
 message AssessmentTenantServiceHealthRequest {}
@@ -82,10 +84,7 @@ message AssessmentTenantServiceSubmitAssignmentPublicationRequest {
     min_bytes: 1
     max_bytes: 15
   }];
-  string version_id = 4 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 15
-  }];
+  string version_id = 4 [(buf.validate.field).string.max_bytes = 15];
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   int64 expected_access_revision = 6;
   string expected_digest = 7 [(buf.validate.field).string.max_bytes = 255];
@@ -97,6 +96,8 @@ message AssessmentTenantServiceSubmitAssignmentPublicationRequest {
   string previous_id = 13 [(buf.validate.field).string.max_bytes = 15];
   string reason_code = 14 [(buf.validate.field).string.max_bytes = 255];
   SourcePolicy source = 15;
+  // reweight 只允许更改已冻结的评价规则中的权重。
+  ScoreSpec desired_score_spec = 16;
 }
 message AssessmentTenantServiceSubmitAssignmentPublicationResponse {
   string application_id = 1 [(buf.validate.field).string.max_bytes = 15];
@@ -172,6 +173,45 @@ message AssessmentTenantServiceWithdrawAssignmentPublicationResponse {
   int64 execution_revision = 10;
   string decision_id = 11;
 }
+message AssessmentTenantServiceListMyQuestionDraftsRequest {
+  string bank_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message AssessmentTenantServiceListMyQuestionDraftsResponse {
+  repeated DraftSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message AssessmentTenantServiceGetMyQuestionDraftRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentTenantServiceGetMyQuestionDraftResponse {
+  DraftInfo info = 1;
+  QuestionBody body = 2;
+  repeated string unconfirmed_node_keys = 3 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {
+      string: {max_bytes: 63}
+    }
+  }];
+}
 message AssessmentTenantServiceListMyPaperDraftsRequest {
   string bank_id = 1 [(buf.validate.field).string.max_bytes = 15];
   int32 page = 2 [(buf.validate.field).int32 = {
@@ -205,6 +245,72 @@ message AssessmentTenantServiceGetMyPaperDraftResponse {
   DraftInfo info = 1;
   PaperBody body = 2;
 }
+message AssessmentTenantServiceListMyRubricDraftsRequest {
+  string bank_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message AssessmentTenantServiceListMyRubricDraftsResponse {
+  repeated DraftSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message AssessmentTenantServiceGetMyRubricDraftRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentTenantServiceGetMyRubricDraftResponse {
+  DraftInfo info = 1;
+  RubricBody body = 2;
+}
+message AssessmentTenantServiceListMyReportTemplateDraftsRequest {
+  string bank_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message AssessmentTenantServiceListMyReportTemplateDraftsResponse {
+  repeated DraftSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message AssessmentTenantServiceGetMyReportTemplateDraftRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AssessmentTenantServiceGetMyReportTemplateDraftResponse {
+  DraftInfo info = 1;
+  ReportTemplateBody body = 2;
+}
 message AssessmentTenantServiceSubmitPaperPublicationRequest {
   string command_id = 1 [(buf.validate.field).string = {
     min_bytes: 16
@@ -216,10 +322,7 @@ message AssessmentTenantServiceSubmitPaperPublicationRequest {
     min_bytes: 1
     max_bytes: 15
   }];
-  string version_id = 4 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 15
-  }];
+  string version_id = 4 [(buf.validate.field).string.max_bytes = 15];
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   int64 expected_access_revision = 6;
   string expected_digest = 7 [(buf.validate.field).string.max_bytes = 255];
@@ -231,6 +334,8 @@ message AssessmentTenantServiceSubmitPaperPublicationRequest {
   string previous_id = 13 [(buf.validate.field).string.max_bytes = 15];
   string reason_code = 14 [(buf.validate.field).string.max_bytes = 255];
   SourcePolicy source = 15;
+  // reweight 只允许更改已冻结的评价规则中的权重。
+  ScoreSpec desired_score_spec = 16;
 }
 message AssessmentTenantServiceSubmitPaperPublicationResponse {
   string application_id = 1 [(buf.validate.field).string.max_bytes = 15];
@@ -306,45 +411,6 @@ message AssessmentTenantServiceWithdrawPaperPublicationResponse {
   int64 execution_revision = 10;
   string decision_id = 11;
 }
-message AssessmentTenantServiceListMyQuestionDraftsRequest {
-  string bank_id = 1 [(buf.validate.field).string.max_bytes = 15];
-  int32 page = 2 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 10000
-  }];
-  int32 page_size = 3 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 100
-  }];
-}
-message AssessmentTenantServiceListMyQuestionDraftsResponse {
-  repeated DraftSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];
-  int32 page = 2 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 10000
-  }];
-  int32 page_size = 3 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 100
-  }];
-  int64 count = 4;
-}
-message AssessmentTenantServiceGetMyQuestionDraftRequest {
-  string id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 15
-  }];
-}
-message AssessmentTenantServiceGetMyQuestionDraftResponse {
-  DraftInfo info = 1;
-  QuestionBody body = 2;
-  repeated string unconfirmed_node_keys = 3 [(buf.validate.field).repeated = {
-    max_items: 100
-    items: {
-      string: {max_bytes: 63}
-    }
-  }];
-}
 message AssessmentTenantServiceSubmitQuestionPublicationRequest {
   string command_id = 1 [(buf.validate.field).string = {
     min_bytes: 16
@@ -356,10 +422,7 @@ message AssessmentTenantServiceSubmitQuestionPublicationRequest {
     min_bytes: 1
     max_bytes: 15
   }];
-  string version_id = 4 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 15
-  }];
+  string version_id = 4 [(buf.validate.field).string.max_bytes = 15];
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   int64 expected_access_revision = 6;
   string expected_digest = 7 [(buf.validate.field).string.max_bytes = 255];
@@ -371,6 +434,8 @@ message AssessmentTenantServiceSubmitQuestionPublicationRequest {
   string previous_id = 13 [(buf.validate.field).string.max_bytes = 15];
   string reason_code = 14 [(buf.validate.field).string.max_bytes = 255];
   SourcePolicy source = 15;
+  // reweight 只允许更改已冻结的评价规则中的权重。
+  ScoreSpec desired_score_spec = 16;
 }
 message AssessmentTenantServiceSubmitQuestionPublicationResponse {
   string application_id = 1 [(buf.validate.field).string.max_bytes = 15];
@@ -446,38 +511,105 @@ message AssessmentTenantServiceWithdrawQuestionPublicationResponse {
   int64 execution_revision = 10;
   string decision_id = 11;
 }
-message AssessmentTenantServiceListMyRubricDraftsRequest {
-  string bank_id = 1 [(buf.validate.field).string.max_bytes = 15];
-  int32 page = 2 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 10000
+message AssessmentTenantServiceSubmitReportTemplatePublicationRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
   }];
-  int32 page_size = 3 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 100
-  }];
-}
-message AssessmentTenantServiceListMyRubricDraftsResponse {
-  repeated DraftSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];
-  int32 page = 2 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 10000
-  }];
-  int32 page_size = 3 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 100
-  }];
-  int64 count = 4;
-}
-message AssessmentTenantServiceGetMyRubricDraftRequest {
-  string id = 1 [(buf.validate.field).string = {
+  string operation = 2 [(buf.validate.field).string.max_bytes = 255];
+  string resource_id = 3 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 15
   }];
+  string version_id = 4 [(buf.validate.field).string.max_bytes = 15];
+  string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
+  int64 expected_access_revision = 6;
+  string expected_digest = 7 [(buf.validate.field).string.max_bytes = 255];
+  int64 expected_config_revision = 8;
+  Audience desired_audience = 9;
+  string desired_roster_id = 10 [(buf.validate.field).string.max_bytes = 15];
+  optional int32 desired_mask = 11;
+  string expected_plan_digest = 12 [(buf.validate.field).string.max_bytes = 255];
+  string previous_id = 13 [(buf.validate.field).string.max_bytes = 15];
+  string reason_code = 14 [(buf.validate.field).string.max_bytes = 255];
+  SourcePolicy source = 15;
+  // reweight 只允许更改已冻结的评价规则中的权重。
+  ScoreSpec desired_score_spec = 16;
 }
-message AssessmentTenantServiceGetMyRubricDraftResponse {
-  DraftInfo info = 1;
-  RubricBody body = 2;
+message AssessmentTenantServiceSubmitReportTemplatePublicationResponse {
+  string application_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string id = 2 [(buf.validate.field).string.max_bytes = 255];
+  int64 attempt = 3;
+  int64 sequence = 4;
+  string state = 5 [(buf.validate.field).string.max_bytes = 255];
+  bool applied = 6;
+  string error_code = 7 [(buf.validate.field).string.max_bytes = 255];
+  // 审批结论与来源执行分别投影，state 保留来源综合进度。
+  string approval_state = 8;
+  string execution_state = 9;
+  int64 execution_revision = 10;
+  string decision_id = 11;
+}
+message AssessmentTenantServiceGetReportTemplatePublicationRequest {
+  string application_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  int64 attempt = 2 [(buf.validate.field).int64.gte = 0];
+  int64 sequence = 3 [(buf.validate.field).int64.gte = 0];
+  string command_id = 4 [(buf.validate.field) = {
+    ignore: IGNORE_IF_ZERO_VALUE
+    string: {
+      min_bytes: 16
+      max_bytes: 64
+      pattern: "^[a-zA-Z0-9_-]+$"
+    }
+  }];
+}
+message AssessmentTenantServiceGetReportTemplatePublicationResponse {
+  string application_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string id = 2 [(buf.validate.field).string.max_bytes = 255];
+  int64 attempt = 3;
+  int64 sequence = 4;
+  string state = 5 [(buf.validate.field).string.max_bytes = 255];
+  bool applied = 6;
+  string error_code = 7 [(buf.validate.field).string.max_bytes = 255];
+  // 审批结论与来源执行分别投影，state 保留来源综合进度。
+  string approval_state = 8;
+  string execution_state = 9;
+  int64 execution_revision = 10;
+  string decision_id = 11;
+}
+message AssessmentTenantServiceWithdrawReportTemplatePublicationRequest {
+  string application_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  int64 attempt = 2 [(buf.validate.field).int64.gte = 0];
+  int64 sequence = 3 [(buf.validate.field).int64.gte = 0];
+  string command_id = 4 [(buf.validate.field) = {
+    ignore: IGNORE_IF_ZERO_VALUE
+    string: {
+      min_bytes: 16
+      max_bytes: 64
+      pattern: "^[a-zA-Z0-9_-]+$"
+    }
+  }];
+}
+message AssessmentTenantServiceWithdrawReportTemplatePublicationResponse {
+  string application_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string id = 2 [(buf.validate.field).string.max_bytes = 255];
+  int64 attempt = 3;
+  int64 sequence = 4;
+  string state = 5 [(buf.validate.field).string.max_bytes = 255];
+  bool applied = 6;
+  string error_code = 7 [(buf.validate.field).string.max_bytes = 255];
+  // 审批结论与来源执行分别投影，state 保留来源综合进度。
+  string approval_state = 8;
+  string execution_state = 9;
+  int64 execution_revision = 10;
+  string decision_id = 11;
 }
 message AssessmentTenantServiceSubmitRubricPublicationRequest {
   string command_id = 1 [(buf.validate.field).string = {
@@ -490,10 +622,7 @@ message AssessmentTenantServiceSubmitRubricPublicationRequest {
     min_bytes: 1
     max_bytes: 15
   }];
-  string version_id = 4 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 15
-  }];
+  string version_id = 4 [(buf.validate.field).string.max_bytes = 15];
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   int64 expected_access_revision = 6;
   string expected_digest = 7 [(buf.validate.field).string.max_bytes = 255];
@@ -505,6 +634,8 @@ message AssessmentTenantServiceSubmitRubricPublicationRequest {
   string previous_id = 13 [(buf.validate.field).string.max_bytes = 15];
   string reason_code = 14 [(buf.validate.field).string.max_bytes = 255];
   SourcePolicy source = 15;
+  // reweight 只允许更改已冻结的评价规则中的权重。
+  ScoreSpec desired_score_spec = 16;
 }
 message AssessmentTenantServiceSubmitRubricPublicationResponse {
   string application_id = 1 [(buf.validate.field).string.max_bytes = 15];

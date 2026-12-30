@@ -2,8 +2,10 @@
 syntax = "proto3";
 package base.stat.v1;
 
+import "base/stat/v1/message_summary.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/stat/v1;statv1";
 message StatPlatformServiceSyncProjectionRequest {
@@ -71,6 +73,52 @@ message StatPlatformServiceClearStatQueryCacheRequest {
 }
 message StatPlatformServiceClearStatQueryCacheResponse {
   bool value = 1;
+}
+message StatPlatformServiceGetQueryTemplateSummaryRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message StatPlatformServiceGetQueryTemplateSummaryResponse {
+  string id = 1;
+  string code = 2;
+  bool switch = 3;
+  optional string visibility_scope = 4;
+  optional string draft_version_id = 5;
+  optional string published_version_id = 6;
+  QueryTemplateVersionSummary draft_version = 7;
+  QueryTemplateVersionSummary published_version = 8;
+}
+message StatPlatformServiceGetQueryTemplateVersionSummaryRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message StatPlatformServiceGetQueryTemplateVersionSummaryResponse {
+  string id = 1;
+  string query_template_id = 2;
+  string title = 3;
+  string data_source = 4;
+  string result_mode = 5;
+  string data_scope = 6;
+  int64 revision = 7;
+  string status = 8;
+  string content_hash = 9;
+  google.protobuf.Timestamp published_time = 10;
+}
+message StatPlatformServiceActivateQueryTemplateVersionWithSummaryRequest {
+  // 目标历史版本 ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  // 操作开始时观察到的生效版本，防止并发覆盖。
+  string expected_published_version_id = 2 [(buf.validate.field).string = {min_len: 1}];
+}
+message StatPlatformServiceActivateQueryTemplateVersionWithSummaryResponse {
+  string id = 1;
+  string code = 2;
+  bool switch = 3;
+  optional string visibility_scope = 4;
+  optional string draft_version_id = 5;
+  optional string published_version_id = 6;
+  QueryTemplateVersionSummary draft_version = 7;
+  QueryTemplateVersionSummary published_version = 8;
 }
 message StatTenantServiceExecuteStatQueryRequest {
   // 模板的稳定编码。

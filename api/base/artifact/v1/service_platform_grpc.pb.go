@@ -74,6 +74,14 @@ const (
 	ArtifactPlatformService_GetAccessURL_FullMethodName                  = "/base.artifact.v1.ArtifactPlatformService/GetAccessURL"
 	ArtifactPlatformService_CreateUploadURL_FullMethodName               = "/base.artifact.v1.ArtifactPlatformService/CreateUploadURL"
 	ArtifactPlatformService_TestStorageProfile_FullMethodName            = "/base.artifact.v1.ArtifactPlatformService/TestStorageProfile"
+	ArtifactPlatformService_ListTaskSummaries_FullMethodName             = "/base.artifact.v1.ArtifactPlatformService/ListTaskSummaries"
+	ArtifactPlatformService_GetTaskSummary_FullMethodName                = "/base.artifact.v1.ArtifactPlatformService/GetTaskSummary"
+	ArtifactPlatformService_CancelTaskSummary_FullMethodName             = "/base.artifact.v1.ArtifactPlatformService/CancelTaskSummary"
+	ArtifactPlatformService_RetryTaskSummary_FullMethodName              = "/base.artifact.v1.ArtifactPlatformService/RetryTaskSummary"
+	ArtifactPlatformService_ListProcessorSummaries_FullMethodName        = "/base.artifact.v1.ArtifactPlatformService/ListProcessorSummaries"
+	ArtifactPlatformService_ListPresetSummaries_FullMethodName           = "/base.artifact.v1.ArtifactPlatformService/ListPresetSummaries"
+	ArtifactPlatformService_ListStorageProfileSummaries_FullMethodName   = "/base.artifact.v1.ArtifactPlatformService/ListStorageProfileSummaries"
+	ArtifactPlatformService_ListCallerPolicySummaries_FullMethodName     = "/base.artifact.v1.ArtifactPlatformService/ListCallerPolicySummaries"
 )
 
 // ArtifactPlatformServiceClient is the client API for ArtifactPlatformService service.
@@ -239,6 +247,30 @@ type ArtifactPlatformServiceClient interface {
 	// 连通性测试对象存储配置。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	TestStorageProfile(ctx context.Context, in *ArtifactPlatformServiceTestStorageProfileRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceTestStorageProfileResponse, error)
+	// 查询本单位制品任务的运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListTaskSummaries(ctx context.Context, in *ArtifactPlatformServiceListTaskSummariesRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceListTaskSummariesResponse, error)
+	// 按单位与主键核验任务状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetTaskSummary(ctx context.Context, in *ArtifactPlatformServiceGetTaskSummaryRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceGetTaskSummaryResponse, error)
+	// 取消本单位尚未结束的制品任务，只返回运维状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CancelTaskSummary(ctx context.Context, in *ArtifactPlatformServiceCancelTaskSummaryRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceCancelTaskSummaryResponse, error)
+	// 从原始快照重试终态任务，只返回新任务的运维状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	RetryTaskSummary(ctx context.Context, in *ArtifactPlatformServiceRetryTaskSummaryRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceRetryTaskSummaryResponse, error)
+	// 查询全局处理器运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListProcessorSummaries(ctx context.Context, in *ArtifactPlatformServiceListProcessorSummariesRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceListProcessorSummariesResponse, error)
+	// 查询全局处理预设运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListPresetSummaries(ctx context.Context, in *ArtifactPlatformServiceListPresetSummariesRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceListPresetSummariesResponse, error)
+	// 查询全局存储配置运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListStorageProfileSummaries(ctx context.Context, in *ArtifactPlatformServiceListStorageProfileSummariesRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceListStorageProfileSummariesResponse, error)
+	// 查询全局调用策略运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListCallerPolicySummaries(ctx context.Context, in *ArtifactPlatformServiceListCallerPolicySummariesRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceListCallerPolicySummariesResponse, error)
 }
 
 type artifactPlatformServiceClient struct {
@@ -779,6 +811,86 @@ func (c *artifactPlatformServiceClient) TestStorageProfile(ctx context.Context, 
 	return out, nil
 }
 
+func (c *artifactPlatformServiceClient) ListTaskSummaries(ctx context.Context, in *ArtifactPlatformServiceListTaskSummariesRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceListTaskSummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArtifactPlatformServiceListTaskSummariesResponse)
+	err := c.cc.Invoke(ctx, ArtifactPlatformService_ListTaskSummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *artifactPlatformServiceClient) GetTaskSummary(ctx context.Context, in *ArtifactPlatformServiceGetTaskSummaryRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceGetTaskSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArtifactPlatformServiceGetTaskSummaryResponse)
+	err := c.cc.Invoke(ctx, ArtifactPlatformService_GetTaskSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *artifactPlatformServiceClient) CancelTaskSummary(ctx context.Context, in *ArtifactPlatformServiceCancelTaskSummaryRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceCancelTaskSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArtifactPlatformServiceCancelTaskSummaryResponse)
+	err := c.cc.Invoke(ctx, ArtifactPlatformService_CancelTaskSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *artifactPlatformServiceClient) RetryTaskSummary(ctx context.Context, in *ArtifactPlatformServiceRetryTaskSummaryRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceRetryTaskSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArtifactPlatformServiceRetryTaskSummaryResponse)
+	err := c.cc.Invoke(ctx, ArtifactPlatformService_RetryTaskSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *artifactPlatformServiceClient) ListProcessorSummaries(ctx context.Context, in *ArtifactPlatformServiceListProcessorSummariesRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceListProcessorSummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArtifactPlatformServiceListProcessorSummariesResponse)
+	err := c.cc.Invoke(ctx, ArtifactPlatformService_ListProcessorSummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *artifactPlatformServiceClient) ListPresetSummaries(ctx context.Context, in *ArtifactPlatformServiceListPresetSummariesRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceListPresetSummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArtifactPlatformServiceListPresetSummariesResponse)
+	err := c.cc.Invoke(ctx, ArtifactPlatformService_ListPresetSummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *artifactPlatformServiceClient) ListStorageProfileSummaries(ctx context.Context, in *ArtifactPlatformServiceListStorageProfileSummariesRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceListStorageProfileSummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArtifactPlatformServiceListStorageProfileSummariesResponse)
+	err := c.cc.Invoke(ctx, ArtifactPlatformService_ListStorageProfileSummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *artifactPlatformServiceClient) ListCallerPolicySummaries(ctx context.Context, in *ArtifactPlatformServiceListCallerPolicySummariesRequest, opts ...grpc.CallOption) (*ArtifactPlatformServiceListCallerPolicySummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArtifactPlatformServiceListCallerPolicySummariesResponse)
+	err := c.cc.Invoke(ctx, ArtifactPlatformService_ListCallerPolicySummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ArtifactPlatformServiceServer is the server API for ArtifactPlatformService service.
 // All implementations must embed UnimplementedArtifactPlatformServiceServer
 // for forward compatibility.
@@ -942,6 +1054,30 @@ type ArtifactPlatformServiceServer interface {
 	// 连通性测试对象存储配置。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	TestStorageProfile(context.Context, *ArtifactPlatformServiceTestStorageProfileRequest) (*ArtifactPlatformServiceTestStorageProfileResponse, error)
+	// 查询本单位制品任务的运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListTaskSummaries(context.Context, *ArtifactPlatformServiceListTaskSummariesRequest) (*ArtifactPlatformServiceListTaskSummariesResponse, error)
+	// 按单位与主键核验任务状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetTaskSummary(context.Context, *ArtifactPlatformServiceGetTaskSummaryRequest) (*ArtifactPlatformServiceGetTaskSummaryResponse, error)
+	// 取消本单位尚未结束的制品任务，只返回运维状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CancelTaskSummary(context.Context, *ArtifactPlatformServiceCancelTaskSummaryRequest) (*ArtifactPlatformServiceCancelTaskSummaryResponse, error)
+	// 从原始快照重试终态任务，只返回新任务的运维状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	RetryTaskSummary(context.Context, *ArtifactPlatformServiceRetryTaskSummaryRequest) (*ArtifactPlatformServiceRetryTaskSummaryResponse, error)
+	// 查询全局处理器运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListProcessorSummaries(context.Context, *ArtifactPlatformServiceListProcessorSummariesRequest) (*ArtifactPlatformServiceListProcessorSummariesResponse, error)
+	// 查询全局处理预设运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListPresetSummaries(context.Context, *ArtifactPlatformServiceListPresetSummariesRequest) (*ArtifactPlatformServiceListPresetSummariesResponse, error)
+	// 查询全局存储配置运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListStorageProfileSummaries(context.Context, *ArtifactPlatformServiceListStorageProfileSummariesRequest) (*ArtifactPlatformServiceListStorageProfileSummariesResponse, error)
+	// 查询全局调用策略运维摘要，禁止返回参数和对象路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListCallerPolicySummaries(context.Context, *ArtifactPlatformServiceListCallerPolicySummariesRequest) (*ArtifactPlatformServiceListCallerPolicySummariesResponse, error)
 	mustEmbedUnimplementedArtifactPlatformServiceServer()
 }
 
@@ -1110,6 +1246,30 @@ func (UnimplementedArtifactPlatformServiceServer) CreateUploadURL(context.Contex
 }
 func (UnimplementedArtifactPlatformServiceServer) TestStorageProfile(context.Context, *ArtifactPlatformServiceTestStorageProfileRequest) (*ArtifactPlatformServiceTestStorageProfileResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method TestStorageProfile not implemented")
+}
+func (UnimplementedArtifactPlatformServiceServer) ListTaskSummaries(context.Context, *ArtifactPlatformServiceListTaskSummariesRequest) (*ArtifactPlatformServiceListTaskSummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTaskSummaries not implemented")
+}
+func (UnimplementedArtifactPlatformServiceServer) GetTaskSummary(context.Context, *ArtifactPlatformServiceGetTaskSummaryRequest) (*ArtifactPlatformServiceGetTaskSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTaskSummary not implemented")
+}
+func (UnimplementedArtifactPlatformServiceServer) CancelTaskSummary(context.Context, *ArtifactPlatformServiceCancelTaskSummaryRequest) (*ArtifactPlatformServiceCancelTaskSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelTaskSummary not implemented")
+}
+func (UnimplementedArtifactPlatformServiceServer) RetryTaskSummary(context.Context, *ArtifactPlatformServiceRetryTaskSummaryRequest) (*ArtifactPlatformServiceRetryTaskSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RetryTaskSummary not implemented")
+}
+func (UnimplementedArtifactPlatformServiceServer) ListProcessorSummaries(context.Context, *ArtifactPlatformServiceListProcessorSummariesRequest) (*ArtifactPlatformServiceListProcessorSummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListProcessorSummaries not implemented")
+}
+func (UnimplementedArtifactPlatformServiceServer) ListPresetSummaries(context.Context, *ArtifactPlatformServiceListPresetSummariesRequest) (*ArtifactPlatformServiceListPresetSummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPresetSummaries not implemented")
+}
+func (UnimplementedArtifactPlatformServiceServer) ListStorageProfileSummaries(context.Context, *ArtifactPlatformServiceListStorageProfileSummariesRequest) (*ArtifactPlatformServiceListStorageProfileSummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListStorageProfileSummaries not implemented")
+}
+func (UnimplementedArtifactPlatformServiceServer) ListCallerPolicySummaries(context.Context, *ArtifactPlatformServiceListCallerPolicySummariesRequest) (*ArtifactPlatformServiceListCallerPolicySummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListCallerPolicySummaries not implemented")
 }
 func (UnimplementedArtifactPlatformServiceServer) mustEmbedUnimplementedArtifactPlatformServiceServer() {
 }
@@ -2087,6 +2247,150 @@ func _ArtifactPlatformService_TestStorageProfile_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ArtifactPlatformService_ListTaskSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArtifactPlatformServiceListTaskSummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ArtifactPlatformServiceServer).ListTaskSummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ArtifactPlatformService_ListTaskSummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ArtifactPlatformServiceServer).ListTaskSummaries(ctx, req.(*ArtifactPlatformServiceListTaskSummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ArtifactPlatformService_GetTaskSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArtifactPlatformServiceGetTaskSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ArtifactPlatformServiceServer).GetTaskSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ArtifactPlatformService_GetTaskSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ArtifactPlatformServiceServer).GetTaskSummary(ctx, req.(*ArtifactPlatformServiceGetTaskSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ArtifactPlatformService_CancelTaskSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArtifactPlatformServiceCancelTaskSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ArtifactPlatformServiceServer).CancelTaskSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ArtifactPlatformService_CancelTaskSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ArtifactPlatformServiceServer).CancelTaskSummary(ctx, req.(*ArtifactPlatformServiceCancelTaskSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ArtifactPlatformService_RetryTaskSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArtifactPlatformServiceRetryTaskSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ArtifactPlatformServiceServer).RetryTaskSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ArtifactPlatformService_RetryTaskSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ArtifactPlatformServiceServer).RetryTaskSummary(ctx, req.(*ArtifactPlatformServiceRetryTaskSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ArtifactPlatformService_ListProcessorSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArtifactPlatformServiceListProcessorSummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ArtifactPlatformServiceServer).ListProcessorSummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ArtifactPlatformService_ListProcessorSummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ArtifactPlatformServiceServer).ListProcessorSummaries(ctx, req.(*ArtifactPlatformServiceListProcessorSummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ArtifactPlatformService_ListPresetSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArtifactPlatformServiceListPresetSummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ArtifactPlatformServiceServer).ListPresetSummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ArtifactPlatformService_ListPresetSummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ArtifactPlatformServiceServer).ListPresetSummaries(ctx, req.(*ArtifactPlatformServiceListPresetSummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ArtifactPlatformService_ListStorageProfileSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArtifactPlatformServiceListStorageProfileSummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ArtifactPlatformServiceServer).ListStorageProfileSummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ArtifactPlatformService_ListStorageProfileSummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ArtifactPlatformServiceServer).ListStorageProfileSummaries(ctx, req.(*ArtifactPlatformServiceListStorageProfileSummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ArtifactPlatformService_ListCallerPolicySummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArtifactPlatformServiceListCallerPolicySummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ArtifactPlatformServiceServer).ListCallerPolicySummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ArtifactPlatformService_ListCallerPolicySummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ArtifactPlatformServiceServer).ListCallerPolicySummaries(ctx, req.(*ArtifactPlatformServiceListCallerPolicySummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ArtifactPlatformService_ServiceDesc is the grpc.ServiceDesc for ArtifactPlatformService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -2305,6 +2609,38 @@ var ArtifactPlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "TestStorageProfile",
 			Handler:    _ArtifactPlatformService_TestStorageProfile_Handler,
+		},
+		{
+			MethodName: "ListTaskSummaries",
+			Handler:    _ArtifactPlatformService_ListTaskSummaries_Handler,
+		},
+		{
+			MethodName: "GetTaskSummary",
+			Handler:    _ArtifactPlatformService_GetTaskSummary_Handler,
+		},
+		{
+			MethodName: "CancelTaskSummary",
+			Handler:    _ArtifactPlatformService_CancelTaskSummary_Handler,
+		},
+		{
+			MethodName: "RetryTaskSummary",
+			Handler:    _ArtifactPlatformService_RetryTaskSummary_Handler,
+		},
+		{
+			MethodName: "ListProcessorSummaries",
+			Handler:    _ArtifactPlatformService_ListProcessorSummaries_Handler,
+		},
+		{
+			MethodName: "ListPresetSummaries",
+			Handler:    _ArtifactPlatformService_ListPresetSummaries_Handler,
+		},
+		{
+			MethodName: "ListStorageProfileSummaries",
+			Handler:    _ArtifactPlatformService_ListStorageProfileSummaries_Handler,
+		},
+		{
+			MethodName: "ListCallerPolicySummaries",
+			Handler:    _ArtifactPlatformService_ListCallerPolicySummaries_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

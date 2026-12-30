@@ -1406,11 +1406,1333 @@ func (x *ArtifactPlatformServiceTestStorageProfileResponse) GetMessage() string 
 	return ""
 }
 
+type ArtifactPlatformServiceListTaskSummariesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantId      string                 `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	OperationCode *string                `protobuf:"bytes,1,opt,name=operation_code,json=operationCode,proto3,oneof" json:"operation_code,omitempty"`
+	Status        *string                `protobuf:"bytes,2,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	Page          *int32                 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize      *int32                 `protobuf:"varint,104,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesRequest) Reset() {
+	*x = ArtifactPlatformServiceListTaskSummariesRequest{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceListTaskSummariesRequest) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceListTaskSummariesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceListTaskSummariesRequest.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceListTaskSummariesRequest) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesRequest) GetOperationCode() string {
+	if x != nil && x.OperationCode != nil {
+		return *x.OperationCode
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesRequest) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+type ArtifactPlatformServiceListTaskSummariesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*TaskSummary         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesResponse) Reset() {
+	*x = ArtifactPlatformServiceListTaskSummariesResponse{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceListTaskSummariesResponse) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceListTaskSummariesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceListTaskSummariesResponse.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceListTaskSummariesResponse) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesResponse) GetData() []*TaskSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListTaskSummariesResponse) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type ArtifactPlatformServiceGetTaskSummaryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId      string `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryRequest) Reset() {
+	*x = ArtifactPlatformServiceGetTaskSummaryRequest{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceGetTaskSummaryRequest) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceGetTaskSummaryRequest.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceGetTaskSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+type ArtifactPlatformServiceGetTaskSummaryResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId          string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	OperationCode     string                 `protobuf:"bytes,3,opt,name=operation_code,json=operationCode,proto3" json:"operation_code,omitempty"`
+	ProcessorVersion  string                 `protobuf:"bytes,4,opt,name=processor_version,json=processorVersion,proto3" json:"processor_version,omitempty"`
+	TargetProfileCode string                 `protobuf:"bytes,5,opt,name=target_profile_code,json=targetProfileCode,proto3" json:"target_profile_code,omitempty"`
+	Status            string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
+	Progress          int32                  `protobuf:"varint,7,opt,name=progress,proto3" json:"progress,omitempty"`
+	Attempt           int32                  `protobuf:"varint,8,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	ErrorCode         string                 `protobuf:"bytes,9,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	RetryOfTaskId     string                 `protobuf:"bytes,10,opt,name=retry_of_task_id,json=retryOfTaskId,proto3" json:"retry_of_task_id,omitempty"`
+	CancelRequested   bool                   `protobuf:"varint,11,opt,name=cancel_requested,json=cancelRequested,proto3" json:"cancel_requested,omitempty"`
+	UpdateTime        *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) Reset() {
+	*x = ArtifactPlatformServiceGetTaskSummaryResponse{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceGetTaskSummaryResponse) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceGetTaskSummaryResponse.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceGetTaskSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetOperationCode() string {
+	if x != nil {
+		return x.OperationCode
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetProcessorVersion() string {
+	if x != nil {
+		return x.ProcessorVersion
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetTargetProfileCode() string {
+	if x != nil {
+		return x.TargetProfileCode
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetProgress() int32 {
+	if x != nil {
+		return x.Progress
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetErrorCode() string {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetRetryOfTaskId() string {
+	if x != nil {
+		return x.RetryOfTaskId
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetCancelRequested() bool {
+	if x != nil {
+		return x.CancelRequested
+	}
+	return false
+}
+
+func (x *ArtifactPlatformServiceGetTaskSummaryResponse) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ArtifactPlatformServiceCancelTaskSummaryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId      string `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryRequest) Reset() {
+	*x = ArtifactPlatformServiceCancelTaskSummaryRequest{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceCancelTaskSummaryRequest) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceCancelTaskSummaryRequest.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceCancelTaskSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+type ArtifactPlatformServiceCancelTaskSummaryResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId          string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	OperationCode     string                 `protobuf:"bytes,3,opt,name=operation_code,json=operationCode,proto3" json:"operation_code,omitempty"`
+	ProcessorVersion  string                 `protobuf:"bytes,4,opt,name=processor_version,json=processorVersion,proto3" json:"processor_version,omitempty"`
+	TargetProfileCode string                 `protobuf:"bytes,5,opt,name=target_profile_code,json=targetProfileCode,proto3" json:"target_profile_code,omitempty"`
+	Status            string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
+	Progress          int32                  `protobuf:"varint,7,opt,name=progress,proto3" json:"progress,omitempty"`
+	Attempt           int32                  `protobuf:"varint,8,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	ErrorCode         string                 `protobuf:"bytes,9,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	RetryOfTaskId     string                 `protobuf:"bytes,10,opt,name=retry_of_task_id,json=retryOfTaskId,proto3" json:"retry_of_task_id,omitempty"`
+	CancelRequested   bool                   `protobuf:"varint,11,opt,name=cancel_requested,json=cancelRequested,proto3" json:"cancel_requested,omitempty"`
+	UpdateTime        *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) Reset() {
+	*x = ArtifactPlatformServiceCancelTaskSummaryResponse{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceCancelTaskSummaryResponse) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceCancelTaskSummaryResponse.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceCancelTaskSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetOperationCode() string {
+	if x != nil {
+		return x.OperationCode
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetProcessorVersion() string {
+	if x != nil {
+		return x.ProcessorVersion
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetTargetProfileCode() string {
+	if x != nil {
+		return x.TargetProfileCode
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetProgress() int32 {
+	if x != nil {
+		return x.Progress
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetErrorCode() string {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetRetryOfTaskId() string {
+	if x != nil {
+		return x.RetryOfTaskId
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetCancelRequested() bool {
+	if x != nil {
+		return x.CancelRequested
+	}
+	return false
+}
+
+func (x *ArtifactPlatformServiceCancelTaskSummaryResponse) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ArtifactPlatformServiceRetryTaskSummaryRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	IdempotencyKey string                 `protobuf:"bytes,2,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	RequestId      string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	TenantId       string                 `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryRequest) Reset() {
+	*x = ArtifactPlatformServiceRetryTaskSummaryRequest{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceRetryTaskSummaryRequest) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceRetryTaskSummaryRequest.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceRetryTaskSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+type ArtifactPlatformServiceRetryTaskSummaryResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId          string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	OperationCode     string                 `protobuf:"bytes,3,opt,name=operation_code,json=operationCode,proto3" json:"operation_code,omitempty"`
+	ProcessorVersion  string                 `protobuf:"bytes,4,opt,name=processor_version,json=processorVersion,proto3" json:"processor_version,omitempty"`
+	TargetProfileCode string                 `protobuf:"bytes,5,opt,name=target_profile_code,json=targetProfileCode,proto3" json:"target_profile_code,omitempty"`
+	Status            string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
+	Progress          int32                  `protobuf:"varint,7,opt,name=progress,proto3" json:"progress,omitempty"`
+	Attempt           int32                  `protobuf:"varint,8,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	ErrorCode         string                 `protobuf:"bytes,9,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	RetryOfTaskId     string                 `protobuf:"bytes,10,opt,name=retry_of_task_id,json=retryOfTaskId,proto3" json:"retry_of_task_id,omitempty"`
+	CancelRequested   bool                   `protobuf:"varint,11,opt,name=cancel_requested,json=cancelRequested,proto3" json:"cancel_requested,omitempty"`
+	UpdateTime        *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) Reset() {
+	*x = ArtifactPlatformServiceRetryTaskSummaryResponse{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceRetryTaskSummaryResponse) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceRetryTaskSummaryResponse.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceRetryTaskSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetOperationCode() string {
+	if x != nil {
+		return x.OperationCode
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetProcessorVersion() string {
+	if x != nil {
+		return x.ProcessorVersion
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetTargetProfileCode() string {
+	if x != nil {
+		return x.TargetProfileCode
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetProgress() int32 {
+	if x != nil {
+		return x.Progress
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetErrorCode() string {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetRetryOfTaskId() string {
+	if x != nil {
+		return x.RetryOfTaskId
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetCancelRequested() bool {
+	if x != nil {
+		return x.CancelRequested
+	}
+	return false
+}
+
+func (x *ArtifactPlatformServiceRetryTaskSummaryResponse) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type ArtifactPlatformServiceListProcessorSummariesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          *string                `protobuf:"bytes,1,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	Version       *string                `protobuf:"bytes,2,opt,name=version,proto3,oneof" json:"version,omitempty"`
+	Switch        *bool                  `protobuf:"varint,100,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	Page          *int32                 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize      *int32                 `protobuf:"varint,104,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesRequest) Reset() {
+	*x = ArtifactPlatformServiceListProcessorSummariesRequest{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceListProcessorSummariesRequest) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceListProcessorSummariesRequest.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceListProcessorSummariesRequest) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesRequest) GetCode() string {
+	if x != nil && x.Code != nil {
+		return *x.Code
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesRequest) GetVersion() string {
+	if x != nil && x.Version != nil {
+		return *x.Version
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+type ArtifactPlatformServiceListProcessorSummariesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ProcessorSummary    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesResponse) Reset() {
+	*x = ArtifactPlatformServiceListProcessorSummariesResponse{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceListProcessorSummariesResponse) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceListProcessorSummariesResponse.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceListProcessorSummariesResponse) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesResponse) GetData() []*ProcessorSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListProcessorSummariesResponse) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type ArtifactPlatformServiceListPresetSummariesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          *string                `protobuf:"bytes,1,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	ProcessorCode *string                `protobuf:"bytes,2,opt,name=processor_code,json=processorCode,proto3,oneof" json:"processor_code,omitempty"`
+	Switch        *bool                  `protobuf:"varint,100,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	Page          *int32                 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize      *int32                 `protobuf:"varint,104,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesRequest) Reset() {
+	*x = ArtifactPlatformServiceListPresetSummariesRequest{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceListPresetSummariesRequest) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceListPresetSummariesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceListPresetSummariesRequest.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceListPresetSummariesRequest) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesRequest) GetCode() string {
+	if x != nil && x.Code != nil {
+		return *x.Code
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesRequest) GetProcessorCode() string {
+	if x != nil && x.ProcessorCode != nil {
+		return *x.ProcessorCode
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+type ArtifactPlatformServiceListPresetSummariesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*PresetSummary       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesResponse) Reset() {
+	*x = ArtifactPlatformServiceListPresetSummariesResponse{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceListPresetSummariesResponse) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceListPresetSummariesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceListPresetSummariesResponse.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceListPresetSummariesResponse) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesResponse) GetData() []*PresetSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListPresetSummariesResponse) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type ArtifactPlatformServiceListStorageProfileSummariesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          *string                `protobuf:"bytes,1,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	Provider      *string                `protobuf:"bytes,2,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
+	Switch        *bool                  `protobuf:"varint,100,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	Page          *int32                 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize      *int32                 `protobuf:"varint,104,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesRequest) Reset() {
+	*x = ArtifactPlatformServiceListStorageProfileSummariesRequest{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceListStorageProfileSummariesRequest) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceListStorageProfileSummariesRequest.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceListStorageProfileSummariesRequest) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesRequest) GetCode() string {
+	if x != nil && x.Code != nil {
+		return *x.Code
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesRequest) GetProvider() string {
+	if x != nil && x.Provider != nil {
+		return *x.Provider
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+type ArtifactPlatformServiceListStorageProfileSummariesResponse struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Data          []*StorageProfileSummary `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                    `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                    `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                    `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                    `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesResponse) Reset() {
+	*x = ArtifactPlatformServiceListStorageProfileSummariesResponse{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceListStorageProfileSummariesResponse) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceListStorageProfileSummariesResponse.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceListStorageProfileSummariesResponse) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesResponse) GetData() []*StorageProfileSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListStorageProfileSummariesResponse) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type ArtifactPlatformServiceListCallerPolicySummariesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CallerService *string                `protobuf:"bytes,1,opt,name=caller_service,json=callerService,proto3,oneof" json:"caller_service,omitempty"`
+	Switch        *bool                  `protobuf:"varint,100,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	Page          *int32                 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize      *int32                 `protobuf:"varint,104,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesRequest) Reset() {
+	*x = ArtifactPlatformServiceListCallerPolicySummariesRequest{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceListCallerPolicySummariesRequest) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceListCallerPolicySummariesRequest.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceListCallerPolicySummariesRequest) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesRequest) GetCallerService() string {
+	if x != nil && x.CallerService != nil {
+		return *x.CallerService
+	}
+	return ""
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+type ArtifactPlatformServiceListCallerPolicySummariesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*CallerPolicySummary `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesResponse) Reset() {
+	*x = ArtifactPlatformServiceListCallerPolicySummariesResponse{}
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArtifactPlatformServiceListCallerPolicySummariesResponse) ProtoMessage() {}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_message_command_auto_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArtifactPlatformServiceListCallerPolicySummariesResponse.ProtoReflect.Descriptor instead.
+func (*ArtifactPlatformServiceListCallerPolicySummariesResponse) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_message_command_auto_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesResponse) GetData() []*CallerPolicySummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ArtifactPlatformServiceListCallerPolicySummariesResponse) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
 var File_base_artifact_v1_message_command_auto_proto protoreflect.FileDescriptor
 
 const file_base_artifact_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
-	"+base/artifact/v1/message_command_auto.proto\x12\x10base.artifact.v1\x1a*base/artifact/v1/message_domain_auto.proto\x1a#base/artifact/v1/message_task.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc9\x01\n" +
+	"+base/artifact/v1/message_command_auto.proto\x12\x10base.artifact.v1\x1a*base/artifact/v1/message_domain_auto.proto\x1a)base/artifact/v1/message_operations.proto\x1a#base/artifact/v1/message_task.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc9\x01\n" +
 	"(ArtifactPlatformServiceCreateTaskRequest\x123\n" +
 	"\x0ecaller_service\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\rcallerService\x12?\n" +
 	"\x04task\x18\x02 \x01(\v2#.base.artifact.v1.CreateTaskRequestB\x06\xbaH\x03\xc8\x01\x01R\x04task\x12'\n" +
@@ -1579,7 +2901,160 @@ const file_base_artifact_v1_message_command_auto_proto_rawDesc = "" +
 	"\x0fduration_millis\x18\x02 \x01(\x03R\x0edurationMillis\x12\x1d\n" +
 	"\n" +
 	"error_code\x18\x03 \x01(\tR\terrorCode\x12\x18\n" +
-	"\amessage\x18\x04 \x01(\tR\amessageB=Z;github.com/zhixingdx/public/api/base/artifact/v1;artifactv1b\x06proto3"
+	"\amessage\x18\x04 \x01(\tR\amessage\"\x84\x03\n" +
+	"/ArtifactPlatformServiceListTaskSummariesRequest\x12>\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB \xbaH\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantId\x125\n" +
+	"\x0eoperation_code\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fH\x00R\roperationCode\x88\x01\x01\x12R\n" +
+	"\x06status\x18\x02 \x01(\tB5\xbaH2r0R\apendingR\arunningR\tsucceededR\x06failedR\tcancelledH\x01R\x06status\x88\x01\x01\x12$\n" +
+	"\x04page\x18g \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x01H\x02R\x04page\x88\x01\x01\x12+\n" +
+	"\tpage_size\x18h \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01H\x03R\bpageSize\x88\x01\x01B\x11\n" +
+	"\x0f_operation_codeB\t\n" +
+	"\a_statusB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_size\"\xcd\x01\n" +
+	"0ArtifactPlatformServiceListTaskSummariesResponse\x121\n" +
+	"\x04data\x18\x01 \x03(\v2\x1d.base.artifact.v1.TaskSummaryR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"n\n" +
+	",ArtifactPlatformServiceGetTaskSummaryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12%\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xde\x03\n" +
+	"-ArtifactPlatformServiceGetTaskSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12%\n" +
+	"\x0eoperation_code\x18\x03 \x01(\tR\roperationCode\x12+\n" +
+	"\x11processor_version\x18\x04 \x01(\tR\x10processorVersion\x12.\n" +
+	"\x13target_profile_code\x18\x05 \x01(\tR\x11targetProfileCode\x12\x16\n" +
+	"\x06status\x18\x06 \x01(\tR\x06status\x12\x1a\n" +
+	"\bprogress\x18\a \x01(\x05R\bprogress\x12\x18\n" +
+	"\aattempt\x18\b \x01(\x05R\aattempt\x12\x1d\n" +
+	"\n" +
+	"error_code\x18\t \x01(\tR\terrorCode\x12'\n" +
+	"\x10retry_of_task_id\x18\n" +
+	" \x01(\tR\rretryOfTaskId\x12)\n" +
+	"\x10cancel_requested\x18\v \x01(\bR\x0fcancelRequested\x12;\n" +
+	"\vupdate_time\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"q\n" +
+	"/ArtifactPlatformServiceCancelTaskSummaryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12%\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xe1\x03\n" +
+	"0ArtifactPlatformServiceCancelTaskSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12%\n" +
+	"\x0eoperation_code\x18\x03 \x01(\tR\roperationCode\x12+\n" +
+	"\x11processor_version\x18\x04 \x01(\tR\x10processorVersion\x12.\n" +
+	"\x13target_profile_code\x18\x05 \x01(\tR\x11targetProfileCode\x12\x16\n" +
+	"\x06status\x18\x06 \x01(\tR\x06status\x12\x1a\n" +
+	"\bprogress\x18\a \x01(\x05R\bprogress\x12\x18\n" +
+	"\aattempt\x18\b \x01(\x05R\aattempt\x12\x1d\n" +
+	"\n" +
+	"error_code\x18\t \x01(\tR\terrorCode\x12'\n" +
+	"\x10retry_of_task_id\x18\n" +
+	" \x01(\tR\rretryOfTaskId\x12)\n" +
+	"\x10cancel_requested\x18\v \x01(\bR\x0fcancelRequested\x12;\n" +
+	"\vupdate_time\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"\xd0\x01\n" +
+	".ArtifactPlatformServiceRetryTaskSummaryRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x122\n" +
+	"\x0fidempotency_key\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x0eidempotencyKey\x12&\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\trequestId\x12'\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\"\xe0\x03\n" +
+	"/ArtifactPlatformServiceRetryTaskSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12%\n" +
+	"\x0eoperation_code\x18\x03 \x01(\tR\roperationCode\x12+\n" +
+	"\x11processor_version\x18\x04 \x01(\tR\x10processorVersion\x12.\n" +
+	"\x13target_profile_code\x18\x05 \x01(\tR\x11targetProfileCode\x12\x16\n" +
+	"\x06status\x18\x06 \x01(\tR\x06status\x12\x1a\n" +
+	"\bprogress\x18\a \x01(\x05R\bprogress\x12\x18\n" +
+	"\aattempt\x18\b \x01(\x05R\aattempt\x12\x1d\n" +
+	"\n" +
+	"error_code\x18\t \x01(\tR\terrorCode\x12'\n" +
+	"\x10retry_of_task_id\x18\n" +
+	" \x01(\tR\rretryOfTaskId\x12)\n" +
+	"\x10cancel_requested\x18\v \x01(\bR\x0fcancelRequested\x12;\n" +
+	"\vupdate_time\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"\xab\x02\n" +
+	"4ArtifactPlatformServiceListProcessorSummariesRequest\x12\"\n" +
+	"\x04code\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fH\x00R\x04code\x88\x01\x01\x12(\n" +
+	"\aversion\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fH\x01R\aversion\x88\x01\x01\x12\x1b\n" +
+	"\x06switch\x18d \x01(\bH\x02R\x06switch\x88\x01\x01\x12$\n" +
+	"\x04page\x18g \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x01H\x03R\x04page\x88\x01\x01\x12+\n" +
+	"\tpage_size\x18h \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01H\x04R\bpageSize\x88\x01\x01B\a\n" +
+	"\x05_codeB\n" +
+	"\n" +
+	"\b_versionB\t\n" +
+	"\a_switchB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_size\"\xd7\x01\n" +
+	"5ArtifactPlatformServiceListProcessorSummariesResponse\x126\n" +
+	"\x04data\x18\x01 \x03(\v2\".base.artifact.v1.ProcessorSummaryR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\xbc\x02\n" +
+	"1ArtifactPlatformServiceListPresetSummariesRequest\x12\"\n" +
+	"\x04code\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fH\x00R\x04code\x88\x01\x01\x125\n" +
+	"\x0eprocessor_code\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fH\x01R\rprocessorCode\x88\x01\x01\x12\x1b\n" +
+	"\x06switch\x18d \x01(\bH\x02R\x06switch\x88\x01\x01\x12$\n" +
+	"\x04page\x18g \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x01H\x03R\x04page\x88\x01\x01\x12+\n" +
+	"\tpage_size\x18h \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01H\x04R\bpageSize\x88\x01\x01B\a\n" +
+	"\x05_codeB\x11\n" +
+	"\x0f_processor_codeB\t\n" +
+	"\a_switchB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_size\"\xd1\x01\n" +
+	"2ArtifactPlatformServiceListPresetSummariesResponse\x123\n" +
+	"\x04data\x18\x01 \x03(\v2\x1f.base.artifact.v1.PresetSummaryR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\xb3\x02\n" +
+	"9ArtifactPlatformServiceListStorageProfileSummariesRequest\x12\"\n" +
+	"\x04code\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fH\x00R\x04code\x88\x01\x01\x12*\n" +
+	"\bprovider\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fH\x01R\bprovider\x88\x01\x01\x12\x1b\n" +
+	"\x06switch\x18d \x01(\bH\x02R\x06switch\x88\x01\x01\x12$\n" +
+	"\x04page\x18g \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x01H\x03R\x04page\x88\x01\x01\x12+\n" +
+	"\tpage_size\x18h \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01H\x04R\bpageSize\x88\x01\x01B\a\n" +
+	"\x05_codeB\v\n" +
+	"\t_providerB\t\n" +
+	"\a_switchB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_size\"\xe1\x01\n" +
+	":ArtifactPlatformServiceListStorageProfileSummariesResponse\x12;\n" +
+	"\x04data\x18\x01 \x03(\v2'.base.artifact.v1.StorageProfileSummaryR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\x95\x02\n" +
+	"7ArtifactPlatformServiceListCallerPolicySummariesRequest\x125\n" +
+	"\x0ecaller_service\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fH\x00R\rcallerService\x88\x01\x01\x12\x1b\n" +
+	"\x06switch\x18d \x01(\bH\x01R\x06switch\x88\x01\x01\x12$\n" +
+	"\x04page\x18g \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x01H\x02R\x04page\x88\x01\x01\x12+\n" +
+	"\tpage_size\x18h \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01H\x03R\bpageSize\x88\x01\x01B\x11\n" +
+	"\x0f_caller_serviceB\t\n" +
+	"\a_switchB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_size\"\xdd\x01\n" +
+	"8ArtifactPlatformServiceListCallerPolicySummariesResponse\x129\n" +
+	"\x04data\x18\x01 \x03(\v2%.base.artifact.v1.CallerPolicySummaryR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPagesB=Z;github.com/zhixingdx/public/api/base/artifact/v1;artifactv1b\x06proto3"
 
 var (
 	file_base_artifact_v1_message_command_auto_proto_rawDescOnce sync.Once
@@ -1593,60 +3068,89 @@ func file_base_artifact_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_base_artifact_v1_message_command_auto_proto_rawDescData
 }
 
-var file_base_artifact_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_base_artifact_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_base_artifact_v1_message_command_auto_proto_goTypes = []any{
-	(*ArtifactPlatformServiceCreateTaskRequest)(nil),          // 0: base.artifact.v1.ArtifactPlatformServiceCreateTaskRequest
-	(*ArtifactPlatformServiceCreateTaskResponse)(nil),         // 1: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse
-	(*ArtifactPlatformServiceGetTaskRequest)(nil),             // 2: base.artifact.v1.ArtifactPlatformServiceGetTaskRequest
-	(*ArtifactPlatformServiceGetTaskResponse)(nil),            // 3: base.artifact.v1.ArtifactPlatformServiceGetTaskResponse
-	(*ArtifactPlatformServiceCancelTaskRequest)(nil),          // 4: base.artifact.v1.ArtifactPlatformServiceCancelTaskRequest
-	(*ArtifactPlatformServiceCancelTaskResponse)(nil),         // 5: base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse
-	(*ArtifactPlatformServiceRetryTaskRequest)(nil),           // 6: base.artifact.v1.ArtifactPlatformServiceRetryTaskRequest
-	(*ArtifactPlatformServiceRetryTaskResponse)(nil),          // 7: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse
-	(*ArtifactPlatformServiceGetAccessURLRequest)(nil),        // 8: base.artifact.v1.ArtifactPlatformServiceGetAccessURLRequest
-	(*ArtifactPlatformServiceGetAccessURLResponse)(nil),       // 9: base.artifact.v1.ArtifactPlatformServiceGetAccessURLResponse
-	(*ArtifactPlatformServiceCreateUploadURLRequest)(nil),     // 10: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLRequest
-	(*ArtifactPlatformServiceCreateUploadURLResponse)(nil),    // 11: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse
-	(*ArtifactPlatformServiceTestStorageProfileRequest)(nil),  // 12: base.artifact.v1.ArtifactPlatformServiceTestStorageProfileRequest
-	(*ArtifactPlatformServiceTestStorageProfileResponse)(nil), // 13: base.artifact.v1.ArtifactPlatformServiceTestStorageProfileResponse
-	nil,                                  // 14: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse.HeadersEntry
-	(*CreateTaskRequest)(nil),            // 15: base.artifact.v1.CreateTaskRequest
-	(*structpb.Struct)(nil),              // 16: google.protobuf.Struct
-	(*timestamppb.Timestamp)(nil),        // 17: google.protobuf.Timestamp
-	(*ArtifactTaskDetailReply)(nil),      // 18: base.artifact.v1.ArtifactTaskDetailReply
-	(*ArtifactTaskStageDetailReply)(nil), // 19: base.artifact.v1.ArtifactTaskStageDetailReply
-	(*ArtifactOutputDetailReply)(nil),    // 20: base.artifact.v1.ArtifactOutputDetailReply
-	(*CreateUploadURLRequest)(nil),       // 21: base.artifact.v1.CreateUploadURLRequest
+	(*ArtifactPlatformServiceCreateTaskRequest)(nil),                   // 0: base.artifact.v1.ArtifactPlatformServiceCreateTaskRequest
+	(*ArtifactPlatformServiceCreateTaskResponse)(nil),                  // 1: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse
+	(*ArtifactPlatformServiceGetTaskRequest)(nil),                      // 2: base.artifact.v1.ArtifactPlatformServiceGetTaskRequest
+	(*ArtifactPlatformServiceGetTaskResponse)(nil),                     // 3: base.artifact.v1.ArtifactPlatformServiceGetTaskResponse
+	(*ArtifactPlatformServiceCancelTaskRequest)(nil),                   // 4: base.artifact.v1.ArtifactPlatformServiceCancelTaskRequest
+	(*ArtifactPlatformServiceCancelTaskResponse)(nil),                  // 5: base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse
+	(*ArtifactPlatformServiceRetryTaskRequest)(nil),                    // 6: base.artifact.v1.ArtifactPlatformServiceRetryTaskRequest
+	(*ArtifactPlatformServiceRetryTaskResponse)(nil),                   // 7: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse
+	(*ArtifactPlatformServiceGetAccessURLRequest)(nil),                 // 8: base.artifact.v1.ArtifactPlatformServiceGetAccessURLRequest
+	(*ArtifactPlatformServiceGetAccessURLResponse)(nil),                // 9: base.artifact.v1.ArtifactPlatformServiceGetAccessURLResponse
+	(*ArtifactPlatformServiceCreateUploadURLRequest)(nil),              // 10: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLRequest
+	(*ArtifactPlatformServiceCreateUploadURLResponse)(nil),             // 11: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse
+	(*ArtifactPlatformServiceTestStorageProfileRequest)(nil),           // 12: base.artifact.v1.ArtifactPlatformServiceTestStorageProfileRequest
+	(*ArtifactPlatformServiceTestStorageProfileResponse)(nil),          // 13: base.artifact.v1.ArtifactPlatformServiceTestStorageProfileResponse
+	(*ArtifactPlatformServiceListTaskSummariesRequest)(nil),            // 14: base.artifact.v1.ArtifactPlatformServiceListTaskSummariesRequest
+	(*ArtifactPlatformServiceListTaskSummariesResponse)(nil),           // 15: base.artifact.v1.ArtifactPlatformServiceListTaskSummariesResponse
+	(*ArtifactPlatformServiceGetTaskSummaryRequest)(nil),               // 16: base.artifact.v1.ArtifactPlatformServiceGetTaskSummaryRequest
+	(*ArtifactPlatformServiceGetTaskSummaryResponse)(nil),              // 17: base.artifact.v1.ArtifactPlatformServiceGetTaskSummaryResponse
+	(*ArtifactPlatformServiceCancelTaskSummaryRequest)(nil),            // 18: base.artifact.v1.ArtifactPlatformServiceCancelTaskSummaryRequest
+	(*ArtifactPlatformServiceCancelTaskSummaryResponse)(nil),           // 19: base.artifact.v1.ArtifactPlatformServiceCancelTaskSummaryResponse
+	(*ArtifactPlatformServiceRetryTaskSummaryRequest)(nil),             // 20: base.artifact.v1.ArtifactPlatformServiceRetryTaskSummaryRequest
+	(*ArtifactPlatformServiceRetryTaskSummaryResponse)(nil),            // 21: base.artifact.v1.ArtifactPlatformServiceRetryTaskSummaryResponse
+	(*ArtifactPlatformServiceListProcessorSummariesRequest)(nil),       // 22: base.artifact.v1.ArtifactPlatformServiceListProcessorSummariesRequest
+	(*ArtifactPlatformServiceListProcessorSummariesResponse)(nil),      // 23: base.artifact.v1.ArtifactPlatformServiceListProcessorSummariesResponse
+	(*ArtifactPlatformServiceListPresetSummariesRequest)(nil),          // 24: base.artifact.v1.ArtifactPlatformServiceListPresetSummariesRequest
+	(*ArtifactPlatformServiceListPresetSummariesResponse)(nil),         // 25: base.artifact.v1.ArtifactPlatformServiceListPresetSummariesResponse
+	(*ArtifactPlatformServiceListStorageProfileSummariesRequest)(nil),  // 26: base.artifact.v1.ArtifactPlatformServiceListStorageProfileSummariesRequest
+	(*ArtifactPlatformServiceListStorageProfileSummariesResponse)(nil), // 27: base.artifact.v1.ArtifactPlatformServiceListStorageProfileSummariesResponse
+	(*ArtifactPlatformServiceListCallerPolicySummariesRequest)(nil),    // 28: base.artifact.v1.ArtifactPlatformServiceListCallerPolicySummariesRequest
+	(*ArtifactPlatformServiceListCallerPolicySummariesResponse)(nil),   // 29: base.artifact.v1.ArtifactPlatformServiceListCallerPolicySummariesResponse
+	nil,                                  // 30: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse.HeadersEntry
+	(*CreateTaskRequest)(nil),            // 31: base.artifact.v1.CreateTaskRequest
+	(*structpb.Struct)(nil),              // 32: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil),        // 33: google.protobuf.Timestamp
+	(*ArtifactTaskDetailReply)(nil),      // 34: base.artifact.v1.ArtifactTaskDetailReply
+	(*ArtifactTaskStageDetailReply)(nil), // 35: base.artifact.v1.ArtifactTaskStageDetailReply
+	(*ArtifactOutputDetailReply)(nil),    // 36: base.artifact.v1.ArtifactOutputDetailReply
+	(*CreateUploadURLRequest)(nil),       // 37: base.artifact.v1.CreateUploadURLRequest
+	(*TaskSummary)(nil),                  // 38: base.artifact.v1.TaskSummary
+	(*ProcessorSummary)(nil),             // 39: base.artifact.v1.ProcessorSummary
+	(*PresetSummary)(nil),                // 40: base.artifact.v1.PresetSummary
+	(*StorageProfileSummary)(nil),        // 41: base.artifact.v1.StorageProfileSummary
+	(*CallerPolicySummary)(nil),          // 42: base.artifact.v1.CallerPolicySummary
 }
 var file_base_artifact_v1_message_command_auto_proto_depIdxs = []int32{
-	15, // 0: base.artifact.v1.ArtifactPlatformServiceCreateTaskRequest.task:type_name -> base.artifact.v1.CreateTaskRequest
-	16, // 1: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.source_object:type_name -> google.protobuf.Struct
-	16, // 2: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.parameters:type_name -> google.protobuf.Struct
-	17, // 3: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.started_at:type_name -> google.protobuf.Timestamp
-	17, // 4: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.finished_at:type_name -> google.protobuf.Timestamp
-	17, // 5: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.create_time:type_name -> google.protobuf.Timestamp
-	17, // 6: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.update_time:type_name -> google.protobuf.Timestamp
-	18, // 7: base.artifact.v1.ArtifactPlatformServiceGetTaskResponse.task:type_name -> base.artifact.v1.ArtifactTaskDetailReply
-	19, // 8: base.artifact.v1.ArtifactPlatformServiceGetTaskResponse.stages:type_name -> base.artifact.v1.ArtifactTaskStageDetailReply
-	20, // 9: base.artifact.v1.ArtifactPlatformServiceGetTaskResponse.outputs:type_name -> base.artifact.v1.ArtifactOutputDetailReply
-	18, // 10: base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse.task:type_name -> base.artifact.v1.ArtifactTaskDetailReply
-	19, // 11: base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse.stages:type_name -> base.artifact.v1.ArtifactTaskStageDetailReply
-	20, // 12: base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse.outputs:type_name -> base.artifact.v1.ArtifactOutputDetailReply
-	16, // 13: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.source_object:type_name -> google.protobuf.Struct
-	16, // 14: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.parameters:type_name -> google.protobuf.Struct
-	17, // 15: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.started_at:type_name -> google.protobuf.Timestamp
-	17, // 16: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.finished_at:type_name -> google.protobuf.Timestamp
-	17, // 17: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.create_time:type_name -> google.protobuf.Timestamp
-	17, // 18: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.update_time:type_name -> google.protobuf.Timestamp
-	17, // 19: base.artifact.v1.ArtifactPlatformServiceGetAccessURLResponse.expires_at:type_name -> google.protobuf.Timestamp
-	21, // 20: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLRequest.upload:type_name -> base.artifact.v1.CreateUploadURLRequest
-	14, // 21: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse.headers:type_name -> base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse.HeadersEntry
-	17, // 22: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse.expires_at:type_name -> google.protobuf.Timestamp
-	23, // [23:23] is the sub-list for method output_type
-	23, // [23:23] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	31, // 0: base.artifact.v1.ArtifactPlatformServiceCreateTaskRequest.task:type_name -> base.artifact.v1.CreateTaskRequest
+	32, // 1: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.source_object:type_name -> google.protobuf.Struct
+	32, // 2: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.parameters:type_name -> google.protobuf.Struct
+	33, // 3: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.started_at:type_name -> google.protobuf.Timestamp
+	33, // 4: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.finished_at:type_name -> google.protobuf.Timestamp
+	33, // 5: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.create_time:type_name -> google.protobuf.Timestamp
+	33, // 6: base.artifact.v1.ArtifactPlatformServiceCreateTaskResponse.update_time:type_name -> google.protobuf.Timestamp
+	34, // 7: base.artifact.v1.ArtifactPlatformServiceGetTaskResponse.task:type_name -> base.artifact.v1.ArtifactTaskDetailReply
+	35, // 8: base.artifact.v1.ArtifactPlatformServiceGetTaskResponse.stages:type_name -> base.artifact.v1.ArtifactTaskStageDetailReply
+	36, // 9: base.artifact.v1.ArtifactPlatformServiceGetTaskResponse.outputs:type_name -> base.artifact.v1.ArtifactOutputDetailReply
+	34, // 10: base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse.task:type_name -> base.artifact.v1.ArtifactTaskDetailReply
+	35, // 11: base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse.stages:type_name -> base.artifact.v1.ArtifactTaskStageDetailReply
+	36, // 12: base.artifact.v1.ArtifactPlatformServiceCancelTaskResponse.outputs:type_name -> base.artifact.v1.ArtifactOutputDetailReply
+	32, // 13: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.source_object:type_name -> google.protobuf.Struct
+	32, // 14: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.parameters:type_name -> google.protobuf.Struct
+	33, // 15: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.started_at:type_name -> google.protobuf.Timestamp
+	33, // 16: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.finished_at:type_name -> google.protobuf.Timestamp
+	33, // 17: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.create_time:type_name -> google.protobuf.Timestamp
+	33, // 18: base.artifact.v1.ArtifactPlatformServiceRetryTaskResponse.update_time:type_name -> google.protobuf.Timestamp
+	33, // 19: base.artifact.v1.ArtifactPlatformServiceGetAccessURLResponse.expires_at:type_name -> google.protobuf.Timestamp
+	37, // 20: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLRequest.upload:type_name -> base.artifact.v1.CreateUploadURLRequest
+	30, // 21: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse.headers:type_name -> base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse.HeadersEntry
+	33, // 22: base.artifact.v1.ArtifactPlatformServiceCreateUploadURLResponse.expires_at:type_name -> google.protobuf.Timestamp
+	38, // 23: base.artifact.v1.ArtifactPlatformServiceListTaskSummariesResponse.data:type_name -> base.artifact.v1.TaskSummary
+	33, // 24: base.artifact.v1.ArtifactPlatformServiceGetTaskSummaryResponse.update_time:type_name -> google.protobuf.Timestamp
+	33, // 25: base.artifact.v1.ArtifactPlatformServiceCancelTaskSummaryResponse.update_time:type_name -> google.protobuf.Timestamp
+	33, // 26: base.artifact.v1.ArtifactPlatformServiceRetryTaskSummaryResponse.update_time:type_name -> google.protobuf.Timestamp
+	39, // 27: base.artifact.v1.ArtifactPlatformServiceListProcessorSummariesResponse.data:type_name -> base.artifact.v1.ProcessorSummary
+	40, // 28: base.artifact.v1.ArtifactPlatformServiceListPresetSummariesResponse.data:type_name -> base.artifact.v1.PresetSummary
+	41, // 29: base.artifact.v1.ArtifactPlatformServiceListStorageProfileSummariesResponse.data:type_name -> base.artifact.v1.StorageProfileSummary
+	42, // 30: base.artifact.v1.ArtifactPlatformServiceListCallerPolicySummariesResponse.data:type_name -> base.artifact.v1.CallerPolicySummary
+	31, // [31:31] is the sub-list for method output_type
+	31, // [31:31] is the sub-list for method input_type
+	31, // [31:31] is the sub-list for extension type_name
+	31, // [31:31] is the sub-list for extension extendee
+	0,  // [0:31] is the sub-list for field type_name
 }
 
 func init() { file_base_artifact_v1_message_command_auto_proto_init() }
@@ -1655,16 +3159,22 @@ func file_base_artifact_v1_message_command_auto_proto_init() {
 		return
 	}
 	file_base_artifact_v1_message_domain_auto_proto_init()
+	file_base_artifact_v1_message_operations_proto_init()
 	file_base_artifact_v1_message_task_proto_init()
 	file_base_artifact_v1_message_command_auto_proto_msgTypes[1].OneofWrappers = []any{}
 	file_base_artifact_v1_message_command_auto_proto_msgTypes[7].OneofWrappers = []any{}
+	file_base_artifact_v1_message_command_auto_proto_msgTypes[14].OneofWrappers = []any{}
+	file_base_artifact_v1_message_command_auto_proto_msgTypes[22].OneofWrappers = []any{}
+	file_base_artifact_v1_message_command_auto_proto_msgTypes[24].OneofWrappers = []any{}
+	file_base_artifact_v1_message_command_auto_proto_msgTypes[26].OneofWrappers = []any{}
+	file_base_artifact_v1_message_command_auto_proto_msgTypes[28].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_artifact_v1_message_command_auto_proto_rawDesc), len(file_base_artifact_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   15,
+			NumMessages:   31,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

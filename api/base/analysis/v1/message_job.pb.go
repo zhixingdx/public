@@ -955,6 +955,386 @@ func (x *ManagedJobQuery) GetTenantId() string {
 	return ""
 }
 
+// 仅在按本次重试回读时同时传原任务和本次请求标识。
+type JobSummaryQuery struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TenantId       string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Id             *string                `protobuf:"bytes,2,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Status         *string                `protobuf:"bytes,3,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	RetryOfJobId   *string                `protobuf:"bytes,4,opt,name=retry_of_job_id,json=retryOfJobId,proto3,oneof" json:"retry_of_job_id,omitempty"`
+	RetryRequestId *string                `protobuf:"bytes,5,opt,name=retry_request_id,json=retryRequestId,proto3,oneof" json:"retry_request_id,omitempty"`
+	Page           *int32                 `protobuf:"varint,6,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize       *int32                 `protobuf:"varint,7,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *JobSummaryQuery) Reset() {
+	*x = JobSummaryQuery{}
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JobSummaryQuery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JobSummaryQuery) ProtoMessage() {}
+
+func (x *JobSummaryQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JobSummaryQuery.ProtoReflect.Descriptor instead.
+func (*JobSummaryQuery) Descriptor() ([]byte, []int) {
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *JobSummaryQuery) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *JobSummaryQuery) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *JobSummaryQuery) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *JobSummaryQuery) GetRetryOfJobId() string {
+	if x != nil && x.RetryOfJobId != nil {
+		return *x.RetryOfJobId
+	}
+	return ""
+}
+
+func (x *JobSummaryQuery) GetRetryRequestId() string {
+	if x != nil && x.RetryRequestId != nil {
+		return *x.RetryRequestId
+	}
+	return ""
+}
+
+func (x *JobSummaryQuery) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *JobSummaryQuery) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+// 摘要重试采用独立请求标识，不读取或复用原调用方幂等键。
+type RetryJobSummaryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	RequestId     string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RetryJobSummaryRequest) Reset() {
+	*x = RetryJobSummaryRequest{}
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetryJobSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetryJobSummaryRequest) ProtoMessage() {}
+
+func (x *RetryJobSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetryJobSummaryRequest.ProtoReflect.Descriptor instead.
+func (*RetryJobSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *RetryJobSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *RetryJobSummaryRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *RetryJobSummaryRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+// 运维白名单投影。禁止加入输入输出、错误原文、来源标识、访问地址和幂等键。
+type JobSummary struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId        string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	PipelineCode    string                 `protobuf:"bytes,3,opt,name=pipeline_code,json=pipelineCode,proto3" json:"pipeline_code,omitempty"`
+	Status          string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	Stage           string                 `protobuf:"bytes,5,opt,name=stage,proto3" json:"stage,omitempty"`
+	Progress        int32                  `protobuf:"varint,6,opt,name=progress,proto3" json:"progress,omitempty"`
+	Attempt         int32                  `protobuf:"varint,7,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	RetryOfJobId    string                 `protobuf:"bytes,8,opt,name=retry_of_job_id,json=retryOfJobId,proto3" json:"retry_of_job_id,omitempty"`
+	ErrorCode       string                 `protobuf:"bytes,9,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	CancelRequested bool                   `protobuf:"varint,10,opt,name=cancel_requested,json=cancelRequested,proto3" json:"cancel_requested,omitempty"`
+	ModelTask       bool                   `protobuf:"varint,11,opt,name=model_task,json=modelTask,proto3" json:"model_task,omitempty"`
+	StartedAt       *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
+	FinishedAt      *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	UpdateTime      *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *JobSummary) Reset() {
+	*x = JobSummary{}
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JobSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JobSummary) ProtoMessage() {}
+
+func (x *JobSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JobSummary.ProtoReflect.Descriptor instead.
+func (*JobSummary) Descriptor() ([]byte, []int) {
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *JobSummary) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *JobSummary) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *JobSummary) GetPipelineCode() string {
+	if x != nil {
+		return x.PipelineCode
+	}
+	return ""
+}
+
+func (x *JobSummary) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *JobSummary) GetStage() string {
+	if x != nil {
+		return x.Stage
+	}
+	return ""
+}
+
+func (x *JobSummary) GetProgress() int32 {
+	if x != nil {
+		return x.Progress
+	}
+	return 0
+}
+
+func (x *JobSummary) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *JobSummary) GetRetryOfJobId() string {
+	if x != nil {
+		return x.RetryOfJobId
+	}
+	return ""
+}
+
+func (x *JobSummary) GetErrorCode() string {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ""
+}
+
+func (x *JobSummary) GetCancelRequested() bool {
+	if x != nil {
+		return x.CancelRequested
+	}
+	return false
+}
+
+func (x *JobSummary) GetModelTask() bool {
+	if x != nil {
+		return x.ModelTask
+	}
+	return false
+}
+
+func (x *JobSummary) GetStartedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartedAt
+	}
+	return nil
+}
+
+func (x *JobSummary) GetFinishedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.FinishedAt
+	}
+	return nil
+}
+
+func (x *JobSummary) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+// 计数和数据同属于所选单位。
+type JobSummaryPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*JobSummary          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JobSummaryPage) Reset() {
+	*x = JobSummaryPage{}
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JobSummaryPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JobSummaryPage) ProtoMessage() {}
+
+func (x *JobSummaryPage) ProtoReflect() protoreflect.Message {
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JobSummaryPage.ProtoReflect.Descriptor instead.
+func (*JobSummaryPage) Descriptor() ([]byte, []int) {
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *JobSummaryPage) GetData() []*JobSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *JobSummaryPage) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *JobSummaryPage) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *JobSummaryPage) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *JobSummaryPage) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
 type ManagedJobAction struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -965,7 +1345,7 @@ type ManagedJobAction struct {
 
 func (x *ManagedJobAction) Reset() {
 	*x = ManagedJobAction{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[14]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -977,7 +1357,7 @@ func (x *ManagedJobAction) String() string {
 func (*ManagedJobAction) ProtoMessage() {}
 
 func (x *ManagedJobAction) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[14]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -990,7 +1370,7 @@ func (x *ManagedJobAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManagedJobAction.ProtoReflect.Descriptor instead.
 func (*ManagedJobAction) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{14}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ManagedJobAction) GetId() string {
@@ -1018,7 +1398,7 @@ type RetryManagedJobRequest struct {
 
 func (x *RetryManagedJobRequest) Reset() {
 	*x = RetryManagedJobRequest{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[15]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1030,7 +1410,7 @@ func (x *RetryManagedJobRequest) String() string {
 func (*RetryManagedJobRequest) ProtoMessage() {}
 
 func (x *RetryManagedJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[15]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1043,7 +1423,7 @@ func (x *RetryManagedJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetryManagedJobRequest.ProtoReflect.Descriptor instead.
 func (*RetryManagedJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{15}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *RetryManagedJobRequest) GetId() string {
@@ -1078,7 +1458,7 @@ type ManagedJobOutputsQuery struct {
 
 func (x *ManagedJobOutputsQuery) Reset() {
 	*x = ManagedJobOutputsQuery{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[16]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1090,7 +1470,7 @@ func (x *ManagedJobOutputsQuery) String() string {
 func (*ManagedJobOutputsQuery) ProtoMessage() {}
 
 func (x *ManagedJobOutputsQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[16]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1103,7 +1483,7 @@ func (x *ManagedJobOutputsQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManagedJobOutputsQuery.ProtoReflect.Descriptor instead.
 func (*ManagedJobOutputsQuery) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{16}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ManagedJobOutputsQuery) GetId() string {
@@ -1138,7 +1518,7 @@ type ManagedOutputAccessRequest struct {
 
 func (x *ManagedOutputAccessRequest) Reset() {
 	*x = ManagedOutputAccessRequest{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[17]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1150,7 +1530,7 @@ func (x *ManagedOutputAccessRequest) String() string {
 func (*ManagedOutputAccessRequest) ProtoMessage() {}
 
 func (x *ManagedOutputAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[17]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1163,7 +1543,7 @@ func (x *ManagedOutputAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManagedOutputAccessRequest.ProtoReflect.Descriptor instead.
 func (*ManagedOutputAccessRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{17}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ManagedOutputAccessRequest) GetId() string {
@@ -1202,7 +1582,7 @@ type AuthorizeModelStepRequest struct {
 
 func (x *AuthorizeModelStepRequest) Reset() {
 	*x = AuthorizeModelStepRequest{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[18]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1214,7 +1594,7 @@ func (x *AuthorizeModelStepRequest) String() string {
 func (*AuthorizeModelStepRequest) ProtoMessage() {}
 
 func (x *AuthorizeModelStepRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[18]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1227,7 +1607,7 @@ func (x *AuthorizeModelStepRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthorizeModelStepRequest.ProtoReflect.Descriptor instead.
 func (*AuthorizeModelStepRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{18}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AuthorizeModelStepRequest) GetId() string {
@@ -1280,7 +1660,7 @@ type AuthorizeModelStepResponse struct {
 
 func (x *AuthorizeModelStepResponse) Reset() {
 	*x = AuthorizeModelStepResponse{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[19]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1292,7 +1672,7 @@ func (x *AuthorizeModelStepResponse) String() string {
 func (*AuthorizeModelStepResponse) ProtoMessage() {}
 
 func (x *AuthorizeModelStepResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[19]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1305,7 +1685,7 @@ func (x *AuthorizeModelStepResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthorizeModelStepResponse.ProtoReflect.Descriptor instead.
 func (*AuthorizeModelStepResponse) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{19}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{23}
 }
 
 // 由 ResolveAnalysisReferencesReply 派生，供 ResolveReferences 使用。
@@ -1321,7 +1701,7 @@ type ResolveReferencesResponse struct {
 
 func (x *ResolveReferencesResponse) Reset() {
 	*x = ResolveReferencesResponse{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[20]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1333,7 +1713,7 @@ func (x *ResolveReferencesResponse) String() string {
 func (*ResolveReferencesResponse) ProtoMessage() {}
 
 func (x *ResolveReferencesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[20]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1346,7 +1726,7 @@ func (x *ResolveReferencesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveReferencesResponse.ProtoReflect.Descriptor instead.
 func (*ResolveReferencesResponse) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{20}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ResolveReferencesResponse) GetAnalysisPipeline() *v1.ResolvedVersionedRef {
@@ -1388,7 +1768,7 @@ type ResolveReferencesRequest struct {
 
 func (x *ResolveReferencesRequest) Reset() {
 	*x = ResolveReferencesRequest{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[21]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1400,7 +1780,7 @@ func (x *ResolveReferencesRequest) String() string {
 func (*ResolveReferencesRequest) ProtoMessage() {}
 
 func (x *ResolveReferencesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[21]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1413,7 +1793,7 @@ func (x *ResolveReferencesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveReferencesRequest.ProtoReflect.Descriptor instead.
 func (*ResolveReferencesRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{21}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ResolveReferencesRequest) GetAnalysisPipeline() *v1.VersionedRef {
@@ -1447,7 +1827,7 @@ type SubmitJobRequest struct {
 
 func (x *SubmitJobRequest) Reset() {
 	*x = SubmitJobRequest{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[22]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1459,7 +1839,7 @@ func (x *SubmitJobRequest) String() string {
 func (*SubmitJobRequest) ProtoMessage() {}
 
 func (x *SubmitJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[22]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1472,7 +1852,7 @@ func (x *SubmitJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitJobRequest.ProtoReflect.Descriptor instead.
 func (*SubmitJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{22}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *SubmitJobRequest) GetIdempotencyKey() string {
@@ -1541,7 +1921,7 @@ type GetJobRequest struct {
 
 func (x *GetJobRequest) Reset() {
 	*x = GetJobRequest{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[23]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1553,7 +1933,7 @@ func (x *GetJobRequest) String() string {
 func (*GetJobRequest) ProtoMessage() {}
 
 func (x *GetJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[23]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1566,7 +1946,7 @@ func (x *GetJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetJobRequest.ProtoReflect.Descriptor instead.
 func (*GetJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{23}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetJobRequest) GetId() string {
@@ -1586,7 +1966,7 @@ type BatchGetJobsRequest struct {
 
 func (x *BatchGetJobsRequest) Reset() {
 	*x = BatchGetJobsRequest{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[24]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1598,7 +1978,7 @@ func (x *BatchGetJobsRequest) String() string {
 func (*BatchGetJobsRequest) ProtoMessage() {}
 
 func (x *BatchGetJobsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[24]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1611,7 +1991,7 @@ func (x *BatchGetJobsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetJobsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetJobsRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{24}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *BatchGetJobsRequest) GetIds() []string {
@@ -1632,7 +2012,7 @@ type ListOutputsRequest struct {
 
 func (x *ListOutputsRequest) Reset() {
 	*x = ListOutputsRequest{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[25]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1644,7 +2024,7 @@ func (x *ListOutputsRequest) String() string {
 func (*ListOutputsRequest) ProtoMessage() {}
 
 func (x *ListOutputsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[25]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1657,7 +2037,7 @@ func (x *ListOutputsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOutputsRequest.ProtoReflect.Descriptor instead.
 func (*ListOutputsRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{25}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListOutputsRequest) GetJobId() string {
@@ -1690,7 +2070,7 @@ type GetOutputAccessResponse struct {
 
 func (x *GetOutputAccessResponse) Reset() {
 	*x = GetOutputAccessResponse{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[26]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1702,7 +2082,7 @@ func (x *GetOutputAccessResponse) String() string {
 func (*GetOutputAccessResponse) ProtoMessage() {}
 
 func (x *GetOutputAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[26]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1715,7 +2095,7 @@ func (x *GetOutputAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOutputAccessResponse.ProtoReflect.Descriptor instead.
 func (*GetOutputAccessResponse) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{26}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *GetOutputAccessResponse) GetOutputId() string {
@@ -1778,7 +2158,7 @@ type GetOutputAccessRequest struct {
 
 func (x *GetOutputAccessRequest) Reset() {
 	*x = GetOutputAccessRequest{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[27]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1790,7 +2170,7 @@ func (x *GetOutputAccessRequest) String() string {
 func (*GetOutputAccessRequest) ProtoMessage() {}
 
 func (x *GetOutputAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[27]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1803,7 +2183,7 @@ func (x *GetOutputAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOutputAccessRequest.ProtoReflect.Descriptor instead.
 func (*GetOutputAccessRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{27}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *GetOutputAccessRequest) GetOutputId() string {
@@ -1830,7 +2210,7 @@ type CancelJobRequest struct {
 
 func (x *CancelJobRequest) Reset() {
 	*x = CancelJobRequest{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[28]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1842,7 +2222,7 @@ func (x *CancelJobRequest) String() string {
 func (*CancelJobRequest) ProtoMessage() {}
 
 func (x *CancelJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[28]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1855,7 +2235,7 @@ func (x *CancelJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelJobRequest.ProtoReflect.Descriptor instead.
 func (*CancelJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{28}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *CancelJobRequest) GetId() string {
@@ -1876,7 +2256,7 @@ type RetryJobRequest struct {
 
 func (x *RetryJobRequest) Reset() {
 	*x = RetryJobRequest{}
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[29]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1888,7 +2268,7 @@ func (x *RetryJobRequest) String() string {
 func (*RetryJobRequest) ProtoMessage() {}
 
 func (x *RetryJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_job_proto_msgTypes[29]
+	mi := &file_base_analysis_v1_message_job_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1901,7 +2281,7 @@ func (x *RetryJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetryJobRequest.ProtoReflect.Descriptor instead.
 func (*RetryJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{29}
+	return file_base_analysis_v1_message_job_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *RetryJobRequest) GetId() string {
@@ -2001,7 +2381,56 @@ const file_base_analysis_v1_message_job_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12+\n" +
 	"\ttenant_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?H\x00R\btenantId\x88\x01\x01B\f\n" +
 	"\n" +
-	"_tenant_id\"U\n" +
+	"_tenant_id\"\x92\x03\n" +
+	"\x0fJobSummaryQuery\x12&\n" +
+	"\ttenant_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\x12\x1e\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fH\x00R\x02id\x88\x01\x01\x12&\n" +
+	"\x06status\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fH\x01R\x06status\x88\x01\x01\x125\n" +
+	"\x0fretry_of_job_id\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fH\x02R\fretryOfJobId\x88\x01\x01\x127\n" +
+	"\x10retry_request_id\x18\x05 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x03R\x0eretryRequestId\x88\x01\x01\x12 \n" +
+	"\x04page\x18\x06 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x04R\x04page\x88\x01\x01\x12+\n" +
+	"\tpage_size\x18\a \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01H\x05R\bpageSize\x88\x01\x01B\x05\n" +
+	"\x03_idB\t\n" +
+	"\a_statusB\x12\n" +
+	"\x10_retry_of_job_idB\x13\n" +
+	"\x11_retry_request_idB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_size\"\x84\x01\n" +
+	"\x16RetryJobSummaryRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12&\n" +
+	"\ttenant_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\x12'\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\trequestId\"\x87\x04\n" +
+	"\n" +
+	"JobSummary\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12#\n" +
+	"\rpipeline_code\x18\x03 \x01(\tR\fpipelineCode\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\x12\x14\n" +
+	"\x05stage\x18\x05 \x01(\tR\x05stage\x12\x1a\n" +
+	"\bprogress\x18\x06 \x01(\x05R\bprogress\x12\x18\n" +
+	"\aattempt\x18\a \x01(\x05R\aattempt\x12%\n" +
+	"\x0fretry_of_job_id\x18\b \x01(\tR\fretryOfJobId\x12\x1d\n" +
+	"\n" +
+	"error_code\x18\t \x01(\tR\terrorCode\x12)\n" +
+	"\x10cancel_requested\x18\n" +
+	" \x01(\bR\x0fcancelRequested\x12\x1d\n" +
+	"\n" +
+	"model_task\x18\v \x01(\bR\tmodelTask\x129\n" +
+	"\n" +
+	"started_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x12;\n" +
+	"\vfinished_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"finishedAt\x12;\n" +
+	"\vupdate_time\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"\xaa\x01\n" +
+	"\x0eJobSummaryPage\x120\n" +
+	"\x04data\x18\x01 \x03(\v2\x1c.base.analysis.v1.JobSummaryR\x04data\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"U\n" +
 	"\x10ManagedJobAction\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12&\n" +
 	"\ttenant_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\"\x90\x01\n" +
@@ -2092,7 +2521,7 @@ func file_base_analysis_v1_message_job_proto_rawDescGZIP() []byte {
 	return file_base_analysis_v1_message_job_proto_rawDescData
 }
 
-var file_base_analysis_v1_message_job_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
+var file_base_analysis_v1_message_job_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
 var file_base_analysis_v1_message_job_proto_goTypes = []any{
 	(*SubmitAnalysisRequest)(nil),            // 0: base.analysis.v1.SubmitAnalysisRequest
 	(*ModelAuthorization)(nil),               // 1: base.analysis.v1.ModelAuthorization
@@ -2108,58 +2537,66 @@ var file_base_analysis_v1_message_job_proto_goTypes = []any{
 	(*ResolveAnalysisReferencesRequest)(nil), // 11: base.analysis.v1.ResolveAnalysisReferencesRequest
 	(*ResolveAnalysisReferencesReply)(nil),   // 12: base.analysis.v1.ResolveAnalysisReferencesReply
 	(*ManagedJobQuery)(nil),                  // 13: base.analysis.v1.ManagedJobQuery
-	(*ManagedJobAction)(nil),                 // 14: base.analysis.v1.ManagedJobAction
-	(*RetryManagedJobRequest)(nil),           // 15: base.analysis.v1.RetryManagedJobRequest
-	(*ManagedJobOutputsQuery)(nil),           // 16: base.analysis.v1.ManagedJobOutputsQuery
-	(*ManagedOutputAccessRequest)(nil),       // 17: base.analysis.v1.ManagedOutputAccessRequest
-	(*AuthorizeModelStepRequest)(nil),        // 18: base.analysis.v1.AuthorizeModelStepRequest
-	(*AuthorizeModelStepResponse)(nil),       // 19: base.analysis.v1.AuthorizeModelStepResponse
-	(*ResolveReferencesResponse)(nil),        // 20: base.analysis.v1.ResolveReferencesResponse
-	(*ResolveReferencesRequest)(nil),         // 21: base.analysis.v1.ResolveReferencesRequest
-	(*SubmitJobRequest)(nil),                 // 22: base.analysis.v1.SubmitJobRequest
-	(*GetJobRequest)(nil),                    // 23: base.analysis.v1.GetJobRequest
-	(*BatchGetJobsRequest)(nil),              // 24: base.analysis.v1.BatchGetJobsRequest
-	(*ListOutputsRequest)(nil),               // 25: base.analysis.v1.ListOutputsRequest
-	(*GetOutputAccessResponse)(nil),          // 26: base.analysis.v1.GetOutputAccessResponse
-	(*GetOutputAccessRequest)(nil),           // 27: base.analysis.v1.GetOutputAccessRequest
-	(*CancelJobRequest)(nil),                 // 28: base.analysis.v1.CancelJobRequest
-	(*RetryJobRequest)(nil),                  // 29: base.analysis.v1.RetryJobRequest
-	(*structpb.Struct)(nil),                  // 30: google.protobuf.Struct
-	(*v1.VersionedRef)(nil),                  // 31: apicommon.v1.VersionedRef
-	(*timestamppb.Timestamp)(nil),            // 32: google.protobuf.Timestamp
-	(*v1.ResolvedVersionedRef)(nil),          // 33: apicommon.v1.ResolvedVersionedRef
+	(*JobSummaryQuery)(nil),                  // 14: base.analysis.v1.JobSummaryQuery
+	(*RetryJobSummaryRequest)(nil),           // 15: base.analysis.v1.RetryJobSummaryRequest
+	(*JobSummary)(nil),                       // 16: base.analysis.v1.JobSummary
+	(*JobSummaryPage)(nil),                   // 17: base.analysis.v1.JobSummaryPage
+	(*ManagedJobAction)(nil),                 // 18: base.analysis.v1.ManagedJobAction
+	(*RetryManagedJobRequest)(nil),           // 19: base.analysis.v1.RetryManagedJobRequest
+	(*ManagedJobOutputsQuery)(nil),           // 20: base.analysis.v1.ManagedJobOutputsQuery
+	(*ManagedOutputAccessRequest)(nil),       // 21: base.analysis.v1.ManagedOutputAccessRequest
+	(*AuthorizeModelStepRequest)(nil),        // 22: base.analysis.v1.AuthorizeModelStepRequest
+	(*AuthorizeModelStepResponse)(nil),       // 23: base.analysis.v1.AuthorizeModelStepResponse
+	(*ResolveReferencesResponse)(nil),        // 24: base.analysis.v1.ResolveReferencesResponse
+	(*ResolveReferencesRequest)(nil),         // 25: base.analysis.v1.ResolveReferencesRequest
+	(*SubmitJobRequest)(nil),                 // 26: base.analysis.v1.SubmitJobRequest
+	(*GetJobRequest)(nil),                    // 27: base.analysis.v1.GetJobRequest
+	(*BatchGetJobsRequest)(nil),              // 28: base.analysis.v1.BatchGetJobsRequest
+	(*ListOutputsRequest)(nil),               // 29: base.analysis.v1.ListOutputsRequest
+	(*GetOutputAccessResponse)(nil),          // 30: base.analysis.v1.GetOutputAccessResponse
+	(*GetOutputAccessRequest)(nil),           // 31: base.analysis.v1.GetOutputAccessRequest
+	(*CancelJobRequest)(nil),                 // 32: base.analysis.v1.CancelJobRequest
+	(*RetryJobRequest)(nil),                  // 33: base.analysis.v1.RetryJobRequest
+	(*structpb.Struct)(nil),                  // 34: google.protobuf.Struct
+	(*v1.VersionedRef)(nil),                  // 35: apicommon.v1.VersionedRef
+	(*timestamppb.Timestamp)(nil),            // 36: google.protobuf.Timestamp
+	(*v1.ResolvedVersionedRef)(nil),          // 37: apicommon.v1.ResolvedVersionedRef
 }
 var file_base_analysis_v1_message_job_proto_depIdxs = []int32{
-	30, // 0: base.analysis.v1.SubmitAnalysisRequest.input:type_name -> google.protobuf.Struct
-	31, // 1: base.analysis.v1.SubmitAnalysisRequest.analysis_pipeline:type_name -> apicommon.v1.VersionedRef
-	31, // 2: base.analysis.v1.SubmitAnalysisRequest.analysis_schema:type_name -> apicommon.v1.VersionedRef
+	34, // 0: base.analysis.v1.SubmitAnalysisRequest.input:type_name -> google.protobuf.Struct
+	35, // 1: base.analysis.v1.SubmitAnalysisRequest.analysis_pipeline:type_name -> apicommon.v1.VersionedRef
+	35, // 2: base.analysis.v1.SubmitAnalysisRequest.analysis_schema:type_name -> apicommon.v1.VersionedRef
 	1,  // 3: base.analysis.v1.SubmitAnalysisRequest.model_authorization:type_name -> base.analysis.v1.ModelAuthorization
 	0,  // 4: base.analysis.v1.SubmitManagedAnalysisRequest.job:type_name -> base.analysis.v1.SubmitAnalysisRequest
-	32, // 5: base.analysis.v1.AnalysisOutputAccessReply.expires_at:type_name -> google.protobuf.Timestamp
-	32, // 6: base.analysis.v1.AnalysisDashboardSummaryRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	32, // 7: base.analysis.v1.AnalysisDashboardSummaryRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	31, // 8: base.analysis.v1.ResolveAnalysisReferencesRequest.analysis_pipeline:type_name -> apicommon.v1.VersionedRef
-	31, // 9: base.analysis.v1.ResolveAnalysisReferencesRequest.analysis_schema:type_name -> apicommon.v1.VersionedRef
-	33, // 10: base.analysis.v1.ResolveAnalysisReferencesReply.analysis_pipeline:type_name -> apicommon.v1.ResolvedVersionedRef
-	33, // 11: base.analysis.v1.ResolveAnalysisReferencesReply.analysis_schema:type_name -> apicommon.v1.ResolvedVersionedRef
-	33, // 12: base.analysis.v1.ResolveAnalysisReferencesReply.workflow_definition:type_name -> apicommon.v1.ResolvedVersionedRef
-	32, // 13: base.analysis.v1.AuthorizeModelStepRequest.issued_at:type_name -> google.protobuf.Timestamp
-	32, // 14: base.analysis.v1.AuthorizeModelStepRequest.expires_at:type_name -> google.protobuf.Timestamp
-	33, // 15: base.analysis.v1.ResolveReferencesResponse.analysis_pipeline:type_name -> apicommon.v1.ResolvedVersionedRef
-	33, // 16: base.analysis.v1.ResolveReferencesResponse.analysis_schema:type_name -> apicommon.v1.ResolvedVersionedRef
-	33, // 17: base.analysis.v1.ResolveReferencesResponse.workflow_definition:type_name -> apicommon.v1.ResolvedVersionedRef
-	31, // 18: base.analysis.v1.ResolveReferencesRequest.analysis_pipeline:type_name -> apicommon.v1.VersionedRef
-	31, // 19: base.analysis.v1.ResolveReferencesRequest.analysis_schema:type_name -> apicommon.v1.VersionedRef
-	30, // 20: base.analysis.v1.SubmitJobRequest.input:type_name -> google.protobuf.Struct
-	31, // 21: base.analysis.v1.SubmitJobRequest.analysis_pipeline:type_name -> apicommon.v1.VersionedRef
-	31, // 22: base.analysis.v1.SubmitJobRequest.analysis_schema:type_name -> apicommon.v1.VersionedRef
-	1,  // 23: base.analysis.v1.SubmitJobRequest.model_authorization:type_name -> base.analysis.v1.ModelAuthorization
-	32, // 24: base.analysis.v1.GetOutputAccessResponse.expires_at:type_name -> google.protobuf.Timestamp
-	25, // [25:25] is the sub-list for method output_type
-	25, // [25:25] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	36, // 5: base.analysis.v1.AnalysisOutputAccessReply.expires_at:type_name -> google.protobuf.Timestamp
+	36, // 6: base.analysis.v1.AnalysisDashboardSummaryRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	36, // 7: base.analysis.v1.AnalysisDashboardSummaryRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	35, // 8: base.analysis.v1.ResolveAnalysisReferencesRequest.analysis_pipeline:type_name -> apicommon.v1.VersionedRef
+	35, // 9: base.analysis.v1.ResolveAnalysisReferencesRequest.analysis_schema:type_name -> apicommon.v1.VersionedRef
+	37, // 10: base.analysis.v1.ResolveAnalysisReferencesReply.analysis_pipeline:type_name -> apicommon.v1.ResolvedVersionedRef
+	37, // 11: base.analysis.v1.ResolveAnalysisReferencesReply.analysis_schema:type_name -> apicommon.v1.ResolvedVersionedRef
+	37, // 12: base.analysis.v1.ResolveAnalysisReferencesReply.workflow_definition:type_name -> apicommon.v1.ResolvedVersionedRef
+	36, // 13: base.analysis.v1.JobSummary.started_at:type_name -> google.protobuf.Timestamp
+	36, // 14: base.analysis.v1.JobSummary.finished_at:type_name -> google.protobuf.Timestamp
+	36, // 15: base.analysis.v1.JobSummary.update_time:type_name -> google.protobuf.Timestamp
+	16, // 16: base.analysis.v1.JobSummaryPage.data:type_name -> base.analysis.v1.JobSummary
+	36, // 17: base.analysis.v1.AuthorizeModelStepRequest.issued_at:type_name -> google.protobuf.Timestamp
+	36, // 18: base.analysis.v1.AuthorizeModelStepRequest.expires_at:type_name -> google.protobuf.Timestamp
+	37, // 19: base.analysis.v1.ResolveReferencesResponse.analysis_pipeline:type_name -> apicommon.v1.ResolvedVersionedRef
+	37, // 20: base.analysis.v1.ResolveReferencesResponse.analysis_schema:type_name -> apicommon.v1.ResolvedVersionedRef
+	37, // 21: base.analysis.v1.ResolveReferencesResponse.workflow_definition:type_name -> apicommon.v1.ResolvedVersionedRef
+	35, // 22: base.analysis.v1.ResolveReferencesRequest.analysis_pipeline:type_name -> apicommon.v1.VersionedRef
+	35, // 23: base.analysis.v1.ResolveReferencesRequest.analysis_schema:type_name -> apicommon.v1.VersionedRef
+	34, // 24: base.analysis.v1.SubmitJobRequest.input:type_name -> google.protobuf.Struct
+	35, // 25: base.analysis.v1.SubmitJobRequest.analysis_pipeline:type_name -> apicommon.v1.VersionedRef
+	35, // 26: base.analysis.v1.SubmitJobRequest.analysis_schema:type_name -> apicommon.v1.VersionedRef
+	1,  // 27: base.analysis.v1.SubmitJobRequest.model_authorization:type_name -> base.analysis.v1.ModelAuthorization
+	36, // 28: base.analysis.v1.GetOutputAccessResponse.expires_at:type_name -> google.protobuf.Timestamp
+	29, // [29:29] is the sub-list for method output_type
+	29, // [29:29] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_base_analysis_v1_message_job_proto_init() }
@@ -2170,14 +2607,15 @@ func file_base_analysis_v1_message_job_proto_init() {
 	file_base_analysis_v1_message_job_proto_msgTypes[1].OneofWrappers = []any{}
 	file_base_analysis_v1_message_job_proto_msgTypes[9].OneofWrappers = []any{}
 	file_base_analysis_v1_message_job_proto_msgTypes[13].OneofWrappers = []any{}
-	file_base_analysis_v1_message_job_proto_msgTypes[16].OneofWrappers = []any{}
+	file_base_analysis_v1_message_job_proto_msgTypes[14].OneofWrappers = []any{}
+	file_base_analysis_v1_message_job_proto_msgTypes[20].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_analysis_v1_message_job_proto_rawDesc), len(file_base_analysis_v1_message_job_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   30,
+			NumMessages:   34,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -4567,11 +4567,1548 @@ func (x *WorkflowPlatformServiceGetTaskQueueResponse) GetWorkflowTypes() []strin
 	return nil
 }
 
+type WorkflowPlatformServiceGetInstanceSummaryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryRequest) Reset() {
+	*x = WorkflowPlatformServiceGetInstanceSummaryRequest{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceGetInstanceSummaryRequest) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceGetInstanceSummaryRequest.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceGetInstanceSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type WorkflowPlatformServiceGetInstanceSummaryResponse struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Status              string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	DefinitionTitle     *string                `protobuf:"bytes,3,opt,name=definition_title,json=definitionTitle,proto3,oneof" json:"definition_title,omitempty"`
+	DefinitionVersionId *string                `protobuf:"bytes,4,opt,name=definition_version_id,json=definitionVersionId,proto3,oneof" json:"definition_version_id,omitempty"`
+	DefinitionRevision  *int64                 `protobuf:"varint,5,opt,name=definition_revision,json=definitionRevision,proto3,oneof" json:"definition_revision,omitempty"`
+	BusinessTenantId    *string                `protobuf:"bytes,6,opt,name=business_tenant_id,json=businessTenantId,proto3,oneof" json:"business_tenant_id,omitempty"`
+	TemporalWorkflowId  *string                `protobuf:"bytes,7,opt,name=temporal_workflow_id,json=temporalWorkflowId,proto3,oneof" json:"temporal_workflow_id,omitempty"`
+	TemporalRunId       *string                `protobuf:"bytes,8,opt,name=temporal_run_id,json=temporalRunId,proto3,oneof" json:"temporal_run_id,omitempty"`
+	StartTime           *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	CompleteTime        *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=complete_time,json=completeTime,proto3" json:"complete_time,omitempty"`
+	UpdateTime          *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) Reset() {
+	*x = WorkflowPlatformServiceGetInstanceSummaryResponse{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceGetInstanceSummaryResponse) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceGetInstanceSummaryResponse.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceGetInstanceSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) GetDefinitionTitle() string {
+	if x != nil && x.DefinitionTitle != nil {
+		return *x.DefinitionTitle
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) GetDefinitionVersionId() string {
+	if x != nil && x.DefinitionVersionId != nil {
+		return *x.DefinitionVersionId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) GetDefinitionRevision() int64 {
+	if x != nil && x.DefinitionRevision != nil {
+		return *x.DefinitionRevision
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) GetBusinessTenantId() string {
+	if x != nil && x.BusinessTenantId != nil {
+		return *x.BusinessTenantId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) GetTemporalWorkflowId() string {
+	if x != nil && x.TemporalWorkflowId != nil {
+		return *x.TemporalWorkflowId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) GetTemporalRunId() string {
+	if x != nil && x.TemporalRunId != nil {
+		return *x.TemporalRunId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartTime
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) GetCompleteTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CompleteTime
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceGetInstanceSummaryResponse) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type WorkflowPlatformServiceCancelInstanceWithSummaryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Reason        string                 `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryRequest) Reset() {
+	*x = WorkflowPlatformServiceCancelInstanceWithSummaryRequest{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceCancelInstanceWithSummaryRequest) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceCancelInstanceWithSummaryRequest.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceCancelInstanceWithSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type WorkflowPlatformServiceCancelInstanceWithSummaryResponse struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Status              string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	DefinitionTitle     *string                `protobuf:"bytes,3,opt,name=definition_title,json=definitionTitle,proto3,oneof" json:"definition_title,omitempty"`
+	DefinitionVersionId *string                `protobuf:"bytes,4,opt,name=definition_version_id,json=definitionVersionId,proto3,oneof" json:"definition_version_id,omitempty"`
+	DefinitionRevision  *int64                 `protobuf:"varint,5,opt,name=definition_revision,json=definitionRevision,proto3,oneof" json:"definition_revision,omitempty"`
+	BusinessTenantId    *string                `protobuf:"bytes,6,opt,name=business_tenant_id,json=businessTenantId,proto3,oneof" json:"business_tenant_id,omitempty"`
+	TemporalWorkflowId  *string                `protobuf:"bytes,7,opt,name=temporal_workflow_id,json=temporalWorkflowId,proto3,oneof" json:"temporal_workflow_id,omitempty"`
+	TemporalRunId       *string                `protobuf:"bytes,8,opt,name=temporal_run_id,json=temporalRunId,proto3,oneof" json:"temporal_run_id,omitempty"`
+	StartTime           *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	CompleteTime        *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=complete_time,json=completeTime,proto3" json:"complete_time,omitempty"`
+	UpdateTime          *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) Reset() {
+	*x = WorkflowPlatformServiceCancelInstanceWithSummaryResponse{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceCancelInstanceWithSummaryResponse) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceCancelInstanceWithSummaryResponse.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceCancelInstanceWithSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) GetDefinitionTitle() string {
+	if x != nil && x.DefinitionTitle != nil {
+		return *x.DefinitionTitle
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) GetDefinitionVersionId() string {
+	if x != nil && x.DefinitionVersionId != nil {
+		return *x.DefinitionVersionId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) GetDefinitionRevision() int64 {
+	if x != nil && x.DefinitionRevision != nil {
+		return *x.DefinitionRevision
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) GetBusinessTenantId() string {
+	if x != nil && x.BusinessTenantId != nil {
+		return *x.BusinessTenantId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) GetTemporalWorkflowId() string {
+	if x != nil && x.TemporalWorkflowId != nil {
+		return *x.TemporalWorkflowId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) GetTemporalRunId() string {
+	if x != nil && x.TemporalRunId != nil {
+		return *x.TemporalRunId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartTime
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) GetCompleteTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CompleteTime
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceCancelInstanceWithSummaryResponse) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type WorkflowPlatformServiceTerminateInstanceWithSummaryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Reason        string                 `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest) Reset() {
+	*x = WorkflowPlatformServiceTerminateInstanceWithSummaryRequest{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceTerminateInstanceWithSummaryRequest) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceTerminateInstanceWithSummaryRequest.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceTerminateInstanceWithSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type WorkflowPlatformServiceTerminateInstanceWithSummaryResponse struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Status              string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	DefinitionTitle     *string                `protobuf:"bytes,3,opt,name=definition_title,json=definitionTitle,proto3,oneof" json:"definition_title,omitempty"`
+	DefinitionVersionId *string                `protobuf:"bytes,4,opt,name=definition_version_id,json=definitionVersionId,proto3,oneof" json:"definition_version_id,omitempty"`
+	DefinitionRevision  *int64                 `protobuf:"varint,5,opt,name=definition_revision,json=definitionRevision,proto3,oneof" json:"definition_revision,omitempty"`
+	BusinessTenantId    *string                `protobuf:"bytes,6,opt,name=business_tenant_id,json=businessTenantId,proto3,oneof" json:"business_tenant_id,omitempty"`
+	TemporalWorkflowId  *string                `protobuf:"bytes,7,opt,name=temporal_workflow_id,json=temporalWorkflowId,proto3,oneof" json:"temporal_workflow_id,omitempty"`
+	TemporalRunId       *string                `protobuf:"bytes,8,opt,name=temporal_run_id,json=temporalRunId,proto3,oneof" json:"temporal_run_id,omitempty"`
+	StartTime           *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	CompleteTime        *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=complete_time,json=completeTime,proto3" json:"complete_time,omitempty"`
+	UpdateTime          *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) Reset() {
+	*x = WorkflowPlatformServiceTerminateInstanceWithSummaryResponse{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceTerminateInstanceWithSummaryResponse.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) GetDefinitionTitle() string {
+	if x != nil && x.DefinitionTitle != nil {
+		return *x.DefinitionTitle
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) GetDefinitionVersionId() string {
+	if x != nil && x.DefinitionVersionId != nil {
+		return *x.DefinitionVersionId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) GetDefinitionRevision() int64 {
+	if x != nil && x.DefinitionRevision != nil {
+		return *x.DefinitionRevision
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) GetBusinessTenantId() string {
+	if x != nil && x.BusinessTenantId != nil {
+		return *x.BusinessTenantId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) GetTemporalWorkflowId() string {
+	if x != nil && x.TemporalWorkflowId != nil {
+		return *x.TemporalWorkflowId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) GetTemporalRunId() string {
+	if x != nil && x.TemporalRunId != nil {
+		return *x.TemporalRunId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartTime
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) GetCompleteTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CompleteTime
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceTerminateInstanceWithSummaryResponse) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type WorkflowPlatformServiceRefreshInstanceWithSummaryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Reason        string                 `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest) Reset() {
+	*x = WorkflowPlatformServiceRefreshInstanceWithSummaryRequest{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceRefreshInstanceWithSummaryRequest) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceRefreshInstanceWithSummaryRequest.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceRefreshInstanceWithSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type WorkflowPlatformServiceRefreshInstanceWithSummaryResponse struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Status              string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	DefinitionTitle     *string                `protobuf:"bytes,3,opt,name=definition_title,json=definitionTitle,proto3,oneof" json:"definition_title,omitempty"`
+	DefinitionVersionId *string                `protobuf:"bytes,4,opt,name=definition_version_id,json=definitionVersionId,proto3,oneof" json:"definition_version_id,omitempty"`
+	DefinitionRevision  *int64                 `protobuf:"varint,5,opt,name=definition_revision,json=definitionRevision,proto3,oneof" json:"definition_revision,omitempty"`
+	BusinessTenantId    *string                `protobuf:"bytes,6,opt,name=business_tenant_id,json=businessTenantId,proto3,oneof" json:"business_tenant_id,omitempty"`
+	TemporalWorkflowId  *string                `protobuf:"bytes,7,opt,name=temporal_workflow_id,json=temporalWorkflowId,proto3,oneof" json:"temporal_workflow_id,omitempty"`
+	TemporalRunId       *string                `protobuf:"bytes,8,opt,name=temporal_run_id,json=temporalRunId,proto3,oneof" json:"temporal_run_id,omitempty"`
+	StartTime           *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	CompleteTime        *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=complete_time,json=completeTime,proto3" json:"complete_time,omitempty"`
+	UpdateTime          *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) Reset() {
+	*x = WorkflowPlatformServiceRefreshInstanceWithSummaryResponse{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceRefreshInstanceWithSummaryResponse.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) GetDefinitionTitle() string {
+	if x != nil && x.DefinitionTitle != nil {
+		return *x.DefinitionTitle
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) GetDefinitionVersionId() string {
+	if x != nil && x.DefinitionVersionId != nil {
+		return *x.DefinitionVersionId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) GetDefinitionRevision() int64 {
+	if x != nil && x.DefinitionRevision != nil {
+		return *x.DefinitionRevision
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) GetBusinessTenantId() string {
+	if x != nil && x.BusinessTenantId != nil {
+		return *x.BusinessTenantId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) GetTemporalWorkflowId() string {
+	if x != nil && x.TemporalWorkflowId != nil {
+		return *x.TemporalWorkflowId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) GetTemporalRunId() string {
+	if x != nil && x.TemporalRunId != nil {
+		return *x.TemporalRunId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartTime
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) GetCompleteTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CompleteTime
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceRefreshInstanceWithSummaryResponse) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type WorkflowPlatformServiceGetScheduleSummaryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryRequest) Reset() {
+	*x = WorkflowPlatformServiceGetScheduleSummaryRequest{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceGetScheduleSummaryRequest) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceGetScheduleSummaryRequest.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceGetScheduleSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type WorkflowPlatformServiceGetScheduleSummaryResponse struct {
+	state                 protoimpl.MessageState   `protogen:"open.v1"`
+	Id                    string                   `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TemporalId            string                   `protobuf:"bytes,2,opt,name=temporal_id,json=temporalId,proto3" json:"temporal_id,omitempty"`
+	Title                 string                   `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	BusinessTenantId      string                   `protobuf:"bytes,4,opt,name=business_tenant_id,json=businessTenantId,proto3" json:"business_tenant_id,omitempty"`
+	PlatformManaged       bool                     `protobuf:"varint,5,opt,name=platform_managed,json=platformManaged,proto3" json:"platform_managed,omitempty"`
+	DefinitionVersionId   string                   `protobuf:"bytes,6,opt,name=definition_version_id,json=definitionVersionId,proto3" json:"definition_version_id,omitempty"`
+	DefinitionContentHash string                   `protobuf:"bytes,7,opt,name=definition_content_hash,json=definitionContentHash,proto3" json:"definition_content_hash,omitempty"`
+	DefinitionRevision    int64                    `protobuf:"varint,8,opt,name=definition_revision,json=definitionRevision,proto3" json:"definition_revision,omitempty"`
+	Paused                bool                     `protobuf:"varint,9,opt,name=paused,proto3" json:"paused,omitempty"`
+	NumActions            int64                    `protobuf:"varint,10,opt,name=num_actions,json=numActions,proto3" json:"num_actions,omitempty"`
+	LastUpdateAt          *timestamppb.Timestamp   `protobuf:"bytes,11,opt,name=last_update_at,json=lastUpdateAt,proto3" json:"last_update_at,omitempty"`
+	NextActionTimes       []*timestamppb.Timestamp `protobuf:"bytes,12,rep,name=next_action_times,json=nextActionTimes,proto3" json:"next_action_times,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) Reset() {
+	*x = WorkflowPlatformServiceGetScheduleSummaryResponse{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceGetScheduleSummaryResponse) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceGetScheduleSummaryResponse.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceGetScheduleSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetTemporalId() string {
+	if x != nil {
+		return x.TemporalId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetBusinessTenantId() string {
+	if x != nil {
+		return x.BusinessTenantId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetPlatformManaged() bool {
+	if x != nil {
+		return x.PlatformManaged
+	}
+	return false
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetDefinitionVersionId() string {
+	if x != nil {
+		return x.DefinitionVersionId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetDefinitionContentHash() string {
+	if x != nil {
+		return x.DefinitionContentHash
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetDefinitionRevision() int64 {
+	if x != nil {
+		return x.DefinitionRevision
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetPaused() bool {
+	if x != nil {
+		return x.Paused
+	}
+	return false
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetNumActions() int64 {
+	if x != nil {
+		return x.NumActions
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetLastUpdateAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastUpdateAt
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceGetScheduleSummaryResponse) GetNextActionTimes() []*timestamppb.Timestamp {
+	if x != nil {
+		return x.NextActionTimes
+	}
+	return nil
+}
+
+type WorkflowPlatformServiceListScheduleSummariesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Query         string                 `protobuf:"bytes,2,opt,name=query,proto3" json:"query,omitempty"`
+	NextPageToken []byte                 `protobuf:"bytes,3,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceListScheduleSummariesRequest) Reset() {
+	*x = WorkflowPlatformServiceListScheduleSummariesRequest{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceListScheduleSummariesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceListScheduleSummariesRequest) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceListScheduleSummariesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceListScheduleSummariesRequest.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceListScheduleSummariesRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *WorkflowPlatformServiceListScheduleSummariesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServiceListScheduleSummariesRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceListScheduleSummariesRequest) GetNextPageToken() []byte {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return nil
+}
+
+type WorkflowPlatformServiceListScheduleSummariesResponse struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Data          []*WorkflowScheduleSummary `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextPageToken []byte                     `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceListScheduleSummariesResponse) Reset() {
+	*x = WorkflowPlatformServiceListScheduleSummariesResponse{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceListScheduleSummariesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceListScheduleSummariesResponse) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceListScheduleSummariesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceListScheduleSummariesResponse.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceListScheduleSummariesResponse) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *WorkflowPlatformServiceListScheduleSummariesResponse) GetData() []*WorkflowScheduleSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceListScheduleSummariesResponse) GetNextPageToken() []byte {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return nil
+}
+
+type WorkflowPlatformServicePauseScheduleWithSummaryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Note          string                 `protobuf:"bytes,2,opt,name=note,proto3" json:"note,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryRequest) Reset() {
+	*x = WorkflowPlatformServicePauseScheduleWithSummaryRequest{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServicePauseScheduleWithSummaryRequest) ProtoMessage() {}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServicePauseScheduleWithSummaryRequest.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServicePauseScheduleWithSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryRequest) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+type WorkflowPlatformServicePauseScheduleWithSummaryResponse struct {
+	state                 protoimpl.MessageState   `protogen:"open.v1"`
+	Id                    string                   `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TemporalId            string                   `protobuf:"bytes,2,opt,name=temporal_id,json=temporalId,proto3" json:"temporal_id,omitempty"`
+	Title                 string                   `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	BusinessTenantId      string                   `protobuf:"bytes,4,opt,name=business_tenant_id,json=businessTenantId,proto3" json:"business_tenant_id,omitempty"`
+	PlatformManaged       bool                     `protobuf:"varint,5,opt,name=platform_managed,json=platformManaged,proto3" json:"platform_managed,omitempty"`
+	DefinitionVersionId   string                   `protobuf:"bytes,6,opt,name=definition_version_id,json=definitionVersionId,proto3" json:"definition_version_id,omitempty"`
+	DefinitionContentHash string                   `protobuf:"bytes,7,opt,name=definition_content_hash,json=definitionContentHash,proto3" json:"definition_content_hash,omitempty"`
+	DefinitionRevision    int64                    `protobuf:"varint,8,opt,name=definition_revision,json=definitionRevision,proto3" json:"definition_revision,omitempty"`
+	Paused                bool                     `protobuf:"varint,9,opt,name=paused,proto3" json:"paused,omitempty"`
+	NumActions            int64                    `protobuf:"varint,10,opt,name=num_actions,json=numActions,proto3" json:"num_actions,omitempty"`
+	LastUpdateAt          *timestamppb.Timestamp   `protobuf:"bytes,11,opt,name=last_update_at,json=lastUpdateAt,proto3" json:"last_update_at,omitempty"`
+	NextActionTimes       []*timestamppb.Timestamp `protobuf:"bytes,12,rep,name=next_action_times,json=nextActionTimes,proto3" json:"next_action_times,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) Reset() {
+	*x = WorkflowPlatformServicePauseScheduleWithSummaryResponse{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServicePauseScheduleWithSummaryResponse) ProtoMessage() {}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServicePauseScheduleWithSummaryResponse.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServicePauseScheduleWithSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetTemporalId() string {
+	if x != nil {
+		return x.TemporalId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetBusinessTenantId() string {
+	if x != nil {
+		return x.BusinessTenantId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetPlatformManaged() bool {
+	if x != nil {
+		return x.PlatformManaged
+	}
+	return false
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetDefinitionVersionId() string {
+	if x != nil {
+		return x.DefinitionVersionId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetDefinitionContentHash() string {
+	if x != nil {
+		return x.DefinitionContentHash
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetDefinitionRevision() int64 {
+	if x != nil {
+		return x.DefinitionRevision
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetPaused() bool {
+	if x != nil {
+		return x.Paused
+	}
+	return false
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetNumActions() int64 {
+	if x != nil {
+		return x.NumActions
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetLastUpdateAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastUpdateAt
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServicePauseScheduleWithSummaryResponse) GetNextActionTimes() []*timestamppb.Timestamp {
+	if x != nil {
+		return x.NextActionTimes
+	}
+	return nil
+}
+
+type WorkflowPlatformServiceResumeScheduleWithSummaryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Note          string                 `protobuf:"bytes,2,opt,name=note,proto3" json:"note,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryRequest) Reset() {
+	*x = WorkflowPlatformServiceResumeScheduleWithSummaryRequest{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceResumeScheduleWithSummaryRequest) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceResumeScheduleWithSummaryRequest.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceResumeScheduleWithSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryRequest) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+type WorkflowPlatformServiceResumeScheduleWithSummaryResponse struct {
+	state                 protoimpl.MessageState   `protogen:"open.v1"`
+	Id                    string                   `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TemporalId            string                   `protobuf:"bytes,2,opt,name=temporal_id,json=temporalId,proto3" json:"temporal_id,omitempty"`
+	Title                 string                   `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	BusinessTenantId      string                   `protobuf:"bytes,4,opt,name=business_tenant_id,json=businessTenantId,proto3" json:"business_tenant_id,omitempty"`
+	PlatformManaged       bool                     `protobuf:"varint,5,opt,name=platform_managed,json=platformManaged,proto3" json:"platform_managed,omitempty"`
+	DefinitionVersionId   string                   `protobuf:"bytes,6,opt,name=definition_version_id,json=definitionVersionId,proto3" json:"definition_version_id,omitempty"`
+	DefinitionContentHash string                   `protobuf:"bytes,7,opt,name=definition_content_hash,json=definitionContentHash,proto3" json:"definition_content_hash,omitempty"`
+	DefinitionRevision    int64                    `protobuf:"varint,8,opt,name=definition_revision,json=definitionRevision,proto3" json:"definition_revision,omitempty"`
+	Paused                bool                     `protobuf:"varint,9,opt,name=paused,proto3" json:"paused,omitempty"`
+	NumActions            int64                    `protobuf:"varint,10,opt,name=num_actions,json=numActions,proto3" json:"num_actions,omitempty"`
+	LastUpdateAt          *timestamppb.Timestamp   `protobuf:"bytes,11,opt,name=last_update_at,json=lastUpdateAt,proto3" json:"last_update_at,omitempty"`
+	NextActionTimes       []*timestamppb.Timestamp `protobuf:"bytes,12,rep,name=next_action_times,json=nextActionTimes,proto3" json:"next_action_times,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) Reset() {
+	*x = WorkflowPlatformServiceResumeScheduleWithSummaryResponse{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceResumeScheduleWithSummaryResponse) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceResumeScheduleWithSummaryResponse.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceResumeScheduleWithSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetTemporalId() string {
+	if x != nil {
+		return x.TemporalId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetBusinessTenantId() string {
+	if x != nil {
+		return x.BusinessTenantId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetPlatformManaged() bool {
+	if x != nil {
+		return x.PlatformManaged
+	}
+	return false
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetDefinitionVersionId() string {
+	if x != nil {
+		return x.DefinitionVersionId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetDefinitionContentHash() string {
+	if x != nil {
+		return x.DefinitionContentHash
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetDefinitionRevision() int64 {
+	if x != nil {
+		return x.DefinitionRevision
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetPaused() bool {
+	if x != nil {
+		return x.Paused
+	}
+	return false
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetNumActions() int64 {
+	if x != nil {
+		return x.NumActions
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetLastUpdateAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastUpdateAt
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceResumeScheduleWithSummaryResponse) GetNextActionTimes() []*timestamppb.Timestamp {
+	if x != nil {
+		return x.NextActionTimes
+	}
+	return nil
+}
+
+type WorkflowPlatformServiceTriggerScheduleWithSummaryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Note          string                 `protobuf:"bytes,2,opt,name=note,proto3" json:"note,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest) Reset() {
+	*x = WorkflowPlatformServiceTriggerScheduleWithSummaryRequest{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceTriggerScheduleWithSummaryRequest) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceTriggerScheduleWithSummaryRequest.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceTriggerScheduleWithSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+type WorkflowPlatformServiceTriggerScheduleWithSummaryResponse struct {
+	state                 protoimpl.MessageState   `protogen:"open.v1"`
+	Id                    string                   `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TemporalId            string                   `protobuf:"bytes,2,opt,name=temporal_id,json=temporalId,proto3" json:"temporal_id,omitempty"`
+	Title                 string                   `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	BusinessTenantId      string                   `protobuf:"bytes,4,opt,name=business_tenant_id,json=businessTenantId,proto3" json:"business_tenant_id,omitempty"`
+	PlatformManaged       bool                     `protobuf:"varint,5,opt,name=platform_managed,json=platformManaged,proto3" json:"platform_managed,omitempty"`
+	DefinitionVersionId   string                   `protobuf:"bytes,6,opt,name=definition_version_id,json=definitionVersionId,proto3" json:"definition_version_id,omitempty"`
+	DefinitionContentHash string                   `protobuf:"bytes,7,opt,name=definition_content_hash,json=definitionContentHash,proto3" json:"definition_content_hash,omitempty"`
+	DefinitionRevision    int64                    `protobuf:"varint,8,opt,name=definition_revision,json=definitionRevision,proto3" json:"definition_revision,omitempty"`
+	Paused                bool                     `protobuf:"varint,9,opt,name=paused,proto3" json:"paused,omitempty"`
+	NumActions            int64                    `protobuf:"varint,10,opt,name=num_actions,json=numActions,proto3" json:"num_actions,omitempty"`
+	LastUpdateAt          *timestamppb.Timestamp   `protobuf:"bytes,11,opt,name=last_update_at,json=lastUpdateAt,proto3" json:"last_update_at,omitempty"`
+	NextActionTimes       []*timestamppb.Timestamp `protobuf:"bytes,12,rep,name=next_action_times,json=nextActionTimes,proto3" json:"next_action_times,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) Reset() {
+	*x = WorkflowPlatformServiceTriggerScheduleWithSummaryResponse{}
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) ProtoMessage() {}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_message_command_auto_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkflowPlatformServiceTriggerScheduleWithSummaryResponse.ProtoReflect.Descriptor instead.
+func (*WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_message_command_auto_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetTemporalId() string {
+	if x != nil {
+		return x.TemporalId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetBusinessTenantId() string {
+	if x != nil {
+		return x.BusinessTenantId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetPlatformManaged() bool {
+	if x != nil {
+		return x.PlatformManaged
+	}
+	return false
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetDefinitionVersionId() string {
+	if x != nil {
+		return x.DefinitionVersionId
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetDefinitionContentHash() string {
+	if x != nil {
+		return x.DefinitionContentHash
+	}
+	return ""
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetDefinitionRevision() int64 {
+	if x != nil {
+		return x.DefinitionRevision
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetPaused() bool {
+	if x != nil {
+		return x.Paused
+	}
+	return false
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetNumActions() int64 {
+	if x != nil {
+		return x.NumActions
+	}
+	return 0
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetLastUpdateAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastUpdateAt
+	}
+	return nil
+}
+
+func (x *WorkflowPlatformServiceTriggerScheduleWithSummaryResponse) GetNextActionTimes() []*timestamppb.Timestamp {
+	if x != nil {
+		return x.NextActionTimes
+	}
+	return nil
+}
+
 var File_base_workflow_v1_message_command_auto_proto protoreflect.FileDescriptor
 
 const file_base_workflow_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
-	"+base/workflow/v1/message_command_auto.proto\x12\x10base.workflow.v1\x1a*base/workflow/v1/message_domain_auto.proto\x1a&base/workflow/v1/message_runtime.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"\xb0\x01\n" +
+	"+base/workflow/v1/message_command_auto.proto\x12\x10base.workflow.v1\x1a*base/workflow/v1/message_domain_auto.proto\x1a&base/workflow/v1/message_runtime.proto\x1a&base/workflow/v1/message_summary.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"\xb0\x01\n" +
 	"+WorkflowPlatformServiceStartInstanceRequest\x125\n" +
 	"\x12business_tenant_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x10businessTenantId\x12J\n" +
 	"\binstance\x18\x02 \x01(\v2&.base.workflow.v1.StartInstanceRequestB\x06\xbaH\x03\xc8\x01\x01R\binstance\"\xfb\x10\n" +
@@ -5150,7 +6687,189 @@ const file_base_workflow_v1_message_command_auto_proto_rawDesc = "" +
 	"\awarning\x18\x06 \x01(\tR\awarning\x128\n" +
 	"\x18referenced_by_executions\x18\a \x01(\x03R\x16referencedByExecutions\x126\n" +
 	"\x17referenced_by_schedules\x18\b \x03(\tR\x15referencedBySchedules\x12%\n" +
-	"\x0eworkflow_types\x18\t \x03(\tR\rworkflowTypesB=Z;github.com/zhixingdx/public/api/base/workflow/v1;workflowv1b\x06proto3"
+	"\x0eworkflow_types\x18\t \x03(\tR\rworkflowTypes\"K\n" +
+	"0WorkflowPlatformServiceGetInstanceSummaryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\xd5\x05\n" +
+	"1WorkflowPlatformServiceGetInstanceSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12.\n" +
+	"\x10definition_title\x18\x03 \x01(\tH\x00R\x0fdefinitionTitle\x88\x01\x01\x127\n" +
+	"\x15definition_version_id\x18\x04 \x01(\tH\x01R\x13definitionVersionId\x88\x01\x01\x124\n" +
+	"\x13definition_revision\x18\x05 \x01(\x03H\x02R\x12definitionRevision\x88\x01\x01\x121\n" +
+	"\x12business_tenant_id\x18\x06 \x01(\tH\x03R\x10businessTenantId\x88\x01\x01\x125\n" +
+	"\x14temporal_workflow_id\x18\a \x01(\tH\x04R\x12temporalWorkflowId\x88\x01\x01\x12+\n" +
+	"\x0ftemporal_run_id\x18\b \x01(\tH\x05R\rtemporalRunId\x88\x01\x01\x129\n" +
+	"\n" +
+	"start_time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x12?\n" +
+	"\rcomplete_time\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\fcompleteTime\x12;\n" +
+	"\vupdate_time\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTimeB\x13\n" +
+	"\x11_definition_titleB\x18\n" +
+	"\x16_definition_version_idB\x16\n" +
+	"\x14_definition_revisionB\x15\n" +
+	"\x13_business_tenant_idB\x17\n" +
+	"\x15_temporal_workflow_idB\x12\n" +
+	"\x10_temporal_run_id\"v\n" +
+	"7WorkflowPlatformServiceCancelInstanceWithSummaryRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12 \n" +
+	"\x06reason\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x06reason\"\xdc\x05\n" +
+	"8WorkflowPlatformServiceCancelInstanceWithSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12.\n" +
+	"\x10definition_title\x18\x03 \x01(\tH\x00R\x0fdefinitionTitle\x88\x01\x01\x127\n" +
+	"\x15definition_version_id\x18\x04 \x01(\tH\x01R\x13definitionVersionId\x88\x01\x01\x124\n" +
+	"\x13definition_revision\x18\x05 \x01(\x03H\x02R\x12definitionRevision\x88\x01\x01\x121\n" +
+	"\x12business_tenant_id\x18\x06 \x01(\tH\x03R\x10businessTenantId\x88\x01\x01\x125\n" +
+	"\x14temporal_workflow_id\x18\a \x01(\tH\x04R\x12temporalWorkflowId\x88\x01\x01\x12+\n" +
+	"\x0ftemporal_run_id\x18\b \x01(\tH\x05R\rtemporalRunId\x88\x01\x01\x129\n" +
+	"\n" +
+	"start_time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x12?\n" +
+	"\rcomplete_time\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\fcompleteTime\x12;\n" +
+	"\vupdate_time\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTimeB\x13\n" +
+	"\x11_definition_titleB\x18\n" +
+	"\x16_definition_version_idB\x16\n" +
+	"\x14_definition_revisionB\x15\n" +
+	"\x13_business_tenant_idB\x17\n" +
+	"\x15_temporal_workflow_idB\x12\n" +
+	"\x10_temporal_run_id\"y\n" +
+	":WorkflowPlatformServiceTerminateInstanceWithSummaryRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12 \n" +
+	"\x06reason\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x06reason\"\xdf\x05\n" +
+	";WorkflowPlatformServiceTerminateInstanceWithSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12.\n" +
+	"\x10definition_title\x18\x03 \x01(\tH\x00R\x0fdefinitionTitle\x88\x01\x01\x127\n" +
+	"\x15definition_version_id\x18\x04 \x01(\tH\x01R\x13definitionVersionId\x88\x01\x01\x124\n" +
+	"\x13definition_revision\x18\x05 \x01(\x03H\x02R\x12definitionRevision\x88\x01\x01\x121\n" +
+	"\x12business_tenant_id\x18\x06 \x01(\tH\x03R\x10businessTenantId\x88\x01\x01\x125\n" +
+	"\x14temporal_workflow_id\x18\a \x01(\tH\x04R\x12temporalWorkflowId\x88\x01\x01\x12+\n" +
+	"\x0ftemporal_run_id\x18\b \x01(\tH\x05R\rtemporalRunId\x88\x01\x01\x129\n" +
+	"\n" +
+	"start_time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x12?\n" +
+	"\rcomplete_time\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\fcompleteTime\x12;\n" +
+	"\vupdate_time\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTimeB\x13\n" +
+	"\x11_definition_titleB\x18\n" +
+	"\x16_definition_version_idB\x16\n" +
+	"\x14_definition_revisionB\x15\n" +
+	"\x13_business_tenant_idB\x17\n" +
+	"\x15_temporal_workflow_idB\x12\n" +
+	"\x10_temporal_run_id\"w\n" +
+	"8WorkflowPlatformServiceRefreshInstanceWithSummaryRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12 \n" +
+	"\x06reason\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x06reason\"\xdd\x05\n" +
+	"9WorkflowPlatformServiceRefreshInstanceWithSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12.\n" +
+	"\x10definition_title\x18\x03 \x01(\tH\x00R\x0fdefinitionTitle\x88\x01\x01\x127\n" +
+	"\x15definition_version_id\x18\x04 \x01(\tH\x01R\x13definitionVersionId\x88\x01\x01\x124\n" +
+	"\x13definition_revision\x18\x05 \x01(\x03H\x02R\x12definitionRevision\x88\x01\x01\x121\n" +
+	"\x12business_tenant_id\x18\x06 \x01(\tH\x03R\x10businessTenantId\x88\x01\x01\x125\n" +
+	"\x14temporal_workflow_id\x18\a \x01(\tH\x04R\x12temporalWorkflowId\x88\x01\x01\x12+\n" +
+	"\x0ftemporal_run_id\x18\b \x01(\tH\x05R\rtemporalRunId\x88\x01\x01\x129\n" +
+	"\n" +
+	"start_time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x12?\n" +
+	"\rcomplete_time\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\fcompleteTime\x12;\n" +
+	"\vupdate_time\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTimeB\x13\n" +
+	"\x11_definition_titleB\x18\n" +
+	"\x16_definition_version_idB\x16\n" +
+	"\x14_definition_revisionB\x15\n" +
+	"\x13_business_tenant_idB\x17\n" +
+	"\x15_temporal_workflow_idB\x12\n" +
+	"\x10_temporal_run_id\"N\n" +
+	"0WorkflowPlatformServiceGetScheduleSummaryRequest\x12\x1a\n" +
+	"\x02id\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\xff\x01R\x02id\"\xb3\x04\n" +
+	"1WorkflowPlatformServiceGetScheduleSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\vtemporal_id\x18\x02 \x01(\tR\n" +
+	"temporalId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12,\n" +
+	"\x12business_tenant_id\x18\x04 \x01(\tR\x10businessTenantId\x12)\n" +
+	"\x10platform_managed\x18\x05 \x01(\bR\x0fplatformManaged\x122\n" +
+	"\x15definition_version_id\x18\x06 \x01(\tR\x13definitionVersionId\x126\n" +
+	"\x17definition_content_hash\x18\a \x01(\tR\x15definitionContentHash\x12/\n" +
+	"\x13definition_revision\x18\b \x01(\x03R\x12definitionRevision\x12\x16\n" +
+	"\x06paused\x18\t \x01(\bR\x06paused\x12\x1f\n" +
+	"\vnum_actions\x18\n" +
+	" \x01(\x03R\n" +
+	"numActions\x12@\n" +
+	"\x0elast_update_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\flastUpdateAt\x12F\n" +
+	"\x11next_action_times\x18\f \x03(\v2\x1a.google.protobuf.TimestampR\x0fnextActionTimes\"\xb1\x01\n" +
+	"3WorkflowPlatformServiceListScheduleSummariesRequest\x12'\n" +
+	"\tpage_size\x18\x01 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00R\bpageSize\x12\x1e\n" +
+	"\x05query\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\x05query\x121\n" +
+	"\x0fnext_page_token\x18\x03 \x01(\fB\t\xbaH\x06z\x04\x18\x80\x80\x01R\rnextPageToken\"\x9d\x01\n" +
+	"4WorkflowPlatformServiceListScheduleSummariesResponse\x12=\n" +
+	"\x04data\x18\x01 \x03(\v2).base.workflow.v1.WorkflowScheduleSummaryR\x04data\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\fR\rnextPageToken\"r\n" +
+	"6WorkflowPlatformServicePauseScheduleWithSummaryRequest\x12\x1a\n" +
+	"\x02id\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\xff\x01R\x02id\x12\x1c\n" +
+	"\x04note\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x04note\"\xb9\x04\n" +
+	"7WorkflowPlatformServicePauseScheduleWithSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\vtemporal_id\x18\x02 \x01(\tR\n" +
+	"temporalId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12,\n" +
+	"\x12business_tenant_id\x18\x04 \x01(\tR\x10businessTenantId\x12)\n" +
+	"\x10platform_managed\x18\x05 \x01(\bR\x0fplatformManaged\x122\n" +
+	"\x15definition_version_id\x18\x06 \x01(\tR\x13definitionVersionId\x126\n" +
+	"\x17definition_content_hash\x18\a \x01(\tR\x15definitionContentHash\x12/\n" +
+	"\x13definition_revision\x18\b \x01(\x03R\x12definitionRevision\x12\x16\n" +
+	"\x06paused\x18\t \x01(\bR\x06paused\x12\x1f\n" +
+	"\vnum_actions\x18\n" +
+	" \x01(\x03R\n" +
+	"numActions\x12@\n" +
+	"\x0elast_update_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\flastUpdateAt\x12F\n" +
+	"\x11next_action_times\x18\f \x03(\v2\x1a.google.protobuf.TimestampR\x0fnextActionTimes\"s\n" +
+	"7WorkflowPlatformServiceResumeScheduleWithSummaryRequest\x12\x1a\n" +
+	"\x02id\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\xff\x01R\x02id\x12\x1c\n" +
+	"\x04note\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x04note\"\xba\x04\n" +
+	"8WorkflowPlatformServiceResumeScheduleWithSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\vtemporal_id\x18\x02 \x01(\tR\n" +
+	"temporalId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12,\n" +
+	"\x12business_tenant_id\x18\x04 \x01(\tR\x10businessTenantId\x12)\n" +
+	"\x10platform_managed\x18\x05 \x01(\bR\x0fplatformManaged\x122\n" +
+	"\x15definition_version_id\x18\x06 \x01(\tR\x13definitionVersionId\x126\n" +
+	"\x17definition_content_hash\x18\a \x01(\tR\x15definitionContentHash\x12/\n" +
+	"\x13definition_revision\x18\b \x01(\x03R\x12definitionRevision\x12\x16\n" +
+	"\x06paused\x18\t \x01(\bR\x06paused\x12\x1f\n" +
+	"\vnum_actions\x18\n" +
+	" \x01(\x03R\n" +
+	"numActions\x12@\n" +
+	"\x0elast_update_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\flastUpdateAt\x12F\n" +
+	"\x11next_action_times\x18\f \x03(\v2\x1a.google.protobuf.TimestampR\x0fnextActionTimes\"t\n" +
+	"8WorkflowPlatformServiceTriggerScheduleWithSummaryRequest\x12\x1a\n" +
+	"\x02id\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\xff\x01R\x02id\x12\x1c\n" +
+	"\x04note\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x04note\"\xbb\x04\n" +
+	"9WorkflowPlatformServiceTriggerScheduleWithSummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\vtemporal_id\x18\x02 \x01(\tR\n" +
+	"temporalId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12,\n" +
+	"\x12business_tenant_id\x18\x04 \x01(\tR\x10businessTenantId\x12)\n" +
+	"\x10platform_managed\x18\x05 \x01(\bR\x0fplatformManaged\x122\n" +
+	"\x15definition_version_id\x18\x06 \x01(\tR\x13definitionVersionId\x126\n" +
+	"\x17definition_content_hash\x18\a \x01(\tR\x15definitionContentHash\x12/\n" +
+	"\x13definition_revision\x18\b \x01(\x03R\x12definitionRevision\x12\x16\n" +
+	"\x06paused\x18\t \x01(\bR\x06paused\x12\x1f\n" +
+	"\vnum_actions\x18\n" +
+	" \x01(\x03R\n" +
+	"numActions\x12@\n" +
+	"\x0elast_update_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\flastUpdateAt\x12F\n" +
+	"\x11next_action_times\x18\f \x03(\v2\x1a.google.protobuf.TimestampR\x0fnextActionTimesB=Z;github.com/zhixingdx/public/api/base/workflow/v1;workflowv1b\x06proto3"
 
 var (
 	file_base_workflow_v1_message_command_auto_proto_rawDescOnce sync.Once
@@ -5164,171 +6883,211 @@ func file_base_workflow_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_base_workflow_v1_message_command_auto_proto_rawDescData
 }
 
-var file_base_workflow_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
+var file_base_workflow_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 52)
 var file_base_workflow_v1_message_command_auto_proto_goTypes = []any{
-	(*WorkflowPlatformServiceStartInstanceRequest)(nil),        // 0: base.workflow.v1.WorkflowPlatformServiceStartInstanceRequest
-	(*WorkflowPlatformServiceStartInstanceResponse)(nil),       // 1: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse
-	(*WorkflowPlatformServiceCancelInstanceRequest)(nil),       // 2: base.workflow.v1.WorkflowPlatformServiceCancelInstanceRequest
-	(*WorkflowPlatformServiceCancelInstanceResponse)(nil),      // 3: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse
-	(*WorkflowPlatformServiceTerminateInstanceRequest)(nil),    // 4: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceRequest
-	(*WorkflowPlatformServiceTerminateInstanceResponse)(nil),   // 5: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse
-	(*WorkflowPlatformServiceRefreshInstanceRequest)(nil),      // 6: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceRequest
-	(*WorkflowPlatformServiceRefreshInstanceResponse)(nil),     // 7: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse
-	(*WorkflowPlatformServiceGetInstanceRuntimeRequest)(nil),   // 8: base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeRequest
-	(*WorkflowPlatformServiceGetInstanceRuntimeResponse)(nil),  // 9: base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeResponse
-	(*WorkflowPlatformServiceListExecutionsRequest)(nil),       // 10: base.workflow.v1.WorkflowPlatformServiceListExecutionsRequest
-	(*WorkflowPlatformServiceListExecutionsResponse)(nil),      // 11: base.workflow.v1.WorkflowPlatformServiceListExecutionsResponse
-	(*WorkflowPlatformServiceListExecutionEventsRequest)(nil),  // 12: base.workflow.v1.WorkflowPlatformServiceListExecutionEventsRequest
-	(*WorkflowPlatformServiceListExecutionEventsResponse)(nil), // 13: base.workflow.v1.WorkflowPlatformServiceListExecutionEventsResponse
-	(*WorkflowPlatformServiceCreateScheduleRequest)(nil),       // 14: base.workflow.v1.WorkflowPlatformServiceCreateScheduleRequest
-	(*WorkflowPlatformServiceCreateScheduleResponse)(nil),      // 15: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse
-	(*WorkflowPlatformServiceReplaceScheduleRequest)(nil),      // 16: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleRequest
-	(*WorkflowPlatformServiceReplaceScheduleResponse)(nil),     // 17: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse
-	(*WorkflowPlatformServiceGetScheduleRequest)(nil),          // 18: base.workflow.v1.WorkflowPlatformServiceGetScheduleRequest
-	(*WorkflowPlatformServiceGetScheduleResponse)(nil),         // 19: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse
-	(*WorkflowPlatformServiceListSchedulesRequest)(nil),        // 20: base.workflow.v1.WorkflowPlatformServiceListSchedulesRequest
-	(*WorkflowPlatformServiceListSchedulesResponse)(nil),       // 21: base.workflow.v1.WorkflowPlatformServiceListSchedulesResponse
-	(*WorkflowPlatformServiceDeleteScheduleRequest)(nil),       // 22: base.workflow.v1.WorkflowPlatformServiceDeleteScheduleRequest
-	(*WorkflowPlatformServiceDeleteScheduleResponse)(nil),      // 23: base.workflow.v1.WorkflowPlatformServiceDeleteScheduleResponse
-	(*WorkflowPlatformServicePauseScheduleRequest)(nil),        // 24: base.workflow.v1.WorkflowPlatformServicePauseScheduleRequest
-	(*WorkflowPlatformServicePauseScheduleResponse)(nil),       // 25: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse
-	(*WorkflowPlatformServiceResumeScheduleRequest)(nil),       // 26: base.workflow.v1.WorkflowPlatformServiceResumeScheduleRequest
-	(*WorkflowPlatformServiceResumeScheduleResponse)(nil),      // 27: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse
-	(*WorkflowPlatformServiceTriggerScheduleRequest)(nil),      // 28: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleRequest
-	(*WorkflowPlatformServiceTriggerScheduleResponse)(nil),     // 29: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse
-	(*WorkflowPlatformServiceListTaskQueuesRequest)(nil),       // 30: base.workflow.v1.WorkflowPlatformServiceListTaskQueuesRequest
-	(*WorkflowPlatformServiceListTaskQueuesResponse)(nil),      // 31: base.workflow.v1.WorkflowPlatformServiceListTaskQueuesResponse
-	(*WorkflowPlatformServiceGetTaskQueueRequest)(nil),         // 32: base.workflow.v1.WorkflowPlatformServiceGetTaskQueueRequest
-	(*WorkflowPlatformServiceGetTaskQueueResponse)(nil),        // 33: base.workflow.v1.WorkflowPlatformServiceGetTaskQueueResponse
-	(*StartInstanceRequest)(nil),                               // 34: base.workflow.v1.StartInstanceRequest
-	(*structpb.Struct)(nil),                                    // 35: google.protobuf.Struct
-	(*v1.StartWorkflowExecutionRequest)(nil),                   // 36: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	(*timestamppb.Timestamp)(nil),                              // 37: google.protobuf.Timestamp
-	(*NodeInstanceDetailReply)(nil),                            // 38: base.workflow.v1.NodeInstanceDetailReply
-	(*InstanceDetailReply)(nil),                                // 39: base.workflow.v1.InstanceDetailReply
-	(*InstanceEventDetailReply)(nil),                           // 40: base.workflow.v1.InstanceEventDetailReply
-	(*TemporalWorkflowExecutionReply)(nil),                     // 41: base.workflow.v1.TemporalWorkflowExecutionReply
-	(*TemporalWorkflowHistoryEventReply)(nil),                  // 42: base.workflow.v1.TemporalWorkflowHistoryEventReply
-	(*WorkflowScheduleSpec)(nil),                               // 43: base.workflow.v1.WorkflowScheduleSpec
-	(*WorkflowScheduleRecentAction)(nil),                       // 44: base.workflow.v1.WorkflowScheduleRecentAction
-	(*WorkflowScheduleReply)(nil),                              // 45: base.workflow.v1.WorkflowScheduleReply
-	(*TaskQueueReply)(nil),                                     // 46: base.workflow.v1.TaskQueueReply
-	(*TaskQueueTypeReply)(nil),                                 // 47: base.workflow.v1.TaskQueueTypeReply
+	(*WorkflowPlatformServiceStartInstanceRequest)(nil),                 // 0: base.workflow.v1.WorkflowPlatformServiceStartInstanceRequest
+	(*WorkflowPlatformServiceStartInstanceResponse)(nil),                // 1: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse
+	(*WorkflowPlatformServiceCancelInstanceRequest)(nil),                // 2: base.workflow.v1.WorkflowPlatformServiceCancelInstanceRequest
+	(*WorkflowPlatformServiceCancelInstanceResponse)(nil),               // 3: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse
+	(*WorkflowPlatformServiceTerminateInstanceRequest)(nil),             // 4: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceRequest
+	(*WorkflowPlatformServiceTerminateInstanceResponse)(nil),            // 5: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse
+	(*WorkflowPlatformServiceRefreshInstanceRequest)(nil),               // 6: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceRequest
+	(*WorkflowPlatformServiceRefreshInstanceResponse)(nil),              // 7: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse
+	(*WorkflowPlatformServiceGetInstanceRuntimeRequest)(nil),            // 8: base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeRequest
+	(*WorkflowPlatformServiceGetInstanceRuntimeResponse)(nil),           // 9: base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeResponse
+	(*WorkflowPlatformServiceListExecutionsRequest)(nil),                // 10: base.workflow.v1.WorkflowPlatformServiceListExecutionsRequest
+	(*WorkflowPlatformServiceListExecutionsResponse)(nil),               // 11: base.workflow.v1.WorkflowPlatformServiceListExecutionsResponse
+	(*WorkflowPlatformServiceListExecutionEventsRequest)(nil),           // 12: base.workflow.v1.WorkflowPlatformServiceListExecutionEventsRequest
+	(*WorkflowPlatformServiceListExecutionEventsResponse)(nil),          // 13: base.workflow.v1.WorkflowPlatformServiceListExecutionEventsResponse
+	(*WorkflowPlatformServiceCreateScheduleRequest)(nil),                // 14: base.workflow.v1.WorkflowPlatformServiceCreateScheduleRequest
+	(*WorkflowPlatformServiceCreateScheduleResponse)(nil),               // 15: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse
+	(*WorkflowPlatformServiceReplaceScheduleRequest)(nil),               // 16: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleRequest
+	(*WorkflowPlatformServiceReplaceScheduleResponse)(nil),              // 17: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse
+	(*WorkflowPlatformServiceGetScheduleRequest)(nil),                   // 18: base.workflow.v1.WorkflowPlatformServiceGetScheduleRequest
+	(*WorkflowPlatformServiceGetScheduleResponse)(nil),                  // 19: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse
+	(*WorkflowPlatformServiceListSchedulesRequest)(nil),                 // 20: base.workflow.v1.WorkflowPlatformServiceListSchedulesRequest
+	(*WorkflowPlatformServiceListSchedulesResponse)(nil),                // 21: base.workflow.v1.WorkflowPlatformServiceListSchedulesResponse
+	(*WorkflowPlatformServiceDeleteScheduleRequest)(nil),                // 22: base.workflow.v1.WorkflowPlatformServiceDeleteScheduleRequest
+	(*WorkflowPlatformServiceDeleteScheduleResponse)(nil),               // 23: base.workflow.v1.WorkflowPlatformServiceDeleteScheduleResponse
+	(*WorkflowPlatformServicePauseScheduleRequest)(nil),                 // 24: base.workflow.v1.WorkflowPlatformServicePauseScheduleRequest
+	(*WorkflowPlatformServicePauseScheduleResponse)(nil),                // 25: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse
+	(*WorkflowPlatformServiceResumeScheduleRequest)(nil),                // 26: base.workflow.v1.WorkflowPlatformServiceResumeScheduleRequest
+	(*WorkflowPlatformServiceResumeScheduleResponse)(nil),               // 27: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse
+	(*WorkflowPlatformServiceTriggerScheduleRequest)(nil),               // 28: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleRequest
+	(*WorkflowPlatformServiceTriggerScheduleResponse)(nil),              // 29: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse
+	(*WorkflowPlatformServiceListTaskQueuesRequest)(nil),                // 30: base.workflow.v1.WorkflowPlatformServiceListTaskQueuesRequest
+	(*WorkflowPlatformServiceListTaskQueuesResponse)(nil),               // 31: base.workflow.v1.WorkflowPlatformServiceListTaskQueuesResponse
+	(*WorkflowPlatformServiceGetTaskQueueRequest)(nil),                  // 32: base.workflow.v1.WorkflowPlatformServiceGetTaskQueueRequest
+	(*WorkflowPlatformServiceGetTaskQueueResponse)(nil),                 // 33: base.workflow.v1.WorkflowPlatformServiceGetTaskQueueResponse
+	(*WorkflowPlatformServiceGetInstanceSummaryRequest)(nil),            // 34: base.workflow.v1.WorkflowPlatformServiceGetInstanceSummaryRequest
+	(*WorkflowPlatformServiceGetInstanceSummaryResponse)(nil),           // 35: base.workflow.v1.WorkflowPlatformServiceGetInstanceSummaryResponse
+	(*WorkflowPlatformServiceCancelInstanceWithSummaryRequest)(nil),     // 36: base.workflow.v1.WorkflowPlatformServiceCancelInstanceWithSummaryRequest
+	(*WorkflowPlatformServiceCancelInstanceWithSummaryResponse)(nil),    // 37: base.workflow.v1.WorkflowPlatformServiceCancelInstanceWithSummaryResponse
+	(*WorkflowPlatformServiceTerminateInstanceWithSummaryRequest)(nil),  // 38: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceWithSummaryRequest
+	(*WorkflowPlatformServiceTerminateInstanceWithSummaryResponse)(nil), // 39: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceWithSummaryResponse
+	(*WorkflowPlatformServiceRefreshInstanceWithSummaryRequest)(nil),    // 40: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceWithSummaryRequest
+	(*WorkflowPlatformServiceRefreshInstanceWithSummaryResponse)(nil),   // 41: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceWithSummaryResponse
+	(*WorkflowPlatformServiceGetScheduleSummaryRequest)(nil),            // 42: base.workflow.v1.WorkflowPlatformServiceGetScheduleSummaryRequest
+	(*WorkflowPlatformServiceGetScheduleSummaryResponse)(nil),           // 43: base.workflow.v1.WorkflowPlatformServiceGetScheduleSummaryResponse
+	(*WorkflowPlatformServiceListScheduleSummariesRequest)(nil),         // 44: base.workflow.v1.WorkflowPlatformServiceListScheduleSummariesRequest
+	(*WorkflowPlatformServiceListScheduleSummariesResponse)(nil),        // 45: base.workflow.v1.WorkflowPlatformServiceListScheduleSummariesResponse
+	(*WorkflowPlatformServicePauseScheduleWithSummaryRequest)(nil),      // 46: base.workflow.v1.WorkflowPlatformServicePauseScheduleWithSummaryRequest
+	(*WorkflowPlatformServicePauseScheduleWithSummaryResponse)(nil),     // 47: base.workflow.v1.WorkflowPlatformServicePauseScheduleWithSummaryResponse
+	(*WorkflowPlatformServiceResumeScheduleWithSummaryRequest)(nil),     // 48: base.workflow.v1.WorkflowPlatformServiceResumeScheduleWithSummaryRequest
+	(*WorkflowPlatformServiceResumeScheduleWithSummaryResponse)(nil),    // 49: base.workflow.v1.WorkflowPlatformServiceResumeScheduleWithSummaryResponse
+	(*WorkflowPlatformServiceTriggerScheduleWithSummaryRequest)(nil),    // 50: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleWithSummaryRequest
+	(*WorkflowPlatformServiceTriggerScheduleWithSummaryResponse)(nil),   // 51: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleWithSummaryResponse
+	(*StartInstanceRequest)(nil),                                        // 52: base.workflow.v1.StartInstanceRequest
+	(*structpb.Struct)(nil),                                             // 53: google.protobuf.Struct
+	(*v1.StartWorkflowExecutionRequest)(nil),                            // 54: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	(*timestamppb.Timestamp)(nil),                                       // 55: google.protobuf.Timestamp
+	(*NodeInstanceDetailReply)(nil),                                     // 56: base.workflow.v1.NodeInstanceDetailReply
+	(*InstanceDetailReply)(nil),                                         // 57: base.workflow.v1.InstanceDetailReply
+	(*InstanceEventDetailReply)(nil),                                    // 58: base.workflow.v1.InstanceEventDetailReply
+	(*TemporalWorkflowExecutionReply)(nil),                              // 59: base.workflow.v1.TemporalWorkflowExecutionReply
+	(*TemporalWorkflowHistoryEventReply)(nil),                           // 60: base.workflow.v1.TemporalWorkflowHistoryEventReply
+	(*WorkflowScheduleSpec)(nil),                                        // 61: base.workflow.v1.WorkflowScheduleSpec
+	(*WorkflowScheduleRecentAction)(nil),                                // 62: base.workflow.v1.WorkflowScheduleRecentAction
+	(*WorkflowScheduleReply)(nil),                                       // 63: base.workflow.v1.WorkflowScheduleReply
+	(*TaskQueueReply)(nil),                                              // 64: base.workflow.v1.TaskQueueReply
+	(*TaskQueueTypeReply)(nil),                                          // 65: base.workflow.v1.TaskQueueTypeReply
+	(*WorkflowScheduleSummary)(nil),                                     // 66: base.workflow.v1.WorkflowScheduleSummary
 }
 var file_base_workflow_v1_message_command_auto_proto_depIdxs = []int32{
-	34,  // 0: base.workflow.v1.WorkflowPlatformServiceStartInstanceRequest.instance:type_name -> base.workflow.v1.StartInstanceRequest
-	35,  // 1: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.input:type_name -> google.protobuf.Struct
-	35,  // 2: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.output:type_name -> google.protobuf.Struct
-	35,  // 3: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.error:type_name -> google.protobuf.Struct
-	36,  // 4: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	37,  // 5: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.start_time:type_name -> google.protobuf.Timestamp
-	37,  // 6: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.complete_time:type_name -> google.protobuf.Timestamp
-	35,  // 7: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.definition_snapshot:type_name -> google.protobuf.Struct
-	35,  // 8: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.visual_graph_snapshot:type_name -> google.protobuf.Struct
-	35,  // 9: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.node_snapshots:type_name -> google.protobuf.Struct
-	37,  // 10: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.last_event_time:type_name -> google.protobuf.Timestamp
-	37,  // 11: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.create_time:type_name -> google.protobuf.Timestamp
-	37,  // 12: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.update_time:type_name -> google.protobuf.Timestamp
-	35,  // 13: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.extra:type_name -> google.protobuf.Struct
-	36,  // 14: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.workflow_options:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	38,  // 15: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.nodes:type_name -> base.workflow.v1.NodeInstanceDetailReply
-	35,  // 16: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.input:type_name -> google.protobuf.Struct
-	35,  // 17: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.output:type_name -> google.protobuf.Struct
-	35,  // 18: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.error:type_name -> google.protobuf.Struct
-	36,  // 19: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	37,  // 20: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.start_time:type_name -> google.protobuf.Timestamp
-	37,  // 21: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.complete_time:type_name -> google.protobuf.Timestamp
-	35,  // 22: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.definition_snapshot:type_name -> google.protobuf.Struct
-	35,  // 23: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.visual_graph_snapshot:type_name -> google.protobuf.Struct
-	35,  // 24: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.node_snapshots:type_name -> google.protobuf.Struct
-	37,  // 25: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.last_event_time:type_name -> google.protobuf.Timestamp
-	37,  // 26: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.create_time:type_name -> google.protobuf.Timestamp
-	37,  // 27: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.update_time:type_name -> google.protobuf.Timestamp
-	35,  // 28: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.extra:type_name -> google.protobuf.Struct
-	36,  // 29: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.workflow_options:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	38,  // 30: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.nodes:type_name -> base.workflow.v1.NodeInstanceDetailReply
-	35,  // 31: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.input:type_name -> google.protobuf.Struct
-	35,  // 32: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.output:type_name -> google.protobuf.Struct
-	35,  // 33: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.error:type_name -> google.protobuf.Struct
-	36,  // 34: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	37,  // 35: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.start_time:type_name -> google.protobuf.Timestamp
-	37,  // 36: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.complete_time:type_name -> google.protobuf.Timestamp
-	35,  // 37: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.definition_snapshot:type_name -> google.protobuf.Struct
-	35,  // 38: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.visual_graph_snapshot:type_name -> google.protobuf.Struct
-	35,  // 39: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.node_snapshots:type_name -> google.protobuf.Struct
-	37,  // 40: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.last_event_time:type_name -> google.protobuf.Timestamp
-	37,  // 41: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.create_time:type_name -> google.protobuf.Timestamp
-	37,  // 42: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.update_time:type_name -> google.protobuf.Timestamp
-	35,  // 43: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.extra:type_name -> google.protobuf.Struct
-	36,  // 44: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.workflow_options:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	38,  // 45: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.nodes:type_name -> base.workflow.v1.NodeInstanceDetailReply
-	35,  // 46: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.input:type_name -> google.protobuf.Struct
-	35,  // 47: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.output:type_name -> google.protobuf.Struct
-	35,  // 48: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.error:type_name -> google.protobuf.Struct
-	36,  // 49: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	37,  // 50: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.start_time:type_name -> google.protobuf.Timestamp
-	37,  // 51: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.complete_time:type_name -> google.protobuf.Timestamp
-	35,  // 52: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.definition_snapshot:type_name -> google.protobuf.Struct
-	35,  // 53: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.visual_graph_snapshot:type_name -> google.protobuf.Struct
-	35,  // 54: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.node_snapshots:type_name -> google.protobuf.Struct
-	37,  // 55: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.last_event_time:type_name -> google.protobuf.Timestamp
-	37,  // 56: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.create_time:type_name -> google.protobuf.Timestamp
-	37,  // 57: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.update_time:type_name -> google.protobuf.Timestamp
-	35,  // 58: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.extra:type_name -> google.protobuf.Struct
-	36,  // 59: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.workflow_options:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	38,  // 60: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.nodes:type_name -> base.workflow.v1.NodeInstanceDetailReply
-	39,  // 61: base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeResponse.instance:type_name -> base.workflow.v1.InstanceDetailReply
-	40,  // 62: base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeResponse.events:type_name -> base.workflow.v1.InstanceEventDetailReply
-	41,  // 63: base.workflow.v1.WorkflowPlatformServiceListExecutionsResponse.data:type_name -> base.workflow.v1.TemporalWorkflowExecutionReply
-	42,  // 64: base.workflow.v1.WorkflowPlatformServiceListExecutionEventsResponse.events:type_name -> base.workflow.v1.TemporalWorkflowHistoryEventReply
-	35,  // 65: base.workflow.v1.WorkflowPlatformServiceCreateScheduleRequest.input:type_name -> google.protobuf.Struct
-	43,  // 66: base.workflow.v1.WorkflowPlatformServiceCreateScheduleRequest.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
-	35,  // 67: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.input:type_name -> google.protobuf.Struct
-	43,  // 68: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
-	44,  // 69: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
-	37,  // 70: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
-	37,  // 71: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
-	37,  // 72: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
-	35,  // 73: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleRequest.input:type_name -> google.protobuf.Struct
-	43,  // 74: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleRequest.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
-	35,  // 75: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.input:type_name -> google.protobuf.Struct
-	43,  // 76: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
-	44,  // 77: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
-	37,  // 78: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
-	37,  // 79: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
-	37,  // 80: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
-	35,  // 81: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.input:type_name -> google.protobuf.Struct
-	43,  // 82: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
-	44,  // 83: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
-	37,  // 84: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
-	37,  // 85: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
-	37,  // 86: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
-	45,  // 87: base.workflow.v1.WorkflowPlatformServiceListSchedulesResponse.data:type_name -> base.workflow.v1.WorkflowScheduleReply
-	35,  // 88: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.input:type_name -> google.protobuf.Struct
-	43,  // 89: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
-	44,  // 90: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
-	37,  // 91: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
-	37,  // 92: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
-	37,  // 93: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
-	35,  // 94: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.input:type_name -> google.protobuf.Struct
-	43,  // 95: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
-	44,  // 96: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
-	37,  // 97: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
-	37,  // 98: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
-	37,  // 99: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
-	35,  // 100: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.input:type_name -> google.protobuf.Struct
-	43,  // 101: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
-	44,  // 102: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
-	37,  // 103: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
-	37,  // 104: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
-	37,  // 105: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
-	46,  // 106: base.workflow.v1.WorkflowPlatformServiceListTaskQueuesResponse.data:type_name -> base.workflow.v1.TaskQueueReply
-	47,  // 107: base.workflow.v1.WorkflowPlatformServiceGetTaskQueueResponse.types:type_name -> base.workflow.v1.TaskQueueTypeReply
-	108, // [108:108] is the sub-list for method output_type
-	108, // [108:108] is the sub-list for method input_type
-	108, // [108:108] is the sub-list for extension type_name
-	108, // [108:108] is the sub-list for extension extendee
-	0,   // [0:108] is the sub-list for field type_name
+	52,  // 0: base.workflow.v1.WorkflowPlatformServiceStartInstanceRequest.instance:type_name -> base.workflow.v1.StartInstanceRequest
+	53,  // 1: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.input:type_name -> google.protobuf.Struct
+	53,  // 2: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.output:type_name -> google.protobuf.Struct
+	53,  // 3: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.error:type_name -> google.protobuf.Struct
+	54,  // 4: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	55,  // 5: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.start_time:type_name -> google.protobuf.Timestamp
+	55,  // 6: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.complete_time:type_name -> google.protobuf.Timestamp
+	53,  // 7: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.definition_snapshot:type_name -> google.protobuf.Struct
+	53,  // 8: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.visual_graph_snapshot:type_name -> google.protobuf.Struct
+	53,  // 9: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.node_snapshots:type_name -> google.protobuf.Struct
+	55,  // 10: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.last_event_time:type_name -> google.protobuf.Timestamp
+	55,  // 11: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.create_time:type_name -> google.protobuf.Timestamp
+	55,  // 12: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.update_time:type_name -> google.protobuf.Timestamp
+	53,  // 13: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.extra:type_name -> google.protobuf.Struct
+	54,  // 14: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.workflow_options:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	56,  // 15: base.workflow.v1.WorkflowPlatformServiceStartInstanceResponse.nodes:type_name -> base.workflow.v1.NodeInstanceDetailReply
+	53,  // 16: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.input:type_name -> google.protobuf.Struct
+	53,  // 17: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.output:type_name -> google.protobuf.Struct
+	53,  // 18: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.error:type_name -> google.protobuf.Struct
+	54,  // 19: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	55,  // 20: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.start_time:type_name -> google.protobuf.Timestamp
+	55,  // 21: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.complete_time:type_name -> google.protobuf.Timestamp
+	53,  // 22: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.definition_snapshot:type_name -> google.protobuf.Struct
+	53,  // 23: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.visual_graph_snapshot:type_name -> google.protobuf.Struct
+	53,  // 24: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.node_snapshots:type_name -> google.protobuf.Struct
+	55,  // 25: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.last_event_time:type_name -> google.protobuf.Timestamp
+	55,  // 26: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.create_time:type_name -> google.protobuf.Timestamp
+	55,  // 27: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.update_time:type_name -> google.protobuf.Timestamp
+	53,  // 28: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.extra:type_name -> google.protobuf.Struct
+	54,  // 29: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.workflow_options:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	56,  // 30: base.workflow.v1.WorkflowPlatformServiceCancelInstanceResponse.nodes:type_name -> base.workflow.v1.NodeInstanceDetailReply
+	53,  // 31: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.input:type_name -> google.protobuf.Struct
+	53,  // 32: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.output:type_name -> google.protobuf.Struct
+	53,  // 33: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.error:type_name -> google.protobuf.Struct
+	54,  // 34: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	55,  // 35: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.start_time:type_name -> google.protobuf.Timestamp
+	55,  // 36: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.complete_time:type_name -> google.protobuf.Timestamp
+	53,  // 37: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.definition_snapshot:type_name -> google.protobuf.Struct
+	53,  // 38: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.visual_graph_snapshot:type_name -> google.protobuf.Struct
+	53,  // 39: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.node_snapshots:type_name -> google.protobuf.Struct
+	55,  // 40: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.last_event_time:type_name -> google.protobuf.Timestamp
+	55,  // 41: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.create_time:type_name -> google.protobuf.Timestamp
+	55,  // 42: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.update_time:type_name -> google.protobuf.Timestamp
+	53,  // 43: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.extra:type_name -> google.protobuf.Struct
+	54,  // 44: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.workflow_options:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	56,  // 45: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceResponse.nodes:type_name -> base.workflow.v1.NodeInstanceDetailReply
+	53,  // 46: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.input:type_name -> google.protobuf.Struct
+	53,  // 47: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.output:type_name -> google.protobuf.Struct
+	53,  // 48: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.error:type_name -> google.protobuf.Struct
+	54,  // 49: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	55,  // 50: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.start_time:type_name -> google.protobuf.Timestamp
+	55,  // 51: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.complete_time:type_name -> google.protobuf.Timestamp
+	53,  // 52: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.definition_snapshot:type_name -> google.protobuf.Struct
+	53,  // 53: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.visual_graph_snapshot:type_name -> google.protobuf.Struct
+	53,  // 54: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.node_snapshots:type_name -> google.protobuf.Struct
+	55,  // 55: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.last_event_time:type_name -> google.protobuf.Timestamp
+	55,  // 56: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.create_time:type_name -> google.protobuf.Timestamp
+	55,  // 57: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.update_time:type_name -> google.protobuf.Timestamp
+	53,  // 58: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.extra:type_name -> google.protobuf.Struct
+	54,  // 59: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.workflow_options:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	56,  // 60: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceResponse.nodes:type_name -> base.workflow.v1.NodeInstanceDetailReply
+	57,  // 61: base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeResponse.instance:type_name -> base.workflow.v1.InstanceDetailReply
+	58,  // 62: base.workflow.v1.WorkflowPlatformServiceGetInstanceRuntimeResponse.events:type_name -> base.workflow.v1.InstanceEventDetailReply
+	59,  // 63: base.workflow.v1.WorkflowPlatformServiceListExecutionsResponse.data:type_name -> base.workflow.v1.TemporalWorkflowExecutionReply
+	60,  // 64: base.workflow.v1.WorkflowPlatformServiceListExecutionEventsResponse.events:type_name -> base.workflow.v1.TemporalWorkflowHistoryEventReply
+	53,  // 65: base.workflow.v1.WorkflowPlatformServiceCreateScheduleRequest.input:type_name -> google.protobuf.Struct
+	61,  // 66: base.workflow.v1.WorkflowPlatformServiceCreateScheduleRequest.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
+	53,  // 67: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.input:type_name -> google.protobuf.Struct
+	61,  // 68: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
+	62,  // 69: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
+	55,  // 70: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
+	55,  // 71: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
+	55,  // 72: base.workflow.v1.WorkflowPlatformServiceCreateScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
+	53,  // 73: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleRequest.input:type_name -> google.protobuf.Struct
+	61,  // 74: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleRequest.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
+	53,  // 75: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.input:type_name -> google.protobuf.Struct
+	61,  // 76: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
+	62,  // 77: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
+	55,  // 78: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
+	55,  // 79: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
+	55,  // 80: base.workflow.v1.WorkflowPlatformServiceReplaceScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
+	53,  // 81: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.input:type_name -> google.protobuf.Struct
+	61,  // 82: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
+	62,  // 83: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
+	55,  // 84: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
+	55,  // 85: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
+	55,  // 86: base.workflow.v1.WorkflowPlatformServiceGetScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
+	63,  // 87: base.workflow.v1.WorkflowPlatformServiceListSchedulesResponse.data:type_name -> base.workflow.v1.WorkflowScheduleReply
+	53,  // 88: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.input:type_name -> google.protobuf.Struct
+	61,  // 89: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
+	62,  // 90: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
+	55,  // 91: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
+	55,  // 92: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
+	55,  // 93: base.workflow.v1.WorkflowPlatformServicePauseScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
+	53,  // 94: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.input:type_name -> google.protobuf.Struct
+	61,  // 95: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
+	62,  // 96: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
+	55,  // 97: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
+	55,  // 98: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
+	55,  // 99: base.workflow.v1.WorkflowPlatformServiceResumeScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
+	53,  // 100: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.input:type_name -> google.protobuf.Struct
+	61,  // 101: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.spec:type_name -> base.workflow.v1.WorkflowScheduleSpec
+	62,  // 102: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.recent_actions:type_name -> base.workflow.v1.WorkflowScheduleRecentAction
+	55,  // 103: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.next_action_times:type_name -> google.protobuf.Timestamp
+	55,  // 104: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.created_at:type_name -> google.protobuf.Timestamp
+	55,  // 105: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleResponse.last_update_at:type_name -> google.protobuf.Timestamp
+	64,  // 106: base.workflow.v1.WorkflowPlatformServiceListTaskQueuesResponse.data:type_name -> base.workflow.v1.TaskQueueReply
+	65,  // 107: base.workflow.v1.WorkflowPlatformServiceGetTaskQueueResponse.types:type_name -> base.workflow.v1.TaskQueueTypeReply
+	55,  // 108: base.workflow.v1.WorkflowPlatformServiceGetInstanceSummaryResponse.start_time:type_name -> google.protobuf.Timestamp
+	55,  // 109: base.workflow.v1.WorkflowPlatformServiceGetInstanceSummaryResponse.complete_time:type_name -> google.protobuf.Timestamp
+	55,  // 110: base.workflow.v1.WorkflowPlatformServiceGetInstanceSummaryResponse.update_time:type_name -> google.protobuf.Timestamp
+	55,  // 111: base.workflow.v1.WorkflowPlatformServiceCancelInstanceWithSummaryResponse.start_time:type_name -> google.protobuf.Timestamp
+	55,  // 112: base.workflow.v1.WorkflowPlatformServiceCancelInstanceWithSummaryResponse.complete_time:type_name -> google.protobuf.Timestamp
+	55,  // 113: base.workflow.v1.WorkflowPlatformServiceCancelInstanceWithSummaryResponse.update_time:type_name -> google.protobuf.Timestamp
+	55,  // 114: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceWithSummaryResponse.start_time:type_name -> google.protobuf.Timestamp
+	55,  // 115: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceWithSummaryResponse.complete_time:type_name -> google.protobuf.Timestamp
+	55,  // 116: base.workflow.v1.WorkflowPlatformServiceTerminateInstanceWithSummaryResponse.update_time:type_name -> google.protobuf.Timestamp
+	55,  // 117: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceWithSummaryResponse.start_time:type_name -> google.protobuf.Timestamp
+	55,  // 118: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceWithSummaryResponse.complete_time:type_name -> google.protobuf.Timestamp
+	55,  // 119: base.workflow.v1.WorkflowPlatformServiceRefreshInstanceWithSummaryResponse.update_time:type_name -> google.protobuf.Timestamp
+	55,  // 120: base.workflow.v1.WorkflowPlatformServiceGetScheduleSummaryResponse.last_update_at:type_name -> google.protobuf.Timestamp
+	55,  // 121: base.workflow.v1.WorkflowPlatformServiceGetScheduleSummaryResponse.next_action_times:type_name -> google.protobuf.Timestamp
+	66,  // 122: base.workflow.v1.WorkflowPlatformServiceListScheduleSummariesResponse.data:type_name -> base.workflow.v1.WorkflowScheduleSummary
+	55,  // 123: base.workflow.v1.WorkflowPlatformServicePauseScheduleWithSummaryResponse.last_update_at:type_name -> google.protobuf.Timestamp
+	55,  // 124: base.workflow.v1.WorkflowPlatformServicePauseScheduleWithSummaryResponse.next_action_times:type_name -> google.protobuf.Timestamp
+	55,  // 125: base.workflow.v1.WorkflowPlatformServiceResumeScheduleWithSummaryResponse.last_update_at:type_name -> google.protobuf.Timestamp
+	55,  // 126: base.workflow.v1.WorkflowPlatformServiceResumeScheduleWithSummaryResponse.next_action_times:type_name -> google.protobuf.Timestamp
+	55,  // 127: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleWithSummaryResponse.last_update_at:type_name -> google.protobuf.Timestamp
+	55,  // 128: base.workflow.v1.WorkflowPlatformServiceTriggerScheduleWithSummaryResponse.next_action_times:type_name -> google.protobuf.Timestamp
+	129, // [129:129] is the sub-list for method output_type
+	129, // [129:129] is the sub-list for method input_type
+	129, // [129:129] is the sub-list for extension type_name
+	129, // [129:129] is the sub-list for extension extendee
+	0,   // [0:129] is the sub-list for field type_name
 }
 
 func init() { file_base_workflow_v1_message_command_auto_proto_init() }
@@ -5338,17 +7097,22 @@ func file_base_workflow_v1_message_command_auto_proto_init() {
 	}
 	file_base_workflow_v1_message_domain_auto_proto_init()
 	file_base_workflow_v1_message_runtime_proto_init()
+	file_base_workflow_v1_message_summary_proto_init()
 	file_base_workflow_v1_message_command_auto_proto_msgTypes[1].OneofWrappers = []any{}
 	file_base_workflow_v1_message_command_auto_proto_msgTypes[3].OneofWrappers = []any{}
 	file_base_workflow_v1_message_command_auto_proto_msgTypes[5].OneofWrappers = []any{}
 	file_base_workflow_v1_message_command_auto_proto_msgTypes[7].OneofWrappers = []any{}
+	file_base_workflow_v1_message_command_auto_proto_msgTypes[35].OneofWrappers = []any{}
+	file_base_workflow_v1_message_command_auto_proto_msgTypes[37].OneofWrappers = []any{}
+	file_base_workflow_v1_message_command_auto_proto_msgTypes[39].OneofWrappers = []any{}
+	file_base_workflow_v1_message_command_auto_proto_msgTypes[41].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_workflow_v1_message_command_auto_proto_rawDesc), len(file_base_workflow_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   34,
+			NumMessages:   52,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

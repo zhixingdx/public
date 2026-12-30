@@ -14,33 +14,11 @@ import (
 	otellog "go.opentelemetry.io/otel/log"
 	sdklog "go.opentelemetry.io/otel/sdk/log"
 	"go.opentelemetry.io/otel/sdk/resource"
-	semconv "go.opentelemetry.io/otel/semconv/v1.21.0"
 )
-
-// GetOtelLogger _
-func GetOtelLogger(conf *config.Config) log.Logger {
-	otelLogger, err := NewOtelLogger(conf, conf.Server)
-	if err != nil {
-		panic(fmt.Sprintf("init otel logger error: %v", err))
-	}
-	return getLogger(conf.Server, otelLogger, conf.Logger, true)
-}
-
-// OtelLogger _
-type OtelLogger interface {
-	log.Logger
-	Close() error
-}
 
 type otelLog struct {
 	loggerProvider *sdklog.LoggerProvider
 	stdLogger      log.Logger
-}
-
-func (l *otelLog) Close() error {
-	ctx, cancel := context.WithTimeout(context.Background(), otlp.ShutdownTimeout)
-	defer cancel()
-	return l.loggerProvider.Shutdown(ctx)
 }
 
 // Log 将结构化日志发送到 OTEL，并向标准输出转发不含请求上下文的安全字段。
@@ -118,36 +96,8 @@ func extractMessage(keyValues []interface{}) string {
 	return "日志记录"
 }
 
-// NewOtelLogger _
-func NewOtelLogger(conf *config.Config, serverConfig *config.Server) (OtelLogger, error) {
-	sink, err := newOtelLogger(conf, serverConfig)
-	if err != nil {
-		return nil, err
-	}
-	return sink, nil
-}
-
-func newOtelLogger(conf *config.Config, serverConfig *config.Server) (*otelLog, error) {
-	var loggerProvider *sdklog.LoggerProvider
-	var res *resource.Resource
-	var err error
-
-	// 创建资源，设置服务信息（deployment.environment 与 trace/metrics 一致）
-	resAttrs := []attribute.KeyValue{
-		semconv.ServiceName(serverConfig.Name),
-		semconv.ServiceVersion(serverConfig.Version),
-		semconv.ServiceInstanceID(serverConfig.Id),
-		semconv.ContainerID(serverConfig.Id),
-		semconv.HostName(serverConfig.Id),
-	}
-	if serverConfig.Env != "" {
-		resAttrs = append(resAttrs, semconv.DeploymentEnvironmentKey.String(serverConfig.Env))
-	}
-	res, err = resource.New(context.Background(), resource.WithAttributes(resAttrs...))
-	if err != nil {
-		return nil, fmt.Errorf("failed to create resource: %w", err)
-	}
-
+// newOtelLogger 将日志导出和关停交给应用统一管理。
+func newOtelLogger(conf *config.Config, res *resource.Resource) (*otelLog, error) {
 	opts := conf.Logger
 	transport, err := otlp.Parse(opts.GetEndpoint(), opts.GetInsecure(), opts.GetHeaders(), otlp.Auth{Token: opts.GetToken(), Username: opts.GetUsername(), Password: opts.GetPassword()})
 	if err != nil {
@@ -171,7 +121,7 @@ func newOtelLogger(conf *config.Config, serverConfig *config.Server) (*otelLog, 
 	processor := sdklog.NewBatchProcessor(logExporter)
 
 	// 创建日志提供者
-	loggerProvider = sdklog.NewLoggerProvider(
+	loggerProvider := sdklog.NewLoggerProvider(
 		sdklog.WithProcessor(processor),
 		sdklog.WithResource(res),
 	)

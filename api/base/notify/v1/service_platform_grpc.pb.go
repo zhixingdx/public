@@ -21,27 +21,33 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	NotifyPlatformService_Health_FullMethodName            = "/base.notify.v1.NotifyPlatformService/Health"
-	NotifyPlatformService_CreateMailConfig_FullMethodName  = "/base.notify.v1.NotifyPlatformService/CreateMailConfig"
-	NotifyPlatformService_UpdateMailConfig_FullMethodName  = "/base.notify.v1.NotifyPlatformService/UpdateMailConfig"
-	NotifyPlatformService_EnableMailConfig_FullMethodName  = "/base.notify.v1.NotifyPlatformService/EnableMailConfig"
-	NotifyPlatformService_DisableMailConfig_FullMethodName = "/base.notify.v1.NotifyPlatformService/DisableMailConfig"
-	NotifyPlatformService_DeleteMailConfig_FullMethodName  = "/base.notify.v1.NotifyPlatformService/DeleteMailConfig"
-	NotifyPlatformService_RestoreMailConfig_FullMethodName = "/base.notify.v1.NotifyPlatformService/RestoreMailConfig"
-	NotifyPlatformService_GetMailConfig_FullMethodName     = "/base.notify.v1.NotifyPlatformService/GetMailConfig"
-	NotifyPlatformService_ListMailConfigs_FullMethodName   = "/base.notify.v1.NotifyPlatformService/ListMailConfigs"
-	NotifyPlatformService_CreateSmsConfig_FullMethodName   = "/base.notify.v1.NotifyPlatformService/CreateSmsConfig"
-	NotifyPlatformService_UpdateSmsConfig_FullMethodName   = "/base.notify.v1.NotifyPlatformService/UpdateSmsConfig"
-	NotifyPlatformService_EnableSmsConfig_FullMethodName   = "/base.notify.v1.NotifyPlatformService/EnableSmsConfig"
-	NotifyPlatformService_DisableSmsConfig_FullMethodName  = "/base.notify.v1.NotifyPlatformService/DisableSmsConfig"
-	NotifyPlatformService_DeleteSmsConfig_FullMethodName   = "/base.notify.v1.NotifyPlatformService/DeleteSmsConfig"
-	NotifyPlatformService_RestoreSmsConfig_FullMethodName  = "/base.notify.v1.NotifyPlatformService/RestoreSmsConfig"
-	NotifyPlatformService_GetSmsConfig_FullMethodName      = "/base.notify.v1.NotifyPlatformService/GetSmsConfig"
-	NotifyPlatformService_ListSmsConfigs_FullMethodName    = "/base.notify.v1.NotifyPlatformService/ListSmsConfigs"
-	NotifyPlatformService_GetMailRecord_FullMethodName     = "/base.notify.v1.NotifyPlatformService/GetMailRecord"
-	NotifyPlatformService_ListMailRecords_FullMethodName   = "/base.notify.v1.NotifyPlatformService/ListMailRecords"
-	NotifyPlatformService_GetSmsRecord_FullMethodName      = "/base.notify.v1.NotifyPlatformService/GetSmsRecord"
-	NotifyPlatformService_ListSmsRecords_FullMethodName    = "/base.notify.v1.NotifyPlatformService/ListSmsRecords"
+	NotifyPlatformService_Health_FullMethodName                    = "/base.notify.v1.NotifyPlatformService/Health"
+	NotifyPlatformService_CreateMailConfig_FullMethodName          = "/base.notify.v1.NotifyPlatformService/CreateMailConfig"
+	NotifyPlatformService_UpdateMailConfig_FullMethodName          = "/base.notify.v1.NotifyPlatformService/UpdateMailConfig"
+	NotifyPlatformService_EnableMailConfig_FullMethodName          = "/base.notify.v1.NotifyPlatformService/EnableMailConfig"
+	NotifyPlatformService_DisableMailConfig_FullMethodName         = "/base.notify.v1.NotifyPlatformService/DisableMailConfig"
+	NotifyPlatformService_DeleteMailConfig_FullMethodName          = "/base.notify.v1.NotifyPlatformService/DeleteMailConfig"
+	NotifyPlatformService_RestoreMailConfig_FullMethodName         = "/base.notify.v1.NotifyPlatformService/RestoreMailConfig"
+	NotifyPlatformService_GetMailConfig_FullMethodName             = "/base.notify.v1.NotifyPlatformService/GetMailConfig"
+	NotifyPlatformService_ListMailConfigs_FullMethodName           = "/base.notify.v1.NotifyPlatformService/ListMailConfigs"
+	NotifyPlatformService_CreateSmsConfig_FullMethodName           = "/base.notify.v1.NotifyPlatformService/CreateSmsConfig"
+	NotifyPlatformService_UpdateSmsConfig_FullMethodName           = "/base.notify.v1.NotifyPlatformService/UpdateSmsConfig"
+	NotifyPlatformService_EnableSmsConfig_FullMethodName           = "/base.notify.v1.NotifyPlatformService/EnableSmsConfig"
+	NotifyPlatformService_DisableSmsConfig_FullMethodName          = "/base.notify.v1.NotifyPlatformService/DisableSmsConfig"
+	NotifyPlatformService_DeleteSmsConfig_FullMethodName           = "/base.notify.v1.NotifyPlatformService/DeleteSmsConfig"
+	NotifyPlatformService_RestoreSmsConfig_FullMethodName          = "/base.notify.v1.NotifyPlatformService/RestoreSmsConfig"
+	NotifyPlatformService_GetSmsConfig_FullMethodName              = "/base.notify.v1.NotifyPlatformService/GetSmsConfig"
+	NotifyPlatformService_ListSmsConfigs_FullMethodName            = "/base.notify.v1.NotifyPlatformService/ListSmsConfigs"
+	NotifyPlatformService_GetMailRecord_FullMethodName             = "/base.notify.v1.NotifyPlatformService/GetMailRecord"
+	NotifyPlatformService_ListMailRecords_FullMethodName           = "/base.notify.v1.NotifyPlatformService/ListMailRecords"
+	NotifyPlatformService_GetSmsRecord_FullMethodName              = "/base.notify.v1.NotifyPlatformService/GetSmsRecord"
+	NotifyPlatformService_ListSmsRecords_FullMethodName            = "/base.notify.v1.NotifyPlatformService/ListSmsRecords"
+	NotifyPlatformService_ListMailChannelSummaries_FullMethodName  = "/base.notify.v1.NotifyPlatformService/ListMailChannelSummaries"
+	NotifyPlatformService_GetMailChannelSummary_FullMethodName     = "/base.notify.v1.NotifyPlatformService/GetMailChannelSummary"
+	NotifyPlatformService_ListMailDeliverySummaries_FullMethodName = "/base.notify.v1.NotifyPlatformService/ListMailDeliverySummaries"
+	NotifyPlatformService_ListSmsChannelSummaries_FullMethodName   = "/base.notify.v1.NotifyPlatformService/ListSmsChannelSummaries"
+	NotifyPlatformService_GetSmsChannelSummary_FullMethodName      = "/base.notify.v1.NotifyPlatformService/GetSmsChannelSummary"
+	NotifyPlatformService_ListSmsDeliverySummaries_FullMethodName  = "/base.notify.v1.NotifyPlatformService/ListSmsDeliverySummaries"
 )
 
 // NotifyPlatformServiceClient is the client API for NotifyPlatformService service.
@@ -111,6 +117,24 @@ type NotifyPlatformServiceClient interface {
 	// 筛选短信发送记录
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListSmsRecords(ctx context.Context, in *NotifyPlatformServiceListSmsRecordsRequest, opts ...grpc.CallOption) (*NotifyPlatformServiceListSmsRecordsResponse, error)
+	// 查询本单位邮件渠道运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListMailChannelSummaries(ctx context.Context, in *ListMailChannelSummariesRequest, opts ...grpc.CallOption) (*ListMailChannelSummariesResponse, error)
+	// 按单位和渠道标识核验邮件渠道状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetMailChannelSummary(ctx context.Context, in *GetMailChannelSummaryRequest, opts ...grpc.CallOption) (*GetMailChannelSummaryResponse, error)
+	// 查询本单位邮件投递状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListMailDeliverySummaries(ctx context.Context, in *ListMailDeliverySummariesRequest, opts ...grpc.CallOption) (*ListMailDeliverySummariesResponse, error)
+	// 查询本单位短信渠道运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListSmsChannelSummaries(ctx context.Context, in *ListSmsChannelSummariesRequest, opts ...grpc.CallOption) (*ListSmsChannelSummariesResponse, error)
+	// 按单位和渠道标识核验短信渠道状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetSmsChannelSummary(ctx context.Context, in *GetSmsChannelSummaryRequest, opts ...grpc.CallOption) (*GetSmsChannelSummaryResponse, error)
+	// 查询本单位短信投递状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListSmsDeliverySummaries(ctx context.Context, in *ListSmsDeliverySummariesRequest, opts ...grpc.CallOption) (*ListSmsDeliverySummariesResponse, error)
 }
 
 type notifyPlatformServiceClient struct {
@@ -331,6 +355,66 @@ func (c *notifyPlatformServiceClient) ListSmsRecords(ctx context.Context, in *No
 	return out, nil
 }
 
+func (c *notifyPlatformServiceClient) ListMailChannelSummaries(ctx context.Context, in *ListMailChannelSummariesRequest, opts ...grpc.CallOption) (*ListMailChannelSummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMailChannelSummariesResponse)
+	err := c.cc.Invoke(ctx, NotifyPlatformService_ListMailChannelSummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *notifyPlatformServiceClient) GetMailChannelSummary(ctx context.Context, in *GetMailChannelSummaryRequest, opts ...grpc.CallOption) (*GetMailChannelSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMailChannelSummaryResponse)
+	err := c.cc.Invoke(ctx, NotifyPlatformService_GetMailChannelSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *notifyPlatformServiceClient) ListMailDeliverySummaries(ctx context.Context, in *ListMailDeliverySummariesRequest, opts ...grpc.CallOption) (*ListMailDeliverySummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMailDeliverySummariesResponse)
+	err := c.cc.Invoke(ctx, NotifyPlatformService_ListMailDeliverySummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *notifyPlatformServiceClient) ListSmsChannelSummaries(ctx context.Context, in *ListSmsChannelSummariesRequest, opts ...grpc.CallOption) (*ListSmsChannelSummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListSmsChannelSummariesResponse)
+	err := c.cc.Invoke(ctx, NotifyPlatformService_ListSmsChannelSummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *notifyPlatformServiceClient) GetSmsChannelSummary(ctx context.Context, in *GetSmsChannelSummaryRequest, opts ...grpc.CallOption) (*GetSmsChannelSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetSmsChannelSummaryResponse)
+	err := c.cc.Invoke(ctx, NotifyPlatformService_GetSmsChannelSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *notifyPlatformServiceClient) ListSmsDeliverySummaries(ctx context.Context, in *ListSmsDeliverySummariesRequest, opts ...grpc.CallOption) (*ListSmsDeliverySummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListSmsDeliverySummariesResponse)
+	err := c.cc.Invoke(ctx, NotifyPlatformService_ListSmsDeliverySummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // NotifyPlatformServiceServer is the server API for NotifyPlatformService service.
 // All implementations must embed UnimplementedNotifyPlatformServiceServer
 // for forward compatibility.
@@ -398,6 +482,24 @@ type NotifyPlatformServiceServer interface {
 	// 筛选短信发送记录
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListSmsRecords(context.Context, *NotifyPlatformServiceListSmsRecordsRequest) (*NotifyPlatformServiceListSmsRecordsResponse, error)
+	// 查询本单位邮件渠道运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListMailChannelSummaries(context.Context, *ListMailChannelSummariesRequest) (*ListMailChannelSummariesResponse, error)
+	// 按单位和渠道标识核验邮件渠道状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetMailChannelSummary(context.Context, *GetMailChannelSummaryRequest) (*GetMailChannelSummaryResponse, error)
+	// 查询本单位邮件投递状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListMailDeliverySummaries(context.Context, *ListMailDeliverySummariesRequest) (*ListMailDeliverySummariesResponse, error)
+	// 查询本单位短信渠道运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListSmsChannelSummaries(context.Context, *ListSmsChannelSummariesRequest) (*ListSmsChannelSummariesResponse, error)
+	// 按单位和渠道标识核验短信渠道状态。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	GetSmsChannelSummary(context.Context, *GetSmsChannelSummaryRequest) (*GetSmsChannelSummaryResponse, error)
+	// 查询本单位短信投递状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListSmsDeliverySummaries(context.Context, *ListSmsDeliverySummariesRequest) (*ListSmsDeliverySummariesResponse, error)
 	mustEmbedUnimplementedNotifyPlatformServiceServer()
 }
 
@@ -470,6 +572,24 @@ func (UnimplementedNotifyPlatformServiceServer) GetSmsRecord(context.Context, *N
 }
 func (UnimplementedNotifyPlatformServiceServer) ListSmsRecords(context.Context, *NotifyPlatformServiceListSmsRecordsRequest) (*NotifyPlatformServiceListSmsRecordsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSmsRecords not implemented")
+}
+func (UnimplementedNotifyPlatformServiceServer) ListMailChannelSummaries(context.Context, *ListMailChannelSummariesRequest) (*ListMailChannelSummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMailChannelSummaries not implemented")
+}
+func (UnimplementedNotifyPlatformServiceServer) GetMailChannelSummary(context.Context, *GetMailChannelSummaryRequest) (*GetMailChannelSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMailChannelSummary not implemented")
+}
+func (UnimplementedNotifyPlatformServiceServer) ListMailDeliverySummaries(context.Context, *ListMailDeliverySummariesRequest) (*ListMailDeliverySummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMailDeliverySummaries not implemented")
+}
+func (UnimplementedNotifyPlatformServiceServer) ListSmsChannelSummaries(context.Context, *ListSmsChannelSummariesRequest) (*ListSmsChannelSummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSmsChannelSummaries not implemented")
+}
+func (UnimplementedNotifyPlatformServiceServer) GetSmsChannelSummary(context.Context, *GetSmsChannelSummaryRequest) (*GetSmsChannelSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSmsChannelSummary not implemented")
+}
+func (UnimplementedNotifyPlatformServiceServer) ListSmsDeliverySummaries(context.Context, *ListSmsDeliverySummariesRequest) (*ListSmsDeliverySummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSmsDeliverySummaries not implemented")
 }
 func (UnimplementedNotifyPlatformServiceServer) mustEmbedUnimplementedNotifyPlatformServiceServer() {}
 func (UnimplementedNotifyPlatformServiceServer) testEmbeddedByValue()                               {}
@@ -870,6 +990,114 @@ func _NotifyPlatformService_ListSmsRecords_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _NotifyPlatformService_ListMailChannelSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMailChannelSummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NotifyPlatformServiceServer).ListMailChannelSummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NotifyPlatformService_ListMailChannelSummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NotifyPlatformServiceServer).ListMailChannelSummaries(ctx, req.(*ListMailChannelSummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _NotifyPlatformService_GetMailChannelSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMailChannelSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NotifyPlatformServiceServer).GetMailChannelSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NotifyPlatformService_GetMailChannelSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NotifyPlatformServiceServer).GetMailChannelSummary(ctx, req.(*GetMailChannelSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _NotifyPlatformService_ListMailDeliverySummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMailDeliverySummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NotifyPlatformServiceServer).ListMailDeliverySummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NotifyPlatformService_ListMailDeliverySummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NotifyPlatformServiceServer).ListMailDeliverySummaries(ctx, req.(*ListMailDeliverySummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _NotifyPlatformService_ListSmsChannelSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSmsChannelSummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NotifyPlatformServiceServer).ListSmsChannelSummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NotifyPlatformService_ListSmsChannelSummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NotifyPlatformServiceServer).ListSmsChannelSummaries(ctx, req.(*ListSmsChannelSummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _NotifyPlatformService_GetSmsChannelSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetSmsChannelSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NotifyPlatformServiceServer).GetSmsChannelSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NotifyPlatformService_GetSmsChannelSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NotifyPlatformServiceServer).GetSmsChannelSummary(ctx, req.(*GetSmsChannelSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _NotifyPlatformService_ListSmsDeliverySummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSmsDeliverySummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NotifyPlatformServiceServer).ListSmsDeliverySummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NotifyPlatformService_ListSmsDeliverySummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NotifyPlatformServiceServer).ListSmsDeliverySummaries(ctx, req.(*ListSmsDeliverySummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // NotifyPlatformService_ServiceDesc is the grpc.ServiceDesc for NotifyPlatformService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -960,6 +1188,30 @@ var NotifyPlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListSmsRecords",
 			Handler:    _NotifyPlatformService_ListSmsRecords_Handler,
+		},
+		{
+			MethodName: "ListMailChannelSummaries",
+			Handler:    _NotifyPlatformService_ListMailChannelSummaries_Handler,
+		},
+		{
+			MethodName: "GetMailChannelSummary",
+			Handler:    _NotifyPlatformService_GetMailChannelSummary_Handler,
+		},
+		{
+			MethodName: "ListMailDeliverySummaries",
+			Handler:    _NotifyPlatformService_ListMailDeliverySummaries_Handler,
+		},
+		{
+			MethodName: "ListSmsChannelSummaries",
+			Handler:    _NotifyPlatformService_ListSmsChannelSummaries_Handler,
+		},
+		{
+			MethodName: "GetSmsChannelSummary",
+			Handler:    _NotifyPlatformService_GetSmsChannelSummary_Handler,
+		},
+		{
+			MethodName: "ListSmsDeliverySummaries",
+			Handler:    _NotifyPlatformService_ListSmsDeliverySummaries_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

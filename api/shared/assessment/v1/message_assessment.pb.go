@@ -27,67 +27,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// 员工与成员的账号归属始终由会话核验。仅治理名单可传入显式人员引用。
-type CandidateRef struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	CandidateTenantId string                 `protobuf:"bytes,1,opt,name=candidate_tenant_id,json=candidateTenantId,proto3" json:"candidate_tenant_id,omitempty"`
-	CandidateType     string                 `protobuf:"bytes,2,opt,name=candidate_type,json=candidateType,proto3" json:"candidate_type,omitempty"`
-	CandidateId       string                 `protobuf:"bytes,3,opt,name=candidate_id,json=candidateId,proto3" json:"candidate_id,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *CandidateRef) Reset() {
-	*x = CandidateRef{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CandidateRef) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CandidateRef) ProtoMessage() {}
-
-func (x *CandidateRef) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CandidateRef.ProtoReflect.Descriptor instead.
-func (*CandidateRef) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *CandidateRef) GetCandidateTenantId() string {
-	if x != nil {
-		return x.CandidateTenantId
-	}
-	return ""
-}
-
-func (x *CandidateRef) GetCandidateType() string {
-	if x != nil {
-		return x.CandidateType
-	}
-	return ""
-}
-
-func (x *CandidateRef) GetCandidateId() string {
-	if x != nil {
-		return x.CandidateId
-	}
-	return ""
-}
-
+// 批次可见范围按员工与成员分别授权。
 type Audience struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	VisibilityScope string                 `protobuf:"bytes,1,opt,name=visibility_scope,json=visibilityScope,proto3" json:"visibility_scope,omitempty"`
@@ -100,7 +40,7 @@ type Audience struct {
 
 func (x *Audience) Reset() {
 	*x = Audience{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[1]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -112,7 +52,7 @@ func (x *Audience) String() string {
 func (*Audience) ProtoMessage() {}
 
 func (x *Audience) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[1]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -125,7 +65,7 @@ func (x *Audience) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Audience.ProtoReflect.Descriptor instead.
 func (*Audience) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{1}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Audience) GetVisibilityScope() string {
@@ -166,7 +106,7 @@ type Ack struct {
 
 func (x *Ack) Reset() {
 	*x = Ack{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[2]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -178,7 +118,7 @@ func (x *Ack) String() string {
 func (*Ack) ProtoMessage() {}
 
 func (x *Ack) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[2]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -191,7 +131,7 @@ func (x *Ack) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Ack.ProtoReflect.Descriptor instead.
 func (*Ack) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{2}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *Ack) GetId() string {
@@ -218,7 +158,7 @@ type AccessAck struct {
 
 func (x *AccessAck) Reset() {
 	*x = AccessAck{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[3]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -230,7 +170,7 @@ func (x *AccessAck) String() string {
 func (*AccessAck) ProtoMessage() {}
 
 func (x *AccessAck) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[3]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -243,7 +183,7 @@ func (x *AccessAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccessAck.ProtoReflect.Descriptor instead.
 func (*AccessAck) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{3}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *AccessAck) GetId() string {
@@ -272,7 +212,7 @@ type CreateBankRequest struct {
 
 func (x *CreateBankRequest) Reset() {
 	*x = CreateBankRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[4]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -284,7 +224,7 @@ func (x *CreateBankRequest) String() string {
 func (*CreateBankRequest) ProtoMessage() {}
 
 func (x *CreateBankRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[4]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -297,7 +237,7 @@ func (x *CreateBankRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateBankRequest.ProtoReflect.Descriptor instead.
 func (*CreateBankRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{4}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CreateBankRequest) GetCommandId() string {
@@ -340,7 +280,7 @@ type ListBanksRequest struct {
 
 func (x *ListBanksRequest) Reset() {
 	*x = ListBanksRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[5]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -352,7 +292,7 @@ func (x *ListBanksRequest) String() string {
 func (*ListBanksRequest) ProtoMessage() {}
 
 func (x *ListBanksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[5]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -365,7 +305,7 @@ func (x *ListBanksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBanksRequest.ProtoReflect.Descriptor instead.
 func (*ListBanksRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{5}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ListBanksRequest) GetPage() int32 {
@@ -410,7 +350,7 @@ type ChangeBankRequest struct {
 
 func (x *ChangeBankRequest) Reset() {
 	*x = ChangeBankRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[6]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -422,7 +362,7 @@ func (x *ChangeBankRequest) String() string {
 func (*ChangeBankRequest) ProtoMessage() {}
 
 func (x *ChangeBankRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[6]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -435,7 +375,7 @@ func (x *ChangeBankRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeBankRequest.ProtoReflect.Descriptor instead.
 func (*ChangeBankRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{6}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ChangeBankRequest) GetCommandId() string {
@@ -496,7 +436,7 @@ type SetBankGrantRequest struct {
 
 func (x *SetBankGrantRequest) Reset() {
 	*x = SetBankGrantRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[7]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -508,7 +448,7 @@ func (x *SetBankGrantRequest) String() string {
 func (*SetBankGrantRequest) ProtoMessage() {}
 
 func (x *SetBankGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[7]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -521,7 +461,7 @@ func (x *SetBankGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetBankGrantRequest.ProtoReflect.Descriptor instead.
 func (*SetBankGrantRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{7}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *SetBankGrantRequest) GetCommandId() string {
@@ -596,7 +536,7 @@ type BankView struct {
 
 func (x *BankView) Reset() {
 	*x = BankView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[8]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -608,7 +548,7 @@ func (x *BankView) String() string {
 func (*BankView) ProtoMessage() {}
 
 func (x *BankView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[8]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -621,7 +561,7 @@ func (x *BankView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankView.ProtoReflect.Descriptor instead.
 func (*BankView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{8}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *BankView) GetId() string {
@@ -692,7 +632,7 @@ type BankPage struct {
 
 func (x *BankPage) Reset() {
 	*x = BankPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[9]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -704,7 +644,7 @@ func (x *BankPage) String() string {
 func (*BankPage) ProtoMessage() {}
 
 func (x *BankPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[9]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -717,7 +657,7 @@ func (x *BankPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BankPage.ProtoReflect.Descriptor instead.
 func (*BankPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{9}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *BankPage) GetData() []*BankView {
@@ -759,7 +699,7 @@ type Choice struct {
 
 func (x *Choice) Reset() {
 	*x = Choice{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[10]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -771,7 +711,7 @@ func (x *Choice) String() string {
 func (*Choice) ProtoMessage() {}
 
 func (x *Choice) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[10]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -784,7 +724,7 @@ func (x *Choice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Choice.ProtoReflect.Descriptor instead.
 func (*Choice) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{10}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *Choice) GetOptionKey() string {
@@ -815,7 +755,7 @@ type Interaction struct {
 
 func (x *Interaction) Reset() {
 	*x = Interaction{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[11]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -827,7 +767,7 @@ func (x *Interaction) String() string {
 func (*Interaction) ProtoMessage() {}
 
 func (x *Interaction) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[11]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -840,7 +780,7 @@ func (x *Interaction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Interaction.ProtoReflect.Descriptor instead.
 func (*Interaction) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{11}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Interaction) GetKind() string {
@@ -896,7 +836,7 @@ type ResponseDeclaration struct {
 
 func (x *ResponseDeclaration) Reset() {
 	*x = ResponseDeclaration{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[12]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -908,7 +848,7 @@ func (x *ResponseDeclaration) String() string {
 func (*ResponseDeclaration) ProtoMessage() {}
 
 func (x *ResponseDeclaration) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[12]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -921,7 +861,7 @@ func (x *ResponseDeclaration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResponseDeclaration.ProtoReflect.Descriptor instead.
 func (*ResponseDeclaration) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{12}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ResponseDeclaration) GetIdentifier() string {
@@ -956,7 +896,7 @@ type ResponseSpec struct {
 
 func (x *ResponseSpec) Reset() {
 	*x = ResponseSpec{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[13]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -968,7 +908,7 @@ func (x *ResponseSpec) String() string {
 func (*ResponseSpec) ProtoMessage() {}
 
 func (x *ResponseSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[13]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -981,7 +921,7 @@ func (x *ResponseSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResponseSpec.ProtoReflect.Descriptor instead.
 func (*ResponseSpec) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{13}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ResponseSpec) GetInteractions() []*Interaction {
@@ -1019,7 +959,7 @@ type MediaRef struct {
 
 func (x *MediaRef) Reset() {
 	*x = MediaRef{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[14]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1031,7 +971,7 @@ func (x *MediaRef) String() string {
 func (*MediaRef) ProtoMessage() {}
 
 func (x *MediaRef) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[14]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1044,7 +984,7 @@ func (x *MediaRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaRef.ProtoReflect.Descriptor instead.
 func (*MediaRef) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{14}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *MediaRef) GetAssetId() string {
@@ -1103,7 +1043,7 @@ type AgentBindingRef struct {
 
 func (x *AgentBindingRef) Reset() {
 	*x = AgentBindingRef{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[15]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1115,7 +1055,7 @@ func (x *AgentBindingRef) String() string {
 func (*AgentBindingRef) ProtoMessage() {}
 
 func (x *AgentBindingRef) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[15]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1128,7 +1068,7 @@ func (x *AgentBindingRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentBindingRef.ProtoReflect.Descriptor instead.
 func (*AgentBindingRef) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{15}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *AgentBindingRef) GetBindingId() string {
@@ -1183,7 +1123,7 @@ type BindingChoice struct {
 
 func (x *BindingChoice) Reset() {
 	*x = BindingChoice{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[16]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1195,7 +1135,7 @@ func (x *BindingChoice) String() string {
 func (*BindingChoice) ProtoMessage() {}
 
 func (x *BindingChoice) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[16]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1208,7 +1148,7 @@ func (x *BindingChoice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindingChoice.ProtoReflect.Descriptor instead.
 func (*BindingChoice) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{16}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *BindingChoice) GetBindingId() string {
@@ -1277,7 +1217,7 @@ type GraderSelection struct {
 
 func (x *GraderSelection) Reset() {
 	*x = GraderSelection{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[17]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1289,7 +1229,7 @@ func (x *GraderSelection) String() string {
 func (*GraderSelection) ProtoMessage() {}
 
 func (x *GraderSelection) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[17]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1302,7 +1242,7 @@ func (x *GraderSelection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GraderSelection.ProtoReflect.Descriptor instead.
 func (*GraderSelection) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{17}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GraderSelection) GetMode() string {
@@ -1333,7 +1273,7 @@ type ProcessingRights struct {
 
 func (x *ProcessingRights) Reset() {
 	*x = ProcessingRights{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[18]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1345,7 +1285,7 @@ func (x *ProcessingRights) String() string {
 func (*ProcessingRights) ProtoMessage() {}
 
 func (x *ProcessingRights) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[18]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1358,7 +1298,7 @@ func (x *ProcessingRights) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessingRights.ProtoReflect.Descriptor instead.
 func (*ProcessingRights) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{18}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ProcessingRights) GetAllowed() bool {
@@ -1418,7 +1358,7 @@ type RightsSpec struct {
 
 func (x *RightsSpec) Reset() {
 	*x = RightsSpec{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[19]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1430,7 +1370,7 @@ func (x *RightsSpec) String() string {
 func (*RightsSpec) ProtoMessage() {}
 
 func (x *RightsSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[19]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1443,7 +1383,7 @@ func (x *RightsSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RightsSpec.ProtoReflect.Descriptor instead.
 func (*RightsSpec) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{19}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *RightsSpec) GetLicenseRef() string {
@@ -1514,7 +1454,7 @@ type NodeInput struct {
 
 func (x *NodeInput) Reset() {
 	*x = NodeInput{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[20]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1526,7 +1466,7 @@ func (x *NodeInput) String() string {
 func (*NodeInput) ProtoMessage() {}
 
 func (x *NodeInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[20]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1539,7 +1479,7 @@ func (x *NodeInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeInput.ProtoReflect.Descriptor instead.
 func (*NodeInput) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{20}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *NodeInput) GetNodeKey() string {
@@ -1629,7 +1569,7 @@ type ChoiceKeys struct {
 
 func (x *ChoiceKeys) Reset() {
 	*x = ChoiceKeys{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[21]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1641,7 +1581,7 @@ func (x *ChoiceKeys) String() string {
 func (*ChoiceKeys) ProtoMessage() {}
 
 func (x *ChoiceKeys) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[21]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1654,12 +1594,109 @@ func (x *ChoiceKeys) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChoiceKeys.ProtoReflect.Descriptor instead.
 func (*ChoiceKeys) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{21}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ChoiceKeys) GetOptionKeys() []string {
 	if x != nil {
 		return x.OptionKeys
+	}
+	return nil
+}
+
+// 量表选项只按稳定键匹配。分值以百分之一为单位，显式零分也是有效响应。
+type ScaleOption struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OptionKey     string                 `protobuf:"bytes,1,opt,name=option_key,json=optionKey,proto3" json:"option_key,omitempty"`
+	ScoreUnits    *int64                 `protobuf:"varint,2,opt,name=score_units,json=scoreUnits,proto3,oneof" json:"score_units,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScaleOption) Reset() {
+	*x = ScaleOption{}
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScaleOption) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScaleOption) ProtoMessage() {}
+
+func (x *ScaleOption) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScaleOption.ProtoReflect.Descriptor instead.
+func (*ScaleOption) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *ScaleOption) GetOptionKey() string {
+	if x != nil {
+		return x.OptionKey
+	}
+	return ""
+}
+
+func (x *ScaleOption) GetScoreUnits() int64 {
+	if x != nil && x.ScoreUnits != nil {
+		return *x.ScoreUnits
+	}
+	return 0
+}
+
+type ScaleMapping struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Options       []*ScaleOption         `protobuf:"bytes,1,rep,name=options,proto3" json:"options,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScaleMapping) Reset() {
+	*x = ScaleMapping{}
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScaleMapping) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScaleMapping) ProtoMessage() {}
+
+func (x *ScaleMapping) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScaleMapping.ProtoReflect.Descriptor instead.
+func (*ScaleMapping) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *ScaleMapping) GetOptions() []*ScaleOption {
+	if x != nil {
+		return x.Options
 	}
 	return nil
 }
@@ -1680,7 +1717,7 @@ type BlankRule struct {
 
 func (x *BlankRule) Reset() {
 	*x = BlankRule{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[22]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1692,7 +1729,7 @@ func (x *BlankRule) String() string {
 func (*BlankRule) ProtoMessage() {}
 
 func (x *BlankRule) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[22]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1705,7 +1742,7 @@ func (x *BlankRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlankRule.ProtoReflect.Descriptor instead.
 func (*BlankRule) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{22}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *BlankRule) GetBlankKey() string {
@@ -1773,7 +1810,7 @@ type BlankRules struct {
 
 func (x *BlankRules) Reset() {
 	*x = BlankRules{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[23]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1785,7 +1822,7 @@ func (x *BlankRules) String() string {
 func (*BlankRules) ProtoMessage() {}
 
 func (x *BlankRules) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[23]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1798,7 +1835,7 @@ func (x *BlankRules) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlankRules.ProtoReflect.Descriptor instead.
 func (*BlankRules) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{23}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *BlankRules) GetEntries() []*BlankRule {
@@ -1818,7 +1855,7 @@ type ManualCriteria struct {
 
 func (x *ManualCriteria) Reset() {
 	*x = ManualCriteria{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[24]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1830,7 +1867,7 @@ func (x *ManualCriteria) String() string {
 func (*ManualCriteria) ProtoMessage() {}
 
 func (x *ManualCriteria) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[24]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1843,7 +1880,7 @@ func (x *ManualCriteria) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManualCriteria.ProtoReflect.Descriptor instead.
 func (*ManualCriteria) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{24}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ManualCriteria) GetGuidance() string {
@@ -1870,6 +1907,7 @@ type SecretSpec struct {
 	//	*SecretSpec_ChoiceKeys
 	//	*SecretSpec_BlankRules
 	//	*SecretSpec_ManualCriteria
+	//	*SecretSpec_ScaleMapping
 	Basis         isSecretSpec_Basis `protobuf_oneof:"basis"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1877,7 +1915,7 @@ type SecretSpec struct {
 
 func (x *SecretSpec) Reset() {
 	*x = SecretSpec{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[25]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1889,7 +1927,7 @@ func (x *SecretSpec) String() string {
 func (*SecretSpec) ProtoMessage() {}
 
 func (x *SecretSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[25]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1902,7 +1940,7 @@ func (x *SecretSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecretSpec.ProtoReflect.Descriptor instead.
 func (*SecretSpec) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{25}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *SecretSpec) GetScorerVersion() string {
@@ -1960,6 +1998,15 @@ func (x *SecretSpec) GetManualCriteria() *ManualCriteria {
 	return nil
 }
 
+func (x *SecretSpec) GetScaleMapping() *ScaleMapping {
+	if x != nil {
+		if x, ok := x.Basis.(*SecretSpec_ScaleMapping); ok {
+			return x.ScaleMapping
+		}
+	}
+	return nil
+}
+
 type isSecretSpec_Basis interface {
 	isSecretSpec_Basis()
 }
@@ -1976,11 +2023,17 @@ type SecretSpec_ManualCriteria struct {
 	ManualCriteria *ManualCriteria `protobuf:"bytes,6,opt,name=manual_criteria,json=manualCriteria,proto3,oneof"`
 }
 
+type SecretSpec_ScaleMapping struct {
+	ScaleMapping *ScaleMapping `protobuf:"bytes,7,opt,name=scale_mapping,json=scaleMapping,proto3,oneof"`
+}
+
 func (*SecretSpec_ChoiceKeys) isSecretSpec_Basis() {}
 
 func (*SecretSpec_BlankRules) isSecretSpec_Basis() {}
 
 func (*SecretSpec_ManualCriteria) isSecretSpec_Basis() {}
+
+func (*SecretSpec_ScaleMapping) isSecretSpec_Basis() {}
 
 type SecretChange struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1993,7 +2046,7 @@ type SecretChange struct {
 
 func (x *SecretChange) Reset() {
 	*x = SecretChange{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[26]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2005,7 +2058,7 @@ func (x *SecretChange) String() string {
 func (*SecretChange) ProtoMessage() {}
 
 func (x *SecretChange) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[26]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2018,7 +2071,7 @@ func (x *SecretChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecretChange.ProtoReflect.Descriptor instead.
 func (*SecretChange) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{26}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *SecretChange) GetNodeKey() string {
@@ -2053,7 +2106,7 @@ type SecretKey struct {
 
 func (x *SecretKey) Reset() {
 	*x = SecretKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[27]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2065,7 +2118,7 @@ func (x *SecretKey) String() string {
 func (*SecretKey) ProtoMessage() {}
 
 func (x *SecretKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[27]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2078,7 +2131,7 @@ func (x *SecretKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecretKey.ProtoReflect.Descriptor instead.
 func (*SecretKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{27}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *SecretKey) GetQuestionVersionId() string {
@@ -2112,7 +2165,7 @@ type SecretView struct {
 
 func (x *SecretView) Reset() {
 	*x = SecretView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[28]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2124,7 +2177,7 @@ func (x *SecretView) String() string {
 func (*SecretView) ProtoMessage() {}
 
 func (x *SecretView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[28]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2137,7 +2190,7 @@ func (x *SecretView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecretView.ProtoReflect.Descriptor instead.
 func (*SecretView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{28}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *SecretView) GetSpec() *SecretSpec {
@@ -2163,7 +2216,7 @@ type MetadataPatch struct {
 
 func (x *MetadataPatch) Reset() {
 	*x = MetadataPatch{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[29]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2175,7 +2228,7 @@ func (x *MetadataPatch) String() string {
 func (*MetadataPatch) ProtoMessage() {}
 
 func (x *MetadataPatch) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[29]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2188,7 +2241,7 @@ func (x *MetadataPatch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataPatch.ProtoReflect.Descriptor instead.
 func (*MetadataPatch) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{29}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *MetadataPatch) GetSpaces() []*v1.ResourceMetadataSpace {
@@ -2216,7 +2269,7 @@ type QuestionBody struct {
 
 func (x *QuestionBody) Reset() {
 	*x = QuestionBody{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[30]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2228,7 +2281,7 @@ func (x *QuestionBody) String() string {
 func (*QuestionBody) ProtoMessage() {}
 
 func (x *QuestionBody) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[30]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2241,7 +2294,7 @@ func (x *QuestionBody) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuestionBody.ProtoReflect.Descriptor instead.
 func (*QuestionBody) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{30}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *QuestionBody) GetSchemaVersion() int32 {
@@ -2326,7 +2379,7 @@ type SaveQuestionDraftRequest struct {
 
 func (x *SaveQuestionDraftRequest) Reset() {
 	*x = SaveQuestionDraftRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[31]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2338,7 +2391,7 @@ func (x *SaveQuestionDraftRequest) String() string {
 func (*SaveQuestionDraftRequest) ProtoMessage() {}
 
 func (x *SaveQuestionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[31]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2351,7 +2404,7 @@ func (x *SaveQuestionDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveQuestionDraftRequest.ProtoReflect.Descriptor instead.
 func (*SaveQuestionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{31}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *SaveQuestionDraftRequest) GetCommandId() string {
@@ -2394,7 +2447,7 @@ type DeriveQuestionDraftRequest struct {
 
 func (x *DeriveQuestionDraftRequest) Reset() {
 	*x = DeriveQuestionDraftRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[32]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2406,7 +2459,7 @@ func (x *DeriveQuestionDraftRequest) String() string {
 func (*DeriveQuestionDraftRequest) ProtoMessage() {}
 
 func (x *DeriveQuestionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[32]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2419,7 +2472,7 @@ func (x *DeriveQuestionDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeriveQuestionDraftRequest.ProtoReflect.Descriptor instead.
 func (*DeriveQuestionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{32}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *DeriveQuestionDraftRequest) GetCommandId() string {
@@ -2450,202 +2503,6 @@ func (x *DeriveQuestionDraftRequest) GetRightsRef() string {
 	return ""
 }
 
-type Level struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Label         string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
-	Units         int64                  `protobuf:"varint,2,opt,name=units,proto3" json:"units,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Level) Reset() {
-	*x = Level{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[33]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Level) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Level) ProtoMessage() {}
-
-func (x *Level) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[33]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Level.ProtoReflect.Descriptor instead.
-func (*Level) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{33}
-}
-
-func (x *Level) GetLabel() string {
-	if x != nil {
-		return x.Label
-	}
-	return ""
-}
-
-func (x *Level) GetUnits() int64 {
-	if x != nil {
-		return x.Units
-	}
-	return 0
-}
-
-type Criterion struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	CriterionKey  string                 `protobuf:"bytes,1,opt,name=criterion_key,json=criterionKey,proto3" json:"criterion_key,omitempty"`
-	Description   string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
-	MaxUnits      int64                  `protobuf:"varint,3,opt,name=max_units,json=maxUnits,proto3" json:"max_units,omitempty"`
-	Levels        []*Level               `protobuf:"bytes,4,rep,name=levels,proto3" json:"levels,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Criterion) Reset() {
-	*x = Criterion{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[34]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Criterion) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Criterion) ProtoMessage() {}
-
-func (x *Criterion) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[34]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Criterion.ProtoReflect.Descriptor instead.
-func (*Criterion) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{34}
-}
-
-func (x *Criterion) GetCriterionKey() string {
-	if x != nil {
-		return x.CriterionKey
-	}
-	return ""
-}
-
-func (x *Criterion) GetDescription() string {
-	if x != nil {
-		return x.Description
-	}
-	return ""
-}
-
-func (x *Criterion) GetMaxUnits() int64 {
-	if x != nil {
-		return x.MaxUnits
-	}
-	return 0
-}
-
-func (x *Criterion) GetLevels() []*Level {
-	if x != nil {
-		return x.Levels
-	}
-	return nil
-}
-
-type RubricBody struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	SchemaVersion int32                  `protobuf:"varint,1,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	MaxUnits      int64                  `protobuf:"varint,3,opt,name=max_units,json=maxUnits,proto3" json:"max_units,omitempty"`
-	Criteria      []*Criterion           `protobuf:"bytes,4,rep,name=criteria,proto3" json:"criteria,omitempty"`
-	Rounding      string                 `protobuf:"bytes,5,opt,name=rounding,proto3" json:"rounding,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RubricBody) Reset() {
-	*x = RubricBody{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[35]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RubricBody) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RubricBody) ProtoMessage() {}
-
-func (x *RubricBody) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[35]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RubricBody.ProtoReflect.Descriptor instead.
-func (*RubricBody) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{35}
-}
-
-func (x *RubricBody) GetSchemaVersion() int32 {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return 0
-}
-
-func (x *RubricBody) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *RubricBody) GetMaxUnits() int64 {
-	if x != nil {
-		return x.MaxUnits
-	}
-	return 0
-}
-
-func (x *RubricBody) GetCriteria() []*Criterion {
-	if x != nil {
-		return x.Criteria
-	}
-	return nil
-}
-
-func (x *RubricBody) GetRounding() string {
-	if x != nil {
-		return x.Rounding
-	}
-	return ""
-}
-
 type SaveRubricDraftRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
@@ -2657,7 +2514,7 @@ type SaveRubricDraftRequest struct {
 
 func (x *SaveRubricDraftRequest) Reset() {
 	*x = SaveRubricDraftRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[36]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2669,7 +2526,7 @@ func (x *SaveRubricDraftRequest) String() string {
 func (*SaveRubricDraftRequest) ProtoMessage() {}
 
 func (x *SaveRubricDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[36]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2682,7 +2539,7 @@ func (x *SaveRubricDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveRubricDraftRequest.ProtoReflect.Descriptor instead.
 func (*SaveRubricDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{36}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *SaveRubricDraftRequest) GetCommandId() string {
@@ -2717,7 +2574,7 @@ type LeafUnits struct {
 
 func (x *LeafUnits) Reset() {
 	*x = LeafUnits{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[37]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2729,7 +2586,7 @@ func (x *LeafUnits) String() string {
 func (*LeafUnits) ProtoMessage() {}
 
 func (x *LeafUnits) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[37]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2742,7 +2599,7 @@ func (x *LeafUnits) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeafUnits.ProtoReflect.Descriptor instead.
 func (*LeafUnits) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{37}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *LeafUnits) GetNodeKey() string {
@@ -2769,7 +2626,7 @@ type GraderOverride struct {
 
 func (x *GraderOverride) Reset() {
 	*x = GraderOverride{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[38]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2781,7 +2638,7 @@ func (x *GraderOverride) String() string {
 func (*GraderOverride) ProtoMessage() {}
 
 func (x *GraderOverride) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[38]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2794,7 +2651,7 @@ func (x *GraderOverride) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GraderOverride.ProtoReflect.Descriptor instead.
 func (*GraderOverride) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{38}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GraderOverride) GetNodeKey() string {
@@ -2826,7 +2683,7 @@ type Slot struct {
 
 func (x *Slot) Reset() {
 	*x = Slot{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[39]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2838,7 +2695,7 @@ func (x *Slot) String() string {
 func (*Slot) ProtoMessage() {}
 
 func (x *Slot) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[39]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2851,7 +2708,7 @@ func (x *Slot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Slot.ProtoReflect.Descriptor instead.
 func (*Slot) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{39}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *Slot) GetSlotKey() string {
@@ -2917,7 +2774,7 @@ type Section struct {
 
 func (x *Section) Reset() {
 	*x = Section{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[40]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2929,7 +2786,7 @@ func (x *Section) String() string {
 func (*Section) ProtoMessage() {}
 
 func (x *Section) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[40]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2942,7 +2799,7 @@ func (x *Section) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Section.ProtoReflect.Descriptor instead.
 func (*Section) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{40}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *Section) GetSectionKey() string {
@@ -2998,7 +2855,7 @@ type ScoringSpec struct {
 
 func (x *ScoringSpec) Reset() {
 	*x = ScoringSpec{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[41]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3010,7 +2867,7 @@ func (x *ScoringSpec) String() string {
 func (*ScoringSpec) ProtoMessage() {}
 
 func (x *ScoringSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[41]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3023,7 +2880,7 @@ func (x *ScoringSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScoringSpec.ProtoReflect.Descriptor instead.
 func (*ScoringSpec) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{41}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ScoringSpec) GetMulti() string {
@@ -3060,7 +2917,7 @@ type DrawConstraint struct {
 
 func (x *DrawConstraint) Reset() {
 	*x = DrawConstraint{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[42]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3072,7 +2929,7 @@ func (x *DrawConstraint) String() string {
 func (*DrawConstraint) ProtoMessage() {}
 
 func (x *DrawConstraint) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[42]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3085,7 +2942,7 @@ func (x *DrawConstraint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrawConstraint.ProtoReflect.Descriptor instead.
 func (*DrawConstraint) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{42}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *DrawConstraint) GetKind() string {
@@ -3133,7 +2990,7 @@ type Coverage struct {
 
 func (x *Coverage) Reset() {
 	*x = Coverage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[43]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3145,7 +3002,7 @@ func (x *Coverage) String() string {
 func (*Coverage) ProtoMessage() {}
 
 func (x *Coverage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[43]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3158,7 +3015,7 @@ func (x *Coverage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Coverage.ProtoReflect.Descriptor instead.
 func (*Coverage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{43}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *Coverage) GetMetadata() *v1.ResourceMetadataExpression {
@@ -3186,7 +3043,7 @@ type Blueprint struct {
 
 func (x *Blueprint) Reset() {
 	*x = Blueprint{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[44]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3198,7 +3055,7 @@ func (x *Blueprint) String() string {
 func (*Blueprint) ProtoMessage() {}
 
 func (x *Blueprint) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[44]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3211,7 +3068,7 @@ func (x *Blueprint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Blueprint.ProtoReflect.Descriptor instead.
 func (*Blueprint) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{44}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *Blueprint) GetRules() []*DrawConstraint {
@@ -3249,7 +3106,7 @@ type AssemblySpec struct {
 
 func (x *AssemblySpec) Reset() {
 	*x = AssemblySpec{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[45]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3261,7 +3118,7 @@ func (x *AssemblySpec) String() string {
 func (*AssemblySpec) ProtoMessage() {}
 
 func (x *AssemblySpec) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[45]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3274,7 +3131,7 @@ func (x *AssemblySpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssemblySpec.ProtoReflect.Descriptor instead.
 func (*AssemblySpec) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{45}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *AssemblySpec) GetPartKey() string {
@@ -3332,13 +3189,14 @@ type PaperBody struct {
 	DefaultGrader  *GraderSelection       `protobuf:"bytes,9,opt,name=default_grader,json=defaultGrader,proto3" json:"default_grader,omitempty"`
 	MetadataPatch  *MetadataPatch         `protobuf:"bytes,10,opt,name=metadata_patch,json=metadataPatch,proto3" json:"metadata_patch,omitempty"`
 	ProfileVersion string                 `protobuf:"bytes,11,opt,name=profile_version,json=profileVersion,proto3" json:"profile_version,omitempty"`
+	ScoreSpec      *ScoreSpec             `protobuf:"bytes,12,opt,name=score_spec,json=scoreSpec,proto3" json:"score_spec,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *PaperBody) Reset() {
 	*x = PaperBody{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[46]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3350,7 +3208,7 @@ func (x *PaperBody) String() string {
 func (*PaperBody) ProtoMessage() {}
 
 func (x *PaperBody) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[46]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3363,7 +3221,7 @@ func (x *PaperBody) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaperBody.ProtoReflect.Descriptor instead.
 func (*PaperBody) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{46}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *PaperBody) GetSchemaVersion() int32 {
@@ -3443,6 +3301,13 @@ func (x *PaperBody) GetProfileVersion() string {
 	return ""
 }
 
+func (x *PaperBody) GetScoreSpec() *ScoreSpec {
+	if x != nil {
+		return x.ScoreSpec
+	}
+	return nil
+}
+
 type SavePaperDraftRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
@@ -3454,7 +3319,7 @@ type SavePaperDraftRequest struct {
 
 func (x *SavePaperDraftRequest) Reset() {
 	*x = SavePaperDraftRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[47]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3466,7 +3331,7 @@ func (x *SavePaperDraftRequest) String() string {
 func (*SavePaperDraftRequest) ProtoMessage() {}
 
 func (x *SavePaperDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[47]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3479,7 +3344,7 @@ func (x *SavePaperDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavePaperDraftRequest.ProtoReflect.Descriptor instead.
 func (*SavePaperDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{47}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *SavePaperDraftRequest) GetCommandId() string {
@@ -3517,7 +3382,7 @@ type BuildPaperDraftRequest struct {
 
 func (x *BuildPaperDraftRequest) Reset() {
 	*x = BuildPaperDraftRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[48]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3529,7 +3394,7 @@ func (x *BuildPaperDraftRequest) String() string {
 func (*BuildPaperDraftRequest) ProtoMessage() {}
 
 func (x *BuildPaperDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[48]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3542,7 +3407,7 @@ func (x *BuildPaperDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildPaperDraftRequest.ProtoReflect.Descriptor instead.
 func (*BuildPaperDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{48}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *BuildPaperDraftRequest) GetCommandId() string {
@@ -3597,7 +3462,7 @@ type BuildReply struct {
 
 func (x *BuildReply) Reset() {
 	*x = BuildReply{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[49]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3609,7 +3474,7 @@ func (x *BuildReply) String() string {
 func (*BuildReply) ProtoMessage() {}
 
 func (x *BuildReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[49]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3622,7 +3487,7 @@ func (x *BuildReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildReply.ProtoReflect.Descriptor instead.
 func (*BuildReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{49}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *BuildReply) GetDraft() *PaperDraftView {
@@ -3652,7 +3517,7 @@ type ValidatePaperRequest struct {
 
 func (x *ValidatePaperRequest) Reset() {
 	*x = ValidatePaperRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[50]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3664,7 +3529,7 @@ func (x *ValidatePaperRequest) String() string {
 func (*ValidatePaperRequest) ProtoMessage() {}
 
 func (x *ValidatePaperRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[50]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3677,7 +3542,7 @@ func (x *ValidatePaperRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidatePaperRequest.ProtoReflect.Descriptor instead.
 func (*ValidatePaperRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{50}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ValidatePaperRequest) GetDraftVersionId() string {
@@ -3727,7 +3592,7 @@ type ValidationIssue struct {
 
 func (x *ValidationIssue) Reset() {
 	*x = ValidationIssue{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[51]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3739,7 +3604,7 @@ func (x *ValidationIssue) String() string {
 func (*ValidationIssue) ProtoMessage() {}
 
 func (x *ValidationIssue) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[51]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3752,7 +3617,7 @@ func (x *ValidationIssue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidationIssue.ProtoReflect.Descriptor instead.
 func (*ValidationIssue) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{51}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ValidationIssue) GetCode() string {
@@ -3794,7 +3659,7 @@ type ValidationReply struct {
 
 func (x *ValidationReply) Reset() {
 	*x = ValidationReply{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[52]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3806,7 +3671,7 @@ func (x *ValidationReply) String() string {
 func (*ValidationReply) ProtoMessage() {}
 
 func (x *ValidationReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[52]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3819,7 +3684,7 @@ func (x *ValidationReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidationReply.ProtoReflect.Descriptor instead.
 func (*ValidationReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{52}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ValidationReply) GetValid() bool {
@@ -3855,7 +3720,7 @@ type DraftFilter struct {
 
 func (x *DraftFilter) Reset() {
 	*x = DraftFilter{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[53]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3867,7 +3732,7 @@ func (x *DraftFilter) String() string {
 func (*DraftFilter) ProtoMessage() {}
 
 func (x *DraftFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[53]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3880,7 +3745,7 @@ func (x *DraftFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DraftFilter.ProtoReflect.Descriptor instead.
 func (*DraftFilter) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{53}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *DraftFilter) GetBankId() string {
@@ -3913,7 +3778,7 @@ type DraftKey struct {
 
 func (x *DraftKey) Reset() {
 	*x = DraftKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[54]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3925,7 +3790,7 @@ func (x *DraftKey) String() string {
 func (*DraftKey) ProtoMessage() {}
 
 func (x *DraftKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[54]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3938,7 +3803,7 @@ func (x *DraftKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DraftKey.ProtoReflect.Descriptor instead.
 func (*DraftKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{54}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *DraftKey) GetId() string {
@@ -3962,7 +3827,7 @@ type DraftBase struct {
 
 func (x *DraftBase) Reset() {
 	*x = DraftBase{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[55]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3974,7 +3839,7 @@ func (x *DraftBase) String() string {
 func (*DraftBase) ProtoMessage() {}
 
 func (x *DraftBase) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[55]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3987,7 +3852,7 @@ func (x *DraftBase) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DraftBase.ProtoReflect.Descriptor instead.
 func (*DraftBase) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{55}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *DraftBase) GetBankId() string {
@@ -4049,7 +3914,7 @@ type DraftInfo struct {
 
 func (x *DraftInfo) Reset() {
 	*x = DraftInfo{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[56]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4061,7 +3926,7 @@ func (x *DraftInfo) String() string {
 func (*DraftInfo) ProtoMessage() {}
 
 func (x *DraftInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[56]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4074,7 +3939,7 @@ func (x *DraftInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DraftInfo.ProtoReflect.Descriptor instead.
 func (*DraftInfo) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{56}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *DraftInfo) GetResourceId() string {
@@ -4151,7 +4016,7 @@ type DraftSummary struct {
 
 func (x *DraftSummary) Reset() {
 	*x = DraftSummary{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[57]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4163,7 +4028,7 @@ func (x *DraftSummary) String() string {
 func (*DraftSummary) ProtoMessage() {}
 
 func (x *DraftSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[57]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4176,7 +4041,7 @@ func (x *DraftSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DraftSummary.ProtoReflect.Descriptor instead.
 func (*DraftSummary) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{57}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *DraftSummary) GetInfo() *DraftInfo {
@@ -4212,7 +4077,7 @@ type DraftPage struct {
 
 func (x *DraftPage) Reset() {
 	*x = DraftPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[58]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4224,7 +4089,7 @@ func (x *DraftPage) String() string {
 func (*DraftPage) ProtoMessage() {}
 
 func (x *DraftPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[58]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4237,7 +4102,7 @@ func (x *DraftPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DraftPage.ProtoReflect.Descriptor instead.
 func (*DraftPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{58}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *DraftPage) GetData() []*DraftSummary {
@@ -4278,7 +4143,7 @@ type DiscardRequest struct {
 
 func (x *DiscardRequest) Reset() {
 	*x = DiscardRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[59]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4290,7 +4155,7 @@ func (x *DiscardRequest) String() string {
 func (*DiscardRequest) ProtoMessage() {}
 
 func (x *DiscardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[59]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4303,7 +4168,7 @@ func (x *DiscardRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiscardRequest.ProtoReflect.Descriptor instead.
 func (*DiscardRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{59}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *DiscardRequest) GetCommandId() string {
@@ -4332,7 +4197,7 @@ type CleanOrphanDraftRequest struct {
 
 func (x *CleanOrphanDraftRequest) Reset() {
 	*x = CleanOrphanDraftRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[60]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4344,7 +4209,7 @@ func (x *CleanOrphanDraftRequest) String() string {
 func (*CleanOrphanDraftRequest) ProtoMessage() {}
 
 func (x *CleanOrphanDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[60]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4357,7 +4222,7 @@ func (x *CleanOrphanDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CleanOrphanDraftRequest.ProtoReflect.Descriptor instead.
 func (*CleanOrphanDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{60}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *CleanOrphanDraftRequest) GetCommandId() string {
@@ -4399,7 +4264,7 @@ type QuestionDraftView struct {
 
 func (x *QuestionDraftView) Reset() {
 	*x = QuestionDraftView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[61]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4411,7 +4276,7 @@ func (x *QuestionDraftView) String() string {
 func (*QuestionDraftView) ProtoMessage() {}
 
 func (x *QuestionDraftView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[61]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4424,7 +4289,7 @@ func (x *QuestionDraftView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuestionDraftView.ProtoReflect.Descriptor instead.
 func (*QuestionDraftView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{61}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *QuestionDraftView) GetInfo() *DraftInfo {
@@ -4458,7 +4323,7 @@ type RubricDraftView struct {
 
 func (x *RubricDraftView) Reset() {
 	*x = RubricDraftView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[62]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4470,7 +4335,7 @@ func (x *RubricDraftView) String() string {
 func (*RubricDraftView) ProtoMessage() {}
 
 func (x *RubricDraftView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[62]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4483,7 +4348,7 @@ func (x *RubricDraftView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RubricDraftView.ProtoReflect.Descriptor instead.
 func (*RubricDraftView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{62}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *RubricDraftView) GetInfo() *DraftInfo {
@@ -4510,7 +4375,7 @@ type PaperDraftView struct {
 
 func (x *PaperDraftView) Reset() {
 	*x = PaperDraftView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[63]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4522,7 +4387,7 @@ func (x *PaperDraftView) String() string {
 func (*PaperDraftView) ProtoMessage() {}
 
 func (x *PaperDraftView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[63]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4535,7 +4400,7 @@ func (x *PaperDraftView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaperDraftView.ProtoReflect.Descriptor instead.
 func (*PaperDraftView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{63}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *PaperDraftView) GetInfo() *DraftInfo {
@@ -4563,7 +4428,7 @@ type VersionQuery struct {
 
 func (x *VersionQuery) Reset() {
 	*x = VersionQuery{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[64]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4575,7 +4440,7 @@ func (x *VersionQuery) String() string {
 func (*VersionQuery) ProtoMessage() {}
 
 func (x *VersionQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[64]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4588,7 +4453,7 @@ func (x *VersionQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionQuery.ProtoReflect.Descriptor instead.
 func (*VersionQuery) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{64}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *VersionQuery) GetResourceId() string {
@@ -4622,7 +4487,7 @@ type VersionKey struct {
 
 func (x *VersionKey) Reset() {
 	*x = VersionKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[65]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4634,7 +4499,7 @@ func (x *VersionKey) String() string {
 func (*VersionKey) ProtoMessage() {}
 
 func (x *VersionKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[65]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4647,7 +4512,7 @@ func (x *VersionKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionKey.ProtoReflect.Descriptor instead.
 func (*VersionKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{65}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *VersionKey) GetResourceId() string {
@@ -4682,7 +4547,7 @@ type VersionSummary struct {
 
 func (x *VersionSummary) Reset() {
 	*x = VersionSummary{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[66]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4694,7 +4559,7 @@ func (x *VersionSummary) String() string {
 func (*VersionSummary) ProtoMessage() {}
 
 func (x *VersionSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[66]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4707,7 +4572,7 @@ func (x *VersionSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionSummary.ProtoReflect.Descriptor instead.
 func (*VersionSummary) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{66}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *VersionSummary) GetResourceId() string {
@@ -4792,7 +4657,7 @@ type VersionPage struct {
 
 func (x *VersionPage) Reset() {
 	*x = VersionPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[67]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4804,7 +4669,7 @@ func (x *VersionPage) String() string {
 func (*VersionPage) ProtoMessage() {}
 
 func (x *VersionPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[67]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4817,7 +4682,7 @@ func (x *VersionPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionPage.ProtoReflect.Descriptor instead.
 func (*VersionPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{67}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *VersionPage) GetData() []*VersionSummary {
@@ -4858,7 +4723,7 @@ type QuestionVersionView struct {
 
 func (x *QuestionVersionView) Reset() {
 	*x = QuestionVersionView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[68]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4870,7 +4735,7 @@ func (x *QuestionVersionView) String() string {
 func (*QuestionVersionView) ProtoMessage() {}
 
 func (x *QuestionVersionView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[68]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4883,7 +4748,7 @@ func (x *QuestionVersionView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuestionVersionView.ProtoReflect.Descriptor instead.
 func (*QuestionVersionView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{68}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *QuestionVersionView) GetInfo() *VersionSummary {
@@ -4910,7 +4775,7 @@ type PaperVersionView struct {
 
 func (x *PaperVersionView) Reset() {
 	*x = PaperVersionView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[69]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4922,7 +4787,7 @@ func (x *PaperVersionView) String() string {
 func (*PaperVersionView) ProtoMessage() {}
 
 func (x *PaperVersionView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[69]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4935,7 +4800,7 @@ func (x *PaperVersionView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaperVersionView.ProtoReflect.Descriptor instead.
 func (*PaperVersionView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{69}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *PaperVersionView) GetInfo() *VersionSummary {
@@ -4962,7 +4827,7 @@ type RubricVersionView struct {
 
 func (x *RubricVersionView) Reset() {
 	*x = RubricVersionView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[70]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4974,7 +4839,7 @@ func (x *RubricVersionView) String() string {
 func (*RubricVersionView) ProtoMessage() {}
 
 func (x *RubricVersionView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[70]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4987,7 +4852,7 @@ func (x *RubricVersionView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RubricVersionView.ProtoReflect.Descriptor instead.
 func (*RubricVersionView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{70}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *RubricVersionView) GetInfo() *VersionSummary {
@@ -5015,7 +4880,7 @@ type ResourceGuard struct {
 
 func (x *ResourceGuard) Reset() {
 	*x = ResourceGuard{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[71]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5027,7 +4892,7 @@ func (x *ResourceGuard) String() string {
 func (*ResourceGuard) ProtoMessage() {}
 
 func (x *ResourceGuard) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[71]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5040,7 +4905,7 @@ func (x *ResourceGuard) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceGuard.ProtoReflect.Descriptor instead.
 func (*ResourceGuard) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{71}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *ResourceGuard) GetResourceId() string {
@@ -5079,7 +4944,7 @@ type RestrictionRequest struct {
 
 func (x *RestrictionRequest) Reset() {
 	*x = RestrictionRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[72]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5091,7 +4956,7 @@ func (x *RestrictionRequest) String() string {
 func (*RestrictionRequest) ProtoMessage() {}
 
 func (x *RestrictionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[72]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5104,7 +4969,7 @@ func (x *RestrictionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestrictionRequest.ProtoReflect.Descriptor instead.
 func (*RestrictionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{72}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *RestrictionRequest) GetCommandId() string {
@@ -5173,7 +5038,7 @@ type CatalogFilter struct {
 
 func (x *CatalogFilter) Reset() {
 	*x = CatalogFilter{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[73]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5185,7 +5050,7 @@ func (x *CatalogFilter) String() string {
 func (*CatalogFilter) ProtoMessage() {}
 
 func (x *CatalogFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[73]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5198,7 +5063,7 @@ func (x *CatalogFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CatalogFilter.ProtoReflect.Descriptor instead.
 func (*CatalogFilter) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{73}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *CatalogFilter) GetBankId() string {
@@ -5280,7 +5145,7 @@ type CatalogItem struct {
 
 func (x *CatalogItem) Reset() {
 	*x = CatalogItem{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[74]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5292,7 +5157,7 @@ func (x *CatalogItem) String() string {
 func (*CatalogItem) ProtoMessage() {}
 
 func (x *CatalogItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[74]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5305,7 +5170,7 @@ func (x *CatalogItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CatalogItem.ProtoReflect.Descriptor instead.
 func (*CatalogItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{74}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *CatalogItem) GetInfo() *VersionSummary {
@@ -5376,7 +5241,7 @@ type CatalogPage struct {
 
 func (x *CatalogPage) Reset() {
 	*x = CatalogPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[75]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5388,7 +5253,7 @@ func (x *CatalogPage) String() string {
 func (*CatalogPage) ProtoMessage() {}
 
 func (x *CatalogPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[75]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5401,7 +5266,7 @@ func (x *CatalogPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CatalogPage.ProtoReflect.Descriptor instead.
 func (*CatalogPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{75}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *CatalogPage) GetData() []*CatalogItem {
@@ -5443,7 +5308,7 @@ type SourceKey struct {
 
 func (x *SourceKey) Reset() {
 	*x = SourceKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[76]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5455,7 +5320,7 @@ func (x *SourceKey) String() string {
 func (*SourceKey) ProtoMessage() {}
 
 func (x *SourceKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[76]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5468,7 +5333,7 @@ func (x *SourceKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceKey.ProtoReflect.Descriptor instead.
 func (*SourceKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{76}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *SourceKey) GetBizCall() *v1.BizCall {
@@ -5496,7 +5361,7 @@ type SourcePolicy struct {
 
 func (x *SourcePolicy) Reset() {
 	*x = SourcePolicy{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[77]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5508,7 +5373,7 @@ func (x *SourcePolicy) String() string {
 func (*SourcePolicy) ProtoMessage() {}
 
 func (x *SourcePolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[77]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5521,7 +5386,7 @@ func (x *SourcePolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourcePolicy.ProtoReflect.Descriptor instead.
 func (*SourcePolicy) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{77}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *SourcePolicy) GetKey() *SourceKey {
@@ -5562,13 +5427,15 @@ type PublicationInput struct {
 	PreviousId                 string                 `protobuf:"bytes,13,opt,name=previous_id,json=previousId,proto3" json:"previous_id,omitempty"`
 	ReasonCode                 string                 `protobuf:"bytes,14,opt,name=reason_code,json=reasonCode,proto3" json:"reason_code,omitempty"`
 	Source                     *SourcePolicy          `protobuf:"bytes,15,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	// reweight 只允许更改已冻结的评价规则中的权重。
+	DesiredScoreSpec *ScoreSpec `protobuf:"bytes,16,opt,name=desired_score_spec,json=desiredScoreSpec,proto3" json:"desired_score_spec,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *PublicationInput) Reset() {
 	*x = PublicationInput{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[78]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5580,7 +5447,7 @@ func (x *PublicationInput) String() string {
 func (*PublicationInput) ProtoMessage() {}
 
 func (x *PublicationInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[78]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5593,7 +5460,7 @@ func (x *PublicationInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicationInput.ProtoReflect.Descriptor instead.
 func (*PublicationInput) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{78}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *PublicationInput) GetCommandId() string {
@@ -5701,6 +5568,13 @@ func (x *PublicationInput) GetSource() *SourcePolicy {
 	return nil
 }
 
+func (x *PublicationInput) GetDesiredScoreSpec() *ScoreSpec {
+	if x != nil {
+		return x.DesiredScoreSpec
+	}
+	return nil
+}
+
 type PublicationKey struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ApplicationId string                 `protobuf:"bytes,1,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
@@ -5713,7 +5587,7 @@ type PublicationKey struct {
 
 func (x *PublicationKey) Reset() {
 	*x = PublicationKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[79]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5725,7 +5599,7 @@ func (x *PublicationKey) String() string {
 func (*PublicationKey) ProtoMessage() {}
 
 func (x *PublicationKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[79]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5738,7 +5612,7 @@ func (x *PublicationKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicationKey.ProtoReflect.Descriptor instead.
 func (*PublicationKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{79}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *PublicationKey) GetApplicationId() string {
@@ -5789,7 +5663,7 @@ type PublicationReceipt struct {
 
 func (x *PublicationReceipt) Reset() {
 	*x = PublicationReceipt{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[80]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5801,7 +5675,7 @@ func (x *PublicationReceipt) String() string {
 func (*PublicationReceipt) ProtoMessage() {}
 
 func (x *PublicationReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[80]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5814,7 +5688,7 @@ func (x *PublicationReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicationReceipt.ProtoReflect.Descriptor instead.
 func (*PublicationReceipt) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{80}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *PublicationReceipt) GetApplicationId() string {
@@ -5907,7 +5781,7 @@ type MistakePolicy struct {
 
 func (x *MistakePolicy) Reset() {
 	*x = MistakePolicy{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[81]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5919,7 +5793,7 @@ func (x *MistakePolicy) String() string {
 func (*MistakePolicy) ProtoMessage() {}
 
 func (x *MistakePolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[81]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5932,7 +5806,7 @@ func (x *MistakePolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakePolicy.ProtoReflect.Descriptor instead.
 func (*MistakePolicy) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{81}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *MistakePolicy) GetIncludePartial() bool {
@@ -5986,7 +5860,7 @@ type AiBudget struct {
 
 func (x *AiBudget) Reset() {
 	*x = AiBudget{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[82]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5998,7 +5872,7 @@ func (x *AiBudget) String() string {
 func (*AiBudget) ProtoMessage() {}
 
 func (x *AiBudget) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[82]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6011,7 +5885,7 @@ func (x *AiBudget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AiBudget.ProtoReflect.Descriptor instead.
 func (*AiBudget) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{82}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *AiBudget) GetMaxRuns() int32 {
@@ -6093,13 +5967,18 @@ type AssignmentInput struct {
 	ReviewMode        string                 `protobuf:"bytes,19,opt,name=review_mode,json=reviewMode,proto3" json:"review_mode,omitempty"`
 	AiMode            string                 `protobuf:"bytes,20,opt,name=ai_mode,json=aiMode,proto3" json:"ai_mode,omitempty"`
 	AiBudget          *AiBudget              `protobuf:"bytes,21,opt,name=ai_budget,json=aiBudget,proto3" json:"ai_budget,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// mode 为 evaluation 或 composition 时只允许相应专用配置，禁止同时携带考试参数。
+	Evaluation  *EvaluationConfig  `protobuf:"bytes,22,opt,name=evaluation,proto3" json:"evaluation,omitempty"`
+	Composition *CompositionConfig `protobuf:"bytes,23,opt,name=composition,proto3" json:"composition,omitempty"`
+	// 仅限无名单、无来源、全自动评分及公布的本人自测。
+	PrivateResults bool `protobuf:"varint,24,opt,name=private_results,json=privateResults,proto3" json:"private_results,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *AssignmentInput) Reset() {
 	*x = AssignmentInput{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[83]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6111,7 +5990,7 @@ func (x *AssignmentInput) String() string {
 func (*AssignmentInput) ProtoMessage() {}
 
 func (x *AssignmentInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[83]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6124,7 +6003,7 @@ func (x *AssignmentInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentInput.ProtoReflect.Descriptor instead.
 func (*AssignmentInput) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{83}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *AssignmentInput) GetTitle() string {
@@ -6274,6 +6153,27 @@ func (x *AssignmentInput) GetAiBudget() *AiBudget {
 	return nil
 }
 
+func (x *AssignmentInput) GetEvaluation() *EvaluationConfig {
+	if x != nil {
+		return x.Evaluation
+	}
+	return nil
+}
+
+func (x *AssignmentInput) GetComposition() *CompositionConfig {
+	if x != nil {
+		return x.Composition
+	}
+	return nil
+}
+
+func (x *AssignmentInput) GetPrivateResults() bool {
+	if x != nil {
+		return x.PrivateResults
+	}
+	return false
+}
+
 type AssignmentGuard struct {
 	state                  protoimpl.MessageState `protogen:"open.v1"`
 	AssignmentId           string                 `protobuf:"bytes,1,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
@@ -6285,7 +6185,7 @@ type AssignmentGuard struct {
 
 func (x *AssignmentGuard) Reset() {
 	*x = AssignmentGuard{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[84]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6297,7 +6197,7 @@ func (x *AssignmentGuard) String() string {
 func (*AssignmentGuard) ProtoMessage() {}
 
 func (x *AssignmentGuard) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[84]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6310,7 +6210,7 @@ func (x *AssignmentGuard) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentGuard.ProtoReflect.Descriptor instead.
 func (*AssignmentGuard) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{84}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *AssignmentGuard) GetAssignmentId() string {
@@ -6343,7 +6243,7 @@ type AssignmentKey struct {
 
 func (x *AssignmentKey) Reset() {
 	*x = AssignmentKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[85]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6355,7 +6255,7 @@ func (x *AssignmentKey) String() string {
 func (*AssignmentKey) ProtoMessage() {}
 
 func (x *AssignmentKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[85]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6368,7 +6268,7 @@ func (x *AssignmentKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentKey.ProtoReflect.Descriptor instead.
 func (*AssignmentKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{85}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *AssignmentKey) GetId() string {
@@ -6390,7 +6290,7 @@ type SaveAssignmentRequest struct {
 
 func (x *SaveAssignmentRequest) Reset() {
 	*x = SaveAssignmentRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[86]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6402,7 +6302,7 @@ func (x *SaveAssignmentRequest) String() string {
 func (*SaveAssignmentRequest) ProtoMessage() {}
 
 func (x *SaveAssignmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[86]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6415,7 +6315,7 @@ func (x *SaveAssignmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveAssignmentRequest.ProtoReflect.Descriptor instead.
 func (*SaveAssignmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{86}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *SaveAssignmentRequest) GetCommandId() string {
@@ -6459,13 +6359,14 @@ type AssignmentAdminView struct {
 	PendingId         string                 `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
 	AiSuspended       bool                   `protobuf:"varint,10,opt,name=ai_suspended,json=aiSuspended,proto3" json:"ai_suspended,omitempty"`
 	GradingPlanDigest string                 `protobuf:"bytes,11,opt,name=grading_plan_digest,json=gradingPlanDigest,proto3" json:"grading_plan_digest,omitempty"`
+	CurrentRevisionId string                 `protobuf:"bytes,12,opt,name=current_revision_id,json=currentRevisionId,proto3" json:"current_revision_id,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
 
 func (x *AssignmentAdminView) Reset() {
 	*x = AssignmentAdminView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[87]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6477,7 +6378,7 @@ func (x *AssignmentAdminView) String() string {
 func (*AssignmentAdminView) ProtoMessage() {}
 
 func (x *AssignmentAdminView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[87]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6490,7 +6391,7 @@ func (x *AssignmentAdminView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentAdminView.ProtoReflect.Descriptor instead.
 func (*AssignmentAdminView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{87}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *AssignmentAdminView) GetId() string {
@@ -6570,6 +6471,13 @@ func (x *AssignmentAdminView) GetGradingPlanDigest() string {
 	return ""
 }
 
+func (x *AssignmentAdminView) GetCurrentRevisionId() string {
+	if x != nil {
+		return x.CurrentRevisionId
+	}
+	return ""
+}
+
 type AssignmentAdminPage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*AssignmentAdminView `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -6582,7 +6490,7 @@ type AssignmentAdminPage struct {
 
 func (x *AssignmentAdminPage) Reset() {
 	*x = AssignmentAdminPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[88]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6594,7 +6502,7 @@ func (x *AssignmentAdminPage) String() string {
 func (*AssignmentAdminPage) ProtoMessage() {}
 
 func (x *AssignmentAdminPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[88]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6607,7 +6515,7 @@ func (x *AssignmentAdminPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentAdminPage.ProtoReflect.Descriptor instead.
 func (*AssignmentAdminPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{88}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *AssignmentAdminPage) GetData() []*AssignmentAdminView {
@@ -6650,7 +6558,7 @@ type ManagedAssignmentFilter struct {
 
 func (x *ManagedAssignmentFilter) Reset() {
 	*x = ManagedAssignmentFilter{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[89]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6662,7 +6570,7 @@ func (x *ManagedAssignmentFilter) String() string {
 func (*ManagedAssignmentFilter) ProtoMessage() {}
 
 func (x *ManagedAssignmentFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[89]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6675,7 +6583,7 @@ func (x *ManagedAssignmentFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManagedAssignmentFilter.ProtoReflect.Descriptor instead.
 func (*ManagedAssignmentFilter) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{89}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ManagedAssignmentFilter) GetPage() int32 {
@@ -6722,7 +6630,7 @@ type ChangeAssignmentRequest struct {
 
 func (x *ChangeAssignmentRequest) Reset() {
 	*x = ChangeAssignmentRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[90]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6734,7 +6642,7 @@ func (x *ChangeAssignmentRequest) String() string {
 func (*ChangeAssignmentRequest) ProtoMessage() {}
 
 func (x *ChangeAssignmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[90]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6747,7 +6655,7 @@ func (x *ChangeAssignmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeAssignmentRequest.ProtoReflect.Descriptor instead.
 func (*ChangeAssignmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{90}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ChangeAssignmentRequest) GetCommandId() string {
@@ -6821,7 +6729,7 @@ type AdjustCandidateRequest struct {
 
 func (x *AdjustCandidateRequest) Reset() {
 	*x = AdjustCandidateRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[91]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6833,7 +6741,7 @@ func (x *AdjustCandidateRequest) String() string {
 func (*AdjustCandidateRequest) ProtoMessage() {}
 
 func (x *AdjustCandidateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[91]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6846,7 +6754,7 @@ func (x *AdjustCandidateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdjustCandidateRequest.ProtoReflect.Descriptor instead.
 func (*AdjustCandidateRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{91}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *AdjustCandidateRequest) GetCommandId() string {
@@ -6909,7 +6817,7 @@ type CandidateAck struct {
 
 func (x *CandidateAck) Reset() {
 	*x = CandidateAck{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[92]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6921,7 +6829,7 @@ func (x *CandidateAck) String() string {
 func (*CandidateAck) ProtoMessage() {}
 
 func (x *CandidateAck) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[92]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6934,7 +6842,7 @@ func (x *CandidateAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CandidateAck.ProtoReflect.Descriptor instead.
 func (*CandidateAck) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{92}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *CandidateAck) GetLockRevision() int64 {
@@ -6959,19 +6867,23 @@ func (x *CandidateAck) GetBonusAttempts() int32 {
 }
 
 type RosterInput struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Candidate     *CandidateRef          `protobuf:"bytes,1,opt,name=candidate,proto3" json:"candidate,omitempty"`
-	ExternalKey   string                 `protobuf:"bytes,2,opt,name=external_key,json=externalKey,proto3" json:"external_key,omitempty"`
-	ValidFrom     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=valid_from,json=validFrom,proto3" json:"valid_from,omitempty"`
-	ValidUntil    *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=valid_until,json=validUntil,proto3" json:"valid_until,omitempty"`
-	ExtraSec      int32                  `protobuf:"varint,5,opt,name=extra_sec,json=extraSec,proto3" json:"extra_sec,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Candidate   *CandidateRef          `protobuf:"bytes,1,opt,name=candidate,proto3" json:"candidate,omitempty"`
+	ExternalKey string                 `protobuf:"bytes,2,opt,name=external_key,json=externalKey,proto3" json:"external_key,omitempty"`
+	ValidFrom   *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=valid_from,json=validFrom,proto3" json:"valid_from,omitempty"`
+	ValidUntil  *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=valid_until,json=validUntil,proto3" json:"valid_until,omitempty"`
+	ExtraSec    int32                  `protobuf:"varint,5,opt,name=extra_sec,json=extraSec,proto3" json:"extra_sec,omitempty"`
+	// 仅评价名单要求这三个键。candidate 为真实评价人，目标可以没有登录账号。
+	TargetKey     string `protobuf:"bytes,6,opt,name=target_key,json=targetKey,proto3" json:"target_key,omitempty"`
+	RoleKey       string `protobuf:"bytes,7,opt,name=role_key,json=roleKey,proto3" json:"role_key,omitempty"`
+	SlotKey       string `protobuf:"bytes,8,opt,name=slot_key,json=slotKey,proto3" json:"slot_key,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RosterInput) Reset() {
 	*x = RosterInput{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[93]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6983,7 +6895,7 @@ func (x *RosterInput) String() string {
 func (*RosterInput) ProtoMessage() {}
 
 func (x *RosterInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[93]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6996,7 +6908,7 @@ func (x *RosterInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterInput.ProtoReflect.Descriptor instead.
 func (*RosterInput) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{93}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *RosterInput) GetCandidate() *CandidateRef {
@@ -7034,6 +6946,27 @@ func (x *RosterInput) GetExtraSec() int32 {
 	return 0
 }
 
+func (x *RosterInput) GetTargetKey() string {
+	if x != nil {
+		return x.TargetKey
+	}
+	return ""
+}
+
+func (x *RosterInput) GetRoleKey() string {
+	if x != nil {
+		return x.RoleKey
+	}
+	return ""
+}
+
+func (x *RosterInput) GetSlotKey() string {
+	if x != nil {
+		return x.SlotKey
+	}
+	return ""
+}
+
 type BeginRosterBatchRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	CommandId      string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
@@ -7046,7 +6979,7 @@ type BeginRosterBatchRequest struct {
 
 func (x *BeginRosterBatchRequest) Reset() {
 	*x = BeginRosterBatchRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[94]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7058,7 +6991,7 @@ func (x *BeginRosterBatchRequest) String() string {
 func (*BeginRosterBatchRequest) ProtoMessage() {}
 
 func (x *BeginRosterBatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[94]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7071,7 +7004,7 @@ func (x *BeginRosterBatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BeginRosterBatchRequest.ProtoReflect.Descriptor instead.
 func (*BeginRosterBatchRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{94}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *BeginRosterBatchRequest) GetCommandId() string {
@@ -7113,7 +7046,7 @@ type AppendRosterBatchRequest struct {
 
 func (x *AppendRosterBatchRequest) Reset() {
 	*x = AppendRosterBatchRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[95]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7125,7 +7058,7 @@ func (x *AppendRosterBatchRequest) String() string {
 func (*AppendRosterBatchRequest) ProtoMessage() {}
 
 func (x *AppendRosterBatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[95]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7138,7 +7071,7 @@ func (x *AppendRosterBatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppendRosterBatchRequest.ProtoReflect.Descriptor instead.
 func (*AppendRosterBatchRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{95}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *AppendRosterBatchRequest) GetCommandId() string {
@@ -7174,7 +7107,7 @@ type SealRosterBatchRequest struct {
 
 func (x *SealRosterBatchRequest) Reset() {
 	*x = SealRosterBatchRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[96]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7186,7 +7119,7 @@ func (x *SealRosterBatchRequest) String() string {
 func (*SealRosterBatchRequest) ProtoMessage() {}
 
 func (x *SealRosterBatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[96]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7199,7 +7132,7 @@ func (x *SealRosterBatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SealRosterBatchRequest.ProtoReflect.Descriptor instead.
 func (*SealRosterBatchRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{96}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *SealRosterBatchRequest) GetCommandId() string {
@@ -7242,7 +7175,7 @@ type BatchAck struct {
 
 func (x *BatchAck) Reset() {
 	*x = BatchAck{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[97]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7254,7 +7187,7 @@ func (x *BatchAck) String() string {
 func (*BatchAck) ProtoMessage() {}
 
 func (x *BatchAck) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[97]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7267,7 +7200,7 @@ func (x *BatchAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAck.ProtoReflect.Descriptor instead.
 func (*BatchAck) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{97}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *BatchAck) GetBatchId() string {
@@ -7307,7 +7240,7 @@ type BatchKey struct {
 
 func (x *BatchKey) Reset() {
 	*x = BatchKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[98]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7319,7 +7252,7 @@ func (x *BatchKey) String() string {
 func (*BatchKey) ProtoMessage() {}
 
 func (x *BatchKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[98]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7332,7 +7265,7 @@ func (x *BatchKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchKey.ProtoReflect.Descriptor instead.
 func (*BatchKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{98}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *BatchKey) GetBatchId() string {
@@ -7356,7 +7289,7 @@ type RosterSnapshot struct {
 
 func (x *RosterSnapshot) Reset() {
 	*x = RosterSnapshot{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[99]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7368,7 +7301,7 @@ func (x *RosterSnapshot) String() string {
 func (*RosterSnapshot) ProtoMessage() {}
 
 func (x *RosterSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[99]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7381,7 +7314,7 @@ func (x *RosterSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterSnapshot.ProtoReflect.Descriptor instead.
 func (*RosterSnapshot) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{99}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *RosterSnapshot) GetBatchId() string {
@@ -7437,7 +7370,7 @@ type RosterQuery struct {
 
 func (x *RosterQuery) Reset() {
 	*x = RosterQuery{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[100]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7449,7 +7382,7 @@ func (x *RosterQuery) String() string {
 func (*RosterQuery) ProtoMessage() {}
 
 func (x *RosterQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[100]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7462,7 +7395,7 @@ func (x *RosterQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterQuery.ProtoReflect.Descriptor instead.
 func (*RosterQuery) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{100}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *RosterQuery) GetBatchId() string {
@@ -7499,7 +7432,7 @@ type RosterPage struct {
 
 func (x *RosterPage) Reset() {
 	*x = RosterPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[101]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7511,7 +7444,7 @@ func (x *RosterPage) String() string {
 func (*RosterPage) ProtoMessage() {}
 
 func (x *RosterPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[101]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7524,7 +7457,7 @@ func (x *RosterPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterPage.ProtoReflect.Descriptor instead.
 func (*RosterPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{101}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *RosterPage) GetSnapshot() *RosterSnapshot {
@@ -7574,7 +7507,7 @@ type ParticipantQuery struct {
 
 func (x *ParticipantQuery) Reset() {
 	*x = ParticipantQuery{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[102]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7586,7 +7519,7 @@ func (x *ParticipantQuery) String() string {
 func (*ParticipantQuery) ProtoMessage() {}
 
 func (x *ParticipantQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[102]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7599,7 +7532,7 @@ func (x *ParticipantQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParticipantQuery.ProtoReflect.Descriptor instead.
 func (*ParticipantQuery) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{102}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *ParticipantQuery) GetAssignmentId() string {
@@ -7631,20 +7564,20 @@ func (x *ParticipantQuery) GetStatus() string {
 }
 
 type Participant struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Candidate        *CandidateRef          `protobuf:"bytes,1,opt,name=candidate,proto3" json:"candidate,omitempty"`
-	Status           string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
-	Attempts         int32                  `protobuf:"varint,3,opt,name=attempts,proto3" json:"attempts,omitempty"`
-	ActiveAttemptId  string                 `protobuf:"bytes,4,opt,name=active_attempt_id,json=activeAttemptId,proto3" json:"active_attempt_id,omitempty"`
-	LastSubmissionId string                 `protobuf:"bytes,5,opt,name=last_submission_id,json=lastSubmissionId,proto3" json:"last_submission_id,omitempty"`
-	LockRevision     int64                  `protobuf:"varint,6,opt,name=lock_revision,json=lockRevision,proto3" json:"lock_revision,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	Candidate              *CandidateRef          `protobuf:"bytes,1,opt,name=candidate,proto3" json:"candidate,omitempty"`
+	Status                 string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	Attempts               int32                  `protobuf:"varint,3,opt,name=attempts,proto3" json:"attempts,omitempty"`
+	ActiveAttemptId        string                 `protobuf:"bytes,4,opt,name=active_attempt_id,json=activeAttemptId,proto3" json:"active_attempt_id,omitempty"`
+	LastSubmittedAttemptId string                 `protobuf:"bytes,7,opt,name=last_submitted_attempt_id,json=lastSubmittedAttemptId,proto3" json:"last_submitted_attempt_id,omitempty"`
+	LockRevision           int64                  `protobuf:"varint,6,opt,name=lock_revision,json=lockRevision,proto3" json:"lock_revision,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *Participant) Reset() {
 	*x = Participant{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[103]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7656,7 +7589,7 @@ func (x *Participant) String() string {
 func (*Participant) ProtoMessage() {}
 
 func (x *Participant) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[103]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7669,7 +7602,7 @@ func (x *Participant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Participant.ProtoReflect.Descriptor instead.
 func (*Participant) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{103}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *Participant) GetCandidate() *CandidateRef {
@@ -7700,9 +7633,9 @@ func (x *Participant) GetActiveAttemptId() string {
 	return ""
 }
 
-func (x *Participant) GetLastSubmissionId() string {
+func (x *Participant) GetLastSubmittedAttemptId() string {
 	if x != nil {
-		return x.LastSubmissionId
+		return x.LastSubmittedAttemptId
 	}
 	return ""
 }
@@ -7726,7 +7659,7 @@ type ParticipantPage struct {
 
 func (x *ParticipantPage) Reset() {
 	*x = ParticipantPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[104]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7738,7 +7671,7 @@ func (x *ParticipantPage) String() string {
 func (*ParticipantPage) ProtoMessage() {}
 
 func (x *ParticipantPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[104]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7751,7 +7684,7 @@ func (x *ParticipantPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParticipantPage.ProtoReflect.Descriptor instead.
 func (*ParticipantPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{104}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *ParticipantPage) GetData() []*Participant {
@@ -7797,7 +7730,7 @@ type AssignmentFilter struct {
 
 func (x *AssignmentFilter) Reset() {
 	*x = AssignmentFilter{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[105]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7809,7 +7742,7 @@ func (x *AssignmentFilter) String() string {
 func (*AssignmentFilter) ProtoMessage() {}
 
 func (x *AssignmentFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[105]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7822,7 +7755,7 @@ func (x *AssignmentFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentFilter.ProtoReflect.Descriptor instead.
 func (*AssignmentFilter) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{105}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *AssignmentFilter) GetPage() int32 {
@@ -7886,7 +7819,7 @@ type AssignmentView struct {
 
 func (x *AssignmentView) Reset() {
 	*x = AssignmentView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[106]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7898,7 +7831,7 @@ func (x *AssignmentView) String() string {
 func (*AssignmentView) ProtoMessage() {}
 
 func (x *AssignmentView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[106]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7911,7 +7844,7 @@ func (x *AssignmentView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentView.ProtoReflect.Descriptor instead.
 func (*AssignmentView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{106}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *AssignmentView) GetId() string {
@@ -8003,7 +7936,7 @@ type AssignmentPage struct {
 
 func (x *AssignmentPage) Reset() {
 	*x = AssignmentPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[107]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8015,7 +7948,7 @@ func (x *AssignmentPage) String() string {
 func (*AssignmentPage) ProtoMessage() {}
 
 func (x *AssignmentPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[107]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8028,7 +7961,7 @@ func (x *AssignmentPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentPage.ProtoReflect.Descriptor instead.
 func (*AssignmentPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{107}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *AssignmentPage) GetData() []*AssignmentView {
@@ -8069,7 +8002,7 @@ type StartMyAttemptRequest struct {
 
 func (x *StartMyAttemptRequest) Reset() {
 	*x = StartMyAttemptRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[108]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8081,7 +8014,7 @@ func (x *StartMyAttemptRequest) String() string {
 func (*StartMyAttemptRequest) ProtoMessage() {}
 
 func (x *StartMyAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[108]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8094,7 +8027,7 @@ func (x *StartMyAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartMyAttemptRequest.ProtoReflect.Descriptor instead.
 func (*StartMyAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{108}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *StartMyAttemptRequest) GetAssignmentId() string {
@@ -8120,7 +8053,7 @@ type AttemptKey struct {
 
 func (x *AttemptKey) Reset() {
 	*x = AttemptKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[109]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8132,7 +8065,7 @@ func (x *AttemptKey) String() string {
 func (*AttemptKey) ProtoMessage() {}
 
 func (x *AttemptKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[109]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8145,7 +8078,7 @@ func (x *AttemptKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptKey.ProtoReflect.Descriptor instead.
 func (*AttemptKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{109}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *AttemptKey) GetAttemptId() string {
@@ -8165,7 +8098,7 @@ type BlankValue struct {
 
 func (x *BlankValue) Reset() {
 	*x = BlankValue{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[110]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8177,7 +8110,7 @@ func (x *BlankValue) String() string {
 func (*BlankValue) ProtoMessage() {}
 
 func (x *BlankValue) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[110]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8190,7 +8123,7 @@ func (x *BlankValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlankValue.ProtoReflect.Descriptor instead.
 func (*BlankValue) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{110}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *BlankValue) GetBlankKey() string {
@@ -8216,7 +8149,7 @@ type BlankAnswers struct {
 
 func (x *BlankAnswers) Reset() {
 	*x = BlankAnswers{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[111]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8228,7 +8161,7 @@ func (x *BlankAnswers) String() string {
 func (*BlankAnswers) ProtoMessage() {}
 
 func (x *BlankAnswers) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[111]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8241,7 +8174,7 @@ func (x *BlankAnswers) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlankAnswers.ProtoReflect.Descriptor instead.
 func (*BlankAnswers) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{111}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *BlankAnswers) GetEntries() []*BlankValue {
@@ -8267,7 +8200,7 @@ type AnswerChange struct {
 
 func (x *AnswerChange) Reset() {
 	*x = AnswerChange{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[112]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8279,7 +8212,7 @@ func (x *AnswerChange) String() string {
 func (*AnswerChange) ProtoMessage() {}
 
 func (x *AnswerChange) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[112]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8292,7 +8225,7 @@ func (x *AnswerChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnswerChange.ProtoReflect.Descriptor instead.
 func (*AnswerChange) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{112}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *AnswerChange) GetAttemptItemId() string {
@@ -8385,7 +8318,7 @@ type SaveMyAnswersRequest struct {
 
 func (x *SaveMyAnswersRequest) Reset() {
 	*x = SaveMyAnswersRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[113]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8397,7 +8330,7 @@ func (x *SaveMyAnswersRequest) String() string {
 func (*SaveMyAnswersRequest) ProtoMessage() {}
 
 func (x *SaveMyAnswersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[113]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8410,7 +8343,7 @@ func (x *SaveMyAnswersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveMyAnswersRequest.ProtoReflect.Descriptor instead.
 func (*SaveMyAnswersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{113}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *SaveMyAnswersRequest) GetCommandId() string {
@@ -8453,7 +8386,7 @@ type SubmitMyAttemptRequest struct {
 
 func (x *SubmitMyAttemptRequest) Reset() {
 	*x = SubmitMyAttemptRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[114]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8465,7 +8398,7 @@ func (x *SubmitMyAttemptRequest) String() string {
 func (*SubmitMyAttemptRequest) ProtoMessage() {}
 
 func (x *SubmitMyAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[114]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8478,7 +8411,7 @@ func (x *SubmitMyAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitMyAttemptRequest.ProtoReflect.Descriptor instead.
 func (*SubmitMyAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{114}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *SubmitMyAttemptRequest) GetCommandId() string {
@@ -8519,7 +8452,7 @@ type SaveAck struct {
 
 func (x *SaveAck) Reset() {
 	*x = SaveAck{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[115]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8531,7 +8464,7 @@ func (x *SaveAck) String() string {
 func (*SaveAck) ProtoMessage() {}
 
 func (x *SaveAck) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[115]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8544,7 +8477,7 @@ func (x *SaveAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveAck.ProtoReflect.Descriptor instead.
 func (*SaveAck) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{115}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *SaveAck) GetAnswerRevision() int64 {
@@ -8571,7 +8504,7 @@ type CandidateMedia struct {
 
 func (x *CandidateMedia) Reset() {
 	*x = CandidateMedia{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[116]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8583,7 +8516,7 @@ func (x *CandidateMedia) String() string {
 func (*CandidateMedia) ProtoMessage() {}
 
 func (x *CandidateMedia) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[116]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8596,7 +8529,7 @@ func (x *CandidateMedia) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CandidateMedia.ProtoReflect.Descriptor instead.
 func (*CandidateMedia) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{116}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *CandidateMedia) GetAssetKey() string {
@@ -8623,7 +8556,7 @@ type Material struct {
 
 func (x *Material) Reset() {
 	*x = Material{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[117]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8635,7 +8568,7 @@ func (x *Material) String() string {
 func (*Material) ProtoMessage() {}
 
 func (x *Material) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[117]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8648,7 +8581,7 @@ func (x *Material) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Material.ProtoReflect.Descriptor instead.
 func (*Material) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{117}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *Material) GetPrompt() string {
@@ -8684,7 +8617,7 @@ type PresentedItem struct {
 
 func (x *PresentedItem) Reset() {
 	*x = PresentedItem{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[118]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8696,7 +8629,7 @@ func (x *PresentedItem) String() string {
 func (*PresentedItem) ProtoMessage() {}
 
 func (x *PresentedItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[118]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8709,7 +8642,7 @@ func (x *PresentedItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PresentedItem.ProtoReflect.Descriptor instead.
 func (*PresentedItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{118}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *PresentedItem) GetAttemptItemId() string {
@@ -8806,7 +8739,7 @@ type AttemptView struct {
 
 func (x *AttemptView) Reset() {
 	*x = AttemptView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[119]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8818,7 +8751,7 @@ func (x *AttemptView) String() string {
 func (*AttemptView) ProtoMessage() {}
 
 func (x *AttemptView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[119]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8831,7 +8764,7 @@ func (x *AttemptView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptView.ProtoReflect.Descriptor instead.
 func (*AttemptView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{119}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *AttemptView) GetAttemptId() string {
@@ -8909,7 +8842,7 @@ type AttemptFilter struct {
 
 func (x *AttemptFilter) Reset() {
 	*x = AttemptFilter{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[120]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8921,7 +8854,7 @@ func (x *AttemptFilter) String() string {
 func (*AttemptFilter) ProtoMessage() {}
 
 func (x *AttemptFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[120]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8934,7 +8867,7 @@ func (x *AttemptFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptFilter.ProtoReflect.Descriptor instead.
 func (*AttemptFilter) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{120}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *AttemptFilter) GetPage() int32 {
@@ -8983,7 +8916,7 @@ type AttemptSummary struct {
 
 func (x *AttemptSummary) Reset() {
 	*x = AttemptSummary{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[121]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8995,7 +8928,7 @@ func (x *AttemptSummary) String() string {
 func (*AttemptSummary) ProtoMessage() {}
 
 func (x *AttemptSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[121]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9008,7 +8941,7 @@ func (x *AttemptSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptSummary.ProtoReflect.Descriptor instead.
 func (*AttemptSummary) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{121}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *AttemptSummary) GetAttemptId() string {
@@ -9093,7 +9026,7 @@ type AttemptPage struct {
 
 func (x *AttemptPage) Reset() {
 	*x = AttemptPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[122]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9105,7 +9038,7 @@ func (x *AttemptPage) String() string {
 func (*AttemptPage) ProtoMessage() {}
 
 func (x *AttemptPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[122]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9118,7 +9051,7 @@ func (x *AttemptPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttemptPage.ProtoReflect.Descriptor instead.
 func (*AttemptPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{122}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *AttemptPage) GetData() []*AttemptSummary {
@@ -9150,8 +9083,8 @@ func (x *AttemptPage) GetCount() int64 {
 }
 
 type SubmissionReceipt struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	ReceiptId      string                 `protobuf:"bytes,1,opt,name=receipt_id,json=receiptId,proto3" json:"receipt_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 每次作答只能签收一次，签收编号即作答编号。
 	AttemptId      string                 `protobuf:"bytes,2,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
 	SubmittedAt    *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
 	SubmittedBy    string                 `protobuf:"bytes,4,opt,name=submitted_by,json=submittedBy,proto3" json:"submitted_by,omitempty"`
@@ -9164,7 +9097,7 @@ type SubmissionReceipt struct {
 
 func (x *SubmissionReceipt) Reset() {
 	*x = SubmissionReceipt{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[123]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9176,7 +9109,7 @@ func (x *SubmissionReceipt) String() string {
 func (*SubmissionReceipt) ProtoMessage() {}
 
 func (x *SubmissionReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[123]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9189,14 +9122,7 @@ func (x *SubmissionReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmissionReceipt.ProtoReflect.Descriptor instead.
 func (*SubmissionReceipt) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{123}
-}
-
-func (x *SubmissionReceipt) GetReceiptId() string {
-	if x != nil {
-		return x.ReceiptId
-	}
-	return ""
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *SubmissionReceipt) GetAttemptId() string {
@@ -9259,7 +9185,7 @@ type FeedbackItem struct {
 
 func (x *FeedbackItem) Reset() {
 	*x = FeedbackItem{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[124]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9271,7 +9197,7 @@ func (x *FeedbackItem) String() string {
 func (*FeedbackItem) ProtoMessage() {}
 
 func (x *FeedbackItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[124]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9284,7 +9210,7 @@ func (x *FeedbackItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FeedbackItem.ProtoReflect.Descriptor instead.
 func (*FeedbackItem) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{124}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *FeedbackItem) GetAttemptItemId() string {
@@ -9370,13 +9296,16 @@ type ReleasedView struct {
 	Passed        *bool                  `protobuf:"varint,9,opt,name=passed,proto3,oneof" json:"passed,omitempty"`
 	Items         []*FeedbackItem        `protobuf:"bytes,10,rep,name=items,proto3" json:"items,omitempty"`
 	AppealUntil   *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=appeal_until,json=appealUntil,proto3" json:"appeal_until,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,12,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	ReleaseId     string                 `protobuf:"bytes,13,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	Values        []*ScoreValue          `protobuf:"bytes,14,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReleasedView) Reset() {
 	*x = ReleasedView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[125]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9388,7 +9317,7 @@ func (x *ReleasedView) String() string {
 func (*ReleasedView) ProtoMessage() {}
 
 func (x *ReleasedView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[125]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9401,7 +9330,7 @@ func (x *ReleasedView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleasedView.ProtoReflect.Descriptor instead.
 func (*ReleasedView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{125}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *ReleasedView) GetAttemptId() string {
@@ -9481,6 +9410,27 @@ func (x *ReleasedView) GetAppealUntil() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *ReleasedView) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *ReleasedView) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *ReleasedView) GetValues() []*ScoreValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
 type MediaRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AttemptId     string                 `protobuf:"bytes,1,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
@@ -9493,7 +9443,7 @@ type MediaRequest struct {
 
 func (x *MediaRequest) Reset() {
 	*x = MediaRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[126]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9505,7 +9455,7 @@ func (x *MediaRequest) String() string {
 func (*MediaRequest) ProtoMessage() {}
 
 func (x *MediaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[126]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9518,7 +9468,7 @@ func (x *MediaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaRequest.ProtoReflect.Descriptor instead.
 func (*MediaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{126}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *MediaRequest) GetAttemptId() string {
@@ -9559,7 +9509,7 @@ type MediaTicket struct {
 
 func (x *MediaTicket) Reset() {
 	*x = MediaTicket{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[127]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9571,7 +9521,7 @@ func (x *MediaTicket) String() string {
 func (*MediaTicket) ProtoMessage() {}
 
 func (x *MediaTicket) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[127]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9584,7 +9534,7 @@ func (x *MediaTicket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaTicket.ProtoReflect.Descriptor instead.
 func (*MediaTicket) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{127}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *MediaTicket) GetUrl() string {
@@ -9610,7 +9560,7 @@ type AppealKey struct {
 
 func (x *AppealKey) Reset() {
 	*x = AppealKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[128]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9622,7 +9572,7 @@ func (x *AppealKey) String() string {
 func (*AppealKey) ProtoMessage() {}
 
 func (x *AppealKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[128]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9635,7 +9585,7 @@ func (x *AppealKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppealKey.ProtoReflect.Descriptor instead.
 func (*AppealKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{128}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *AppealKey) GetAppealId() string {
@@ -9648,7 +9598,7 @@ func (x *AppealKey) GetAppealId() string {
 type RequestMyReviewRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
-	ResultId      string                 `protobuf:"bytes,2,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,4,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
 	Reason        string                 `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -9656,7 +9606,7 @@ type RequestMyReviewRequest struct {
 
 func (x *RequestMyReviewRequest) Reset() {
 	*x = RequestMyReviewRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[129]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9668,7 +9618,7 @@ func (x *RequestMyReviewRequest) String() string {
 func (*RequestMyReviewRequest) ProtoMessage() {}
 
 func (x *RequestMyReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[129]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9681,7 +9631,7 @@ func (x *RequestMyReviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestMyReviewRequest.ProtoReflect.Descriptor instead.
 func (*RequestMyReviewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{129}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *RequestMyReviewRequest) GetCommandId() string {
@@ -9691,9 +9641,9 @@ func (x *RequestMyReviewRequest) GetCommandId() string {
 	return ""
 }
 
-func (x *RequestMyReviewRequest) GetResultId() string {
+func (x *RequestMyReviewRequest) GetRevisionId() string {
 	if x != nil {
-		return x.ResultId
+		return x.RevisionId
 	}
 	return ""
 }
@@ -9708,7 +9658,7 @@ func (x *RequestMyReviewRequest) GetReason() string {
 type AppealView struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AppealId      string                 `protobuf:"bytes,1,opt,name=appeal_id,json=appealId,proto3" json:"appeal_id,omitempty"`
-	ResultId      string                 `protobuf:"bytes,2,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,6,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
 	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
 	Resolution    *string                `protobuf:"bytes,4,opt,name=resolution,proto3,oneof" json:"resolution,omitempty"`
 	SubmittedAt   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
@@ -9718,7 +9668,7 @@ type AppealView struct {
 
 func (x *AppealView) Reset() {
 	*x = AppealView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[130]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9730,7 +9680,7 @@ func (x *AppealView) String() string {
 func (*AppealView) ProtoMessage() {}
 
 func (x *AppealView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[130]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9743,7 +9693,7 @@ func (x *AppealView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppealView.ProtoReflect.Descriptor instead.
 func (*AppealView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{130}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *AppealView) GetAppealId() string {
@@ -9753,9 +9703,9 @@ func (x *AppealView) GetAppealId() string {
 	return ""
 }
 
-func (x *AppealView) GetResultId() string {
+func (x *AppealView) GetRevisionId() string {
 	if x != nil {
-		return x.ResultId
+		return x.RevisionId
 	}
 	return ""
 }
@@ -9793,7 +9743,7 @@ type MistakeFilter struct {
 
 func (x *MistakeFilter) Reset() {
 	*x = MistakeFilter{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[131]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9805,7 +9755,7 @@ func (x *MistakeFilter) String() string {
 func (*MistakeFilter) ProtoMessage() {}
 
 func (x *MistakeFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[131]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9818,7 +9768,7 @@ func (x *MistakeFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeFilter.ProtoReflect.Descriptor instead.
 func (*MistakeFilter) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{131}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *MistakeFilter) GetPage() int32 {
@@ -9858,7 +9808,7 @@ type MistakeKey struct {
 
 func (x *MistakeKey) Reset() {
 	*x = MistakeKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[132]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9870,7 +9820,7 @@ func (x *MistakeKey) String() string {
 func (*MistakeKey) ProtoMessage() {}
 
 func (x *MistakeKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[132]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9883,7 +9833,7 @@ func (x *MistakeKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeKey.ProtoReflect.Descriptor instead.
 func (*MistakeKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{132}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *MistakeKey) GetEntryId() string {
@@ -9909,7 +9859,7 @@ type MistakeView struct {
 
 func (x *MistakeView) Reset() {
 	*x = MistakeView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[133]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9921,7 +9871,7 @@ func (x *MistakeView) String() string {
 func (*MistakeView) ProtoMessage() {}
 
 func (x *MistakeView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[133]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9934,7 +9884,7 @@ func (x *MistakeView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeView.ProtoReflect.Descriptor instead.
 func (*MistakeView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{133}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *MistakeView) GetEntryId() string {
@@ -10006,7 +9956,7 @@ type MistakeEvidence struct {
 
 func (x *MistakeEvidence) Reset() {
 	*x = MistakeEvidence{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[134]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10018,7 +9968,7 @@ func (x *MistakeEvidence) String() string {
 func (*MistakeEvidence) ProtoMessage() {}
 
 func (x *MistakeEvidence) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[134]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10031,7 +9981,7 @@ func (x *MistakeEvidence) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeEvidence.ProtoReflect.Descriptor instead.
 func (*MistakeEvidence) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{134}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *MistakeEvidence) GetFactId() string {
@@ -10081,7 +10031,7 @@ type MistakePage struct {
 
 func (x *MistakePage) Reset() {
 	*x = MistakePage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[135]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10093,7 +10043,7 @@ func (x *MistakePage) String() string {
 func (*MistakePage) ProtoMessage() {}
 
 func (x *MistakePage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[135]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10106,7 +10056,7 @@ func (x *MistakePage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakePage.ProtoReflect.Descriptor instead.
 func (*MistakePage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{135}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *MistakePage) GetData() []*MistakeView {
@@ -10149,7 +10099,7 @@ type MistakeHiddenInput struct {
 
 func (x *MistakeHiddenInput) Reset() {
 	*x = MistakeHiddenInput{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[136]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10161,7 +10111,7 @@ func (x *MistakeHiddenInput) String() string {
 func (*MistakeHiddenInput) ProtoMessage() {}
 
 func (x *MistakeHiddenInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[136]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10174,7 +10124,7 @@ func (x *MistakeHiddenInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MistakeHiddenInput.ProtoReflect.Descriptor instead.
 func (*MistakeHiddenInput) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{136}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *MistakeHiddenInput) GetCommandId() string {
@@ -10216,7 +10166,7 @@ type StartMyPracticeRequest struct {
 
 func (x *StartMyPracticeRequest) Reset() {
 	*x = StartMyPracticeRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[137]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10228,7 +10178,7 @@ func (x *StartMyPracticeRequest) String() string {
 func (*StartMyPracticeRequest) ProtoMessage() {}
 
 func (x *StartMyPracticeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[137]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10241,7 +10191,7 @@ func (x *StartMyPracticeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartMyPracticeRequest.ProtoReflect.Descriptor instead.
 func (*StartMyPracticeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{137}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *StartMyPracticeRequest) GetCommandId() string {
@@ -10268,7 +10218,7 @@ func (x *StartMyPracticeRequest) GetFactId() string {
 // 员工治理、匿名阅卷与结果更正。
 type SubmissionQuery struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	SubmissionId  string                 `protobuf:"bytes,1,opt,name=submission_id,json=submissionId,proto3" json:"submission_id,omitempty"`
+	AttemptId     string                 `protobuf:"bytes,3,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
 	ReasonCode    string                 `protobuf:"bytes,2,opt,name=reason_code,json=reasonCode,proto3" json:"reason_code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -10276,7 +10226,7 @@ type SubmissionQuery struct {
 
 func (x *SubmissionQuery) Reset() {
 	*x = SubmissionQuery{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[138]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10288,7 +10238,7 @@ func (x *SubmissionQuery) String() string {
 func (*SubmissionQuery) ProtoMessage() {}
 
 func (x *SubmissionQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[138]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10301,12 +10251,12 @@ func (x *SubmissionQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmissionQuery.ProtoReflect.Descriptor instead.
 func (*SubmissionQuery) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{138}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{136}
 }
 
-func (x *SubmissionQuery) GetSubmissionId() string {
+func (x *SubmissionQuery) GetAttemptId() string {
 	if x != nil {
-		return x.SubmissionId
+		return x.AttemptId
 	}
 	return ""
 }
@@ -10320,7 +10270,7 @@ func (x *SubmissionQuery) GetReasonCode() string {
 
 type SubmissionAdminView struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	SubmissionId  string                 `protobuf:"bytes,1,opt,name=submission_id,json=submissionId,proto3" json:"submission_id,omitempty"`
+	AttemptId     string                 `protobuf:"bytes,5,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
 	Candidate     *CandidateRef          `protobuf:"bytes,2,opt,name=candidate,proto3" json:"candidate,omitempty"`
 	SubmittedAt   *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
 	Items         []*PresentedItem       `protobuf:"bytes,4,rep,name=items,proto3" json:"items,omitempty"`
@@ -10330,7 +10280,7 @@ type SubmissionAdminView struct {
 
 func (x *SubmissionAdminView) Reset() {
 	*x = SubmissionAdminView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[139]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10342,7 +10292,7 @@ func (x *SubmissionAdminView) String() string {
 func (*SubmissionAdminView) ProtoMessage() {}
 
 func (x *SubmissionAdminView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[139]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10355,12 +10305,12 @@ func (x *SubmissionAdminView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmissionAdminView.ProtoReflect.Descriptor instead.
 func (*SubmissionAdminView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{139}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{137}
 }
 
-func (x *SubmissionAdminView) GetSubmissionId() string {
+func (x *SubmissionAdminView) GetAttemptId() string {
 	if x != nil {
-		return x.SubmissionId
+		return x.AttemptId
 	}
 	return ""
 }
@@ -10398,7 +10348,7 @@ type ResultQuery struct {
 
 func (x *ResultQuery) Reset() {
 	*x = ResultQuery{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[140]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10410,7 +10360,7 @@ func (x *ResultQuery) String() string {
 func (*ResultQuery) ProtoMessage() {}
 
 func (x *ResultQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[140]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10423,7 +10373,7 @@ func (x *ResultQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResultQuery.ProtoReflect.Descriptor instead.
 func (*ResultQuery) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{140}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *ResultQuery) GetAssignmentId() string {
@@ -10467,15 +10417,24 @@ type ResultAdminView struct {
 	Released         bool                   `protobuf:"varint,9,opt,name=released,proto3" json:"released,omitempty"`
 	Candidate        *CandidateRef          `protobuf:"bytes,10,opt,name=candidate,proto3" json:"candidate,omitempty"`
 	ReleasedRevision int64                  `protobuf:"varint,11,opt,name=released_revision,json=releasedRevision,proto3" json:"released_revision,omitempty"`
-	SubmissionId     string                 `protobuf:"bytes,12,opt,name=submission_id,json=submissionId,proto3" json:"submission_id,omitempty"`
 	GradingRoundId   string                 `protobuf:"bytes,13,opt,name=grading_round_id,json=gradingRoundId,proto3" json:"grading_round_id,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	RevisionId       string                 `protobuf:"bytes,14,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	ReleaseId        string                 `protobuf:"bytes,15,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	Values           []*ScoreValue          `protobuf:"bytes,16,rep,name=values,proto3" json:"values,omitempty"`
+	Origin           string                 `protobuf:"bytes,17,opt,name=origin,proto3" json:"origin,omitempty"`
+	TargetKey        string                 `protobuf:"bytes,18,opt,name=target_key,json=targetKey,proto3" json:"target_key,omitempty"`
+	// 当前公布修订可能与待公布终评不同。仅此字段可用于跨环节合成。
+	ReleasedRevisionId string `protobuf:"bytes,19,opt,name=released_revision_id,json=releasedRevisionId,proto3" json:"released_revision_id,omitempty"`
+	ReleasedEventId    string `protobuf:"bytes,20,opt,name=released_event_id,json=releasedEventId,proto3" json:"released_event_id,omitempty"`
+	Effective          bool   `protobuf:"varint,21,opt,name=effective,proto3" json:"effective,omitempty"`
+	SelectionRevision  int64  `protobuf:"varint,22,opt,name=selection_revision,json=selectionRevision,proto3" json:"selection_revision,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *ResultAdminView) Reset() {
 	*x = ResultAdminView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[141]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10487,7 +10446,7 @@ func (x *ResultAdminView) String() string {
 func (*ResultAdminView) ProtoMessage() {}
 
 func (x *ResultAdminView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[141]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10500,7 +10459,7 @@ func (x *ResultAdminView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResultAdminView.ProtoReflect.Descriptor instead.
 func (*ResultAdminView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{141}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *ResultAdminView) GetAttemptId() string {
@@ -10580,18 +10539,74 @@ func (x *ResultAdminView) GetReleasedRevision() int64 {
 	return 0
 }
 
-func (x *ResultAdminView) GetSubmissionId() string {
-	if x != nil {
-		return x.SubmissionId
-	}
-	return ""
-}
-
 func (x *ResultAdminView) GetGradingRoundId() string {
 	if x != nil {
 		return x.GradingRoundId
 	}
 	return ""
+}
+
+func (x *ResultAdminView) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *ResultAdminView) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *ResultAdminView) GetValues() []*ScoreValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+func (x *ResultAdminView) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *ResultAdminView) GetTargetKey() string {
+	if x != nil {
+		return x.TargetKey
+	}
+	return ""
+}
+
+func (x *ResultAdminView) GetReleasedRevisionId() string {
+	if x != nil {
+		return x.ReleasedRevisionId
+	}
+	return ""
+}
+
+func (x *ResultAdminView) GetReleasedEventId() string {
+	if x != nil {
+		return x.ReleasedEventId
+	}
+	return ""
+}
+
+func (x *ResultAdminView) GetEffective() bool {
+	if x != nil {
+		return x.Effective
+	}
+	return false
+}
+
+func (x *ResultAdminView) GetSelectionRevision() int64 {
+	if x != nil {
+		return x.SelectionRevision
+	}
+	return 0
 }
 
 type ResultAdminPage struct {
@@ -10606,7 +10621,7 @@ type ResultAdminPage struct {
 
 func (x *ResultAdminPage) Reset() {
 	*x = ResultAdminPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[142]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10618,7 +10633,7 @@ func (x *ResultAdminPage) String() string {
 func (*ResultAdminPage) ProtoMessage() {}
 
 func (x *ResultAdminPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[142]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10631,7 +10646,7 @@ func (x *ResultAdminPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResultAdminPage.ProtoReflect.Descriptor instead.
 func (*ResultAdminPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{142}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *ResultAdminPage) GetData() []*ResultAdminView {
@@ -10674,7 +10689,7 @@ type ExportRequest struct {
 
 func (x *ExportRequest) Reset() {
 	*x = ExportRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[143]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10686,7 +10701,7 @@ func (x *ExportRequest) String() string {
 func (*ExportRequest) ProtoMessage() {}
 
 func (x *ExportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[143]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10699,7 +10714,7 @@ func (x *ExportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportRequest.ProtoReflect.Descriptor instead.
 func (*ExportRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{143}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *ExportRequest) GetCommandId() string {
@@ -10741,7 +10756,7 @@ type ExportReceipt struct {
 
 func (x *ExportReceipt) Reset() {
 	*x = ExportReceipt{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[144]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10753,7 +10768,7 @@ func (x *ExportReceipt) String() string {
 func (*ExportReceipt) ProtoMessage() {}
 
 func (x *ExportReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[144]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10766,7 +10781,7 @@ func (x *ExportReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportReceipt.ProtoReflect.Descriptor instead.
 func (*ExportReceipt) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{144}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *ExportReceipt) GetExportReceiptId() string {
@@ -10799,7 +10814,7 @@ type DownloadRequest struct {
 
 func (x *DownloadRequest) Reset() {
 	*x = DownloadRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[145]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10811,7 +10826,7 @@ func (x *DownloadRequest) String() string {
 func (*DownloadRequest) ProtoMessage() {}
 
 func (x *DownloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[145]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10824,7 +10839,7 @@ func (x *DownloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadRequest.ProtoReflect.Descriptor instead.
 func (*DownloadRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{145}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *DownloadRequest) GetExportReceiptId() string {
@@ -10845,7 +10860,7 @@ type ExportFile struct {
 
 func (x *ExportFile) Reset() {
 	*x = ExportFile{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[146]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10857,7 +10872,7 @@ func (x *ExportFile) String() string {
 func (*ExportFile) ProtoMessage() {}
 
 func (x *ExportFile) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[146]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10870,7 +10885,7 @@ func (x *ExportFile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportFile.ProtoReflect.Descriptor instead.
 func (*ExportFile) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{146}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *ExportFile) GetName() string {
@@ -10906,7 +10921,7 @@ type AssignReviewRequest struct {
 
 func (x *AssignReviewRequest) Reset() {
 	*x = AssignReviewRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[147]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10918,7 +10933,7 @@ func (x *AssignReviewRequest) String() string {
 func (*AssignReviewRequest) ProtoMessage() {}
 
 func (x *AssignReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[147]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10931,7 +10946,7 @@ func (x *AssignReviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignReviewRequest.ProtoReflect.Descriptor instead.
 func (*AssignReviewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{147}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *AssignReviewRequest) GetCommandId() string {
@@ -10974,7 +10989,7 @@ type TaskFilter struct {
 
 func (x *TaskFilter) Reset() {
 	*x = TaskFilter{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[148]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10986,7 +11001,7 @@ func (x *TaskFilter) String() string {
 func (*TaskFilter) ProtoMessage() {}
 
 func (x *TaskFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[148]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10999,7 +11014,7 @@ func (x *TaskFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskFilter.ProtoReflect.Descriptor instead.
 func (*TaskFilter) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{148}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *TaskFilter) GetPage() int32 {
@@ -11039,7 +11054,7 @@ type TaskKey struct {
 
 func (x *TaskKey) Reset() {
 	*x = TaskKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[149]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11051,7 +11066,7 @@ func (x *TaskKey) String() string {
 func (*TaskKey) ProtoMessage() {}
 
 func (x *TaskKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[149]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11064,7 +11079,7 @@ func (x *TaskKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskKey.ProtoReflect.Descriptor instead.
 func (*TaskKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{149}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *TaskKey) GetTaskId() string {
@@ -11085,7 +11100,7 @@ type TaskAck struct {
 
 func (x *TaskAck) Reset() {
 	*x = TaskAck{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[150]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11097,7 +11112,7 @@ func (x *TaskAck) String() string {
 func (*TaskAck) ProtoMessage() {}
 
 func (x *TaskAck) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[150]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11110,7 +11125,7 @@ func (x *TaskAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskAck.ProtoReflect.Descriptor instead.
 func (*TaskAck) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{150}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *TaskAck) GetTaskId() string {
@@ -11145,7 +11160,6 @@ type TaskSummary struct {
 	AssignedStaffId    string                 `protobuf:"bytes,7,opt,name=assigned_staff_id,json=assignedStaffId,proto3" json:"assigned_staff_id,omitempty"`
 	GradingRoundId     string                 `protobuf:"bytes,8,opt,name=grading_round_id,json=gradingRoundId,proto3" json:"grading_round_id,omitempty"`
 	BaseResultRevision int64                  `protobuf:"varint,9,opt,name=base_result_revision,json=baseResultRevision,proto3" json:"base_result_revision,omitempty"`
-	DecisionId         string                 `protobuf:"bytes,10,opt,name=decision_id,json=decisionId,proto3" json:"decision_id,omitempty"`
 	// 本轮所有题位均已评阅。提交终评时仍在事务内重验轮次和分项决定。
 	CanFinalize   bool `protobuf:"varint,11,opt,name=can_finalize,json=canFinalize,proto3" json:"can_finalize,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -11154,7 +11168,7 @@ type TaskSummary struct {
 
 func (x *TaskSummary) Reset() {
 	*x = TaskSummary{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[151]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11166,7 +11180,7 @@ func (x *TaskSummary) String() string {
 func (*TaskSummary) ProtoMessage() {}
 
 func (x *TaskSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[151]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11179,7 +11193,7 @@ func (x *TaskSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskSummary.ProtoReflect.Descriptor instead.
 func (*TaskSummary) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{151}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *TaskSummary) GetTaskId() string {
@@ -11245,13 +11259,6 @@ func (x *TaskSummary) GetBaseResultRevision() int64 {
 	return 0
 }
 
-func (x *TaskSummary) GetDecisionId() string {
-	if x != nil {
-		return x.DecisionId
-	}
-	return ""
-}
-
 func (x *TaskSummary) GetCanFinalize() bool {
 	if x != nil {
 		return x.CanFinalize
@@ -11271,7 +11278,7 @@ type TaskPage struct {
 
 func (x *TaskPage) Reset() {
 	*x = TaskPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[152]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11283,7 +11290,7 @@ func (x *TaskPage) String() string {
 func (*TaskPage) ProtoMessage() {}
 
 func (x *TaskPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[152]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11296,7 +11303,7 @@ func (x *TaskPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskPage.ProtoReflect.Descriptor instead.
 func (*TaskPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{152}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *TaskPage) GetData() []*TaskSummary {
@@ -11327,66 +11334,6 @@ func (x *TaskPage) GetCount() int64 {
 	return 0
 }
 
-type Dimension struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	CriterionKey  string                 `protobuf:"bytes,1,opt,name=criterion_key,json=criterionKey,proto3" json:"criterion_key,omitempty"`
-	ScoreUnits    int64                  `protobuf:"varint,2,opt,name=score_units,json=scoreUnits,proto3" json:"score_units,omitempty"`
-	Comment       string                 `protobuf:"bytes,3,opt,name=comment,proto3" json:"comment,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Dimension) Reset() {
-	*x = Dimension{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[153]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Dimension) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Dimension) ProtoMessage() {}
-
-func (x *Dimension) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[153]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Dimension.ProtoReflect.Descriptor instead.
-func (*Dimension) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{153}
-}
-
-func (x *Dimension) GetCriterionKey() string {
-	if x != nil {
-		return x.CriterionKey
-	}
-	return ""
-}
-
-func (x *Dimension) GetScoreUnits() int64 {
-	if x != nil {
-		return x.ScoreUnits
-	}
-	return 0
-}
-
-func (x *Dimension) GetComment() string {
-	if x != nil {
-		return x.Comment
-	}
-	return ""
-}
-
 type SuggestedDimension struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	CriterionKey   string                 `protobuf:"bytes,1,opt,name=criterion_key,json=criterionKey,proto3" json:"criterion_key,omitempty"`
@@ -11399,7 +11346,7 @@ type SuggestedDimension struct {
 
 func (x *SuggestedDimension) Reset() {
 	*x = SuggestedDimension{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[154]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11411,7 +11358,7 @@ func (x *SuggestedDimension) String() string {
 func (*SuggestedDimension) ProtoMessage() {}
 
 func (x *SuggestedDimension) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[154]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11424,7 +11371,7 @@ func (x *SuggestedDimension) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuggestedDimension.ProtoReflect.Descriptor instead.
 func (*SuggestedDimension) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{154}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *SuggestedDimension) GetCriterionKey() string {
@@ -11465,7 +11412,7 @@ type GradeSuggestion struct {
 
 func (x *GradeSuggestion) Reset() {
 	*x = GradeSuggestion{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[155]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11477,7 +11424,7 @@ func (x *GradeSuggestion) String() string {
 func (*GradeSuggestion) ProtoMessage() {}
 
 func (x *GradeSuggestion) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[155]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11490,7 +11437,7 @@ func (x *GradeSuggestion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GradeSuggestion.ProtoReflect.Descriptor instead.
 func (*GradeSuggestion) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{155}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *GradeSuggestion) GetCriteria() []*SuggestedDimension {
@@ -11524,7 +11471,7 @@ type BlindReviewView struct {
 
 func (x *BlindReviewView) Reset() {
 	*x = BlindReviewView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[156]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11536,7 +11483,7 @@ func (x *BlindReviewView) String() string {
 func (*BlindReviewView) ProtoMessage() {}
 
 func (x *BlindReviewView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[156]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11549,7 +11496,7 @@ func (x *BlindReviewView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlindReviewView.ProtoReflect.Descriptor instead.
 func (*BlindReviewView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{156}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *BlindReviewView) GetTaskId() string {
@@ -11625,7 +11572,7 @@ type PriorDecision struct {
 
 func (x *PriorDecision) Reset() {
 	*x = PriorDecision{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[157]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11637,7 +11584,7 @@ func (x *PriorDecision) String() string {
 func (*PriorDecision) ProtoMessage() {}
 
 func (x *PriorDecision) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[157]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11650,7 +11597,7 @@ func (x *PriorDecision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PriorDecision.ProtoReflect.Descriptor instead.
 func (*PriorDecision) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{157}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *PriorDecision) GetCriteria() []*Dimension {
@@ -11684,7 +11631,7 @@ type DecisionInput struct {
 
 func (x *DecisionInput) Reset() {
 	*x = DecisionInput{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[158]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11696,7 +11643,7 @@ func (x *DecisionInput) String() string {
 func (*DecisionInput) ProtoMessage() {}
 
 func (x *DecisionInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[158]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11709,7 +11656,7 @@ func (x *DecisionInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DecisionInput.ProtoReflect.Descriptor instead.
 func (*DecisionInput) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{158}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *DecisionInput) GetCommandId() string {
@@ -11776,18 +11723,19 @@ func (x *DecisionInput) GetChangeReason() string {
 }
 
 type DecisionAck struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	DecisionId     string                 `protobuf:"bytes,1,opt,name=decision_id,json=decisionId,proto3" json:"decision_id,omitempty"`
-	Revision       int64                  `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
-	ScoreUnits     int64                  `protobuf:"varint,3,opt,name=score_units,json=scoreUnits,proto3" json:"score_units,omitempty"`
-	GradingRoundId string                 `protobuf:"bytes,4,opt,name=grading_round_id,json=gradingRoundId,proto3" json:"grading_round_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 已封存的任务就是本分工的唯一裁决。
+	TaskId         string `protobuf:"bytes,5,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	Revision       int64  `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	ScoreUnits     int64  `protobuf:"varint,3,opt,name=score_units,json=scoreUnits,proto3" json:"score_units,omitempty"`
+	GradingRoundId string `protobuf:"bytes,4,opt,name=grading_round_id,json=gradingRoundId,proto3" json:"grading_round_id,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *DecisionAck) Reset() {
 	*x = DecisionAck{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[159]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11799,7 +11747,7 @@ func (x *DecisionAck) String() string {
 func (*DecisionAck) ProtoMessage() {}
 
 func (x *DecisionAck) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[159]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11812,12 +11760,12 @@ func (x *DecisionAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DecisionAck.ProtoReflect.Descriptor instead.
 func (*DecisionAck) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{159}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{156}
 }
 
-func (x *DecisionAck) GetDecisionId() string {
+func (x *DecisionAck) GetTaskId() string {
 	if x != nil {
-		return x.DecisionId
+		return x.TaskId
 	}
 	return ""
 }
@@ -11848,14 +11796,14 @@ type FinalizeRequest struct {
 	CommandId              string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
 	GradingRoundId         string                 `protobuf:"bytes,2,opt,name=grading_round_id,json=gradingRoundId,proto3" json:"grading_round_id,omitempty"`
 	ExpectedResultRevision int64                  `protobuf:"varint,3,opt,name=expected_result_revision,json=expectedResultRevision,proto3" json:"expected_result_revision,omitempty"`
-	DecisionIds            []string               `protobuf:"bytes,4,rep,name=decision_ids,json=decisionIds,proto3" json:"decision_ids,omitempty"`
+	TaskIds                []string               `protobuf:"bytes,5,rep,name=task_ids,json=taskIds,proto3" json:"task_ids,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
 
 func (x *FinalizeRequest) Reset() {
 	*x = FinalizeRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[160]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11867,7 +11815,7 @@ func (x *FinalizeRequest) String() string {
 func (*FinalizeRequest) ProtoMessage() {}
 
 func (x *FinalizeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[160]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11880,7 +11828,7 @@ func (x *FinalizeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinalizeRequest.ProtoReflect.Descriptor instead.
 func (*FinalizeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{160}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *FinalizeRequest) GetCommandId() string {
@@ -11904,9 +11852,9 @@ func (x *FinalizeRequest) GetExpectedResultRevision() int64 {
 	return 0
 }
 
-func (x *FinalizeRequest) GetDecisionIds() []string {
+func (x *FinalizeRequest) GetTaskIds() []string {
 	if x != nil {
-		return x.DecisionIds
+		return x.TaskIds
 	}
 	return nil
 }
@@ -11914,7 +11862,7 @@ func (x *FinalizeRequest) GetDecisionIds() []string {
 type ReleaseTarget struct {
 	state                    protoimpl.MessageState `protogen:"open.v1"`
 	AttemptId                string                 `protobuf:"bytes,1,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
-	ResultId                 string                 `protobuf:"bytes,2,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId               string                 `protobuf:"bytes,4,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
 	ExpectedReleasedRevision int64                  `protobuf:"varint,3,opt,name=expected_released_revision,json=expectedReleasedRevision,proto3" json:"expected_released_revision,omitempty"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
@@ -11922,7 +11870,7 @@ type ReleaseTarget struct {
 
 func (x *ReleaseTarget) Reset() {
 	*x = ReleaseTarget{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[161]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11934,7 +11882,7 @@ func (x *ReleaseTarget) String() string {
 func (*ReleaseTarget) ProtoMessage() {}
 
 func (x *ReleaseTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[161]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11947,7 +11895,7 @@ func (x *ReleaseTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseTarget.ProtoReflect.Descriptor instead.
 func (*ReleaseTarget) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{161}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *ReleaseTarget) GetAttemptId() string {
@@ -11957,9 +11905,9 @@ func (x *ReleaseTarget) GetAttemptId() string {
 	return ""
 }
 
-func (x *ReleaseTarget) GetResultId() string {
+func (x *ReleaseTarget) GetRevisionId() string {
 	if x != nil {
-		return x.ResultId
+		return x.RevisionId
 	}
 	return ""
 }
@@ -11982,7 +11930,7 @@ type ReleaseRequest struct {
 
 func (x *ReleaseRequest) Reset() {
 	*x = ReleaseRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[162]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11994,7 +11942,7 @@ func (x *ReleaseRequest) String() string {
 func (*ReleaseRequest) ProtoMessage() {}
 
 func (x *ReleaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[162]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12007,7 +11955,7 @@ func (x *ReleaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{162}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *ReleaseRequest) GetCommandId() string {
@@ -12036,13 +11984,15 @@ type ReleaseLine struct {
 	ResultId          string                 `protobuf:"bytes,1,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
 	State             string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
 	EffectiveRevision int64                  `protobuf:"varint,3,opt,name=effective_revision,json=effectiveRevision,proto3" json:"effective_revision,omitempty"`
+	RevisionId        string                 `protobuf:"bytes,4,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	ReleaseId         string                 `protobuf:"bytes,5,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ReleaseLine) Reset() {
 	*x = ReleaseLine{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[163]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12054,7 +12004,7 @@ func (x *ReleaseLine) String() string {
 func (*ReleaseLine) ProtoMessage() {}
 
 func (x *ReleaseLine) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[163]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12067,7 +12017,7 @@ func (x *ReleaseLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseLine.ProtoReflect.Descriptor instead.
 func (*ReleaseLine) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{163}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *ReleaseLine) GetResultId() string {
@@ -12091,6 +12041,20 @@ func (x *ReleaseLine) GetEffectiveRevision() int64 {
 	return 0
 }
 
+func (x *ReleaseLine) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *ReleaseLine) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
 type ReleaseBatchReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*ReleaseLine         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -12100,7 +12064,7 @@ type ReleaseBatchReply struct {
 
 func (x *ReleaseBatchReply) Reset() {
 	*x = ReleaseBatchReply{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[164]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12112,7 +12076,7 @@ func (x *ReleaseBatchReply) String() string {
 func (*ReleaseBatchReply) ProtoMessage() {}
 
 func (x *ReleaseBatchReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[164]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12125,7 +12089,7 @@ func (x *ReleaseBatchReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseBatchReply.ProtoReflect.Descriptor instead.
 func (*ReleaseBatchReply) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{164}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *ReleaseBatchReply) GetData() []*ReleaseLine {
@@ -12147,7 +12111,7 @@ type AppealFilter struct {
 
 func (x *AppealFilter) Reset() {
 	*x = AppealFilter{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[165]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12159,7 +12123,7 @@ func (x *AppealFilter) String() string {
 func (*AppealFilter) ProtoMessage() {}
 
 func (x *AppealFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[165]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12172,7 +12136,7 @@ func (x *AppealFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppealFilter.ProtoReflect.Descriptor instead.
 func (*AppealFilter) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{165}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *AppealFilter) GetAssignmentId() string {
@@ -12215,7 +12179,7 @@ type AppealAdminView struct {
 
 func (x *AppealAdminView) Reset() {
 	*x = AppealAdminView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[166]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12227,7 +12191,7 @@ func (x *AppealAdminView) String() string {
 func (*AppealAdminView) ProtoMessage() {}
 
 func (x *AppealAdminView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[166]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12240,7 +12204,7 @@ func (x *AppealAdminView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppealAdminView.ProtoReflect.Descriptor instead.
 func (*AppealAdminView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{166}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *AppealAdminView) GetAppeal() *AppealView {
@@ -12283,7 +12247,7 @@ type AppealAdminPage struct {
 
 func (x *AppealAdminPage) Reset() {
 	*x = AppealAdminPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[167]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12295,7 +12259,7 @@ func (x *AppealAdminPage) String() string {
 func (*AppealAdminPage) ProtoMessage() {}
 
 func (x *AppealAdminPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[167]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12308,7 +12272,7 @@ func (x *AppealAdminPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppealAdminPage.ProtoReflect.Descriptor instead.
 func (*AppealAdminPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{167}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *AppealAdminPage) GetData() []*AppealAdminView {
@@ -12352,7 +12316,7 @@ type ResolveAppealRequest struct {
 
 func (x *ResolveAppealRequest) Reset() {
 	*x = ResolveAppealRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[168]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12364,7 +12328,7 @@ func (x *ResolveAppealRequest) String() string {
 func (*ResolveAppealRequest) ProtoMessage() {}
 
 func (x *ResolveAppealRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[168]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12377,7 +12341,7 @@ func (x *ResolveAppealRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveAppealRequest.ProtoReflect.Descriptor instead.
 func (*ResolveAppealRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{168}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *ResolveAppealRequest) GetCommandId() string {
@@ -12426,7 +12390,7 @@ type RegradeCorrection struct {
 
 func (x *RegradeCorrection) Reset() {
 	*x = RegradeCorrection{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[169]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12438,7 +12402,7 @@ func (x *RegradeCorrection) String() string {
 func (*RegradeCorrection) ProtoMessage() {}
 
 func (x *RegradeCorrection) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[169]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12451,7 +12415,7 @@ func (x *RegradeCorrection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeCorrection.ProtoReflect.Descriptor instead.
 func (*RegradeCorrection) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{169}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *RegradeCorrection) GetNodeKey() string {
@@ -12487,7 +12451,7 @@ type RegradeSelection struct {
 
 func (x *RegradeSelection) Reset() {
 	*x = RegradeSelection{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[170]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12499,7 +12463,7 @@ func (x *RegradeSelection) String() string {
 func (*RegradeSelection) ProtoMessage() {}
 
 func (x *RegradeSelection) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[170]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12512,7 +12476,7 @@ func (x *RegradeSelection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeSelection.ProtoReflect.Descriptor instead.
 func (*RegradeSelection) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{170}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *RegradeSelection) GetQuestionVersionId() string {
@@ -12558,7 +12522,7 @@ type PreviewRegradeRequest struct {
 
 func (x *PreviewRegradeRequest) Reset() {
 	*x = PreviewRegradeRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[171]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12570,7 +12534,7 @@ func (x *PreviewRegradeRequest) String() string {
 func (*PreviewRegradeRequest) ProtoMessage() {}
 
 func (x *PreviewRegradeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[171]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12583,7 +12547,7 @@ func (x *PreviewRegradeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewRegradeRequest.ProtoReflect.Descriptor instead.
 func (*PreviewRegradeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{171}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *PreviewRegradeRequest) GetCommandId() string {
@@ -12646,7 +12610,7 @@ type ImpactView struct {
 
 func (x *ImpactView) Reset() {
 	*x = ImpactView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[172]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12658,7 +12622,7 @@ func (x *ImpactView) String() string {
 func (*ImpactView) ProtoMessage() {}
 
 func (x *ImpactView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[172]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12671,7 +12635,7 @@ func (x *ImpactView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImpactView.ProtoReflect.Descriptor instead.
 func (*ImpactView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{172}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *ImpactView) GetBatchId() string {
@@ -12706,7 +12670,7 @@ type ApplyRegradeRequest struct {
 
 func (x *ApplyRegradeRequest) Reset() {
 	*x = ApplyRegradeRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[173]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12718,7 +12682,7 @@ func (x *ApplyRegradeRequest) String() string {
 func (*ApplyRegradeRequest) ProtoMessage() {}
 
 func (x *ApplyRegradeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[173]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12731,7 +12695,7 @@ func (x *ApplyRegradeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplyRegradeRequest.ProtoReflect.Descriptor instead.
 func (*ApplyRegradeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{173}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *ApplyRegradeRequest) GetCommandId() string {
@@ -12765,7 +12729,7 @@ type RegradeAck struct {
 
 func (x *RegradeAck) Reset() {
 	*x = RegradeAck{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[174]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12777,7 +12741,7 @@ func (x *RegradeAck) String() string {
 func (*RegradeAck) ProtoMessage() {}
 
 func (x *RegradeAck) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[174]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12790,7 +12754,7 @@ func (x *RegradeAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegradeAck.ProtoReflect.Descriptor instead.
 func (*RegradeAck) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{174}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *RegradeAck) GetBatchId() string {
@@ -12828,7 +12792,7 @@ type ProgressView struct {
 
 func (x *ProgressView) Reset() {
 	*x = ProgressView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[175]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12840,7 +12804,7 @@ func (x *ProgressView) String() string {
 func (*ProgressView) ProtoMessage() {}
 
 func (x *ProgressView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[175]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12853,7 +12817,7 @@ func (x *ProgressView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProgressView.ProtoReflect.Descriptor instead.
 func (*ProgressView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{175}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *ProgressView) GetBatchId() string {
@@ -12961,7 +12925,7 @@ type AgentFilter struct {
 
 func (x *AgentFilter) Reset() {
 	*x = AgentFilter{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[176]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12973,7 +12937,7 @@ func (x *AgentFilter) String() string {
 func (*AgentFilter) ProtoMessage() {}
 
 func (x *AgentFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[176]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12986,7 +12950,7 @@ func (x *AgentFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentFilter.ProtoReflect.Descriptor instead.
 func (*AgentFilter) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{176}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *AgentFilter) GetBankId() string {
@@ -13034,7 +12998,7 @@ type GraderOptionPage struct {
 
 func (x *GraderOptionPage) Reset() {
 	*x = GraderOptionPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[177]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13046,7 +13010,7 @@ func (x *GraderOptionPage) String() string {
 func (*GraderOptionPage) ProtoMessage() {}
 
 func (x *GraderOptionPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[177]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13059,7 +13023,7 @@ func (x *GraderOptionPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GraderOptionPage.ProtoReflect.Descriptor instead.
 func (*GraderOptionPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{177}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *GraderOptionPage) GetData() []*BindingChoice {
@@ -13081,13 +13045,14 @@ type PlanPreviewRequest struct {
 	AssignmentId           string                 `protobuf:"bytes,1,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
 	ExpectedConfigRevision int64                  `protobuf:"varint,2,opt,name=expected_config_revision,json=expectedConfigRevision,proto3" json:"expected_config_revision,omitempty"`
 	RegradeTarget          *RegradeSelection      `protobuf:"bytes,3,opt,name=regrade_target,json=regradeTarget,proto3" json:"regrade_target,omitempty"`
+	DesiredScoreSpec       *ScoreSpec             `protobuf:"bytes,4,opt,name=desired_score_spec,json=desiredScoreSpec,proto3" json:"desired_score_spec,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
 
 func (x *PlanPreviewRequest) Reset() {
 	*x = PlanPreviewRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[178]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13099,7 +13064,7 @@ func (x *PlanPreviewRequest) String() string {
 func (*PlanPreviewRequest) ProtoMessage() {}
 
 func (x *PlanPreviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[178]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13112,7 +13077,7 @@ func (x *PlanPreviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanPreviewRequest.ProtoReflect.Descriptor instead.
 func (*PlanPreviewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{178}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *PlanPreviewRequest) GetAssignmentId() string {
@@ -13136,6 +13101,13 @@ func (x *PlanPreviewRequest) GetRegradeTarget() *RegradeSelection {
 	return nil
 }
 
+func (x *PlanPreviewRequest) GetDesiredScoreSpec() *ScoreSpec {
+	if x != nil {
+		return x.DesiredScoreSpec
+	}
+	return nil
+}
+
 type PlanKey struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AssignmentId  string                 `protobuf:"bytes,1,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
@@ -13147,7 +13119,7 @@ type PlanKey struct {
 
 func (x *PlanKey) Reset() {
 	*x = PlanKey{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[179]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13159,7 +13131,7 @@ func (x *PlanKey) String() string {
 func (*PlanKey) ProtoMessage() {}
 
 func (x *PlanKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[179]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13172,7 +13144,7 @@ func (x *PlanKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanKey.ProtoReflect.Descriptor instead.
 func (*PlanKey) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{179}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *PlanKey) GetAssignmentId() string {
@@ -13216,7 +13188,7 @@ type BindingView struct {
 
 func (x *BindingView) Reset() {
 	*x = BindingView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[180]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13228,7 +13200,7 @@ func (x *BindingView) String() string {
 func (*BindingView) ProtoMessage() {}
 
 func (x *BindingView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[180]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13241,7 +13213,7 @@ func (x *BindingView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindingView.ProtoReflect.Descriptor instead.
 func (*BindingView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{180}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *BindingView) GetSlotKey() string {
@@ -13341,7 +13313,7 @@ type PlanView struct {
 
 func (x *PlanView) Reset() {
 	*x = PlanView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[181]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13353,7 +13325,7 @@ func (x *PlanView) String() string {
 func (*PlanView) ProtoMessage() {}
 
 func (x *PlanView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[181]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13366,7 +13338,7 @@ func (x *PlanView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanView.ProtoReflect.Descriptor instead.
 func (*PlanView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{181}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *PlanView) GetAssignmentId() string {
@@ -13416,7 +13388,7 @@ type PlanPreview struct {
 
 func (x *PlanPreview) Reset() {
 	*x = PlanPreview{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[182]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13428,7 +13400,7 @@ func (x *PlanPreview) String() string {
 func (*PlanPreview) ProtoMessage() {}
 
 func (x *PlanPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[182]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13441,7 +13413,7 @@ func (x *PlanPreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanPreview.ProtoReflect.Descriptor instead.
 func (*PlanPreview) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{182}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *PlanPreview) GetPlan() *PlanView {
@@ -13484,7 +13456,7 @@ type RunFilter struct {
 
 func (x *RunFilter) Reset() {
 	*x = RunFilter{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[183]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13496,7 +13468,7 @@ func (x *RunFilter) String() string {
 func (*RunFilter) ProtoMessage() {}
 
 func (x *RunFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[183]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13509,7 +13481,7 @@ func (x *RunFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunFilter.ProtoReflect.Descriptor instead.
 func (*RunFilter) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{183}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *RunFilter) GetAssignmentId() string {
@@ -13558,7 +13530,7 @@ type RunSummary struct {
 
 func (x *RunSummary) Reset() {
 	*x = RunSummary{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[184]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13570,7 +13542,7 @@ func (x *RunSummary) String() string {
 func (*RunSummary) ProtoMessage() {}
 
 func (x *RunSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[184]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13583,7 +13555,7 @@ func (x *RunSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunSummary.ProtoReflect.Descriptor instead.
 func (*RunSummary) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{184}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *RunSummary) GetId() string {
@@ -13668,7 +13640,7 @@ type RunSummaryPage struct {
 
 func (x *RunSummaryPage) Reset() {
 	*x = RunSummaryPage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[185]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13680,7 +13652,7 @@ func (x *RunSummaryPage) String() string {
 func (*RunSummaryPage) ProtoMessage() {}
 
 func (x *RunSummaryPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[185]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13693,7 +13665,7 @@ func (x *RunSummaryPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunSummaryPage.ProtoReflect.Descriptor instead.
 func (*RunSummaryPage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{185}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *RunSummaryPage) GetData() []*RunSummary {
@@ -13738,7 +13710,7 @@ type BindRequest struct {
 
 func (x *BindRequest) Reset() {
 	*x = BindRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[186]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13750,7 +13722,7 @@ func (x *BindRequest) String() string {
 func (*BindRequest) ProtoMessage() {}
 
 func (x *BindRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[186]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13763,7 +13735,7 @@ func (x *BindRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindRequest.ProtoReflect.Descriptor instead.
 func (*BindRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{186}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *BindRequest) GetCommandId() string {
@@ -13813,7 +13785,7 @@ type SourceView struct {
 
 func (x *SourceView) Reset() {
 	*x = SourceView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[187]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13825,7 +13797,7 @@ func (x *SourceView) String() string {
 func (*SourceView) ProtoMessage() {}
 
 func (x *SourceView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[187]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13838,7 +13810,7 @@ func (x *SourceView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceView.ProtoReflect.Descriptor instead.
 func (*SourceView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{187}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *SourceView) GetBindingId() string {
@@ -13886,7 +13858,7 @@ type SyncEligibilityRequest struct {
 
 func (x *SyncEligibilityRequest) Reset() {
 	*x = SyncEligibilityRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[188]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13898,7 +13870,7 @@ func (x *SyncEligibilityRequest) String() string {
 func (*SyncEligibilityRequest) ProtoMessage() {}
 
 func (x *SyncEligibilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[188]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13911,7 +13883,7 @@ func (x *SyncEligibilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncEligibilityRequest.ProtoReflect.Descriptor instead.
 func (*SyncEligibilityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{188}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *SyncEligibilityRequest) GetCommandId() string {
@@ -14001,7 +13973,7 @@ type EffectiveRequest struct {
 
 func (x *EffectiveRequest) Reset() {
 	*x = EffectiveRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[189]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14013,7 +13985,7 @@ func (x *EffectiveRequest) String() string {
 func (*EffectiveRequest) ProtoMessage() {}
 
 func (x *EffectiveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[189]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14026,7 +13998,7 @@ func (x *EffectiveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EffectiveRequest.ProtoReflect.Descriptor instead.
 func (*EffectiveRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{189}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *EffectiveRequest) GetSource() *SourceKey {
@@ -14058,7 +14030,7 @@ type EffectiveView struct {
 
 func (x *EffectiveView) Reset() {
 	*x = EffectiveView{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[190]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14070,7 +14042,7 @@ func (x *EffectiveView) String() string {
 func (*EffectiveView) ProtoMessage() {}
 
 func (x *EffectiveView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[190]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14083,7 +14055,7 @@ func (x *EffectiveView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EffectiveView.ProtoReflect.Descriptor instead.
 func (*EffectiveView) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{190}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *EffectiveView) GetExternalKey() string {
@@ -14146,7 +14118,7 @@ type ChangesRequest struct {
 
 func (x *ChangesRequest) Reset() {
 	*x = ChangesRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[191]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14158,7 +14130,7 @@ func (x *ChangesRequest) String() string {
 func (*ChangesRequest) ProtoMessage() {}
 
 func (x *ChangesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[191]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14171,7 +14143,7 @@ func (x *ChangesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangesRequest.ProtoReflect.Descriptor instead.
 func (*ChangesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{191}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *ChangesRequest) GetSource() *SourceKey {
@@ -14205,7 +14177,7 @@ type ResultChangePage struct {
 
 func (x *ResultChangePage) Reset() {
 	*x = ResultChangePage{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[192]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14217,7 +14189,7 @@ func (x *ResultChangePage) String() string {
 func (*ResultChangePage) ProtoMessage() {}
 
 func (x *ResultChangePage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[192]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14230,7 +14202,7 @@ func (x *ResultChangePage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResultChangePage.ProtoReflect.Descriptor instead.
 func (*ResultChangePage) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{192}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *ResultChangePage) GetData() []*NotifyResultChangedRequest {
@@ -14259,7 +14231,7 @@ type CheckEligibilityRequest struct {
 
 func (x *CheckEligibilityRequest) Reset() {
 	*x = CheckEligibilityRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[193]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14271,7 +14243,7 @@ func (x *CheckEligibilityRequest) String() string {
 func (*CheckEligibilityRequest) ProtoMessage() {}
 
 func (x *CheckEligibilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[193]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14284,7 +14256,7 @@ func (x *CheckEligibilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckEligibilityRequest.ProtoReflect.Descriptor instead.
 func (*CheckEligibilityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{193}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *CheckEligibilityRequest) GetSource() *SourceKey {
@@ -14326,7 +14298,7 @@ type CheckEligibilityResponse struct {
 
 func (x *CheckEligibilityResponse) Reset() {
 	*x = CheckEligibilityResponse{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[194]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14338,7 +14310,7 @@ func (x *CheckEligibilityResponse) String() string {
 func (*CheckEligibilityResponse) ProtoMessage() {}
 
 func (x *CheckEligibilityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[194]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14351,7 +14323,7 @@ func (x *CheckEligibilityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckEligibilityResponse.ProtoReflect.Descriptor instead.
 func (*CheckEligibilityResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{194}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{191}
 }
 
 func (x *CheckEligibilityResponse) GetEligible() bool {
@@ -14389,7 +14361,7 @@ type NotifyResultChangedRequest struct {
 
 func (x *NotifyResultChangedRequest) Reset() {
 	*x = NotifyResultChangedRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[195]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14401,7 +14373,7 @@ func (x *NotifyResultChangedRequest) String() string {
 func (*NotifyResultChangedRequest) ProtoMessage() {}
 
 func (x *NotifyResultChangedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[195]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14414,7 +14386,7 @@ func (x *NotifyResultChangedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotifyResultChangedRequest.ProtoReflect.Descriptor instead.
 func (*NotifyResultChangedRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{195}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *NotifyResultChangedRequest) GetEventId() string {
@@ -14469,7 +14441,7 @@ type NotifyResultChangedResponse struct {
 
 func (x *NotifyResultChangedResponse) Reset() {
 	*x = NotifyResultChangedResponse{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[196]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14481,7 +14453,7 @@ func (x *NotifyResultChangedResponse) String() string {
 func (*NotifyResultChangedResponse) ProtoMessage() {}
 
 func (x *NotifyResultChangedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[196]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14494,7 +14466,7 @@ func (x *NotifyResultChangedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotifyResultChangedResponse.ProtoReflect.Descriptor instead.
 func (*NotifyResultChangedResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{196}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *NotifyResultChangedResponse) GetEventId() string {
@@ -14531,7 +14503,7 @@ type ScoreEffects struct {
 
 func (x *ScoreEffects) Reset() {
 	*x = ScoreEffects{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[197]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14543,7 +14515,7 @@ func (x *ScoreEffects) String() string {
 func (*ScoreEffects) ProtoMessage() {}
 
 func (x *ScoreEffects) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[197]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14556,7 +14528,7 @@ func (x *ScoreEffects) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScoreEffects.ProtoReflect.Descriptor instead.
 func (*ScoreEffects) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{197}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{194}
 }
 
 func (x *ScoreEffects) GetHidden() bool {
@@ -14636,6 +14608,423 @@ func (x *ScoreEffects) GetSameTotalChanged() int32 {
 	return 0
 }
 
+// ReportTemplateBody 仅引用获准的结果输出，不允许脚本或数据查询。
+type ReportTemplateBody struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SchemaVersion int32                  `protobuf:"varint,1,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
+	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Audience      string                 `protobuf:"bytes,3,opt,name=audience,proto3" json:"audience,omitempty"`
+	Sections      []*ReportSection       `protobuf:"bytes,4,rep,name=sections,proto3" json:"sections,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportTemplateBody) Reset() {
+	*x = ReportTemplateBody{}
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[195]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportTemplateBody) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportTemplateBody) ProtoMessage() {}
+
+func (x *ReportTemplateBody) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[195]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportTemplateBody.ProtoReflect.Descriptor instead.
+func (*ReportTemplateBody) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{195}
+}
+
+func (x *ReportTemplateBody) GetSchemaVersion() int32 {
+	if x != nil {
+		return x.SchemaVersion
+	}
+	return 0
+}
+
+func (x *ReportTemplateBody) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ReportTemplateBody) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *ReportTemplateBody) GetSections() []*ReportSection {
+	if x != nil {
+		return x.Sections
+	}
+	return nil
+}
+
+type ReportSection struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Title        string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
+	OutputKeys   []string               `protobuf:"bytes,2,rep,name=output_keys,json=outputKeys,proto3" json:"output_keys,omitempty"`
+	Presentation string                 `protobuf:"bytes,3,opt,name=presentation,proto3" json:"presentation,omitempty"`
+	// 并列展示时从零开始选择来源。群体报告只允许引用汇总行。
+	SourcePosition int32 `protobuf:"varint,4,opt,name=source_position,json=sourcePosition,proto3" json:"source_position,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ReportSection) Reset() {
+	*x = ReportSection{}
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[196]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportSection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportSection) ProtoMessage() {}
+
+func (x *ReportSection) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[196]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportSection.ProtoReflect.Descriptor instead.
+func (*ReportSection) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{196}
+}
+
+func (x *ReportSection) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ReportSection) GetOutputKeys() []string {
+	if x != nil {
+		return x.OutputKeys
+	}
+	return nil
+}
+
+func (x *ReportSection) GetPresentation() string {
+	if x != nil {
+		return x.Presentation
+	}
+	return ""
+}
+
+func (x *ReportSection) GetSourcePosition() int32 {
+	if x != nil {
+		return x.SourcePosition
+	}
+	return 0
+}
+
+// DefinitionContent 是持久化正文的互斥协议，仅供领域转换，禁止作为统一读取入口。
+type DefinitionContent struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Body:
+	//
+	//	*DefinitionContent_Question
+	//	*DefinitionContent_Paper
+	//	*DefinitionContent_Rubric
+	//	*DefinitionContent_ReportTemplate
+	Body          isDefinitionContent_Body `protobuf_oneof:"body"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DefinitionContent) Reset() {
+	*x = DefinitionContent{}
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[197]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DefinitionContent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DefinitionContent) ProtoMessage() {}
+
+func (x *DefinitionContent) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[197]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DefinitionContent.ProtoReflect.Descriptor instead.
+func (*DefinitionContent) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{197}
+}
+
+func (x *DefinitionContent) GetBody() isDefinitionContent_Body {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+func (x *DefinitionContent) GetQuestion() *QuestionBody {
+	if x != nil {
+		if x, ok := x.Body.(*DefinitionContent_Question); ok {
+			return x.Question
+		}
+	}
+	return nil
+}
+
+func (x *DefinitionContent) GetPaper() *PaperBody {
+	if x != nil {
+		if x, ok := x.Body.(*DefinitionContent_Paper); ok {
+			return x.Paper
+		}
+	}
+	return nil
+}
+
+func (x *DefinitionContent) GetRubric() *RubricBody {
+	if x != nil {
+		if x, ok := x.Body.(*DefinitionContent_Rubric); ok {
+			return x.Rubric
+		}
+	}
+	return nil
+}
+
+func (x *DefinitionContent) GetReportTemplate() *ReportTemplateBody {
+	if x != nil {
+		if x, ok := x.Body.(*DefinitionContent_ReportTemplate); ok {
+			return x.ReportTemplate
+		}
+	}
+	return nil
+}
+
+type isDefinitionContent_Body interface {
+	isDefinitionContent_Body()
+}
+
+type DefinitionContent_Question struct {
+	Question *QuestionBody `protobuf:"bytes,1,opt,name=question,proto3,oneof"`
+}
+
+type DefinitionContent_Paper struct {
+	Paper *PaperBody `protobuf:"bytes,2,opt,name=paper,proto3,oneof"`
+}
+
+type DefinitionContent_Rubric struct {
+	Rubric *RubricBody `protobuf:"bytes,3,opt,name=rubric,proto3,oneof"`
+}
+
+type DefinitionContent_ReportTemplate struct {
+	ReportTemplate *ReportTemplateBody `protobuf:"bytes,4,opt,name=report_template,json=reportTemplate,proto3,oneof"`
+}
+
+func (*DefinitionContent_Question) isDefinitionContent_Body() {}
+
+func (*DefinitionContent_Paper) isDefinitionContent_Body() {}
+
+func (*DefinitionContent_Rubric) isDefinitionContent_Body() {}
+
+func (*DefinitionContent_ReportTemplate) isDefinitionContent_Body() {}
+
+type SaveReportTemplateDraftRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	Base          *DraftBase             `protobuf:"bytes,2,opt,name=base,proto3" json:"base,omitempty"`
+	Body          *ReportTemplateBody    `protobuf:"bytes,3,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveReportTemplateDraftRequest) Reset() {
+	*x = SaveReportTemplateDraftRequest{}
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[198]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveReportTemplateDraftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveReportTemplateDraftRequest) ProtoMessage() {}
+
+func (x *SaveReportTemplateDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[198]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveReportTemplateDraftRequest.ProtoReflect.Descriptor instead.
+func (*SaveReportTemplateDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{198}
+}
+
+func (x *SaveReportTemplateDraftRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *SaveReportTemplateDraftRequest) GetBase() *DraftBase {
+	if x != nil {
+		return x.Base
+	}
+	return nil
+}
+
+func (x *SaveReportTemplateDraftRequest) GetBody() *ReportTemplateBody {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+type ReportTemplateDraftView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Info          *DraftInfo             `protobuf:"bytes,1,opt,name=info,proto3" json:"info,omitempty"`
+	Body          *ReportTemplateBody    `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportTemplateDraftView) Reset() {
+	*x = ReportTemplateDraftView{}
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[199]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportTemplateDraftView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportTemplateDraftView) ProtoMessage() {}
+
+func (x *ReportTemplateDraftView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[199]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportTemplateDraftView.ProtoReflect.Descriptor instead.
+func (*ReportTemplateDraftView) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{199}
+}
+
+func (x *ReportTemplateDraftView) GetInfo() *DraftInfo {
+	if x != nil {
+		return x.Info
+	}
+	return nil
+}
+
+func (x *ReportTemplateDraftView) GetBody() *ReportTemplateBody {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+type ReportTemplateVersionView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Info          *VersionSummary        `protobuf:"bytes,1,opt,name=info,proto3" json:"info,omitempty"`
+	Body          *ReportTemplateBody    `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportTemplateVersionView) Reset() {
+	*x = ReportTemplateVersionView{}
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[200]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportTemplateVersionView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportTemplateVersionView) ProtoMessage() {}
+
+func (x *ReportTemplateVersionView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[200]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportTemplateVersionView.ProtoReflect.Descriptor instead.
+func (*ReportTemplateVersionView) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{200}
+}
+
+func (x *ReportTemplateVersionView) GetInfo() *VersionSummary {
+	if x != nil {
+		return x.Info
+	}
+	return nil
+}
+
+func (x *ReportTemplateVersionView) GetBody() *ReportTemplateBody {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
 // 由 SourceView 派生，供 BindAssignment 使用。
 type BindAssignmentResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -14649,7 +15038,7 @@ type BindAssignmentResponse struct {
 
 func (x *BindAssignmentResponse) Reset() {
 	*x = BindAssignmentResponse{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[198]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14661,7 +15050,7 @@ func (x *BindAssignmentResponse) String() string {
 func (*BindAssignmentResponse) ProtoMessage() {}
 
 func (x *BindAssignmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[198]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14674,7 +15063,7 @@ func (x *BindAssignmentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindAssignmentResponse.ProtoReflect.Descriptor instead.
 func (*BindAssignmentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{198}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *BindAssignmentResponse) GetBindingId() string {
@@ -14719,7 +15108,7 @@ type BindAssignmentRequest struct {
 
 func (x *BindAssignmentRequest) Reset() {
 	*x = BindAssignmentRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[199]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14731,7 +15120,7 @@ func (x *BindAssignmentRequest) String() string {
 func (*BindAssignmentRequest) ProtoMessage() {}
 
 func (x *BindAssignmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[199]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14744,7 +15133,7 @@ func (x *BindAssignmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindAssignmentRequest.ProtoReflect.Descriptor instead.
 func (*BindAssignmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{199}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *BindAssignmentRequest) GetCommandId() string {
@@ -14795,7 +15184,7 @@ type SyncEligibilityResponse struct {
 
 func (x *SyncEligibilityResponse) Reset() {
 	*x = SyncEligibilityResponse{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[200]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14807,7 +15196,7 @@ func (x *SyncEligibilityResponse) String() string {
 func (*SyncEligibilityResponse) ProtoMessage() {}
 
 func (x *SyncEligibilityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[200]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14820,7 +15209,7 @@ func (x *SyncEligibilityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncEligibilityResponse.ProtoReflect.Descriptor instead.
 func (*SyncEligibilityResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{200}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *SyncEligibilityResponse) GetBatchId() string {
@@ -14867,7 +15256,7 @@ type GetEffectiveResultResponse struct {
 
 func (x *GetEffectiveResultResponse) Reset() {
 	*x = GetEffectiveResultResponse{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[201]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14879,7 +15268,7 @@ func (x *GetEffectiveResultResponse) String() string {
 func (*GetEffectiveResultResponse) ProtoMessage() {}
 
 func (x *GetEffectiveResultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[201]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14892,7 +15281,7 @@ func (x *GetEffectiveResultResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEffectiveResultResponse.ProtoReflect.Descriptor instead.
 func (*GetEffectiveResultResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{201}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *GetEffectiveResultResponse) GetExternalKey() string {
@@ -14955,7 +15344,7 @@ type GetEffectiveResultRequest struct {
 
 func (x *GetEffectiveResultRequest) Reset() {
 	*x = GetEffectiveResultRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[202]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14967,7 +15356,7 @@ func (x *GetEffectiveResultRequest) String() string {
 func (*GetEffectiveResultRequest) ProtoMessage() {}
 
 func (x *GetEffectiveResultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[202]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14980,7 +15369,7 @@ func (x *GetEffectiveResultRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEffectiveResultRequest.ProtoReflect.Descriptor instead.
 func (*GetEffectiveResultRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{202}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *GetEffectiveResultRequest) GetSource() *SourceKey {
@@ -15008,7 +15397,7 @@ type ListResultChangesResponse struct {
 
 func (x *ListResultChangesResponse) Reset() {
 	*x = ListResultChangesResponse{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[203]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15020,7 +15409,7 @@ func (x *ListResultChangesResponse) String() string {
 func (*ListResultChangesResponse) ProtoMessage() {}
 
 func (x *ListResultChangesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[203]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15033,7 +15422,7 @@ func (x *ListResultChangesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListResultChangesResponse.ProtoReflect.Descriptor instead.
 func (*ListResultChangesResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{203}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *ListResultChangesResponse) GetData() []*NotifyResultChangedRequest {
@@ -15062,7 +15451,7 @@ type ListResultChangesRequest struct {
 
 func (x *ListResultChangesRequest) Reset() {
 	*x = ListResultChangesRequest{}
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[204]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15074,7 +15463,7 @@ func (x *ListResultChangesRequest) String() string {
 func (*ListResultChangesRequest) ProtoMessage() {}
 
 func (x *ListResultChangesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[204]
+	mi := &file_shared_assessment_v1_message_assessment_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15087,7 +15476,7 @@ func (x *ListResultChangesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListResultChangesRequest.ProtoReflect.Descriptor instead.
 func (*ListResultChangesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{204}
+	return file_shared_assessment_v1_message_assessment_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *ListResultChangesRequest) GetSource() *SourceKey {
@@ -15115,11 +15504,7 @@ var File_shared_assessment_v1_message_assessment_proto protoreflect.FileDescript
 
 const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\n" +
-	"-shared/assessment/v1/message_assessment.proto\x12\x14shared.assessment.v1\x1a\x1bapicommon/v1/biz_call.proto\x1a$apicommon/v1/resource_metadata.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa4\x01\n" +
-	"\fCandidateRef\x127\n" +
-	"\x13candidate_tenant_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x11candidateTenantId\x12/\n" +
-	"\x0ecandidate_type\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\rcandidateType\x12*\n" +
-	"\fcandidate_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\vcandidateId\"\xe0\x01\n" +
+	"-shared/assessment/v1/message_assessment.proto\x12\x14shared.assessment.v1\x1a-shared/assessment/v1/message_evaluation.proto\x1a)shared/assessment/v1/message_result.proto\x1a\x1bapicommon/v1/biz_call.proto\x1a$apicommon/v1/resource_metadata.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe0\x01\n" +
 	"\bAudience\x123\n" +
 	"\x10visibility_scope\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x0fvisibilityScope\x129\n" +
 	"\x0fvisible_tenants\x18\x02 \x03(\tB\x10\xbaH\r\x92\x01\n" +
@@ -15282,7 +15667,16 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"ChoiceKeys\x121\n" +
 	"\voption_keys\x18\x01 \x03(\tB\x10\xbaH\r\x92\x01\n" +
 	"\x10d\"\x06r\x04 \x01(?R\n" +
-	"optionKeys\"\xbd\x02\n" +
+	"optionKeys\"\x7f\n" +
+	"\vScaleOption\x12(\n" +
+	"\n" +
+	"option_key\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\toptionKey\x126\n" +
+	"\vscore_units\x18\x02 \x01(\x03B\x10\xbaH\r\xc8\x01\x01\"\b\x18\x80\x94\xeb\xdc\x03(\x00H\x00R\n" +
+	"scoreUnits\x88\x01\x01B\x0e\n" +
+	"\f_score_units\"W\n" +
+	"\fScaleMapping\x12G\n" +
+	"\aoptions\x18\x01 \x03(\v2!.shared.assessment.v1.ScaleOptionB\n" +
+	"\xbaH\a\x92\x01\x04\b\x02\x10@R\aoptions\"\xbd\x02\n" +
 	"\tBlankRule\x12$\n" +
 	"\tblank_key\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\bblankKey\x12\x16\n" +
 	"\x06weight\x18\x02 \x01(\x05R\x06weight\x121\n" +
@@ -15301,7 +15695,7 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\aentries\x18\x01 \x03(\v2\x1f.shared.assessment.v1.BlankRuleB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\aentries\"`\n" +
 	"\x0eManualCriteria\x12%\n" +
 	"\bguidance\x18\x01 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\bguidance\x12'\n" +
-	"\treference\x18\x02 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\treference\"\x92\x03\n" +
+	"\treference\x18\x02 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\treference\"\xdd\x03\n" +
 	"\n" +
 	"SecretSpec\x12/\n" +
 	"\x0escorer_version\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\rscorerVersion\x12+\n" +
@@ -15312,7 +15706,8 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"choiceKeys\x12C\n" +
 	"\vblank_rules\x18\x05 \x01(\v2 .shared.assessment.v1.BlankRulesH\x00R\n" +
 	"blankRules\x12O\n" +
-	"\x0fmanual_criteria\x18\x06 \x01(\v2$.shared.assessment.v1.ManualCriteriaH\x00R\x0emanualCriteriaB\x0e\n" +
+	"\x0fmanual_criteria\x18\x06 \x01(\v2$.shared.assessment.v1.ManualCriteriaH\x00R\x0emanualCriteria\x12I\n" +
+	"\rscale_mapping\x18\a \x01(\v2\".shared.assessment.v1.ScaleMappingH\x00R\fscaleMappingB\x0e\n" +
 	"\x05basis\x12\x05\xbaH\x02\b\x01\"\x8a\x01\n" +
 	"\fSecretChange\x12\"\n" +
 	"\bnode_key\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\anodeKey\x12 \n" +
@@ -15356,22 +15751,7 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\x11source_version_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x0fsourceVersionId\x12/\n" +
 	"\x0etarget_bank_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\ftargetBankId\x12'\n" +
 	"\n" +
-	"rights_ref\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\trightsRef\"=\n" +
-	"\x05Level\x12\x1e\n" +
-	"\x05label\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05label\x12\x14\n" +
-	"\x05units\x18\x02 \x01(\x03R\x05units\"\xc3\x01\n" +
-	"\tCriterion\x12,\n" +
-	"\rcriterion_key\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\fcriterionKey\x12+\n" +
-	"\vdescription\x18\x02 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\vdescription\x12\x1b\n" +
-	"\tmax_units\x18\x03 \x01(\x03R\bmaxUnits\x12>\n" +
-	"\x06levels\x18\x04 \x03(\v2\x1b.shared.assessment.v1.LevelB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x06levels\"\xde\x01\n" +
-	"\n" +
-	"RubricBody\x12%\n" +
-	"\x0eschema_version\x18\x01 \x01(\x05R\rschemaVersion\x12\x1e\n" +
-	"\x05title\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xfc\x0fR\x05title\x12\x1b\n" +
-	"\tmax_units\x18\x03 \x01(\x03R\bmaxUnits\x12F\n" +
-	"\bcriteria\x18\x04 \x03(\v2\x1f.shared.assessment.v1.CriterionB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\bcriteria\x12$\n" +
-	"\brounding\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\brounding\"\xbf\x01\n" +
+	"rights_ref\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\trightsRef\"\xbf\x01\n" +
 	"\x16SaveRubricDraftRequest\x12:\n" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x123\n" +
@@ -15426,7 +15806,7 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\x0fsubmission_mode\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x0esubmissionMode\x12=\n" +
 	"\tblueprint\x18\x04 \x01(\v2\x1f.shared.assessment.v1.BlueprintR\tblueprint\x12&\n" +
 	"\talgorithm\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\talgorithm\x123\n" +
-	"\x10candidate_digest\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x0fcandidateDigest\"\xe2\x04\n" +
+	"\x10candidate_digest\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x0fcandidateDigest\"\xa2\x05\n" +
 	"\tPaperBody\x12%\n" +
 	"\x0eschema_version\x18\x01 \x01(\x05R\rschemaVersion\x12\x1e\n" +
 	"\x05title\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xfc\x0fR\x05title\x12\x1c\n" +
@@ -15440,7 +15820,9 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\x0edefault_grader\x18\t \x01(\v2%.shared.assessment.v1.GraderSelectionR\rdefaultGrader\x12J\n" +
 	"\x0emetadata_patch\x18\n" +
 	" \x01(\v2#.shared.assessment.v1.MetadataPatchR\rmetadataPatch\x121\n" +
-	"\x0fprofile_version\x18\v \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x0eprofileVersion\"\xbd\x01\n" +
+	"\x0fprofile_version\x18\v \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x0eprofileVersion\x12>\n" +
+	"\n" +
+	"score_spec\x18\f \x01(\v2\x1f.shared.assessment.v1.ScoreSpecR\tscoreSpec\"\xbd\x01\n" +
 	"\x15SavePaperDraftRequest\x12:\n" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x123\n" +
@@ -15630,15 +16012,15 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\v2\x1f.shared.assessment.v1.SourceKeyR\x03key\x12+\n" +
 	"\fresult_scope\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\vresultScope\x129\n" +
 	"\x0fallowed_actions\x18\x03 \x03(\tB\x10\xbaH\r\x92\x01\n" +
-	"\x10\x10\"\x06r\x04 \x01(?R\x0eallowedActions\"\xc5\x06\n" +
+	"\x10\x10\"\x06r\x04 \x01(?R\x0eallowedActions\"\x92\a\n" +
 	"\x10PublicationInput\x12:\n" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12&\n" +
 	"\toperation\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\toperation\x12*\n" +
 	"\vresource_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
-	"resourceId\x12(\n" +
+	"resourceId\x12&\n" +
 	"\n" +
-	"version_id\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tversionId\x12J\n" +
+	"version_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x128\n" +
 	"\x18expected_access_revision\x18\x06 \x01(\x03R\x16expectedAccessRevision\x121\n" +
 	"\x0fexpected_digest\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x0eexpectedDigest\x128\n" +
@@ -15652,7 +16034,8 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"previousId\x12)\n" +
 	"\vreason_code\x18\x0e \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\n" +
 	"reasonCode\x12:\n" +
-	"\x06source\x18\x0f \x01(\v2\".shared.assessment.v1.SourcePolicyR\x06sourceB\x0f\n" +
+	"\x06source\x18\x0f \x01(\v2\".shared.assessment.v1.SourcePolicyR\x06source\x12M\n" +
+	"\x12desired_score_spec\x18\x10 \x01(\v2\x1f.shared.assessment.v1.ScoreSpecR\x10desiredScoreSpecB\x0f\n" +
 	"\r_desired_mask\"\xc9\x01\n" +
 	"\x0ePublicationKey\x120\n" +
 	"\x0eapplication_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\rapplicationId\x12!\n" +
@@ -15690,7 +16073,7 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\bcurrency\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\bcurrency\x12-\n" +
 	"\rprice_version\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\fpriceVersion\x12 \n" +
 	"\fmax_wait_sec\x18\b \x01(\x05R\n" +
-	"maxWaitSec\"\xe4\v\n" +
+	"maxWaitSec\"\xa0\r\n" +
 	"\x0fAssignmentInput\x12\x1e\n" +
 	"\x05title\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xfc\x0fR\x05title\x121\n" +
 	"\x10manager_staff_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0emanagerStaffId\x121\n" +
@@ -15720,7 +16103,12 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\vreview_mode\x18\x13 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\n" +
 	"reviewMode\x12!\n" +
 	"\aai_mode\x18\x14 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x06aiMode\x12;\n" +
-	"\tai_budget\x18\x15 \x01(\v2\x1e.shared.assessment.v1.AiBudgetR\baiBudget\"\xb5\x01\n" +
+	"\tai_budget\x18\x15 \x01(\v2\x1e.shared.assessment.v1.AiBudgetR\baiBudget\x12F\n" +
+	"\n" +
+	"evaluation\x18\x16 \x01(\v2&.shared.assessment.v1.EvaluationConfigR\n" +
+	"evaluation\x12I\n" +
+	"\vcomposition\x18\x17 \x01(\v2'.shared.assessment.v1.CompositionConfigR\vcomposition\x12'\n" +
+	"\x0fprivate_results\x18\x18 \x01(\bR\x0eprivateResults\"\xb5\x01\n" +
 	"\x0fAssignmentGuard\x12.\n" +
 	"\rassignment_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x128\n" +
 	"\x18expected_config_revision\x18\x02 \x01(\x03R\x16expectedConfigRevision\x128\n" +
@@ -15732,7 +16120,7 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12,\n" +
 	"\rassignment_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fassignmentId\x128\n" +
 	"\x18expected_config_revision\x18\x03 \x01(\x03R\x16expectedConfigRevision\x12;\n" +
-	"\x05input\x18\x04 \x01(\v2%.shared.assessment.v1.AssignmentInputR\x05input\"\xe3\x03\n" +
+	"\x05input\x18\x04 \x01(\v2%.shared.assessment.v1.AssignmentInputR\x05input\"\x9c\x04\n" +
 	"\x13AssignmentAdminView\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x02id\x12;\n" +
 	"\x05input\x18\x02 \x01(\v2%.shared.assessment.v1.AssignmentInputR\x05input\x12'\n" +
@@ -15746,7 +16134,8 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"pending_id\x18\t \x01(\tB\a\xbaH\x04r\x02(\x0fR\tpendingId\x12!\n" +
 	"\fai_suspended\x18\n" +
 	" \x01(\bR\vaiSuspended\x128\n" +
-	"\x13grading_plan_digest\x18\v \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x11gradingPlanDigest\"\xbd\x01\n" +
+	"\x13grading_plan_digest\x18\v \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x11gradingPlanDigest\x127\n" +
+	"\x13current_revision_id\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11currentRevisionId\"\xbd\x01\n" +
 	"\x13AssignmentAdminPage\x12H\n" +
 	"\x04data\x18\x01 \x03(\v2).shared.assessment.v1.AssignmentAdminViewB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x04data\x12\x1e\n" +
 	"\x04page\x18\x02 \x01(\x05B\n" +
@@ -15785,7 +16174,7 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\fCandidateAck\x12#\n" +
 	"\rlock_revision\x18\x01 \x01(\x03R\flockRevision\x12\x1b\n" +
 	"\textra_sec\x18\x02 \x01(\x05R\bextraSec\x12%\n" +
-	"\x0ebonus_attempts\x18\x03 \x01(\x05R\rbonusAttempts\"\x82\x04\n" +
+	"\x0ebonus_attempts\x18\x03 \x01(\x05R\rbonusAttempts\"\xf2\x04\n" +
 	"\vRosterInput\x12@\n" +
 	"\tcandidate\x18\x01 \x01(\v2\".shared.assessment.v1.CandidateRefR\tcandidate\x12+\n" +
 	"\fexternal_key\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\vexternalKey\x12\xb0\x01\n" +
@@ -15795,7 +16184,11 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\vvalid_until\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampBv\xbaHs\xba\x01p\n" +
 	"\x1eassessment.valid_until.seconds\x12\x18invalid second timestamp\x1a4this >= timestamp(0) && this == timestamp(int(this))R\n" +
 	"validUntil\x12\x1b\n" +
-	"\textra_sec\x18\x05 \x01(\x05R\bextraSec\"\xdf\x01\n" +
+	"\textra_sec\x18\x05 \x01(\x05R\bextraSec\x12&\n" +
+	"\n" +
+	"target_key\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\ttargetKey\x12\"\n" +
+	"\brole_key\x18\a \x01(\tB\a\xbaH\x04r\x02(?R\aroleKey\x12\"\n" +
+	"\bslot_key\x18\b \x01(\tB\a\xbaH\x04r\x02(?R\aslotKey\"\xdf\x01\n" +
 	"\x17BeginRosterBatchRequest\x12:\n" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12.\n" +
@@ -15845,14 +16238,14 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\x04page\x18\x02 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
 	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12 \n" +
-	"\x06status\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x06status\"\x9e\x02\n" +
+	"\x06status\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x06status\"\xb1\x02\n" +
 	"\vParticipant\x12@\n" +
 	"\tcandidate\x18\x01 \x01(\v2\".shared.assessment.v1.CandidateRefR\tcandidate\x12 \n" +
 	"\x06status\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x06status\x12\x1a\n" +
 	"\battempts\x18\x03 \x01(\x05R\battempts\x123\n" +
-	"\x11active_attempt_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0factiveAttemptId\x125\n" +
-	"\x12last_submission_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x10lastSubmissionId\x12#\n" +
-	"\rlock_revision\x18\x06 \x01(\x03R\flockRevision\"\xb1\x01\n" +
+	"\x11active_attempt_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0factiveAttemptId\x12B\n" +
+	"\x19last_submitted_attempt_id\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\x16lastSubmittedAttemptId\x12#\n" +
+	"\rlock_revision\x18\x06 \x01(\x03R\flockRevisionJ\x04\b\x05\x10\x06\"\xb1\x01\n" +
 	"\x0fParticipantPage\x12@\n" +
 	"\x04data\x18\x01 \x03(\v2!.shared.assessment.v1.ParticipantB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x04data\x12\x1e\n" +
 	"\x04page\x18\x02 \x01(\x05B\n" +
@@ -15985,17 +16378,15 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\x04page\x18\x02 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
 	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\"\xc7\x02\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\"\xa5\x02\n" +
 	"\x11SubmissionReceipt\x12&\n" +
-	"\n" +
-	"receipt_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\treceiptId\x12&\n" +
 	"\n" +
 	"attempt_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12=\n" +
 	"\fsubmitted_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12+\n" +
 	"\fsubmitted_by\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\vsubmittedBy\x12'\n" +
 	"\x0fanswer_revision\x18\x05 \x01(\x03R\x0eanswerRevision\x12\x1e\n" +
 	"\x05state\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12-\n" +
-	"\rgrading_state\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\fgradingState\"\xb7\x04\n" +
+	"\rgrading_state\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\fgradingStateJ\x04\b\x01\x10\x02\"\xb7\x04\n" +
 	"\fFeedbackItem\x12/\n" +
 	"\x0fattempt_item_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\rattemptItemId\x12\x1a\n" +
 	"\bposition\x18\x02 \x01(\x05R\bposition\x12$\n" +
@@ -16017,7 +16408,7 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\x11_correct_responseB\x0e\n" +
 	"\f_explanationB\n" +
 	"\n" +
-	"\b_comment\"\xa7\x04\n" +
+	"\b_comment\"\xbe\x05\n" +
 	"\fReleasedView\x12&\n" +
 	"\n" +
 	"attempt_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12$\n" +
@@ -16034,7 +16425,12 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\x06passed\x18\t \x01(\bH\x03R\x06passed\x88\x01\x01\x12C\n" +
 	"\x05items\x18\n" +
 	" \x03(\v2\".shared.assessment.v1.FeedbackItemB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x05items\x12=\n" +
-	"\fappeal_until\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vappealUntilB\x0e\n" +
+	"\fappeal_until\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vappealUntil\x12(\n" +
+	"\vrevision_id\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12&\n" +
+	"\n" +
+	"release_id\x18\r \x01(\tB\a\xbaH\x04r\x02(\x0fR\treleaseId\x12C\n" +
+	"\x06values\x18\x0e \x03(\v2 .shared.assessment.v1.ScoreValueB\t\xbaH\x06\x92\x01\x03\x10\x80\x01R\x06valuesB\x0e\n" +
 	"\f_total_unitsB\f\n" +
 	"\n" +
 	"_max_unitsB\x0e\n" +
@@ -16052,22 +16448,24 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\n" +
 	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"3\n" +
 	"\tAppealKey\x12&\n" +
-	"\tappeal_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bappealId\"\x9f\x01\n" +
+	"\tappeal_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bappealId\"\xb4\x01\n" +
 	"\x16RequestMyReviewRequest\x12:\n" +
 	"\n" +
-	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12&\n" +
-	"\tresult_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bresultId\x12!\n" +
-	"\x06reason\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\x06reason\"\xf6\x01\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12*\n" +
+	"\vrevision_id\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"revisionId\x12!\n" +
+	"\x06reason\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\x06reasonJ\x04\b\x02\x10\x03R\tresult_id\"\x8b\x02\n" +
 	"\n" +
 	"AppealView\x12$\n" +
-	"\tappeal_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bappealId\x12$\n" +
-	"\tresult_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bresultId\x12\x1e\n" +
+	"\tappeal_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bappealId\x12(\n" +
+	"\vrevision_id\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12\x1e\n" +
 	"\x05state\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12.\n" +
 	"\n" +
 	"resolution\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02H\x00R\n" +
 	"resolution\x88\x01\x01\x12=\n" +
 	"\fsubmitted_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAtB\r\n" +
-	"\v_resolution\"\xa8\x01\n" +
+	"\v_resolutionJ\x04\b\x02\x10\x03R\tresult_id\"\xa8\x01\n" +
 	"\rMistakeFilter\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
@@ -16111,21 +16509,23 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12$\n" +
 	"\bentry_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aentryId\x12\"\n" +
 	"\afact_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06factId\"l\n" +
-	"\x0fSubmissionQuery\x12.\n" +
-	"\rsubmission_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fsubmissionId\x12)\n" +
+	"\x0fSubmissionQuery\x12(\n" +
+	"\n" +
+	"attempt_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\x12)\n" +
 	"\vreason_code\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\n" +
-	"reasonCode\"\x8a\x02\n" +
-	"\x13SubmissionAdminView\x12,\n" +
-	"\rsubmission_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fsubmissionId\x12@\n" +
+	"reasonCodeJ\x04\b\x01\x10\x02\"\x8a\x02\n" +
+	"\x13SubmissionAdminView\x12&\n" +
+	"\n" +
+	"attempt_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12@\n" +
 	"\tcandidate\x18\x02 \x01(\v2\".shared.assessment.v1.CandidateRefR\tcandidate\x12=\n" +
 	"\fsubmitted_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12D\n" +
-	"\x05items\x18\x04 \x03(\v2#.shared.assessment.v1.PresentedItemB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x05items\"\xa7\x01\n" +
+	"\x05items\x18\x04 \x03(\v2#.shared.assessment.v1.PresentedItemB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x05itemsJ\x04\b\x01\x10\x02\"\xa7\x01\n" +
 	"\vResultQuery\x12.\n" +
 	"\rassignment_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x12\x1e\n" +
 	"\x04page\x18\x02 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
 	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12 \n" +
-	"\x06filter\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x06filter\"\xd5\x04\n" +
+	"\x06filter\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x06filter\"\xca\a\n" +
 	"\x0fResultAdminView\x12&\n" +
 	"\n" +
 	"attempt_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12$\n" +
@@ -16141,14 +16541,25 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\breleased\x18\t \x01(\bR\breleased\x12@\n" +
 	"\tcandidate\x18\n" +
 	" \x01(\v2\".shared.assessment.v1.CandidateRefR\tcandidate\x12+\n" +
-	"\x11released_revision\x18\v \x01(\x03R\x10releasedRevision\x12,\n" +
-	"\rsubmission_id\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\fsubmissionId\x121\n" +
-	"\x10grading_round_id\x18\r \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0egradingRoundIdB\x0e\n" +
+	"\x11released_revision\x18\v \x01(\x03R\x10releasedRevision\x121\n" +
+	"\x10grading_round_id\x18\r \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0egradingRoundId\x12(\n" +
+	"\vrevision_id\x18\x0e \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12&\n" +
+	"\n" +
+	"release_id\x18\x0f \x01(\tB\a\xbaH\x04r\x02(\x0fR\treleaseId\x12C\n" +
+	"\x06values\x18\x10 \x03(\v2 .shared.assessment.v1.ScoreValueB\t\xbaH\x06\x92\x01\x03\x10\x80\x01R\x06values\x12\x1f\n" +
+	"\x06origin\x18\x11 \x01(\tB\a\xbaH\x04r\x02(\x1fR\x06origin\x12&\n" +
+	"\n" +
+	"target_key\x18\x12 \x01(\tB\a\xbaH\x04r\x02(\x7fR\ttargetKey\x129\n" +
+	"\x14released_revision_id\x18\x13 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12releasedRevisionId\x123\n" +
+	"\x11released_event_id\x18\x14 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0freleasedEventId\x12\x1c\n" +
+	"\teffective\x18\x15 \x01(\bR\teffective\x12-\n" +
+	"\x12selection_revision\x18\x16 \x01(\x03R\x11selectionRevisionB\x0e\n" +
 	"\f_total_unitsB\f\n" +
 	"\n" +
 	"_max_unitsB\x0e\n" +
 	"\f_grade_labelB\t\n" +
-	"\a_passed\"\xb5\x01\n" +
+	"\a_passedJ\x04\b\f\x10\r\"\xb5\x01\n" +
 	"\x0fResultAdminPage\x12D\n" +
 	"\x04data\x18\x01 \x03(\v2%.shared.assessment.v1.ResultAdminViewB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x04data\x12\x1e\n" +
 	"\x04page\x18\x02 \x01(\x05B\n" +
@@ -16159,7 +16570,7 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12.\n" +
 	"\rassignment_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x12*\n" +
-	"\x06fields\x18\x03 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\t\"\x06r\x04 \x01(\x1fR\x06fields\x12)\n" +
+	"\x06fields\x18\x03 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\v\"\x06r\x04 \x01(\x1fR\x06fields\x12)\n" +
 	"\vreason_code\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\n" +
 	"reasonCode\"\x93\x01\n" +
 	"\rExportReceipt\x123\n" +
@@ -16192,7 +16603,7 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\aTaskAck\x12 \n" +
 	"\atask_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06taskId\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\x12\x1e\n" +
-	"\x05state\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\"\xd1\x03\n" +
+	"\x05state\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\"\xad\x03\n" +
 	"\vTaskSummary\x12 \n" +
 	"\atask_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06taskId\x12,\n" +
 	"\rassignment_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fassignmentId\x12\x1c\n" +
@@ -16202,22 +16613,15 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\x06due_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\x05dueAt\x123\n" +
 	"\x11assigned_staff_id\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0fassignedStaffId\x121\n" +
 	"\x10grading_round_id\x18\b \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0egradingRoundId\x120\n" +
-	"\x14base_result_revision\x18\t \x01(\x03R\x12baseResultRevision\x12(\n" +
-	"\vdecision_id\x18\n" +
-	" \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
-	"decisionId\x12!\n" +
-	"\fcan_finalize\x18\v \x01(\bR\vcanFinalize\"\xaa\x01\n" +
+	"\x14base_result_revision\x18\t \x01(\x03R\x12baseResultRevision\x12!\n" +
+	"\fcan_finalize\x18\v \x01(\bR\vcanFinalizeJ\x04\b\n" +
+	"\x10\v\"\xaa\x01\n" +
 	"\bTaskPage\x12@\n" +
 	"\x04data\x18\x01 \x03(\v2!.shared.assessment.v1.TaskSummaryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x04data\x12\x1e\n" +
 	"\x04page\x18\x02 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
 	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\"\x7f\n" +
-	"\tDimension\x12,\n" +
-	"\rcriterion_key\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\fcriterionKey\x12\x1f\n" +
-	"\vscore_units\x18\x02 \x01(\x03R\n" +
-	"scoreUnits\x12#\n" +
-	"\acomment\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\acomment\"\xc4\x01\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\"\xc4\x01\n" +
 	"\x12SuggestedDimension\x12,\n" +
 	"\rcriterion_key\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\fcriterionKey\x12'\n" +
 	"\x0fsuggested_units\x18\x02 \x01(\x03R\x0esuggestedUnits\x124\n" +
@@ -16252,34 +16656,38 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"reasonCode\x12.\n" +
 	"\x0fai_grade_run_id\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\faiGradeRunId\x12$\n" +
 	"\badoption\x18\b \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\badoption\x12.\n" +
-	"\rchange_reason\x18\t \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\fchangeReason\"\xa7\x01\n" +
-	"\vDecisionAck\x12(\n" +
-	"\vdecision_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
-	"decisionId\x12\x1a\n" +
+	"\rchange_reason\x18\t \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\fchangeReason\"\xa5\x01\n" +
+	"\vDecisionAck\x12 \n" +
+	"\atask_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06taskId\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\x12\x1f\n" +
 	"\vscore_units\x18\x03 \x01(\x03R\n" +
 	"scoreUnits\x121\n" +
-	"\x10grading_round_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0egradingRoundId\"\xf2\x01\n" +
+	"\x10grading_round_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0egradingRoundIdJ\x04\b\x01\x10\x02\"\xf0\x01\n" +
 	"\x0fFinalizeRequest\x12:\n" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x123\n" +
 	"\x10grading_round_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x0egradingRoundId\x128\n" +
-	"\x18expected_result_revision\x18\x03 \x01(\x03R\x16expectedResultRevision\x124\n" +
-	"\fdecision_ids\x18\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04 \x01(\x0fR\vdecisionIds\"\x9f\x01\n" +
-	"\rReleaseTarget\x12(\n" +
+	"\x18expected_result_revision\x18\x03 \x01(\x03R\x16expectedResultRevision\x12,\n" +
+	"\btask_ids\x18\x05 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04 \x01(\x0fR\ataskIdsJ\x04\b\x04\x10\x05\"\xb2\x01\n" +
+	"\rReleaseTarget\x12&\n" +
 	"\n" +
-	"attempt_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\x12&\n" +
-	"\tresult_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bresultId\x12<\n" +
-	"\x1aexpected_released_revision\x18\x03 \x01(\x03R\x18expectedReleasedRevision\"\xc6\x01\n" +
+	"attempt_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12*\n" +
+	"\vrevision_id\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"revisionId\x12<\n" +
+	"\x1aexpected_released_revision\x18\x03 \x01(\x03R\x18expectedReleasedRevisionJ\x04\b\x02\x10\x03R\tresult_id\"\xc6\x01\n" +
 	"\x0eReleaseRequest\x12:\n" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12.\n" +
 	"\rassignment_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x12H\n" +
-	"\atargets\x18\x03 \x03(\v2#.shared.assessment.v1.ReleaseTargetB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\atargets\"\x82\x01\n" +
+	"\atargets\x18\x03 \x03(\v2#.shared.assessment.v1.ReleaseTargetB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\atargets\"\xd4\x01\n" +
 	"\vReleaseLine\x12$\n" +
 	"\tresult_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bresultId\x12\x1e\n" +
 	"\x05state\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12-\n" +
-	"\x12effective_revision\x18\x03 \x01(\x03R\x11effectiveRevision\"U\n" +
+	"\x12effective_revision\x18\x03 \x01(\x03R\x11effectiveRevision\x12(\n" +
+	"\vrevision_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12&\n" +
+	"\n" +
+	"release_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\treleaseId\"U\n" +
 	"\x11ReleaseBatchReply\x12@\n" +
 	"\x04data\x18\x01 \x03(\v2!.shared.assessment.v1.ReleaseLineB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x04data\"\xa6\x01\n" +
 	"\fAppealFilter\x12.\n" +
@@ -16367,11 +16775,12 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"binding_id\x18\x05 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\tbindingId\"_\n" +
 	"\x10GraderOptionPage\x127\n" +
 	"\x04data\x18\x01 \x03(\v2#.shared.assessment.v1.BindingChoiceR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xcd\x01\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\x9c\x02\n" +
 	"\x12PlanPreviewRequest\x12.\n" +
 	"\rassignment_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x128\n" +
 	"\x18expected_config_revision\x18\x02 \x01(\x03R\x16expectedConfigRevision\x12M\n" +
-	"\x0eregrade_target\x18\x03 \x01(\v2&.shared.assessment.v1.RegradeSelectionR\rregradeTarget\"\x83\x01\n" +
+	"\x0eregrade_target\x18\x03 \x01(\v2&.shared.assessment.v1.RegradeSelectionR\rregradeTarget\x12M\n" +
+	"\x12desired_score_spec\x18\x04 \x01(\v2\x1f.shared.assessment.v1.ScoreSpecR\x10desiredScoreSpec\"\x83\x01\n" +
 	"\aPlanKey\x12.\n" +
 	"\rassignment_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x12.\n" +
 	"\x0eapplication_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\rapplicationId\x12\x18\n" +
@@ -16515,7 +16924,35 @@ const file_shared_assessment_v1_message_assessment_proto_rawDesc = "" +
 	"\x06higher\x18\t \x01(\x05R\x06higher\x12\x14\n" +
 	"\x05lower\x18\n" +
 	" \x01(\x05R\x05lower\x12,\n" +
-	"\x12same_total_changed\x18\v \x01(\x05R\x10sameTotalChanged\"\xa3\x01\n" +
+	"\x12same_total_changed\x18\v \x01(\x05R\x10sameTotalChanged\"\xcb\x01\n" +
+	"\x12ReportTemplateBody\x12%\n" +
+	"\x0eschema_version\x18\x01 \x01(\x05R\rschemaVersion\x12\x1e\n" +
+	"\x05title\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xfc\aR\x05title\x12#\n" +
+	"\baudience\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x1fR\baudience\x12I\n" +
+	"\bsections\x18\x04 \x03(\v2#.shared.assessment.v1.ReportSectionB\b\xbaH\x05\x92\x01\x02\x10@R\bsections\"\xc2\x01\n" +
+	"\rReportSection\x12\x1e\n" +
+	"\x05title\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xfc\aR\x05title\x120\n" +
+	"\voutput_keys\x18\x02 \x03(\tB\x0f\xbaH\f\x92\x01\t\x10\x80\x01\"\x04r\x02(\x7fR\n" +
+	"outputKeys\x12+\n" +
+	"\fpresentation\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x1fR\fpresentation\x122\n" +
+	"\x0fsource_position\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18?(\x00R\x0esourcePosition\"\xa7\x02\n" +
+	"\x11DefinitionContent\x12@\n" +
+	"\bquestion\x18\x01 \x01(\v2\".shared.assessment.v1.QuestionBodyH\x00R\bquestion\x127\n" +
+	"\x05paper\x18\x02 \x01(\v2\x1f.shared.assessment.v1.PaperBodyH\x00R\x05paper\x12:\n" +
+	"\x06rubric\x18\x03 \x01(\v2 .shared.assessment.v1.RubricBodyH\x00R\x06rubric\x12S\n" +
+	"\x0freport_template\x18\x04 \x01(\v2(.shared.assessment.v1.ReportTemplateBodyH\x00R\x0ereportTemplateB\x06\n" +
+	"\x04body\"\xcf\x01\n" +
+	"\x1eSaveReportTemplateDraftRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x123\n" +
+	"\x04base\x18\x02 \x01(\v2\x1f.shared.assessment.v1.DraftBaseR\x04base\x12<\n" +
+	"\x04body\x18\x03 \x01(\v2(.shared.assessment.v1.ReportTemplateBodyR\x04body\"\x8c\x01\n" +
+	"\x17ReportTemplateDraftView\x123\n" +
+	"\x04info\x18\x01 \x01(\v2\x1f.shared.assessment.v1.DraftInfoR\x04info\x12<\n" +
+	"\x04body\x18\x02 \x01(\v2(.shared.assessment.v1.ReportTemplateBodyR\x04body\"\x93\x01\n" +
+	"\x19ReportTemplateVersionView\x128\n" +
+	"\x04info\x18\x01 \x01(\v2$.shared.assessment.v1.VersionSummaryR\x04info\x12<\n" +
+	"\x04body\x18\x02 \x01(\v2(.shared.assessment.v1.ReportTemplateBodyR\x04body\"\xa3\x01\n" +
 	"\x16BindAssignmentResponse\x12&\n" +
 	"\n" +
 	"binding_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tbindingId\x12\x1a\n" +
@@ -16574,416 +17011,444 @@ func file_shared_assessment_v1_message_assessment_proto_rawDescGZIP() []byte {
 	return file_shared_assessment_v1_message_assessment_proto_rawDescData
 }
 
-var file_shared_assessment_v1_message_assessment_proto_msgTypes = make([]protoimpl.MessageInfo, 205)
+var file_shared_assessment_v1_message_assessment_proto_msgTypes = make([]protoimpl.MessageInfo, 208)
 var file_shared_assessment_v1_message_assessment_proto_goTypes = []any{
-	(*CandidateRef)(nil),                  // 0: shared.assessment.v1.CandidateRef
-	(*Audience)(nil),                      // 1: shared.assessment.v1.Audience
-	(*Ack)(nil),                           // 2: shared.assessment.v1.Ack
-	(*AccessAck)(nil),                     // 3: shared.assessment.v1.AccessAck
-	(*CreateBankRequest)(nil),             // 4: shared.assessment.v1.CreateBankRequest
-	(*ListBanksRequest)(nil),              // 5: shared.assessment.v1.ListBanksRequest
-	(*ChangeBankRequest)(nil),             // 6: shared.assessment.v1.ChangeBankRequest
-	(*SetBankGrantRequest)(nil),           // 7: shared.assessment.v1.SetBankGrantRequest
-	(*BankView)(nil),                      // 8: shared.assessment.v1.BankView
-	(*BankPage)(nil),                      // 9: shared.assessment.v1.BankPage
-	(*Choice)(nil),                        // 10: shared.assessment.v1.Choice
-	(*Interaction)(nil),                   // 11: shared.assessment.v1.Interaction
-	(*ResponseDeclaration)(nil),           // 12: shared.assessment.v1.ResponseDeclaration
-	(*ResponseSpec)(nil),                  // 13: shared.assessment.v1.ResponseSpec
-	(*MediaRef)(nil),                      // 14: shared.assessment.v1.MediaRef
-	(*AgentBindingRef)(nil),               // 15: shared.assessment.v1.AgentBindingRef
-	(*BindingChoice)(nil),                 // 16: shared.assessment.v1.BindingChoice
-	(*GraderSelection)(nil),               // 17: shared.assessment.v1.GraderSelection
-	(*ProcessingRights)(nil),              // 18: shared.assessment.v1.ProcessingRights
-	(*RightsSpec)(nil),                    // 19: shared.assessment.v1.RightsSpec
-	(*NodeInput)(nil),                     // 20: shared.assessment.v1.NodeInput
-	(*ChoiceKeys)(nil),                    // 21: shared.assessment.v1.ChoiceKeys
-	(*BlankRule)(nil),                     // 22: shared.assessment.v1.BlankRule
-	(*BlankRules)(nil),                    // 23: shared.assessment.v1.BlankRules
-	(*ManualCriteria)(nil),                // 24: shared.assessment.v1.ManualCriteria
-	(*SecretSpec)(nil),                    // 25: shared.assessment.v1.SecretSpec
-	(*SecretChange)(nil),                  // 26: shared.assessment.v1.SecretChange
-	(*SecretKey)(nil),                     // 27: shared.assessment.v1.SecretKey
-	(*SecretView)(nil),                    // 28: shared.assessment.v1.SecretView
-	(*MetadataPatch)(nil),                 // 29: shared.assessment.v1.MetadataPatch
-	(*QuestionBody)(nil),                  // 30: shared.assessment.v1.QuestionBody
-	(*SaveQuestionDraftRequest)(nil),      // 31: shared.assessment.v1.SaveQuestionDraftRequest
-	(*DeriveQuestionDraftRequest)(nil),    // 32: shared.assessment.v1.DeriveQuestionDraftRequest
-	(*Level)(nil),                         // 33: shared.assessment.v1.Level
-	(*Criterion)(nil),                     // 34: shared.assessment.v1.Criterion
-	(*RubricBody)(nil),                    // 35: shared.assessment.v1.RubricBody
-	(*SaveRubricDraftRequest)(nil),        // 36: shared.assessment.v1.SaveRubricDraftRequest
-	(*LeafUnits)(nil),                     // 37: shared.assessment.v1.LeafUnits
-	(*GraderOverride)(nil),                // 38: shared.assessment.v1.GraderOverride
-	(*Slot)(nil),                          // 39: shared.assessment.v1.Slot
-	(*Section)(nil),                       // 40: shared.assessment.v1.Section
-	(*ScoringSpec)(nil),                   // 41: shared.assessment.v1.ScoringSpec
-	(*DrawConstraint)(nil),                // 42: shared.assessment.v1.DrawConstraint
-	(*Coverage)(nil),                      // 43: shared.assessment.v1.Coverage
-	(*Blueprint)(nil),                     // 44: shared.assessment.v1.Blueprint
-	(*AssemblySpec)(nil),                  // 45: shared.assessment.v1.AssemblySpec
-	(*PaperBody)(nil),                     // 46: shared.assessment.v1.PaperBody
-	(*SavePaperDraftRequest)(nil),         // 47: shared.assessment.v1.SavePaperDraftRequest
-	(*BuildPaperDraftRequest)(nil),        // 48: shared.assessment.v1.BuildPaperDraftRequest
-	(*BuildReply)(nil),                    // 49: shared.assessment.v1.BuildReply
-	(*ValidatePaperRequest)(nil),          // 50: shared.assessment.v1.ValidatePaperRequest
-	(*ValidationIssue)(nil),               // 51: shared.assessment.v1.ValidationIssue
-	(*ValidationReply)(nil),               // 52: shared.assessment.v1.ValidationReply
-	(*DraftFilter)(nil),                   // 53: shared.assessment.v1.DraftFilter
-	(*DraftKey)(nil),                      // 54: shared.assessment.v1.DraftKey
-	(*DraftBase)(nil),                     // 55: shared.assessment.v1.DraftBase
-	(*DraftInfo)(nil),                     // 56: shared.assessment.v1.DraftInfo
-	(*DraftSummary)(nil),                  // 57: shared.assessment.v1.DraftSummary
-	(*DraftPage)(nil),                     // 58: shared.assessment.v1.DraftPage
-	(*DiscardRequest)(nil),                // 59: shared.assessment.v1.DiscardRequest
-	(*CleanOrphanDraftRequest)(nil),       // 60: shared.assessment.v1.CleanOrphanDraftRequest
-	(*QuestionDraftView)(nil),             // 61: shared.assessment.v1.QuestionDraftView
-	(*RubricDraftView)(nil),               // 62: shared.assessment.v1.RubricDraftView
-	(*PaperDraftView)(nil),                // 63: shared.assessment.v1.PaperDraftView
-	(*VersionQuery)(nil),                  // 64: shared.assessment.v1.VersionQuery
-	(*VersionKey)(nil),                    // 65: shared.assessment.v1.VersionKey
-	(*VersionSummary)(nil),                // 66: shared.assessment.v1.VersionSummary
-	(*VersionPage)(nil),                   // 67: shared.assessment.v1.VersionPage
-	(*QuestionVersionView)(nil),           // 68: shared.assessment.v1.QuestionVersionView
-	(*PaperVersionView)(nil),              // 69: shared.assessment.v1.PaperVersionView
-	(*RubricVersionView)(nil),             // 70: shared.assessment.v1.RubricVersionView
-	(*ResourceGuard)(nil),                 // 71: shared.assessment.v1.ResourceGuard
-	(*RestrictionRequest)(nil),            // 72: shared.assessment.v1.RestrictionRequest
-	(*CatalogFilter)(nil),                 // 73: shared.assessment.v1.CatalogFilter
-	(*CatalogItem)(nil),                   // 74: shared.assessment.v1.CatalogItem
-	(*CatalogPage)(nil),                   // 75: shared.assessment.v1.CatalogPage
-	(*SourceKey)(nil),                     // 76: shared.assessment.v1.SourceKey
-	(*SourcePolicy)(nil),                  // 77: shared.assessment.v1.SourcePolicy
-	(*PublicationInput)(nil),              // 78: shared.assessment.v1.PublicationInput
-	(*PublicationKey)(nil),                // 79: shared.assessment.v1.PublicationKey
-	(*PublicationReceipt)(nil),            // 80: shared.assessment.v1.PublicationReceipt
-	(*MistakePolicy)(nil),                 // 81: shared.assessment.v1.MistakePolicy
-	(*AiBudget)(nil),                      // 82: shared.assessment.v1.AiBudget
-	(*AssignmentInput)(nil),               // 83: shared.assessment.v1.AssignmentInput
-	(*AssignmentGuard)(nil),               // 84: shared.assessment.v1.AssignmentGuard
-	(*AssignmentKey)(nil),                 // 85: shared.assessment.v1.AssignmentKey
-	(*SaveAssignmentRequest)(nil),         // 86: shared.assessment.v1.SaveAssignmentRequest
-	(*AssignmentAdminView)(nil),           // 87: shared.assessment.v1.AssignmentAdminView
-	(*AssignmentAdminPage)(nil),           // 88: shared.assessment.v1.AssignmentAdminPage
-	(*ManagedAssignmentFilter)(nil),       // 89: shared.assessment.v1.ManagedAssignmentFilter
-	(*ChangeAssignmentRequest)(nil),       // 90: shared.assessment.v1.ChangeAssignmentRequest
-	(*AdjustCandidateRequest)(nil),        // 91: shared.assessment.v1.AdjustCandidateRequest
-	(*CandidateAck)(nil),                  // 92: shared.assessment.v1.CandidateAck
-	(*RosterInput)(nil),                   // 93: shared.assessment.v1.RosterInput
-	(*BeginRosterBatchRequest)(nil),       // 94: shared.assessment.v1.BeginRosterBatchRequest
-	(*AppendRosterBatchRequest)(nil),      // 95: shared.assessment.v1.AppendRosterBatchRequest
-	(*SealRosterBatchRequest)(nil),        // 96: shared.assessment.v1.SealRosterBatchRequest
-	(*BatchAck)(nil),                      // 97: shared.assessment.v1.BatchAck
-	(*BatchKey)(nil),                      // 98: shared.assessment.v1.BatchKey
-	(*RosterSnapshot)(nil),                // 99: shared.assessment.v1.RosterSnapshot
-	(*RosterQuery)(nil),                   // 100: shared.assessment.v1.RosterQuery
-	(*RosterPage)(nil),                    // 101: shared.assessment.v1.RosterPage
-	(*ParticipantQuery)(nil),              // 102: shared.assessment.v1.ParticipantQuery
-	(*Participant)(nil),                   // 103: shared.assessment.v1.Participant
-	(*ParticipantPage)(nil),               // 104: shared.assessment.v1.ParticipantPage
-	(*AssignmentFilter)(nil),              // 105: shared.assessment.v1.AssignmentFilter
-	(*AssignmentView)(nil),                // 106: shared.assessment.v1.AssignmentView
-	(*AssignmentPage)(nil),                // 107: shared.assessment.v1.AssignmentPage
-	(*StartMyAttemptRequest)(nil),         // 108: shared.assessment.v1.StartMyAttemptRequest
-	(*AttemptKey)(nil),                    // 109: shared.assessment.v1.AttemptKey
-	(*BlankValue)(nil),                    // 110: shared.assessment.v1.BlankValue
-	(*BlankAnswers)(nil),                  // 111: shared.assessment.v1.BlankAnswers
-	(*AnswerChange)(nil),                  // 112: shared.assessment.v1.AnswerChange
-	(*SaveMyAnswersRequest)(nil),          // 113: shared.assessment.v1.SaveMyAnswersRequest
-	(*SubmitMyAttemptRequest)(nil),        // 114: shared.assessment.v1.SubmitMyAttemptRequest
-	(*SaveAck)(nil),                       // 115: shared.assessment.v1.SaveAck
-	(*CandidateMedia)(nil),                // 116: shared.assessment.v1.CandidateMedia
-	(*Material)(nil),                      // 117: shared.assessment.v1.Material
-	(*PresentedItem)(nil),                 // 118: shared.assessment.v1.PresentedItem
-	(*AttemptView)(nil),                   // 119: shared.assessment.v1.AttemptView
-	(*AttemptFilter)(nil),                 // 120: shared.assessment.v1.AttemptFilter
-	(*AttemptSummary)(nil),                // 121: shared.assessment.v1.AttemptSummary
-	(*AttemptPage)(nil),                   // 122: shared.assessment.v1.AttemptPage
-	(*SubmissionReceipt)(nil),             // 123: shared.assessment.v1.SubmissionReceipt
-	(*FeedbackItem)(nil),                  // 124: shared.assessment.v1.FeedbackItem
-	(*ReleasedView)(nil),                  // 125: shared.assessment.v1.ReleasedView
-	(*MediaRequest)(nil),                  // 126: shared.assessment.v1.MediaRequest
-	(*MediaTicket)(nil),                   // 127: shared.assessment.v1.MediaTicket
-	(*AppealKey)(nil),                     // 128: shared.assessment.v1.AppealKey
-	(*RequestMyReviewRequest)(nil),        // 129: shared.assessment.v1.RequestMyReviewRequest
-	(*AppealView)(nil),                    // 130: shared.assessment.v1.AppealView
-	(*MistakeFilter)(nil),                 // 131: shared.assessment.v1.MistakeFilter
-	(*MistakeKey)(nil),                    // 132: shared.assessment.v1.MistakeKey
-	(*MistakeView)(nil),                   // 133: shared.assessment.v1.MistakeView
-	(*MistakeEvidence)(nil),               // 134: shared.assessment.v1.MistakeEvidence
-	(*MistakePage)(nil),                   // 135: shared.assessment.v1.MistakePage
-	(*MistakeHiddenInput)(nil),            // 136: shared.assessment.v1.MistakeHiddenInput
-	(*StartMyPracticeRequest)(nil),        // 137: shared.assessment.v1.StartMyPracticeRequest
-	(*SubmissionQuery)(nil),               // 138: shared.assessment.v1.SubmissionQuery
-	(*SubmissionAdminView)(nil),           // 139: shared.assessment.v1.SubmissionAdminView
-	(*ResultQuery)(nil),                   // 140: shared.assessment.v1.ResultQuery
-	(*ResultAdminView)(nil),               // 141: shared.assessment.v1.ResultAdminView
-	(*ResultAdminPage)(nil),               // 142: shared.assessment.v1.ResultAdminPage
-	(*ExportRequest)(nil),                 // 143: shared.assessment.v1.ExportRequest
-	(*ExportReceipt)(nil),                 // 144: shared.assessment.v1.ExportReceipt
-	(*DownloadRequest)(nil),               // 145: shared.assessment.v1.DownloadRequest
-	(*ExportFile)(nil),                    // 146: shared.assessment.v1.ExportFile
-	(*AssignReviewRequest)(nil),           // 147: shared.assessment.v1.AssignReviewRequest
-	(*TaskFilter)(nil),                    // 148: shared.assessment.v1.TaskFilter
-	(*TaskKey)(nil),                       // 149: shared.assessment.v1.TaskKey
-	(*TaskAck)(nil),                       // 150: shared.assessment.v1.TaskAck
-	(*TaskSummary)(nil),                   // 151: shared.assessment.v1.TaskSummary
-	(*TaskPage)(nil),                      // 152: shared.assessment.v1.TaskPage
-	(*Dimension)(nil),                     // 153: shared.assessment.v1.Dimension
-	(*SuggestedDimension)(nil),            // 154: shared.assessment.v1.SuggestedDimension
-	(*GradeSuggestion)(nil),               // 155: shared.assessment.v1.GradeSuggestion
-	(*BlindReviewView)(nil),               // 156: shared.assessment.v1.BlindReviewView
-	(*PriorDecision)(nil),                 // 157: shared.assessment.v1.PriorDecision
-	(*DecisionInput)(nil),                 // 158: shared.assessment.v1.DecisionInput
-	(*DecisionAck)(nil),                   // 159: shared.assessment.v1.DecisionAck
-	(*FinalizeRequest)(nil),               // 160: shared.assessment.v1.FinalizeRequest
-	(*ReleaseTarget)(nil),                 // 161: shared.assessment.v1.ReleaseTarget
-	(*ReleaseRequest)(nil),                // 162: shared.assessment.v1.ReleaseRequest
-	(*ReleaseLine)(nil),                   // 163: shared.assessment.v1.ReleaseLine
-	(*ReleaseBatchReply)(nil),             // 164: shared.assessment.v1.ReleaseBatchReply
-	(*AppealFilter)(nil),                  // 165: shared.assessment.v1.AppealFilter
-	(*AppealAdminView)(nil),               // 166: shared.assessment.v1.AppealAdminView
-	(*AppealAdminPage)(nil),               // 167: shared.assessment.v1.AppealAdminPage
-	(*ResolveAppealRequest)(nil),          // 168: shared.assessment.v1.ResolveAppealRequest
-	(*RegradeCorrection)(nil),             // 169: shared.assessment.v1.RegradeCorrection
-	(*RegradeSelection)(nil),              // 170: shared.assessment.v1.RegradeSelection
-	(*PreviewRegradeRequest)(nil),         // 171: shared.assessment.v1.PreviewRegradeRequest
-	(*ImpactView)(nil),                    // 172: shared.assessment.v1.ImpactView
-	(*ApplyRegradeRequest)(nil),           // 173: shared.assessment.v1.ApplyRegradeRequest
-	(*RegradeAck)(nil),                    // 174: shared.assessment.v1.RegradeAck
-	(*ProgressView)(nil),                  // 175: shared.assessment.v1.ProgressView
-	(*AgentFilter)(nil),                   // 176: shared.assessment.v1.AgentFilter
-	(*GraderOptionPage)(nil),              // 177: shared.assessment.v1.GraderOptionPage
-	(*PlanPreviewRequest)(nil),            // 178: shared.assessment.v1.PlanPreviewRequest
-	(*PlanKey)(nil),                       // 179: shared.assessment.v1.PlanKey
-	(*BindingView)(nil),                   // 180: shared.assessment.v1.BindingView
-	(*PlanView)(nil),                      // 181: shared.assessment.v1.PlanView
-	(*PlanPreview)(nil),                   // 182: shared.assessment.v1.PlanPreview
-	(*RunFilter)(nil),                     // 183: shared.assessment.v1.RunFilter
-	(*RunSummary)(nil),                    // 184: shared.assessment.v1.RunSummary
-	(*RunSummaryPage)(nil),                // 185: shared.assessment.v1.RunSummaryPage
-	(*BindRequest)(nil),                   // 186: shared.assessment.v1.BindRequest
-	(*SourceView)(nil),                    // 187: shared.assessment.v1.SourceView
-	(*SyncEligibilityRequest)(nil),        // 188: shared.assessment.v1.SyncEligibilityRequest
-	(*EffectiveRequest)(nil),              // 189: shared.assessment.v1.EffectiveRequest
-	(*EffectiveView)(nil),                 // 190: shared.assessment.v1.EffectiveView
-	(*ChangesRequest)(nil),                // 191: shared.assessment.v1.ChangesRequest
-	(*ResultChangePage)(nil),              // 192: shared.assessment.v1.ResultChangePage
-	(*CheckEligibilityRequest)(nil),       // 193: shared.assessment.v1.CheckEligibilityRequest
-	(*CheckEligibilityResponse)(nil),      // 194: shared.assessment.v1.CheckEligibilityResponse
-	(*NotifyResultChangedRequest)(nil),    // 195: shared.assessment.v1.NotifyResultChangedRequest
-	(*NotifyResultChangedResponse)(nil),   // 196: shared.assessment.v1.NotifyResultChangedResponse
-	(*ScoreEffects)(nil),                  // 197: shared.assessment.v1.ScoreEffects
-	(*BindAssignmentResponse)(nil),        // 198: shared.assessment.v1.BindAssignmentResponse
-	(*BindAssignmentRequest)(nil),         // 199: shared.assessment.v1.BindAssignmentRequest
-	(*SyncEligibilityResponse)(nil),       // 200: shared.assessment.v1.SyncEligibilityResponse
-	(*GetEffectiveResultResponse)(nil),    // 201: shared.assessment.v1.GetEffectiveResultResponse
-	(*GetEffectiveResultRequest)(nil),     // 202: shared.assessment.v1.GetEffectiveResultRequest
-	(*ListResultChangesResponse)(nil),     // 203: shared.assessment.v1.ListResultChangesResponse
-	(*ListResultChangesRequest)(nil),      // 204: shared.assessment.v1.ListResultChangesRequest
-	(*timestamppb.Timestamp)(nil),         // 205: google.protobuf.Timestamp
-	(*v1.ResourceMetadataSpace)(nil),      // 206: apicommon.v1.ResourceMetadataSpace
-	(*v1.ResourceMetadataExpression)(nil), // 207: apicommon.v1.ResourceMetadataExpression
-	(*v1.ResourceMetadata)(nil),           // 208: apicommon.v1.ResourceMetadata
-	(*v1.BizCall)(nil),                    // 209: apicommon.v1.BizCall
+	(*Audience)(nil),                       // 0: shared.assessment.v1.Audience
+	(*Ack)(nil),                            // 1: shared.assessment.v1.Ack
+	(*AccessAck)(nil),                      // 2: shared.assessment.v1.AccessAck
+	(*CreateBankRequest)(nil),              // 3: shared.assessment.v1.CreateBankRequest
+	(*ListBanksRequest)(nil),               // 4: shared.assessment.v1.ListBanksRequest
+	(*ChangeBankRequest)(nil),              // 5: shared.assessment.v1.ChangeBankRequest
+	(*SetBankGrantRequest)(nil),            // 6: shared.assessment.v1.SetBankGrantRequest
+	(*BankView)(nil),                       // 7: shared.assessment.v1.BankView
+	(*BankPage)(nil),                       // 8: shared.assessment.v1.BankPage
+	(*Choice)(nil),                         // 9: shared.assessment.v1.Choice
+	(*Interaction)(nil),                    // 10: shared.assessment.v1.Interaction
+	(*ResponseDeclaration)(nil),            // 11: shared.assessment.v1.ResponseDeclaration
+	(*ResponseSpec)(nil),                   // 12: shared.assessment.v1.ResponseSpec
+	(*MediaRef)(nil),                       // 13: shared.assessment.v1.MediaRef
+	(*AgentBindingRef)(nil),                // 14: shared.assessment.v1.AgentBindingRef
+	(*BindingChoice)(nil),                  // 15: shared.assessment.v1.BindingChoice
+	(*GraderSelection)(nil),                // 16: shared.assessment.v1.GraderSelection
+	(*ProcessingRights)(nil),               // 17: shared.assessment.v1.ProcessingRights
+	(*RightsSpec)(nil),                     // 18: shared.assessment.v1.RightsSpec
+	(*NodeInput)(nil),                      // 19: shared.assessment.v1.NodeInput
+	(*ChoiceKeys)(nil),                     // 20: shared.assessment.v1.ChoiceKeys
+	(*ScaleOption)(nil),                    // 21: shared.assessment.v1.ScaleOption
+	(*ScaleMapping)(nil),                   // 22: shared.assessment.v1.ScaleMapping
+	(*BlankRule)(nil),                      // 23: shared.assessment.v1.BlankRule
+	(*BlankRules)(nil),                     // 24: shared.assessment.v1.BlankRules
+	(*ManualCriteria)(nil),                 // 25: shared.assessment.v1.ManualCriteria
+	(*SecretSpec)(nil),                     // 26: shared.assessment.v1.SecretSpec
+	(*SecretChange)(nil),                   // 27: shared.assessment.v1.SecretChange
+	(*SecretKey)(nil),                      // 28: shared.assessment.v1.SecretKey
+	(*SecretView)(nil),                     // 29: shared.assessment.v1.SecretView
+	(*MetadataPatch)(nil),                  // 30: shared.assessment.v1.MetadataPatch
+	(*QuestionBody)(nil),                   // 31: shared.assessment.v1.QuestionBody
+	(*SaveQuestionDraftRequest)(nil),       // 32: shared.assessment.v1.SaveQuestionDraftRequest
+	(*DeriveQuestionDraftRequest)(nil),     // 33: shared.assessment.v1.DeriveQuestionDraftRequest
+	(*SaveRubricDraftRequest)(nil),         // 34: shared.assessment.v1.SaveRubricDraftRequest
+	(*LeafUnits)(nil),                      // 35: shared.assessment.v1.LeafUnits
+	(*GraderOverride)(nil),                 // 36: shared.assessment.v1.GraderOverride
+	(*Slot)(nil),                           // 37: shared.assessment.v1.Slot
+	(*Section)(nil),                        // 38: shared.assessment.v1.Section
+	(*ScoringSpec)(nil),                    // 39: shared.assessment.v1.ScoringSpec
+	(*DrawConstraint)(nil),                 // 40: shared.assessment.v1.DrawConstraint
+	(*Coverage)(nil),                       // 41: shared.assessment.v1.Coverage
+	(*Blueprint)(nil),                      // 42: shared.assessment.v1.Blueprint
+	(*AssemblySpec)(nil),                   // 43: shared.assessment.v1.AssemblySpec
+	(*PaperBody)(nil),                      // 44: shared.assessment.v1.PaperBody
+	(*SavePaperDraftRequest)(nil),          // 45: shared.assessment.v1.SavePaperDraftRequest
+	(*BuildPaperDraftRequest)(nil),         // 46: shared.assessment.v1.BuildPaperDraftRequest
+	(*BuildReply)(nil),                     // 47: shared.assessment.v1.BuildReply
+	(*ValidatePaperRequest)(nil),           // 48: shared.assessment.v1.ValidatePaperRequest
+	(*ValidationIssue)(nil),                // 49: shared.assessment.v1.ValidationIssue
+	(*ValidationReply)(nil),                // 50: shared.assessment.v1.ValidationReply
+	(*DraftFilter)(nil),                    // 51: shared.assessment.v1.DraftFilter
+	(*DraftKey)(nil),                       // 52: shared.assessment.v1.DraftKey
+	(*DraftBase)(nil),                      // 53: shared.assessment.v1.DraftBase
+	(*DraftInfo)(nil),                      // 54: shared.assessment.v1.DraftInfo
+	(*DraftSummary)(nil),                   // 55: shared.assessment.v1.DraftSummary
+	(*DraftPage)(nil),                      // 56: shared.assessment.v1.DraftPage
+	(*DiscardRequest)(nil),                 // 57: shared.assessment.v1.DiscardRequest
+	(*CleanOrphanDraftRequest)(nil),        // 58: shared.assessment.v1.CleanOrphanDraftRequest
+	(*QuestionDraftView)(nil),              // 59: shared.assessment.v1.QuestionDraftView
+	(*RubricDraftView)(nil),                // 60: shared.assessment.v1.RubricDraftView
+	(*PaperDraftView)(nil),                 // 61: shared.assessment.v1.PaperDraftView
+	(*VersionQuery)(nil),                   // 62: shared.assessment.v1.VersionQuery
+	(*VersionKey)(nil),                     // 63: shared.assessment.v1.VersionKey
+	(*VersionSummary)(nil),                 // 64: shared.assessment.v1.VersionSummary
+	(*VersionPage)(nil),                    // 65: shared.assessment.v1.VersionPage
+	(*QuestionVersionView)(nil),            // 66: shared.assessment.v1.QuestionVersionView
+	(*PaperVersionView)(nil),               // 67: shared.assessment.v1.PaperVersionView
+	(*RubricVersionView)(nil),              // 68: shared.assessment.v1.RubricVersionView
+	(*ResourceGuard)(nil),                  // 69: shared.assessment.v1.ResourceGuard
+	(*RestrictionRequest)(nil),             // 70: shared.assessment.v1.RestrictionRequest
+	(*CatalogFilter)(nil),                  // 71: shared.assessment.v1.CatalogFilter
+	(*CatalogItem)(nil),                    // 72: shared.assessment.v1.CatalogItem
+	(*CatalogPage)(nil),                    // 73: shared.assessment.v1.CatalogPage
+	(*SourceKey)(nil),                      // 74: shared.assessment.v1.SourceKey
+	(*SourcePolicy)(nil),                   // 75: shared.assessment.v1.SourcePolicy
+	(*PublicationInput)(nil),               // 76: shared.assessment.v1.PublicationInput
+	(*PublicationKey)(nil),                 // 77: shared.assessment.v1.PublicationKey
+	(*PublicationReceipt)(nil),             // 78: shared.assessment.v1.PublicationReceipt
+	(*MistakePolicy)(nil),                  // 79: shared.assessment.v1.MistakePolicy
+	(*AiBudget)(nil),                       // 80: shared.assessment.v1.AiBudget
+	(*AssignmentInput)(nil),                // 81: shared.assessment.v1.AssignmentInput
+	(*AssignmentGuard)(nil),                // 82: shared.assessment.v1.AssignmentGuard
+	(*AssignmentKey)(nil),                  // 83: shared.assessment.v1.AssignmentKey
+	(*SaveAssignmentRequest)(nil),          // 84: shared.assessment.v1.SaveAssignmentRequest
+	(*AssignmentAdminView)(nil),            // 85: shared.assessment.v1.AssignmentAdminView
+	(*AssignmentAdminPage)(nil),            // 86: shared.assessment.v1.AssignmentAdminPage
+	(*ManagedAssignmentFilter)(nil),        // 87: shared.assessment.v1.ManagedAssignmentFilter
+	(*ChangeAssignmentRequest)(nil),        // 88: shared.assessment.v1.ChangeAssignmentRequest
+	(*AdjustCandidateRequest)(nil),         // 89: shared.assessment.v1.AdjustCandidateRequest
+	(*CandidateAck)(nil),                   // 90: shared.assessment.v1.CandidateAck
+	(*RosterInput)(nil),                    // 91: shared.assessment.v1.RosterInput
+	(*BeginRosterBatchRequest)(nil),        // 92: shared.assessment.v1.BeginRosterBatchRequest
+	(*AppendRosterBatchRequest)(nil),       // 93: shared.assessment.v1.AppendRosterBatchRequest
+	(*SealRosterBatchRequest)(nil),         // 94: shared.assessment.v1.SealRosterBatchRequest
+	(*BatchAck)(nil),                       // 95: shared.assessment.v1.BatchAck
+	(*BatchKey)(nil),                       // 96: shared.assessment.v1.BatchKey
+	(*RosterSnapshot)(nil),                 // 97: shared.assessment.v1.RosterSnapshot
+	(*RosterQuery)(nil),                    // 98: shared.assessment.v1.RosterQuery
+	(*RosterPage)(nil),                     // 99: shared.assessment.v1.RosterPage
+	(*ParticipantQuery)(nil),               // 100: shared.assessment.v1.ParticipantQuery
+	(*Participant)(nil),                    // 101: shared.assessment.v1.Participant
+	(*ParticipantPage)(nil),                // 102: shared.assessment.v1.ParticipantPage
+	(*AssignmentFilter)(nil),               // 103: shared.assessment.v1.AssignmentFilter
+	(*AssignmentView)(nil),                 // 104: shared.assessment.v1.AssignmentView
+	(*AssignmentPage)(nil),                 // 105: shared.assessment.v1.AssignmentPage
+	(*StartMyAttemptRequest)(nil),          // 106: shared.assessment.v1.StartMyAttemptRequest
+	(*AttemptKey)(nil),                     // 107: shared.assessment.v1.AttemptKey
+	(*BlankValue)(nil),                     // 108: shared.assessment.v1.BlankValue
+	(*BlankAnswers)(nil),                   // 109: shared.assessment.v1.BlankAnswers
+	(*AnswerChange)(nil),                   // 110: shared.assessment.v1.AnswerChange
+	(*SaveMyAnswersRequest)(nil),           // 111: shared.assessment.v1.SaveMyAnswersRequest
+	(*SubmitMyAttemptRequest)(nil),         // 112: shared.assessment.v1.SubmitMyAttemptRequest
+	(*SaveAck)(nil),                        // 113: shared.assessment.v1.SaveAck
+	(*CandidateMedia)(nil),                 // 114: shared.assessment.v1.CandidateMedia
+	(*Material)(nil),                       // 115: shared.assessment.v1.Material
+	(*PresentedItem)(nil),                  // 116: shared.assessment.v1.PresentedItem
+	(*AttemptView)(nil),                    // 117: shared.assessment.v1.AttemptView
+	(*AttemptFilter)(nil),                  // 118: shared.assessment.v1.AttemptFilter
+	(*AttemptSummary)(nil),                 // 119: shared.assessment.v1.AttemptSummary
+	(*AttemptPage)(nil),                    // 120: shared.assessment.v1.AttemptPage
+	(*SubmissionReceipt)(nil),              // 121: shared.assessment.v1.SubmissionReceipt
+	(*FeedbackItem)(nil),                   // 122: shared.assessment.v1.FeedbackItem
+	(*ReleasedView)(nil),                   // 123: shared.assessment.v1.ReleasedView
+	(*MediaRequest)(nil),                   // 124: shared.assessment.v1.MediaRequest
+	(*MediaTicket)(nil),                    // 125: shared.assessment.v1.MediaTicket
+	(*AppealKey)(nil),                      // 126: shared.assessment.v1.AppealKey
+	(*RequestMyReviewRequest)(nil),         // 127: shared.assessment.v1.RequestMyReviewRequest
+	(*AppealView)(nil),                     // 128: shared.assessment.v1.AppealView
+	(*MistakeFilter)(nil),                  // 129: shared.assessment.v1.MistakeFilter
+	(*MistakeKey)(nil),                     // 130: shared.assessment.v1.MistakeKey
+	(*MistakeView)(nil),                    // 131: shared.assessment.v1.MistakeView
+	(*MistakeEvidence)(nil),                // 132: shared.assessment.v1.MistakeEvidence
+	(*MistakePage)(nil),                    // 133: shared.assessment.v1.MistakePage
+	(*MistakeHiddenInput)(nil),             // 134: shared.assessment.v1.MistakeHiddenInput
+	(*StartMyPracticeRequest)(nil),         // 135: shared.assessment.v1.StartMyPracticeRequest
+	(*SubmissionQuery)(nil),                // 136: shared.assessment.v1.SubmissionQuery
+	(*SubmissionAdminView)(nil),            // 137: shared.assessment.v1.SubmissionAdminView
+	(*ResultQuery)(nil),                    // 138: shared.assessment.v1.ResultQuery
+	(*ResultAdminView)(nil),                // 139: shared.assessment.v1.ResultAdminView
+	(*ResultAdminPage)(nil),                // 140: shared.assessment.v1.ResultAdminPage
+	(*ExportRequest)(nil),                  // 141: shared.assessment.v1.ExportRequest
+	(*ExportReceipt)(nil),                  // 142: shared.assessment.v1.ExportReceipt
+	(*DownloadRequest)(nil),                // 143: shared.assessment.v1.DownloadRequest
+	(*ExportFile)(nil),                     // 144: shared.assessment.v1.ExportFile
+	(*AssignReviewRequest)(nil),            // 145: shared.assessment.v1.AssignReviewRequest
+	(*TaskFilter)(nil),                     // 146: shared.assessment.v1.TaskFilter
+	(*TaskKey)(nil),                        // 147: shared.assessment.v1.TaskKey
+	(*TaskAck)(nil),                        // 148: shared.assessment.v1.TaskAck
+	(*TaskSummary)(nil),                    // 149: shared.assessment.v1.TaskSummary
+	(*TaskPage)(nil),                       // 150: shared.assessment.v1.TaskPage
+	(*SuggestedDimension)(nil),             // 151: shared.assessment.v1.SuggestedDimension
+	(*GradeSuggestion)(nil),                // 152: shared.assessment.v1.GradeSuggestion
+	(*BlindReviewView)(nil),                // 153: shared.assessment.v1.BlindReviewView
+	(*PriorDecision)(nil),                  // 154: shared.assessment.v1.PriorDecision
+	(*DecisionInput)(nil),                  // 155: shared.assessment.v1.DecisionInput
+	(*DecisionAck)(nil),                    // 156: shared.assessment.v1.DecisionAck
+	(*FinalizeRequest)(nil),                // 157: shared.assessment.v1.FinalizeRequest
+	(*ReleaseTarget)(nil),                  // 158: shared.assessment.v1.ReleaseTarget
+	(*ReleaseRequest)(nil),                 // 159: shared.assessment.v1.ReleaseRequest
+	(*ReleaseLine)(nil),                    // 160: shared.assessment.v1.ReleaseLine
+	(*ReleaseBatchReply)(nil),              // 161: shared.assessment.v1.ReleaseBatchReply
+	(*AppealFilter)(nil),                   // 162: shared.assessment.v1.AppealFilter
+	(*AppealAdminView)(nil),                // 163: shared.assessment.v1.AppealAdminView
+	(*AppealAdminPage)(nil),                // 164: shared.assessment.v1.AppealAdminPage
+	(*ResolveAppealRequest)(nil),           // 165: shared.assessment.v1.ResolveAppealRequest
+	(*RegradeCorrection)(nil),              // 166: shared.assessment.v1.RegradeCorrection
+	(*RegradeSelection)(nil),               // 167: shared.assessment.v1.RegradeSelection
+	(*PreviewRegradeRequest)(nil),          // 168: shared.assessment.v1.PreviewRegradeRequest
+	(*ImpactView)(nil),                     // 169: shared.assessment.v1.ImpactView
+	(*ApplyRegradeRequest)(nil),            // 170: shared.assessment.v1.ApplyRegradeRequest
+	(*RegradeAck)(nil),                     // 171: shared.assessment.v1.RegradeAck
+	(*ProgressView)(nil),                   // 172: shared.assessment.v1.ProgressView
+	(*AgentFilter)(nil),                    // 173: shared.assessment.v1.AgentFilter
+	(*GraderOptionPage)(nil),               // 174: shared.assessment.v1.GraderOptionPage
+	(*PlanPreviewRequest)(nil),             // 175: shared.assessment.v1.PlanPreviewRequest
+	(*PlanKey)(nil),                        // 176: shared.assessment.v1.PlanKey
+	(*BindingView)(nil),                    // 177: shared.assessment.v1.BindingView
+	(*PlanView)(nil),                       // 178: shared.assessment.v1.PlanView
+	(*PlanPreview)(nil),                    // 179: shared.assessment.v1.PlanPreview
+	(*RunFilter)(nil),                      // 180: shared.assessment.v1.RunFilter
+	(*RunSummary)(nil),                     // 181: shared.assessment.v1.RunSummary
+	(*RunSummaryPage)(nil),                 // 182: shared.assessment.v1.RunSummaryPage
+	(*BindRequest)(nil),                    // 183: shared.assessment.v1.BindRequest
+	(*SourceView)(nil),                     // 184: shared.assessment.v1.SourceView
+	(*SyncEligibilityRequest)(nil),         // 185: shared.assessment.v1.SyncEligibilityRequest
+	(*EffectiveRequest)(nil),               // 186: shared.assessment.v1.EffectiveRequest
+	(*EffectiveView)(nil),                  // 187: shared.assessment.v1.EffectiveView
+	(*ChangesRequest)(nil),                 // 188: shared.assessment.v1.ChangesRequest
+	(*ResultChangePage)(nil),               // 189: shared.assessment.v1.ResultChangePage
+	(*CheckEligibilityRequest)(nil),        // 190: shared.assessment.v1.CheckEligibilityRequest
+	(*CheckEligibilityResponse)(nil),       // 191: shared.assessment.v1.CheckEligibilityResponse
+	(*NotifyResultChangedRequest)(nil),     // 192: shared.assessment.v1.NotifyResultChangedRequest
+	(*NotifyResultChangedResponse)(nil),    // 193: shared.assessment.v1.NotifyResultChangedResponse
+	(*ScoreEffects)(nil),                   // 194: shared.assessment.v1.ScoreEffects
+	(*ReportTemplateBody)(nil),             // 195: shared.assessment.v1.ReportTemplateBody
+	(*ReportSection)(nil),                  // 196: shared.assessment.v1.ReportSection
+	(*DefinitionContent)(nil),              // 197: shared.assessment.v1.DefinitionContent
+	(*SaveReportTemplateDraftRequest)(nil), // 198: shared.assessment.v1.SaveReportTemplateDraftRequest
+	(*ReportTemplateDraftView)(nil),        // 199: shared.assessment.v1.ReportTemplateDraftView
+	(*ReportTemplateVersionView)(nil),      // 200: shared.assessment.v1.ReportTemplateVersionView
+	(*BindAssignmentResponse)(nil),         // 201: shared.assessment.v1.BindAssignmentResponse
+	(*BindAssignmentRequest)(nil),          // 202: shared.assessment.v1.BindAssignmentRequest
+	(*SyncEligibilityResponse)(nil),        // 203: shared.assessment.v1.SyncEligibilityResponse
+	(*GetEffectiveResultResponse)(nil),     // 204: shared.assessment.v1.GetEffectiveResultResponse
+	(*GetEffectiveResultRequest)(nil),      // 205: shared.assessment.v1.GetEffectiveResultRequest
+	(*ListResultChangesResponse)(nil),      // 206: shared.assessment.v1.ListResultChangesResponse
+	(*ListResultChangesRequest)(nil),       // 207: shared.assessment.v1.ListResultChangesRequest
+	(*timestamppb.Timestamp)(nil),          // 208: google.protobuf.Timestamp
+	(*v1.ResourceMetadataSpace)(nil),       // 209: apicommon.v1.ResourceMetadataSpace
+	(*RubricBody)(nil),                     // 210: shared.assessment.v1.RubricBody
+	(*v1.ResourceMetadataExpression)(nil),  // 211: apicommon.v1.ResourceMetadataExpression
+	(*ScoreSpec)(nil),                      // 212: shared.assessment.v1.ScoreSpec
+	(*v1.ResourceMetadata)(nil),            // 213: apicommon.v1.ResourceMetadata
+	(*v1.BizCall)(nil),                     // 214: apicommon.v1.BizCall
+	(*EvaluationConfig)(nil),               // 215: shared.assessment.v1.EvaluationConfig
+	(*CompositionConfig)(nil),              // 216: shared.assessment.v1.CompositionConfig
+	(*CandidateRef)(nil),                   // 217: shared.assessment.v1.CandidateRef
+	(*ScoreValue)(nil),                     // 218: shared.assessment.v1.ScoreValue
+	(*Dimension)(nil),                      // 219: shared.assessment.v1.Dimension
 }
 var file_shared_assessment_v1_message_assessment_proto_depIdxs = []int32{
-	205, // 0: shared.assessment.v1.SetBankGrantRequest.valid_from:type_name -> google.protobuf.Timestamp
-	205, // 1: shared.assessment.v1.SetBankGrantRequest.valid_until:type_name -> google.protobuf.Timestamp
-	8,   // 2: shared.assessment.v1.BankPage.data:type_name -> shared.assessment.v1.BankView
-	11,  // 3: shared.assessment.v1.ResponseSpec.interactions:type_name -> shared.assessment.v1.Interaction
-	12,  // 4: shared.assessment.v1.ResponseSpec.response_declarations:type_name -> shared.assessment.v1.ResponseDeclaration
-	15,  // 5: shared.assessment.v1.GraderSelection.binding:type_name -> shared.assessment.v1.AgentBindingRef
-	205, // 6: shared.assessment.v1.ProcessingRights.valid_until:type_name -> google.protobuf.Timestamp
-	205, // 7: shared.assessment.v1.RightsSpec.valid_until:type_name -> google.protobuf.Timestamp
-	18,  // 8: shared.assessment.v1.RightsSpec.ai_processing:type_name -> shared.assessment.v1.ProcessingRights
-	205, // 9: shared.assessment.v1.RightsSpec.confidential_until:type_name -> google.protobuf.Timestamp
-	10,  // 10: shared.assessment.v1.NodeInput.choices:type_name -> shared.assessment.v1.Choice
-	13,  // 11: shared.assessment.v1.NodeInput.response_spec:type_name -> shared.assessment.v1.ResponseSpec
-	14,  // 12: shared.assessment.v1.NodeInput.media_refs:type_name -> shared.assessment.v1.MediaRef
-	17,  // 13: shared.assessment.v1.NodeInput.grader_preference:type_name -> shared.assessment.v1.GraderSelection
-	22,  // 14: shared.assessment.v1.BlankRules.entries:type_name -> shared.assessment.v1.BlankRule
-	21,  // 15: shared.assessment.v1.SecretSpec.choice_keys:type_name -> shared.assessment.v1.ChoiceKeys
-	23,  // 16: shared.assessment.v1.SecretSpec.blank_rules:type_name -> shared.assessment.v1.BlankRules
-	24,  // 17: shared.assessment.v1.SecretSpec.manual_criteria:type_name -> shared.assessment.v1.ManualCriteria
-	25,  // 18: shared.assessment.v1.SecretChange.spec:type_name -> shared.assessment.v1.SecretSpec
-	25,  // 19: shared.assessment.v1.SecretView.spec:type_name -> shared.assessment.v1.SecretSpec
-	206, // 20: shared.assessment.v1.MetadataPatch.spaces:type_name -> apicommon.v1.ResourceMetadataSpace
-	19,  // 21: shared.assessment.v1.QuestionBody.rights_spec:type_name -> shared.assessment.v1.RightsSpec
-	20,  // 22: shared.assessment.v1.QuestionBody.nodes:type_name -> shared.assessment.v1.NodeInput
-	29,  // 23: shared.assessment.v1.QuestionBody.metadata_patch:type_name -> shared.assessment.v1.MetadataPatch
-	55,  // 24: shared.assessment.v1.SaveQuestionDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	30,  // 25: shared.assessment.v1.SaveQuestionDraftRequest.body:type_name -> shared.assessment.v1.QuestionBody
-	26,  // 26: shared.assessment.v1.SaveQuestionDraftRequest.secret_changes:type_name -> shared.assessment.v1.SecretChange
-	33,  // 27: shared.assessment.v1.Criterion.levels:type_name -> shared.assessment.v1.Level
-	34,  // 28: shared.assessment.v1.RubricBody.criteria:type_name -> shared.assessment.v1.Criterion
-	55,  // 29: shared.assessment.v1.SaveRubricDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	35,  // 30: shared.assessment.v1.SaveRubricDraftRequest.body:type_name -> shared.assessment.v1.RubricBody
-	17,  // 31: shared.assessment.v1.GraderOverride.grader:type_name -> shared.assessment.v1.GraderSelection
-	37,  // 32: shared.assessment.v1.Slot.leaf_units:type_name -> shared.assessment.v1.LeafUnits
-	38,  // 33: shared.assessment.v1.Slot.grader_overrides:type_name -> shared.assessment.v1.GraderOverride
-	39,  // 34: shared.assessment.v1.Section.items:type_name -> shared.assessment.v1.Slot
-	207, // 35: shared.assessment.v1.DrawConstraint.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	207, // 36: shared.assessment.v1.Coverage.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	42,  // 37: shared.assessment.v1.Blueprint.rules:type_name -> shared.assessment.v1.DrawConstraint
-	43,  // 38: shared.assessment.v1.Blueprint.coverage:type_name -> shared.assessment.v1.Coverage
-	44,  // 39: shared.assessment.v1.AssemblySpec.blueprint:type_name -> shared.assessment.v1.Blueprint
-	41,  // 40: shared.assessment.v1.PaperBody.scoring_spec:type_name -> shared.assessment.v1.ScoringSpec
-	45,  // 41: shared.assessment.v1.PaperBody.assembly_spec:type_name -> shared.assessment.v1.AssemblySpec
-	40,  // 42: shared.assessment.v1.PaperBody.sections:type_name -> shared.assessment.v1.Section
-	17,  // 43: shared.assessment.v1.PaperBody.default_grader:type_name -> shared.assessment.v1.GraderSelection
-	29,  // 44: shared.assessment.v1.PaperBody.metadata_patch:type_name -> shared.assessment.v1.MetadataPatch
-	55,  // 45: shared.assessment.v1.SavePaperDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	46,  // 46: shared.assessment.v1.SavePaperDraftRequest.body:type_name -> shared.assessment.v1.PaperBody
-	55,  // 47: shared.assessment.v1.BuildPaperDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	44,  // 48: shared.assessment.v1.BuildPaperDraftRequest.blueprint:type_name -> shared.assessment.v1.Blueprint
-	41,  // 49: shared.assessment.v1.BuildPaperDraftRequest.scoring_spec:type_name -> shared.assessment.v1.ScoringSpec
-	63,  // 50: shared.assessment.v1.BuildReply.draft:type_name -> shared.assessment.v1.PaperDraftView
-	51,  // 51: shared.assessment.v1.BuildReply.issues:type_name -> shared.assessment.v1.ValidationIssue
-	1,   // 52: shared.assessment.v1.ValidatePaperRequest.audience:type_name -> shared.assessment.v1.Audience
-	51,  // 53: shared.assessment.v1.ValidationReply.issues:type_name -> shared.assessment.v1.ValidationIssue
-	56,  // 54: shared.assessment.v1.DraftSummary.info:type_name -> shared.assessment.v1.DraftInfo
-	205, // 55: shared.assessment.v1.DraftSummary.updated_at:type_name -> google.protobuf.Timestamp
-	57,  // 56: shared.assessment.v1.DraftPage.data:type_name -> shared.assessment.v1.DraftSummary
-	55,  // 57: shared.assessment.v1.DiscardRequest.base:type_name -> shared.assessment.v1.DraftBase
-	55,  // 58: shared.assessment.v1.CleanOrphanDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	56,  // 59: shared.assessment.v1.QuestionDraftView.info:type_name -> shared.assessment.v1.DraftInfo
-	30,  // 60: shared.assessment.v1.QuestionDraftView.body:type_name -> shared.assessment.v1.QuestionBody
-	56,  // 61: shared.assessment.v1.RubricDraftView.info:type_name -> shared.assessment.v1.DraftInfo
-	35,  // 62: shared.assessment.v1.RubricDraftView.body:type_name -> shared.assessment.v1.RubricBody
-	56,  // 63: shared.assessment.v1.PaperDraftView.info:type_name -> shared.assessment.v1.DraftInfo
-	46,  // 64: shared.assessment.v1.PaperDraftView.body:type_name -> shared.assessment.v1.PaperBody
-	205, // 65: shared.assessment.v1.VersionSummary.published_time:type_name -> google.protobuf.Timestamp
-	66,  // 66: shared.assessment.v1.VersionPage.data:type_name -> shared.assessment.v1.VersionSummary
-	66,  // 67: shared.assessment.v1.QuestionVersionView.info:type_name -> shared.assessment.v1.VersionSummary
-	30,  // 68: shared.assessment.v1.QuestionVersionView.body:type_name -> shared.assessment.v1.QuestionBody
-	66,  // 69: shared.assessment.v1.PaperVersionView.info:type_name -> shared.assessment.v1.VersionSummary
-	46,  // 70: shared.assessment.v1.PaperVersionView.body:type_name -> shared.assessment.v1.PaperBody
-	66,  // 71: shared.assessment.v1.RubricVersionView.info:type_name -> shared.assessment.v1.VersionSummary
-	35,  // 72: shared.assessment.v1.RubricVersionView.body:type_name -> shared.assessment.v1.RubricBody
-	71,  // 73: shared.assessment.v1.RestrictionRequest.guard:type_name -> shared.assessment.v1.ResourceGuard
-	1,   // 74: shared.assessment.v1.RestrictionRequest.audience:type_name -> shared.assessment.v1.Audience
-	207, // 75: shared.assessment.v1.CatalogFilter.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	66,  // 76: shared.assessment.v1.CatalogItem.info:type_name -> shared.assessment.v1.VersionSummary
-	208, // 77: shared.assessment.v1.CatalogItem.metadata:type_name -> apicommon.v1.ResourceMetadata
-	1,   // 78: shared.assessment.v1.CatalogItem.audience:type_name -> shared.assessment.v1.Audience
-	74,  // 79: shared.assessment.v1.CatalogPage.data:type_name -> shared.assessment.v1.CatalogItem
-	209, // 80: shared.assessment.v1.SourceKey.biz_call:type_name -> apicommon.v1.BizCall
-	76,  // 81: shared.assessment.v1.SourcePolicy.key:type_name -> shared.assessment.v1.SourceKey
-	1,   // 82: shared.assessment.v1.PublicationInput.desired_audience:type_name -> shared.assessment.v1.Audience
-	77,  // 83: shared.assessment.v1.PublicationInput.source:type_name -> shared.assessment.v1.SourcePolicy
-	1,   // 84: shared.assessment.v1.AssignmentInput.audience:type_name -> shared.assessment.v1.Audience
-	205, // 85: shared.assessment.v1.AssignmentInput.open_at:type_name -> google.protobuf.Timestamp
-	205, // 86: shared.assessment.v1.AssignmentInput.close_at:type_name -> google.protobuf.Timestamp
-	205, // 87: shared.assessment.v1.AssignmentInput.review_until:type_name -> google.protobuf.Timestamp
-	205, // 88: shared.assessment.v1.AssignmentInput.feedback_not_before:type_name -> google.protobuf.Timestamp
-	81,  // 89: shared.assessment.v1.AssignmentInput.mistake_policy:type_name -> shared.assessment.v1.MistakePolicy
-	82,  // 90: shared.assessment.v1.AssignmentInput.ai_budget:type_name -> shared.assessment.v1.AiBudget
-	83,  // 91: shared.assessment.v1.SaveAssignmentRequest.input:type_name -> shared.assessment.v1.AssignmentInput
-	83,  // 92: shared.assessment.v1.AssignmentAdminView.input:type_name -> shared.assessment.v1.AssignmentInput
-	87,  // 93: shared.assessment.v1.AssignmentAdminPage.data:type_name -> shared.assessment.v1.AssignmentAdminView
-	84,  // 94: shared.assessment.v1.ChangeAssignmentRequest.guard:type_name -> shared.assessment.v1.AssignmentGuard
-	1,   // 95: shared.assessment.v1.ChangeAssignmentRequest.audience:type_name -> shared.assessment.v1.Audience
-	205, // 96: shared.assessment.v1.ChangeAssignmentRequest.close_at:type_name -> google.protobuf.Timestamp
-	84,  // 97: shared.assessment.v1.AdjustCandidateRequest.guard:type_name -> shared.assessment.v1.AssignmentGuard
-	0,   // 98: shared.assessment.v1.AdjustCandidateRequest.candidate:type_name -> shared.assessment.v1.CandidateRef
-	0,   // 99: shared.assessment.v1.RosterInput.candidate:type_name -> shared.assessment.v1.CandidateRef
-	205, // 100: shared.assessment.v1.RosterInput.valid_from:type_name -> google.protobuf.Timestamp
-	205, // 101: shared.assessment.v1.RosterInput.valid_until:type_name -> google.protobuf.Timestamp
-	93,  // 102: shared.assessment.v1.AppendRosterBatchRequest.entries:type_name -> shared.assessment.v1.RosterInput
-	99,  // 103: shared.assessment.v1.RosterPage.snapshot:type_name -> shared.assessment.v1.RosterSnapshot
-	93,  // 104: shared.assessment.v1.RosterPage.data:type_name -> shared.assessment.v1.RosterInput
-	0,   // 105: shared.assessment.v1.Participant.candidate:type_name -> shared.assessment.v1.CandidateRef
-	103, // 106: shared.assessment.v1.ParticipantPage.data:type_name -> shared.assessment.v1.Participant
-	205, // 107: shared.assessment.v1.AssignmentFilter.from:type_name -> google.protobuf.Timestamp
-	205, // 108: shared.assessment.v1.AssignmentFilter.until:type_name -> google.protobuf.Timestamp
-	205, // 109: shared.assessment.v1.AssignmentView.open_at:type_name -> google.protobuf.Timestamp
-	205, // 110: shared.assessment.v1.AssignmentView.close_at:type_name -> google.protobuf.Timestamp
-	106, // 111: shared.assessment.v1.AssignmentPage.data:type_name -> shared.assessment.v1.AssignmentView
-	110, // 112: shared.assessment.v1.BlankAnswers.entries:type_name -> shared.assessment.v1.BlankValue
-	21,  // 113: shared.assessment.v1.AnswerChange.choice:type_name -> shared.assessment.v1.ChoiceKeys
-	111, // 114: shared.assessment.v1.AnswerChange.blanks:type_name -> shared.assessment.v1.BlankAnswers
-	112, // 115: shared.assessment.v1.SaveMyAnswersRequest.changes:type_name -> shared.assessment.v1.AnswerChange
-	112, // 116: shared.assessment.v1.SubmitMyAttemptRequest.last_changes:type_name -> shared.assessment.v1.AnswerChange
-	205, // 117: shared.assessment.v1.SaveAck.saved_at:type_name -> google.protobuf.Timestamp
-	116, // 118: shared.assessment.v1.Material.media:type_name -> shared.assessment.v1.CandidateMedia
-	10,  // 119: shared.assessment.v1.PresentedItem.choices:type_name -> shared.assessment.v1.Choice
-	13,  // 120: shared.assessment.v1.PresentedItem.response_spec:type_name -> shared.assessment.v1.ResponseSpec
-	116, // 121: shared.assessment.v1.PresentedItem.media:type_name -> shared.assessment.v1.CandidateMedia
-	117, // 122: shared.assessment.v1.PresentedItem.materials:type_name -> shared.assessment.v1.Material
-	112, // 123: shared.assessment.v1.PresentedItem.answer:type_name -> shared.assessment.v1.AnswerChange
-	205, // 124: shared.assessment.v1.AttemptView.started_at:type_name -> google.protobuf.Timestamp
-	205, // 125: shared.assessment.v1.AttemptView.deadline:type_name -> google.protobuf.Timestamp
-	205, // 126: shared.assessment.v1.AttemptView.server_time:type_name -> google.protobuf.Timestamp
-	118, // 127: shared.assessment.v1.AttemptView.items:type_name -> shared.assessment.v1.PresentedItem
-	205, // 128: shared.assessment.v1.AttemptSummary.started_at:type_name -> google.protobuf.Timestamp
-	205, // 129: shared.assessment.v1.AttemptSummary.deadline:type_name -> google.protobuf.Timestamp
-	205, // 130: shared.assessment.v1.AttemptSummary.submitted_at:type_name -> google.protobuf.Timestamp
-	121, // 131: shared.assessment.v1.AttemptPage.data:type_name -> shared.assessment.v1.AttemptSummary
-	205, // 132: shared.assessment.v1.SubmissionReceipt.submitted_at:type_name -> google.protobuf.Timestamp
-	118, // 133: shared.assessment.v1.FeedbackItem.prompt:type_name -> shared.assessment.v1.PresentedItem
-	112, // 134: shared.assessment.v1.FeedbackItem.answer:type_name -> shared.assessment.v1.AnswerChange
-	205, // 135: shared.assessment.v1.ReleasedView.released_at:type_name -> google.protobuf.Timestamp
-	124, // 136: shared.assessment.v1.ReleasedView.items:type_name -> shared.assessment.v1.FeedbackItem
-	205, // 137: shared.assessment.v1.ReleasedView.appeal_until:type_name -> google.protobuf.Timestamp
-	205, // 138: shared.assessment.v1.MediaTicket.expires_at:type_name -> google.protobuf.Timestamp
-	205, // 139: shared.assessment.v1.AppealView.submitted_at:type_name -> google.protobuf.Timestamp
-	205, // 140: shared.assessment.v1.MistakeView.next_due_at:type_name -> google.protobuf.Timestamp
-	134, // 141: shared.assessment.v1.MistakeView.evidence:type_name -> shared.assessment.v1.MistakeEvidence
-	205, // 142: shared.assessment.v1.MistakeEvidence.original_at:type_name -> google.protobuf.Timestamp
-	124, // 143: shared.assessment.v1.MistakeEvidence.item:type_name -> shared.assessment.v1.FeedbackItem
-	133, // 144: shared.assessment.v1.MistakePage.data:type_name -> shared.assessment.v1.MistakeView
-	0,   // 145: shared.assessment.v1.SubmissionAdminView.candidate:type_name -> shared.assessment.v1.CandidateRef
-	205, // 146: shared.assessment.v1.SubmissionAdminView.submitted_at:type_name -> google.protobuf.Timestamp
-	118, // 147: shared.assessment.v1.SubmissionAdminView.items:type_name -> shared.assessment.v1.PresentedItem
-	0,   // 148: shared.assessment.v1.ResultAdminView.candidate:type_name -> shared.assessment.v1.CandidateRef
-	141, // 149: shared.assessment.v1.ResultAdminPage.data:type_name -> shared.assessment.v1.ResultAdminView
-	205, // 150: shared.assessment.v1.ExportReceipt.expires_at:type_name -> google.protobuf.Timestamp
-	205, // 151: shared.assessment.v1.TaskSummary.due_at:type_name -> google.protobuf.Timestamp
-	151, // 152: shared.assessment.v1.TaskPage.data:type_name -> shared.assessment.v1.TaskSummary
-	154, // 153: shared.assessment.v1.GradeSuggestion.criteria:type_name -> shared.assessment.v1.SuggestedDimension
-	118, // 154: shared.assessment.v1.BlindReviewView.item:type_name -> shared.assessment.v1.PresentedItem
-	35,  // 155: shared.assessment.v1.BlindReviewView.rubric:type_name -> shared.assessment.v1.RubricBody
-	155, // 156: shared.assessment.v1.BlindReviewView.suggestion:type_name -> shared.assessment.v1.GradeSuggestion
-	157, // 157: shared.assessment.v1.BlindReviewView.prior:type_name -> shared.assessment.v1.PriorDecision
-	153, // 158: shared.assessment.v1.PriorDecision.criteria:type_name -> shared.assessment.v1.Dimension
-	153, // 159: shared.assessment.v1.DecisionInput.criteria:type_name -> shared.assessment.v1.Dimension
-	161, // 160: shared.assessment.v1.ReleaseRequest.targets:type_name -> shared.assessment.v1.ReleaseTarget
-	163, // 161: shared.assessment.v1.ReleaseBatchReply.data:type_name -> shared.assessment.v1.ReleaseLine
-	130, // 162: shared.assessment.v1.AppealAdminView.appeal:type_name -> shared.assessment.v1.AppealView
-	166, // 163: shared.assessment.v1.AppealAdminPage.data:type_name -> shared.assessment.v1.AppealAdminView
-	25,  // 164: shared.assessment.v1.RegradeCorrection.spec:type_name -> shared.assessment.v1.SecretSpec
-	17,  // 165: shared.assessment.v1.RegradeSelection.selection:type_name -> shared.assessment.v1.GraderSelection
-	169, // 166: shared.assessment.v1.PreviewRegradeRequest.correction:type_name -> shared.assessment.v1.RegradeCorrection
-	170, // 167: shared.assessment.v1.PreviewRegradeRequest.regrade_target:type_name -> shared.assessment.v1.RegradeSelection
-	16,  // 168: shared.assessment.v1.GraderOptionPage.data:type_name -> shared.assessment.v1.BindingChoice
-	170, // 169: shared.assessment.v1.PlanPreviewRequest.regrade_target:type_name -> shared.assessment.v1.RegradeSelection
-	15,  // 170: shared.assessment.v1.BindingView.binding:type_name -> shared.assessment.v1.AgentBindingRef
-	180, // 171: shared.assessment.v1.PlanView.bindings:type_name -> shared.assessment.v1.BindingView
-	181, // 172: shared.assessment.v1.PlanPreview.plan:type_name -> shared.assessment.v1.PlanView
-	51,  // 173: shared.assessment.v1.PlanPreview.issues:type_name -> shared.assessment.v1.ValidationIssue
-	15,  // 174: shared.assessment.v1.RunSummary.binding:type_name -> shared.assessment.v1.AgentBindingRef
-	184, // 175: shared.assessment.v1.RunSummaryPage.data:type_name -> shared.assessment.v1.RunSummary
-	76,  // 176: shared.assessment.v1.BindRequest.source:type_name -> shared.assessment.v1.SourceKey
-	76,  // 177: shared.assessment.v1.SyncEligibilityRequest.source:type_name -> shared.assessment.v1.SourceKey
-	94,  // 178: shared.assessment.v1.SyncEligibilityRequest.begin:type_name -> shared.assessment.v1.BeginRosterBatchRequest
-	95,  // 179: shared.assessment.v1.SyncEligibilityRequest.append:type_name -> shared.assessment.v1.AppendRosterBatchRequest
-	96,  // 180: shared.assessment.v1.SyncEligibilityRequest.seal:type_name -> shared.assessment.v1.SealRosterBatchRequest
-	76,  // 181: shared.assessment.v1.EffectiveRequest.source:type_name -> shared.assessment.v1.SourceKey
-	76,  // 182: shared.assessment.v1.ChangesRequest.source:type_name -> shared.assessment.v1.SourceKey
-	195, // 183: shared.assessment.v1.ResultChangePage.data:type_name -> shared.assessment.v1.NotifyResultChangedRequest
-	76,  // 184: shared.assessment.v1.CheckEligibilityRequest.source:type_name -> shared.assessment.v1.SourceKey
-	205, // 185: shared.assessment.v1.CheckEligibilityResponse.valid_until:type_name -> google.protobuf.Timestamp
-	76,  // 186: shared.assessment.v1.NotifyResultChangedRequest.source:type_name -> shared.assessment.v1.SourceKey
-	76,  // 187: shared.assessment.v1.BindAssignmentRequest.source:type_name -> shared.assessment.v1.SourceKey
-	76,  // 188: shared.assessment.v1.GetEffectiveResultRequest.source:type_name -> shared.assessment.v1.SourceKey
-	195, // 189: shared.assessment.v1.ListResultChangesResponse.data:type_name -> shared.assessment.v1.NotifyResultChangedRequest
-	76,  // 190: shared.assessment.v1.ListResultChangesRequest.source:type_name -> shared.assessment.v1.SourceKey
-	191, // [191:191] is the sub-list for method output_type
-	191, // [191:191] is the sub-list for method input_type
-	191, // [191:191] is the sub-list for extension type_name
-	191, // [191:191] is the sub-list for extension extendee
-	0,   // [0:191] is the sub-list for field type_name
+	208, // 0: shared.assessment.v1.SetBankGrantRequest.valid_from:type_name -> google.protobuf.Timestamp
+	208, // 1: shared.assessment.v1.SetBankGrantRequest.valid_until:type_name -> google.protobuf.Timestamp
+	7,   // 2: shared.assessment.v1.BankPage.data:type_name -> shared.assessment.v1.BankView
+	10,  // 3: shared.assessment.v1.ResponseSpec.interactions:type_name -> shared.assessment.v1.Interaction
+	11,  // 4: shared.assessment.v1.ResponseSpec.response_declarations:type_name -> shared.assessment.v1.ResponseDeclaration
+	14,  // 5: shared.assessment.v1.GraderSelection.binding:type_name -> shared.assessment.v1.AgentBindingRef
+	208, // 6: shared.assessment.v1.ProcessingRights.valid_until:type_name -> google.protobuf.Timestamp
+	208, // 7: shared.assessment.v1.RightsSpec.valid_until:type_name -> google.protobuf.Timestamp
+	17,  // 8: shared.assessment.v1.RightsSpec.ai_processing:type_name -> shared.assessment.v1.ProcessingRights
+	208, // 9: shared.assessment.v1.RightsSpec.confidential_until:type_name -> google.protobuf.Timestamp
+	9,   // 10: shared.assessment.v1.NodeInput.choices:type_name -> shared.assessment.v1.Choice
+	12,  // 11: shared.assessment.v1.NodeInput.response_spec:type_name -> shared.assessment.v1.ResponseSpec
+	13,  // 12: shared.assessment.v1.NodeInput.media_refs:type_name -> shared.assessment.v1.MediaRef
+	16,  // 13: shared.assessment.v1.NodeInput.grader_preference:type_name -> shared.assessment.v1.GraderSelection
+	21,  // 14: shared.assessment.v1.ScaleMapping.options:type_name -> shared.assessment.v1.ScaleOption
+	23,  // 15: shared.assessment.v1.BlankRules.entries:type_name -> shared.assessment.v1.BlankRule
+	20,  // 16: shared.assessment.v1.SecretSpec.choice_keys:type_name -> shared.assessment.v1.ChoiceKeys
+	24,  // 17: shared.assessment.v1.SecretSpec.blank_rules:type_name -> shared.assessment.v1.BlankRules
+	25,  // 18: shared.assessment.v1.SecretSpec.manual_criteria:type_name -> shared.assessment.v1.ManualCriteria
+	22,  // 19: shared.assessment.v1.SecretSpec.scale_mapping:type_name -> shared.assessment.v1.ScaleMapping
+	26,  // 20: shared.assessment.v1.SecretChange.spec:type_name -> shared.assessment.v1.SecretSpec
+	26,  // 21: shared.assessment.v1.SecretView.spec:type_name -> shared.assessment.v1.SecretSpec
+	209, // 22: shared.assessment.v1.MetadataPatch.spaces:type_name -> apicommon.v1.ResourceMetadataSpace
+	18,  // 23: shared.assessment.v1.QuestionBody.rights_spec:type_name -> shared.assessment.v1.RightsSpec
+	19,  // 24: shared.assessment.v1.QuestionBody.nodes:type_name -> shared.assessment.v1.NodeInput
+	30,  // 25: shared.assessment.v1.QuestionBody.metadata_patch:type_name -> shared.assessment.v1.MetadataPatch
+	53,  // 26: shared.assessment.v1.SaveQuestionDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	31,  // 27: shared.assessment.v1.SaveQuestionDraftRequest.body:type_name -> shared.assessment.v1.QuestionBody
+	27,  // 28: shared.assessment.v1.SaveQuestionDraftRequest.secret_changes:type_name -> shared.assessment.v1.SecretChange
+	53,  // 29: shared.assessment.v1.SaveRubricDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	210, // 30: shared.assessment.v1.SaveRubricDraftRequest.body:type_name -> shared.assessment.v1.RubricBody
+	16,  // 31: shared.assessment.v1.GraderOverride.grader:type_name -> shared.assessment.v1.GraderSelection
+	35,  // 32: shared.assessment.v1.Slot.leaf_units:type_name -> shared.assessment.v1.LeafUnits
+	36,  // 33: shared.assessment.v1.Slot.grader_overrides:type_name -> shared.assessment.v1.GraderOverride
+	37,  // 34: shared.assessment.v1.Section.items:type_name -> shared.assessment.v1.Slot
+	211, // 35: shared.assessment.v1.DrawConstraint.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	211, // 36: shared.assessment.v1.Coverage.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	40,  // 37: shared.assessment.v1.Blueprint.rules:type_name -> shared.assessment.v1.DrawConstraint
+	41,  // 38: shared.assessment.v1.Blueprint.coverage:type_name -> shared.assessment.v1.Coverage
+	42,  // 39: shared.assessment.v1.AssemblySpec.blueprint:type_name -> shared.assessment.v1.Blueprint
+	39,  // 40: shared.assessment.v1.PaperBody.scoring_spec:type_name -> shared.assessment.v1.ScoringSpec
+	43,  // 41: shared.assessment.v1.PaperBody.assembly_spec:type_name -> shared.assessment.v1.AssemblySpec
+	38,  // 42: shared.assessment.v1.PaperBody.sections:type_name -> shared.assessment.v1.Section
+	16,  // 43: shared.assessment.v1.PaperBody.default_grader:type_name -> shared.assessment.v1.GraderSelection
+	30,  // 44: shared.assessment.v1.PaperBody.metadata_patch:type_name -> shared.assessment.v1.MetadataPatch
+	212, // 45: shared.assessment.v1.PaperBody.score_spec:type_name -> shared.assessment.v1.ScoreSpec
+	53,  // 46: shared.assessment.v1.SavePaperDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	44,  // 47: shared.assessment.v1.SavePaperDraftRequest.body:type_name -> shared.assessment.v1.PaperBody
+	53,  // 48: shared.assessment.v1.BuildPaperDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	42,  // 49: shared.assessment.v1.BuildPaperDraftRequest.blueprint:type_name -> shared.assessment.v1.Blueprint
+	39,  // 50: shared.assessment.v1.BuildPaperDraftRequest.scoring_spec:type_name -> shared.assessment.v1.ScoringSpec
+	61,  // 51: shared.assessment.v1.BuildReply.draft:type_name -> shared.assessment.v1.PaperDraftView
+	49,  // 52: shared.assessment.v1.BuildReply.issues:type_name -> shared.assessment.v1.ValidationIssue
+	0,   // 53: shared.assessment.v1.ValidatePaperRequest.audience:type_name -> shared.assessment.v1.Audience
+	49,  // 54: shared.assessment.v1.ValidationReply.issues:type_name -> shared.assessment.v1.ValidationIssue
+	54,  // 55: shared.assessment.v1.DraftSummary.info:type_name -> shared.assessment.v1.DraftInfo
+	208, // 56: shared.assessment.v1.DraftSummary.updated_at:type_name -> google.protobuf.Timestamp
+	55,  // 57: shared.assessment.v1.DraftPage.data:type_name -> shared.assessment.v1.DraftSummary
+	53,  // 58: shared.assessment.v1.DiscardRequest.base:type_name -> shared.assessment.v1.DraftBase
+	53,  // 59: shared.assessment.v1.CleanOrphanDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	54,  // 60: shared.assessment.v1.QuestionDraftView.info:type_name -> shared.assessment.v1.DraftInfo
+	31,  // 61: shared.assessment.v1.QuestionDraftView.body:type_name -> shared.assessment.v1.QuestionBody
+	54,  // 62: shared.assessment.v1.RubricDraftView.info:type_name -> shared.assessment.v1.DraftInfo
+	210, // 63: shared.assessment.v1.RubricDraftView.body:type_name -> shared.assessment.v1.RubricBody
+	54,  // 64: shared.assessment.v1.PaperDraftView.info:type_name -> shared.assessment.v1.DraftInfo
+	44,  // 65: shared.assessment.v1.PaperDraftView.body:type_name -> shared.assessment.v1.PaperBody
+	208, // 66: shared.assessment.v1.VersionSummary.published_time:type_name -> google.protobuf.Timestamp
+	64,  // 67: shared.assessment.v1.VersionPage.data:type_name -> shared.assessment.v1.VersionSummary
+	64,  // 68: shared.assessment.v1.QuestionVersionView.info:type_name -> shared.assessment.v1.VersionSummary
+	31,  // 69: shared.assessment.v1.QuestionVersionView.body:type_name -> shared.assessment.v1.QuestionBody
+	64,  // 70: shared.assessment.v1.PaperVersionView.info:type_name -> shared.assessment.v1.VersionSummary
+	44,  // 71: shared.assessment.v1.PaperVersionView.body:type_name -> shared.assessment.v1.PaperBody
+	64,  // 72: shared.assessment.v1.RubricVersionView.info:type_name -> shared.assessment.v1.VersionSummary
+	210, // 73: shared.assessment.v1.RubricVersionView.body:type_name -> shared.assessment.v1.RubricBody
+	69,  // 74: shared.assessment.v1.RestrictionRequest.guard:type_name -> shared.assessment.v1.ResourceGuard
+	0,   // 75: shared.assessment.v1.RestrictionRequest.audience:type_name -> shared.assessment.v1.Audience
+	211, // 76: shared.assessment.v1.CatalogFilter.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	64,  // 77: shared.assessment.v1.CatalogItem.info:type_name -> shared.assessment.v1.VersionSummary
+	213, // 78: shared.assessment.v1.CatalogItem.metadata:type_name -> apicommon.v1.ResourceMetadata
+	0,   // 79: shared.assessment.v1.CatalogItem.audience:type_name -> shared.assessment.v1.Audience
+	72,  // 80: shared.assessment.v1.CatalogPage.data:type_name -> shared.assessment.v1.CatalogItem
+	214, // 81: shared.assessment.v1.SourceKey.biz_call:type_name -> apicommon.v1.BizCall
+	74,  // 82: shared.assessment.v1.SourcePolicy.key:type_name -> shared.assessment.v1.SourceKey
+	0,   // 83: shared.assessment.v1.PublicationInput.desired_audience:type_name -> shared.assessment.v1.Audience
+	75,  // 84: shared.assessment.v1.PublicationInput.source:type_name -> shared.assessment.v1.SourcePolicy
+	212, // 85: shared.assessment.v1.PublicationInput.desired_score_spec:type_name -> shared.assessment.v1.ScoreSpec
+	0,   // 86: shared.assessment.v1.AssignmentInput.audience:type_name -> shared.assessment.v1.Audience
+	208, // 87: shared.assessment.v1.AssignmentInput.open_at:type_name -> google.protobuf.Timestamp
+	208, // 88: shared.assessment.v1.AssignmentInput.close_at:type_name -> google.protobuf.Timestamp
+	208, // 89: shared.assessment.v1.AssignmentInput.review_until:type_name -> google.protobuf.Timestamp
+	208, // 90: shared.assessment.v1.AssignmentInput.feedback_not_before:type_name -> google.protobuf.Timestamp
+	79,  // 91: shared.assessment.v1.AssignmentInput.mistake_policy:type_name -> shared.assessment.v1.MistakePolicy
+	80,  // 92: shared.assessment.v1.AssignmentInput.ai_budget:type_name -> shared.assessment.v1.AiBudget
+	215, // 93: shared.assessment.v1.AssignmentInput.evaluation:type_name -> shared.assessment.v1.EvaluationConfig
+	216, // 94: shared.assessment.v1.AssignmentInput.composition:type_name -> shared.assessment.v1.CompositionConfig
+	81,  // 95: shared.assessment.v1.SaveAssignmentRequest.input:type_name -> shared.assessment.v1.AssignmentInput
+	81,  // 96: shared.assessment.v1.AssignmentAdminView.input:type_name -> shared.assessment.v1.AssignmentInput
+	85,  // 97: shared.assessment.v1.AssignmentAdminPage.data:type_name -> shared.assessment.v1.AssignmentAdminView
+	82,  // 98: shared.assessment.v1.ChangeAssignmentRequest.guard:type_name -> shared.assessment.v1.AssignmentGuard
+	0,   // 99: shared.assessment.v1.ChangeAssignmentRequest.audience:type_name -> shared.assessment.v1.Audience
+	208, // 100: shared.assessment.v1.ChangeAssignmentRequest.close_at:type_name -> google.protobuf.Timestamp
+	82,  // 101: shared.assessment.v1.AdjustCandidateRequest.guard:type_name -> shared.assessment.v1.AssignmentGuard
+	217, // 102: shared.assessment.v1.AdjustCandidateRequest.candidate:type_name -> shared.assessment.v1.CandidateRef
+	217, // 103: shared.assessment.v1.RosterInput.candidate:type_name -> shared.assessment.v1.CandidateRef
+	208, // 104: shared.assessment.v1.RosterInput.valid_from:type_name -> google.protobuf.Timestamp
+	208, // 105: shared.assessment.v1.RosterInput.valid_until:type_name -> google.protobuf.Timestamp
+	91,  // 106: shared.assessment.v1.AppendRosterBatchRequest.entries:type_name -> shared.assessment.v1.RosterInput
+	97,  // 107: shared.assessment.v1.RosterPage.snapshot:type_name -> shared.assessment.v1.RosterSnapshot
+	91,  // 108: shared.assessment.v1.RosterPage.data:type_name -> shared.assessment.v1.RosterInput
+	217, // 109: shared.assessment.v1.Participant.candidate:type_name -> shared.assessment.v1.CandidateRef
+	101, // 110: shared.assessment.v1.ParticipantPage.data:type_name -> shared.assessment.v1.Participant
+	208, // 111: shared.assessment.v1.AssignmentFilter.from:type_name -> google.protobuf.Timestamp
+	208, // 112: shared.assessment.v1.AssignmentFilter.until:type_name -> google.protobuf.Timestamp
+	208, // 113: shared.assessment.v1.AssignmentView.open_at:type_name -> google.protobuf.Timestamp
+	208, // 114: shared.assessment.v1.AssignmentView.close_at:type_name -> google.protobuf.Timestamp
+	104, // 115: shared.assessment.v1.AssignmentPage.data:type_name -> shared.assessment.v1.AssignmentView
+	108, // 116: shared.assessment.v1.BlankAnswers.entries:type_name -> shared.assessment.v1.BlankValue
+	20,  // 117: shared.assessment.v1.AnswerChange.choice:type_name -> shared.assessment.v1.ChoiceKeys
+	109, // 118: shared.assessment.v1.AnswerChange.blanks:type_name -> shared.assessment.v1.BlankAnswers
+	110, // 119: shared.assessment.v1.SaveMyAnswersRequest.changes:type_name -> shared.assessment.v1.AnswerChange
+	110, // 120: shared.assessment.v1.SubmitMyAttemptRequest.last_changes:type_name -> shared.assessment.v1.AnswerChange
+	208, // 121: shared.assessment.v1.SaveAck.saved_at:type_name -> google.protobuf.Timestamp
+	114, // 122: shared.assessment.v1.Material.media:type_name -> shared.assessment.v1.CandidateMedia
+	9,   // 123: shared.assessment.v1.PresentedItem.choices:type_name -> shared.assessment.v1.Choice
+	12,  // 124: shared.assessment.v1.PresentedItem.response_spec:type_name -> shared.assessment.v1.ResponseSpec
+	114, // 125: shared.assessment.v1.PresentedItem.media:type_name -> shared.assessment.v1.CandidateMedia
+	115, // 126: shared.assessment.v1.PresentedItem.materials:type_name -> shared.assessment.v1.Material
+	110, // 127: shared.assessment.v1.PresentedItem.answer:type_name -> shared.assessment.v1.AnswerChange
+	208, // 128: shared.assessment.v1.AttemptView.started_at:type_name -> google.protobuf.Timestamp
+	208, // 129: shared.assessment.v1.AttemptView.deadline:type_name -> google.protobuf.Timestamp
+	208, // 130: shared.assessment.v1.AttemptView.server_time:type_name -> google.protobuf.Timestamp
+	116, // 131: shared.assessment.v1.AttemptView.items:type_name -> shared.assessment.v1.PresentedItem
+	208, // 132: shared.assessment.v1.AttemptSummary.started_at:type_name -> google.protobuf.Timestamp
+	208, // 133: shared.assessment.v1.AttemptSummary.deadline:type_name -> google.protobuf.Timestamp
+	208, // 134: shared.assessment.v1.AttemptSummary.submitted_at:type_name -> google.protobuf.Timestamp
+	119, // 135: shared.assessment.v1.AttemptPage.data:type_name -> shared.assessment.v1.AttemptSummary
+	208, // 136: shared.assessment.v1.SubmissionReceipt.submitted_at:type_name -> google.protobuf.Timestamp
+	116, // 137: shared.assessment.v1.FeedbackItem.prompt:type_name -> shared.assessment.v1.PresentedItem
+	110, // 138: shared.assessment.v1.FeedbackItem.answer:type_name -> shared.assessment.v1.AnswerChange
+	208, // 139: shared.assessment.v1.ReleasedView.released_at:type_name -> google.protobuf.Timestamp
+	122, // 140: shared.assessment.v1.ReleasedView.items:type_name -> shared.assessment.v1.FeedbackItem
+	208, // 141: shared.assessment.v1.ReleasedView.appeal_until:type_name -> google.protobuf.Timestamp
+	218, // 142: shared.assessment.v1.ReleasedView.values:type_name -> shared.assessment.v1.ScoreValue
+	208, // 143: shared.assessment.v1.MediaTicket.expires_at:type_name -> google.protobuf.Timestamp
+	208, // 144: shared.assessment.v1.AppealView.submitted_at:type_name -> google.protobuf.Timestamp
+	208, // 145: shared.assessment.v1.MistakeView.next_due_at:type_name -> google.protobuf.Timestamp
+	132, // 146: shared.assessment.v1.MistakeView.evidence:type_name -> shared.assessment.v1.MistakeEvidence
+	208, // 147: shared.assessment.v1.MistakeEvidence.original_at:type_name -> google.protobuf.Timestamp
+	122, // 148: shared.assessment.v1.MistakeEvidence.item:type_name -> shared.assessment.v1.FeedbackItem
+	131, // 149: shared.assessment.v1.MistakePage.data:type_name -> shared.assessment.v1.MistakeView
+	217, // 150: shared.assessment.v1.SubmissionAdminView.candidate:type_name -> shared.assessment.v1.CandidateRef
+	208, // 151: shared.assessment.v1.SubmissionAdminView.submitted_at:type_name -> google.protobuf.Timestamp
+	116, // 152: shared.assessment.v1.SubmissionAdminView.items:type_name -> shared.assessment.v1.PresentedItem
+	217, // 153: shared.assessment.v1.ResultAdminView.candidate:type_name -> shared.assessment.v1.CandidateRef
+	218, // 154: shared.assessment.v1.ResultAdminView.values:type_name -> shared.assessment.v1.ScoreValue
+	139, // 155: shared.assessment.v1.ResultAdminPage.data:type_name -> shared.assessment.v1.ResultAdminView
+	208, // 156: shared.assessment.v1.ExportReceipt.expires_at:type_name -> google.protobuf.Timestamp
+	208, // 157: shared.assessment.v1.TaskSummary.due_at:type_name -> google.protobuf.Timestamp
+	149, // 158: shared.assessment.v1.TaskPage.data:type_name -> shared.assessment.v1.TaskSummary
+	151, // 159: shared.assessment.v1.GradeSuggestion.criteria:type_name -> shared.assessment.v1.SuggestedDimension
+	116, // 160: shared.assessment.v1.BlindReviewView.item:type_name -> shared.assessment.v1.PresentedItem
+	210, // 161: shared.assessment.v1.BlindReviewView.rubric:type_name -> shared.assessment.v1.RubricBody
+	152, // 162: shared.assessment.v1.BlindReviewView.suggestion:type_name -> shared.assessment.v1.GradeSuggestion
+	154, // 163: shared.assessment.v1.BlindReviewView.prior:type_name -> shared.assessment.v1.PriorDecision
+	219, // 164: shared.assessment.v1.PriorDecision.criteria:type_name -> shared.assessment.v1.Dimension
+	219, // 165: shared.assessment.v1.DecisionInput.criteria:type_name -> shared.assessment.v1.Dimension
+	158, // 166: shared.assessment.v1.ReleaseRequest.targets:type_name -> shared.assessment.v1.ReleaseTarget
+	160, // 167: shared.assessment.v1.ReleaseBatchReply.data:type_name -> shared.assessment.v1.ReleaseLine
+	128, // 168: shared.assessment.v1.AppealAdminView.appeal:type_name -> shared.assessment.v1.AppealView
+	163, // 169: shared.assessment.v1.AppealAdminPage.data:type_name -> shared.assessment.v1.AppealAdminView
+	26,  // 170: shared.assessment.v1.RegradeCorrection.spec:type_name -> shared.assessment.v1.SecretSpec
+	16,  // 171: shared.assessment.v1.RegradeSelection.selection:type_name -> shared.assessment.v1.GraderSelection
+	166, // 172: shared.assessment.v1.PreviewRegradeRequest.correction:type_name -> shared.assessment.v1.RegradeCorrection
+	167, // 173: shared.assessment.v1.PreviewRegradeRequest.regrade_target:type_name -> shared.assessment.v1.RegradeSelection
+	15,  // 174: shared.assessment.v1.GraderOptionPage.data:type_name -> shared.assessment.v1.BindingChoice
+	167, // 175: shared.assessment.v1.PlanPreviewRequest.regrade_target:type_name -> shared.assessment.v1.RegradeSelection
+	212, // 176: shared.assessment.v1.PlanPreviewRequest.desired_score_spec:type_name -> shared.assessment.v1.ScoreSpec
+	14,  // 177: shared.assessment.v1.BindingView.binding:type_name -> shared.assessment.v1.AgentBindingRef
+	177, // 178: shared.assessment.v1.PlanView.bindings:type_name -> shared.assessment.v1.BindingView
+	178, // 179: shared.assessment.v1.PlanPreview.plan:type_name -> shared.assessment.v1.PlanView
+	49,  // 180: shared.assessment.v1.PlanPreview.issues:type_name -> shared.assessment.v1.ValidationIssue
+	14,  // 181: shared.assessment.v1.RunSummary.binding:type_name -> shared.assessment.v1.AgentBindingRef
+	181, // 182: shared.assessment.v1.RunSummaryPage.data:type_name -> shared.assessment.v1.RunSummary
+	74,  // 183: shared.assessment.v1.BindRequest.source:type_name -> shared.assessment.v1.SourceKey
+	74,  // 184: shared.assessment.v1.SyncEligibilityRequest.source:type_name -> shared.assessment.v1.SourceKey
+	92,  // 185: shared.assessment.v1.SyncEligibilityRequest.begin:type_name -> shared.assessment.v1.BeginRosterBatchRequest
+	93,  // 186: shared.assessment.v1.SyncEligibilityRequest.append:type_name -> shared.assessment.v1.AppendRosterBatchRequest
+	94,  // 187: shared.assessment.v1.SyncEligibilityRequest.seal:type_name -> shared.assessment.v1.SealRosterBatchRequest
+	74,  // 188: shared.assessment.v1.EffectiveRequest.source:type_name -> shared.assessment.v1.SourceKey
+	74,  // 189: shared.assessment.v1.ChangesRequest.source:type_name -> shared.assessment.v1.SourceKey
+	192, // 190: shared.assessment.v1.ResultChangePage.data:type_name -> shared.assessment.v1.NotifyResultChangedRequest
+	74,  // 191: shared.assessment.v1.CheckEligibilityRequest.source:type_name -> shared.assessment.v1.SourceKey
+	208, // 192: shared.assessment.v1.CheckEligibilityResponse.valid_until:type_name -> google.protobuf.Timestamp
+	74,  // 193: shared.assessment.v1.NotifyResultChangedRequest.source:type_name -> shared.assessment.v1.SourceKey
+	196, // 194: shared.assessment.v1.ReportTemplateBody.sections:type_name -> shared.assessment.v1.ReportSection
+	31,  // 195: shared.assessment.v1.DefinitionContent.question:type_name -> shared.assessment.v1.QuestionBody
+	44,  // 196: shared.assessment.v1.DefinitionContent.paper:type_name -> shared.assessment.v1.PaperBody
+	210, // 197: shared.assessment.v1.DefinitionContent.rubric:type_name -> shared.assessment.v1.RubricBody
+	195, // 198: shared.assessment.v1.DefinitionContent.report_template:type_name -> shared.assessment.v1.ReportTemplateBody
+	53,  // 199: shared.assessment.v1.SaveReportTemplateDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	195, // 200: shared.assessment.v1.SaveReportTemplateDraftRequest.body:type_name -> shared.assessment.v1.ReportTemplateBody
+	54,  // 201: shared.assessment.v1.ReportTemplateDraftView.info:type_name -> shared.assessment.v1.DraftInfo
+	195, // 202: shared.assessment.v1.ReportTemplateDraftView.body:type_name -> shared.assessment.v1.ReportTemplateBody
+	64,  // 203: shared.assessment.v1.ReportTemplateVersionView.info:type_name -> shared.assessment.v1.VersionSummary
+	195, // 204: shared.assessment.v1.ReportTemplateVersionView.body:type_name -> shared.assessment.v1.ReportTemplateBody
+	74,  // 205: shared.assessment.v1.BindAssignmentRequest.source:type_name -> shared.assessment.v1.SourceKey
+	74,  // 206: shared.assessment.v1.GetEffectiveResultRequest.source:type_name -> shared.assessment.v1.SourceKey
+	192, // 207: shared.assessment.v1.ListResultChangesResponse.data:type_name -> shared.assessment.v1.NotifyResultChangedRequest
+	74,  // 208: shared.assessment.v1.ListResultChangesRequest.source:type_name -> shared.assessment.v1.SourceKey
+	209, // [209:209] is the sub-list for method output_type
+	209, // [209:209] is the sub-list for method input_type
+	209, // [209:209] is the sub-list for extension type_name
+	209, // [209:209] is the sub-list for extension extendee
+	0,   // [0:209] is the sub-list for field type_name
 }
 
 func init() { file_shared_assessment_v1_message_assessment_proto_init() }
@@ -16991,40 +17456,50 @@ func file_shared_assessment_v1_message_assessment_proto_init() {
 	if File_shared_assessment_v1_message_assessment_proto != nil {
 		return
 	}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[22].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[25].OneofWrappers = []any{
+	file_shared_assessment_v1_message_evaluation_proto_init()
+	file_shared_assessment_v1_message_result_proto_init()
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[21].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[23].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[26].OneofWrappers = []any{
 		(*SecretSpec_ChoiceKeys)(nil),
 		(*SecretSpec_BlankRules)(nil),
 		(*SecretSpec_ManualCriteria)(nil),
+		(*SecretSpec_ScaleMapping)(nil),
 	}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[72].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[78].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[90].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[112].OneofWrappers = []any{
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[70].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[76].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[88].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[110].OneofWrappers = []any{
 		(*AnswerChange_Choice)(nil),
 		(*AnswerChange_Blanks)(nil),
 		(*AnswerChange_Text)(nil),
 		(*AnswerChange_Clear)(nil),
 	}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[124].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[125].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[130].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[141].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[184].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[188].OneofWrappers = []any{
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[122].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[123].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[128].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[139].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[181].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[185].OneofWrappers = []any{
 		(*SyncEligibilityRequest_Begin)(nil),
 		(*SyncEligibilityRequest_Append)(nil),
 		(*SyncEligibilityRequest_Seal)(nil),
 	}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[190].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_assessment_proto_msgTypes[201].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[187].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[197].OneofWrappers = []any{
+		(*DefinitionContent_Question)(nil),
+		(*DefinitionContent_Paper)(nil),
+		(*DefinitionContent_Rubric)(nil),
+		(*DefinitionContent_ReportTemplate)(nil),
+	}
+	file_shared_assessment_v1_message_assessment_proto_msgTypes[204].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_assessment_v1_message_assessment_proto_rawDesc), len(file_shared_assessment_v1_message_assessment_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   205,
+			NumMessages:   208,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -24,15 +24,20 @@ const OperationAssessmentTenantServiceApplyRegrade = "/shared.assessment.v1.Asse
 const OperationAssessmentTenantServiceAssignReview = "/shared.assessment.v1.AssessmentTenantService/AssignReview"
 const OperationAssessmentTenantServiceBeginRosterBatch = "/shared.assessment.v1.AssessmentTenantService/BeginRosterBatch"
 const OperationAssessmentTenantServiceBuildPaperDraft = "/shared.assessment.v1.AssessmentTenantService/BuildPaperDraft"
+const OperationAssessmentTenantServiceCalculateEvaluation = "/shared.assessment.v1.AssessmentTenantService/CalculateEvaluation"
 const OperationAssessmentTenantServiceChangeAssignment = "/shared.assessment.v1.AssessmentTenantService/ChangeAssignment"
 const OperationAssessmentTenantServiceChangeBank = "/shared.assessment.v1.AssessmentTenantService/ChangeBank"
 const OperationAssessmentTenantServiceCleanOrphanDraft = "/shared.assessment.v1.AssessmentTenantService/CleanOrphanDraft"
+const OperationAssessmentTenantServiceComposeResult = "/shared.assessment.v1.AssessmentTenantService/ComposeResult"
 const OperationAssessmentTenantServiceCreateBank = "/shared.assessment.v1.AssessmentTenantService/CreateBank"
 const OperationAssessmentTenantServiceDeriveQuestionDraft = "/shared.assessment.v1.AssessmentTenantService/DeriveQuestionDraft"
 const OperationAssessmentTenantServiceDiscardPaperDraft = "/shared.assessment.v1.AssessmentTenantService/DiscardPaperDraft"
 const OperationAssessmentTenantServiceDiscardQuestionDraft = "/shared.assessment.v1.AssessmentTenantService/DiscardQuestionDraft"
+const OperationAssessmentTenantServiceDiscardReportTemplateDraft = "/shared.assessment.v1.AssessmentTenantService/DiscardReportTemplateDraft"
 const OperationAssessmentTenantServiceDiscardRubricDraft = "/shared.assessment.v1.AssessmentTenantService/DiscardRubricDraft"
+const OperationAssessmentTenantServiceDownloadMyReport = "/shared.assessment.v1.AssessmentTenantService/DownloadMyReport"
 const OperationAssessmentTenantServiceDownloadResults = "/shared.assessment.v1.AssessmentTenantService/DownloadResults"
+const OperationAssessmentTenantServiceExportMyReports = "/shared.assessment.v1.AssessmentTenantService/ExportMyReports"
 const OperationAssessmentTenantServiceExportResults = "/shared.assessment.v1.AssessmentTenantService/ExportResults"
 const OperationAssessmentTenantServiceFinalizeGrade = "/shared.assessment.v1.AssessmentTenantService/FinalizeGrade"
 const OperationAssessmentTenantServiceGetAssignmentPublication = "/shared.assessment.v1.AssessmentTenantService/GetAssignmentPublication"
@@ -41,10 +46,13 @@ const OperationAssessmentTenantServiceGetGradingPlan = "/shared.assessment.v1.As
 const OperationAssessmentTenantServiceGetManagedAssignment = "/shared.assessment.v1.AssessmentTenantService/GetManagedAssignment"
 const OperationAssessmentTenantServiceGetMyAppeal = "/shared.assessment.v1.AssessmentTenantService/GetMyAppeal"
 const OperationAssessmentTenantServiceGetMyAttempt = "/shared.assessment.v1.AssessmentTenantService/GetMyAttempt"
+const OperationAssessmentTenantServiceGetMyEvaluationTask = "/shared.assessment.v1.AssessmentTenantService/GetMyEvaluationTask"
 const OperationAssessmentTenantServiceGetMyMistake = "/shared.assessment.v1.AssessmentTenantService/GetMyMistake"
 const OperationAssessmentTenantServiceGetMyPaperDraft = "/shared.assessment.v1.AssessmentTenantService/GetMyPaperDraft"
 const OperationAssessmentTenantServiceGetMyQuestionDraft = "/shared.assessment.v1.AssessmentTenantService/GetMyQuestionDraft"
 const OperationAssessmentTenantServiceGetMyReceipt = "/shared.assessment.v1.AssessmentTenantService/GetMyReceipt"
+const OperationAssessmentTenantServiceGetMyReport = "/shared.assessment.v1.AssessmentTenantService/GetMyReport"
+const OperationAssessmentTenantServiceGetMyReportTemplateDraft = "/shared.assessment.v1.AssessmentTenantService/GetMyReportTemplateDraft"
 const OperationAssessmentTenantServiceGetMyResult = "/shared.assessment.v1.AssessmentTenantService/GetMyResult"
 const OperationAssessmentTenantServiceGetMyRubricDraft = "/shared.assessment.v1.AssessmentTenantService/GetMyRubricDraft"
 const OperationAssessmentTenantServiceGetPaperPublication = "/shared.assessment.v1.AssessmentTenantService/GetPaperPublication"
@@ -53,13 +61,19 @@ const OperationAssessmentTenantServiceGetParticipantSubmission = "/shared.assess
 const OperationAssessmentTenantServiceGetQuestionPublication = "/shared.assessment.v1.AssessmentTenantService/GetQuestionPublication"
 const OperationAssessmentTenantServiceGetQuestionSecret = "/shared.assessment.v1.AssessmentTenantService/GetQuestionSecret"
 const OperationAssessmentTenantServiceGetQuestionVersion = "/shared.assessment.v1.AssessmentTenantService/GetQuestionVersion"
+const OperationAssessmentTenantServiceGetRatingReview = "/shared.assessment.v1.AssessmentTenantService/GetRatingReview"
 const OperationAssessmentTenantServiceGetRegradeProgress = "/shared.assessment.v1.AssessmentTenantService/GetRegradeProgress"
+const OperationAssessmentTenantServiceGetReportTemplatePublication = "/shared.assessment.v1.AssessmentTenantService/GetReportTemplatePublication"
+const OperationAssessmentTenantServiceGetReportTemplateVersion = "/shared.assessment.v1.AssessmentTenantService/GetReportTemplateVersion"
+const OperationAssessmentTenantServiceGetResult = "/shared.assessment.v1.AssessmentTenantService/GetResult"
 const OperationAssessmentTenantServiceGetReviewTask = "/shared.assessment.v1.AssessmentTenantService/GetReviewTask"
 const OperationAssessmentTenantServiceGetRosterBatch = "/shared.assessment.v1.AssessmentTenantService/GetRosterBatch"
 const OperationAssessmentTenantServiceGetRubricPublication = "/shared.assessment.v1.AssessmentTenantService/GetRubricPublication"
 const OperationAssessmentTenantServiceGetRubricVersion = "/shared.assessment.v1.AssessmentTenantService/GetRubricVersion"
 const OperationAssessmentTenantServiceGetVisibleAssignment = "/shared.assessment.v1.AssessmentTenantService/GetVisibleAssignment"
 const OperationAssessmentTenantServiceHealth = "/shared.assessment.v1.AssessmentTenantService/Health"
+const OperationAssessmentTenantServiceIssueMyReport = "/shared.assessment.v1.AssessmentTenantService/IssueMyReport"
+const OperationAssessmentTenantServiceIssueReport = "/shared.assessment.v1.AssessmentTenantService/IssueReport"
 const OperationAssessmentTenantServiceListAiGradeRuns = "/shared.assessment.v1.AssessmentTenantService/ListAiGradeRuns"
 const OperationAssessmentTenantServiceListAppeals = "/shared.assessment.v1.AssessmentTenantService/ListAppeals"
 const OperationAssessmentTenantServiceListBanks = "/shared.assessment.v1.AssessmentTenantService/ListBanks"
@@ -68,16 +82,22 @@ const OperationAssessmentTenantServiceListGradingAgents = "/shared.assessment.v1
 const OperationAssessmentTenantServiceListManagedAssignments = "/shared.assessment.v1.AssessmentTenantService/ListManagedAssignments"
 const OperationAssessmentTenantServiceListManagedPapers = "/shared.assessment.v1.AssessmentTenantService/ListManagedPapers"
 const OperationAssessmentTenantServiceListManagedQuestions = "/shared.assessment.v1.AssessmentTenantService/ListManagedQuestions"
+const OperationAssessmentTenantServiceListManagedReportTemplates = "/shared.assessment.v1.AssessmentTenantService/ListManagedReportTemplates"
 const OperationAssessmentTenantServiceListManagedResults = "/shared.assessment.v1.AssessmentTenantService/ListManagedResults"
 const OperationAssessmentTenantServiceListManagedRubrics = "/shared.assessment.v1.AssessmentTenantService/ListManagedRubrics"
 const OperationAssessmentTenantServiceListMyAttempts = "/shared.assessment.v1.AssessmentTenantService/ListMyAttempts"
+const OperationAssessmentTenantServiceListMyEvaluationTasks = "/shared.assessment.v1.AssessmentTenantService/ListMyEvaluationTasks"
 const OperationAssessmentTenantServiceListMyMistakes = "/shared.assessment.v1.AssessmentTenantService/ListMyMistakes"
 const OperationAssessmentTenantServiceListMyPaperDrafts = "/shared.assessment.v1.AssessmentTenantService/ListMyPaperDrafts"
 const OperationAssessmentTenantServiceListMyQuestionDrafts = "/shared.assessment.v1.AssessmentTenantService/ListMyQuestionDrafts"
+const OperationAssessmentTenantServiceListMyReportTemplateDrafts = "/shared.assessment.v1.AssessmentTenantService/ListMyReportTemplateDrafts"
+const OperationAssessmentTenantServiceListMyReports = "/shared.assessment.v1.AssessmentTenantService/ListMyReports"
 const OperationAssessmentTenantServiceListMyRubricDrafts = "/shared.assessment.v1.AssessmentTenantService/ListMyRubricDrafts"
 const OperationAssessmentTenantServiceListPaperVersions = "/shared.assessment.v1.AssessmentTenantService/ListPaperVersions"
 const OperationAssessmentTenantServiceListParticipants = "/shared.assessment.v1.AssessmentTenantService/ListParticipants"
 const OperationAssessmentTenantServiceListQuestionVersions = "/shared.assessment.v1.AssessmentTenantService/ListQuestionVersions"
+const OperationAssessmentTenantServiceListRatingReviews = "/shared.assessment.v1.AssessmentTenantService/ListRatingReviews"
+const OperationAssessmentTenantServiceListReportTemplateVersions = "/shared.assessment.v1.AssessmentTenantService/ListReportTemplateVersions"
 const OperationAssessmentTenantServiceListReviewTasks = "/shared.assessment.v1.AssessmentTenantService/ListReviewTasks"
 const OperationAssessmentTenantServiceListRubricVersions = "/shared.assessment.v1.AssessmentTenantService/ListRubricVersions"
 const OperationAssessmentTenantServiceListVisibleAssignments = "/shared.assessment.v1.AssessmentTenantService/ListVisibleAssignments"
@@ -89,27 +109,36 @@ const OperationAssessmentTenantServiceRequestMyReview = "/shared.assessment.v1.A
 const OperationAssessmentTenantServiceResolveAppeal = "/shared.assessment.v1.AssessmentTenantService/ResolveAppeal"
 const OperationAssessmentTenantServiceRestrictPaper = "/shared.assessment.v1.AssessmentTenantService/RestrictPaper"
 const OperationAssessmentTenantServiceRestrictQuestion = "/shared.assessment.v1.AssessmentTenantService/RestrictQuestion"
+const OperationAssessmentTenantServiceRestrictReportTemplate = "/shared.assessment.v1.AssessmentTenantService/RestrictReportTemplate"
 const OperationAssessmentTenantServiceRestrictRubric = "/shared.assessment.v1.AssessmentTenantService/RestrictRubric"
+const OperationAssessmentTenantServiceReviewRating = "/shared.assessment.v1.AssessmentTenantService/ReviewRating"
+const OperationAssessmentTenantServiceRevokeResult = "/shared.assessment.v1.AssessmentTenantService/RevokeResult"
 const OperationAssessmentTenantServiceSaveAssignment = "/shared.assessment.v1.AssessmentTenantService/SaveAssignment"
 const OperationAssessmentTenantServiceSaveMyAnswers = "/shared.assessment.v1.AssessmentTenantService/SaveMyAnswers"
+const OperationAssessmentTenantServiceSaveMyRating = "/shared.assessment.v1.AssessmentTenantService/SaveMyRating"
 const OperationAssessmentTenantServiceSavePaperDraft = "/shared.assessment.v1.AssessmentTenantService/SavePaperDraft"
 const OperationAssessmentTenantServiceSaveQuestionDraft = "/shared.assessment.v1.AssessmentTenantService/SaveQuestionDraft"
+const OperationAssessmentTenantServiceSaveReportTemplateDraft = "/shared.assessment.v1.AssessmentTenantService/SaveReportTemplateDraft"
 const OperationAssessmentTenantServiceSaveRubricDraft = "/shared.assessment.v1.AssessmentTenantService/SaveRubricDraft"
 const OperationAssessmentTenantServiceSealRosterBatch = "/shared.assessment.v1.AssessmentTenantService/SealRosterBatch"
 const OperationAssessmentTenantServiceSetBankGrant = "/shared.assessment.v1.AssessmentTenantService/SetBankGrant"
 const OperationAssessmentTenantServiceSetMyMistakeHidden = "/shared.assessment.v1.AssessmentTenantService/SetMyMistakeHidden"
+const OperationAssessmentTenantServiceSetReportDisclosure = "/shared.assessment.v1.AssessmentTenantService/SetReportDisclosure"
 const OperationAssessmentTenantServiceSignMyMedia = "/shared.assessment.v1.AssessmentTenantService/SignMyMedia"
 const OperationAssessmentTenantServiceStartMyAttempt = "/shared.assessment.v1.AssessmentTenantService/StartMyAttempt"
 const OperationAssessmentTenantServiceStartMyPractice = "/shared.assessment.v1.AssessmentTenantService/StartMyPractice"
 const OperationAssessmentTenantServiceSubmitAssignmentPublication = "/shared.assessment.v1.AssessmentTenantService/SubmitAssignmentPublication"
 const OperationAssessmentTenantServiceSubmitMyAttempt = "/shared.assessment.v1.AssessmentTenantService/SubmitMyAttempt"
+const OperationAssessmentTenantServiceSubmitMyRating = "/shared.assessment.v1.AssessmentTenantService/SubmitMyRating"
 const OperationAssessmentTenantServiceSubmitPaperPublication = "/shared.assessment.v1.AssessmentTenantService/SubmitPaperPublication"
 const OperationAssessmentTenantServiceSubmitQuestionPublication = "/shared.assessment.v1.AssessmentTenantService/SubmitQuestionPublication"
+const OperationAssessmentTenantServiceSubmitReportTemplatePublication = "/shared.assessment.v1.AssessmentTenantService/SubmitReportTemplatePublication"
 const OperationAssessmentTenantServiceSubmitRubricPublication = "/shared.assessment.v1.AssessmentTenantService/SubmitRubricPublication"
 const OperationAssessmentTenantServiceValidatePaper = "/shared.assessment.v1.AssessmentTenantService/ValidatePaper"
 const OperationAssessmentTenantServiceWithdrawAssignmentPublication = "/shared.assessment.v1.AssessmentTenantService/WithdrawAssignmentPublication"
 const OperationAssessmentTenantServiceWithdrawPaperPublication = "/shared.assessment.v1.AssessmentTenantService/WithdrawPaperPublication"
 const OperationAssessmentTenantServiceWithdrawQuestionPublication = "/shared.assessment.v1.AssessmentTenantService/WithdrawQuestionPublication"
+const OperationAssessmentTenantServiceWithdrawReportTemplatePublication = "/shared.assessment.v1.AssessmentTenantService/WithdrawReportTemplatePublication"
 const OperationAssessmentTenantServiceWithdrawRubricPublication = "/shared.assessment.v1.AssessmentTenantService/WithdrawRubricPublication"
 
 type AssessmentTenantServiceHTTPServer interface {
@@ -131,6 +160,9 @@ type AssessmentTenantServiceHTTPServer interface {
 	// BuildPaperDraft 按规则生成固定卷草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BuildPaperDraft(context.Context, *AssessmentTenantServiceBuildPaperDraftRequest) (*AssessmentTenantServiceBuildPaperDraftResponse, error)
+	// CalculateEvaluation 按生效规则汇总已采纳的评价。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CalculateEvaluation(context.Context, *AssessmentTenantServiceCalculateEvaluationRequest) (*AssessmentTenantServiceCalculateEvaluationResponse, error)
 	// ChangeAssignment 调整场次或收窄授权。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ChangeAssignment(context.Context, *AssessmentTenantServiceChangeAssignmentRequest) (*AssessmentTenantServiceChangeAssignmentResponse, error)
@@ -140,6 +172,9 @@ type AssessmentTenantServiceHTTPServer interface {
 	// CleanOrphanDraft 清理失权员工的草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CleanOrphanDraft(context.Context, *AssessmentTenantServiceCleanOrphanDraftRequest) (*AssessmentTenantServiceCleanOrphanDraftResponse, error)
+	// ComposeResult 按批准的映射及计划合成并公布目标结果。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ComposeResult(context.Context, *AssessmentTenantServiceComposeResultRequest) (*AssessmentTenantServiceComposeResultResponse, error)
 	// CreateBank 创建题库。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateBank(context.Context, *AssessmentTenantServiceCreateBankRequest) (*AssessmentTenantServiceCreateBankResponse, error)
@@ -152,12 +187,21 @@ type AssessmentTenantServiceHTTPServer interface {
 	// DiscardQuestionDraft 丢弃本人题目草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DiscardQuestionDraft(context.Context, *AssessmentTenantServiceDiscardQuestionDraftRequest) (*AssessmentTenantServiceDiscardQuestionDraftResponse, error)
+	// DiscardReportTemplateDraft 丢弃本人报告模板草稿。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DiscardReportTemplateDraft(context.Context, *AssessmentTenantServiceDiscardReportTemplateDraftRequest) (*AssessmentTenantServiceDiscardReportTemplateDraftResponse, error)
 	// DiscardRubricDraft 丢弃本人评分量规草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DiscardRubricDraft(context.Context, *AssessmentTenantServiceDiscardRubricDraftRequest) (*AssessmentTenantServiceDiscardRubricDraftResponse, error)
+	// DownloadMyReport 下载前逐份复核授权、有效期和输入版本。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	DownloadMyReport(context.Context, *AssessmentTenantServiceDownloadMyReportRequest) (*AssessmentTenantServiceDownloadMyReportResponse, error)
 	// DownloadResults 核验后下载本次导出。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DownloadResults(context.Context, *AssessmentTenantServiceDownloadResultsRequest) (*AssessmentTenantServiceDownloadResultsResponse, error)
+	// ExportMyReports 按授权生成短期报告文件或压缩包。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ExportMyReports(context.Context, *AssessmentTenantServiceExportMyReportsRequest) (*AssessmentTenantServiceExportMyReportsResponse, error)
 	// ExportResults 按批准字段导出成绩。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ExportResults(context.Context, *AssessmentTenantServiceExportResultsRequest) (*AssessmentTenantServiceExportResultsResponse, error)
@@ -182,22 +226,31 @@ type AssessmentTenantServiceHTTPServer interface {
 	// GetMyAttempt 读取本人的作答题面和进度。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyAttempt(context.Context, *AssessmentTenantServiceGetMyAttemptRequest) (*AssessmentTenantServiceGetMyAttemptResponse, error)
+	// GetMyEvaluationTask 回读本人的评分表、草稿与交分。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyEvaluationTask(context.Context, *AssessmentTenantServiceGetMyEvaluationTaskRequest) (*AssessmentTenantServiceGetMyEvaluationTaskResponse, error)
 	// GetMyMistake 查看本人错题证据。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyMistake(context.Context, *AssessmentTenantServiceGetMyMistakeRequest) (*AssessmentTenantServiceGetMyMistakeResponse, error)
-	// GetMyPaperDraft 获取本人试卷详情
+	// GetMyPaperDraft 获取本人测评定义详情
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyPaperDraft(context.Context, *AssessmentTenantServiceGetMyPaperDraftRequest) (*AssessmentTenantServiceGetMyPaperDraftResponse, error)
-	// GetMyQuestionDraft 获取本人题目详情
+	// GetMyQuestionDraft 获取本人测评定义详情
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyQuestionDraft(context.Context, *AssessmentTenantServiceGetMyQuestionDraftRequest) (*AssessmentTenantServiceGetMyQuestionDraftResponse, error)
 	// GetMyReceipt 查看本人交卷回执。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyReceipt(context.Context, *AssessmentTenantServiceGetMyReceiptRequest) (*AssessmentTenantServiceGetMyReceiptResponse, error)
+	// GetMyReport 重新核验报告依赖并审计本人读取。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyReport(context.Context, *AssessmentTenantServiceGetMyReportRequest) (*AssessmentTenantServiceGetMyReportResponse, error)
+	// GetMyReportTemplateDraft 获取本人测评定义详情
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyReportTemplateDraft(context.Context, *AssessmentTenantServiceGetMyReportTemplateDraftRequest) (*AssessmentTenantServiceGetMyReportTemplateDraftResponse, error)
 	// GetMyResult 查看本人已公布结果。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyResult(context.Context, *AssessmentTenantServiceGetMyResultRequest) (*AssessmentTenantServiceGetMyResultResponse, error)
-	// GetMyRubricDraft 获取本人评分量规详情
+	// GetMyRubricDraft 获取本人测评定义详情
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyRubricDraft(context.Context, *AssessmentTenantServiceGetMyRubricDraftRequest) (*AssessmentTenantServiceGetMyRubricDraftResponse, error)
 	// GetPaperPublication 查询试卷审批申请
@@ -218,9 +271,21 @@ type AssessmentTenantServiceHTTPServer interface {
 	// GetQuestionVersion 查看指定题目版本。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetQuestionVersion(context.Context, *AssessmentTenantServiceGetQuestionVersionRequest) (*AssessmentTenantServiceGetQuestionVersionResponse, error)
+	// GetRatingReview 查看获准复核的评分原件。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetRatingReview(context.Context, *AssessmentTenantServiceGetRatingReviewRequest) (*AssessmentTenantServiceGetRatingReviewResponse, error)
 	// GetRegradeProgress 回查重评进度。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetRegradeProgress(context.Context, *AssessmentTenantServiceGetRegradeProgressRequest) (*AssessmentTenantServiceGetRegradeProgressResponse, error)
+	// GetReportTemplatePublication 查询报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportTemplatePublication(context.Context, *AssessmentTenantServiceGetReportTemplatePublicationRequest) (*AssessmentTenantServiceGetReportTemplatePublicationResponse, error)
+	// GetReportTemplateVersion 查看指定报告模板版本。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportTemplateVersion(context.Context, *AssessmentTenantServiceGetReportTemplateVersionRequest) (*AssessmentTenantServiceGetReportTemplateVersionResponse, error)
+	// GetResult 负责人读取批次内当前有效的公布版。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetResult(context.Context, *AssessmentTenantServiceGetResultRequest) (*AssessmentTenantServiceGetResultResponse, error)
 	// GetReviewTask 查看分配给本人的匿名答卷题位。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetReviewTask(context.Context, *AssessmentTenantServiceGetReviewTaskRequest) (*AssessmentTenantServiceGetReviewTaskResponse, error)
@@ -239,6 +304,12 @@ type AssessmentTenantServiceHTTPServer interface {
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(context.Context, *AssessmentTenantServiceHealthRequest) (*AssessmentTenantServiceHealthResponse, error)
+	// IssueMyReport 为本人已公布的作答生成私有报告。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	IssueMyReport(context.Context, *AssessmentTenantServiceIssueMyReportRequest) (*AssessmentTenantServiceIssueMyReportResponse, error)
+	// IssueReport 按已公布结果签发报告并锁定输入。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	IssueReport(context.Context, *AssessmentTenantServiceIssueReportRequest) (*AssessmentTenantServiceIssueReportResponse, error)
 	// ListAiGradeRuns 查询不含模型正文的执行摘要。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListAiGradeRuns(context.Context, *AssessmentTenantServiceListAiGradeRunsRequest) (*AssessmentTenantServiceListAiGradeRunsResponse, error)
@@ -263,6 +334,9 @@ type AssessmentTenantServiceHTTPServer interface {
 	// ListManagedQuestions 查询可管理的题目。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListManagedQuestions(context.Context, *AssessmentTenantServiceListManagedQuestionsRequest) (*AssessmentTenantServiceListManagedQuestionsResponse, error)
+	// ListManagedReportTemplates 查询可管理的报告模板。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListManagedReportTemplates(context.Context, *AssessmentTenantServiceListManagedReportTemplatesRequest) (*AssessmentTenantServiceListManagedReportTemplatesResponse, error)
 	// ListManagedResults 分页查询场次成绩。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListManagedResults(context.Context, *AssessmentTenantServiceListManagedResultsRequest) (*AssessmentTenantServiceListManagedResultsResponse, error)
@@ -272,16 +346,25 @@ type AssessmentTenantServiceHTTPServer interface {
 	// ListMyAttempts 查询本人历次作答。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyAttempts(context.Context, *AssessmentTenantServiceListMyAttemptsRequest) (*AssessmentTenantServiceListMyAttemptsResponse, error)
+	// ListMyEvaluationTasks 查询本人可办理的独立评分任务。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyEvaluationTasks(context.Context, *AssessmentTenantServiceListMyEvaluationTasksRequest) (*AssessmentTenantServiceListMyEvaluationTasksResponse, error)
 	// ListMyMistakes 查看本人错题本。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyMistakes(context.Context, *AssessmentTenantServiceListMyMistakesRequest) (*AssessmentTenantServiceListMyMistakesResponse, error)
-	// ListMyPaperDrafts 获取本人试卷列表
+	// ListMyPaperDrafts 获取本人测评定义列表
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyPaperDrafts(context.Context, *AssessmentTenantServiceListMyPaperDraftsRequest) (*AssessmentTenantServiceListMyPaperDraftsResponse, error)
-	// ListMyQuestionDrafts 获取本人题目列表
+	// ListMyQuestionDrafts 获取本人测评定义列表
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyQuestionDrafts(context.Context, *AssessmentTenantServiceListMyQuestionDraftsRequest) (*AssessmentTenantServiceListMyQuestionDraftsResponse, error)
-	// ListMyRubricDrafts 获取本人评分量规列表
+	// ListMyReportTemplateDrafts 获取本人测评定义列表
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyReportTemplateDrafts(context.Context, *AssessmentTenantServiceListMyReportTemplateDraftsRequest) (*AssessmentTenantServiceListMyReportTemplateDraftsResponse, error)
+	// ListMyReports 列出当前仍有权读取的签发版。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyReports(context.Context, *AssessmentTenantServiceListMyReportsRequest) (*AssessmentTenantServiceListMyReportsResponse, error)
+	// ListMyRubricDrafts 获取本人测评定义列表
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyRubricDrafts(context.Context, *AssessmentTenantServiceListMyRubricDraftsRequest) (*AssessmentTenantServiceListMyRubricDraftsResponse, error)
 	// ListPaperVersions 查询试卷版本历史。
@@ -293,6 +376,12 @@ type AssessmentTenantServiceHTTPServer interface {
 	// ListQuestionVersions 查询题目版本历史。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListQuestionVersions(context.Context, *AssessmentTenantServiceListQuestionVersionsRequest) (*AssessmentTenantServiceListQuestionVersionsResponse, error)
+	// ListRatingReviews 在本批次内查询待复核的评价。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListRatingReviews(context.Context, *AssessmentTenantServiceListRatingReviewsRequest) (*AssessmentTenantServiceListRatingReviewsResponse, error)
+	// ListReportTemplateVersions 查询报告模板版本历史。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListReportTemplateVersions(context.Context, *AssessmentTenantServiceListReportTemplateVersionsRequest) (*AssessmentTenantServiceListReportTemplateVersionsResponse, error)
 	// ListReviewTasks 查询阅卷任务。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListReviewTasks(context.Context, *AssessmentTenantServiceListReviewTasksRequest) (*AssessmentTenantServiceListReviewTasksResponse, error)
@@ -326,21 +415,36 @@ type AssessmentTenantServiceHTTPServer interface {
 	// RestrictQuestion 收窄题目授权或停用。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestrictQuestion(context.Context, *AssessmentTenantServiceRestrictQuestionRequest) (*AssessmentTenantServiceRestrictQuestionResponse, error)
+	// RestrictReportTemplate 收窄报告模板授权或停用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RestrictReportTemplate(context.Context, *AssessmentTenantServiceRestrictReportTemplateRequest) (*AssessmentTenantServiceRestrictReportTemplateResponse, error)
 	// RestrictRubric 收窄评分量规授权或停用。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestrictRubric(context.Context, *AssessmentTenantServiceRestrictRubricRequest) (*AssessmentTenantServiceRestrictRubricResponse, error)
+	// ReviewRating 独立复核或退回并开启新轮次。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ReviewRating(context.Context, *AssessmentTenantServiceReviewRatingRequest) (*AssessmentTenantServiceReviewRatingResponse, error)
+	// RevokeResult 撤回指定公布版并按实际有效结果重新择优。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RevokeResult(context.Context, *AssessmentTenantServiceRevokeResultRequest) (*AssessmentTenantServiceRevokeResultResponse, error)
 	// SaveAssignment 保存测评安排草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SaveAssignment(context.Context, *AssessmentTenantServiceSaveAssignmentRequest) (*AssessmentTenantServiceSaveAssignmentResponse, error)
 	// SaveMyAnswers 批量保存本人答案。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyAnswers(context.Context, *AssessmentTenantServiceSaveMyAnswersRequest) (*AssessmentTenantServiceSaveMyAnswersResponse, error)
+	// SaveMyRating 保存本人评分草稿。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SaveMyRating(context.Context, *AssessmentTenantServiceSaveMyRatingRequest) (*AssessmentTenantServiceSaveMyRatingResponse, error)
 	// SavePaperDraft 保存试卷草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SavePaperDraft(context.Context, *AssessmentTenantServiceSavePaperDraftRequest) (*AssessmentTenantServiceSavePaperDraftResponse, error)
 	// SaveQuestionDraft 保存题目草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SaveQuestionDraft(context.Context, *AssessmentTenantServiceSaveQuestionDraftRequest) (*AssessmentTenantServiceSaveQuestionDraftResponse, error)
+	// SaveReportTemplateDraft 保存报告模板草稿。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SaveReportTemplateDraft(context.Context, *AssessmentTenantServiceSaveReportTemplateDraftRequest) (*AssessmentTenantServiceSaveReportTemplateDraftResponse, error)
 	// SaveRubricDraft 保存评分量规草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SaveRubricDraft(context.Context, *AssessmentTenantServiceSaveRubricDraftRequest) (*AssessmentTenantServiceSaveRubricDraftResponse, error)
@@ -353,6 +457,9 @@ type AssessmentTenantServiceHTTPServer interface {
 	// SetMyMistakeHidden 设置本人错题隐藏偏好。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SetMyMistakeHidden(context.Context, *AssessmentTenantServiceSetMyMistakeHiddenRequest) (*AssessmentTenantServiceSetMyMistakeHiddenResponse, error)
+	// SetReportDisclosure 为指定读者授权或撤回报告。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SetReportDisclosure(context.Context, *AssessmentTenantServiceSetReportDisclosureRequest) (*AssessmentTenantServiceSetReportDisclosureResponse, error)
 	// SignMyMedia 获取本人作答题位的短时媒体凭证。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SignMyMedia(context.Context, *AssessmentTenantServiceSignMyMediaRequest) (*AssessmentTenantServiceSignMyMediaResponse, error)
@@ -368,12 +475,18 @@ type AssessmentTenantServiceHTTPServer interface {
 	// SubmitMyAttempt 提交本人答卷。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SubmitMyAttempt(context.Context, *AssessmentTenantServiceSubmitMyAttemptRequest) (*AssessmentTenantServiceSubmitMyAttemptResponse, error)
+	// SubmitMyRating 正式交分并封存原件。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SubmitMyRating(context.Context, *AssessmentTenantServiceSubmitMyRatingRequest) (*AssessmentTenantServiceSubmitMyRatingResponse, error)
 	// SubmitPaperPublication 提交试卷审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitPaperPublication(context.Context, *AssessmentTenantServiceSubmitPaperPublicationRequest) (*AssessmentTenantServiceSubmitPaperPublicationResponse, error)
 	// SubmitQuestionPublication 提交题目审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitQuestionPublication(context.Context, *AssessmentTenantServiceSubmitQuestionPublicationRequest) (*AssessmentTenantServiceSubmitQuestionPublicationResponse, error)
+	// SubmitReportTemplatePublication 提交报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SubmitReportTemplatePublication(context.Context, *AssessmentTenantServiceSubmitReportTemplatePublicationRequest) (*AssessmentTenantServiceSubmitReportTemplatePublicationResponse, error)
 	// SubmitRubricPublication 提交量规审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitRubricPublication(context.Context, *AssessmentTenantServiceSubmitRubricPublicationRequest) (*AssessmentTenantServiceSubmitRubricPublicationResponse, error)
@@ -389,6 +502,9 @@ type AssessmentTenantServiceHTTPServer interface {
 	// WithdrawQuestionPublication 撤回题目审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	WithdrawQuestionPublication(context.Context, *AssessmentTenantServiceWithdrawQuestionPublicationRequest) (*AssessmentTenantServiceWithdrawQuestionPublicationResponse, error)
+	// WithdrawReportTemplatePublication 撤回报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	WithdrawReportTemplatePublication(context.Context, *AssessmentTenantServiceWithdrawReportTemplatePublicationRequest) (*AssessmentTenantServiceWithdrawReportTemplatePublicationResponse, error)
 	// WithdrawRubricPublication 撤回量规审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	WithdrawRubricPublication(context.Context, *AssessmentTenantServiceWithdrawRubricPublicationRequest) (*AssessmentTenantServiceWithdrawRubricPublicationResponse, error)
@@ -403,18 +519,23 @@ func RegisterAssessmentTenantServiceHTTPServer(s *http.Server, srv AssessmentTen
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/assignments:submit", _AssessmentTenantService_SubmitAssignmentPublication0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/assessment/assignmentPublications/{application_id}", _AssessmentTenantService_GetAssignmentPublication0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/assignments:withdraw", _AssessmentTenantService_WithdrawAssignmentPublication0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/questionDrafts:list", _AssessmentTenantService_ListMyQuestionDrafts0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/assessment/me/questionDrafts/{id}", _AssessmentTenantService_GetMyQuestionDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/paperDrafts:list", _AssessmentTenantService_ListMyPaperDrafts0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/assessment/me/paperDrafts/{id}", _AssessmentTenantService_GetMyPaperDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/rubricDrafts:list", _AssessmentTenantService_ListMyRubricDrafts0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/assessment/me/rubricDrafts/{id}", _AssessmentTenantService_GetMyRubricDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/reportTemplateDrafts:list", _AssessmentTenantService_ListMyReportTemplateDrafts0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/assessment/me/reportTemplateDrafts/{id}", _AssessmentTenantService_GetMyReportTemplateDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/papers:submit", _AssessmentTenantService_SubmitPaperPublication0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/assessment/paperPublications/{application_id}", _AssessmentTenantService_GetPaperPublication0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/papers:withdraw", _AssessmentTenantService_WithdrawPaperPublication0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/questionDrafts:list", _AssessmentTenantService_ListMyQuestionDrafts0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/assessment/me/questionDrafts/{id}", _AssessmentTenantService_GetMyQuestionDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/questions:submit", _AssessmentTenantService_SubmitQuestionPublication0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/assessment/questionPublications/{application_id}", _AssessmentTenantService_GetQuestionPublication0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/questions:withdraw", _AssessmentTenantService_WithdrawQuestionPublication0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/rubricDrafts:list", _AssessmentTenantService_ListMyRubricDrafts0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/assessment/me/rubricDrafts/{id}", _AssessmentTenantService_GetMyRubricDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/reportTemplates:submit", _AssessmentTenantService_SubmitReportTemplatePublication0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/assessment/reportTemplatePublications/{application_id}", _AssessmentTenantService_GetReportTemplatePublication0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/reportTemplates:withdraw", _AssessmentTenantService_WithdrawReportTemplatePublication0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/rubrics:submit", _AssessmentTenantService_SubmitRubricPublication0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/assessment/rubricPublications/{application_id}", _AssessmentTenantService_GetRubricPublication0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/rubrics:withdraw", _AssessmentTenantService_WithdrawRubricPublication0_HTTP_Handler(srv))
@@ -456,7 +577,7 @@ func RegisterAssessmentTenantServiceHTTPServer(s *http.Server, srv AssessmentTen
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/candidates:adjust", _AssessmentTenantService_AdjustCandidate0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/assessment/rosterBatches/{batch_id}", _AssessmentTenantService_GetRosterBatch0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/participants:list", _AssessmentTenantService_ListParticipants0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/assessment/participantSubmissions/{submission_id}", _AssessmentTenantService_GetParticipantSubmission0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/assessment/participantSubmissions/{attempt_id}", _AssessmentTenantService_GetParticipantSubmission0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/managed/results:list", _AssessmentTenantService_ListManagedResults0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/results:download", _AssessmentTenantService_DownloadResults0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/results:export", _AssessmentTenantService_ExportResults0_HTTP_Handler(srv))
@@ -490,6 +611,30 @@ func RegisterAssessmentTenantServiceHTTPServer(s *http.Server, srv AssessmentTen
 	r.Handle("GET", "/api/tenant/v1/shared/assessment/assignments/{assignment_id}/gradingPlan", _AssessmentTenantService_GetGradingPlan0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/assessment/aiGradeRuns:list", _AssessmentTenantService_ListAiGradeRuns0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/assessment/assignments/{id}/gradingEffects", _AssessmentTenantService_GetGradingEffects0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/reportTemplateDrafts:save", _AssessmentTenantService_SaveReportTemplateDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/reportTemplateDrafts:discard", _AssessmentTenantService_DiscardReportTemplateDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/reportTemplateVersions:list", _AssessmentTenantService_ListReportTemplateVersions0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/assessment/reportTemplates/{resource_id}/versions/{version_id}", _AssessmentTenantService_GetReportTemplateVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/reportTemplates:restrict", _AssessmentTenantService_RestrictReportTemplate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/managed/reportTemplates:list", _AssessmentTenantService_ListManagedReportTemplates0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/results:compose", _AssessmentTenantService_ComposeResult0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/results:revoke", _AssessmentTenantService_RevokeResult0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/assessment/results/{result_id}", _AssessmentTenantService_GetResult0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/evaluations:list", _AssessmentTenantService_ListMyEvaluationTasks1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/evaluations:detail", _AssessmentTenantService_GetMyEvaluationTask1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/evaluations:save", _AssessmentTenantService_SaveMyRating1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/evaluations:submit", _AssessmentTenantService_SubmitMyRating1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/ratingReviews:list", _AssessmentTenantService_ListRatingReviews0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/ratingReviews:detail", _AssessmentTenantService_GetRatingReview0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/ratingReviews:decide", _AssessmentTenantService_ReviewRating0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/evaluations:calculate", _AssessmentTenantService_CalculateEvaluation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/reports:issue", _AssessmentTenantService_IssueReport0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/reportDisclosures:set", _AssessmentTenantService_SetReportDisclosure0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/reports:issue", _AssessmentTenantService_IssueMyReport1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/reports:list", _AssessmentTenantService_ListMyReports1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/assessment/me/reports/{edition_id}", _AssessmentTenantService_GetMyReport1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/assessment/me/reports:export", _AssessmentTenantService_ExportMyReports1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/assessment/me/reportArtifacts/{artifact_id}", _AssessmentTenantService_DownloadMyReport1_HTTP_Handler(srv))
 }
 
 func _AssessmentTenantService_Health2_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
@@ -631,6 +776,47 @@ func _AssessmentTenantService_WithdrawAssignmentPublication0_HTTP_Handler(srv As
 	}
 }
 
+func _AssessmentTenantService_ListMyQuestionDrafts0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceListMyQuestionDraftsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceListMyQuestionDrafts)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyQuestionDrafts(ctx, req.(*AssessmentTenantServiceListMyQuestionDraftsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceListMyQuestionDraftsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_GetMyQuestionDraft0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceGetMyQuestionDraftRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceGetMyQuestionDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyQuestionDraft(ctx, req.(*AssessmentTenantServiceGetMyQuestionDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceGetMyQuestionDraftResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _AssessmentTenantService_ListMyPaperDrafts0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AssessmentTenantServiceListMyPaperDraftsRequest
@@ -668,6 +854,88 @@ func _AssessmentTenantService_GetMyPaperDraft0_HTTP_Handler(srv AssessmentTenant
 			return err
 		}
 		reply := out.(*AssessmentTenantServiceGetMyPaperDraftResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_ListMyRubricDrafts0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceListMyRubricDraftsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceListMyRubricDrafts)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyRubricDrafts(ctx, req.(*AssessmentTenantServiceListMyRubricDraftsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceListMyRubricDraftsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_GetMyRubricDraft0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceGetMyRubricDraftRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceGetMyRubricDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyRubricDraft(ctx, req.(*AssessmentTenantServiceGetMyRubricDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceGetMyRubricDraftResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_ListMyReportTemplateDrafts0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceListMyReportTemplateDraftsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceListMyReportTemplateDrafts)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyReportTemplateDrafts(ctx, req.(*AssessmentTenantServiceListMyReportTemplateDraftsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceListMyReportTemplateDraftsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_GetMyReportTemplateDraft0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceGetMyReportTemplateDraftRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceGetMyReportTemplateDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyReportTemplateDraft(ctx, req.(*AssessmentTenantServiceGetMyReportTemplateDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceGetMyReportTemplateDraftResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -732,47 +1000,6 @@ func _AssessmentTenantService_WithdrawPaperPublication0_HTTP_Handler(srv Assessm
 	}
 }
 
-func _AssessmentTenantService_ListMyQuestionDrafts0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AssessmentTenantServiceListMyQuestionDraftsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationAssessmentTenantServiceListMyQuestionDrafts)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMyQuestionDrafts(ctx, req.(*AssessmentTenantServiceListMyQuestionDraftsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AssessmentTenantServiceListMyQuestionDraftsResponse)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _AssessmentTenantService_GetMyQuestionDraft0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AssessmentTenantServiceGetMyQuestionDraftRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		if err := ctx.BindVars(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationAssessmentTenantServiceGetMyQuestionDraft)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMyQuestionDraft(ctx, req.(*AssessmentTenantServiceGetMyQuestionDraftRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AssessmentTenantServiceGetMyQuestionDraftResponse)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _AssessmentTenantService_SubmitQuestionPublication0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AssessmentTenantServiceSubmitQuestionPublicationRequest
@@ -833,43 +1060,62 @@ func _AssessmentTenantService_WithdrawQuestionPublication0_HTTP_Handler(srv Asse
 	}
 }
 
-func _AssessmentTenantService_ListMyRubricDrafts0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+func _AssessmentTenantService_SubmitReportTemplatePublication0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AssessmentTenantServiceListMyRubricDraftsRequest
+		var in AssessmentTenantServiceSubmitReportTemplatePublicationRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationAssessmentTenantServiceListMyRubricDrafts)
+		http.SetOperation(ctx, OperationAssessmentTenantServiceSubmitReportTemplatePublication)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMyRubricDrafts(ctx, req.(*AssessmentTenantServiceListMyRubricDraftsRequest))
+			return srv.SubmitReportTemplatePublication(ctx, req.(*AssessmentTenantServiceSubmitReportTemplatePublicationRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AssessmentTenantServiceListMyRubricDraftsResponse)
+		reply := out.(*AssessmentTenantServiceSubmitReportTemplatePublicationResponse)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _AssessmentTenantService_GetMyRubricDraft0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+func _AssessmentTenantService_GetReportTemplatePublication0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AssessmentTenantServiceGetMyRubricDraftRequest
+		var in AssessmentTenantServiceGetReportTemplatePublicationRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		if err := ctx.BindVars(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationAssessmentTenantServiceGetMyRubricDraft)
+		http.SetOperation(ctx, OperationAssessmentTenantServiceGetReportTemplatePublication)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMyRubricDraft(ctx, req.(*AssessmentTenantServiceGetMyRubricDraftRequest))
+			return srv.GetReportTemplatePublication(ctx, req.(*AssessmentTenantServiceGetReportTemplatePublicationRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AssessmentTenantServiceGetMyRubricDraftResponse)
+		reply := out.(*AssessmentTenantServiceGetReportTemplatePublicationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_WithdrawReportTemplatePublication0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceWithdrawReportTemplatePublicationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceWithdrawReportTemplatePublication)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.WithdrawReportTemplatePublication(ctx, req.(*AssessmentTenantServiceWithdrawReportTemplatePublicationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceWithdrawReportTemplatePublicationResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2350,6 +2596,474 @@ func _AssessmentTenantService_GetGradingEffects0_HTTP_Handler(srv AssessmentTena
 	}
 }
 
+func _AssessmentTenantService_SaveReportTemplateDraft0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceSaveReportTemplateDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceSaveReportTemplateDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveReportTemplateDraft(ctx, req.(*AssessmentTenantServiceSaveReportTemplateDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceSaveReportTemplateDraftResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_DiscardReportTemplateDraft0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceDiscardReportTemplateDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceDiscardReportTemplateDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DiscardReportTemplateDraft(ctx, req.(*AssessmentTenantServiceDiscardReportTemplateDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceDiscardReportTemplateDraftResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_ListReportTemplateVersions0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceListReportTemplateVersionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceListReportTemplateVersions)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListReportTemplateVersions(ctx, req.(*AssessmentTenantServiceListReportTemplateVersionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceListReportTemplateVersionsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_GetReportTemplateVersion0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceGetReportTemplateVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceGetReportTemplateVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetReportTemplateVersion(ctx, req.(*AssessmentTenantServiceGetReportTemplateVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceGetReportTemplateVersionResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_RestrictReportTemplate0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceRestrictReportTemplateRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceRestrictReportTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestrictReportTemplate(ctx, req.(*AssessmentTenantServiceRestrictReportTemplateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceRestrictReportTemplateResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_ListManagedReportTemplates0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceListManagedReportTemplatesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceListManagedReportTemplates)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListManagedReportTemplates(ctx, req.(*AssessmentTenantServiceListManagedReportTemplatesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceListManagedReportTemplatesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_ComposeResult0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceComposeResultRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceComposeResult)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ComposeResult(ctx, req.(*AssessmentTenantServiceComposeResultRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceComposeResultResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_RevokeResult0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceRevokeResultRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceRevokeResult)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RevokeResult(ctx, req.(*AssessmentTenantServiceRevokeResultRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceRevokeResultResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_GetResult0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceGetResultRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceGetResult)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetResult(ctx, req.(*AssessmentTenantServiceGetResultRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceGetResultResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_ListMyEvaluationTasks1_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceListMyEvaluationTasksRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceListMyEvaluationTasks)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyEvaluationTasks(ctx, req.(*AssessmentTenantServiceListMyEvaluationTasksRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceListMyEvaluationTasksResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_GetMyEvaluationTask1_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceGetMyEvaluationTaskRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceGetMyEvaluationTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyEvaluationTask(ctx, req.(*AssessmentTenantServiceGetMyEvaluationTaskRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceGetMyEvaluationTaskResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_SaveMyRating1_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceSaveMyRatingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceSaveMyRating)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveMyRating(ctx, req.(*AssessmentTenantServiceSaveMyRatingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceSaveMyRatingResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_SubmitMyRating1_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceSubmitMyRatingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceSubmitMyRating)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitMyRating(ctx, req.(*AssessmentTenantServiceSubmitMyRatingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceSubmitMyRatingResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_ListRatingReviews0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceListRatingReviewsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceListRatingReviews)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListRatingReviews(ctx, req.(*AssessmentTenantServiceListRatingReviewsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceListRatingReviewsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_GetRatingReview0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceGetRatingReviewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceGetRatingReview)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetRatingReview(ctx, req.(*AssessmentTenantServiceGetRatingReviewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceGetRatingReviewResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_ReviewRating0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceReviewRatingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceReviewRating)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReviewRating(ctx, req.(*AssessmentTenantServiceReviewRatingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceReviewRatingResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_CalculateEvaluation0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceCalculateEvaluationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceCalculateEvaluation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CalculateEvaluation(ctx, req.(*AssessmentTenantServiceCalculateEvaluationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceCalculateEvaluationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_IssueReport0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceIssueReportRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceIssueReport)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.IssueReport(ctx, req.(*AssessmentTenantServiceIssueReportRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceIssueReportResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_SetReportDisclosure0_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceSetReportDisclosureRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceSetReportDisclosure)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetReportDisclosure(ctx, req.(*AssessmentTenantServiceSetReportDisclosureRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceSetReportDisclosureResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_IssueMyReport1_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceIssueMyReportRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceIssueMyReport)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.IssueMyReport(ctx, req.(*AssessmentTenantServiceIssueMyReportRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceIssueMyReportResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_ListMyReports1_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceListMyReportsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceListMyReports)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyReports(ctx, req.(*AssessmentTenantServiceListMyReportsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceListMyReportsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_GetMyReport1_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceGetMyReportRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceGetMyReport)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyReport(ctx, req.(*AssessmentTenantServiceGetMyReportRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceGetMyReportResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_ExportMyReports1_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceExportMyReportsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceExportMyReports)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ExportMyReports(ctx, req.(*AssessmentTenantServiceExportMyReportsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceExportMyReportsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AssessmentTenantService_DownloadMyReport1_HTTP_Handler(srv AssessmentTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssessmentTenantServiceDownloadMyReportRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAssessmentTenantServiceDownloadMyReport)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DownloadMyReport(ctx, req.(*AssessmentTenantServiceDownloadMyReportRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AssessmentTenantServiceDownloadMyReportResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type AssessmentTenantServiceHTTPClient interface {
 	// AdjustCandidate 调整个人补额或时长。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -2369,6 +3083,9 @@ type AssessmentTenantServiceHTTPClient interface {
 	// BuildPaperDraft 按规则生成固定卷草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	BuildPaperDraft(ctx context.Context, req *AssessmentTenantServiceBuildPaperDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceBuildPaperDraftResponse, err error)
+	// CalculateEvaluation 按生效规则汇总已采纳的评价。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CalculateEvaluation(ctx context.Context, req *AssessmentTenantServiceCalculateEvaluationRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceCalculateEvaluationResponse, err error)
 	// ChangeAssignment 调整场次或收窄授权。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ChangeAssignment(ctx context.Context, req *AssessmentTenantServiceChangeAssignmentRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceChangeAssignmentResponse, err error)
@@ -2378,6 +3095,9 @@ type AssessmentTenantServiceHTTPClient interface {
 	// CleanOrphanDraft 清理失权员工的草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CleanOrphanDraft(ctx context.Context, req *AssessmentTenantServiceCleanOrphanDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceCleanOrphanDraftResponse, err error)
+	// ComposeResult 按批准的映射及计划合成并公布目标结果。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ComposeResult(ctx context.Context, req *AssessmentTenantServiceComposeResultRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceComposeResultResponse, err error)
 	// CreateBank 创建题库。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateBank(ctx context.Context, req *AssessmentTenantServiceCreateBankRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceCreateBankResponse, err error)
@@ -2390,12 +3110,21 @@ type AssessmentTenantServiceHTTPClient interface {
 	// DiscardQuestionDraft 丢弃本人题目草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DiscardQuestionDraft(ctx context.Context, req *AssessmentTenantServiceDiscardQuestionDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceDiscardQuestionDraftResponse, err error)
+	// DiscardReportTemplateDraft 丢弃本人报告模板草稿。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DiscardReportTemplateDraft(ctx context.Context, req *AssessmentTenantServiceDiscardReportTemplateDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceDiscardReportTemplateDraftResponse, err error)
 	// DiscardRubricDraft 丢弃本人评分量规草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DiscardRubricDraft(ctx context.Context, req *AssessmentTenantServiceDiscardRubricDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceDiscardRubricDraftResponse, err error)
+	// DownloadMyReport 下载前逐份复核授权、有效期和输入版本。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	DownloadMyReport(ctx context.Context, req *AssessmentTenantServiceDownloadMyReportRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceDownloadMyReportResponse, err error)
 	// DownloadResults 核验后下载本次导出。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DownloadResults(ctx context.Context, req *AssessmentTenantServiceDownloadResultsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceDownloadResultsResponse, err error)
+	// ExportMyReports 按授权生成短期报告文件或压缩包。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ExportMyReports(ctx context.Context, req *AssessmentTenantServiceExportMyReportsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceExportMyReportsResponse, err error)
 	// ExportResults 按批准字段导出成绩。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ExportResults(ctx context.Context, req *AssessmentTenantServiceExportResultsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceExportResultsResponse, err error)
@@ -2420,22 +3149,31 @@ type AssessmentTenantServiceHTTPClient interface {
 	// GetMyAttempt 读取本人的作答题面和进度。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyAttempt(ctx context.Context, req *AssessmentTenantServiceGetMyAttemptRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetMyAttemptResponse, err error)
+	// GetMyEvaluationTask 回读本人的评分表、草稿与交分。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyEvaluationTask(ctx context.Context, req *AssessmentTenantServiceGetMyEvaluationTaskRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetMyEvaluationTaskResponse, err error)
 	// GetMyMistake 查看本人错题证据。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyMistake(ctx context.Context, req *AssessmentTenantServiceGetMyMistakeRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetMyMistakeResponse, err error)
-	// GetMyPaperDraft 获取本人试卷详情
+	// GetMyPaperDraft 获取本人测评定义详情
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyPaperDraft(ctx context.Context, req *AssessmentTenantServiceGetMyPaperDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetMyPaperDraftResponse, err error)
-	// GetMyQuestionDraft 获取本人题目详情
+	// GetMyQuestionDraft 获取本人测评定义详情
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyQuestionDraft(ctx context.Context, req *AssessmentTenantServiceGetMyQuestionDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetMyQuestionDraftResponse, err error)
 	// GetMyReceipt 查看本人交卷回执。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyReceipt(ctx context.Context, req *AssessmentTenantServiceGetMyReceiptRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetMyReceiptResponse, err error)
+	// GetMyReport 重新核验报告依赖并审计本人读取。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyReport(ctx context.Context, req *AssessmentTenantServiceGetMyReportRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetMyReportResponse, err error)
+	// GetMyReportTemplateDraft 获取本人测评定义详情
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyReportTemplateDraft(ctx context.Context, req *AssessmentTenantServiceGetMyReportTemplateDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetMyReportTemplateDraftResponse, err error)
 	// GetMyResult 查看本人已公布结果。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyResult(ctx context.Context, req *AssessmentTenantServiceGetMyResultRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetMyResultResponse, err error)
-	// GetMyRubricDraft 获取本人评分量规详情
+	// GetMyRubricDraft 获取本人测评定义详情
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyRubricDraft(ctx context.Context, req *AssessmentTenantServiceGetMyRubricDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetMyRubricDraftResponse, err error)
 	// GetPaperPublication 查询试卷审批申请
@@ -2456,9 +3194,21 @@ type AssessmentTenantServiceHTTPClient interface {
 	// GetQuestionVersion 查看指定题目版本。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetQuestionVersion(ctx context.Context, req *AssessmentTenantServiceGetQuestionVersionRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetQuestionVersionResponse, err error)
+	// GetRatingReview 查看获准复核的评分原件。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetRatingReview(ctx context.Context, req *AssessmentTenantServiceGetRatingReviewRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetRatingReviewResponse, err error)
 	// GetRegradeProgress 回查重评进度。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetRegradeProgress(ctx context.Context, req *AssessmentTenantServiceGetRegradeProgressRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetRegradeProgressResponse, err error)
+	// GetReportTemplatePublication 查询报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportTemplatePublication(ctx context.Context, req *AssessmentTenantServiceGetReportTemplatePublicationRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetReportTemplatePublicationResponse, err error)
+	// GetReportTemplateVersion 查看指定报告模板版本。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportTemplateVersion(ctx context.Context, req *AssessmentTenantServiceGetReportTemplateVersionRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetReportTemplateVersionResponse, err error)
+	// GetResult 负责人读取批次内当前有效的公布版。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetResult(ctx context.Context, req *AssessmentTenantServiceGetResultRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetResultResponse, err error)
 	// GetReviewTask 查看分配给本人的匿名答卷题位。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetReviewTask(ctx context.Context, req *AssessmentTenantServiceGetReviewTaskRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceGetReviewTaskResponse, err error)
@@ -2477,6 +3227,12 @@ type AssessmentTenantServiceHTTPClient interface {
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(ctx context.Context, req *AssessmentTenantServiceHealthRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceHealthResponse, err error)
+	// IssueMyReport 为本人已公布的作答生成私有报告。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	IssueMyReport(ctx context.Context, req *AssessmentTenantServiceIssueMyReportRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceIssueMyReportResponse, err error)
+	// IssueReport 按已公布结果签发报告并锁定输入。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	IssueReport(ctx context.Context, req *AssessmentTenantServiceIssueReportRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceIssueReportResponse, err error)
 	// ListAiGradeRuns 查询不含模型正文的执行摘要。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListAiGradeRuns(ctx context.Context, req *AssessmentTenantServiceListAiGradeRunsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListAiGradeRunsResponse, err error)
@@ -2501,6 +3257,9 @@ type AssessmentTenantServiceHTTPClient interface {
 	// ListManagedQuestions 查询可管理的题目。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListManagedQuestions(ctx context.Context, req *AssessmentTenantServiceListManagedQuestionsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListManagedQuestionsResponse, err error)
+	// ListManagedReportTemplates 查询可管理的报告模板。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListManagedReportTemplates(ctx context.Context, req *AssessmentTenantServiceListManagedReportTemplatesRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListManagedReportTemplatesResponse, err error)
 	// ListManagedResults 分页查询场次成绩。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListManagedResults(ctx context.Context, req *AssessmentTenantServiceListManagedResultsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListManagedResultsResponse, err error)
@@ -2510,16 +3269,25 @@ type AssessmentTenantServiceHTTPClient interface {
 	// ListMyAttempts 查询本人历次作答。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyAttempts(ctx context.Context, req *AssessmentTenantServiceListMyAttemptsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListMyAttemptsResponse, err error)
+	// ListMyEvaluationTasks 查询本人可办理的独立评分任务。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyEvaluationTasks(ctx context.Context, req *AssessmentTenantServiceListMyEvaluationTasksRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListMyEvaluationTasksResponse, err error)
 	// ListMyMistakes 查看本人错题本。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyMistakes(ctx context.Context, req *AssessmentTenantServiceListMyMistakesRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListMyMistakesResponse, err error)
-	// ListMyPaperDrafts 获取本人试卷列表
+	// ListMyPaperDrafts 获取本人测评定义列表
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyPaperDrafts(ctx context.Context, req *AssessmentTenantServiceListMyPaperDraftsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListMyPaperDraftsResponse, err error)
-	// ListMyQuestionDrafts 获取本人题目列表
+	// ListMyQuestionDrafts 获取本人测评定义列表
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyQuestionDrafts(ctx context.Context, req *AssessmentTenantServiceListMyQuestionDraftsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListMyQuestionDraftsResponse, err error)
-	// ListMyRubricDrafts 获取本人评分量规列表
+	// ListMyReportTemplateDrafts 获取本人测评定义列表
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyReportTemplateDrafts(ctx context.Context, req *AssessmentTenantServiceListMyReportTemplateDraftsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListMyReportTemplateDraftsResponse, err error)
+	// ListMyReports 列出当前仍有权读取的签发版。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyReports(ctx context.Context, req *AssessmentTenantServiceListMyReportsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListMyReportsResponse, err error)
+	// ListMyRubricDrafts 获取本人测评定义列表
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyRubricDrafts(ctx context.Context, req *AssessmentTenantServiceListMyRubricDraftsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListMyRubricDraftsResponse, err error)
 	// ListPaperVersions 查询试卷版本历史。
@@ -2531,6 +3299,12 @@ type AssessmentTenantServiceHTTPClient interface {
 	// ListQuestionVersions 查询题目版本历史。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListQuestionVersions(ctx context.Context, req *AssessmentTenantServiceListQuestionVersionsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListQuestionVersionsResponse, err error)
+	// ListRatingReviews 在本批次内查询待复核的评价。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListRatingReviews(ctx context.Context, req *AssessmentTenantServiceListRatingReviewsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListRatingReviewsResponse, err error)
+	// ListReportTemplateVersions 查询报告模板版本历史。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListReportTemplateVersions(ctx context.Context, req *AssessmentTenantServiceListReportTemplateVersionsRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListReportTemplateVersionsResponse, err error)
 	// ListReviewTasks 查询阅卷任务。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListReviewTasks(ctx context.Context, req *AssessmentTenantServiceListReviewTasksRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceListReviewTasksResponse, err error)
@@ -2564,21 +3338,36 @@ type AssessmentTenantServiceHTTPClient interface {
 	// RestrictQuestion 收窄题目授权或停用。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestrictQuestion(ctx context.Context, req *AssessmentTenantServiceRestrictQuestionRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceRestrictQuestionResponse, err error)
+	// RestrictReportTemplate 收窄报告模板授权或停用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RestrictReportTemplate(ctx context.Context, req *AssessmentTenantServiceRestrictReportTemplateRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceRestrictReportTemplateResponse, err error)
 	// RestrictRubric 收窄评分量规授权或停用。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestrictRubric(ctx context.Context, req *AssessmentTenantServiceRestrictRubricRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceRestrictRubricResponse, err error)
+	// ReviewRating 独立复核或退回并开启新轮次。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ReviewRating(ctx context.Context, req *AssessmentTenantServiceReviewRatingRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceReviewRatingResponse, err error)
+	// RevokeResult 撤回指定公布版并按实际有效结果重新择优。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RevokeResult(ctx context.Context, req *AssessmentTenantServiceRevokeResultRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceRevokeResultResponse, err error)
 	// SaveAssignment 保存测评安排草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SaveAssignment(ctx context.Context, req *AssessmentTenantServiceSaveAssignmentRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSaveAssignmentResponse, err error)
 	// SaveMyAnswers 批量保存本人答案。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyAnswers(ctx context.Context, req *AssessmentTenantServiceSaveMyAnswersRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSaveMyAnswersResponse, err error)
+	// SaveMyRating 保存本人评分草稿。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SaveMyRating(ctx context.Context, req *AssessmentTenantServiceSaveMyRatingRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSaveMyRatingResponse, err error)
 	// SavePaperDraft 保存试卷草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SavePaperDraft(ctx context.Context, req *AssessmentTenantServiceSavePaperDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSavePaperDraftResponse, err error)
 	// SaveQuestionDraft 保存题目草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SaveQuestionDraft(ctx context.Context, req *AssessmentTenantServiceSaveQuestionDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSaveQuestionDraftResponse, err error)
+	// SaveReportTemplateDraft 保存报告模板草稿。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SaveReportTemplateDraft(ctx context.Context, req *AssessmentTenantServiceSaveReportTemplateDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSaveReportTemplateDraftResponse, err error)
 	// SaveRubricDraft 保存评分量规草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SaveRubricDraft(ctx context.Context, req *AssessmentTenantServiceSaveRubricDraftRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSaveRubricDraftResponse, err error)
@@ -2591,6 +3380,9 @@ type AssessmentTenantServiceHTTPClient interface {
 	// SetMyMistakeHidden 设置本人错题隐藏偏好。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SetMyMistakeHidden(ctx context.Context, req *AssessmentTenantServiceSetMyMistakeHiddenRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSetMyMistakeHiddenResponse, err error)
+	// SetReportDisclosure 为指定读者授权或撤回报告。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SetReportDisclosure(ctx context.Context, req *AssessmentTenantServiceSetReportDisclosureRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSetReportDisclosureResponse, err error)
 	// SignMyMedia 获取本人作答题位的短时媒体凭证。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SignMyMedia(ctx context.Context, req *AssessmentTenantServiceSignMyMediaRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSignMyMediaResponse, err error)
@@ -2606,12 +3398,18 @@ type AssessmentTenantServiceHTTPClient interface {
 	// SubmitMyAttempt 提交本人答卷。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SubmitMyAttempt(ctx context.Context, req *AssessmentTenantServiceSubmitMyAttemptRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSubmitMyAttemptResponse, err error)
+	// SubmitMyRating 正式交分并封存原件。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SubmitMyRating(ctx context.Context, req *AssessmentTenantServiceSubmitMyRatingRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSubmitMyRatingResponse, err error)
 	// SubmitPaperPublication 提交试卷审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitPaperPublication(ctx context.Context, req *AssessmentTenantServiceSubmitPaperPublicationRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSubmitPaperPublicationResponse, err error)
 	// SubmitQuestionPublication 提交题目审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitQuestionPublication(ctx context.Context, req *AssessmentTenantServiceSubmitQuestionPublicationRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSubmitQuestionPublicationResponse, err error)
+	// SubmitReportTemplatePublication 提交报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SubmitReportTemplatePublication(ctx context.Context, req *AssessmentTenantServiceSubmitReportTemplatePublicationRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSubmitReportTemplatePublicationResponse, err error)
 	// SubmitRubricPublication 提交量规审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitRubricPublication(ctx context.Context, req *AssessmentTenantServiceSubmitRubricPublicationRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceSubmitRubricPublicationResponse, err error)
@@ -2627,6 +3425,9 @@ type AssessmentTenantServiceHTTPClient interface {
 	// WithdrawQuestionPublication 撤回题目审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	WithdrawQuestionPublication(ctx context.Context, req *AssessmentTenantServiceWithdrawQuestionPublicationRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceWithdrawQuestionPublicationResponse, err error)
+	// WithdrawReportTemplatePublication 撤回报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	WithdrawReportTemplatePublication(ctx context.Context, req *AssessmentTenantServiceWithdrawReportTemplatePublicationRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceWithdrawReportTemplatePublicationResponse, err error)
 	// WithdrawRubricPublication 撤回量规审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	WithdrawRubricPublication(ctx context.Context, req *AssessmentTenantServiceWithdrawRubricPublicationRequest, opts ...http.CallOption) (rsp *AssessmentTenantServiceWithdrawRubricPublicationResponse, err error)
@@ -2754,6 +3555,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) BuildPaperDraft(ctx context.Cont
 	return &out, nil
 }
 
+// CalculateEvaluation 按生效规则汇总已采纳的评价。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) CalculateEvaluation(ctx context.Context, in *AssessmentTenantServiceCalculateEvaluationRequest, opts ...http.CallOption) (*AssessmentTenantServiceCalculateEvaluationResponse, error) {
+	var out AssessmentTenantServiceCalculateEvaluationResponse
+	pattern := "/api/tenant/v1/shared/assessment/evaluations:calculate"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceCalculateEvaluation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ChangeAssignment 调整场次或收窄授权。
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) ChangeAssignment(ctx context.Context, in *AssessmentTenantServiceChangeAssignmentRequest, opts ...http.CallOption) (*AssessmentTenantServiceChangeAssignmentResponse, error) {
@@ -2802,6 +3622,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) CleanOrphanDraft(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAssessmentTenantServiceCleanOrphanDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ComposeResult 按批准的映射及计划合成并公布目标结果。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) ComposeResult(ctx context.Context, in *AssessmentTenantServiceComposeResultRequest, opts ...http.CallOption) (*AssessmentTenantServiceComposeResultResponse, error) {
+	var out AssessmentTenantServiceComposeResultResponse
+	pattern := "/api/tenant/v1/shared/assessment/results:compose"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceComposeResult),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2887,6 +3726,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) DiscardQuestionDraft(ctx context
 	return &out, nil
 }
 
+// DiscardReportTemplateDraft 丢弃本人报告模板草稿。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) DiscardReportTemplateDraft(ctx context.Context, in *AssessmentTenantServiceDiscardReportTemplateDraftRequest, opts ...http.CallOption) (*AssessmentTenantServiceDiscardReportTemplateDraftResponse, error) {
+	var out AssessmentTenantServiceDiscardReportTemplateDraftResponse
+	pattern := "/api/tenant/v1/shared/assessment/reportTemplateDrafts:discard"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceDiscardReportTemplateDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // DiscardRubricDraft 丢弃本人评分量规草稿。
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) DiscardRubricDraft(ctx context.Context, in *AssessmentTenantServiceDiscardRubricDraftRequest, opts ...http.CallOption) (*AssessmentTenantServiceDiscardRubricDraftResponse, error) {
@@ -2906,6 +3764,24 @@ func (c *AssessmentTenantServiceHTTPClientImpl) DiscardRubricDraft(ctx context.C
 	return &out, nil
 }
 
+// DownloadMyReport 下载前逐份复核授权、有效期和输入版本。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) DownloadMyReport(ctx context.Context, in *AssessmentTenantServiceDownloadMyReportRequest, opts ...http.CallOption) (*AssessmentTenantServiceDownloadMyReportResponse, error) {
+	var out AssessmentTenantServiceDownloadMyReportResponse
+	pattern := "/api/tenant/v1/shared/assessment/me/reportArtifacts/{artifact_id}"
+	path := http.BuildPath("/api/tenant/v1/shared/assessment/me/reportArtifacts/"+url.PathEscape(in.GetArtifactId()), in, http.WithQueryParams(), http.WithOmitFields("artifactId"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceDownloadMyReport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // DownloadResults 核验后下载本次导出。
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) DownloadResults(ctx context.Context, in *AssessmentTenantServiceDownloadResultsRequest, opts ...http.CallOption) (*AssessmentTenantServiceDownloadResultsResponse, error) {
@@ -2916,6 +3792,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) DownloadResults(ctx context.Cont
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAssessmentTenantServiceDownloadResults),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ExportMyReports 按授权生成短期报告文件或压缩包。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) ExportMyReports(ctx context.Context, in *AssessmentTenantServiceExportMyReportsRequest, opts ...http.CallOption) (*AssessmentTenantServiceExportMyReportsResponse, error) {
+	var out AssessmentTenantServiceExportMyReportsResponse
+	pattern := "/api/tenant/v1/shared/assessment/me/reports:export"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceExportMyReports),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3071,6 +3966,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) GetMyAttempt(ctx context.Context
 	return &out, nil
 }
 
+// GetMyEvaluationTask 回读本人的评分表、草稿与交分。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) GetMyEvaluationTask(ctx context.Context, in *AssessmentTenantServiceGetMyEvaluationTaskRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetMyEvaluationTaskResponse, error) {
+	var out AssessmentTenantServiceGetMyEvaluationTaskResponse
+	pattern := "/api/tenant/v1/shared/assessment/me/evaluations:detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceGetMyEvaluationTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetMyMistake 查看本人错题证据。
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) GetMyMistake(ctx context.Context, in *AssessmentTenantServiceGetMyMistakeRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetMyMistakeResponse, error) {
@@ -3089,7 +4003,7 @@ func (c *AssessmentTenantServiceHTTPClientImpl) GetMyMistake(ctx context.Context
 	return &out, nil
 }
 
-// GetMyPaperDraft 获取本人试卷详情
+// GetMyPaperDraft 获取本人测评定义详情
 // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) GetMyPaperDraft(ctx context.Context, in *AssessmentTenantServiceGetMyPaperDraftRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetMyPaperDraftResponse, error) {
 	var out AssessmentTenantServiceGetMyPaperDraftResponse
@@ -3107,7 +4021,7 @@ func (c *AssessmentTenantServiceHTTPClientImpl) GetMyPaperDraft(ctx context.Cont
 	return &out, nil
 }
 
-// GetMyQuestionDraft 获取本人题目详情
+// GetMyQuestionDraft 获取本人测评定义详情
 // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) GetMyQuestionDraft(ctx context.Context, in *AssessmentTenantServiceGetMyQuestionDraftRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetMyQuestionDraftResponse, error) {
 	var out AssessmentTenantServiceGetMyQuestionDraftResponse
@@ -3143,6 +4057,42 @@ func (c *AssessmentTenantServiceHTTPClientImpl) GetMyReceipt(ctx context.Context
 	return &out, nil
 }
 
+// GetMyReport 重新核验报告依赖并审计本人读取。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) GetMyReport(ctx context.Context, in *AssessmentTenantServiceGetMyReportRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetMyReportResponse, error) {
+	var out AssessmentTenantServiceGetMyReportResponse
+	pattern := "/api/tenant/v1/shared/assessment/me/reports/{edition_id}"
+	path := http.BuildPath("/api/tenant/v1/shared/assessment/me/reports/"+url.PathEscape(in.GetEditionId()), in, http.WithQueryParams(), http.WithOmitFields("editionId"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceGetMyReport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMyReportTemplateDraft 获取本人测评定义详情
+// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) GetMyReportTemplateDraft(ctx context.Context, in *AssessmentTenantServiceGetMyReportTemplateDraftRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetMyReportTemplateDraftResponse, error) {
+	var out AssessmentTenantServiceGetMyReportTemplateDraftResponse
+	pattern := "/api/tenant/v1/shared/assessment/me/reportTemplateDrafts/{id}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceGetMyReportTemplateDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetMyResult 查看本人已公布结果。
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) GetMyResult(ctx context.Context, in *AssessmentTenantServiceGetMyResultRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetMyResultResponse, error) {
@@ -3161,7 +4111,7 @@ func (c *AssessmentTenantServiceHTTPClientImpl) GetMyResult(ctx context.Context,
 	return &out, nil
 }
 
-// GetMyRubricDraft 获取本人评分量规详情
+// GetMyRubricDraft 获取本人测评定义详情
 // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) GetMyRubricDraft(ctx context.Context, in *AssessmentTenantServiceGetMyRubricDraftRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetMyRubricDraftResponse, error) {
 	var out AssessmentTenantServiceGetMyRubricDraftResponse
@@ -3219,8 +4169,8 @@ func (c *AssessmentTenantServiceHTTPClientImpl) GetPaperVersion(ctx context.Cont
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) GetParticipantSubmission(ctx context.Context, in *AssessmentTenantServiceGetParticipantSubmissionRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetParticipantSubmissionResponse, error) {
 	var out AssessmentTenantServiceGetParticipantSubmissionResponse
-	pattern := "/api/tenant/v1/shared/assessment/participantSubmissions/{submission_id}"
-	path := http.BuildPath("/api/tenant/v1/shared/assessment/participantSubmissions/"+url.PathEscape(in.GetSubmissionId()), in, http.WithQueryParams(), http.WithOmitFields("submissionId"))
+	pattern := "/api/tenant/v1/shared/assessment/participantSubmissions/{attempt_id}"
+	path := http.BuildPath("/api/tenant/v1/shared/assessment/participantSubmissions/"+url.PathEscape(in.GetAttemptId()), in, http.WithQueryParams(), http.WithOmitFields("attemptId"))
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationAssessmentTenantServiceGetParticipantSubmission),
@@ -3287,6 +4237,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) GetQuestionVersion(ctx context.C
 	return &out, nil
 }
 
+// GetRatingReview 查看获准复核的评分原件。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) GetRatingReview(ctx context.Context, in *AssessmentTenantServiceGetRatingReviewRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetRatingReviewResponse, error) {
+	var out AssessmentTenantServiceGetRatingReviewResponse
+	pattern := "/api/tenant/v1/shared/assessment/ratingReviews:detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceGetRatingReview),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetRegradeProgress 回查重评进度。
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) GetRegradeProgress(ctx context.Context, in *AssessmentTenantServiceGetRegradeProgressRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetRegradeProgressResponse, error) {
@@ -3296,6 +4265,60 @@ func (c *AssessmentTenantServiceHTTPClientImpl) GetRegradeProgress(ctx context.C
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationAssessmentTenantServiceGetRegradeProgress),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetReportTemplatePublication 查询报告模板审批申请
+// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) GetReportTemplatePublication(ctx context.Context, in *AssessmentTenantServiceGetReportTemplatePublicationRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetReportTemplatePublicationResponse, error) {
+	var out AssessmentTenantServiceGetReportTemplatePublicationResponse
+	pattern := "/api/tenant/v1/shared/assessment/reportTemplatePublications/{application_id}"
+	path := http.BuildPath("/api/tenant/v1/shared/assessment/reportTemplatePublications/"+url.PathEscape(in.GetApplicationId()), in, http.WithQueryParams(), http.WithOmitFields("applicationId"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceGetReportTemplatePublication),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetReportTemplateVersion 查看指定报告模板版本。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) GetReportTemplateVersion(ctx context.Context, in *AssessmentTenantServiceGetReportTemplateVersionRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetReportTemplateVersionResponse, error) {
+	var out AssessmentTenantServiceGetReportTemplateVersionResponse
+	pattern := "/api/tenant/v1/shared/assessment/reportTemplates/{resource_id}/versions/{version_id}"
+	path := http.BuildPath("/api/tenant/v1/shared/assessment/reportTemplates/"+url.PathEscape(in.GetResourceId())+"/versions/"+url.PathEscape(in.GetVersionId()), in, http.WithQueryParams(), http.WithOmitFields("resourceId", "versionId"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceGetReportTemplateVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetResult 负责人读取批次内当前有效的公布版。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) GetResult(ctx context.Context, in *AssessmentTenantServiceGetResultRequest, opts ...http.CallOption) (*AssessmentTenantServiceGetResultResponse, error) {
+	var out AssessmentTenantServiceGetResultResponse
+	pattern := "/api/tenant/v1/shared/assessment/results/{result_id}"
+	path := http.BuildPath("/api/tenant/v1/shared/assessment/results/"+url.PathEscape(in.GetResultId()), in, http.WithQueryParams(), http.WithOmitFields("resultId"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceGetResult),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -3407,6 +4430,44 @@ func (c *AssessmentTenantServiceHTTPClientImpl) Health(ctx context.Context, in *
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// IssueMyReport 为本人已公布的作答生成私有报告。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) IssueMyReport(ctx context.Context, in *AssessmentTenantServiceIssueMyReportRequest, opts ...http.CallOption) (*AssessmentTenantServiceIssueMyReportResponse, error) {
+	var out AssessmentTenantServiceIssueMyReportResponse
+	pattern := "/api/tenant/v1/shared/assessment/me/reports:issue"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceIssueMyReport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// IssueReport 按已公布结果签发报告并锁定输入。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) IssueReport(ctx context.Context, in *AssessmentTenantServiceIssueReportRequest, opts ...http.CallOption) (*AssessmentTenantServiceIssueReportResponse, error) {
+	var out AssessmentTenantServiceIssueReportResponse
+	pattern := "/api/tenant/v1/shared/assessment/reports:issue"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceIssueReport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3565,6 +4626,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) ListManagedQuestions(ctx context
 	return &out, nil
 }
 
+// ListManagedReportTemplates 查询可管理的报告模板。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) ListManagedReportTemplates(ctx context.Context, in *AssessmentTenantServiceListManagedReportTemplatesRequest, opts ...http.CallOption) (*AssessmentTenantServiceListManagedReportTemplatesResponse, error) {
+	var out AssessmentTenantServiceListManagedReportTemplatesResponse
+	pattern := "/api/tenant/v1/shared/assessment/managed/reportTemplates:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceListManagedReportTemplates),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListManagedResults 分页查询场次成绩。
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) ListManagedResults(ctx context.Context, in *AssessmentTenantServiceListManagedResultsRequest, opts ...http.CallOption) (*AssessmentTenantServiceListManagedResultsResponse, error) {
@@ -3622,6 +4702,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) ListMyAttempts(ctx context.Conte
 	return &out, nil
 }
 
+// ListMyEvaluationTasks 查询本人可办理的独立评分任务。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) ListMyEvaluationTasks(ctx context.Context, in *AssessmentTenantServiceListMyEvaluationTasksRequest, opts ...http.CallOption) (*AssessmentTenantServiceListMyEvaluationTasksResponse, error) {
+	var out AssessmentTenantServiceListMyEvaluationTasksResponse
+	pattern := "/api/tenant/v1/shared/assessment/me/evaluations:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceListMyEvaluationTasks),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListMyMistakes 查看本人错题本。
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) ListMyMistakes(ctx context.Context, in *AssessmentTenantServiceListMyMistakesRequest, opts ...http.CallOption) (*AssessmentTenantServiceListMyMistakesResponse, error) {
@@ -3641,7 +4740,7 @@ func (c *AssessmentTenantServiceHTTPClientImpl) ListMyMistakes(ctx context.Conte
 	return &out, nil
 }
 
-// ListMyPaperDrafts 获取本人试卷列表
+// ListMyPaperDrafts 获取本人测评定义列表
 // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) ListMyPaperDrafts(ctx context.Context, in *AssessmentTenantServiceListMyPaperDraftsRequest, opts ...http.CallOption) (*AssessmentTenantServiceListMyPaperDraftsResponse, error) {
 	var out AssessmentTenantServiceListMyPaperDraftsResponse
@@ -3660,7 +4759,7 @@ func (c *AssessmentTenantServiceHTTPClientImpl) ListMyPaperDrafts(ctx context.Co
 	return &out, nil
 }
 
-// ListMyQuestionDrafts 获取本人题目列表
+// ListMyQuestionDrafts 获取本人测评定义列表
 // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) ListMyQuestionDrafts(ctx context.Context, in *AssessmentTenantServiceListMyQuestionDraftsRequest, opts ...http.CallOption) (*AssessmentTenantServiceListMyQuestionDraftsResponse, error) {
 	var out AssessmentTenantServiceListMyQuestionDraftsResponse
@@ -3679,7 +4778,45 @@ func (c *AssessmentTenantServiceHTTPClientImpl) ListMyQuestionDrafts(ctx context
 	return &out, nil
 }
 
-// ListMyRubricDrafts 获取本人评分量规列表
+// ListMyReportTemplateDrafts 获取本人测评定义列表
+// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) ListMyReportTemplateDrafts(ctx context.Context, in *AssessmentTenantServiceListMyReportTemplateDraftsRequest, opts ...http.CallOption) (*AssessmentTenantServiceListMyReportTemplateDraftsResponse, error) {
+	var out AssessmentTenantServiceListMyReportTemplateDraftsResponse
+	pattern := "/api/tenant/v1/shared/assessment/me/reportTemplateDrafts:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceListMyReportTemplateDrafts),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMyReports 列出当前仍有权读取的签发版。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) ListMyReports(ctx context.Context, in *AssessmentTenantServiceListMyReportsRequest, opts ...http.CallOption) (*AssessmentTenantServiceListMyReportsResponse, error) {
+	var out AssessmentTenantServiceListMyReportsResponse
+	pattern := "/api/tenant/v1/shared/assessment/me/reports:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceListMyReports),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMyRubricDrafts 获取本人测评定义列表
 // 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) ListMyRubricDrafts(ctx context.Context, in *AssessmentTenantServiceListMyRubricDraftsRequest, opts ...http.CallOption) (*AssessmentTenantServiceListMyRubricDraftsResponse, error) {
 	var out AssessmentTenantServiceListMyRubricDraftsResponse
@@ -3746,6 +4883,44 @@ func (c *AssessmentTenantServiceHTTPClientImpl) ListQuestionVersions(ctx context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAssessmentTenantServiceListQuestionVersions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListRatingReviews 在本批次内查询待复核的评价。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) ListRatingReviews(ctx context.Context, in *AssessmentTenantServiceListRatingReviewsRequest, opts ...http.CallOption) (*AssessmentTenantServiceListRatingReviewsResponse, error) {
+	var out AssessmentTenantServiceListRatingReviewsResponse
+	pattern := "/api/tenant/v1/shared/assessment/ratingReviews:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceListRatingReviews),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListReportTemplateVersions 查询报告模板版本历史。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) ListReportTemplateVersions(ctx context.Context, in *AssessmentTenantServiceListReportTemplateVersionsRequest, opts ...http.CallOption) (*AssessmentTenantServiceListReportTemplateVersionsResponse, error) {
+	var out AssessmentTenantServiceListReportTemplateVersionsResponse
+	pattern := "/api/tenant/v1/shared/assessment/reportTemplateVersions:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceListReportTemplateVersions),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3964,6 +5139,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) RestrictQuestion(ctx context.Con
 	return &out, nil
 }
 
+// RestrictReportTemplate 收窄报告模板授权或停用。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) RestrictReportTemplate(ctx context.Context, in *AssessmentTenantServiceRestrictReportTemplateRequest, opts ...http.CallOption) (*AssessmentTenantServiceRestrictReportTemplateResponse, error) {
+	var out AssessmentTenantServiceRestrictReportTemplateResponse
+	pattern := "/api/tenant/v1/shared/assessment/reportTemplates:restrict"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceRestrictReportTemplate),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // RestrictRubric 收窄评分量规授权或停用。
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) RestrictRubric(ctx context.Context, in *AssessmentTenantServiceRestrictRubricRequest, opts ...http.CallOption) (*AssessmentTenantServiceRestrictRubricResponse, error) {
@@ -3974,6 +5168,44 @@ func (c *AssessmentTenantServiceHTTPClientImpl) RestrictRubric(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAssessmentTenantServiceRestrictRubric),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReviewRating 独立复核或退回并开启新轮次。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) ReviewRating(ctx context.Context, in *AssessmentTenantServiceReviewRatingRequest, opts ...http.CallOption) (*AssessmentTenantServiceReviewRatingResponse, error) {
+	var out AssessmentTenantServiceReviewRatingResponse
+	pattern := "/api/tenant/v1/shared/assessment/ratingReviews:decide"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceReviewRating),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RevokeResult 撤回指定公布版并按实际有效结果重新择优。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) RevokeResult(ctx context.Context, in *AssessmentTenantServiceRevokeResultRequest, opts ...http.CallOption) (*AssessmentTenantServiceRevokeResultResponse, error) {
+	var out AssessmentTenantServiceRevokeResultResponse
+	pattern := "/api/tenant/v1/shared/assessment/results:revoke"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceRevokeResult),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4021,6 +5253,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) SaveMyAnswers(ctx context.Contex
 	return &out, nil
 }
 
+// SaveMyRating 保存本人评分草稿。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) SaveMyRating(ctx context.Context, in *AssessmentTenantServiceSaveMyRatingRequest, opts ...http.CallOption) (*AssessmentTenantServiceSaveMyRatingResponse, error) {
+	var out AssessmentTenantServiceSaveMyRatingResponse
+	pattern := "/api/tenant/v1/shared/assessment/me/evaluations:save"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceSaveMyRating),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // SavePaperDraft 保存试卷草稿。
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) SavePaperDraft(ctx context.Context, in *AssessmentTenantServiceSavePaperDraftRequest, opts ...http.CallOption) (*AssessmentTenantServiceSavePaperDraftResponse, error) {
@@ -4050,6 +5301,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) SaveQuestionDraft(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAssessmentTenantServiceSaveQuestionDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveReportTemplateDraft 保存报告模板草稿。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) SaveReportTemplateDraft(ctx context.Context, in *AssessmentTenantServiceSaveReportTemplateDraftRequest, opts ...http.CallOption) (*AssessmentTenantServiceSaveReportTemplateDraftResponse, error) {
+	var out AssessmentTenantServiceSaveReportTemplateDraftResponse
+	pattern := "/api/tenant/v1/shared/assessment/reportTemplateDrafts:save"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceSaveReportTemplateDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4126,6 +5396,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) SetMyMistakeHidden(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAssessmentTenantServiceSetMyMistakeHidden),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SetReportDisclosure 为指定读者授权或撤回报告。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) SetReportDisclosure(ctx context.Context, in *AssessmentTenantServiceSetReportDisclosureRequest, opts ...http.CallOption) (*AssessmentTenantServiceSetReportDisclosureResponse, error) {
+	var out AssessmentTenantServiceSetReportDisclosureResponse
+	pattern := "/api/tenant/v1/shared/assessment/reportDisclosures:set"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceSetReportDisclosure),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4230,6 +5519,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) SubmitMyAttempt(ctx context.Cont
 	return &out, nil
 }
 
+// SubmitMyRating 正式交分并封存原件。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) SubmitMyRating(ctx context.Context, in *AssessmentTenantServiceSubmitMyRatingRequest, opts ...http.CallOption) (*AssessmentTenantServiceSubmitMyRatingResponse, error) {
+	var out AssessmentTenantServiceSubmitMyRatingResponse
+	pattern := "/api/tenant/v1/shared/assessment/me/evaluations:submit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceSubmitMyRating),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // SubmitPaperPublication 提交试卷审批申请
 // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AssessmentTenantServiceHTTPClientImpl) SubmitPaperPublication(ctx context.Context, in *AssessmentTenantServiceSubmitPaperPublicationRequest, opts ...http.CallOption) (*AssessmentTenantServiceSubmitPaperPublicationResponse, error) {
@@ -4259,6 +5567,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) SubmitQuestionPublication(ctx co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAssessmentTenantServiceSubmitQuestionPublication),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitReportTemplatePublication 提交报告模板审批申请
+// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) SubmitReportTemplatePublication(ctx context.Context, in *AssessmentTenantServiceSubmitReportTemplatePublicationRequest, opts ...http.CallOption) (*AssessmentTenantServiceSubmitReportTemplatePublicationResponse, error) {
+	var out AssessmentTenantServiceSubmitReportTemplatePublicationResponse
+	pattern := "/api/tenant/v1/shared/assessment/reportTemplates:submit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceSubmitReportTemplatePublication),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4354,6 +5681,25 @@ func (c *AssessmentTenantServiceHTTPClientImpl) WithdrawQuestionPublication(ctx 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAssessmentTenantServiceWithdrawQuestionPublication),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// WithdrawReportTemplatePublication 撤回报告模板审批申请
+// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AssessmentTenantServiceHTTPClientImpl) WithdrawReportTemplatePublication(ctx context.Context, in *AssessmentTenantServiceWithdrawReportTemplatePublicationRequest, opts ...http.CallOption) (*AssessmentTenantServiceWithdrawReportTemplatePublicationResponse, error) {
+	var out AssessmentTenantServiceWithdrawReportTemplatePublicationResponse
+	pattern := "/api/tenant/v1/shared/assessment/reportTemplates:withdraw"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAssessmentTenantServiceWithdrawReportTemplatePublication),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -28,7 +28,7 @@ var File_base_analysis_v1_service_platform_proto protoreflect.FileDescriptor
 
 const file_base_analysis_v1_service_platform_proto_rawDesc = "" +
 	"\n" +
-	"'base/analysis/v1/service_platform.proto\x12\x10base.analysis.v1\x1a\x19apicommon/v1/access.proto\x1a#base/analysis/v1/message_auto.proto\x1a+base/analysis/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\x83s\n" +
+	"'base/analysis/v1/service_platform.proto\x12\x10base.analysis.v1\x1a\x19apicommon/v1/access.proto\x1a#base/analysis/v1/message_auto.proto\x1a+base/analysis/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xb9x\n" +
 	"\x17AnalysisPlatformService\x12\xe4\x01\n" +
 	"\x06Health\x126.base.analysis.v1.AnalysisPlatformServiceHealthRequest\x1a7.base.analysis.v1.AnalysisPlatformServiceHealthResponse\"i\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02XZ/B-\n" +
 	"\x04HEAD\x12%/api/platform/v1/base/analysis/health\x12%/api/platform/v1/base/analysis/health\x12\xb6\x01\n" +
@@ -87,7 +87,10 @@ const file_base_analysis_v1_service_platform_proto_rawDesc = "" +
 	"\x17FindUniqueSchemaVersion\x12G.base.analysis.v1.AnalysisPlatformServiceFindUniqueSchemaVersionRequest\x1aH.base.analysis.v1.AnalysisPlatformServiceFindUniqueSchemaVersionResponse\"N\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02=:\x01*\"8/api/platform/v1/base/analysis/schemaVersions:findUnique\x12\xf8\x01\n" +
 	"\x16QuerySchemaVersionRows\x12F.base.analysis.v1.AnalysisPlatformServiceQuerySchemaVersionRowsRequest\x1aG.base.analysis.v1.AnalysisPlatformServiceQuerySchemaVersionRowsResponse\"M\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02<:\x01*\"7/api/platform/v1/base/analysis/schemaVersions:queryRows\x12\xeb\x01\n" +
 	"\x13CountSchemaVersions\x12C.base.analysis.v1.AnalysisPlatformServiceCountSchemaVersionsRequest\x1aD.base.analysis.v1.AnalysisPlatformServiceCountSchemaVersionsResponse\"I\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x028:\x01*\"3/api/platform/v1/base/analysis/schemaVersions:count\x12\xe7\x01\n" +
-	"\x12ListSchemaVersions\x12B.base.analysis.v1.AnalysisPlatformServiceListSchemaVersionsRequest\x1aC.base.analysis.v1.AnalysisPlatformServiceListSchemaVersionsResponse\"H\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x027:\x01*\"2/api/platform/v1/base/analysis/schemaVersions:list\x12\xc1\x01\n" +
+	"\x12ListSchemaVersions\x12B.base.analysis.v1.AnalysisPlatformServiceListSchemaVersionsRequest\x1aC.base.analysis.v1.AnalysisPlatformServiceListSchemaVersionsResponse\"H\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x027:\x01*\"2/api/platform/v1/base/analysis/schemaVersions:list\x12\xdf\x01\n" +
+	"\x10ListJobSummaries\x12@.base.analysis.v1.AnalysisPlatformServiceListJobSummariesRequest\x1aA.base.analysis.v1.AnalysisPlatformServiceListJobSummariesResponse\"F\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x025:\x01*\"0/api/platform/v1/base/analysis/jobSummaries:list\x12\xe9\x01\n" +
+	"\x12CancelJobBySummary\x12B.base.analysis.v1.AnalysisPlatformServiceCancelJobBySummaryRequest\x1aC.base.analysis.v1.AnalysisPlatformServiceCancelJobBySummaryResponse\"J\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02<:\x01*\"7/api/platform/v1/base/analysis/jobSummaries/{id}:cancel\x12\xe5\x01\n" +
+	"\x11RetryJobBySummary\x12A.base.analysis.v1.AnalysisPlatformServiceRetryJobBySummaryRequest\x1aB.base.analysis.v1.AnalysisPlatformServiceRetryJobBySummaryResponse\"I\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02;:\x01*\"6/api/platform/v1/base/analysis/jobSummaries/{id}:retry\x12\xc1\x01\n" +
 	"\tSubmitJob\x129.base.analysis.v1.AnalysisPlatformServiceSubmitJobRequest\x1a:.base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse\"=\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02/:\x01*\"*/api/platform/v1/base/analysis/jobs:submit\x12\xd3\x01\n" +
 	"\rGetJobRuntime\x12=.base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeRequest\x1a>.base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse\"C\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x06\x82\xd3\xe4\x93\x022\x120/api/platform/v1/base/analysis/jobs/{id}/runtime\x12\xc6\x01\n" +
 	"\tCancelJob\x129.base.analysis.v1.AnalysisPlatformServiceCancelJobRequest\x1a:.base.analysis.v1.AnalysisPlatformServiceCancelJobResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x024:\x01*\"//api/platform/v1/base/analysis/jobs/{id}:cancel\x12\xc2\x01\n" +
@@ -154,77 +157,83 @@ var file_base_analysis_v1_service_platform_proto_goTypes = []any{
 	(*AnalysisPlatformServiceQuerySchemaVersionRowsRequest)(nil),       // 54: base.analysis.v1.AnalysisPlatformServiceQuerySchemaVersionRowsRequest
 	(*AnalysisPlatformServiceCountSchemaVersionsRequest)(nil),          // 55: base.analysis.v1.AnalysisPlatformServiceCountSchemaVersionsRequest
 	(*AnalysisPlatformServiceListSchemaVersionsRequest)(nil),           // 56: base.analysis.v1.AnalysisPlatformServiceListSchemaVersionsRequest
-	(*AnalysisPlatformServiceSubmitJobRequest)(nil),                    // 57: base.analysis.v1.AnalysisPlatformServiceSubmitJobRequest
-	(*AnalysisPlatformServiceGetJobRuntimeRequest)(nil),                // 58: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeRequest
-	(*AnalysisPlatformServiceCancelJobRequest)(nil),                    // 59: base.analysis.v1.AnalysisPlatformServiceCancelJobRequest
-	(*AnalysisPlatformServiceRetryJobRequest)(nil),                     // 60: base.analysis.v1.AnalysisPlatformServiceRetryJobRequest
-	(*AnalysisPlatformServiceListJobOutputsRequest)(nil),               // 61: base.analysis.v1.AnalysisPlatformServiceListJobOutputsRequest
-	(*AnalysisPlatformServiceGetOutputAccessRequest)(nil),              // 62: base.analysis.v1.AnalysisPlatformServiceGetOutputAccessRequest
-	(*AnalysisPlatformServiceGetDashboardSummaryRequest)(nil),          // 63: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryRequest
-	(*AnalysisPlatformServiceHealthResponse)(nil),                      // 64: base.analysis.v1.AnalysisPlatformServiceHealthResponse
-	(*AnalysisPlatformServiceGetJobResponse)(nil),                      // 65: base.analysis.v1.AnalysisPlatformServiceGetJobResponse
-	(*AnalysisPlatformServiceBatchGetJobsResponse)(nil),                // 66: base.analysis.v1.AnalysisPlatformServiceBatchGetJobsResponse
-	(*AnalysisPlatformServiceFindUniqueJobResponse)(nil),               // 67: base.analysis.v1.AnalysisPlatformServiceFindUniqueJobResponse
-	(*AnalysisPlatformServiceQueryJobRowsResponse)(nil),                // 68: base.analysis.v1.AnalysisPlatformServiceQueryJobRowsResponse
-	(*AnalysisPlatformServiceCountJobsResponse)(nil),                   // 69: base.analysis.v1.AnalysisPlatformServiceCountJobsResponse
-	(*AnalysisPlatformServiceListJobsResponse)(nil),                    // 70: base.analysis.v1.AnalysisPlatformServiceListJobsResponse
-	(*AnalysisPlatformServiceGetJobStageResponse)(nil),                 // 71: base.analysis.v1.AnalysisPlatformServiceGetJobStageResponse
-	(*AnalysisPlatformServiceBatchGetJobStagesResponse)(nil),           // 72: base.analysis.v1.AnalysisPlatformServiceBatchGetJobStagesResponse
-	(*AnalysisPlatformServiceFindUniqueJobStageResponse)(nil),          // 73: base.analysis.v1.AnalysisPlatformServiceFindUniqueJobStageResponse
-	(*AnalysisPlatformServiceQueryJobStageRowsResponse)(nil),           // 74: base.analysis.v1.AnalysisPlatformServiceQueryJobStageRowsResponse
-	(*AnalysisPlatformServiceCountJobStagesResponse)(nil),              // 75: base.analysis.v1.AnalysisPlatformServiceCountJobStagesResponse
-	(*AnalysisPlatformServiceListJobStagesResponse)(nil),               // 76: base.analysis.v1.AnalysisPlatformServiceListJobStagesResponse
-	(*AnalysisPlatformServiceGetModelInvocationResponse)(nil),          // 77: base.analysis.v1.AnalysisPlatformServiceGetModelInvocationResponse
-	(*AnalysisPlatformServiceBatchGetModelInvocationsResponse)(nil),    // 78: base.analysis.v1.AnalysisPlatformServiceBatchGetModelInvocationsResponse
-	(*AnalysisPlatformServiceFindUniqueModelInvocationResponse)(nil),   // 79: base.analysis.v1.AnalysisPlatformServiceFindUniqueModelInvocationResponse
-	(*AnalysisPlatformServiceQueryModelInvocationRowsResponse)(nil),    // 80: base.analysis.v1.AnalysisPlatformServiceQueryModelInvocationRowsResponse
-	(*AnalysisPlatformServiceCountModelInvocationsResponse)(nil),       // 81: base.analysis.v1.AnalysisPlatformServiceCountModelInvocationsResponse
-	(*AnalysisPlatformServiceListModelInvocationsResponse)(nil),        // 82: base.analysis.v1.AnalysisPlatformServiceListModelInvocationsResponse
-	(*AnalysisPlatformServiceCreatePipelineResponse)(nil),              // 83: base.analysis.v1.AnalysisPlatformServiceCreatePipelineResponse
-	(*AnalysisPlatformServiceGetPipelineResponse)(nil),                 // 84: base.analysis.v1.AnalysisPlatformServiceGetPipelineResponse
-	(*AnalysisPlatformServiceBatchGetPipelinesResponse)(nil),           // 85: base.analysis.v1.AnalysisPlatformServiceBatchGetPipelinesResponse
-	(*AnalysisPlatformServiceFindUniquePipelineResponse)(nil),          // 86: base.analysis.v1.AnalysisPlatformServiceFindUniquePipelineResponse
-	(*AnalysisPlatformServiceQueryPipelineRowsResponse)(nil),           // 87: base.analysis.v1.AnalysisPlatformServiceQueryPipelineRowsResponse
-	(*AnalysisPlatformServiceCountPipelinesResponse)(nil),              // 88: base.analysis.v1.AnalysisPlatformServiceCountPipelinesResponse
-	(*AnalysisPlatformServiceListPipelinesResponse)(nil),               // 89: base.analysis.v1.AnalysisPlatformServiceListPipelinesResponse
-	(*AnalysisPlatformServiceCreatePipelineDraftResponse)(nil),         // 90: base.analysis.v1.AnalysisPlatformServiceCreatePipelineDraftResponse
-	(*AnalysisPlatformServiceReplacePipelineDraftContentResponse)(nil), // 91: base.analysis.v1.AnalysisPlatformServiceReplacePipelineDraftContentResponse
-	(*AnalysisPlatformServicePublishPipelineDraftResponse)(nil),        // 92: base.analysis.v1.AnalysisPlatformServicePublishPipelineDraftResponse
-	(*AnalysisPlatformServiceDiscardPipelineDraftResponse)(nil),        // 93: base.analysis.v1.AnalysisPlatformServiceDiscardPipelineDraftResponse
-	(*AnalysisPlatformServiceDeprecatePipelineVersionResponse)(nil),    // 94: base.analysis.v1.AnalysisPlatformServiceDeprecatePipelineVersionResponse
-	(*AnalysisPlatformServiceActivatePipelineVersionResponse)(nil),     // 95: base.analysis.v1.AnalysisPlatformServiceActivatePipelineVersionResponse
-	(*AnalysisPlatformServiceGetPipelineVersionResponse)(nil),          // 96: base.analysis.v1.AnalysisPlatformServiceGetPipelineVersionResponse
-	(*AnalysisPlatformServiceBatchGetPipelineVersionsResponse)(nil),    // 97: base.analysis.v1.AnalysisPlatformServiceBatchGetPipelineVersionsResponse
-	(*AnalysisPlatformServiceFindUniquePipelineVersionResponse)(nil),   // 98: base.analysis.v1.AnalysisPlatformServiceFindUniquePipelineVersionResponse
-	(*AnalysisPlatformServiceQueryPipelineVersionRowsResponse)(nil),    // 99: base.analysis.v1.AnalysisPlatformServiceQueryPipelineVersionRowsResponse
-	(*AnalysisPlatformServiceCountPipelineVersionsResponse)(nil),       // 100: base.analysis.v1.AnalysisPlatformServiceCountPipelineVersionsResponse
-	(*AnalysisPlatformServiceListPipelineVersionsResponse)(nil),        // 101: base.analysis.v1.AnalysisPlatformServiceListPipelineVersionsResponse
-	(*AnalysisPlatformServiceCreateSchemaResponse)(nil),                // 102: base.analysis.v1.AnalysisPlatformServiceCreateSchemaResponse
-	(*AnalysisPlatformServiceGetSchemaResponse)(nil),                   // 103: base.analysis.v1.AnalysisPlatformServiceGetSchemaResponse
-	(*AnalysisPlatformServiceBatchGetSchemasResponse)(nil),             // 104: base.analysis.v1.AnalysisPlatformServiceBatchGetSchemasResponse
-	(*AnalysisPlatformServiceFindUniqueSchemaResponse)(nil),            // 105: base.analysis.v1.AnalysisPlatformServiceFindUniqueSchemaResponse
-	(*AnalysisPlatformServiceQuerySchemaRowsResponse)(nil),             // 106: base.analysis.v1.AnalysisPlatformServiceQuerySchemaRowsResponse
-	(*AnalysisPlatformServiceCountSchemasResponse)(nil),                // 107: base.analysis.v1.AnalysisPlatformServiceCountSchemasResponse
-	(*AnalysisPlatformServiceListSchemasResponse)(nil),                 // 108: base.analysis.v1.AnalysisPlatformServiceListSchemasResponse
-	(*AnalysisPlatformServiceCreateSchemaDraftResponse)(nil),           // 109: base.analysis.v1.AnalysisPlatformServiceCreateSchemaDraftResponse
-	(*AnalysisPlatformServiceReplaceSchemaDraftContentResponse)(nil),   // 110: base.analysis.v1.AnalysisPlatformServiceReplaceSchemaDraftContentResponse
-	(*AnalysisPlatformServicePublishSchemaDraftResponse)(nil),          // 111: base.analysis.v1.AnalysisPlatformServicePublishSchemaDraftResponse
-	(*AnalysisPlatformServiceDiscardSchemaDraftResponse)(nil),          // 112: base.analysis.v1.AnalysisPlatformServiceDiscardSchemaDraftResponse
-	(*AnalysisPlatformServiceDeprecateSchemaVersionResponse)(nil),      // 113: base.analysis.v1.AnalysisPlatformServiceDeprecateSchemaVersionResponse
-	(*AnalysisPlatformServiceActivateSchemaVersionResponse)(nil),       // 114: base.analysis.v1.AnalysisPlatformServiceActivateSchemaVersionResponse
-	(*AnalysisPlatformServiceGetSchemaVersionResponse)(nil),            // 115: base.analysis.v1.AnalysisPlatformServiceGetSchemaVersionResponse
-	(*AnalysisPlatformServiceBatchGetSchemaVersionsResponse)(nil),      // 116: base.analysis.v1.AnalysisPlatformServiceBatchGetSchemaVersionsResponse
-	(*AnalysisPlatformServiceFindUniqueSchemaVersionResponse)(nil),     // 117: base.analysis.v1.AnalysisPlatformServiceFindUniqueSchemaVersionResponse
-	(*AnalysisPlatformServiceQuerySchemaVersionRowsResponse)(nil),      // 118: base.analysis.v1.AnalysisPlatformServiceQuerySchemaVersionRowsResponse
-	(*AnalysisPlatformServiceCountSchemaVersionsResponse)(nil),         // 119: base.analysis.v1.AnalysisPlatformServiceCountSchemaVersionsResponse
-	(*AnalysisPlatformServiceListSchemaVersionsResponse)(nil),          // 120: base.analysis.v1.AnalysisPlatformServiceListSchemaVersionsResponse
-	(*AnalysisPlatformServiceSubmitJobResponse)(nil),                   // 121: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse
-	(*AnalysisPlatformServiceGetJobRuntimeResponse)(nil),               // 122: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse
-	(*AnalysisPlatformServiceCancelJobResponse)(nil),                   // 123: base.analysis.v1.AnalysisPlatformServiceCancelJobResponse
-	(*AnalysisPlatformServiceRetryJobResponse)(nil),                    // 124: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse
-	(*AnalysisPlatformServiceListJobOutputsResponse)(nil),              // 125: base.analysis.v1.AnalysisPlatformServiceListJobOutputsResponse
-	(*AnalysisPlatformServiceGetOutputAccessResponse)(nil),             // 126: base.analysis.v1.AnalysisPlatformServiceGetOutputAccessResponse
-	(*AnalysisPlatformServiceGetDashboardSummaryResponse)(nil),         // 127: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryResponse
+	(*AnalysisPlatformServiceListJobSummariesRequest)(nil),             // 57: base.analysis.v1.AnalysisPlatformServiceListJobSummariesRequest
+	(*AnalysisPlatformServiceCancelJobBySummaryRequest)(nil),           // 58: base.analysis.v1.AnalysisPlatformServiceCancelJobBySummaryRequest
+	(*AnalysisPlatformServiceRetryJobBySummaryRequest)(nil),            // 59: base.analysis.v1.AnalysisPlatformServiceRetryJobBySummaryRequest
+	(*AnalysisPlatformServiceSubmitJobRequest)(nil),                    // 60: base.analysis.v1.AnalysisPlatformServiceSubmitJobRequest
+	(*AnalysisPlatformServiceGetJobRuntimeRequest)(nil),                // 61: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeRequest
+	(*AnalysisPlatformServiceCancelJobRequest)(nil),                    // 62: base.analysis.v1.AnalysisPlatformServiceCancelJobRequest
+	(*AnalysisPlatformServiceRetryJobRequest)(nil),                     // 63: base.analysis.v1.AnalysisPlatformServiceRetryJobRequest
+	(*AnalysisPlatformServiceListJobOutputsRequest)(nil),               // 64: base.analysis.v1.AnalysisPlatformServiceListJobOutputsRequest
+	(*AnalysisPlatformServiceGetOutputAccessRequest)(nil),              // 65: base.analysis.v1.AnalysisPlatformServiceGetOutputAccessRequest
+	(*AnalysisPlatformServiceGetDashboardSummaryRequest)(nil),          // 66: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryRequest
+	(*AnalysisPlatformServiceHealthResponse)(nil),                      // 67: base.analysis.v1.AnalysisPlatformServiceHealthResponse
+	(*AnalysisPlatformServiceGetJobResponse)(nil),                      // 68: base.analysis.v1.AnalysisPlatformServiceGetJobResponse
+	(*AnalysisPlatformServiceBatchGetJobsResponse)(nil),                // 69: base.analysis.v1.AnalysisPlatformServiceBatchGetJobsResponse
+	(*AnalysisPlatformServiceFindUniqueJobResponse)(nil),               // 70: base.analysis.v1.AnalysisPlatformServiceFindUniqueJobResponse
+	(*AnalysisPlatformServiceQueryJobRowsResponse)(nil),                // 71: base.analysis.v1.AnalysisPlatformServiceQueryJobRowsResponse
+	(*AnalysisPlatformServiceCountJobsResponse)(nil),                   // 72: base.analysis.v1.AnalysisPlatformServiceCountJobsResponse
+	(*AnalysisPlatformServiceListJobsResponse)(nil),                    // 73: base.analysis.v1.AnalysisPlatformServiceListJobsResponse
+	(*AnalysisPlatformServiceGetJobStageResponse)(nil),                 // 74: base.analysis.v1.AnalysisPlatformServiceGetJobStageResponse
+	(*AnalysisPlatformServiceBatchGetJobStagesResponse)(nil),           // 75: base.analysis.v1.AnalysisPlatformServiceBatchGetJobStagesResponse
+	(*AnalysisPlatformServiceFindUniqueJobStageResponse)(nil),          // 76: base.analysis.v1.AnalysisPlatformServiceFindUniqueJobStageResponse
+	(*AnalysisPlatformServiceQueryJobStageRowsResponse)(nil),           // 77: base.analysis.v1.AnalysisPlatformServiceQueryJobStageRowsResponse
+	(*AnalysisPlatformServiceCountJobStagesResponse)(nil),              // 78: base.analysis.v1.AnalysisPlatformServiceCountJobStagesResponse
+	(*AnalysisPlatformServiceListJobStagesResponse)(nil),               // 79: base.analysis.v1.AnalysisPlatformServiceListJobStagesResponse
+	(*AnalysisPlatformServiceGetModelInvocationResponse)(nil),          // 80: base.analysis.v1.AnalysisPlatformServiceGetModelInvocationResponse
+	(*AnalysisPlatformServiceBatchGetModelInvocationsResponse)(nil),    // 81: base.analysis.v1.AnalysisPlatformServiceBatchGetModelInvocationsResponse
+	(*AnalysisPlatformServiceFindUniqueModelInvocationResponse)(nil),   // 82: base.analysis.v1.AnalysisPlatformServiceFindUniqueModelInvocationResponse
+	(*AnalysisPlatformServiceQueryModelInvocationRowsResponse)(nil),    // 83: base.analysis.v1.AnalysisPlatformServiceQueryModelInvocationRowsResponse
+	(*AnalysisPlatformServiceCountModelInvocationsResponse)(nil),       // 84: base.analysis.v1.AnalysisPlatformServiceCountModelInvocationsResponse
+	(*AnalysisPlatformServiceListModelInvocationsResponse)(nil),        // 85: base.analysis.v1.AnalysisPlatformServiceListModelInvocationsResponse
+	(*AnalysisPlatformServiceCreatePipelineResponse)(nil),              // 86: base.analysis.v1.AnalysisPlatformServiceCreatePipelineResponse
+	(*AnalysisPlatformServiceGetPipelineResponse)(nil),                 // 87: base.analysis.v1.AnalysisPlatformServiceGetPipelineResponse
+	(*AnalysisPlatformServiceBatchGetPipelinesResponse)(nil),           // 88: base.analysis.v1.AnalysisPlatformServiceBatchGetPipelinesResponse
+	(*AnalysisPlatformServiceFindUniquePipelineResponse)(nil),          // 89: base.analysis.v1.AnalysisPlatformServiceFindUniquePipelineResponse
+	(*AnalysisPlatformServiceQueryPipelineRowsResponse)(nil),           // 90: base.analysis.v1.AnalysisPlatformServiceQueryPipelineRowsResponse
+	(*AnalysisPlatformServiceCountPipelinesResponse)(nil),              // 91: base.analysis.v1.AnalysisPlatformServiceCountPipelinesResponse
+	(*AnalysisPlatformServiceListPipelinesResponse)(nil),               // 92: base.analysis.v1.AnalysisPlatformServiceListPipelinesResponse
+	(*AnalysisPlatformServiceCreatePipelineDraftResponse)(nil),         // 93: base.analysis.v1.AnalysisPlatformServiceCreatePipelineDraftResponse
+	(*AnalysisPlatformServiceReplacePipelineDraftContentResponse)(nil), // 94: base.analysis.v1.AnalysisPlatformServiceReplacePipelineDraftContentResponse
+	(*AnalysisPlatformServicePublishPipelineDraftResponse)(nil),        // 95: base.analysis.v1.AnalysisPlatformServicePublishPipelineDraftResponse
+	(*AnalysisPlatformServiceDiscardPipelineDraftResponse)(nil),        // 96: base.analysis.v1.AnalysisPlatformServiceDiscardPipelineDraftResponse
+	(*AnalysisPlatformServiceDeprecatePipelineVersionResponse)(nil),    // 97: base.analysis.v1.AnalysisPlatformServiceDeprecatePipelineVersionResponse
+	(*AnalysisPlatformServiceActivatePipelineVersionResponse)(nil),     // 98: base.analysis.v1.AnalysisPlatformServiceActivatePipelineVersionResponse
+	(*AnalysisPlatformServiceGetPipelineVersionResponse)(nil),          // 99: base.analysis.v1.AnalysisPlatformServiceGetPipelineVersionResponse
+	(*AnalysisPlatformServiceBatchGetPipelineVersionsResponse)(nil),    // 100: base.analysis.v1.AnalysisPlatformServiceBatchGetPipelineVersionsResponse
+	(*AnalysisPlatformServiceFindUniquePipelineVersionResponse)(nil),   // 101: base.analysis.v1.AnalysisPlatformServiceFindUniquePipelineVersionResponse
+	(*AnalysisPlatformServiceQueryPipelineVersionRowsResponse)(nil),    // 102: base.analysis.v1.AnalysisPlatformServiceQueryPipelineVersionRowsResponse
+	(*AnalysisPlatformServiceCountPipelineVersionsResponse)(nil),       // 103: base.analysis.v1.AnalysisPlatformServiceCountPipelineVersionsResponse
+	(*AnalysisPlatformServiceListPipelineVersionsResponse)(nil),        // 104: base.analysis.v1.AnalysisPlatformServiceListPipelineVersionsResponse
+	(*AnalysisPlatformServiceCreateSchemaResponse)(nil),                // 105: base.analysis.v1.AnalysisPlatformServiceCreateSchemaResponse
+	(*AnalysisPlatformServiceGetSchemaResponse)(nil),                   // 106: base.analysis.v1.AnalysisPlatformServiceGetSchemaResponse
+	(*AnalysisPlatformServiceBatchGetSchemasResponse)(nil),             // 107: base.analysis.v1.AnalysisPlatformServiceBatchGetSchemasResponse
+	(*AnalysisPlatformServiceFindUniqueSchemaResponse)(nil),            // 108: base.analysis.v1.AnalysisPlatformServiceFindUniqueSchemaResponse
+	(*AnalysisPlatformServiceQuerySchemaRowsResponse)(nil),             // 109: base.analysis.v1.AnalysisPlatformServiceQuerySchemaRowsResponse
+	(*AnalysisPlatformServiceCountSchemasResponse)(nil),                // 110: base.analysis.v1.AnalysisPlatformServiceCountSchemasResponse
+	(*AnalysisPlatformServiceListSchemasResponse)(nil),                 // 111: base.analysis.v1.AnalysisPlatformServiceListSchemasResponse
+	(*AnalysisPlatformServiceCreateSchemaDraftResponse)(nil),           // 112: base.analysis.v1.AnalysisPlatformServiceCreateSchemaDraftResponse
+	(*AnalysisPlatformServiceReplaceSchemaDraftContentResponse)(nil),   // 113: base.analysis.v1.AnalysisPlatformServiceReplaceSchemaDraftContentResponse
+	(*AnalysisPlatformServicePublishSchemaDraftResponse)(nil),          // 114: base.analysis.v1.AnalysisPlatformServicePublishSchemaDraftResponse
+	(*AnalysisPlatformServiceDiscardSchemaDraftResponse)(nil),          // 115: base.analysis.v1.AnalysisPlatformServiceDiscardSchemaDraftResponse
+	(*AnalysisPlatformServiceDeprecateSchemaVersionResponse)(nil),      // 116: base.analysis.v1.AnalysisPlatformServiceDeprecateSchemaVersionResponse
+	(*AnalysisPlatformServiceActivateSchemaVersionResponse)(nil),       // 117: base.analysis.v1.AnalysisPlatformServiceActivateSchemaVersionResponse
+	(*AnalysisPlatformServiceGetSchemaVersionResponse)(nil),            // 118: base.analysis.v1.AnalysisPlatformServiceGetSchemaVersionResponse
+	(*AnalysisPlatformServiceBatchGetSchemaVersionsResponse)(nil),      // 119: base.analysis.v1.AnalysisPlatformServiceBatchGetSchemaVersionsResponse
+	(*AnalysisPlatformServiceFindUniqueSchemaVersionResponse)(nil),     // 120: base.analysis.v1.AnalysisPlatformServiceFindUniqueSchemaVersionResponse
+	(*AnalysisPlatformServiceQuerySchemaVersionRowsResponse)(nil),      // 121: base.analysis.v1.AnalysisPlatformServiceQuerySchemaVersionRowsResponse
+	(*AnalysisPlatformServiceCountSchemaVersionsResponse)(nil),         // 122: base.analysis.v1.AnalysisPlatformServiceCountSchemaVersionsResponse
+	(*AnalysisPlatformServiceListSchemaVersionsResponse)(nil),          // 123: base.analysis.v1.AnalysisPlatformServiceListSchemaVersionsResponse
+	(*AnalysisPlatformServiceListJobSummariesResponse)(nil),            // 124: base.analysis.v1.AnalysisPlatformServiceListJobSummariesResponse
+	(*AnalysisPlatformServiceCancelJobBySummaryResponse)(nil),          // 125: base.analysis.v1.AnalysisPlatformServiceCancelJobBySummaryResponse
+	(*AnalysisPlatformServiceRetryJobBySummaryResponse)(nil),           // 126: base.analysis.v1.AnalysisPlatformServiceRetryJobBySummaryResponse
+	(*AnalysisPlatformServiceSubmitJobResponse)(nil),                   // 127: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse
+	(*AnalysisPlatformServiceGetJobRuntimeResponse)(nil),               // 128: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse
+	(*AnalysisPlatformServiceCancelJobResponse)(nil),                   // 129: base.analysis.v1.AnalysisPlatformServiceCancelJobResponse
+	(*AnalysisPlatformServiceRetryJobResponse)(nil),                    // 130: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse
+	(*AnalysisPlatformServiceListJobOutputsResponse)(nil),              // 131: base.analysis.v1.AnalysisPlatformServiceListJobOutputsResponse
+	(*AnalysisPlatformServiceGetOutputAccessResponse)(nil),             // 132: base.analysis.v1.AnalysisPlatformServiceGetOutputAccessResponse
+	(*AnalysisPlatformServiceGetDashboardSummaryResponse)(nil),         // 133: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryResponse
 }
 var file_base_analysis_v1_service_platform_proto_depIdxs = []int32{
 	0,   // 0: base.analysis.v1.AnalysisPlatformService.Health:input_type -> base.analysis.v1.AnalysisPlatformServiceHealthRequest
@@ -284,79 +293,85 @@ var file_base_analysis_v1_service_platform_proto_depIdxs = []int32{
 	54,  // 54: base.analysis.v1.AnalysisPlatformService.QuerySchemaVersionRows:input_type -> base.analysis.v1.AnalysisPlatformServiceQuerySchemaVersionRowsRequest
 	55,  // 55: base.analysis.v1.AnalysisPlatformService.CountSchemaVersions:input_type -> base.analysis.v1.AnalysisPlatformServiceCountSchemaVersionsRequest
 	56,  // 56: base.analysis.v1.AnalysisPlatformService.ListSchemaVersions:input_type -> base.analysis.v1.AnalysisPlatformServiceListSchemaVersionsRequest
-	57,  // 57: base.analysis.v1.AnalysisPlatformService.SubmitJob:input_type -> base.analysis.v1.AnalysisPlatformServiceSubmitJobRequest
-	58,  // 58: base.analysis.v1.AnalysisPlatformService.GetJobRuntime:input_type -> base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeRequest
-	59,  // 59: base.analysis.v1.AnalysisPlatformService.CancelJob:input_type -> base.analysis.v1.AnalysisPlatformServiceCancelJobRequest
-	60,  // 60: base.analysis.v1.AnalysisPlatformService.RetryJob:input_type -> base.analysis.v1.AnalysisPlatformServiceRetryJobRequest
-	61,  // 61: base.analysis.v1.AnalysisPlatformService.ListJobOutputs:input_type -> base.analysis.v1.AnalysisPlatformServiceListJobOutputsRequest
-	62,  // 62: base.analysis.v1.AnalysisPlatformService.GetOutputAccess:input_type -> base.analysis.v1.AnalysisPlatformServiceGetOutputAccessRequest
-	63,  // 63: base.analysis.v1.AnalysisPlatformService.GetDashboardSummary:input_type -> base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryRequest
-	64,  // 64: base.analysis.v1.AnalysisPlatformService.Health:output_type -> base.analysis.v1.AnalysisPlatformServiceHealthResponse
-	65,  // 65: base.analysis.v1.AnalysisPlatformService.GetJob:output_type -> base.analysis.v1.AnalysisPlatformServiceGetJobResponse
-	66,  // 66: base.analysis.v1.AnalysisPlatformService.BatchGetJobs:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetJobsResponse
-	67,  // 67: base.analysis.v1.AnalysisPlatformService.FindUniqueJob:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniqueJobResponse
-	68,  // 68: base.analysis.v1.AnalysisPlatformService.QueryJobRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQueryJobRowsResponse
-	69,  // 69: base.analysis.v1.AnalysisPlatformService.CountJobs:output_type -> base.analysis.v1.AnalysisPlatformServiceCountJobsResponse
-	70,  // 70: base.analysis.v1.AnalysisPlatformService.ListJobs:output_type -> base.analysis.v1.AnalysisPlatformServiceListJobsResponse
-	71,  // 71: base.analysis.v1.AnalysisPlatformService.GetJobStage:output_type -> base.analysis.v1.AnalysisPlatformServiceGetJobStageResponse
-	72,  // 72: base.analysis.v1.AnalysisPlatformService.BatchGetJobStages:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetJobStagesResponse
-	73,  // 73: base.analysis.v1.AnalysisPlatformService.FindUniqueJobStage:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniqueJobStageResponse
-	74,  // 74: base.analysis.v1.AnalysisPlatformService.QueryJobStageRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQueryJobStageRowsResponse
-	75,  // 75: base.analysis.v1.AnalysisPlatformService.CountJobStages:output_type -> base.analysis.v1.AnalysisPlatformServiceCountJobStagesResponse
-	76,  // 76: base.analysis.v1.AnalysisPlatformService.ListJobStages:output_type -> base.analysis.v1.AnalysisPlatformServiceListJobStagesResponse
-	77,  // 77: base.analysis.v1.AnalysisPlatformService.GetModelInvocation:output_type -> base.analysis.v1.AnalysisPlatformServiceGetModelInvocationResponse
-	78,  // 78: base.analysis.v1.AnalysisPlatformService.BatchGetModelInvocations:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetModelInvocationsResponse
-	79,  // 79: base.analysis.v1.AnalysisPlatformService.FindUniqueModelInvocation:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniqueModelInvocationResponse
-	80,  // 80: base.analysis.v1.AnalysisPlatformService.QueryModelInvocationRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQueryModelInvocationRowsResponse
-	81,  // 81: base.analysis.v1.AnalysisPlatformService.CountModelInvocations:output_type -> base.analysis.v1.AnalysisPlatformServiceCountModelInvocationsResponse
-	82,  // 82: base.analysis.v1.AnalysisPlatformService.ListModelInvocations:output_type -> base.analysis.v1.AnalysisPlatformServiceListModelInvocationsResponse
-	83,  // 83: base.analysis.v1.AnalysisPlatformService.CreatePipeline:output_type -> base.analysis.v1.AnalysisPlatformServiceCreatePipelineResponse
-	84,  // 84: base.analysis.v1.AnalysisPlatformService.GetPipeline:output_type -> base.analysis.v1.AnalysisPlatformServiceGetPipelineResponse
-	85,  // 85: base.analysis.v1.AnalysisPlatformService.BatchGetPipelines:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetPipelinesResponse
-	86,  // 86: base.analysis.v1.AnalysisPlatformService.FindUniquePipeline:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniquePipelineResponse
-	87,  // 87: base.analysis.v1.AnalysisPlatformService.QueryPipelineRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQueryPipelineRowsResponse
-	88,  // 88: base.analysis.v1.AnalysisPlatformService.CountPipelines:output_type -> base.analysis.v1.AnalysisPlatformServiceCountPipelinesResponse
-	89,  // 89: base.analysis.v1.AnalysisPlatformService.ListPipelines:output_type -> base.analysis.v1.AnalysisPlatformServiceListPipelinesResponse
-	90,  // 90: base.analysis.v1.AnalysisPlatformService.CreatePipelineDraft:output_type -> base.analysis.v1.AnalysisPlatformServiceCreatePipelineDraftResponse
-	91,  // 91: base.analysis.v1.AnalysisPlatformService.ReplacePipelineDraftContent:output_type -> base.analysis.v1.AnalysisPlatformServiceReplacePipelineDraftContentResponse
-	92,  // 92: base.analysis.v1.AnalysisPlatformService.PublishPipelineDraft:output_type -> base.analysis.v1.AnalysisPlatformServicePublishPipelineDraftResponse
-	93,  // 93: base.analysis.v1.AnalysisPlatformService.DiscardPipelineDraft:output_type -> base.analysis.v1.AnalysisPlatformServiceDiscardPipelineDraftResponse
-	94,  // 94: base.analysis.v1.AnalysisPlatformService.DeprecatePipelineVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceDeprecatePipelineVersionResponse
-	95,  // 95: base.analysis.v1.AnalysisPlatformService.ActivatePipelineVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceActivatePipelineVersionResponse
-	96,  // 96: base.analysis.v1.AnalysisPlatformService.GetPipelineVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceGetPipelineVersionResponse
-	97,  // 97: base.analysis.v1.AnalysisPlatformService.BatchGetPipelineVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetPipelineVersionsResponse
-	98,  // 98: base.analysis.v1.AnalysisPlatformService.FindUniquePipelineVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniquePipelineVersionResponse
-	99,  // 99: base.analysis.v1.AnalysisPlatformService.QueryPipelineVersionRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQueryPipelineVersionRowsResponse
-	100, // 100: base.analysis.v1.AnalysisPlatformService.CountPipelineVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceCountPipelineVersionsResponse
-	101, // 101: base.analysis.v1.AnalysisPlatformService.ListPipelineVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceListPipelineVersionsResponse
-	102, // 102: base.analysis.v1.AnalysisPlatformService.CreateSchema:output_type -> base.analysis.v1.AnalysisPlatformServiceCreateSchemaResponse
-	103, // 103: base.analysis.v1.AnalysisPlatformService.GetSchema:output_type -> base.analysis.v1.AnalysisPlatformServiceGetSchemaResponse
-	104, // 104: base.analysis.v1.AnalysisPlatformService.BatchGetSchemas:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetSchemasResponse
-	105, // 105: base.analysis.v1.AnalysisPlatformService.FindUniqueSchema:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniqueSchemaResponse
-	106, // 106: base.analysis.v1.AnalysisPlatformService.QuerySchemaRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQuerySchemaRowsResponse
-	107, // 107: base.analysis.v1.AnalysisPlatformService.CountSchemas:output_type -> base.analysis.v1.AnalysisPlatformServiceCountSchemasResponse
-	108, // 108: base.analysis.v1.AnalysisPlatformService.ListSchemas:output_type -> base.analysis.v1.AnalysisPlatformServiceListSchemasResponse
-	109, // 109: base.analysis.v1.AnalysisPlatformService.CreateSchemaDraft:output_type -> base.analysis.v1.AnalysisPlatformServiceCreateSchemaDraftResponse
-	110, // 110: base.analysis.v1.AnalysisPlatformService.ReplaceSchemaDraftContent:output_type -> base.analysis.v1.AnalysisPlatformServiceReplaceSchemaDraftContentResponse
-	111, // 111: base.analysis.v1.AnalysisPlatformService.PublishSchemaDraft:output_type -> base.analysis.v1.AnalysisPlatformServicePublishSchemaDraftResponse
-	112, // 112: base.analysis.v1.AnalysisPlatformService.DiscardSchemaDraft:output_type -> base.analysis.v1.AnalysisPlatformServiceDiscardSchemaDraftResponse
-	113, // 113: base.analysis.v1.AnalysisPlatformService.DeprecateSchemaVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceDeprecateSchemaVersionResponse
-	114, // 114: base.analysis.v1.AnalysisPlatformService.ActivateSchemaVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceActivateSchemaVersionResponse
-	115, // 115: base.analysis.v1.AnalysisPlatformService.GetSchemaVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceGetSchemaVersionResponse
-	116, // 116: base.analysis.v1.AnalysisPlatformService.BatchGetSchemaVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetSchemaVersionsResponse
-	117, // 117: base.analysis.v1.AnalysisPlatformService.FindUniqueSchemaVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniqueSchemaVersionResponse
-	118, // 118: base.analysis.v1.AnalysisPlatformService.QuerySchemaVersionRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQuerySchemaVersionRowsResponse
-	119, // 119: base.analysis.v1.AnalysisPlatformService.CountSchemaVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceCountSchemaVersionsResponse
-	120, // 120: base.analysis.v1.AnalysisPlatformService.ListSchemaVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceListSchemaVersionsResponse
-	121, // 121: base.analysis.v1.AnalysisPlatformService.SubmitJob:output_type -> base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse
-	122, // 122: base.analysis.v1.AnalysisPlatformService.GetJobRuntime:output_type -> base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse
-	123, // 123: base.analysis.v1.AnalysisPlatformService.CancelJob:output_type -> base.analysis.v1.AnalysisPlatformServiceCancelJobResponse
-	124, // 124: base.analysis.v1.AnalysisPlatformService.RetryJob:output_type -> base.analysis.v1.AnalysisPlatformServiceRetryJobResponse
-	125, // 125: base.analysis.v1.AnalysisPlatformService.ListJobOutputs:output_type -> base.analysis.v1.AnalysisPlatformServiceListJobOutputsResponse
-	126, // 126: base.analysis.v1.AnalysisPlatformService.GetOutputAccess:output_type -> base.analysis.v1.AnalysisPlatformServiceGetOutputAccessResponse
-	127, // 127: base.analysis.v1.AnalysisPlatformService.GetDashboardSummary:output_type -> base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryResponse
-	64,  // [64:128] is the sub-list for method output_type
-	0,   // [0:64] is the sub-list for method input_type
+	57,  // 57: base.analysis.v1.AnalysisPlatformService.ListJobSummaries:input_type -> base.analysis.v1.AnalysisPlatformServiceListJobSummariesRequest
+	58,  // 58: base.analysis.v1.AnalysisPlatformService.CancelJobBySummary:input_type -> base.analysis.v1.AnalysisPlatformServiceCancelJobBySummaryRequest
+	59,  // 59: base.analysis.v1.AnalysisPlatformService.RetryJobBySummary:input_type -> base.analysis.v1.AnalysisPlatformServiceRetryJobBySummaryRequest
+	60,  // 60: base.analysis.v1.AnalysisPlatformService.SubmitJob:input_type -> base.analysis.v1.AnalysisPlatformServiceSubmitJobRequest
+	61,  // 61: base.analysis.v1.AnalysisPlatformService.GetJobRuntime:input_type -> base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeRequest
+	62,  // 62: base.analysis.v1.AnalysisPlatformService.CancelJob:input_type -> base.analysis.v1.AnalysisPlatformServiceCancelJobRequest
+	63,  // 63: base.analysis.v1.AnalysisPlatformService.RetryJob:input_type -> base.analysis.v1.AnalysisPlatformServiceRetryJobRequest
+	64,  // 64: base.analysis.v1.AnalysisPlatformService.ListJobOutputs:input_type -> base.analysis.v1.AnalysisPlatformServiceListJobOutputsRequest
+	65,  // 65: base.analysis.v1.AnalysisPlatformService.GetOutputAccess:input_type -> base.analysis.v1.AnalysisPlatformServiceGetOutputAccessRequest
+	66,  // 66: base.analysis.v1.AnalysisPlatformService.GetDashboardSummary:input_type -> base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryRequest
+	67,  // 67: base.analysis.v1.AnalysisPlatformService.Health:output_type -> base.analysis.v1.AnalysisPlatformServiceHealthResponse
+	68,  // 68: base.analysis.v1.AnalysisPlatformService.GetJob:output_type -> base.analysis.v1.AnalysisPlatformServiceGetJobResponse
+	69,  // 69: base.analysis.v1.AnalysisPlatformService.BatchGetJobs:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetJobsResponse
+	70,  // 70: base.analysis.v1.AnalysisPlatformService.FindUniqueJob:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniqueJobResponse
+	71,  // 71: base.analysis.v1.AnalysisPlatformService.QueryJobRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQueryJobRowsResponse
+	72,  // 72: base.analysis.v1.AnalysisPlatformService.CountJobs:output_type -> base.analysis.v1.AnalysisPlatformServiceCountJobsResponse
+	73,  // 73: base.analysis.v1.AnalysisPlatformService.ListJobs:output_type -> base.analysis.v1.AnalysisPlatformServiceListJobsResponse
+	74,  // 74: base.analysis.v1.AnalysisPlatformService.GetJobStage:output_type -> base.analysis.v1.AnalysisPlatformServiceGetJobStageResponse
+	75,  // 75: base.analysis.v1.AnalysisPlatformService.BatchGetJobStages:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetJobStagesResponse
+	76,  // 76: base.analysis.v1.AnalysisPlatformService.FindUniqueJobStage:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniqueJobStageResponse
+	77,  // 77: base.analysis.v1.AnalysisPlatformService.QueryJobStageRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQueryJobStageRowsResponse
+	78,  // 78: base.analysis.v1.AnalysisPlatformService.CountJobStages:output_type -> base.analysis.v1.AnalysisPlatformServiceCountJobStagesResponse
+	79,  // 79: base.analysis.v1.AnalysisPlatformService.ListJobStages:output_type -> base.analysis.v1.AnalysisPlatformServiceListJobStagesResponse
+	80,  // 80: base.analysis.v1.AnalysisPlatformService.GetModelInvocation:output_type -> base.analysis.v1.AnalysisPlatformServiceGetModelInvocationResponse
+	81,  // 81: base.analysis.v1.AnalysisPlatformService.BatchGetModelInvocations:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetModelInvocationsResponse
+	82,  // 82: base.analysis.v1.AnalysisPlatformService.FindUniqueModelInvocation:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniqueModelInvocationResponse
+	83,  // 83: base.analysis.v1.AnalysisPlatformService.QueryModelInvocationRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQueryModelInvocationRowsResponse
+	84,  // 84: base.analysis.v1.AnalysisPlatformService.CountModelInvocations:output_type -> base.analysis.v1.AnalysisPlatformServiceCountModelInvocationsResponse
+	85,  // 85: base.analysis.v1.AnalysisPlatformService.ListModelInvocations:output_type -> base.analysis.v1.AnalysisPlatformServiceListModelInvocationsResponse
+	86,  // 86: base.analysis.v1.AnalysisPlatformService.CreatePipeline:output_type -> base.analysis.v1.AnalysisPlatformServiceCreatePipelineResponse
+	87,  // 87: base.analysis.v1.AnalysisPlatformService.GetPipeline:output_type -> base.analysis.v1.AnalysisPlatformServiceGetPipelineResponse
+	88,  // 88: base.analysis.v1.AnalysisPlatformService.BatchGetPipelines:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetPipelinesResponse
+	89,  // 89: base.analysis.v1.AnalysisPlatformService.FindUniquePipeline:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniquePipelineResponse
+	90,  // 90: base.analysis.v1.AnalysisPlatformService.QueryPipelineRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQueryPipelineRowsResponse
+	91,  // 91: base.analysis.v1.AnalysisPlatformService.CountPipelines:output_type -> base.analysis.v1.AnalysisPlatformServiceCountPipelinesResponse
+	92,  // 92: base.analysis.v1.AnalysisPlatformService.ListPipelines:output_type -> base.analysis.v1.AnalysisPlatformServiceListPipelinesResponse
+	93,  // 93: base.analysis.v1.AnalysisPlatformService.CreatePipelineDraft:output_type -> base.analysis.v1.AnalysisPlatformServiceCreatePipelineDraftResponse
+	94,  // 94: base.analysis.v1.AnalysisPlatformService.ReplacePipelineDraftContent:output_type -> base.analysis.v1.AnalysisPlatformServiceReplacePipelineDraftContentResponse
+	95,  // 95: base.analysis.v1.AnalysisPlatformService.PublishPipelineDraft:output_type -> base.analysis.v1.AnalysisPlatformServicePublishPipelineDraftResponse
+	96,  // 96: base.analysis.v1.AnalysisPlatformService.DiscardPipelineDraft:output_type -> base.analysis.v1.AnalysisPlatformServiceDiscardPipelineDraftResponse
+	97,  // 97: base.analysis.v1.AnalysisPlatformService.DeprecatePipelineVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceDeprecatePipelineVersionResponse
+	98,  // 98: base.analysis.v1.AnalysisPlatformService.ActivatePipelineVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceActivatePipelineVersionResponse
+	99,  // 99: base.analysis.v1.AnalysisPlatformService.GetPipelineVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceGetPipelineVersionResponse
+	100, // 100: base.analysis.v1.AnalysisPlatformService.BatchGetPipelineVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetPipelineVersionsResponse
+	101, // 101: base.analysis.v1.AnalysisPlatformService.FindUniquePipelineVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniquePipelineVersionResponse
+	102, // 102: base.analysis.v1.AnalysisPlatformService.QueryPipelineVersionRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQueryPipelineVersionRowsResponse
+	103, // 103: base.analysis.v1.AnalysisPlatformService.CountPipelineVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceCountPipelineVersionsResponse
+	104, // 104: base.analysis.v1.AnalysisPlatformService.ListPipelineVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceListPipelineVersionsResponse
+	105, // 105: base.analysis.v1.AnalysisPlatformService.CreateSchema:output_type -> base.analysis.v1.AnalysisPlatformServiceCreateSchemaResponse
+	106, // 106: base.analysis.v1.AnalysisPlatformService.GetSchema:output_type -> base.analysis.v1.AnalysisPlatformServiceGetSchemaResponse
+	107, // 107: base.analysis.v1.AnalysisPlatformService.BatchGetSchemas:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetSchemasResponse
+	108, // 108: base.analysis.v1.AnalysisPlatformService.FindUniqueSchema:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniqueSchemaResponse
+	109, // 109: base.analysis.v1.AnalysisPlatformService.QuerySchemaRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQuerySchemaRowsResponse
+	110, // 110: base.analysis.v1.AnalysisPlatformService.CountSchemas:output_type -> base.analysis.v1.AnalysisPlatformServiceCountSchemasResponse
+	111, // 111: base.analysis.v1.AnalysisPlatformService.ListSchemas:output_type -> base.analysis.v1.AnalysisPlatformServiceListSchemasResponse
+	112, // 112: base.analysis.v1.AnalysisPlatformService.CreateSchemaDraft:output_type -> base.analysis.v1.AnalysisPlatformServiceCreateSchemaDraftResponse
+	113, // 113: base.analysis.v1.AnalysisPlatformService.ReplaceSchemaDraftContent:output_type -> base.analysis.v1.AnalysisPlatformServiceReplaceSchemaDraftContentResponse
+	114, // 114: base.analysis.v1.AnalysisPlatformService.PublishSchemaDraft:output_type -> base.analysis.v1.AnalysisPlatformServicePublishSchemaDraftResponse
+	115, // 115: base.analysis.v1.AnalysisPlatformService.DiscardSchemaDraft:output_type -> base.analysis.v1.AnalysisPlatformServiceDiscardSchemaDraftResponse
+	116, // 116: base.analysis.v1.AnalysisPlatformService.DeprecateSchemaVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceDeprecateSchemaVersionResponse
+	117, // 117: base.analysis.v1.AnalysisPlatformService.ActivateSchemaVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceActivateSchemaVersionResponse
+	118, // 118: base.analysis.v1.AnalysisPlatformService.GetSchemaVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceGetSchemaVersionResponse
+	119, // 119: base.analysis.v1.AnalysisPlatformService.BatchGetSchemaVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceBatchGetSchemaVersionsResponse
+	120, // 120: base.analysis.v1.AnalysisPlatformService.FindUniqueSchemaVersion:output_type -> base.analysis.v1.AnalysisPlatformServiceFindUniqueSchemaVersionResponse
+	121, // 121: base.analysis.v1.AnalysisPlatformService.QuerySchemaVersionRows:output_type -> base.analysis.v1.AnalysisPlatformServiceQuerySchemaVersionRowsResponse
+	122, // 122: base.analysis.v1.AnalysisPlatformService.CountSchemaVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceCountSchemaVersionsResponse
+	123, // 123: base.analysis.v1.AnalysisPlatformService.ListSchemaVersions:output_type -> base.analysis.v1.AnalysisPlatformServiceListSchemaVersionsResponse
+	124, // 124: base.analysis.v1.AnalysisPlatformService.ListJobSummaries:output_type -> base.analysis.v1.AnalysisPlatformServiceListJobSummariesResponse
+	125, // 125: base.analysis.v1.AnalysisPlatformService.CancelJobBySummary:output_type -> base.analysis.v1.AnalysisPlatformServiceCancelJobBySummaryResponse
+	126, // 126: base.analysis.v1.AnalysisPlatformService.RetryJobBySummary:output_type -> base.analysis.v1.AnalysisPlatformServiceRetryJobBySummaryResponse
+	127, // 127: base.analysis.v1.AnalysisPlatformService.SubmitJob:output_type -> base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse
+	128, // 128: base.analysis.v1.AnalysisPlatformService.GetJobRuntime:output_type -> base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse
+	129, // 129: base.analysis.v1.AnalysisPlatformService.CancelJob:output_type -> base.analysis.v1.AnalysisPlatformServiceCancelJobResponse
+	130, // 130: base.analysis.v1.AnalysisPlatformService.RetryJob:output_type -> base.analysis.v1.AnalysisPlatformServiceRetryJobResponse
+	131, // 131: base.analysis.v1.AnalysisPlatformService.ListJobOutputs:output_type -> base.analysis.v1.AnalysisPlatformServiceListJobOutputsResponse
+	132, // 132: base.analysis.v1.AnalysisPlatformService.GetOutputAccess:output_type -> base.analysis.v1.AnalysisPlatformServiceGetOutputAccessResponse
+	133, // 133: base.analysis.v1.AnalysisPlatformService.GetDashboardSummary:output_type -> base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryResponse
+	67,  // [67:134] is the sub-list for method output_type
+	0,   // [0:67] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

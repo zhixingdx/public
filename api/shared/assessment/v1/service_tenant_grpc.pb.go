@@ -21,99 +21,128 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AssessmentTenantService_Health_FullMethodName                        = "/shared.assessment.v1.AssessmentTenantService/Health"
-	AssessmentTenantService_GetVisibleAssignment_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/GetVisibleAssignment"
-	AssessmentTenantService_ListVisibleAssignments_FullMethodName        = "/shared.assessment.v1.AssessmentTenantService/ListVisibleAssignments"
-	AssessmentTenantService_SubmitAssignmentPublication_FullMethodName   = "/shared.assessment.v1.AssessmentTenantService/SubmitAssignmentPublication"
-	AssessmentTenantService_GetAssignmentPublication_FullMethodName      = "/shared.assessment.v1.AssessmentTenantService/GetAssignmentPublication"
-	AssessmentTenantService_WithdrawAssignmentPublication_FullMethodName = "/shared.assessment.v1.AssessmentTenantService/WithdrawAssignmentPublication"
-	AssessmentTenantService_ListMyPaperDrafts_FullMethodName             = "/shared.assessment.v1.AssessmentTenantService/ListMyPaperDrafts"
-	AssessmentTenantService_GetMyPaperDraft_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/GetMyPaperDraft"
-	AssessmentTenantService_SubmitPaperPublication_FullMethodName        = "/shared.assessment.v1.AssessmentTenantService/SubmitPaperPublication"
-	AssessmentTenantService_GetPaperPublication_FullMethodName           = "/shared.assessment.v1.AssessmentTenantService/GetPaperPublication"
-	AssessmentTenantService_WithdrawPaperPublication_FullMethodName      = "/shared.assessment.v1.AssessmentTenantService/WithdrawPaperPublication"
-	AssessmentTenantService_ListMyQuestionDrafts_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/ListMyQuestionDrafts"
-	AssessmentTenantService_GetMyQuestionDraft_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/GetMyQuestionDraft"
-	AssessmentTenantService_SubmitQuestionPublication_FullMethodName     = "/shared.assessment.v1.AssessmentTenantService/SubmitQuestionPublication"
-	AssessmentTenantService_GetQuestionPublication_FullMethodName        = "/shared.assessment.v1.AssessmentTenantService/GetQuestionPublication"
-	AssessmentTenantService_WithdrawQuestionPublication_FullMethodName   = "/shared.assessment.v1.AssessmentTenantService/WithdrawQuestionPublication"
-	AssessmentTenantService_ListMyRubricDrafts_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/ListMyRubricDrafts"
-	AssessmentTenantService_GetMyRubricDraft_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/GetMyRubricDraft"
-	AssessmentTenantService_SubmitRubricPublication_FullMethodName       = "/shared.assessment.v1.AssessmentTenantService/SubmitRubricPublication"
-	AssessmentTenantService_GetRubricPublication_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/GetRubricPublication"
-	AssessmentTenantService_WithdrawRubricPublication_FullMethodName     = "/shared.assessment.v1.AssessmentTenantService/WithdrawRubricPublication"
-	AssessmentTenantService_CreateBank_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/CreateBank"
-	AssessmentTenantService_ListBanks_FullMethodName                     = "/shared.assessment.v1.AssessmentTenantService/ListBanks"
-	AssessmentTenantService_ChangeBank_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/ChangeBank"
-	AssessmentTenantService_SetBankGrant_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/SetBankGrant"
-	AssessmentTenantService_ListComposableQuestions_FullMethodName       = "/shared.assessment.v1.AssessmentTenantService/ListComposableQuestions"
-	AssessmentTenantService_CleanOrphanDraft_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/CleanOrphanDraft"
-	AssessmentTenantService_GetQuestionSecret_FullMethodName             = "/shared.assessment.v1.AssessmentTenantService/GetQuestionSecret"
-	AssessmentTenantService_DeriveQuestionDraft_FullMethodName           = "/shared.assessment.v1.AssessmentTenantService/DeriveQuestionDraft"
-	AssessmentTenantService_BuildPaperDraft_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/BuildPaperDraft"
-	AssessmentTenantService_ValidatePaper_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/ValidatePaper"
-	AssessmentTenantService_SaveQuestionDraft_FullMethodName             = "/shared.assessment.v1.AssessmentTenantService/SaveQuestionDraft"
-	AssessmentTenantService_DiscardQuestionDraft_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/DiscardQuestionDraft"
-	AssessmentTenantService_ListQuestionVersions_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/ListQuestionVersions"
-	AssessmentTenantService_GetQuestionVersion_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/GetQuestionVersion"
-	AssessmentTenantService_RestrictQuestion_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/RestrictQuestion"
-	AssessmentTenantService_ListManagedQuestions_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/ListManagedQuestions"
-	AssessmentTenantService_SaveRubricDraft_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/SaveRubricDraft"
-	AssessmentTenantService_DiscardRubricDraft_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/DiscardRubricDraft"
-	AssessmentTenantService_ListRubricVersions_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/ListRubricVersions"
-	AssessmentTenantService_GetRubricVersion_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/GetRubricVersion"
-	AssessmentTenantService_RestrictRubric_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/RestrictRubric"
-	AssessmentTenantService_ListManagedRubrics_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/ListManagedRubrics"
-	AssessmentTenantService_SavePaperDraft_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/SavePaperDraft"
-	AssessmentTenantService_DiscardPaperDraft_FullMethodName             = "/shared.assessment.v1.AssessmentTenantService/DiscardPaperDraft"
-	AssessmentTenantService_ListPaperVersions_FullMethodName             = "/shared.assessment.v1.AssessmentTenantService/ListPaperVersions"
-	AssessmentTenantService_GetPaperVersion_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/GetPaperVersion"
-	AssessmentTenantService_RestrictPaper_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/RestrictPaper"
-	AssessmentTenantService_ListManagedPapers_FullMethodName             = "/shared.assessment.v1.AssessmentTenantService/ListManagedPapers"
-	AssessmentTenantService_SaveAssignment_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/SaveAssignment"
-	AssessmentTenantService_ListManagedAssignments_FullMethodName        = "/shared.assessment.v1.AssessmentTenantService/ListManagedAssignments"
-	AssessmentTenantService_GetManagedAssignment_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/GetManagedAssignment"
-	AssessmentTenantService_BeginRosterBatch_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/BeginRosterBatch"
-	AssessmentTenantService_AppendRosterBatch_FullMethodName             = "/shared.assessment.v1.AssessmentTenantService/AppendRosterBatch"
-	AssessmentTenantService_SealRosterBatch_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/SealRosterBatch"
-	AssessmentTenantService_ChangeAssignment_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/ChangeAssignment"
-	AssessmentTenantService_AdjustCandidate_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/AdjustCandidate"
-	AssessmentTenantService_GetRosterBatch_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/GetRosterBatch"
-	AssessmentTenantService_ListParticipants_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/ListParticipants"
-	AssessmentTenantService_GetParticipantSubmission_FullMethodName      = "/shared.assessment.v1.AssessmentTenantService/GetParticipantSubmission"
-	AssessmentTenantService_ListManagedResults_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/ListManagedResults"
-	AssessmentTenantService_DownloadResults_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/DownloadResults"
-	AssessmentTenantService_ExportResults_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/ExportResults"
-	AssessmentTenantService_StartMyAttempt_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/StartMyAttempt"
-	AssessmentTenantService_GetMyAttempt_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/GetMyAttempt"
-	AssessmentTenantService_SaveMyAnswers_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/SaveMyAnswers"
-	AssessmentTenantService_SubmitMyAttempt_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/SubmitMyAttempt"
-	AssessmentTenantService_ListMyAttempts_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/ListMyAttempts"
-	AssessmentTenantService_GetMyReceipt_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/GetMyReceipt"
-	AssessmentTenantService_GetMyResult_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/GetMyResult"
-	AssessmentTenantService_RequestMyReview_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/RequestMyReview"
-	AssessmentTenantService_GetMyAppeal_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/GetMyAppeal"
-	AssessmentTenantService_ListMyMistakes_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/ListMyMistakes"
-	AssessmentTenantService_GetMyMistake_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/GetMyMistake"
-	AssessmentTenantService_SetMyMistakeHidden_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/SetMyMistakeHidden"
-	AssessmentTenantService_StartMyPractice_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/StartMyPractice"
-	AssessmentTenantService_SignMyMedia_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/SignMyMedia"
-	AssessmentTenantService_AssignReview_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/AssignReview"
-	AssessmentTenantService_ListReviewTasks_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/ListReviewTasks"
-	AssessmentTenantService_GetReviewTask_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/GetReviewTask"
-	AssessmentTenantService_RecordDecision_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/RecordDecision"
-	AssessmentTenantService_FinalizeGrade_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/FinalizeGrade"
-	AssessmentTenantService_ReleaseResults_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/ReleaseResults"
-	AssessmentTenantService_ListAppeals_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/ListAppeals"
-	AssessmentTenantService_ResolveAppeal_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/ResolveAppeal"
-	AssessmentTenantService_PreviewRegrade_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/PreviewRegrade"
-	AssessmentTenantService_ApplyRegrade_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/ApplyRegrade"
-	AssessmentTenantService_GetRegradeProgress_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/GetRegradeProgress"
-	AssessmentTenantService_ListGradingAgents_FullMethodName             = "/shared.assessment.v1.AssessmentTenantService/ListGradingAgents"
-	AssessmentTenantService_PreviewGradingPlan_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/PreviewGradingPlan"
-	AssessmentTenantService_GetGradingPlan_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/GetGradingPlan"
-	AssessmentTenantService_ListAiGradeRuns_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/ListAiGradeRuns"
-	AssessmentTenantService_GetGradingEffects_FullMethodName             = "/shared.assessment.v1.AssessmentTenantService/GetGradingEffects"
+	AssessmentTenantService_Health_FullMethodName                            = "/shared.assessment.v1.AssessmentTenantService/Health"
+	AssessmentTenantService_GetVisibleAssignment_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/GetVisibleAssignment"
+	AssessmentTenantService_ListVisibleAssignments_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/ListVisibleAssignments"
+	AssessmentTenantService_SubmitAssignmentPublication_FullMethodName       = "/shared.assessment.v1.AssessmentTenantService/SubmitAssignmentPublication"
+	AssessmentTenantService_GetAssignmentPublication_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/GetAssignmentPublication"
+	AssessmentTenantService_WithdrawAssignmentPublication_FullMethodName     = "/shared.assessment.v1.AssessmentTenantService/WithdrawAssignmentPublication"
+	AssessmentTenantService_ListMyQuestionDrafts_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/ListMyQuestionDrafts"
+	AssessmentTenantService_GetMyQuestionDraft_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/GetMyQuestionDraft"
+	AssessmentTenantService_ListMyPaperDrafts_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/ListMyPaperDrafts"
+	AssessmentTenantService_GetMyPaperDraft_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/GetMyPaperDraft"
+	AssessmentTenantService_ListMyRubricDrafts_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/ListMyRubricDrafts"
+	AssessmentTenantService_GetMyRubricDraft_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/GetMyRubricDraft"
+	AssessmentTenantService_ListMyReportTemplateDrafts_FullMethodName        = "/shared.assessment.v1.AssessmentTenantService/ListMyReportTemplateDrafts"
+	AssessmentTenantService_GetMyReportTemplateDraft_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/GetMyReportTemplateDraft"
+	AssessmentTenantService_SubmitPaperPublication_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/SubmitPaperPublication"
+	AssessmentTenantService_GetPaperPublication_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/GetPaperPublication"
+	AssessmentTenantService_WithdrawPaperPublication_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/WithdrawPaperPublication"
+	AssessmentTenantService_SubmitQuestionPublication_FullMethodName         = "/shared.assessment.v1.AssessmentTenantService/SubmitQuestionPublication"
+	AssessmentTenantService_GetQuestionPublication_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/GetQuestionPublication"
+	AssessmentTenantService_WithdrawQuestionPublication_FullMethodName       = "/shared.assessment.v1.AssessmentTenantService/WithdrawQuestionPublication"
+	AssessmentTenantService_SubmitReportTemplatePublication_FullMethodName   = "/shared.assessment.v1.AssessmentTenantService/SubmitReportTemplatePublication"
+	AssessmentTenantService_GetReportTemplatePublication_FullMethodName      = "/shared.assessment.v1.AssessmentTenantService/GetReportTemplatePublication"
+	AssessmentTenantService_WithdrawReportTemplatePublication_FullMethodName = "/shared.assessment.v1.AssessmentTenantService/WithdrawReportTemplatePublication"
+	AssessmentTenantService_SubmitRubricPublication_FullMethodName           = "/shared.assessment.v1.AssessmentTenantService/SubmitRubricPublication"
+	AssessmentTenantService_GetRubricPublication_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/GetRubricPublication"
+	AssessmentTenantService_WithdrawRubricPublication_FullMethodName         = "/shared.assessment.v1.AssessmentTenantService/WithdrawRubricPublication"
+	AssessmentTenantService_CreateBank_FullMethodName                        = "/shared.assessment.v1.AssessmentTenantService/CreateBank"
+	AssessmentTenantService_ListBanks_FullMethodName                         = "/shared.assessment.v1.AssessmentTenantService/ListBanks"
+	AssessmentTenantService_ChangeBank_FullMethodName                        = "/shared.assessment.v1.AssessmentTenantService/ChangeBank"
+	AssessmentTenantService_SetBankGrant_FullMethodName                      = "/shared.assessment.v1.AssessmentTenantService/SetBankGrant"
+	AssessmentTenantService_ListComposableQuestions_FullMethodName           = "/shared.assessment.v1.AssessmentTenantService/ListComposableQuestions"
+	AssessmentTenantService_CleanOrphanDraft_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/CleanOrphanDraft"
+	AssessmentTenantService_GetQuestionSecret_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/GetQuestionSecret"
+	AssessmentTenantService_DeriveQuestionDraft_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/DeriveQuestionDraft"
+	AssessmentTenantService_BuildPaperDraft_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/BuildPaperDraft"
+	AssessmentTenantService_ValidatePaper_FullMethodName                     = "/shared.assessment.v1.AssessmentTenantService/ValidatePaper"
+	AssessmentTenantService_SaveQuestionDraft_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/SaveQuestionDraft"
+	AssessmentTenantService_DiscardQuestionDraft_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/DiscardQuestionDraft"
+	AssessmentTenantService_ListQuestionVersions_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/ListQuestionVersions"
+	AssessmentTenantService_GetQuestionVersion_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/GetQuestionVersion"
+	AssessmentTenantService_RestrictQuestion_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/RestrictQuestion"
+	AssessmentTenantService_ListManagedQuestions_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/ListManagedQuestions"
+	AssessmentTenantService_SaveRubricDraft_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/SaveRubricDraft"
+	AssessmentTenantService_DiscardRubricDraft_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/DiscardRubricDraft"
+	AssessmentTenantService_ListRubricVersions_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/ListRubricVersions"
+	AssessmentTenantService_GetRubricVersion_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/GetRubricVersion"
+	AssessmentTenantService_RestrictRubric_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/RestrictRubric"
+	AssessmentTenantService_ListManagedRubrics_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/ListManagedRubrics"
+	AssessmentTenantService_SavePaperDraft_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/SavePaperDraft"
+	AssessmentTenantService_DiscardPaperDraft_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/DiscardPaperDraft"
+	AssessmentTenantService_ListPaperVersions_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/ListPaperVersions"
+	AssessmentTenantService_GetPaperVersion_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/GetPaperVersion"
+	AssessmentTenantService_RestrictPaper_FullMethodName                     = "/shared.assessment.v1.AssessmentTenantService/RestrictPaper"
+	AssessmentTenantService_ListManagedPapers_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/ListManagedPapers"
+	AssessmentTenantService_SaveAssignment_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/SaveAssignment"
+	AssessmentTenantService_ListManagedAssignments_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/ListManagedAssignments"
+	AssessmentTenantService_GetManagedAssignment_FullMethodName              = "/shared.assessment.v1.AssessmentTenantService/GetManagedAssignment"
+	AssessmentTenantService_BeginRosterBatch_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/BeginRosterBatch"
+	AssessmentTenantService_AppendRosterBatch_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/AppendRosterBatch"
+	AssessmentTenantService_SealRosterBatch_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/SealRosterBatch"
+	AssessmentTenantService_ChangeAssignment_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/ChangeAssignment"
+	AssessmentTenantService_AdjustCandidate_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/AdjustCandidate"
+	AssessmentTenantService_GetRosterBatch_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/GetRosterBatch"
+	AssessmentTenantService_ListParticipants_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/ListParticipants"
+	AssessmentTenantService_GetParticipantSubmission_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/GetParticipantSubmission"
+	AssessmentTenantService_ListManagedResults_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/ListManagedResults"
+	AssessmentTenantService_DownloadResults_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/DownloadResults"
+	AssessmentTenantService_ExportResults_FullMethodName                     = "/shared.assessment.v1.AssessmentTenantService/ExportResults"
+	AssessmentTenantService_StartMyAttempt_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/StartMyAttempt"
+	AssessmentTenantService_GetMyAttempt_FullMethodName                      = "/shared.assessment.v1.AssessmentTenantService/GetMyAttempt"
+	AssessmentTenantService_SaveMyAnswers_FullMethodName                     = "/shared.assessment.v1.AssessmentTenantService/SaveMyAnswers"
+	AssessmentTenantService_SubmitMyAttempt_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/SubmitMyAttempt"
+	AssessmentTenantService_ListMyAttempts_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/ListMyAttempts"
+	AssessmentTenantService_GetMyReceipt_FullMethodName                      = "/shared.assessment.v1.AssessmentTenantService/GetMyReceipt"
+	AssessmentTenantService_GetMyResult_FullMethodName                       = "/shared.assessment.v1.AssessmentTenantService/GetMyResult"
+	AssessmentTenantService_RequestMyReview_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/RequestMyReview"
+	AssessmentTenantService_GetMyAppeal_FullMethodName                       = "/shared.assessment.v1.AssessmentTenantService/GetMyAppeal"
+	AssessmentTenantService_ListMyMistakes_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/ListMyMistakes"
+	AssessmentTenantService_GetMyMistake_FullMethodName                      = "/shared.assessment.v1.AssessmentTenantService/GetMyMistake"
+	AssessmentTenantService_SetMyMistakeHidden_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/SetMyMistakeHidden"
+	AssessmentTenantService_StartMyPractice_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/StartMyPractice"
+	AssessmentTenantService_SignMyMedia_FullMethodName                       = "/shared.assessment.v1.AssessmentTenantService/SignMyMedia"
+	AssessmentTenantService_AssignReview_FullMethodName                      = "/shared.assessment.v1.AssessmentTenantService/AssignReview"
+	AssessmentTenantService_ListReviewTasks_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/ListReviewTasks"
+	AssessmentTenantService_GetReviewTask_FullMethodName                     = "/shared.assessment.v1.AssessmentTenantService/GetReviewTask"
+	AssessmentTenantService_RecordDecision_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/RecordDecision"
+	AssessmentTenantService_FinalizeGrade_FullMethodName                     = "/shared.assessment.v1.AssessmentTenantService/FinalizeGrade"
+	AssessmentTenantService_ReleaseResults_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/ReleaseResults"
+	AssessmentTenantService_ListAppeals_FullMethodName                       = "/shared.assessment.v1.AssessmentTenantService/ListAppeals"
+	AssessmentTenantService_ResolveAppeal_FullMethodName                     = "/shared.assessment.v1.AssessmentTenantService/ResolveAppeal"
+	AssessmentTenantService_PreviewRegrade_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/PreviewRegrade"
+	AssessmentTenantService_ApplyRegrade_FullMethodName                      = "/shared.assessment.v1.AssessmentTenantService/ApplyRegrade"
+	AssessmentTenantService_GetRegradeProgress_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/GetRegradeProgress"
+	AssessmentTenantService_ListGradingAgents_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/ListGradingAgents"
+	AssessmentTenantService_PreviewGradingPlan_FullMethodName                = "/shared.assessment.v1.AssessmentTenantService/PreviewGradingPlan"
+	AssessmentTenantService_GetGradingPlan_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/GetGradingPlan"
+	AssessmentTenantService_ListAiGradeRuns_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/ListAiGradeRuns"
+	AssessmentTenantService_GetGradingEffects_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/GetGradingEffects"
+	AssessmentTenantService_SaveReportTemplateDraft_FullMethodName           = "/shared.assessment.v1.AssessmentTenantService/SaveReportTemplateDraft"
+	AssessmentTenantService_DiscardReportTemplateDraft_FullMethodName        = "/shared.assessment.v1.AssessmentTenantService/DiscardReportTemplateDraft"
+	AssessmentTenantService_ListReportTemplateVersions_FullMethodName        = "/shared.assessment.v1.AssessmentTenantService/ListReportTemplateVersions"
+	AssessmentTenantService_GetReportTemplateVersion_FullMethodName          = "/shared.assessment.v1.AssessmentTenantService/GetReportTemplateVersion"
+	AssessmentTenantService_RestrictReportTemplate_FullMethodName            = "/shared.assessment.v1.AssessmentTenantService/RestrictReportTemplate"
+	AssessmentTenantService_ListManagedReportTemplates_FullMethodName        = "/shared.assessment.v1.AssessmentTenantService/ListManagedReportTemplates"
+	AssessmentTenantService_ComposeResult_FullMethodName                     = "/shared.assessment.v1.AssessmentTenantService/ComposeResult"
+	AssessmentTenantService_RevokeResult_FullMethodName                      = "/shared.assessment.v1.AssessmentTenantService/RevokeResult"
+	AssessmentTenantService_GetResult_FullMethodName                         = "/shared.assessment.v1.AssessmentTenantService/GetResult"
+	AssessmentTenantService_ListMyEvaluationTasks_FullMethodName             = "/shared.assessment.v1.AssessmentTenantService/ListMyEvaluationTasks"
+	AssessmentTenantService_GetMyEvaluationTask_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/GetMyEvaluationTask"
+	AssessmentTenantService_SaveMyRating_FullMethodName                      = "/shared.assessment.v1.AssessmentTenantService/SaveMyRating"
+	AssessmentTenantService_SubmitMyRating_FullMethodName                    = "/shared.assessment.v1.AssessmentTenantService/SubmitMyRating"
+	AssessmentTenantService_ListRatingReviews_FullMethodName                 = "/shared.assessment.v1.AssessmentTenantService/ListRatingReviews"
+	AssessmentTenantService_GetRatingReview_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/GetRatingReview"
+	AssessmentTenantService_ReviewRating_FullMethodName                      = "/shared.assessment.v1.AssessmentTenantService/ReviewRating"
+	AssessmentTenantService_CalculateEvaluation_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/CalculateEvaluation"
+	AssessmentTenantService_IssueReport_FullMethodName                       = "/shared.assessment.v1.AssessmentTenantService/IssueReport"
+	AssessmentTenantService_SetReportDisclosure_FullMethodName               = "/shared.assessment.v1.AssessmentTenantService/SetReportDisclosure"
+	AssessmentTenantService_IssueMyReport_FullMethodName                     = "/shared.assessment.v1.AssessmentTenantService/IssueMyReport"
+	AssessmentTenantService_ListMyReports_FullMethodName                     = "/shared.assessment.v1.AssessmentTenantService/ListMyReports"
+	AssessmentTenantService_GetMyReport_FullMethodName                       = "/shared.assessment.v1.AssessmentTenantService/GetMyReport"
+	AssessmentTenantService_ExportMyReports_FullMethodName                   = "/shared.assessment.v1.AssessmentTenantService/ExportMyReports"
+	AssessmentTenantService_DownloadMyReport_FullMethodName                  = "/shared.assessment.v1.AssessmentTenantService/DownloadMyReport"
 )
 
 // AssessmentTenantServiceClient is the client API for AssessmentTenantService service.
@@ -138,12 +167,30 @@ type AssessmentTenantServiceClient interface {
 	// 撤回场次审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	WithdrawAssignmentPublication(ctx context.Context, in *AssessmentTenantServiceWithdrawAssignmentPublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceWithdrawAssignmentPublicationResponse, error)
-	// 获取本人试卷列表
+	// 获取本人测评定义列表
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyQuestionDrafts(ctx context.Context, in *AssessmentTenantServiceListMyQuestionDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyQuestionDraftsResponse, error)
+	// 获取本人测评定义详情
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyQuestionDraft(ctx context.Context, in *AssessmentTenantServiceGetMyQuestionDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyQuestionDraftResponse, error)
+	// 获取本人测评定义列表
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyPaperDrafts(ctx context.Context, in *AssessmentTenantServiceListMyPaperDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyPaperDraftsResponse, error)
-	// 获取本人试卷详情
+	// 获取本人测评定义详情
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyPaperDraft(ctx context.Context, in *AssessmentTenantServiceGetMyPaperDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyPaperDraftResponse, error)
+	// 获取本人测评定义列表
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyRubricDrafts(ctx context.Context, in *AssessmentTenantServiceListMyRubricDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyRubricDraftsResponse, error)
+	// 获取本人测评定义详情
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyRubricDraft(ctx context.Context, in *AssessmentTenantServiceGetMyRubricDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyRubricDraftResponse, error)
+	// 获取本人测评定义列表
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyReportTemplateDrafts(ctx context.Context, in *AssessmentTenantServiceListMyReportTemplateDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyReportTemplateDraftsResponse, error)
+	// 获取本人测评定义详情
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyReportTemplateDraft(ctx context.Context, in *AssessmentTenantServiceGetMyReportTemplateDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyReportTemplateDraftResponse, error)
 	// 提交试卷审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitPaperPublication(ctx context.Context, in *AssessmentTenantServiceSubmitPaperPublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSubmitPaperPublicationResponse, error)
@@ -153,12 +200,6 @@ type AssessmentTenantServiceClient interface {
 	// 撤回试卷审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	WithdrawPaperPublication(ctx context.Context, in *AssessmentTenantServiceWithdrawPaperPublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceWithdrawPaperPublicationResponse, error)
-	// 获取本人题目列表
-	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	ListMyQuestionDrafts(ctx context.Context, in *AssessmentTenantServiceListMyQuestionDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyQuestionDraftsResponse, error)
-	// 获取本人题目详情
-	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	GetMyQuestionDraft(ctx context.Context, in *AssessmentTenantServiceGetMyQuestionDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyQuestionDraftResponse, error)
 	// 提交题目审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitQuestionPublication(ctx context.Context, in *AssessmentTenantServiceSubmitQuestionPublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSubmitQuestionPublicationResponse, error)
@@ -168,12 +209,15 @@ type AssessmentTenantServiceClient interface {
 	// 撤回题目审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	WithdrawQuestionPublication(ctx context.Context, in *AssessmentTenantServiceWithdrawQuestionPublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceWithdrawQuestionPublicationResponse, error)
-	// 获取本人评分量规列表
-	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	ListMyRubricDrafts(ctx context.Context, in *AssessmentTenantServiceListMyRubricDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyRubricDraftsResponse, error)
-	// 获取本人评分量规详情
-	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	GetMyRubricDraft(ctx context.Context, in *AssessmentTenantServiceGetMyRubricDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyRubricDraftResponse, error)
+	// 提交报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SubmitReportTemplatePublication(ctx context.Context, in *AssessmentTenantServiceSubmitReportTemplatePublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSubmitReportTemplatePublicationResponse, error)
+	// 查询报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportTemplatePublication(ctx context.Context, in *AssessmentTenantServiceGetReportTemplatePublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetReportTemplatePublicationResponse, error)
+	// 撤回报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	WithdrawReportTemplatePublication(ctx context.Context, in *AssessmentTenantServiceWithdrawReportTemplatePublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceWithdrawReportTemplatePublicationResponse, error)
 	// 提交量规审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitRubricPublication(ctx context.Context, in *AssessmentTenantServiceSubmitRubricPublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSubmitRubricPublicationResponse, error)
@@ -399,6 +443,78 @@ type AssessmentTenantServiceClient interface {
 	// 读取本单位场次当前生效判分的智能辅助效果。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetGradingEffects(ctx context.Context, in *AssessmentTenantServiceGetGradingEffectsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetGradingEffectsResponse, error)
+	// 保存报告模板草稿。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SaveReportTemplateDraft(ctx context.Context, in *AssessmentTenantServiceSaveReportTemplateDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSaveReportTemplateDraftResponse, error)
+	// 丢弃本人报告模板草稿。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DiscardReportTemplateDraft(ctx context.Context, in *AssessmentTenantServiceDiscardReportTemplateDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceDiscardReportTemplateDraftResponse, error)
+	// 查询报告模板版本历史。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListReportTemplateVersions(ctx context.Context, in *AssessmentTenantServiceListReportTemplateVersionsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListReportTemplateVersionsResponse, error)
+	// 查看指定报告模板版本。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportTemplateVersion(ctx context.Context, in *AssessmentTenantServiceGetReportTemplateVersionRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetReportTemplateVersionResponse, error)
+	// 收窄报告模板授权或停用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RestrictReportTemplate(ctx context.Context, in *AssessmentTenantServiceRestrictReportTemplateRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceRestrictReportTemplateResponse, error)
+	// 查询可管理的报告模板。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListManagedReportTemplates(ctx context.Context, in *AssessmentTenantServiceListManagedReportTemplatesRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListManagedReportTemplatesResponse, error)
+	// 按批准的映射及计划合成并公布目标结果。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ComposeResult(ctx context.Context, in *AssessmentTenantServiceComposeResultRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceComposeResultResponse, error)
+	// 撤回指定公布版并按实际有效结果重新择优。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RevokeResult(ctx context.Context, in *AssessmentTenantServiceRevokeResultRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceRevokeResultResponse, error)
+	// 负责人读取批次内当前有效的公布版。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetResult(ctx context.Context, in *AssessmentTenantServiceGetResultRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetResultResponse, error)
+	// 查询本人可办理的独立评分任务。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyEvaluationTasks(ctx context.Context, in *AssessmentTenantServiceListMyEvaluationTasksRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyEvaluationTasksResponse, error)
+	// 回读本人的评分表、草稿与交分。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyEvaluationTask(ctx context.Context, in *AssessmentTenantServiceGetMyEvaluationTaskRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyEvaluationTaskResponse, error)
+	// 保存本人评分草稿。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SaveMyRating(ctx context.Context, in *AssessmentTenantServiceSaveMyRatingRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSaveMyRatingResponse, error)
+	// 正式交分并封存原件。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SubmitMyRating(ctx context.Context, in *AssessmentTenantServiceSubmitMyRatingRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSubmitMyRatingResponse, error)
+	// 在本批次内查询待复核的评价。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListRatingReviews(ctx context.Context, in *AssessmentTenantServiceListRatingReviewsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListRatingReviewsResponse, error)
+	// 查看获准复核的评分原件。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetRatingReview(ctx context.Context, in *AssessmentTenantServiceGetRatingReviewRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetRatingReviewResponse, error)
+	// 独立复核或退回并开启新轮次。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ReviewRating(ctx context.Context, in *AssessmentTenantServiceReviewRatingRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceReviewRatingResponse, error)
+	// 按生效规则汇总已采纳的评价。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CalculateEvaluation(ctx context.Context, in *AssessmentTenantServiceCalculateEvaluationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceCalculateEvaluationResponse, error)
+	// 按已公布结果签发报告并锁定输入。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	IssueReport(ctx context.Context, in *AssessmentTenantServiceIssueReportRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceIssueReportResponse, error)
+	// 为指定读者授权或撤回报告。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SetReportDisclosure(ctx context.Context, in *AssessmentTenantServiceSetReportDisclosureRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSetReportDisclosureResponse, error)
+	// 为本人已公布的作答生成私有报告。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	IssueMyReport(ctx context.Context, in *AssessmentTenantServiceIssueMyReportRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceIssueMyReportResponse, error)
+	// 列出当前仍有权读取的签发版。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyReports(ctx context.Context, in *AssessmentTenantServiceListMyReportsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyReportsResponse, error)
+	// 重新核验报告依赖并审计本人读取。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyReport(ctx context.Context, in *AssessmentTenantServiceGetMyReportRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyReportResponse, error)
+	// 按授权生成短期报告文件或压缩包。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ExportMyReports(ctx context.Context, in *AssessmentTenantServiceExportMyReportsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceExportMyReportsResponse, error)
+	// 下载前逐份复核授权、有效期和输入版本。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	DownloadMyReport(ctx context.Context, in *AssessmentTenantServiceDownloadMyReportRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceDownloadMyReportResponse, error)
 }
 
 type assessmentTenantServiceClient struct {
@@ -469,6 +585,26 @@ func (c *assessmentTenantServiceClient) WithdrawAssignmentPublication(ctx contex
 	return out, nil
 }
 
+func (c *assessmentTenantServiceClient) ListMyQuestionDrafts(ctx context.Context, in *AssessmentTenantServiceListMyQuestionDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyQuestionDraftsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceListMyQuestionDraftsResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_ListMyQuestionDrafts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) GetMyQuestionDraft(ctx context.Context, in *AssessmentTenantServiceGetMyQuestionDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyQuestionDraftResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceGetMyQuestionDraftResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_GetMyQuestionDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *assessmentTenantServiceClient) ListMyPaperDrafts(ctx context.Context, in *AssessmentTenantServiceListMyPaperDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyPaperDraftsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AssessmentTenantServiceListMyPaperDraftsResponse)
@@ -483,6 +619,46 @@ func (c *assessmentTenantServiceClient) GetMyPaperDraft(ctx context.Context, in 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AssessmentTenantServiceGetMyPaperDraftResponse)
 	err := c.cc.Invoke(ctx, AssessmentTenantService_GetMyPaperDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) ListMyRubricDrafts(ctx context.Context, in *AssessmentTenantServiceListMyRubricDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyRubricDraftsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceListMyRubricDraftsResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_ListMyRubricDrafts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) GetMyRubricDraft(ctx context.Context, in *AssessmentTenantServiceGetMyRubricDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyRubricDraftResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceGetMyRubricDraftResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_GetMyRubricDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) ListMyReportTemplateDrafts(ctx context.Context, in *AssessmentTenantServiceListMyReportTemplateDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyReportTemplateDraftsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceListMyReportTemplateDraftsResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_ListMyReportTemplateDrafts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) GetMyReportTemplateDraft(ctx context.Context, in *AssessmentTenantServiceGetMyReportTemplateDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyReportTemplateDraftResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceGetMyReportTemplateDraftResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_GetMyReportTemplateDraft_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -519,26 +695,6 @@ func (c *assessmentTenantServiceClient) WithdrawPaperPublication(ctx context.Con
 	return out, nil
 }
 
-func (c *assessmentTenantServiceClient) ListMyQuestionDrafts(ctx context.Context, in *AssessmentTenantServiceListMyQuestionDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyQuestionDraftsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AssessmentTenantServiceListMyQuestionDraftsResponse)
-	err := c.cc.Invoke(ctx, AssessmentTenantService_ListMyQuestionDrafts_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *assessmentTenantServiceClient) GetMyQuestionDraft(ctx context.Context, in *AssessmentTenantServiceGetMyQuestionDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyQuestionDraftResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AssessmentTenantServiceGetMyQuestionDraftResponse)
-	err := c.cc.Invoke(ctx, AssessmentTenantService_GetMyQuestionDraft_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *assessmentTenantServiceClient) SubmitQuestionPublication(ctx context.Context, in *AssessmentTenantServiceSubmitQuestionPublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSubmitQuestionPublicationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AssessmentTenantServiceSubmitQuestionPublicationResponse)
@@ -569,20 +725,30 @@ func (c *assessmentTenantServiceClient) WithdrawQuestionPublication(ctx context.
 	return out, nil
 }
 
-func (c *assessmentTenantServiceClient) ListMyRubricDrafts(ctx context.Context, in *AssessmentTenantServiceListMyRubricDraftsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyRubricDraftsResponse, error) {
+func (c *assessmentTenantServiceClient) SubmitReportTemplatePublication(ctx context.Context, in *AssessmentTenantServiceSubmitReportTemplatePublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSubmitReportTemplatePublicationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AssessmentTenantServiceListMyRubricDraftsResponse)
-	err := c.cc.Invoke(ctx, AssessmentTenantService_ListMyRubricDrafts_FullMethodName, in, out, cOpts...)
+	out := new(AssessmentTenantServiceSubmitReportTemplatePublicationResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_SubmitReportTemplatePublication_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *assessmentTenantServiceClient) GetMyRubricDraft(ctx context.Context, in *AssessmentTenantServiceGetMyRubricDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyRubricDraftResponse, error) {
+func (c *assessmentTenantServiceClient) GetReportTemplatePublication(ctx context.Context, in *AssessmentTenantServiceGetReportTemplatePublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetReportTemplatePublicationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AssessmentTenantServiceGetMyRubricDraftResponse)
-	err := c.cc.Invoke(ctx, AssessmentTenantService_GetMyRubricDraft_FullMethodName, in, out, cOpts...)
+	out := new(AssessmentTenantServiceGetReportTemplatePublicationResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_GetReportTemplatePublication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) WithdrawReportTemplatePublication(ctx context.Context, in *AssessmentTenantServiceWithdrawReportTemplatePublicationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceWithdrawReportTemplatePublicationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceWithdrawReportTemplatePublicationResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_WithdrawReportTemplatePublication_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1339,6 +1505,246 @@ func (c *assessmentTenantServiceClient) GetGradingEffects(ctx context.Context, i
 	return out, nil
 }
 
+func (c *assessmentTenantServiceClient) SaveReportTemplateDraft(ctx context.Context, in *AssessmentTenantServiceSaveReportTemplateDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSaveReportTemplateDraftResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceSaveReportTemplateDraftResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_SaveReportTemplateDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) DiscardReportTemplateDraft(ctx context.Context, in *AssessmentTenantServiceDiscardReportTemplateDraftRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceDiscardReportTemplateDraftResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceDiscardReportTemplateDraftResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_DiscardReportTemplateDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) ListReportTemplateVersions(ctx context.Context, in *AssessmentTenantServiceListReportTemplateVersionsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListReportTemplateVersionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceListReportTemplateVersionsResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_ListReportTemplateVersions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) GetReportTemplateVersion(ctx context.Context, in *AssessmentTenantServiceGetReportTemplateVersionRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetReportTemplateVersionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceGetReportTemplateVersionResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_GetReportTemplateVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) RestrictReportTemplate(ctx context.Context, in *AssessmentTenantServiceRestrictReportTemplateRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceRestrictReportTemplateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceRestrictReportTemplateResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_RestrictReportTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) ListManagedReportTemplates(ctx context.Context, in *AssessmentTenantServiceListManagedReportTemplatesRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListManagedReportTemplatesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceListManagedReportTemplatesResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_ListManagedReportTemplates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) ComposeResult(ctx context.Context, in *AssessmentTenantServiceComposeResultRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceComposeResultResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceComposeResultResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_ComposeResult_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) RevokeResult(ctx context.Context, in *AssessmentTenantServiceRevokeResultRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceRevokeResultResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceRevokeResultResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_RevokeResult_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) GetResult(ctx context.Context, in *AssessmentTenantServiceGetResultRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetResultResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceGetResultResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_GetResult_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) ListMyEvaluationTasks(ctx context.Context, in *AssessmentTenantServiceListMyEvaluationTasksRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyEvaluationTasksResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceListMyEvaluationTasksResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_ListMyEvaluationTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) GetMyEvaluationTask(ctx context.Context, in *AssessmentTenantServiceGetMyEvaluationTaskRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyEvaluationTaskResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceGetMyEvaluationTaskResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_GetMyEvaluationTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) SaveMyRating(ctx context.Context, in *AssessmentTenantServiceSaveMyRatingRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSaveMyRatingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceSaveMyRatingResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_SaveMyRating_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) SubmitMyRating(ctx context.Context, in *AssessmentTenantServiceSubmitMyRatingRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSubmitMyRatingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceSubmitMyRatingResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_SubmitMyRating_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) ListRatingReviews(ctx context.Context, in *AssessmentTenantServiceListRatingReviewsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListRatingReviewsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceListRatingReviewsResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_ListRatingReviews_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) GetRatingReview(ctx context.Context, in *AssessmentTenantServiceGetRatingReviewRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetRatingReviewResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceGetRatingReviewResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_GetRatingReview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) ReviewRating(ctx context.Context, in *AssessmentTenantServiceReviewRatingRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceReviewRatingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceReviewRatingResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_ReviewRating_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) CalculateEvaluation(ctx context.Context, in *AssessmentTenantServiceCalculateEvaluationRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceCalculateEvaluationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceCalculateEvaluationResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_CalculateEvaluation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) IssueReport(ctx context.Context, in *AssessmentTenantServiceIssueReportRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceIssueReportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceIssueReportResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_IssueReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) SetReportDisclosure(ctx context.Context, in *AssessmentTenantServiceSetReportDisclosureRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceSetReportDisclosureResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceSetReportDisclosureResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_SetReportDisclosure_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) IssueMyReport(ctx context.Context, in *AssessmentTenantServiceIssueMyReportRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceIssueMyReportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceIssueMyReportResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_IssueMyReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) ListMyReports(ctx context.Context, in *AssessmentTenantServiceListMyReportsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceListMyReportsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceListMyReportsResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_ListMyReports_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) GetMyReport(ctx context.Context, in *AssessmentTenantServiceGetMyReportRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceGetMyReportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceGetMyReportResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_GetMyReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) ExportMyReports(ctx context.Context, in *AssessmentTenantServiceExportMyReportsRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceExportMyReportsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceExportMyReportsResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_ExportMyReports_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assessmentTenantServiceClient) DownloadMyReport(ctx context.Context, in *AssessmentTenantServiceDownloadMyReportRequest, opts ...grpc.CallOption) (*AssessmentTenantServiceDownloadMyReportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssessmentTenantServiceDownloadMyReportResponse)
+	err := c.cc.Invoke(ctx, AssessmentTenantService_DownloadMyReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AssessmentTenantServiceServer is the server API for AssessmentTenantService service.
 // All implementations must embed UnimplementedAssessmentTenantServiceServer
 // for forward compatibility.
@@ -1361,12 +1767,30 @@ type AssessmentTenantServiceServer interface {
 	// 撤回场次审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	WithdrawAssignmentPublication(context.Context, *AssessmentTenantServiceWithdrawAssignmentPublicationRequest) (*AssessmentTenantServiceWithdrawAssignmentPublicationResponse, error)
-	// 获取本人试卷列表
+	// 获取本人测评定义列表
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyQuestionDrafts(context.Context, *AssessmentTenantServiceListMyQuestionDraftsRequest) (*AssessmentTenantServiceListMyQuestionDraftsResponse, error)
+	// 获取本人测评定义详情
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyQuestionDraft(context.Context, *AssessmentTenantServiceGetMyQuestionDraftRequest) (*AssessmentTenantServiceGetMyQuestionDraftResponse, error)
+	// 获取本人测评定义列表
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyPaperDrafts(context.Context, *AssessmentTenantServiceListMyPaperDraftsRequest) (*AssessmentTenantServiceListMyPaperDraftsResponse, error)
-	// 获取本人试卷详情
+	// 获取本人测评定义详情
 	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyPaperDraft(context.Context, *AssessmentTenantServiceGetMyPaperDraftRequest) (*AssessmentTenantServiceGetMyPaperDraftResponse, error)
+	// 获取本人测评定义列表
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyRubricDrafts(context.Context, *AssessmentTenantServiceListMyRubricDraftsRequest) (*AssessmentTenantServiceListMyRubricDraftsResponse, error)
+	// 获取本人测评定义详情
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyRubricDraft(context.Context, *AssessmentTenantServiceGetMyRubricDraftRequest) (*AssessmentTenantServiceGetMyRubricDraftResponse, error)
+	// 获取本人测评定义列表
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyReportTemplateDrafts(context.Context, *AssessmentTenantServiceListMyReportTemplateDraftsRequest) (*AssessmentTenantServiceListMyReportTemplateDraftsResponse, error)
+	// 获取本人测评定义详情
+	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyReportTemplateDraft(context.Context, *AssessmentTenantServiceGetMyReportTemplateDraftRequest) (*AssessmentTenantServiceGetMyReportTemplateDraftResponse, error)
 	// 提交试卷审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitPaperPublication(context.Context, *AssessmentTenantServiceSubmitPaperPublicationRequest) (*AssessmentTenantServiceSubmitPaperPublicationResponse, error)
@@ -1376,12 +1800,6 @@ type AssessmentTenantServiceServer interface {
 	// 撤回试卷审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	WithdrawPaperPublication(context.Context, *AssessmentTenantServiceWithdrawPaperPublicationRequest) (*AssessmentTenantServiceWithdrawPaperPublicationResponse, error)
-	// 获取本人题目列表
-	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	ListMyQuestionDrafts(context.Context, *AssessmentTenantServiceListMyQuestionDraftsRequest) (*AssessmentTenantServiceListMyQuestionDraftsResponse, error)
-	// 获取本人题目详情
-	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	GetMyQuestionDraft(context.Context, *AssessmentTenantServiceGetMyQuestionDraftRequest) (*AssessmentTenantServiceGetMyQuestionDraftResponse, error)
 	// 提交题目审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitQuestionPublication(context.Context, *AssessmentTenantServiceSubmitQuestionPublicationRequest) (*AssessmentTenantServiceSubmitQuestionPublicationResponse, error)
@@ -1391,12 +1809,15 @@ type AssessmentTenantServiceServer interface {
 	// 撤回题目审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	WithdrawQuestionPublication(context.Context, *AssessmentTenantServiceWithdrawQuestionPublicationRequest) (*AssessmentTenantServiceWithdrawQuestionPublicationResponse, error)
-	// 获取本人评分量规列表
-	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	ListMyRubricDrafts(context.Context, *AssessmentTenantServiceListMyRubricDraftsRequest) (*AssessmentTenantServiceListMyRubricDraftsResponse, error)
-	// 获取本人评分量规详情
-	// 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	GetMyRubricDraft(context.Context, *AssessmentTenantServiceGetMyRubricDraftRequest) (*AssessmentTenantServiceGetMyRubricDraftResponse, error)
+	// 提交报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SubmitReportTemplatePublication(context.Context, *AssessmentTenantServiceSubmitReportTemplatePublicationRequest) (*AssessmentTenantServiceSubmitReportTemplatePublicationResponse, error)
+	// 查询报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportTemplatePublication(context.Context, *AssessmentTenantServiceGetReportTemplatePublicationRequest) (*AssessmentTenantServiceGetReportTemplatePublicationResponse, error)
+	// 撤回报告模板审批申请
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	WithdrawReportTemplatePublication(context.Context, *AssessmentTenantServiceWithdrawReportTemplatePublicationRequest) (*AssessmentTenantServiceWithdrawReportTemplatePublicationResponse, error)
 	// 提交量规审批申请
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SubmitRubricPublication(context.Context, *AssessmentTenantServiceSubmitRubricPublicationRequest) (*AssessmentTenantServiceSubmitRubricPublicationResponse, error)
@@ -1622,6 +2043,78 @@ type AssessmentTenantServiceServer interface {
 	// 读取本单位场次当前生效判分的智能辅助效果。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetGradingEffects(context.Context, *AssessmentTenantServiceGetGradingEffectsRequest) (*AssessmentTenantServiceGetGradingEffectsResponse, error)
+	// 保存报告模板草稿。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SaveReportTemplateDraft(context.Context, *AssessmentTenantServiceSaveReportTemplateDraftRequest) (*AssessmentTenantServiceSaveReportTemplateDraftResponse, error)
+	// 丢弃本人报告模板草稿。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DiscardReportTemplateDraft(context.Context, *AssessmentTenantServiceDiscardReportTemplateDraftRequest) (*AssessmentTenantServiceDiscardReportTemplateDraftResponse, error)
+	// 查询报告模板版本历史。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListReportTemplateVersions(context.Context, *AssessmentTenantServiceListReportTemplateVersionsRequest) (*AssessmentTenantServiceListReportTemplateVersionsResponse, error)
+	// 查看指定报告模板版本。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportTemplateVersion(context.Context, *AssessmentTenantServiceGetReportTemplateVersionRequest) (*AssessmentTenantServiceGetReportTemplateVersionResponse, error)
+	// 收窄报告模板授权或停用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RestrictReportTemplate(context.Context, *AssessmentTenantServiceRestrictReportTemplateRequest) (*AssessmentTenantServiceRestrictReportTemplateResponse, error)
+	// 查询可管理的报告模板。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListManagedReportTemplates(context.Context, *AssessmentTenantServiceListManagedReportTemplatesRequest) (*AssessmentTenantServiceListManagedReportTemplatesResponse, error)
+	// 按批准的映射及计划合成并公布目标结果。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ComposeResult(context.Context, *AssessmentTenantServiceComposeResultRequest) (*AssessmentTenantServiceComposeResultResponse, error)
+	// 撤回指定公布版并按实际有效结果重新择优。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RevokeResult(context.Context, *AssessmentTenantServiceRevokeResultRequest) (*AssessmentTenantServiceRevokeResultResponse, error)
+	// 负责人读取批次内当前有效的公布版。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetResult(context.Context, *AssessmentTenantServiceGetResultRequest) (*AssessmentTenantServiceGetResultResponse, error)
+	// 查询本人可办理的独立评分任务。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyEvaluationTasks(context.Context, *AssessmentTenantServiceListMyEvaluationTasksRequest) (*AssessmentTenantServiceListMyEvaluationTasksResponse, error)
+	// 回读本人的评分表、草稿与交分。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyEvaluationTask(context.Context, *AssessmentTenantServiceGetMyEvaluationTaskRequest) (*AssessmentTenantServiceGetMyEvaluationTaskResponse, error)
+	// 保存本人评分草稿。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SaveMyRating(context.Context, *AssessmentTenantServiceSaveMyRatingRequest) (*AssessmentTenantServiceSaveMyRatingResponse, error)
+	// 正式交分并封存原件。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SubmitMyRating(context.Context, *AssessmentTenantServiceSubmitMyRatingRequest) (*AssessmentTenantServiceSubmitMyRatingResponse, error)
+	// 在本批次内查询待复核的评价。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListRatingReviews(context.Context, *AssessmentTenantServiceListRatingReviewsRequest) (*AssessmentTenantServiceListRatingReviewsResponse, error)
+	// 查看获准复核的评分原件。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetRatingReview(context.Context, *AssessmentTenantServiceGetRatingReviewRequest) (*AssessmentTenantServiceGetRatingReviewResponse, error)
+	// 独立复核或退回并开启新轮次。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ReviewRating(context.Context, *AssessmentTenantServiceReviewRatingRequest) (*AssessmentTenantServiceReviewRatingResponse, error)
+	// 按生效规则汇总已采纳的评价。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CalculateEvaluation(context.Context, *AssessmentTenantServiceCalculateEvaluationRequest) (*AssessmentTenantServiceCalculateEvaluationResponse, error)
+	// 按已公布结果签发报告并锁定输入。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	IssueReport(context.Context, *AssessmentTenantServiceIssueReportRequest) (*AssessmentTenantServiceIssueReportResponse, error)
+	// 为指定读者授权或撤回报告。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	SetReportDisclosure(context.Context, *AssessmentTenantServiceSetReportDisclosureRequest) (*AssessmentTenantServiceSetReportDisclosureResponse, error)
+	// 为本人已公布的作答生成私有报告。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	IssueMyReport(context.Context, *AssessmentTenantServiceIssueMyReportRequest) (*AssessmentTenantServiceIssueMyReportResponse, error)
+	// 列出当前仍有权读取的签发版。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyReports(context.Context, *AssessmentTenantServiceListMyReportsRequest) (*AssessmentTenantServiceListMyReportsResponse, error)
+	// 重新核验报告依赖并审计本人读取。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyReport(context.Context, *AssessmentTenantServiceGetMyReportRequest) (*AssessmentTenantServiceGetMyReportResponse, error)
+	// 按授权生成短期报告文件或压缩包。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ExportMyReports(context.Context, *AssessmentTenantServiceExportMyReportsRequest) (*AssessmentTenantServiceExportMyReportsResponse, error)
+	// 下载前逐份复核授权、有效期和输入版本。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	DownloadMyReport(context.Context, *AssessmentTenantServiceDownloadMyReportRequest) (*AssessmentTenantServiceDownloadMyReportResponse, error)
 	mustEmbedUnimplementedAssessmentTenantServiceServer()
 }
 
@@ -1650,11 +2143,29 @@ func (UnimplementedAssessmentTenantServiceServer) GetAssignmentPublication(conte
 func (UnimplementedAssessmentTenantServiceServer) WithdrawAssignmentPublication(context.Context, *AssessmentTenantServiceWithdrawAssignmentPublicationRequest) (*AssessmentTenantServiceWithdrawAssignmentPublicationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method WithdrawAssignmentPublication not implemented")
 }
+func (UnimplementedAssessmentTenantServiceServer) ListMyQuestionDrafts(context.Context, *AssessmentTenantServiceListMyQuestionDraftsRequest) (*AssessmentTenantServiceListMyQuestionDraftsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyQuestionDrafts not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) GetMyQuestionDraft(context.Context, *AssessmentTenantServiceGetMyQuestionDraftRequest) (*AssessmentTenantServiceGetMyQuestionDraftResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyQuestionDraft not implemented")
+}
 func (UnimplementedAssessmentTenantServiceServer) ListMyPaperDrafts(context.Context, *AssessmentTenantServiceListMyPaperDraftsRequest) (*AssessmentTenantServiceListMyPaperDraftsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyPaperDrafts not implemented")
 }
 func (UnimplementedAssessmentTenantServiceServer) GetMyPaperDraft(context.Context, *AssessmentTenantServiceGetMyPaperDraftRequest) (*AssessmentTenantServiceGetMyPaperDraftResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetMyPaperDraft not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) ListMyRubricDrafts(context.Context, *AssessmentTenantServiceListMyRubricDraftsRequest) (*AssessmentTenantServiceListMyRubricDraftsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyRubricDrafts not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) GetMyRubricDraft(context.Context, *AssessmentTenantServiceGetMyRubricDraftRequest) (*AssessmentTenantServiceGetMyRubricDraftResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyRubricDraft not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) ListMyReportTemplateDrafts(context.Context, *AssessmentTenantServiceListMyReportTemplateDraftsRequest) (*AssessmentTenantServiceListMyReportTemplateDraftsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyReportTemplateDrafts not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) GetMyReportTemplateDraft(context.Context, *AssessmentTenantServiceGetMyReportTemplateDraftRequest) (*AssessmentTenantServiceGetMyReportTemplateDraftResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyReportTemplateDraft not implemented")
 }
 func (UnimplementedAssessmentTenantServiceServer) SubmitPaperPublication(context.Context, *AssessmentTenantServiceSubmitPaperPublicationRequest) (*AssessmentTenantServiceSubmitPaperPublicationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SubmitPaperPublication not implemented")
@@ -1665,12 +2176,6 @@ func (UnimplementedAssessmentTenantServiceServer) GetPaperPublication(context.Co
 func (UnimplementedAssessmentTenantServiceServer) WithdrawPaperPublication(context.Context, *AssessmentTenantServiceWithdrawPaperPublicationRequest) (*AssessmentTenantServiceWithdrawPaperPublicationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method WithdrawPaperPublication not implemented")
 }
-func (UnimplementedAssessmentTenantServiceServer) ListMyQuestionDrafts(context.Context, *AssessmentTenantServiceListMyQuestionDraftsRequest) (*AssessmentTenantServiceListMyQuestionDraftsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListMyQuestionDrafts not implemented")
-}
-func (UnimplementedAssessmentTenantServiceServer) GetMyQuestionDraft(context.Context, *AssessmentTenantServiceGetMyQuestionDraftRequest) (*AssessmentTenantServiceGetMyQuestionDraftResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetMyQuestionDraft not implemented")
-}
 func (UnimplementedAssessmentTenantServiceServer) SubmitQuestionPublication(context.Context, *AssessmentTenantServiceSubmitQuestionPublicationRequest) (*AssessmentTenantServiceSubmitQuestionPublicationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SubmitQuestionPublication not implemented")
 }
@@ -1680,11 +2185,14 @@ func (UnimplementedAssessmentTenantServiceServer) GetQuestionPublication(context
 func (UnimplementedAssessmentTenantServiceServer) WithdrawQuestionPublication(context.Context, *AssessmentTenantServiceWithdrawQuestionPublicationRequest) (*AssessmentTenantServiceWithdrawQuestionPublicationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method WithdrawQuestionPublication not implemented")
 }
-func (UnimplementedAssessmentTenantServiceServer) ListMyRubricDrafts(context.Context, *AssessmentTenantServiceListMyRubricDraftsRequest) (*AssessmentTenantServiceListMyRubricDraftsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListMyRubricDrafts not implemented")
+func (UnimplementedAssessmentTenantServiceServer) SubmitReportTemplatePublication(context.Context, *AssessmentTenantServiceSubmitReportTemplatePublicationRequest) (*AssessmentTenantServiceSubmitReportTemplatePublicationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitReportTemplatePublication not implemented")
 }
-func (UnimplementedAssessmentTenantServiceServer) GetMyRubricDraft(context.Context, *AssessmentTenantServiceGetMyRubricDraftRequest) (*AssessmentTenantServiceGetMyRubricDraftResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetMyRubricDraft not implemented")
+func (UnimplementedAssessmentTenantServiceServer) GetReportTemplatePublication(context.Context, *AssessmentTenantServiceGetReportTemplatePublicationRequest) (*AssessmentTenantServiceGetReportTemplatePublicationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetReportTemplatePublication not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) WithdrawReportTemplatePublication(context.Context, *AssessmentTenantServiceWithdrawReportTemplatePublicationRequest) (*AssessmentTenantServiceWithdrawReportTemplatePublicationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawReportTemplatePublication not implemented")
 }
 func (UnimplementedAssessmentTenantServiceServer) SubmitRubricPublication(context.Context, *AssessmentTenantServiceSubmitRubricPublicationRequest) (*AssessmentTenantServiceSubmitRubricPublicationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SubmitRubricPublication not implemented")
@@ -1911,6 +2419,78 @@ func (UnimplementedAssessmentTenantServiceServer) ListAiGradeRuns(context.Contex
 func (UnimplementedAssessmentTenantServiceServer) GetGradingEffects(context.Context, *AssessmentTenantServiceGetGradingEffectsRequest) (*AssessmentTenantServiceGetGradingEffectsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetGradingEffects not implemented")
 }
+func (UnimplementedAssessmentTenantServiceServer) SaveReportTemplateDraft(context.Context, *AssessmentTenantServiceSaveReportTemplateDraftRequest) (*AssessmentTenantServiceSaveReportTemplateDraftResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveReportTemplateDraft not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) DiscardReportTemplateDraft(context.Context, *AssessmentTenantServiceDiscardReportTemplateDraftRequest) (*AssessmentTenantServiceDiscardReportTemplateDraftResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DiscardReportTemplateDraft not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) ListReportTemplateVersions(context.Context, *AssessmentTenantServiceListReportTemplateVersionsRequest) (*AssessmentTenantServiceListReportTemplateVersionsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListReportTemplateVersions not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) GetReportTemplateVersion(context.Context, *AssessmentTenantServiceGetReportTemplateVersionRequest) (*AssessmentTenantServiceGetReportTemplateVersionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetReportTemplateVersion not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) RestrictReportTemplate(context.Context, *AssessmentTenantServiceRestrictReportTemplateRequest) (*AssessmentTenantServiceRestrictReportTemplateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestrictReportTemplate not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) ListManagedReportTemplates(context.Context, *AssessmentTenantServiceListManagedReportTemplatesRequest) (*AssessmentTenantServiceListManagedReportTemplatesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListManagedReportTemplates not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) ComposeResult(context.Context, *AssessmentTenantServiceComposeResultRequest) (*AssessmentTenantServiceComposeResultResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ComposeResult not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) RevokeResult(context.Context, *AssessmentTenantServiceRevokeResultRequest) (*AssessmentTenantServiceRevokeResultResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RevokeResult not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) GetResult(context.Context, *AssessmentTenantServiceGetResultRequest) (*AssessmentTenantServiceGetResultResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetResult not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) ListMyEvaluationTasks(context.Context, *AssessmentTenantServiceListMyEvaluationTasksRequest) (*AssessmentTenantServiceListMyEvaluationTasksResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyEvaluationTasks not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) GetMyEvaluationTask(context.Context, *AssessmentTenantServiceGetMyEvaluationTaskRequest) (*AssessmentTenantServiceGetMyEvaluationTaskResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyEvaluationTask not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) SaveMyRating(context.Context, *AssessmentTenantServiceSaveMyRatingRequest) (*AssessmentTenantServiceSaveMyRatingResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveMyRating not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) SubmitMyRating(context.Context, *AssessmentTenantServiceSubmitMyRatingRequest) (*AssessmentTenantServiceSubmitMyRatingResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitMyRating not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) ListRatingReviews(context.Context, *AssessmentTenantServiceListRatingReviewsRequest) (*AssessmentTenantServiceListRatingReviewsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRatingReviews not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) GetRatingReview(context.Context, *AssessmentTenantServiceGetRatingReviewRequest) (*AssessmentTenantServiceGetRatingReviewResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetRatingReview not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) ReviewRating(context.Context, *AssessmentTenantServiceReviewRatingRequest) (*AssessmentTenantServiceReviewRatingResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewRating not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) CalculateEvaluation(context.Context, *AssessmentTenantServiceCalculateEvaluationRequest) (*AssessmentTenantServiceCalculateEvaluationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CalculateEvaluation not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) IssueReport(context.Context, *AssessmentTenantServiceIssueReportRequest) (*AssessmentTenantServiceIssueReportResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueReport not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) SetReportDisclosure(context.Context, *AssessmentTenantServiceSetReportDisclosureRequest) (*AssessmentTenantServiceSetReportDisclosureResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetReportDisclosure not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) IssueMyReport(context.Context, *AssessmentTenantServiceIssueMyReportRequest) (*AssessmentTenantServiceIssueMyReportResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueMyReport not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) ListMyReports(context.Context, *AssessmentTenantServiceListMyReportsRequest) (*AssessmentTenantServiceListMyReportsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyReports not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) GetMyReport(context.Context, *AssessmentTenantServiceGetMyReportRequest) (*AssessmentTenantServiceGetMyReportResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyReport not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) ExportMyReports(context.Context, *AssessmentTenantServiceExportMyReportsRequest) (*AssessmentTenantServiceExportMyReportsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ExportMyReports not implemented")
+}
+func (UnimplementedAssessmentTenantServiceServer) DownloadMyReport(context.Context, *AssessmentTenantServiceDownloadMyReportRequest) (*AssessmentTenantServiceDownloadMyReportResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DownloadMyReport not implemented")
+}
 func (UnimplementedAssessmentTenantServiceServer) mustEmbedUnimplementedAssessmentTenantServiceServer() {
 }
 func (UnimplementedAssessmentTenantServiceServer) testEmbeddedByValue() {}
@@ -2041,6 +2621,42 @@ func _AssessmentTenantService_WithdrawAssignmentPublication_Handler(srv interfac
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AssessmentTenantService_ListMyQuestionDrafts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceListMyQuestionDraftsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).ListMyQuestionDrafts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_ListMyQuestionDrafts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).ListMyQuestionDrafts(ctx, req.(*AssessmentTenantServiceListMyQuestionDraftsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_GetMyQuestionDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceGetMyQuestionDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).GetMyQuestionDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_GetMyQuestionDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).GetMyQuestionDraft(ctx, req.(*AssessmentTenantServiceGetMyQuestionDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AssessmentTenantService_ListMyPaperDrafts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AssessmentTenantServiceListMyPaperDraftsRequest)
 	if err := dec(in); err != nil {
@@ -2073,6 +2689,78 @@ func _AssessmentTenantService_GetMyPaperDraft_Handler(srv interface{}, ctx conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AssessmentTenantServiceServer).GetMyPaperDraft(ctx, req.(*AssessmentTenantServiceGetMyPaperDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_ListMyRubricDrafts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceListMyRubricDraftsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).ListMyRubricDrafts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_ListMyRubricDrafts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).ListMyRubricDrafts(ctx, req.(*AssessmentTenantServiceListMyRubricDraftsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_GetMyRubricDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceGetMyRubricDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).GetMyRubricDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_GetMyRubricDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).GetMyRubricDraft(ctx, req.(*AssessmentTenantServiceGetMyRubricDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_ListMyReportTemplateDrafts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceListMyReportTemplateDraftsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).ListMyReportTemplateDrafts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_ListMyReportTemplateDrafts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).ListMyReportTemplateDrafts(ctx, req.(*AssessmentTenantServiceListMyReportTemplateDraftsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_GetMyReportTemplateDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceGetMyReportTemplateDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).GetMyReportTemplateDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_GetMyReportTemplateDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).GetMyReportTemplateDraft(ctx, req.(*AssessmentTenantServiceGetMyReportTemplateDraftRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2131,42 +2819,6 @@ func _AssessmentTenantService_WithdrawPaperPublication_Handler(srv interface{}, 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _AssessmentTenantService_ListMyQuestionDrafts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AssessmentTenantServiceListMyQuestionDraftsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(AssessmentTenantServiceServer).ListMyQuestionDrafts(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: AssessmentTenantService_ListMyQuestionDrafts_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AssessmentTenantServiceServer).ListMyQuestionDrafts(ctx, req.(*AssessmentTenantServiceListMyQuestionDraftsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _AssessmentTenantService_GetMyQuestionDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AssessmentTenantServiceGetMyQuestionDraftRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(AssessmentTenantServiceServer).GetMyQuestionDraft(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: AssessmentTenantService_GetMyQuestionDraft_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AssessmentTenantServiceServer).GetMyQuestionDraft(ctx, req.(*AssessmentTenantServiceGetMyQuestionDraftRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _AssessmentTenantService_SubmitQuestionPublication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AssessmentTenantServiceSubmitQuestionPublicationRequest)
 	if err := dec(in); err != nil {
@@ -2221,38 +2873,56 @@ func _AssessmentTenantService_WithdrawQuestionPublication_Handler(srv interface{
 	return interceptor(ctx, in, info, handler)
 }
 
-func _AssessmentTenantService_ListMyRubricDrafts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AssessmentTenantServiceListMyRubricDraftsRequest)
+func _AssessmentTenantService_SubmitReportTemplatePublication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceSubmitReportTemplatePublicationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(AssessmentTenantServiceServer).ListMyRubricDrafts(ctx, in)
+		return srv.(AssessmentTenantServiceServer).SubmitReportTemplatePublication(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: AssessmentTenantService_ListMyRubricDrafts_FullMethodName,
+		FullMethod: AssessmentTenantService_SubmitReportTemplatePublication_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AssessmentTenantServiceServer).ListMyRubricDrafts(ctx, req.(*AssessmentTenantServiceListMyRubricDraftsRequest))
+		return srv.(AssessmentTenantServiceServer).SubmitReportTemplatePublication(ctx, req.(*AssessmentTenantServiceSubmitReportTemplatePublicationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _AssessmentTenantService_GetMyRubricDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AssessmentTenantServiceGetMyRubricDraftRequest)
+func _AssessmentTenantService_GetReportTemplatePublication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceGetReportTemplatePublicationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(AssessmentTenantServiceServer).GetMyRubricDraft(ctx, in)
+		return srv.(AssessmentTenantServiceServer).GetReportTemplatePublication(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: AssessmentTenantService_GetMyRubricDraft_FullMethodName,
+		FullMethod: AssessmentTenantService_GetReportTemplatePublication_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AssessmentTenantServiceServer).GetMyRubricDraft(ctx, req.(*AssessmentTenantServiceGetMyRubricDraftRequest))
+		return srv.(AssessmentTenantServiceServer).GetReportTemplatePublication(ctx, req.(*AssessmentTenantServiceGetReportTemplatePublicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_WithdrawReportTemplatePublication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceWithdrawReportTemplatePublicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).WithdrawReportTemplatePublication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_WithdrawReportTemplatePublication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).WithdrawReportTemplatePublication(ctx, req.(*AssessmentTenantServiceWithdrawReportTemplatePublicationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3607,6 +4277,438 @@ func _AssessmentTenantService_GetGradingEffects_Handler(srv interface{}, ctx con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AssessmentTenantService_SaveReportTemplateDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceSaveReportTemplateDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).SaveReportTemplateDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_SaveReportTemplateDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).SaveReportTemplateDraft(ctx, req.(*AssessmentTenantServiceSaveReportTemplateDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_DiscardReportTemplateDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceDiscardReportTemplateDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).DiscardReportTemplateDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_DiscardReportTemplateDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).DiscardReportTemplateDraft(ctx, req.(*AssessmentTenantServiceDiscardReportTemplateDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_ListReportTemplateVersions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceListReportTemplateVersionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).ListReportTemplateVersions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_ListReportTemplateVersions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).ListReportTemplateVersions(ctx, req.(*AssessmentTenantServiceListReportTemplateVersionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_GetReportTemplateVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceGetReportTemplateVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).GetReportTemplateVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_GetReportTemplateVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).GetReportTemplateVersion(ctx, req.(*AssessmentTenantServiceGetReportTemplateVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_RestrictReportTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceRestrictReportTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).RestrictReportTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_RestrictReportTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).RestrictReportTemplate(ctx, req.(*AssessmentTenantServiceRestrictReportTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_ListManagedReportTemplates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceListManagedReportTemplatesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).ListManagedReportTemplates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_ListManagedReportTemplates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).ListManagedReportTemplates(ctx, req.(*AssessmentTenantServiceListManagedReportTemplatesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_ComposeResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceComposeResultRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).ComposeResult(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_ComposeResult_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).ComposeResult(ctx, req.(*AssessmentTenantServiceComposeResultRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_RevokeResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceRevokeResultRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).RevokeResult(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_RevokeResult_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).RevokeResult(ctx, req.(*AssessmentTenantServiceRevokeResultRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_GetResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceGetResultRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).GetResult(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_GetResult_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).GetResult(ctx, req.(*AssessmentTenantServiceGetResultRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_ListMyEvaluationTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceListMyEvaluationTasksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).ListMyEvaluationTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_ListMyEvaluationTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).ListMyEvaluationTasks(ctx, req.(*AssessmentTenantServiceListMyEvaluationTasksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_GetMyEvaluationTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceGetMyEvaluationTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).GetMyEvaluationTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_GetMyEvaluationTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).GetMyEvaluationTask(ctx, req.(*AssessmentTenantServiceGetMyEvaluationTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_SaveMyRating_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceSaveMyRatingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).SaveMyRating(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_SaveMyRating_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).SaveMyRating(ctx, req.(*AssessmentTenantServiceSaveMyRatingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_SubmitMyRating_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceSubmitMyRatingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).SubmitMyRating(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_SubmitMyRating_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).SubmitMyRating(ctx, req.(*AssessmentTenantServiceSubmitMyRatingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_ListRatingReviews_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceListRatingReviewsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).ListRatingReviews(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_ListRatingReviews_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).ListRatingReviews(ctx, req.(*AssessmentTenantServiceListRatingReviewsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_GetRatingReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceGetRatingReviewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).GetRatingReview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_GetRatingReview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).GetRatingReview(ctx, req.(*AssessmentTenantServiceGetRatingReviewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_ReviewRating_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceReviewRatingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).ReviewRating(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_ReviewRating_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).ReviewRating(ctx, req.(*AssessmentTenantServiceReviewRatingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_CalculateEvaluation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceCalculateEvaluationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).CalculateEvaluation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_CalculateEvaluation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).CalculateEvaluation(ctx, req.(*AssessmentTenantServiceCalculateEvaluationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_IssueReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceIssueReportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).IssueReport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_IssueReport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).IssueReport(ctx, req.(*AssessmentTenantServiceIssueReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_SetReportDisclosure_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceSetReportDisclosureRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).SetReportDisclosure(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_SetReportDisclosure_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).SetReportDisclosure(ctx, req.(*AssessmentTenantServiceSetReportDisclosureRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_IssueMyReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceIssueMyReportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).IssueMyReport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_IssueMyReport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).IssueMyReport(ctx, req.(*AssessmentTenantServiceIssueMyReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_ListMyReports_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceListMyReportsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).ListMyReports(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_ListMyReports_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).ListMyReports(ctx, req.(*AssessmentTenantServiceListMyReportsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_GetMyReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceGetMyReportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).GetMyReport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_GetMyReport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).GetMyReport(ctx, req.(*AssessmentTenantServiceGetMyReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_ExportMyReports_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceExportMyReportsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).ExportMyReports(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_ExportMyReports_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).ExportMyReports(ctx, req.(*AssessmentTenantServiceExportMyReportsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssessmentTenantService_DownloadMyReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssessmentTenantServiceDownloadMyReportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssessmentTenantServiceServer).DownloadMyReport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssessmentTenantService_DownloadMyReport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssessmentTenantServiceServer).DownloadMyReport(ctx, req.(*AssessmentTenantServiceDownloadMyReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AssessmentTenantService_ServiceDesc is the grpc.ServiceDesc for AssessmentTenantService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3639,12 +4741,36 @@ var AssessmentTenantService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AssessmentTenantService_WithdrawAssignmentPublication_Handler,
 		},
 		{
+			MethodName: "ListMyQuestionDrafts",
+			Handler:    _AssessmentTenantService_ListMyQuestionDrafts_Handler,
+		},
+		{
+			MethodName: "GetMyQuestionDraft",
+			Handler:    _AssessmentTenantService_GetMyQuestionDraft_Handler,
+		},
+		{
 			MethodName: "ListMyPaperDrafts",
 			Handler:    _AssessmentTenantService_ListMyPaperDrafts_Handler,
 		},
 		{
 			MethodName: "GetMyPaperDraft",
 			Handler:    _AssessmentTenantService_GetMyPaperDraft_Handler,
+		},
+		{
+			MethodName: "ListMyRubricDrafts",
+			Handler:    _AssessmentTenantService_ListMyRubricDrafts_Handler,
+		},
+		{
+			MethodName: "GetMyRubricDraft",
+			Handler:    _AssessmentTenantService_GetMyRubricDraft_Handler,
+		},
+		{
+			MethodName: "ListMyReportTemplateDrafts",
+			Handler:    _AssessmentTenantService_ListMyReportTemplateDrafts_Handler,
+		},
+		{
+			MethodName: "GetMyReportTemplateDraft",
+			Handler:    _AssessmentTenantService_GetMyReportTemplateDraft_Handler,
 		},
 		{
 			MethodName: "SubmitPaperPublication",
@@ -3659,14 +4785,6 @@ var AssessmentTenantService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AssessmentTenantService_WithdrawPaperPublication_Handler,
 		},
 		{
-			MethodName: "ListMyQuestionDrafts",
-			Handler:    _AssessmentTenantService_ListMyQuestionDrafts_Handler,
-		},
-		{
-			MethodName: "GetMyQuestionDraft",
-			Handler:    _AssessmentTenantService_GetMyQuestionDraft_Handler,
-		},
-		{
 			MethodName: "SubmitQuestionPublication",
 			Handler:    _AssessmentTenantService_SubmitQuestionPublication_Handler,
 		},
@@ -3679,12 +4797,16 @@ var AssessmentTenantService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AssessmentTenantService_WithdrawQuestionPublication_Handler,
 		},
 		{
-			MethodName: "ListMyRubricDrafts",
-			Handler:    _AssessmentTenantService_ListMyRubricDrafts_Handler,
+			MethodName: "SubmitReportTemplatePublication",
+			Handler:    _AssessmentTenantService_SubmitReportTemplatePublication_Handler,
 		},
 		{
-			MethodName: "GetMyRubricDraft",
-			Handler:    _AssessmentTenantService_GetMyRubricDraft_Handler,
+			MethodName: "GetReportTemplatePublication",
+			Handler:    _AssessmentTenantService_GetReportTemplatePublication_Handler,
+		},
+		{
+			MethodName: "WithdrawReportTemplatePublication",
+			Handler:    _AssessmentTenantService_WithdrawReportTemplatePublication_Handler,
 		},
 		{
 			MethodName: "SubmitRubricPublication",
@@ -3985,6 +5107,102 @@ var AssessmentTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetGradingEffects",
 			Handler:    _AssessmentTenantService_GetGradingEffects_Handler,
+		},
+		{
+			MethodName: "SaveReportTemplateDraft",
+			Handler:    _AssessmentTenantService_SaveReportTemplateDraft_Handler,
+		},
+		{
+			MethodName: "DiscardReportTemplateDraft",
+			Handler:    _AssessmentTenantService_DiscardReportTemplateDraft_Handler,
+		},
+		{
+			MethodName: "ListReportTemplateVersions",
+			Handler:    _AssessmentTenantService_ListReportTemplateVersions_Handler,
+		},
+		{
+			MethodName: "GetReportTemplateVersion",
+			Handler:    _AssessmentTenantService_GetReportTemplateVersion_Handler,
+		},
+		{
+			MethodName: "RestrictReportTemplate",
+			Handler:    _AssessmentTenantService_RestrictReportTemplate_Handler,
+		},
+		{
+			MethodName: "ListManagedReportTemplates",
+			Handler:    _AssessmentTenantService_ListManagedReportTemplates_Handler,
+		},
+		{
+			MethodName: "ComposeResult",
+			Handler:    _AssessmentTenantService_ComposeResult_Handler,
+		},
+		{
+			MethodName: "RevokeResult",
+			Handler:    _AssessmentTenantService_RevokeResult_Handler,
+		},
+		{
+			MethodName: "GetResult",
+			Handler:    _AssessmentTenantService_GetResult_Handler,
+		},
+		{
+			MethodName: "ListMyEvaluationTasks",
+			Handler:    _AssessmentTenantService_ListMyEvaluationTasks_Handler,
+		},
+		{
+			MethodName: "GetMyEvaluationTask",
+			Handler:    _AssessmentTenantService_GetMyEvaluationTask_Handler,
+		},
+		{
+			MethodName: "SaveMyRating",
+			Handler:    _AssessmentTenantService_SaveMyRating_Handler,
+		},
+		{
+			MethodName: "SubmitMyRating",
+			Handler:    _AssessmentTenantService_SubmitMyRating_Handler,
+		},
+		{
+			MethodName: "ListRatingReviews",
+			Handler:    _AssessmentTenantService_ListRatingReviews_Handler,
+		},
+		{
+			MethodName: "GetRatingReview",
+			Handler:    _AssessmentTenantService_GetRatingReview_Handler,
+		},
+		{
+			MethodName: "ReviewRating",
+			Handler:    _AssessmentTenantService_ReviewRating_Handler,
+		},
+		{
+			MethodName: "CalculateEvaluation",
+			Handler:    _AssessmentTenantService_CalculateEvaluation_Handler,
+		},
+		{
+			MethodName: "IssueReport",
+			Handler:    _AssessmentTenantService_IssueReport_Handler,
+		},
+		{
+			MethodName: "SetReportDisclosure",
+			Handler:    _AssessmentTenantService_SetReportDisclosure_Handler,
+		},
+		{
+			MethodName: "IssueMyReport",
+			Handler:    _AssessmentTenantService_IssueMyReport_Handler,
+		},
+		{
+			MethodName: "ListMyReports",
+			Handler:    _AssessmentTenantService_ListMyReports_Handler,
+		},
+		{
+			MethodName: "GetMyReport",
+			Handler:    _AssessmentTenantService_GetMyReport_Handler,
+		},
+		{
+			MethodName: "ExportMyReports",
+			Handler:    _AssessmentTenantService_ExportMyReports_Handler,
+		},
+		{
+			MethodName: "DownloadMyReport",
+			Handler:    _AssessmentTenantService_DownloadMyReport_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

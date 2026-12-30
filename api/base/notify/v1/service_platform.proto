@@ -4,6 +4,7 @@ package base.notify.v1;
 
 import "apicommon/v1/access.proto";
 import "base/notify/v1/message_auto.proto";
+import "base/notify/v1/message_operations.proto";
 import "google/api/annotations.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/notify/v1;notifyv1";
@@ -255,5 +256,77 @@ service NotifyPlatformService {
       body: "*"
     };
     option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 查询本单位邮件渠道运维摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc ListMailChannelSummaries(ListMailChannelSummariesRequest) returns (ListMailChannelSummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/notify/mailChannelSummaries:list"
+      body: "*"
+    };
+  }
+  // 按单位和渠道标识核验邮件渠道状态。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc GetMailChannelSummary(GetMailChannelSummaryRequest) returns (GetMailChannelSummaryResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {get: "/api/platform/v1/base/notify/mailChannelSummaries/{id}"};
+  }
+  // 查询本单位邮件投递状态摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc ListMailDeliverySummaries(ListMailDeliverySummariesRequest) returns (ListMailDeliverySummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/notify/mailDeliverySummaries:list"
+      body: "*"
+    };
+  }
+  // 查询本单位短信渠道运维摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc ListSmsChannelSummaries(ListSmsChannelSummariesRequest) returns (ListSmsChannelSummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/notify/smsChannelSummaries:list"
+      body: "*"
+    };
+  }
+  // 按单位和渠道标识核验短信渠道状态。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc GetSmsChannelSummary(GetSmsChannelSummaryRequest) returns (GetSmsChannelSummaryResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {get: "/api/platform/v1/base/notify/smsChannelSummaries/{id}"};
+  }
+  // 查询本单位短信投递状态摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc ListSmsDeliverySummaries(ListSmsDeliverySummariesRequest) returns (ListSmsDeliverySummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/notify/smsDeliverySummaries:list"
+      body: "*"
+    };
   }
 }

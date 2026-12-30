@@ -122,6 +122,13 @@ const (
 	IamTenantService_ResolveMyStaffBindings_FullMethodName          = "/base.iam.v1.IamTenantService/ResolveMyStaffBindings"
 	IamTenantService_ProvisionMyStaff_FullMethodName                = "/base.iam.v1.IamTenantService/ProvisionMyStaff"
 	IamTenantService_LoginByUser_FullMethodName                     = "/base.iam.v1.IamTenantService/LoginByUser"
+	IamTenantService_GetAuthConfig_FullMethodName                   = "/base.iam.v1.IamTenantService/GetAuthConfig"
+	IamTenantService_GetLoginSettings_FullMethodName                = "/base.iam.v1.IamTenantService/GetLoginSettings"
+	IamTenantService_UpdateLoginSettings_FullMethodName             = "/base.iam.v1.IamTenantService/UpdateLoginSettings"
+	IamTenantService_SendPhoneCaptcha_FullMethodName                = "/base.iam.v1.IamTenantService/SendPhoneCaptcha"
+	IamTenantService_SendMailCaptcha_FullMethodName                 = "/base.iam.v1.IamTenantService/SendMailCaptcha"
+	IamTenantService_LoginByPhone_FullMethodName                    = "/base.iam.v1.IamTenantService/LoginByPhone"
+	IamTenantService_LoginByMail_FullMethodName                     = "/base.iam.v1.IamTenantService/LoginByMail"
 	IamTenantService_CreateImageCaptcha_FullMethodName              = "/base.iam.v1.IamTenantService/CreateImageCaptcha"
 	IamTenantService_Login_FullMethodName                           = "/base.iam.v1.IamTenantService/Login"
 	IamTenantService_RefreshSession_FullMethodName                  = "/base.iam.v1.IamTenantService/RefreshSession"
@@ -146,6 +153,7 @@ const (
 	IamTenantService_GetTimestamp_FullMethodName                    = "/base.iam.v1.IamTenantService/GetTimestamp"
 	IamTenantService_CreateID_FullMethodName                        = "/base.iam.v1.IamTenantService/CreateID"
 	IamTenantService_GetMyMenu_FullMethodName                       = "/base.iam.v1.IamTenantService/GetMyMenu"
+	IamTenantService_GetMyOperations_FullMethodName                 = "/base.iam.v1.IamTenantService/GetMyOperations"
 	IamTenantService_CheckStaffPermission_FullMethodName            = "/base.iam.v1.IamTenantService/CheckStaffPermission"
 	IamTenantService_GetStaffRoles_FullMethodName                   = "/base.iam.v1.IamTenantService/GetStaffRoles"
 	IamTenantService_GetStaffPolicies_FullMethodName                = "/base.iam.v1.IamTenantService/GetStaffPolicies"
@@ -486,6 +494,27 @@ type IamTenantServiceClient interface {
 	// 通过用户登录员工
 	// [自定义] 须验证用户通行证，仅限本人，无需员工身份或租户 ID。
 	LoginByUser(ctx context.Context, in *IamTenantServiceLoginByUserRequest, opts ...grpc.CallOption) (*IamTenantServiceLoginByUserResponse, error)
+	// 读取当前员工入口开放的登录方式。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	GetAuthConfig(ctx context.Context, in *IamTenantServiceGetAuthConfigRequest, opts ...grpc.CallOption) (*IamTenantServiceGetAuthConfigResponse, error)
+	// 读取本目录当前单位的员工登录策略。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetLoginSettings(ctx context.Context, in *IamTenantServiceGetLoginSettingsRequest, opts ...grpc.CallOption) (*IamTenantServiceGetLoginSettingsResponse, error)
+	// 按已知修订整体更新当前单位的员工登录策略。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	UpdateLoginSettings(ctx context.Context, in *IamTenantServiceUpdateLoginSettingsRequest, opts ...grpc.CallOption) (*IamTenantServiceUpdateLoginSettingsResponse, error)
+	// 发送员工短信登录验证码。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	SendPhoneCaptcha(ctx context.Context, in *IamTenantServiceSendPhoneCaptchaRequest, opts ...grpc.CallOption) (*IamTenantServiceSendPhoneCaptchaResponse, error)
+	// 发送员工邮件登录验证码。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	SendMailCaptcha(ctx context.Context, in *IamTenantServiceSendMailCaptchaRequest, opts ...grpc.CallOption) (*IamTenantServiceSendMailCaptchaResponse, error)
+	// 核验短信验证码并登录员工目录。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	LoginByPhone(ctx context.Context, in *IamTenantServiceLoginByPhoneRequest, opts ...grpc.CallOption) (*IamTenantServiceLoginByPhoneResponse, error)
+	// 核验邮件验证码并登录员工目录。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	LoginByMail(ctx context.Context, in *IamTenantServiceLoginByMailRequest, opts ...grpc.CallOption) (*IamTenantServiceLoginByMailResponse, error)
 	// 获取图片验证码
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	CreateImageCaptcha(ctx context.Context, in *IamTenantServiceCreateImageCaptchaRequest, opts ...grpc.CallOption) (*IamTenantServiceCreateImageCaptchaResponse, error)
@@ -558,6 +587,9 @@ type IamTenantServiceClient interface {
 	// 获取我的菜单
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyMenu(ctx context.Context, in *IamTenantServiceGetMyMenuRequest, opts ...grpc.CallOption) (*IamTenantServiceGetMyMenuResponse, error)
+	// 仅按当前员工会话和所属单位返回本人的有效操作项。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyOperations(ctx context.Context, in *IamTenantServiceGetMyOperationsRequest, opts ...grpc.CallOption) (*IamTenantServiceGetMyOperationsResponse, error)
 	// 检查员工是否有权限（走操作项+策略模式，供鉴权中间件调用）
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CheckStaffPermission(ctx context.Context, in *IamTenantServiceCheckStaffPermissionRequest, opts ...grpc.CallOption) (*IamTenantServiceCheckStaffPermissionResponse, error)
@@ -1671,6 +1703,76 @@ func (c *iamTenantServiceClient) LoginByUser(ctx context.Context, in *IamTenantS
 	return out, nil
 }
 
+func (c *iamTenantServiceClient) GetAuthConfig(ctx context.Context, in *IamTenantServiceGetAuthConfigRequest, opts ...grpc.CallOption) (*IamTenantServiceGetAuthConfigResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceGetAuthConfigResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_GetAuthConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) GetLoginSettings(ctx context.Context, in *IamTenantServiceGetLoginSettingsRequest, opts ...grpc.CallOption) (*IamTenantServiceGetLoginSettingsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceGetLoginSettingsResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_GetLoginSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) UpdateLoginSettings(ctx context.Context, in *IamTenantServiceUpdateLoginSettingsRequest, opts ...grpc.CallOption) (*IamTenantServiceUpdateLoginSettingsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceUpdateLoginSettingsResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_UpdateLoginSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) SendPhoneCaptcha(ctx context.Context, in *IamTenantServiceSendPhoneCaptchaRequest, opts ...grpc.CallOption) (*IamTenantServiceSendPhoneCaptchaResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceSendPhoneCaptchaResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_SendPhoneCaptcha_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) SendMailCaptcha(ctx context.Context, in *IamTenantServiceSendMailCaptchaRequest, opts ...grpc.CallOption) (*IamTenantServiceSendMailCaptchaResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceSendMailCaptchaResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_SendMailCaptcha_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) LoginByPhone(ctx context.Context, in *IamTenantServiceLoginByPhoneRequest, opts ...grpc.CallOption) (*IamTenantServiceLoginByPhoneResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceLoginByPhoneResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_LoginByPhone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) LoginByMail(ctx context.Context, in *IamTenantServiceLoginByMailRequest, opts ...grpc.CallOption) (*IamTenantServiceLoginByMailResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceLoginByMailResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_LoginByMail_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *iamTenantServiceClient) CreateImageCaptcha(ctx context.Context, in *IamTenantServiceCreateImageCaptchaRequest, opts ...grpc.CallOption) (*IamTenantServiceCreateImageCaptchaResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IamTenantServiceCreateImageCaptchaResponse)
@@ -1905,6 +2007,16 @@ func (c *iamTenantServiceClient) GetMyMenu(ctx context.Context, in *IamTenantSer
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IamTenantServiceGetMyMenuResponse)
 	err := c.cc.Invoke(ctx, IamTenantService_GetMyMenu_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iamTenantServiceClient) GetMyOperations(ctx context.Context, in *IamTenantServiceGetMyOperationsRequest, opts ...grpc.CallOption) (*IamTenantServiceGetMyOperationsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IamTenantServiceGetMyOperationsResponse)
+	err := c.cc.Invoke(ctx, IamTenantService_GetMyOperations_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2528,6 +2640,27 @@ type IamTenantServiceServer interface {
 	// 通过用户登录员工
 	// [自定义] 须验证用户通行证，仅限本人，无需员工身份或租户 ID。
 	LoginByUser(context.Context, *IamTenantServiceLoginByUserRequest) (*IamTenantServiceLoginByUserResponse, error)
+	// 读取当前员工入口开放的登录方式。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	GetAuthConfig(context.Context, *IamTenantServiceGetAuthConfigRequest) (*IamTenantServiceGetAuthConfigResponse, error)
+	// 读取本目录当前单位的员工登录策略。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetLoginSettings(context.Context, *IamTenantServiceGetLoginSettingsRequest) (*IamTenantServiceGetLoginSettingsResponse, error)
+	// 按已知修订整体更新当前单位的员工登录策略。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	UpdateLoginSettings(context.Context, *IamTenantServiceUpdateLoginSettingsRequest) (*IamTenantServiceUpdateLoginSettingsResponse, error)
+	// 发送员工短信登录验证码。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	SendPhoneCaptcha(context.Context, *IamTenantServiceSendPhoneCaptchaRequest) (*IamTenantServiceSendPhoneCaptchaResponse, error)
+	// 发送员工邮件登录验证码。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	SendMailCaptcha(context.Context, *IamTenantServiceSendMailCaptchaRequest) (*IamTenantServiceSendMailCaptchaResponse, error)
+	// 核验短信验证码并登录员工目录。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	LoginByPhone(context.Context, *IamTenantServiceLoginByPhoneRequest) (*IamTenantServiceLoginByPhoneResponse, error)
+	// 核验邮件验证码并登录员工目录。
+	// [自定义] 免登录，无需 IAM 权限或租户 ID。
+	LoginByMail(context.Context, *IamTenantServiceLoginByMailRequest) (*IamTenantServiceLoginByMailResponse, error)
 	// 获取图片验证码
 	// [自定义] 免登录，无需 IAM 权限或租户 ID。
 	CreateImageCaptcha(context.Context, *IamTenantServiceCreateImageCaptchaRequest) (*IamTenantServiceCreateImageCaptchaResponse, error)
@@ -2600,6 +2733,9 @@ type IamTenantServiceServer interface {
 	// 获取我的菜单
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyMenu(context.Context, *IamTenantServiceGetMyMenuRequest) (*IamTenantServiceGetMyMenuResponse, error)
+	// 仅按当前员工会话和所属单位返回本人的有效操作项。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyOperations(context.Context, *IamTenantServiceGetMyOperationsRequest) (*IamTenantServiceGetMyOperationsResponse, error)
 	// 检查员工是否有权限（走操作项+策略模式，供鉴权中间件调用）
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CheckStaffPermission(context.Context, *IamTenantServiceCheckStaffPermissionRequest) (*IamTenantServiceCheckStaffPermissionResponse, error)
@@ -3006,6 +3142,27 @@ func (UnimplementedIamTenantServiceServer) ProvisionMyStaff(context.Context, *Ia
 func (UnimplementedIamTenantServiceServer) LoginByUser(context.Context, *IamTenantServiceLoginByUserRequest) (*IamTenantServiceLoginByUserResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method LoginByUser not implemented")
 }
+func (UnimplementedIamTenantServiceServer) GetAuthConfig(context.Context, *IamTenantServiceGetAuthConfigRequest) (*IamTenantServiceGetAuthConfigResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAuthConfig not implemented")
+}
+func (UnimplementedIamTenantServiceServer) GetLoginSettings(context.Context, *IamTenantServiceGetLoginSettingsRequest) (*IamTenantServiceGetLoginSettingsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetLoginSettings not implemented")
+}
+func (UnimplementedIamTenantServiceServer) UpdateLoginSettings(context.Context, *IamTenantServiceUpdateLoginSettingsRequest) (*IamTenantServiceUpdateLoginSettingsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateLoginSettings not implemented")
+}
+func (UnimplementedIamTenantServiceServer) SendPhoneCaptcha(context.Context, *IamTenantServiceSendPhoneCaptchaRequest) (*IamTenantServiceSendPhoneCaptchaResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SendPhoneCaptcha not implemented")
+}
+func (UnimplementedIamTenantServiceServer) SendMailCaptcha(context.Context, *IamTenantServiceSendMailCaptchaRequest) (*IamTenantServiceSendMailCaptchaResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SendMailCaptcha not implemented")
+}
+func (UnimplementedIamTenantServiceServer) LoginByPhone(context.Context, *IamTenantServiceLoginByPhoneRequest) (*IamTenantServiceLoginByPhoneResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method LoginByPhone not implemented")
+}
+func (UnimplementedIamTenantServiceServer) LoginByMail(context.Context, *IamTenantServiceLoginByMailRequest) (*IamTenantServiceLoginByMailResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method LoginByMail not implemented")
+}
 func (UnimplementedIamTenantServiceServer) CreateImageCaptcha(context.Context, *IamTenantServiceCreateImageCaptchaRequest) (*IamTenantServiceCreateImageCaptchaResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateImageCaptcha not implemented")
 }
@@ -3077,6 +3234,9 @@ func (UnimplementedIamTenantServiceServer) CreateID(context.Context, *IamTenantS
 }
 func (UnimplementedIamTenantServiceServer) GetMyMenu(context.Context, *IamTenantServiceGetMyMenuRequest) (*IamTenantServiceGetMyMenuResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetMyMenu not implemented")
+}
+func (UnimplementedIamTenantServiceServer) GetMyOperations(context.Context, *IamTenantServiceGetMyOperationsRequest) (*IamTenantServiceGetMyOperationsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyOperations not implemented")
 }
 func (UnimplementedIamTenantServiceServer) CheckStaffPermission(context.Context, *IamTenantServiceCheckStaffPermissionRequest) (*IamTenantServiceCheckStaffPermissionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckStaffPermission not implemented")
@@ -5010,6 +5170,132 @@ func _IamTenantService_LoginByUser_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _IamTenantService_GetAuthConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceGetAuthConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).GetAuthConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_GetAuthConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).GetAuthConfig(ctx, req.(*IamTenantServiceGetAuthConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_GetLoginSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceGetLoginSettingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).GetLoginSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_GetLoginSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).GetLoginSettings(ctx, req.(*IamTenantServiceGetLoginSettingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_UpdateLoginSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceUpdateLoginSettingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).UpdateLoginSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_UpdateLoginSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).UpdateLoginSettings(ctx, req.(*IamTenantServiceUpdateLoginSettingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_SendPhoneCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceSendPhoneCaptchaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).SendPhoneCaptcha(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_SendPhoneCaptcha_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).SendPhoneCaptcha(ctx, req.(*IamTenantServiceSendPhoneCaptchaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_SendMailCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceSendMailCaptchaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).SendMailCaptcha(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_SendMailCaptcha_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).SendMailCaptcha(ctx, req.(*IamTenantServiceSendMailCaptchaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_LoginByPhone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceLoginByPhoneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).LoginByPhone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_LoginByPhone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).LoginByPhone(ctx, req.(*IamTenantServiceLoginByPhoneRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_LoginByMail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceLoginByMailRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).LoginByMail(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_LoginByMail_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).LoginByMail(ctx, req.(*IamTenantServiceLoginByMailRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _IamTenantService_CreateImageCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(IamTenantServiceCreateImageCaptchaRequest)
 	if err := dec(in); err != nil {
@@ -5438,6 +5724,24 @@ func _IamTenantService_GetMyMenu_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(IamTenantServiceServer).GetMyMenu(ctx, req.(*IamTenantServiceGetMyMenuRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IamTenantService_GetMyOperations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IamTenantServiceGetMyOperationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IamTenantServiceServer).GetMyOperations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IamTenantService_GetMyOperations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IamTenantServiceServer).GetMyOperations(ctx, req.(*IamTenantServiceGetMyOperationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -6412,6 +6716,34 @@ var IamTenantService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _IamTenantService_LoginByUser_Handler,
 		},
 		{
+			MethodName: "GetAuthConfig",
+			Handler:    _IamTenantService_GetAuthConfig_Handler,
+		},
+		{
+			MethodName: "GetLoginSettings",
+			Handler:    _IamTenantService_GetLoginSettings_Handler,
+		},
+		{
+			MethodName: "UpdateLoginSettings",
+			Handler:    _IamTenantService_UpdateLoginSettings_Handler,
+		},
+		{
+			MethodName: "SendPhoneCaptcha",
+			Handler:    _IamTenantService_SendPhoneCaptcha_Handler,
+		},
+		{
+			MethodName: "SendMailCaptcha",
+			Handler:    _IamTenantService_SendMailCaptcha_Handler,
+		},
+		{
+			MethodName: "LoginByPhone",
+			Handler:    _IamTenantService_LoginByPhone_Handler,
+		},
+		{
+			MethodName: "LoginByMail",
+			Handler:    _IamTenantService_LoginByMail_Handler,
+		},
+		{
 			MethodName: "CreateImageCaptcha",
 			Handler:    _IamTenantService_CreateImageCaptcha_Handler,
 		},
@@ -6506,6 +6838,10 @@ var IamTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMyMenu",
 			Handler:    _IamTenantService_GetMyMenu_Handler,
+		},
+		{
+			MethodName: "GetMyOperations",
+			Handler:    _IamTenantService_GetMyOperations_Handler,
 		},
 		{
 			MethodName: "CheckStaffPermission",

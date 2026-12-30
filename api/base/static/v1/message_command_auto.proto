@@ -2,11 +2,49 @@
 syntax = "proto3";
 package base.static.v1;
 
+import "base/static/v1/message_operations.proto";
 import "base/static/v1/message_quota.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/static/v1;staticv1";
+message StaticPlatformServiceListUploadTaskSummariesRequest {
+  string tenant_id = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
+  optional string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  optional string status = 2 [(buf.validate.field).string = {
+    in: [
+      "pending",
+      "assigned",
+      "inProgress",
+      "completed",
+      "cancelled",
+      "overdue",
+      "failed"
+    ]
+  }];
+  optional int32 page = 103 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100000
+  }];
+  optional int32 page_size = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100
+  }];
+}
+message StaticPlatformServiceListUploadTaskSummariesResponse {
+  repeated UploadTaskSummary data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
+}
 message StaticTenantServiceGetPublicFileAccessRequest {
   // 完整的文件 URL 列表（通过 URL 的 host 匹配配置）
   repeated string urls = 1 [(buf.validate.field).repeated = {

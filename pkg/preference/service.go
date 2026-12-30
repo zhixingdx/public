@@ -12,6 +12,7 @@ import (
 // Service 在同一个账号目录内复用，读缓存和降级并发上限由该服务实例共享。
 type Service struct {
 	repo     Repo
+	quota    QuotaClient
 	table    *cache.Table
 	log      *log.Helper
 	fallback chan struct{}
@@ -24,7 +25,7 @@ func New(repo Repo, c cache.Cache, logger log.Logger) *Service {
 		log: helper, fallback: make(chan struct{}, 8)}
 }
 
-// BatchGet 先核对整批键的登记和归属，再读取本人偏好。结果顺序与请求一一对应。
+// BatchGet 先核对整批键的格式和归属，再读取本人偏好。结果顺序与请求一一对应。
 func (s *Service) BatchGet(ctx context.Context, owner Owner, channel string, items []Query) ([]Snapshot, error) {
 	if len(items) == 0 || len(items) > MaxBatch {
 		return nil, ErrInvalid
@@ -99,6 +100,11 @@ func (s *Service) write(ctx context.Context, next Record, expected *int64) (Snap
 		return Snapshot{}, err
 	}
 	next.Revision = *expected + 1
+	if *expected == 0 {
+		if err := s.admitCreate(ctx, next); err != nil {
+			return Snapshot{}, err
+		}
+	}
 	row, err := s.repo.WritePreference(ctx, next, *expected)
 	if err != nil {
 		if errors.Is(err, ErrConflict) {

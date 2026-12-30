@@ -4,6 +4,8 @@ syntax = "proto3";
 
 package shared.assessment.v1;
 
+import "shared/assessment/v1/message_evaluation.proto";
+import "shared/assessment/v1/message_result.proto";
 import "apicommon/v1/biz_call.proto";
 import "apicommon/v1/resource_metadata.proto";
 import "buf/validate/validate.proto";
@@ -11,12 +13,7 @@ import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/assessment/v1;assessmentv1";
 
-//  员工与成员的账号归属始终由会话核验。仅治理名单可传入显式人员引用。
-message CandidateRef {
-  string candidate_tenant_id = 1 [(buf.validate.field).string.max_bytes = 63];
-  string candidate_type = 2 [(buf.validate.field).string.max_bytes = 255];
-  string candidate_id = 3 [(buf.validate.field).string.max_bytes = 15];
-}
+// 批次可见范围按员工与成员分别授权。
 message Audience {
   string visibility_scope = 1 [(buf.validate.field).string.max_bytes = 255];
   repeated string visible_tenants = 2 [(buf.validate.field).repeated = {
@@ -254,6 +251,14 @@ message ChoiceKeys {
     }
   }];
 }
+// 量表选项只按稳定键匹配。分值以百分之一为单位，显式零分也是有效响应。
+message ScaleOption {
+  string option_key = 1 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+  optional int64 score_units = 2 [(buf.validate.field).required = true, (buf.validate.field).int64 = {gte: 0 lte: 1000000000}];
+}
+message ScaleMapping {
+  repeated ScaleOption options = 1 [(buf.validate.field).repeated = {min_items: 2 max_items: 64}];
+}
 message BlankRule {
   string blank_key = 1 [(buf.validate.field).string.max_bytes = 63];
   int32 weight = 2;
@@ -293,6 +298,7 @@ message SecretSpec {
     ChoiceKeys choice_keys = 4;
     BlankRules blank_rules = 5;
     ManualCriteria manual_criteria = 6;
+    ScaleMapping scale_mapping = 7;
   }
 }
 message SecretChange {
@@ -355,23 +361,6 @@ message DeriveQuestionDraftRequest {
     max_bytes: 15
   }];
   string rights_ref = 4 [(buf.validate.field).string.max_bytes = 255];
-}
-message Level {
-  string label = 1 [(buf.validate.field).string.max_bytes = 255];
-  int64 units = 2;
-}
-message Criterion {
-  string criterion_key = 1 [(buf.validate.field).string.max_bytes = 63];
-  string description = 2 [(buf.validate.field).string.max_bytes = 32768];
-  int64 max_units = 3;
-  repeated Level levels = 4 [(buf.validate.field).repeated.max_items = 1000];
-}
-message RubricBody {
-  int32 schema_version = 1;
-  string title = 2 [(buf.validate.field).string.max_bytes = 2044];
-  int64 max_units = 3;
-  repeated Criterion criteria = 4 [(buf.validate.field).repeated.max_items = 1000];
-  string rounding = 5 [(buf.validate.field).string.max_bytes = 255];
 }
 message SaveRubricDraftRequest {
   string command_id = 1 [(buf.validate.field).string = {
@@ -450,6 +439,7 @@ message PaperBody {
   GraderSelection default_grader = 9;
   MetadataPatch metadata_patch = 10;
   string profile_version = 11 [(buf.validate.field).string.max_bytes = 255];
+  ScoreSpec score_spec = 12;
 }
 message SavePaperDraftRequest {
   string command_id = 1 [(buf.validate.field).string = {
@@ -754,10 +744,7 @@ message PublicationInput {
     min_bytes: 1
     max_bytes: 15
   }];
-  string version_id = 4 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 15
-  }];
+  string version_id = 4 [(buf.validate.field).string.max_bytes = 15];
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   int64 expected_access_revision = 6;
   string expected_digest = 7 [(buf.validate.field).string.max_bytes = 255];
@@ -769,6 +756,8 @@ message PublicationInput {
   string previous_id = 13 [(buf.validate.field).string.max_bytes = 15];
   string reason_code = 14 [(buf.validate.field).string.max_bytes = 255];
   SourcePolicy source = 15;
+  // reweight 只允许更改已冻结的评价规则中的权重。
+  ScoreSpec desired_score_spec = 16;
 }
 message PublicationKey {
   string application_id = 1 [(buf.validate.field).string = {
@@ -839,6 +828,11 @@ message AssignmentInput {
   string review_mode = 19 [(buf.validate.field).string.max_bytes = 255];
   string ai_mode = 20 [(buf.validate.field).string.max_bytes = 255];
   AiBudget ai_budget = 21;
+  // mode 为 evaluation 或 composition 时只允许相应专用配置，禁止同时携带考试参数。
+  EvaluationConfig evaluation = 22;
+  CompositionConfig composition = 23;
+  // 仅限无名单、无来源、全自动评分及公布的本人自测。
+  bool private_results = 24;
 }
 message AssignmentGuard {
   string assignment_id = 1 [(buf.validate.field).string = {
@@ -876,6 +870,7 @@ message AssignmentAdminView {
   string pending_id = 9 [(buf.validate.field).string.max_bytes = 15];
   bool ai_suspended = 10;
   string grading_plan_digest = 11 [(buf.validate.field).string.max_bytes = 255];
+  string current_revision_id = 12 [(buf.validate.field).string.max_bytes = 15];
 }
 message AssignmentAdminPage {
   repeated AssignmentAdminView data = 1 [(buf.validate.field).repeated.max_items = 1000];
@@ -939,6 +934,10 @@ message RosterInput {
   google.protobuf.Timestamp valid_from = 3 [(buf.validate.field).cel = { id: "assessment.valid_from.seconds", message: "invalid second timestamp", expression: "this >= timestamp(0) && this == timestamp(int(this))" }];
   google.protobuf.Timestamp valid_until = 4 [(buf.validate.field).cel = { id: "assessment.valid_until.seconds", message: "invalid second timestamp", expression: "this >= timestamp(0) && this == timestamp(int(this))" }];
   int32 extra_sec = 5;
+  // 仅评价名单要求这三个键。candidate 为真实评价人，目标可以没有登录账号。
+  string target_key = 6 [(buf.validate.field).string.max_bytes = 63];
+  string role_key = 7 [(buf.validate.field).string.max_bytes = 63];
+  string slot_key = 8 [(buf.validate.field).string.max_bytes = 63];
 }
 message BeginRosterBatchRequest {
   string command_id = 1 [(buf.validate.field).string = {
@@ -1045,7 +1044,8 @@ message Participant {
   string status = 2 [(buf.validate.field).string.max_bytes = 255];
   int32 attempts = 3;
   string active_attempt_id = 4 [(buf.validate.field).string.max_bytes = 15];
-  string last_submission_id = 5 [(buf.validate.field).string.max_bytes = 15];
+  reserved 5;
+  string last_submitted_attempt_id = 7 [(buf.validate.field).string.max_bytes = 15];
   int64 lock_revision = 6;
 }
 message ParticipantPage {
@@ -1242,7 +1242,8 @@ message AttemptPage {
   int64 count = 4;
 }
 message SubmissionReceipt {
-  string receipt_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  reserved 1;
+  // 每次作答只能签收一次，签收编号即作答编号。
   string attempt_id = 2 [(buf.validate.field).string.max_bytes = 15];
   google.protobuf.Timestamp submitted_at = 3;
   string submitted_by = 4 [(buf.validate.field).string.max_bytes = 255];
@@ -1274,6 +1275,9 @@ message ReleasedView {
   optional bool passed = 9;
   repeated FeedbackItem items = 10 [(buf.validate.field).repeated.max_items = 1000];
   google.protobuf.Timestamp appeal_until = 11;
+  string revision_id = 12 [(buf.validate.field).string.max_bytes = 15];
+  string release_id = 13 [(buf.validate.field).string.max_bytes = 15];
+  repeated ScoreValue values = 14 [(buf.validate.field).repeated.max_items = 128];
 }
 message MediaRequest {
   string attempt_id = 1 [(buf.validate.field).string = {
@@ -1306,7 +1310,9 @@ message RequestMyReviewRequest {
     max_bytes: 64
     pattern: "^[a-zA-Z0-9_-]+$"
   }];
-  string result_id = 2 [(buf.validate.field).string = {
+  reserved 2;
+  reserved "result_id";
+  string revision_id = 4 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 15
   }];
@@ -1314,7 +1320,9 @@ message RequestMyReviewRequest {
 }
 message AppealView {
   string appeal_id = 1 [(buf.validate.field).string.max_bytes = 15];
-  string result_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  reserved 2;
+  reserved "result_id";
+  string revision_id = 6 [(buf.validate.field).string.max_bytes = 15];
   string state = 3 [(buf.validate.field).string.max_bytes = 255];
   optional string resolution = 4 [(buf.validate.field).string.max_bytes = 32768];
   google.protobuf.Timestamp submitted_at = 5;
@@ -1397,14 +1405,16 @@ message StartMyPracticeRequest {
 
 //  员工治理、匿名阅卷与结果更正。
 message SubmissionQuery {
-  string submission_id = 1 [(buf.validate.field).string = {
+  reserved 1;
+  string attempt_id = 3 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 15
   }];
   string reason_code = 2 [(buf.validate.field).string.max_bytes = 255];
 }
 message SubmissionAdminView {
-  string submission_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  reserved 1;
+  string attempt_id = 5 [(buf.validate.field).string.max_bytes = 15];
   CandidateRef candidate = 2;
   google.protobuf.Timestamp submitted_at = 3;
   repeated PresentedItem items = 4 [(buf.validate.field).repeated.max_items = 1000];
@@ -1436,8 +1446,18 @@ message ResultAdminView {
   bool released = 9;
   CandidateRef candidate = 10;
   int64 released_revision = 11;
-  string submission_id = 12 [(buf.validate.field).string.max_bytes = 15];
+  reserved 12;
   string grading_round_id = 13 [(buf.validate.field).string.max_bytes = 15];
+  string revision_id = 14 [(buf.validate.field).string.max_bytes = 15];
+  string release_id = 15 [(buf.validate.field).string.max_bytes = 15];
+  repeated ScoreValue values = 16 [(buf.validate.field).repeated.max_items = 128];
+  string origin = 17 [(buf.validate.field).string.max_bytes = 31];
+  string target_key = 18 [(buf.validate.field).string.max_bytes = 127];
+  // 当前公布修订可能与待公布终评不同。仅此字段可用于跨环节合成。
+  string released_revision_id = 19 [(buf.validate.field).string.max_bytes = 15];
+  string released_event_id = 20 [(buf.validate.field).string.max_bytes = 15];
+  bool effective = 21;
+  int64 selection_revision = 22;
 }
 message ResultAdminPage {
   repeated ResultAdminView data = 1 [(buf.validate.field).repeated.max_items = 1000];
@@ -1463,7 +1483,7 @@ message ExportRequest {
   }];
   repeated string fields = 3 [(buf.validate.field).repeated = {
     min_items: 1
-    max_items: 9
+    max_items: 11
     items: {
       string: {
         min_bytes: 1
@@ -1538,7 +1558,7 @@ message TaskSummary {
   string assigned_staff_id = 7 [(buf.validate.field).string.max_bytes = 15];
   string grading_round_id = 8 [(buf.validate.field).string.max_bytes = 15];
   int64 base_result_revision = 9;
-  string decision_id = 10 [(buf.validate.field).string.max_bytes = 15];
+  reserved 10;
   // 本轮所有题位均已评阅。提交终评时仍在事务内重验轮次和分项决定。
   bool can_finalize = 11;
 }
@@ -1553,11 +1573,6 @@ message TaskPage {
     lte: 100
   }];
   int64 count = 4;
-}
-message Dimension {
-  string criterion_key = 1 [(buf.validate.field).string.max_bytes = 63];
-  int64 score_units = 2;
-  string comment = 3 [(buf.validate.field).string.max_bytes = 32768];
 }
 message SuggestedDimension {
   string criterion_key = 1 [(buf.validate.field).string.max_bytes = 63];
@@ -1608,7 +1623,9 @@ message DecisionInput {
   string change_reason = 9 [(buf.validate.field).string.max_bytes = 32768];
 }
 message DecisionAck {
-  string decision_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  reserved 1;
+  // 已封存的任务就是本分工的唯一裁决。
+  string task_id = 5 [(buf.validate.field).string.max_bytes = 15];
   int64 revision = 2;
   int64 score_units = 3;
   string grading_round_id = 4 [(buf.validate.field).string.max_bytes = 15];
@@ -1624,7 +1641,8 @@ message FinalizeRequest {
     max_bytes: 15
   }];
   int64 expected_result_revision = 3;
-  repeated string decision_ids = 4 [(buf.validate.field).repeated = {
+  reserved 4;
+  repeated string task_ids = 5 [(buf.validate.field).repeated = {
     max_items: 1000
     items: {
       string: {
@@ -1636,10 +1654,11 @@ message FinalizeRequest {
 }
 message ReleaseTarget {
   string attempt_id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
     max_bytes: 15
   }];
-  string result_id = 2 [(buf.validate.field).string = {
+  reserved 2;
+  reserved "result_id";
+  string revision_id = 4 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 15
   }];
@@ -1661,6 +1680,8 @@ message ReleaseLine {
   string result_id = 1 [(buf.validate.field).string.max_bytes = 15];
   string state = 2 [(buf.validate.field).string.max_bytes = 255];
   int64 effective_revision = 3;
+  string revision_id = 4 [(buf.validate.field).string.max_bytes = 15];
+  string release_id = 5 [(buf.validate.field).string.max_bytes = 15];
 }
 message ReleaseBatchReply {
   repeated ReleaseLine data = 1 [(buf.validate.field).repeated.max_items = 1000];
@@ -1798,6 +1819,7 @@ message PlanPreviewRequest {
   }];
   int64 expected_config_revision = 2;
   RegradeSelection regrade_target = 3;
+  ScoreSpec desired_score_spec = 4;
 }
 message PlanKey {
   string assignment_id = 1 [(buf.validate.field).string = {
@@ -1978,6 +2000,50 @@ message ScoreEffects {
   int32 higher = 9;
   int32 lower = 10;
   int32 same_total_changed = 11;
+}
+
+// ReportTemplateBody 仅引用获准的结果输出，不允许脚本或数据查询。
+message ReportTemplateBody {
+  int32 schema_version = 1;
+  string title = 2 [(buf.validate.field).string.max_bytes = 1020];
+  string audience = 3 [(buf.validate.field).string.max_bytes = 31];
+  repeated ReportSection sections = 4 [(buf.validate.field).repeated.max_items = 64];
+}
+message ReportSection {
+  string title = 1 [(buf.validate.field).string.max_bytes = 1020];
+  repeated string output_keys = 2 [(buf.validate.field).repeated = {
+    max_items: 128
+    items: {string: {max_bytes: 127}}
+  }];
+  string presentation = 3 [(buf.validate.field).string.max_bytes = 31];
+  // 并列展示时从零开始选择来源。群体报告只允许引用汇总行。
+  int32 source_position = 4 [(buf.validate.field).int32 = {gte:0 lte:63}];
+}
+// DefinitionContent 是持久化正文的互斥协议，仅供领域转换，禁止作为统一读取入口。
+message DefinitionContent {
+  oneof body {
+    QuestionBody question = 1;
+    PaperBody paper = 2;
+    RubricBody rubric = 3;
+    ReportTemplateBody report_template = 4;
+  }
+}
+message SaveReportTemplateDraftRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  DraftBase base = 2;
+  ReportTemplateBody body = 3;
+}
+message ReportTemplateDraftView {
+  DraftInfo info = 1;
+  ReportTemplateBody body = 2;
+}
+message ReportTemplateVersionView {
+  VersionSummary info = 1;
+  ReportTemplateBody body = 2;
 }
 
 // 由 SourceView 派生，供 BindAssignment 使用。

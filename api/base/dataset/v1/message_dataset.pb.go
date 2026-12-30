@@ -480,6 +480,59 @@ func (x *RegionItemsReply) GetHasMore() bool {
 	return false
 }
 
+// VersionActivationSummary 仅返回资源标识和生效指针，不返回对象正文或 Schema 定义。
+type VersionActivationSummary struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	PublishedVersionId string                 `protobuf:"bytes,2,opt,name=published_version_id,json=publishedVersionId,proto3" json:"published_version_id,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *VersionActivationSummary) Reset() {
+	*x = VersionActivationSummary{}
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VersionActivationSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VersionActivationSummary) ProtoMessage() {}
+
+func (x *VersionActivationSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VersionActivationSummary.ProtoReflect.Descriptor instead.
+func (*VersionActivationSummary) Descriptor() ([]byte, []int) {
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *VersionActivationSummary) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *VersionActivationSummary) GetPublishedVersionId() string {
+	if x != nil {
+		return x.PublishedVersionId
+	}
+	return ""
+}
+
 // 由 PublishedDatasetReply 派生，供 GetDataset 使用。
 type GetDatasetResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -497,7 +550,7 @@ type GetDatasetResponse struct {
 
 func (x *GetDatasetResponse) Reset() {
 	*x = GetDatasetResponse{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[7]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -509,7 +562,7 @@ func (x *GetDatasetResponse) String() string {
 func (*GetDatasetResponse) ProtoMessage() {}
 
 func (x *GetDatasetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[7]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -522,7 +575,7 @@ func (x *GetDatasetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDatasetResponse.ProtoReflect.Descriptor instead.
 func (*GetDatasetResponse) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{7}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetDatasetResponse) GetKind() string {
@@ -593,7 +646,7 @@ type GetDatasetRequest struct {
 
 func (x *GetDatasetRequest) Reset() {
 	*x = GetDatasetRequest{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[8]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -605,7 +658,7 @@ func (x *GetDatasetRequest) String() string {
 func (*GetDatasetRequest) ProtoMessage() {}
 
 func (x *GetDatasetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[8]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -618,7 +671,7 @@ func (x *GetDatasetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDatasetRequest.ProtoReflect.Descriptor instead.
 func (*GetDatasetRequest) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{8}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetDatasetRequest) GetKind() string {
@@ -653,7 +706,7 @@ type ListRegionChildrenResponse struct {
 
 func (x *ListRegionChildrenResponse) Reset() {
 	*x = ListRegionChildrenResponse{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[9]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -665,7 +718,7 @@ func (x *ListRegionChildrenResponse) String() string {
 func (*ListRegionChildrenResponse) ProtoMessage() {}
 
 func (x *ListRegionChildrenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[9]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -678,7 +731,7 @@ func (x *ListRegionChildrenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRegionChildrenResponse.ProtoReflect.Descriptor instead.
 func (*ListRegionChildrenResponse) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{9}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ListRegionChildrenResponse) GetData() []*RegionItem {
@@ -708,7 +761,7 @@ type ListRegionChildrenRequest struct {
 
 func (x *ListRegionChildrenRequest) Reset() {
 	*x = ListRegionChildrenRequest{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[10]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -720,7 +773,7 @@ func (x *ListRegionChildrenRequest) String() string {
 func (*ListRegionChildrenRequest) ProtoMessage() {}
 
 func (x *ListRegionChildrenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[10]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -733,7 +786,7 @@ func (x *ListRegionChildrenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRegionChildrenRequest.ProtoReflect.Descriptor instead.
 func (*ListRegionChildrenRequest) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{10}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListRegionChildrenRequest) GetParentCode() string {
@@ -768,7 +821,7 @@ type LookupRegionsResponse struct {
 
 func (x *LookupRegionsResponse) Reset() {
 	*x = LookupRegionsResponse{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[11]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -780,7 +833,7 @@ func (x *LookupRegionsResponse) String() string {
 func (*LookupRegionsResponse) ProtoMessage() {}
 
 func (x *LookupRegionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[11]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -793,7 +846,7 @@ func (x *LookupRegionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LookupRegionsResponse.ProtoReflect.Descriptor instead.
 func (*LookupRegionsResponse) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{11}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *LookupRegionsResponse) GetData() []*RegionItem {
@@ -820,7 +873,7 @@ type LookupRegionsRequest struct {
 
 func (x *LookupRegionsRequest) Reset() {
 	*x = LookupRegionsRequest{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[12]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -832,7 +885,7 @@ func (x *LookupRegionsRequest) String() string {
 func (*LookupRegionsRequest) ProtoMessage() {}
 
 func (x *LookupRegionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[12]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -845,7 +898,7 @@ func (x *LookupRegionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LookupRegionsRequest.ProtoReflect.Descriptor instead.
 func (*LookupRegionsRequest) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{12}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *LookupRegionsRequest) GetCodes() []string {
@@ -872,7 +925,7 @@ type GetPublicDatasetResponse struct {
 
 func (x *GetPublicDatasetResponse) Reset() {
 	*x = GetPublicDatasetResponse{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[13]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -884,7 +937,7 @@ func (x *GetPublicDatasetResponse) String() string {
 func (*GetPublicDatasetResponse) ProtoMessage() {}
 
 func (x *GetPublicDatasetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[13]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -897,7 +950,7 @@ func (x *GetPublicDatasetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPublicDatasetResponse.ProtoReflect.Descriptor instead.
 func (*GetPublicDatasetResponse) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{13}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetPublicDatasetResponse) GetKind() string {
@@ -968,7 +1021,7 @@ type GetPublicDatasetRequest struct {
 
 func (x *GetPublicDatasetRequest) Reset() {
 	*x = GetPublicDatasetRequest{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[14]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -980,7 +1033,7 @@ func (x *GetPublicDatasetRequest) String() string {
 func (*GetPublicDatasetRequest) ProtoMessage() {}
 
 func (x *GetPublicDatasetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[14]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -993,7 +1046,7 @@ func (x *GetPublicDatasetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPublicDatasetRequest.ProtoReflect.Descriptor instead.
 func (*GetPublicDatasetRequest) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{14}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetPublicDatasetRequest) GetKind() string {
@@ -1028,7 +1081,7 @@ type ListPublicRegionChildrenResponse struct {
 
 func (x *ListPublicRegionChildrenResponse) Reset() {
 	*x = ListPublicRegionChildrenResponse{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[15]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1040,7 +1093,7 @@ func (x *ListPublicRegionChildrenResponse) String() string {
 func (*ListPublicRegionChildrenResponse) ProtoMessage() {}
 
 func (x *ListPublicRegionChildrenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[15]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1053,7 +1106,7 @@ func (x *ListPublicRegionChildrenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPublicRegionChildrenResponse.ProtoReflect.Descriptor instead.
 func (*ListPublicRegionChildrenResponse) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{15}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListPublicRegionChildrenResponse) GetData() []*RegionItem {
@@ -1083,7 +1136,7 @@ type ListPublicRegionChildrenRequest struct {
 
 func (x *ListPublicRegionChildrenRequest) Reset() {
 	*x = ListPublicRegionChildrenRequest{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[16]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1095,7 +1148,7 @@ func (x *ListPublicRegionChildrenRequest) String() string {
 func (*ListPublicRegionChildrenRequest) ProtoMessage() {}
 
 func (x *ListPublicRegionChildrenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[16]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1108,7 +1161,7 @@ func (x *ListPublicRegionChildrenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPublicRegionChildrenRequest.ProtoReflect.Descriptor instead.
 func (*ListPublicRegionChildrenRequest) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{16}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ListPublicRegionChildrenRequest) GetParentCode() string {
@@ -1143,7 +1196,7 @@ type LookupPublicRegionsResponse struct {
 
 func (x *LookupPublicRegionsResponse) Reset() {
 	*x = LookupPublicRegionsResponse{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[17]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1155,7 +1208,7 @@ func (x *LookupPublicRegionsResponse) String() string {
 func (*LookupPublicRegionsResponse) ProtoMessage() {}
 
 func (x *LookupPublicRegionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[17]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1168,7 +1221,7 @@ func (x *LookupPublicRegionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LookupPublicRegionsResponse.ProtoReflect.Descriptor instead.
 func (*LookupPublicRegionsResponse) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{17}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *LookupPublicRegionsResponse) GetData() []*RegionItem {
@@ -1195,7 +1248,7 @@ type LookupPublicRegionsRequest struct {
 
 func (x *LookupPublicRegionsRequest) Reset() {
 	*x = LookupPublicRegionsRequest{}
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[18]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1207,7 +1260,7 @@ func (x *LookupPublicRegionsRequest) String() string {
 func (*LookupPublicRegionsRequest) ProtoMessage() {}
 
 func (x *LookupPublicRegionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[18]
+	mi := &file_base_dataset_v1_message_dataset_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1220,7 +1273,7 @@ func (x *LookupPublicRegionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LookupPublicRegionsRequest.ProtoReflect.Descriptor instead.
 func (*LookupPublicRegionsRequest) Descriptor() ([]byte, []int) {
-	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{18}
+	return file_base_dataset_v1_message_dataset_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *LookupPublicRegionsRequest) GetCodes() []string {
@@ -1275,7 +1328,10 @@ const file_base_dataset_v1_message_dataset_proto_rawDesc = "" +
 	"\x05title\x18\x04 \x01(\tR\x05title\"^\n" +
 	"\x10RegionItemsReply\x12/\n" +
 	"\x04data\x18\x01 \x03(\v2\x1b.base.dataset.v1.RegionItemR\x04data\x12\x19\n" +
-	"\bhas_more\x18\x02 \x01(\bR\ahasMore\"\xa4\x02\n" +
+	"\bhas_more\x18\x02 \x01(\bR\ahasMore\"\\\n" +
+	"\x18VersionActivationSummary\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x120\n" +
+	"\x14published_version_id\x18\x02 \x01(\tR\x12publishedVersionId\"\xa4\x02\n" +
 	"\x12GetDatasetResponse\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
@@ -1351,7 +1407,7 @@ func file_base_dataset_v1_message_dataset_proto_rawDescGZIP() []byte {
 	return file_base_dataset_v1_message_dataset_proto_rawDescData
 }
 
-var file_base_dataset_v1_message_dataset_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_base_dataset_v1_message_dataset_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_base_dataset_v1_message_dataset_proto_goTypes = []any{
 	(*SetVisibilityRequest)(nil),             // 0: base.dataset.v1.SetVisibilityRequest
 	(*ReadDatasetRequest)(nil),               // 1: base.dataset.v1.ReadDatasetRequest
@@ -1360,33 +1416,34 @@ var file_base_dataset_v1_message_dataset_proto_goTypes = []any{
 	(*RegionCodesRequest)(nil),               // 4: base.dataset.v1.RegionCodesRequest
 	(*RegionItem)(nil),                       // 5: base.dataset.v1.RegionItem
 	(*RegionItemsReply)(nil),                 // 6: base.dataset.v1.RegionItemsReply
-	(*GetDatasetResponse)(nil),               // 7: base.dataset.v1.GetDatasetResponse
-	(*GetDatasetRequest)(nil),                // 8: base.dataset.v1.GetDatasetRequest
-	(*ListRegionChildrenResponse)(nil),       // 9: base.dataset.v1.ListRegionChildrenResponse
-	(*ListRegionChildrenRequest)(nil),        // 10: base.dataset.v1.ListRegionChildrenRequest
-	(*LookupRegionsResponse)(nil),            // 11: base.dataset.v1.LookupRegionsResponse
-	(*LookupRegionsRequest)(nil),             // 12: base.dataset.v1.LookupRegionsRequest
-	(*GetPublicDatasetResponse)(nil),         // 13: base.dataset.v1.GetPublicDatasetResponse
-	(*GetPublicDatasetRequest)(nil),          // 14: base.dataset.v1.GetPublicDatasetRequest
-	(*ListPublicRegionChildrenResponse)(nil), // 15: base.dataset.v1.ListPublicRegionChildrenResponse
-	(*ListPublicRegionChildrenRequest)(nil),  // 16: base.dataset.v1.ListPublicRegionChildrenRequest
-	(*LookupPublicRegionsResponse)(nil),      // 17: base.dataset.v1.LookupPublicRegionsResponse
-	(*LookupPublicRegionsRequest)(nil),       // 18: base.dataset.v1.LookupPublicRegionsRequest
-	(*structpb.Struct)(nil),                  // 19: google.protobuf.Struct
+	(*VersionActivationSummary)(nil),         // 7: base.dataset.v1.VersionActivationSummary
+	(*GetDatasetResponse)(nil),               // 8: base.dataset.v1.GetDatasetResponse
+	(*GetDatasetRequest)(nil),                // 9: base.dataset.v1.GetDatasetRequest
+	(*ListRegionChildrenResponse)(nil),       // 10: base.dataset.v1.ListRegionChildrenResponse
+	(*ListRegionChildrenRequest)(nil),        // 11: base.dataset.v1.ListRegionChildrenRequest
+	(*LookupRegionsResponse)(nil),            // 12: base.dataset.v1.LookupRegionsResponse
+	(*LookupRegionsRequest)(nil),             // 13: base.dataset.v1.LookupRegionsRequest
+	(*GetPublicDatasetResponse)(nil),         // 14: base.dataset.v1.GetPublicDatasetResponse
+	(*GetPublicDatasetRequest)(nil),          // 15: base.dataset.v1.GetPublicDatasetRequest
+	(*ListPublicRegionChildrenResponse)(nil), // 16: base.dataset.v1.ListPublicRegionChildrenResponse
+	(*ListPublicRegionChildrenRequest)(nil),  // 17: base.dataset.v1.ListPublicRegionChildrenRequest
+	(*LookupPublicRegionsResponse)(nil),      // 18: base.dataset.v1.LookupPublicRegionsResponse
+	(*LookupPublicRegionsRequest)(nil),       // 19: base.dataset.v1.LookupPublicRegionsRequest
+	(*structpb.Struct)(nil),                  // 20: google.protobuf.Struct
 }
 var file_base_dataset_v1_message_dataset_proto_depIdxs = []int32{
-	19, // 0: base.dataset.v1.PublishedDatasetReply.options:type_name -> google.protobuf.Struct
-	19, // 1: base.dataset.v1.PublishedDatasetReply.content:type_name -> google.protobuf.Struct
-	19, // 2: base.dataset.v1.PublishedDatasetReply.schema:type_name -> google.protobuf.Struct
+	20, // 0: base.dataset.v1.PublishedDatasetReply.options:type_name -> google.protobuf.Struct
+	20, // 1: base.dataset.v1.PublishedDatasetReply.content:type_name -> google.protobuf.Struct
+	20, // 2: base.dataset.v1.PublishedDatasetReply.schema:type_name -> google.protobuf.Struct
 	5,  // 3: base.dataset.v1.RegionItemsReply.data:type_name -> base.dataset.v1.RegionItem
-	19, // 4: base.dataset.v1.GetDatasetResponse.options:type_name -> google.protobuf.Struct
-	19, // 5: base.dataset.v1.GetDatasetResponse.content:type_name -> google.protobuf.Struct
-	19, // 6: base.dataset.v1.GetDatasetResponse.schema:type_name -> google.protobuf.Struct
+	20, // 4: base.dataset.v1.GetDatasetResponse.options:type_name -> google.protobuf.Struct
+	20, // 5: base.dataset.v1.GetDatasetResponse.content:type_name -> google.protobuf.Struct
+	20, // 6: base.dataset.v1.GetDatasetResponse.schema:type_name -> google.protobuf.Struct
 	5,  // 7: base.dataset.v1.ListRegionChildrenResponse.data:type_name -> base.dataset.v1.RegionItem
 	5,  // 8: base.dataset.v1.LookupRegionsResponse.data:type_name -> base.dataset.v1.RegionItem
-	19, // 9: base.dataset.v1.GetPublicDatasetResponse.options:type_name -> google.protobuf.Struct
-	19, // 10: base.dataset.v1.GetPublicDatasetResponse.content:type_name -> google.protobuf.Struct
-	19, // 11: base.dataset.v1.GetPublicDatasetResponse.schema:type_name -> google.protobuf.Struct
+	20, // 9: base.dataset.v1.GetPublicDatasetResponse.options:type_name -> google.protobuf.Struct
+	20, // 10: base.dataset.v1.GetPublicDatasetResponse.content:type_name -> google.protobuf.Struct
+	20, // 11: base.dataset.v1.GetPublicDatasetResponse.schema:type_name -> google.protobuf.Struct
 	5,  // 12: base.dataset.v1.ListPublicRegionChildrenResponse.data:type_name -> base.dataset.v1.RegionItem
 	5,  // 13: base.dataset.v1.LookupPublicRegionsResponse.data:type_name -> base.dataset.v1.RegionItem
 	14, // [14:14] is the sub-list for method output_type
@@ -1402,15 +1459,15 @@ func file_base_dataset_v1_message_dataset_proto_init() {
 		return
 	}
 	file_base_dataset_v1_message_dataset_proto_msgTypes[1].OneofWrappers = []any{}
-	file_base_dataset_v1_message_dataset_proto_msgTypes[8].OneofWrappers = []any{}
-	file_base_dataset_v1_message_dataset_proto_msgTypes[14].OneofWrappers = []any{}
+	file_base_dataset_v1_message_dataset_proto_msgTypes[9].OneofWrappers = []any{}
+	file_base_dataset_v1_message_dataset_proto_msgTypes[15].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_dataset_v1_message_dataset_proto_rawDesc), len(file_base_dataset_v1_message_dataset_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   19,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

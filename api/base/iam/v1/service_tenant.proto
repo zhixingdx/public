@@ -1217,6 +1217,86 @@ service IamTenantService {
       body: "*"
     };
   }
+  // 读取当前员工入口开放的登录方式。
+  // [自定义] 免登录，无需 IAM 权限或租户 ID。
+  rpc GetAuthConfig(IamTenantServiceGetAuthConfigRequest) returns (IamTenantServiceGetAuthConfigResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_PUBLIC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {get: "/api/tenant/v1/base/iam/auth/config"};
+  }
+  // 读取本目录当前单位的员工登录策略。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc GetLoginSettings(IamTenantServiceGetLoginSettingsRequest) returns (IamTenantServiceGetLoginSettingsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {get: "/api/tenant/v1/base/iam/loginSettings"};
+  }
+  // 按已知修订整体更新当前单位的员工登录策略。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc UpdateLoginSettings(IamTenantServiceUpdateLoginSettingsRequest) returns (IamTenantServiceUpdateLoginSettingsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/iam/loginSettings:save"
+      body: "*"
+    };
+  }
+  // 发送员工短信登录验证码。
+  // [自定义] 免登录，无需 IAM 权限或租户 ID。
+  rpc SendPhoneCaptcha(IamTenantServiceSendPhoneCaptchaRequest) returns (IamTenantServiceSendPhoneCaptchaResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_PUBLIC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/iam/phoneCaptchas:send"
+      body: "*"
+    };
+  }
+  // 发送员工邮件登录验证码。
+  // [自定义] 免登录，无需 IAM 权限或租户 ID。
+  rpc SendMailCaptcha(IamTenantServiceSendMailCaptchaRequest) returns (IamTenantServiceSendMailCaptchaResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_PUBLIC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/iam/mailCaptchas:send"
+      body: "*"
+    };
+  }
+  // 核验短信验证码并登录员工目录。
+  // [自定义] 免登录，无需 IAM 权限或租户 ID。
+  rpc LoginByPhone(IamTenantServiceLoginByPhoneRequest) returns (IamTenantServiceLoginByPhoneResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_PUBLIC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/iam/sessions:loginByPhone"
+      body: "*"
+    };
+  }
+  // 核验邮件验证码并登录员工目录。
+  // [自定义] 免登录，无需 IAM 权限或租户 ID。
+  rpc LoginByMail(IamTenantServiceLoginByMailRequest) returns (IamTenantServiceLoginByMailResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_PUBLIC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/iam/sessions:loginByMail"
+      body: "*"
+    };
+  }
   // 获取图片验证码
   // [自定义] 免登录，无需 IAM 权限或租户 ID。
   rpc CreateImageCaptcha(IamTenantServiceCreateImageCaptchaRequest) returns (IamTenantServiceCreateImageCaptchaResponse) {
@@ -1497,6 +1577,16 @@ service IamTenantService {
       tenant_scope: TENANT_SCOPE_SESSION
     };
     option (google.api.http) = {get: "/api/tenant/v1/base/iam/me/menu"};
+  }
+  // 仅按当前员工会话和所属单位返回本人的有效操作项。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc GetMyOperations(IamTenantServiceGetMyOperationsRequest) returns (IamTenantServiceGetMyOperationsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {get: "/api/tenant/v1/base/iam/me/operations"};
   }
   // 检查员工是否有权限（走操作项+策略模式，供鉴权中间件调用）
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。

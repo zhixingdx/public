@@ -4,6 +4,7 @@ package base.workflow.v1;
 
 import "base/workflow/v1/message_domain_auto.proto";
 import "base/workflow/v1/message_runtime.proto";
+import "base/workflow/v1/message_summary.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
@@ -664,4 +665,176 @@ message WorkflowPlatformServiceGetTaskQueueResponse {
   int64 referenced_by_executions = 7;
   repeated string referenced_by_schedules = 8;
   repeated string workflow_types = 9;
+}
+message WorkflowPlatformServiceGetInstanceSummaryRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message WorkflowPlatformServiceGetInstanceSummaryResponse {
+  string id = 1;
+  string status = 2;
+  optional string definition_title = 3;
+  optional string definition_version_id = 4;
+  optional int64 definition_revision = 5;
+  optional string business_tenant_id = 6;
+  optional string temporal_workflow_id = 7;
+  optional string temporal_run_id = 8;
+  google.protobuf.Timestamp start_time = 9;
+  google.protobuf.Timestamp complete_time = 10;
+  google.protobuf.Timestamp update_time = 11;
+}
+message WorkflowPlatformServiceCancelInstanceWithSummaryRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string reason = 2 [(buf.validate.field).string.max_len = 1024];
+}
+message WorkflowPlatformServiceCancelInstanceWithSummaryResponse {
+  string id = 1;
+  string status = 2;
+  optional string definition_title = 3;
+  optional string definition_version_id = 4;
+  optional int64 definition_revision = 5;
+  optional string business_tenant_id = 6;
+  optional string temporal_workflow_id = 7;
+  optional string temporal_run_id = 8;
+  google.protobuf.Timestamp start_time = 9;
+  google.protobuf.Timestamp complete_time = 10;
+  google.protobuf.Timestamp update_time = 11;
+}
+message WorkflowPlatformServiceTerminateInstanceWithSummaryRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string reason = 2 [(buf.validate.field).string.max_len = 1024];
+}
+message WorkflowPlatformServiceTerminateInstanceWithSummaryResponse {
+  string id = 1;
+  string status = 2;
+  optional string definition_title = 3;
+  optional string definition_version_id = 4;
+  optional int64 definition_revision = 5;
+  optional string business_tenant_id = 6;
+  optional string temporal_workflow_id = 7;
+  optional string temporal_run_id = 8;
+  google.protobuf.Timestamp start_time = 9;
+  google.protobuf.Timestamp complete_time = 10;
+  google.protobuf.Timestamp update_time = 11;
+}
+message WorkflowPlatformServiceRefreshInstanceWithSummaryRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string reason = 2 [(buf.validate.field).string.max_len = 1024];
+}
+message WorkflowPlatformServiceRefreshInstanceWithSummaryResponse {
+  string id = 1;
+  string status = 2;
+  optional string definition_title = 3;
+  optional string definition_version_id = 4;
+  optional int64 definition_revision = 5;
+  optional string business_tenant_id = 6;
+  optional string temporal_workflow_id = 7;
+  optional string temporal_run_id = 8;
+  google.protobuf.Timestamp start_time = 9;
+  google.protobuf.Timestamp complete_time = 10;
+  google.protobuf.Timestamp update_time = 11;
+}
+message WorkflowPlatformServiceGetScheduleSummaryRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 255
+  }];
+}
+message WorkflowPlatformServiceGetScheduleSummaryResponse {
+  string id = 1;
+  string temporal_id = 2;
+  string title = 3;
+  string business_tenant_id = 4;
+  bool platform_managed = 5;
+  string definition_version_id = 6;
+  string definition_content_hash = 7;
+  int64 definition_revision = 8;
+  bool paused = 9;
+  int64 num_actions = 10;
+  google.protobuf.Timestamp last_update_at = 11;
+  repeated google.protobuf.Timestamp next_action_times = 12;
+}
+message WorkflowPlatformServiceListScheduleSummariesRequest {
+  int32 page_size = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 200
+  }];
+  string query = 2 [(buf.validate.field).string.max_len = 4096];
+  bytes next_page_token = 3 [(buf.validate.field).bytes.max_len = 16384];
+}
+message WorkflowPlatformServiceListScheduleSummariesResponse {
+  repeated WorkflowScheduleSummary data = 1;
+  bytes next_page_token = 2;
+}
+message WorkflowPlatformServicePauseScheduleWithSummaryRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 255
+  }];
+  string note = 2 [(buf.validate.field).string.max_len = 1024];
+}
+message WorkflowPlatformServicePauseScheduleWithSummaryResponse {
+  string id = 1;
+  string temporal_id = 2;
+  string title = 3;
+  string business_tenant_id = 4;
+  bool platform_managed = 5;
+  string definition_version_id = 6;
+  string definition_content_hash = 7;
+  int64 definition_revision = 8;
+  bool paused = 9;
+  int64 num_actions = 10;
+  google.protobuf.Timestamp last_update_at = 11;
+  repeated google.protobuf.Timestamp next_action_times = 12;
+}
+message WorkflowPlatformServiceResumeScheduleWithSummaryRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 255
+  }];
+  string note = 2 [(buf.validate.field).string.max_len = 1024];
+}
+message WorkflowPlatformServiceResumeScheduleWithSummaryResponse {
+  string id = 1;
+  string temporal_id = 2;
+  string title = 3;
+  string business_tenant_id = 4;
+  bool platform_managed = 5;
+  string definition_version_id = 6;
+  string definition_content_hash = 7;
+  int64 definition_revision = 8;
+  bool paused = 9;
+  int64 num_actions = 10;
+  google.protobuf.Timestamp last_update_at = 11;
+  repeated google.protobuf.Timestamp next_action_times = 12;
+}
+message WorkflowPlatformServiceTriggerScheduleWithSummaryRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 255
+  }];
+  string note = 2 [(buf.validate.field).string.max_len = 1024];
+}
+message WorkflowPlatformServiceTriggerScheduleWithSummaryResponse {
+  string id = 1;
+  string temporal_id = 2;
+  string title = 3;
+  string business_tenant_id = 4;
+  bool platform_managed = 5;
+  string definition_version_id = 6;
+  string definition_content_hash = 7;
+  int64 definition_revision = 8;
+  bool paused = 9;
+  int64 num_actions = 10;
+  google.protobuf.Timestamp last_update_at = 11;
+  repeated google.protobuf.Timestamp next_action_times = 12;
 }

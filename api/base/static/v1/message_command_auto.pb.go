@@ -25,6 +25,158 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type StaticPlatformServiceListUploadTaskSummariesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantId      string                 `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Status        *string                `protobuf:"bytes,2,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	Page          *int32                 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize      *int32                 `protobuf:"varint,104,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesRequest) Reset() {
+	*x = StaticPlatformServiceListUploadTaskSummariesRequest{}
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StaticPlatformServiceListUploadTaskSummariesRequest) ProtoMessage() {}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StaticPlatformServiceListUploadTaskSummariesRequest.ProtoReflect.Descriptor instead.
+func (*StaticPlatformServiceListUploadTaskSummariesRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesRequest) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+type StaticPlatformServiceListUploadTaskSummariesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*UploadTaskSummary   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesResponse) Reset() {
+	*x = StaticPlatformServiceListUploadTaskSummariesResponse{}
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StaticPlatformServiceListUploadTaskSummariesResponse) ProtoMessage() {}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StaticPlatformServiceListUploadTaskSummariesResponse.ProtoReflect.Descriptor instead.
+func (*StaticPlatformServiceListUploadTaskSummariesResponse) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesResponse) GetData() []*UploadTaskSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *StaticPlatformServiceListUploadTaskSummariesResponse) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
 type StaticTenantServiceGetPublicFileAccessRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 完整的文件 URL 列表（通过 URL 的 host 匹配配置）
@@ -37,7 +189,7 @@ type StaticTenantServiceGetPublicFileAccessRequest struct {
 
 func (x *StaticTenantServiceGetPublicFileAccessRequest) Reset() {
 	*x = StaticTenantServiceGetPublicFileAccessRequest{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[0]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -49,7 +201,7 @@ func (x *StaticTenantServiceGetPublicFileAccessRequest) String() string {
 func (*StaticTenantServiceGetPublicFileAccessRequest) ProtoMessage() {}
 
 func (x *StaticTenantServiceGetPublicFileAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[0]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -62,7 +214,7 @@ func (x *StaticTenantServiceGetPublicFileAccessRequest) ProtoReflect() protorefl
 
 // Deprecated: Use StaticTenantServiceGetPublicFileAccessRequest.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceGetPublicFileAccessRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{0}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *StaticTenantServiceGetPublicFileAccessRequest) GetUrls() []string {
@@ -96,7 +248,7 @@ type StaticTenantServiceGetPublicFileAccessResponse struct {
 
 func (x *StaticTenantServiceGetPublicFileAccessResponse) Reset() {
 	*x = StaticTenantServiceGetPublicFileAccessResponse{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[1]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -108,7 +260,7 @@ func (x *StaticTenantServiceGetPublicFileAccessResponse) String() string {
 func (*StaticTenantServiceGetPublicFileAccessResponse) ProtoMessage() {}
 
 func (x *StaticTenantServiceGetPublicFileAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[1]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -121,7 +273,7 @@ func (x *StaticTenantServiceGetPublicFileAccessResponse) ProtoReflect() protoref
 
 // Deprecated: Use StaticTenantServiceGetPublicFileAccessResponse.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceGetPublicFileAccessResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{1}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *StaticTenantServiceGetPublicFileAccessResponse) GetUrls() map[string]string {
@@ -178,7 +330,7 @@ type StaticTenantServiceIssueMaterialUploadRequest struct {
 
 func (x *StaticTenantServiceIssueMaterialUploadRequest) Reset() {
 	*x = StaticTenantServiceIssueMaterialUploadRequest{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[2]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -190,7 +342,7 @@ func (x *StaticTenantServiceIssueMaterialUploadRequest) String() string {
 func (*StaticTenantServiceIssueMaterialUploadRequest) ProtoMessage() {}
 
 func (x *StaticTenantServiceIssueMaterialUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[2]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -203,7 +355,7 @@ func (x *StaticTenantServiceIssueMaterialUploadRequest) ProtoReflect() protorefl
 
 // Deprecated: Use StaticTenantServiceIssueMaterialUploadRequest.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceIssueMaterialUploadRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{2}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *StaticTenantServiceIssueMaterialUploadRequest) GetType() string {
@@ -245,7 +397,7 @@ type StaticTenantServiceIssueMaterialUploadResponse struct {
 
 func (x *StaticTenantServiceIssueMaterialUploadResponse) Reset() {
 	*x = StaticTenantServiceIssueMaterialUploadResponse{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[3]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -257,7 +409,7 @@ func (x *StaticTenantServiceIssueMaterialUploadResponse) String() string {
 func (*StaticTenantServiceIssueMaterialUploadResponse) ProtoMessage() {}
 
 func (x *StaticTenantServiceIssueMaterialUploadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[3]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -270,7 +422,7 @@ func (x *StaticTenantServiceIssueMaterialUploadResponse) ProtoReflect() protoref
 
 // Deprecated: Use StaticTenantServiceIssueMaterialUploadResponse.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceIssueMaterialUploadResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{3}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *StaticTenantServiceIssueMaterialUploadResponse) GetUploadUrl() string {
@@ -300,7 +452,7 @@ type StaticTenantServiceGetTenantStorageUsageRequest struct {
 
 func (x *StaticTenantServiceGetTenantStorageUsageRequest) Reset() {
 	*x = StaticTenantServiceGetTenantStorageUsageRequest{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[4]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -312,7 +464,7 @@ func (x *StaticTenantServiceGetTenantStorageUsageRequest) String() string {
 func (*StaticTenantServiceGetTenantStorageUsageRequest) ProtoMessage() {}
 
 func (x *StaticTenantServiceGetTenantStorageUsageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[4]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -325,7 +477,7 @@ func (x *StaticTenantServiceGetTenantStorageUsageRequest) ProtoReflect() protore
 
 // Deprecated: Use StaticTenantServiceGetTenantStorageUsageRequest.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceGetTenantStorageUsageRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{4}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *StaticTenantServiceGetTenantStorageUsageRequest) GetScope() string {
@@ -382,7 +534,7 @@ type StaticTenantServiceGetTenantStorageUsageResponse struct {
 
 func (x *StaticTenantServiceGetTenantStorageUsageResponse) Reset() {
 	*x = StaticTenantServiceGetTenantStorageUsageResponse{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[5]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -394,7 +546,7 @@ func (x *StaticTenantServiceGetTenantStorageUsageResponse) String() string {
 func (*StaticTenantServiceGetTenantStorageUsageResponse) ProtoMessage() {}
 
 func (x *StaticTenantServiceGetTenantStorageUsageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[5]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -407,7 +559,7 @@ func (x *StaticTenantServiceGetTenantStorageUsageResponse) ProtoReflect() protor
 
 // Deprecated: Use StaticTenantServiceGetTenantStorageUsageResponse.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceGetTenantStorageUsageResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{5}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *StaticTenantServiceGetTenantStorageUsageResponse) GetTotalBytes() int64 {
@@ -514,7 +666,7 @@ type StaticTenantServiceListStorageQuotaRulesRequest struct {
 
 func (x *StaticTenantServiceListStorageQuotaRulesRequest) Reset() {
 	*x = StaticTenantServiceListStorageQuotaRulesRequest{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -526,7 +678,7 @@ func (x *StaticTenantServiceListStorageQuotaRulesRequest) String() string {
 func (*StaticTenantServiceListStorageQuotaRulesRequest) ProtoMessage() {}
 
 func (x *StaticTenantServiceListStorageQuotaRulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -539,7 +691,7 @@ func (x *StaticTenantServiceListStorageQuotaRulesRequest) ProtoReflect() protore
 
 // Deprecated: Use StaticTenantServiceListStorageQuotaRulesRequest.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceListStorageQuotaRulesRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *StaticTenantServiceListStorageQuotaRulesRequest) GetScope() string {
@@ -580,7 +732,7 @@ type StaticTenantServiceListStorageQuotaRulesResponse struct {
 
 func (x *StaticTenantServiceListStorageQuotaRulesResponse) Reset() {
 	*x = StaticTenantServiceListStorageQuotaRulesResponse{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -592,7 +744,7 @@ func (x *StaticTenantServiceListStorageQuotaRulesResponse) String() string {
 func (*StaticTenantServiceListStorageQuotaRulesResponse) ProtoMessage() {}
 
 func (x *StaticTenantServiceListStorageQuotaRulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -605,7 +757,7 @@ func (x *StaticTenantServiceListStorageQuotaRulesResponse) ProtoReflect() protor
 
 // Deprecated: Use StaticTenantServiceListStorageQuotaRulesResponse.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceListStorageQuotaRulesResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *StaticTenantServiceListStorageQuotaRulesResponse) GetItems() []*StorageQuotaRuleItem {
@@ -635,7 +787,7 @@ type StaticTenantServiceSaveStorageQuotaRuleRequest struct {
 
 func (x *StaticTenantServiceSaveStorageQuotaRuleRequest) Reset() {
 	*x = StaticTenantServiceSaveStorageQuotaRuleRequest{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -647,7 +799,7 @@ func (x *StaticTenantServiceSaveStorageQuotaRuleRequest) String() string {
 func (*StaticTenantServiceSaveStorageQuotaRuleRequest) ProtoMessage() {}
 
 func (x *StaticTenantServiceSaveStorageQuotaRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -660,7 +812,7 @@ func (x *StaticTenantServiceSaveStorageQuotaRuleRequest) ProtoReflect() protoref
 
 // Deprecated: Use StaticTenantServiceSaveStorageQuotaRuleRequest.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceSaveStorageQuotaRuleRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *StaticTenantServiceSaveStorageQuotaRuleRequest) GetScope() string {
@@ -705,7 +857,7 @@ type StaticTenantServiceSaveStorageQuotaRuleResponse struct {
 
 func (x *StaticTenantServiceSaveStorageQuotaRuleResponse) Reset() {
 	*x = StaticTenantServiceSaveStorageQuotaRuleResponse{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -717,7 +869,7 @@ func (x *StaticTenantServiceSaveStorageQuotaRuleResponse) String() string {
 func (*StaticTenantServiceSaveStorageQuotaRuleResponse) ProtoMessage() {}
 
 func (x *StaticTenantServiceSaveStorageQuotaRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -730,7 +882,7 @@ func (x *StaticTenantServiceSaveStorageQuotaRuleResponse) ProtoReflect() protore
 
 // Deprecated: Use StaticTenantServiceSaveStorageQuotaRuleResponse.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceSaveStorageQuotaRuleResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *StaticTenantServiceSaveStorageQuotaRuleResponse) GetScope() string {
@@ -772,7 +924,7 @@ type StaticTenantServiceDeleteStorageQuotaRuleRequest struct {
 
 func (x *StaticTenantServiceDeleteStorageQuotaRuleRequest) Reset() {
 	*x = StaticTenantServiceDeleteStorageQuotaRuleRequest{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -784,7 +936,7 @@ func (x *StaticTenantServiceDeleteStorageQuotaRuleRequest) String() string {
 func (*StaticTenantServiceDeleteStorageQuotaRuleRequest) ProtoMessage() {}
 
 func (x *StaticTenantServiceDeleteStorageQuotaRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -797,7 +949,7 @@ func (x *StaticTenantServiceDeleteStorageQuotaRuleRequest) ProtoReflect() protor
 
 // Deprecated: Use StaticTenantServiceDeleteStorageQuotaRuleRequest.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceDeleteStorageQuotaRuleRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *StaticTenantServiceDeleteStorageQuotaRuleRequest) GetScope() string {
@@ -830,7 +982,7 @@ type StaticTenantServiceDeleteStorageQuotaRuleResponse struct {
 
 func (x *StaticTenantServiceDeleteStorageQuotaRuleResponse) Reset() {
 	*x = StaticTenantServiceDeleteStorageQuotaRuleResponse{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -842,7 +994,7 @@ func (x *StaticTenantServiceDeleteStorageQuotaRuleResponse) String() string {
 func (*StaticTenantServiceDeleteStorageQuotaRuleResponse) ProtoMessage() {}
 
 func (x *StaticTenantServiceDeleteStorageQuotaRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -855,7 +1007,7 @@ func (x *StaticTenantServiceDeleteStorageQuotaRuleResponse) ProtoReflect() proto
 
 // Deprecated: Use StaticTenantServiceDeleteStorageQuotaRuleResponse.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceDeleteStorageQuotaRuleResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *StaticTenantServiceDeleteStorageQuotaRuleResponse) GetValue() bool {
@@ -880,7 +1032,7 @@ type StaticTenantServiceCalibrateStorageUsageRequest struct {
 
 func (x *StaticTenantServiceCalibrateStorageUsageRequest) Reset() {
 	*x = StaticTenantServiceCalibrateStorageUsageRequest{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -892,7 +1044,7 @@ func (x *StaticTenantServiceCalibrateStorageUsageRequest) String() string {
 func (*StaticTenantServiceCalibrateStorageUsageRequest) ProtoMessage() {}
 
 func (x *StaticTenantServiceCalibrateStorageUsageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -905,7 +1057,7 @@ func (x *StaticTenantServiceCalibrateStorageUsageRequest) ProtoReflect() protore
 
 // Deprecated: Use StaticTenantServiceCalibrateStorageUsageRequest.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceCalibrateStorageUsageRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *StaticTenantServiceCalibrateStorageUsageRequest) GetMode() string {
@@ -946,7 +1098,7 @@ type StaticTenantServiceCalibrateStorageUsageResponse struct {
 
 func (x *StaticTenantServiceCalibrateStorageUsageResponse) Reset() {
 	*x = StaticTenantServiceCalibrateStorageUsageResponse{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -958,7 +1110,7 @@ func (x *StaticTenantServiceCalibrateStorageUsageResponse) String() string {
 func (*StaticTenantServiceCalibrateStorageUsageResponse) ProtoMessage() {}
 
 func (x *StaticTenantServiceCalibrateStorageUsageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -971,7 +1123,7 @@ func (x *StaticTenantServiceCalibrateStorageUsageResponse) ProtoReflect() protor
 
 // Deprecated: Use StaticTenantServiceCalibrateStorageUsageResponse.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceCalibrateStorageUsageResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *StaticTenantServiceCalibrateStorageUsageResponse) GetScheduledCount() int64 {
@@ -991,7 +1143,7 @@ type StaticTenantServiceImportFromURLRequest struct {
 
 func (x *StaticTenantServiceImportFromURLRequest) Reset() {
 	*x = StaticTenantServiceImportFromURLRequest{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[14]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1003,7 +1155,7 @@ func (x *StaticTenantServiceImportFromURLRequest) String() string {
 func (*StaticTenantServiceImportFromURLRequest) ProtoMessage() {}
 
 func (x *StaticTenantServiceImportFromURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[14]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1016,7 +1168,7 @@ func (x *StaticTenantServiceImportFromURLRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use StaticTenantServiceImportFromURLRequest.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceImportFromURLRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *StaticTenantServiceImportFromURLRequest) GetSourceUrl() string {
@@ -1075,7 +1227,7 @@ type StaticTenantServiceImportFromURLResponse struct {
 
 func (x *StaticTenantServiceImportFromURLResponse) Reset() {
 	*x = StaticTenantServiceImportFromURLResponse{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[15]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1087,7 +1239,7 @@ func (x *StaticTenantServiceImportFromURLResponse) String() string {
 func (*StaticTenantServiceImportFromURLResponse) ProtoMessage() {}
 
 func (x *StaticTenantServiceImportFromURLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[15]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1100,7 +1252,7 @@ func (x *StaticTenantServiceImportFromURLResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use StaticTenantServiceImportFromURLResponse.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceImportFromURLResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *StaticTenantServiceImportFromURLResponse) GetId() string {
@@ -1232,7 +1384,7 @@ type StaticTenantServiceCancelUploadTaskRequest struct {
 
 func (x *StaticTenantServiceCancelUploadTaskRequest) Reset() {
 	*x = StaticTenantServiceCancelUploadTaskRequest{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[16]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1244,7 +1396,7 @@ func (x *StaticTenantServiceCancelUploadTaskRequest) String() string {
 func (*StaticTenantServiceCancelUploadTaskRequest) ProtoMessage() {}
 
 func (x *StaticTenantServiceCancelUploadTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[16]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1257,7 +1409,7 @@ func (x *StaticTenantServiceCancelUploadTaskRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use StaticTenantServiceCancelUploadTaskRequest.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceCancelUploadTaskRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *StaticTenantServiceCancelUploadTaskRequest) GetId() string {
@@ -1276,7 +1428,7 @@ type StaticTenantServiceCancelUploadTaskResponse struct {
 
 func (x *StaticTenantServiceCancelUploadTaskResponse) Reset() {
 	*x = StaticTenantServiceCancelUploadTaskResponse{}
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[17]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1288,7 +1440,7 @@ func (x *StaticTenantServiceCancelUploadTaskResponse) String() string {
 func (*StaticTenantServiceCancelUploadTaskResponse) ProtoMessage() {}
 
 func (x *StaticTenantServiceCancelUploadTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[17]
+	mi := &file_base_static_v1_message_command_auto_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1301,7 +1453,7 @@ func (x *StaticTenantServiceCancelUploadTaskResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use StaticTenantServiceCancelUploadTaskResponse.ProtoReflect.Descriptor instead.
 func (*StaticTenantServiceCancelUploadTaskResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
+	return file_base_static_v1_message_command_auto_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *StaticTenantServiceCancelUploadTaskResponse) GetValue() bool {
@@ -1315,7 +1467,26 @@ var File_base_static_v1_message_command_auto_proto protoreflect.FileDescriptor
 
 const file_base_static_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
-	")base/static/v1/message_command_auto.proto\x12\x0ebase.static.v1\x1a\"base/static/v1/message_quota.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x7f\n" +
+	")base/static/v1/message_command_auto.proto\x12\x0ebase.static.v1\x1a'base/static/v1/message_operations.proto\x1a\"base/static/v1/message_quota.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xfb\x02\n" +
+	"3StaticPlatformServiceListUploadTaskSummariesRequest\x12>\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB \xbaH\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantId\x12\x1e\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fH\x00R\x02id\x88\x01\x01\x12h\n" +
+	"\x06status\x18\x02 \x01(\tBK\xbaHHrFR\apendingR\bassignedR\n" +
+	"inProgressR\tcompletedR\tcancelledR\aoverdueR\x06failedH\x01R\x06status\x88\x01\x01\x12$\n" +
+	"\x04page\x18g \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x01H\x02R\x04page\x88\x01\x01\x12+\n" +
+	"\tpage_size\x18h \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01H\x03R\bpageSize\x88\x01\x01B\x05\n" +
+	"\x03_idB\t\n" +
+	"\a_statusB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_size\"\xd5\x01\n" +
+	"4StaticPlatformServiceListUploadTaskSummariesResponse\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.base.static.v1.UploadTaskSummaryR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\x7f\n" +
 	"-StaticTenantServiceGetPublicFileAccessRequest\x12#\n" +
 	"\x04urls\x18\x01 \x03(\tB\x0f\xbaH\f\x92\x01\t\x10d\"\x05r\x03\x18\x80@R\x04urls\x12\x1d\n" +
 	"\aexpires\x18\x02 \x01(\x05H\x00R\aexpires\x88\x01\x01B\n" +
@@ -1463,48 +1634,52 @@ func file_base_static_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_base_static_v1_message_command_auto_proto_rawDescData
 }
 
-var file_base_static_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
+var file_base_static_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_base_static_v1_message_command_auto_proto_goTypes = []any{
-	(*StaticTenantServiceGetPublicFileAccessRequest)(nil),     // 0: base.static.v1.StaticTenantServiceGetPublicFileAccessRequest
-	(*StaticTenantServiceGetPublicFileAccessResponse)(nil),    // 1: base.static.v1.StaticTenantServiceGetPublicFileAccessResponse
-	(*StaticTenantServiceIssueMaterialUploadRequest)(nil),     // 2: base.static.v1.StaticTenantServiceIssueMaterialUploadRequest
-	(*StaticTenantServiceIssueMaterialUploadResponse)(nil),    // 3: base.static.v1.StaticTenantServiceIssueMaterialUploadResponse
-	(*StaticTenantServiceGetTenantStorageUsageRequest)(nil),   // 4: base.static.v1.StaticTenantServiceGetTenantStorageUsageRequest
-	(*StaticTenantServiceGetTenantStorageUsageResponse)(nil),  // 5: base.static.v1.StaticTenantServiceGetTenantStorageUsageResponse
-	(*StaticTenantServiceListStorageQuotaRulesRequest)(nil),   // 6: base.static.v1.StaticTenantServiceListStorageQuotaRulesRequest
-	(*StaticTenantServiceListStorageQuotaRulesResponse)(nil),  // 7: base.static.v1.StaticTenantServiceListStorageQuotaRulesResponse
-	(*StaticTenantServiceSaveStorageQuotaRuleRequest)(nil),    // 8: base.static.v1.StaticTenantServiceSaveStorageQuotaRuleRequest
-	(*StaticTenantServiceSaveStorageQuotaRuleResponse)(nil),   // 9: base.static.v1.StaticTenantServiceSaveStorageQuotaRuleResponse
-	(*StaticTenantServiceDeleteStorageQuotaRuleRequest)(nil),  // 10: base.static.v1.StaticTenantServiceDeleteStorageQuotaRuleRequest
-	(*StaticTenantServiceDeleteStorageQuotaRuleResponse)(nil), // 11: base.static.v1.StaticTenantServiceDeleteStorageQuotaRuleResponse
-	(*StaticTenantServiceCalibrateStorageUsageRequest)(nil),   // 12: base.static.v1.StaticTenantServiceCalibrateStorageUsageRequest
-	(*StaticTenantServiceCalibrateStorageUsageResponse)(nil),  // 13: base.static.v1.StaticTenantServiceCalibrateStorageUsageResponse
-	(*StaticTenantServiceImportFromURLRequest)(nil),           // 14: base.static.v1.StaticTenantServiceImportFromURLRequest
-	(*StaticTenantServiceImportFromURLResponse)(nil),          // 15: base.static.v1.StaticTenantServiceImportFromURLResponse
-	(*StaticTenantServiceCancelUploadTaskRequest)(nil),        // 16: base.static.v1.StaticTenantServiceCancelUploadTaskRequest
-	(*StaticTenantServiceCancelUploadTaskResponse)(nil),       // 17: base.static.v1.StaticTenantServiceCancelUploadTaskResponse
-	nil,                           // 18: base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.UrlsEntry
-	nil,                           // 19: base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.ErrorsEntry
-	(*timestamppb.Timestamp)(nil), // 20: google.protobuf.Timestamp
-	(*StorageUsageItem)(nil),      // 21: base.static.v1.StorageUsageItem
-	(*StorageQuotaRuleItem)(nil),  // 22: base.static.v1.StorageQuotaRuleItem
+	(*StaticPlatformServiceListUploadTaskSummariesRequest)(nil),  // 0: base.static.v1.StaticPlatformServiceListUploadTaskSummariesRequest
+	(*StaticPlatformServiceListUploadTaskSummariesResponse)(nil), // 1: base.static.v1.StaticPlatformServiceListUploadTaskSummariesResponse
+	(*StaticTenantServiceGetPublicFileAccessRequest)(nil),        // 2: base.static.v1.StaticTenantServiceGetPublicFileAccessRequest
+	(*StaticTenantServiceGetPublicFileAccessResponse)(nil),       // 3: base.static.v1.StaticTenantServiceGetPublicFileAccessResponse
+	(*StaticTenantServiceIssueMaterialUploadRequest)(nil),        // 4: base.static.v1.StaticTenantServiceIssueMaterialUploadRequest
+	(*StaticTenantServiceIssueMaterialUploadResponse)(nil),       // 5: base.static.v1.StaticTenantServiceIssueMaterialUploadResponse
+	(*StaticTenantServiceGetTenantStorageUsageRequest)(nil),      // 6: base.static.v1.StaticTenantServiceGetTenantStorageUsageRequest
+	(*StaticTenantServiceGetTenantStorageUsageResponse)(nil),     // 7: base.static.v1.StaticTenantServiceGetTenantStorageUsageResponse
+	(*StaticTenantServiceListStorageQuotaRulesRequest)(nil),      // 8: base.static.v1.StaticTenantServiceListStorageQuotaRulesRequest
+	(*StaticTenantServiceListStorageQuotaRulesResponse)(nil),     // 9: base.static.v1.StaticTenantServiceListStorageQuotaRulesResponse
+	(*StaticTenantServiceSaveStorageQuotaRuleRequest)(nil),       // 10: base.static.v1.StaticTenantServiceSaveStorageQuotaRuleRequest
+	(*StaticTenantServiceSaveStorageQuotaRuleResponse)(nil),      // 11: base.static.v1.StaticTenantServiceSaveStorageQuotaRuleResponse
+	(*StaticTenantServiceDeleteStorageQuotaRuleRequest)(nil),     // 12: base.static.v1.StaticTenantServiceDeleteStorageQuotaRuleRequest
+	(*StaticTenantServiceDeleteStorageQuotaRuleResponse)(nil),    // 13: base.static.v1.StaticTenantServiceDeleteStorageQuotaRuleResponse
+	(*StaticTenantServiceCalibrateStorageUsageRequest)(nil),      // 14: base.static.v1.StaticTenantServiceCalibrateStorageUsageRequest
+	(*StaticTenantServiceCalibrateStorageUsageResponse)(nil),     // 15: base.static.v1.StaticTenantServiceCalibrateStorageUsageResponse
+	(*StaticTenantServiceImportFromURLRequest)(nil),              // 16: base.static.v1.StaticTenantServiceImportFromURLRequest
+	(*StaticTenantServiceImportFromURLResponse)(nil),             // 17: base.static.v1.StaticTenantServiceImportFromURLResponse
+	(*StaticTenantServiceCancelUploadTaskRequest)(nil),           // 18: base.static.v1.StaticTenantServiceCancelUploadTaskRequest
+	(*StaticTenantServiceCancelUploadTaskResponse)(nil),          // 19: base.static.v1.StaticTenantServiceCancelUploadTaskResponse
+	nil,                           // 20: base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.UrlsEntry
+	nil,                           // 21: base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.ErrorsEntry
+	(*UploadTaskSummary)(nil),     // 22: base.static.v1.UploadTaskSummary
+	(*timestamppb.Timestamp)(nil), // 23: google.protobuf.Timestamp
+	(*StorageUsageItem)(nil),      // 24: base.static.v1.StorageUsageItem
+	(*StorageQuotaRuleItem)(nil),  // 25: base.static.v1.StorageQuotaRuleItem
 }
 var file_base_static_v1_message_command_auto_proto_depIdxs = []int32{
-	18, // 0: base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.urls:type_name -> base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.UrlsEntry
-	19, // 1: base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.errors:type_name -> base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.ErrorsEntry
-	20, // 2: base.static.v1.StaticTenantServiceGetTenantStorageUsageResponse.last_checked_at:type_name -> google.protobuf.Timestamp
-	20, // 3: base.static.v1.StaticTenantServiceGetTenantStorageUsageResponse.last_forced_at:type_name -> google.protobuf.Timestamp
-	21, // 4: base.static.v1.StaticTenantServiceGetTenantStorageUsageResponse.items:type_name -> base.static.v1.StorageUsageItem
-	22, // 5: base.static.v1.StaticTenantServiceGetTenantStorageUsageResponse.rules:type_name -> base.static.v1.StorageQuotaRuleItem
-	22, // 6: base.static.v1.StaticTenantServiceListStorageQuotaRulesResponse.items:type_name -> base.static.v1.StorageQuotaRuleItem
-	20, // 7: base.static.v1.StaticTenantServiceImportFromURLResponse.completed_time:type_name -> google.protobuf.Timestamp
-	20, // 8: base.static.v1.StaticTenantServiceImportFromURLResponse.create_time:type_name -> google.protobuf.Timestamp
-	20, // 9: base.static.v1.StaticTenantServiceImportFromURLResponse.update_time:type_name -> google.protobuf.Timestamp
-	10, // [10:10] is the sub-list for method output_type
-	10, // [10:10] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	22, // 0: base.static.v1.StaticPlatformServiceListUploadTaskSummariesResponse.data:type_name -> base.static.v1.UploadTaskSummary
+	20, // 1: base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.urls:type_name -> base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.UrlsEntry
+	21, // 2: base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.errors:type_name -> base.static.v1.StaticTenantServiceGetPublicFileAccessResponse.ErrorsEntry
+	23, // 3: base.static.v1.StaticTenantServiceGetTenantStorageUsageResponse.last_checked_at:type_name -> google.protobuf.Timestamp
+	23, // 4: base.static.v1.StaticTenantServiceGetTenantStorageUsageResponse.last_forced_at:type_name -> google.protobuf.Timestamp
+	24, // 5: base.static.v1.StaticTenantServiceGetTenantStorageUsageResponse.items:type_name -> base.static.v1.StorageUsageItem
+	25, // 6: base.static.v1.StaticTenantServiceGetTenantStorageUsageResponse.rules:type_name -> base.static.v1.StorageQuotaRuleItem
+	25, // 7: base.static.v1.StaticTenantServiceListStorageQuotaRulesResponse.items:type_name -> base.static.v1.StorageQuotaRuleItem
+	23, // 8: base.static.v1.StaticTenantServiceImportFromURLResponse.completed_time:type_name -> google.protobuf.Timestamp
+	23, // 9: base.static.v1.StaticTenantServiceImportFromURLResponse.create_time:type_name -> google.protobuf.Timestamp
+	23, // 10: base.static.v1.StaticTenantServiceImportFromURLResponse.update_time:type_name -> google.protobuf.Timestamp
+	11, // [11:11] is the sub-list for method output_type
+	11, // [11:11] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_base_static_v1_message_command_auto_proto_init() }
@@ -1512,17 +1687,19 @@ func file_base_static_v1_message_command_auto_proto_init() {
 	if File_base_static_v1_message_command_auto_proto != nil {
 		return
 	}
+	file_base_static_v1_message_operations_proto_init()
 	file_base_static_v1_message_quota_proto_init()
 	file_base_static_v1_message_command_auto_proto_msgTypes[0].OneofWrappers = []any{}
-	file_base_static_v1_message_command_auto_proto_msgTypes[8].OneofWrappers = []any{}
-	file_base_static_v1_message_command_auto_proto_msgTypes[15].OneofWrappers = []any{}
+	file_base_static_v1_message_command_auto_proto_msgTypes[2].OneofWrappers = []any{}
+	file_base_static_v1_message_command_auto_proto_msgTypes[10].OneofWrappers = []any{}
+	file_base_static_v1_message_command_auto_proto_msgTypes[17].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_static_v1_message_command_auto_proto_rawDesc), len(file_base_static_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   20,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

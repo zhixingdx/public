@@ -8,6 +8,90 @@ import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/analysis/v1;analysisv1";
+message AnalysisPlatformServiceListJobSummariesRequest {
+  string tenant_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  optional string id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  optional string status = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 31
+  }];
+  optional string retry_of_job_id = 4 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  optional string retry_request_id = 5 [(buf.validate.field).string.uuid = true];
+  optional int32 page = 6 [(buf.validate.field).int32.gte = 1];
+  optional int32 page_size = 7 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100
+  }];
+}
+message AnalysisPlatformServiceListJobSummariesResponse {
+  repeated JobSummary data = 1;
+  int64 count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+  int32 total_pages = 5;
+}
+message AnalysisPlatformServiceCancelJobBySummaryRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string tenant_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+message AnalysisPlatformServiceCancelJobBySummaryResponse {
+  string id = 1;
+  string tenant_id = 2;
+  string pipeline_code = 3;
+  string status = 4;
+  string stage = 5;
+  int32 progress = 6;
+  int32 attempt = 7;
+  string retry_of_job_id = 8;
+  string error_code = 9;
+  bool cancel_requested = 10;
+  bool model_task = 11;
+  google.protobuf.Timestamp started_at = 12;
+  google.protobuf.Timestamp finished_at = 13;
+  google.protobuf.Timestamp update_time = 14;
+}
+message AnalysisPlatformServiceRetryJobBySummaryRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string tenant_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string request_id = 3 [(buf.validate.field).string.uuid = true];
+}
+message AnalysisPlatformServiceRetryJobBySummaryResponse {
+  string id = 1;
+  string tenant_id = 2;
+  string pipeline_code = 3;
+  string status = 4;
+  string stage = 5;
+  int32 progress = 6;
+  int32 attempt = 7;
+  string retry_of_job_id = 8;
+  string error_code = 9;
+  bool cancel_requested = 10;
+  bool model_task = 11;
+  google.protobuf.Timestamp started_at = 12;
+  google.protobuf.Timestamp finished_at = 13;
+  google.protobuf.Timestamp update_time = 14;
+}
 message AnalysisPlatformServiceSubmitJobRequest {
   string caller_service = 1 [
     (buf.validate.field).required = true,

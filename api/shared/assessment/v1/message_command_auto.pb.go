@@ -3875,6 +3875,7 @@ type AssessmentTenantServiceSaveAssignmentResponse struct {
 	PendingId         string                 `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
 	AiSuspended       bool                   `protobuf:"varint,10,opt,name=ai_suspended,json=aiSuspended,proto3" json:"ai_suspended,omitempty"`
 	GradingPlanDigest string                 `protobuf:"bytes,11,opt,name=grading_plan_digest,json=gradingPlanDigest,proto3" json:"grading_plan_digest,omitempty"`
+	CurrentRevisionId string                 `protobuf:"bytes,12,opt,name=current_revision_id,json=currentRevisionId,proto3" json:"current_revision_id,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -3982,6 +3983,13 @@ func (x *AssessmentTenantServiceSaveAssignmentResponse) GetAiSuspended() bool {
 func (x *AssessmentTenantServiceSaveAssignmentResponse) GetGradingPlanDigest() string {
 	if x != nil {
 		return x.GradingPlanDigest
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSaveAssignmentResponse) GetCurrentRevisionId() string {
+	if x != nil {
+		return x.CurrentRevisionId
 	}
 	return ""
 }
@@ -4179,6 +4187,7 @@ type AssessmentTenantServiceGetManagedAssignmentResponse struct {
 	PendingId         string                 `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
 	AiSuspended       bool                   `protobuf:"varint,10,opt,name=ai_suspended,json=aiSuspended,proto3" json:"ai_suspended,omitempty"`
 	GradingPlanDigest string                 `protobuf:"bytes,11,opt,name=grading_plan_digest,json=gradingPlanDigest,proto3" json:"grading_plan_digest,omitempty"`
+	CurrentRevisionId string                 `protobuf:"bytes,12,opt,name=current_revision_id,json=currentRevisionId,proto3" json:"current_revision_id,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -4286,6 +4295,13 @@ func (x *AssessmentTenantServiceGetManagedAssignmentResponse) GetAiSuspended() b
 func (x *AssessmentTenantServiceGetManagedAssignmentResponse) GetGradingPlanDigest() string {
 	if x != nil {
 		return x.GradingPlanDigest
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceGetManagedAssignmentResponse) GetCurrentRevisionId() string {
+	if x != nil {
+		return x.CurrentRevisionId
 	}
 	return ""
 }
@@ -4819,6 +4835,7 @@ type AssessmentTenantServiceChangeAssignmentResponse struct {
 	PendingId         string                 `protobuf:"bytes,9,opt,name=pending_id,json=pendingId,proto3" json:"pending_id,omitempty"`
 	AiSuspended       bool                   `protobuf:"varint,10,opt,name=ai_suspended,json=aiSuspended,proto3" json:"ai_suspended,omitempty"`
 	GradingPlanDigest string                 `protobuf:"bytes,11,opt,name=grading_plan_digest,json=gradingPlanDigest,proto3" json:"grading_plan_digest,omitempty"`
+	CurrentRevisionId string                 `protobuf:"bytes,12,opt,name=current_revision_id,json=currentRevisionId,proto3" json:"current_revision_id,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -4926,6 +4943,13 @@ func (x *AssessmentTenantServiceChangeAssignmentResponse) GetAiSuspended() bool 
 func (x *AssessmentTenantServiceChangeAssignmentResponse) GetGradingPlanDigest() string {
 	if x != nil {
 		return x.GradingPlanDigest
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceChangeAssignmentResponse) GetCurrentRevisionId() string {
+	if x != nil {
+		return x.CurrentRevisionId
 	}
 	return ""
 }
@@ -5356,7 +5380,7 @@ func (x *AssessmentTenantServiceListParticipantsResponse) GetCount() int64 {
 
 type AssessmentTenantServiceGetParticipantSubmissionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	SubmissionId  string                 `protobuf:"bytes,1,opt,name=submission_id,json=submissionId,proto3" json:"submission_id,omitempty"`
+	AttemptId     string                 `protobuf:"bytes,3,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
 	ReasonCode    string                 `protobuf:"bytes,2,opt,name=reason_code,json=reasonCode,proto3" json:"reason_code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5392,9 +5416,9 @@ func (*AssessmentTenantServiceGetParticipantSubmissionRequest) Descriptor() ([]b
 	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{76}
 }
 
-func (x *AssessmentTenantServiceGetParticipantSubmissionRequest) GetSubmissionId() string {
+func (x *AssessmentTenantServiceGetParticipantSubmissionRequest) GetAttemptId() string {
 	if x != nil {
-		return x.SubmissionId
+		return x.AttemptId
 	}
 	return ""
 }
@@ -5408,7 +5432,7 @@ func (x *AssessmentTenantServiceGetParticipantSubmissionRequest) GetReasonCode()
 
 type AssessmentTenantServiceGetParticipantSubmissionResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	SubmissionId  string                 `protobuf:"bytes,1,opt,name=submission_id,json=submissionId,proto3" json:"submission_id,omitempty"`
+	AttemptId     string                 `protobuf:"bytes,5,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
 	Candidate     *CandidateRef          `protobuf:"bytes,2,opt,name=candidate,proto3" json:"candidate,omitempty"`
 	SubmittedAt   *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
 	Items         []*PresentedItem       `protobuf:"bytes,4,rep,name=items,proto3" json:"items,omitempty"`
@@ -5446,9 +5470,9 @@ func (*AssessmentTenantServiceGetParticipantSubmissionResponse) Descriptor() ([]
 	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{77}
 }
 
-func (x *AssessmentTenantServiceGetParticipantSubmissionResponse) GetSubmissionId() string {
+func (x *AssessmentTenantServiceGetParticipantSubmissionResponse) GetAttemptId() string {
 	if x != nil {
-		return x.SubmissionId
+		return x.AttemptId
 	}
 	return ""
 }
@@ -6343,8 +6367,8 @@ func (x *AssessmentTenantServiceSubmitMyAttemptRequest) GetLastChanges() []*Answ
 }
 
 type AssessmentTenantServiceSubmitMyAttemptResponse struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	ReceiptId      string                 `protobuf:"bytes,1,opt,name=receipt_id,json=receiptId,proto3" json:"receipt_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 每次作答只能签收一次，签收编号即作答编号。
 	AttemptId      string                 `protobuf:"bytes,2,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
 	SubmittedAt    *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
 	SubmittedBy    string                 `protobuf:"bytes,4,opt,name=submitted_by,json=submittedBy,proto3" json:"submitted_by,omitempty"`
@@ -6383,13 +6407,6 @@ func (x *AssessmentTenantServiceSubmitMyAttemptResponse) ProtoReflect() protoref
 // Deprecated: Use AssessmentTenantServiceSubmitMyAttemptResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentTenantServiceSubmitMyAttemptResponse) Descriptor() ([]byte, []int) {
 	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{91}
-}
-
-func (x *AssessmentTenantServiceSubmitMyAttemptResponse) GetReceiptId() string {
-	if x != nil {
-		return x.ReceiptId
-	}
-	return ""
 }
 
 func (x *AssessmentTenantServiceSubmitMyAttemptResponse) GetAttemptId() string {
@@ -6615,8 +6632,8 @@ func (x *AssessmentTenantServiceGetMyReceiptRequest) GetAttemptId() string {
 }
 
 type AssessmentTenantServiceGetMyReceiptResponse struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	ReceiptId      string                 `protobuf:"bytes,1,opt,name=receipt_id,json=receiptId,proto3" json:"receipt_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 每次作答只能签收一次，签收编号即作答编号。
 	AttemptId      string                 `protobuf:"bytes,2,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
 	SubmittedAt    *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
 	SubmittedBy    string                 `protobuf:"bytes,4,opt,name=submitted_by,json=submittedBy,proto3" json:"submitted_by,omitempty"`
@@ -6655,13 +6672,6 @@ func (x *AssessmentTenantServiceGetMyReceiptResponse) ProtoReflect() protoreflec
 // Deprecated: Use AssessmentTenantServiceGetMyReceiptResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentTenantServiceGetMyReceiptResponse) Descriptor() ([]byte, []int) {
 	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{95}
-}
-
-func (x *AssessmentTenantServiceGetMyReceiptResponse) GetReceiptId() string {
-	if x != nil {
-		return x.ReceiptId
-	}
-	return ""
 }
 
 func (x *AssessmentTenantServiceGetMyReceiptResponse) GetAttemptId() string {
@@ -6763,6 +6773,9 @@ type AssessmentTenantServiceGetMyResultResponse struct {
 	Passed        *bool                  `protobuf:"varint,9,opt,name=passed,proto3,oneof" json:"passed,omitempty"`
 	Items         []*FeedbackItem        `protobuf:"bytes,10,rep,name=items,proto3" json:"items,omitempty"`
 	AppealUntil   *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=appeal_until,json=appealUntil,proto3" json:"appeal_until,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,12,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	ReleaseId     string                 `protobuf:"bytes,13,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	Values        []*ScoreValue          `protobuf:"bytes,14,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -6874,10 +6887,31 @@ func (x *AssessmentTenantServiceGetMyResultResponse) GetAppealUntil() *timestamp
 	return nil
 }
 
+func (x *AssessmentTenantServiceGetMyResultResponse) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceGetMyResultResponse) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceGetMyResultResponse) GetValues() []*ScoreValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
 type AssessmentTenantServiceRequestMyReviewRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
-	ResultId      string                 `protobuf:"bytes,2,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,4,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
 	Reason        string                 `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -6920,9 +6954,9 @@ func (x *AssessmentTenantServiceRequestMyReviewRequest) GetCommandId() string {
 	return ""
 }
 
-func (x *AssessmentTenantServiceRequestMyReviewRequest) GetResultId() string {
+func (x *AssessmentTenantServiceRequestMyReviewRequest) GetRevisionId() string {
 	if x != nil {
-		return x.ResultId
+		return x.RevisionId
 	}
 	return ""
 }
@@ -6937,7 +6971,7 @@ func (x *AssessmentTenantServiceRequestMyReviewRequest) GetReason() string {
 type AssessmentTenantServiceRequestMyReviewResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AppealId      string                 `protobuf:"bytes,1,opt,name=appeal_id,json=appealId,proto3" json:"appeal_id,omitempty"`
-	ResultId      string                 `protobuf:"bytes,2,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,6,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
 	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
 	Resolution    *string                `protobuf:"bytes,4,opt,name=resolution,proto3,oneof" json:"resolution,omitempty"`
 	SubmittedAt   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
@@ -6982,9 +7016,9 @@ func (x *AssessmentTenantServiceRequestMyReviewResponse) GetAppealId() string {
 	return ""
 }
 
-func (x *AssessmentTenantServiceRequestMyReviewResponse) GetResultId() string {
+func (x *AssessmentTenantServiceRequestMyReviewResponse) GetRevisionId() string {
 	if x != nil {
-		return x.ResultId
+		return x.RevisionId
 	}
 	return ""
 }
@@ -7057,7 +7091,7 @@ func (x *AssessmentTenantServiceGetMyAppealRequest) GetAppealId() string {
 type AssessmentTenantServiceGetMyAppealResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AppealId      string                 `protobuf:"bytes,1,opt,name=appeal_id,json=appealId,proto3" json:"appeal_id,omitempty"`
-	ResultId      string                 `protobuf:"bytes,2,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,6,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
 	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
 	Resolution    *string                `protobuf:"bytes,4,opt,name=resolution,proto3,oneof" json:"resolution,omitempty"`
 	SubmittedAt   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
@@ -7102,9 +7136,9 @@ func (x *AssessmentTenantServiceGetMyAppealResponse) GetAppealId() string {
 	return ""
 }
 
-func (x *AssessmentTenantServiceGetMyAppealResponse) GetResultId() string {
+func (x *AssessmentTenantServiceGetMyAppealResponse) GetRevisionId() string {
 	if x != nil {
-		return x.ResultId
+		return x.RevisionId
 	}
 	return ""
 }
@@ -8343,11 +8377,12 @@ func (x *AssessmentTenantServiceRecordDecisionRequest) GetChangeReason() string 
 }
 
 type AssessmentTenantServiceRecordDecisionResponse struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	DecisionId     string                 `protobuf:"bytes,1,opt,name=decision_id,json=decisionId,proto3" json:"decision_id,omitempty"`
-	Revision       int64                  `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
-	ScoreUnits     int64                  `protobuf:"varint,3,opt,name=score_units,json=scoreUnits,proto3" json:"score_units,omitempty"`
-	GradingRoundId string                 `protobuf:"bytes,4,opt,name=grading_round_id,json=gradingRoundId,proto3" json:"grading_round_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 已封存的任务就是本分工的唯一裁决。
+	TaskId         string `protobuf:"bytes,5,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	Revision       int64  `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	ScoreUnits     int64  `protobuf:"varint,3,opt,name=score_units,json=scoreUnits,proto3" json:"score_units,omitempty"`
+	GradingRoundId string `protobuf:"bytes,4,opt,name=grading_round_id,json=gradingRoundId,proto3" json:"grading_round_id,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -8382,9 +8417,9 @@ func (*AssessmentTenantServiceRecordDecisionResponse) Descriptor() ([]byte, []in
 	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{119}
 }
 
-func (x *AssessmentTenantServiceRecordDecisionResponse) GetDecisionId() string {
+func (x *AssessmentTenantServiceRecordDecisionResponse) GetTaskId() string {
 	if x != nil {
-		return x.DecisionId
+		return x.TaskId
 	}
 	return ""
 }
@@ -8415,7 +8450,7 @@ type AssessmentTenantServiceFinalizeGradeRequest struct {
 	CommandId              string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
 	GradingRoundId         string                 `protobuf:"bytes,2,opt,name=grading_round_id,json=gradingRoundId,proto3" json:"grading_round_id,omitempty"`
 	ExpectedResultRevision int64                  `protobuf:"varint,3,opt,name=expected_result_revision,json=expectedResultRevision,proto3" json:"expected_result_revision,omitempty"`
-	DecisionIds            []string               `protobuf:"bytes,4,rep,name=decision_ids,json=decisionIds,proto3" json:"decision_ids,omitempty"`
+	TaskIds                []string               `protobuf:"bytes,5,rep,name=task_ids,json=taskIds,proto3" json:"task_ids,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -8471,9 +8506,9 @@ func (x *AssessmentTenantServiceFinalizeGradeRequest) GetExpectedResultRevision(
 	return 0
 }
 
-func (x *AssessmentTenantServiceFinalizeGradeRequest) GetDecisionIds() []string {
+func (x *AssessmentTenantServiceFinalizeGradeRequest) GetTaskIds() []string {
 	if x != nil {
-		return x.DecisionIds
+		return x.TaskIds
 	}
 	return nil
 }
@@ -8491,10 +8526,19 @@ type AssessmentTenantServiceFinalizeGradeResponse struct {
 	Released         bool                   `protobuf:"varint,9,opt,name=released,proto3" json:"released,omitempty"`
 	Candidate        *CandidateRef          `protobuf:"bytes,10,opt,name=candidate,proto3" json:"candidate,omitempty"`
 	ReleasedRevision int64                  `protobuf:"varint,11,opt,name=released_revision,json=releasedRevision,proto3" json:"released_revision,omitempty"`
-	SubmissionId     string                 `protobuf:"bytes,12,opt,name=submission_id,json=submissionId,proto3" json:"submission_id,omitempty"`
 	GradingRoundId   string                 `protobuf:"bytes,13,opt,name=grading_round_id,json=gradingRoundId,proto3" json:"grading_round_id,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	RevisionId       string                 `protobuf:"bytes,14,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	ReleaseId        string                 `protobuf:"bytes,15,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	Values           []*ScoreValue          `protobuf:"bytes,16,rep,name=values,proto3" json:"values,omitempty"`
+	Origin           string                 `protobuf:"bytes,17,opt,name=origin,proto3" json:"origin,omitempty"`
+	TargetKey        string                 `protobuf:"bytes,18,opt,name=target_key,json=targetKey,proto3" json:"target_key,omitempty"`
+	// 当前公布修订可能与待公布终评不同。仅此字段可用于跨环节合成。
+	ReleasedRevisionId string `protobuf:"bytes,19,opt,name=released_revision_id,json=releasedRevisionId,proto3" json:"released_revision_id,omitempty"`
+	ReleasedEventId    string `protobuf:"bytes,20,opt,name=released_event_id,json=releasedEventId,proto3" json:"released_event_id,omitempty"`
+	Effective          bool   `protobuf:"varint,21,opt,name=effective,proto3" json:"effective,omitempty"`
+	SelectionRevision  int64  `protobuf:"varint,22,opt,name=selection_revision,json=selectionRevision,proto3" json:"selection_revision,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *AssessmentTenantServiceFinalizeGradeResponse) Reset() {
@@ -8604,18 +8648,74 @@ func (x *AssessmentTenantServiceFinalizeGradeResponse) GetReleasedRevision() int
 	return 0
 }
 
-func (x *AssessmentTenantServiceFinalizeGradeResponse) GetSubmissionId() string {
-	if x != nil {
-		return x.SubmissionId
-	}
-	return ""
-}
-
 func (x *AssessmentTenantServiceFinalizeGradeResponse) GetGradingRoundId() string {
 	if x != nil {
 		return x.GradingRoundId
 	}
 	return ""
+}
+
+func (x *AssessmentTenantServiceFinalizeGradeResponse) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceFinalizeGradeResponse) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceFinalizeGradeResponse) GetValues() []*ScoreValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceFinalizeGradeResponse) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceFinalizeGradeResponse) GetTargetKey() string {
+	if x != nil {
+		return x.TargetKey
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceFinalizeGradeResponse) GetReleasedRevisionId() string {
+	if x != nil {
+		return x.ReleasedRevisionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceFinalizeGradeResponse) GetReleasedEventId() string {
+	if x != nil {
+		return x.ReleasedEventId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceFinalizeGradeResponse) GetEffective() bool {
+	if x != nil {
+		return x.Effective
+	}
+	return false
+}
+
+func (x *AssessmentTenantServiceFinalizeGradeResponse) GetSelectionRevision() int64 {
+	if x != nil {
+		return x.SelectionRevision
+	}
+	return 0
 }
 
 type AssessmentTenantServiceReleaseResultsRequest struct {
@@ -9583,6 +9683,7 @@ type AssessmentTenantServicePreviewGradingPlanRequest struct {
 	AssignmentId           string                 `protobuf:"bytes,1,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
 	ExpectedConfigRevision int64                  `protobuf:"varint,2,opt,name=expected_config_revision,json=expectedConfigRevision,proto3" json:"expected_config_revision,omitempty"`
 	RegradeTarget          *RegradeSelection      `protobuf:"bytes,3,opt,name=regrade_target,json=regradeTarget,proto3" json:"regrade_target,omitempty"`
+	DesiredScoreSpec       *ScoreSpec             `protobuf:"bytes,4,opt,name=desired_score_spec,json=desiredScoreSpec,proto3" json:"desired_score_spec,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -9634,6 +9735,13 @@ func (x *AssessmentTenantServicePreviewGradingPlanRequest) GetExpectedConfigRevi
 func (x *AssessmentTenantServicePreviewGradingPlanRequest) GetRegradeTarget() *RegradeSelection {
 	if x != nil {
 		return x.RegradeTarget
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServicePreviewGradingPlanRequest) GetDesiredScoreSpec() *ScoreSpec {
+	if x != nil {
+		return x.DesiredScoreSpec
 	}
 	return nil
 }
@@ -10146,6 +10254,3358 @@ func (x *AssessmentTenantServiceGetGradingEffectsResponse) GetSameTotalChanged()
 	return 0
 }
 
+type AssessmentTenantServiceSaveReportTemplateDraftRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	Base          *DraftBase             `protobuf:"bytes,2,opt,name=base,proto3" json:"base,omitempty"`
+	Body          *ReportTemplateBody    `protobuf:"bytes,3,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceSaveReportTemplateDraftRequest) Reset() {
+	*x = AssessmentTenantServiceSaveReportTemplateDraftRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[144]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceSaveReportTemplateDraftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceSaveReportTemplateDraftRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceSaveReportTemplateDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[144]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceSaveReportTemplateDraftRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceSaveReportTemplateDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{144}
+}
+
+func (x *AssessmentTenantServiceSaveReportTemplateDraftRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSaveReportTemplateDraftRequest) GetBase() *DraftBase {
+	if x != nil {
+		return x.Base
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceSaveReportTemplateDraftRequest) GetBody() *ReportTemplateBody {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+type AssessmentTenantServiceSaveReportTemplateDraftResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Info          *DraftInfo             `protobuf:"bytes,1,opt,name=info,proto3" json:"info,omitempty"`
+	Body          *ReportTemplateBody    `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceSaveReportTemplateDraftResponse) Reset() {
+	*x = AssessmentTenantServiceSaveReportTemplateDraftResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[145]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceSaveReportTemplateDraftResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceSaveReportTemplateDraftResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceSaveReportTemplateDraftResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[145]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceSaveReportTemplateDraftResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceSaveReportTemplateDraftResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{145}
+}
+
+func (x *AssessmentTenantServiceSaveReportTemplateDraftResponse) GetInfo() *DraftInfo {
+	if x != nil {
+		return x.Info
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceSaveReportTemplateDraftResponse) GetBody() *ReportTemplateBody {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+type AssessmentTenantServiceDiscardReportTemplateDraftRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	Base          *DraftBase             `protobuf:"bytes,2,opt,name=base,proto3" json:"base,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceDiscardReportTemplateDraftRequest) Reset() {
+	*x = AssessmentTenantServiceDiscardReportTemplateDraftRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[146]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceDiscardReportTemplateDraftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceDiscardReportTemplateDraftRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceDiscardReportTemplateDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[146]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceDiscardReportTemplateDraftRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceDiscardReportTemplateDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{146}
+}
+
+func (x *AssessmentTenantServiceDiscardReportTemplateDraftRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceDiscardReportTemplateDraftRequest) GetBase() *DraftBase {
+	if x != nil {
+		return x.Base
+	}
+	return nil
+}
+
+type AssessmentTenantServiceDiscardReportTemplateDraftResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Revision      int64                  `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceDiscardReportTemplateDraftResponse) Reset() {
+	*x = AssessmentTenantServiceDiscardReportTemplateDraftResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[147]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceDiscardReportTemplateDraftResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceDiscardReportTemplateDraftResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceDiscardReportTemplateDraftResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[147]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceDiscardReportTemplateDraftResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceDiscardReportTemplateDraftResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{147}
+}
+
+func (x *AssessmentTenantServiceDiscardReportTemplateDraftResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceDiscardReportTemplateDraftResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+type AssessmentTenantServiceListReportTemplateVersionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResourceId    string                 `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsRequest) Reset() {
+	*x = AssessmentTenantServiceListReportTemplateVersionsRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[148]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceListReportTemplateVersionsRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[148]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceListReportTemplateVersionsRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceListReportTemplateVersionsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{148}
+}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsRequest) GetResourceId() string {
+	if x != nil {
+		return x.ResourceId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type AssessmentTenantServiceListReportTemplateVersionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*VersionSummary      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsResponse) Reset() {
+	*x = AssessmentTenantServiceListReportTemplateVersionsResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[149]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceListReportTemplateVersionsResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[149]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceListReportTemplateVersionsResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceListReportTemplateVersionsResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{149}
+}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsResponse) GetData() []*VersionSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListReportTemplateVersionsResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+type AssessmentTenantServiceGetReportTemplateVersionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResourceId    string                 `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	VersionId     string                 `protobuf:"bytes,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceGetReportTemplateVersionRequest) Reset() {
+	*x = AssessmentTenantServiceGetReportTemplateVersionRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[150]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceGetReportTemplateVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceGetReportTemplateVersionRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceGetReportTemplateVersionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[150]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceGetReportTemplateVersionRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceGetReportTemplateVersionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{150}
+}
+
+func (x *AssessmentTenantServiceGetReportTemplateVersionRequest) GetResourceId() string {
+	if x != nil {
+		return x.ResourceId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceGetReportTemplateVersionRequest) GetVersionId() string {
+	if x != nil {
+		return x.VersionId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceGetReportTemplateVersionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Info          *VersionSummary        `protobuf:"bytes,1,opt,name=info,proto3" json:"info,omitempty"`
+	Body          *ReportTemplateBody    `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceGetReportTemplateVersionResponse) Reset() {
+	*x = AssessmentTenantServiceGetReportTemplateVersionResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[151]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceGetReportTemplateVersionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceGetReportTemplateVersionResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceGetReportTemplateVersionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[151]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceGetReportTemplateVersionResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceGetReportTemplateVersionResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{151}
+}
+
+func (x *AssessmentTenantServiceGetReportTemplateVersionResponse) GetInfo() *VersionSummary {
+	if x != nil {
+		return x.Info
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceGetReportTemplateVersionResponse) GetBody() *ReportTemplateBody {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+type AssessmentTenantServiceRestrictReportTemplateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	Guard         *ResourceGuard         `protobuf:"bytes,2,opt,name=guard,proto3" json:"guard,omitempty"`
+	Restriction   string                 `protobuf:"bytes,3,opt,name=restriction,proto3" json:"restriction,omitempty"`
+	ReasonCode    string                 `protobuf:"bytes,4,opt,name=reason_code,json=reasonCode,proto3" json:"reason_code,omitempty"`
+	VersionId     string                 `protobuf:"bytes,5,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	Audience      *Audience              `protobuf:"bytes,6,opt,name=audience,proto3" json:"audience,omitempty"`
+	DisclosureCap *int32                 `protobuf:"varint,7,opt,name=disclosure_cap,json=disclosureCap,proto3,oneof" json:"disclosure_cap,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateRequest) Reset() {
+	*x = AssessmentTenantServiceRestrictReportTemplateRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[152]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceRestrictReportTemplateRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[152]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceRestrictReportTemplateRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceRestrictReportTemplateRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{152}
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateRequest) GetGuard() *ResourceGuard {
+	if x != nil {
+		return x.Guard
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateRequest) GetRestriction() string {
+	if x != nil {
+		return x.Restriction
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateRequest) GetReasonCode() string {
+	if x != nil {
+		return x.ReasonCode
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateRequest) GetVersionId() string {
+	if x != nil {
+		return x.VersionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateRequest) GetAudience() *Audience {
+	if x != nil {
+		return x.Audience
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateRequest) GetDisclosureCap() int32 {
+	if x != nil && x.DisclosureCap != nil {
+		return *x.DisclosureCap
+	}
+	return 0
+}
+
+type AssessmentTenantServiceRestrictReportTemplateResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	AccessRevision int64                  `protobuf:"varint,2,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateResponse) Reset() {
+	*x = AssessmentTenantServiceRestrictReportTemplateResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[153]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceRestrictReportTemplateResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[153]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceRestrictReportTemplateResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceRestrictReportTemplateResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{153}
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRestrictReportTemplateResponse) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+type AssessmentTenantServiceListManagedReportTemplatesRequest struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	BankId        string                         `protobuf:"bytes,1,opt,name=bank_id,json=bankId,proto3" json:"bank_id,omitempty"`
+	Page          int32                          `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                          `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Status        string                         `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	Metadata      *v1.ResourceMetadataExpression `protobuf:"bytes,5,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	BankIds       []string                       `protobuf:"bytes,6,rep,name=bank_ids,json=bankIds,proto3" json:"bank_ids,omitempty"`
+	Kind          string                         `protobuf:"bytes,7,opt,name=kind,proto3" json:"kind,omitempty"`
+	Difficulty    string                         `protobuf:"bytes,8,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
+	Use           string                         `protobuf:"bytes,9,opt,name=use,proto3" json:"use,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) Reset() {
+	*x = AssessmentTenantServiceListManagedReportTemplatesRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[154]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceListManagedReportTemplatesRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[154]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceListManagedReportTemplatesRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceListManagedReportTemplatesRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{154}
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) GetBankId() string {
+	if x != nil {
+		return x.BankId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) GetMetadata() *v1.ResourceMetadataExpression {
+	if x != nil {
+		return x.Metadata
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) GetBankIds() []string {
+	if x != nil {
+		return x.BankIds
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) GetDifficulty() string {
+	if x != nil {
+		return x.Difficulty
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesRequest) GetUse() string {
+	if x != nil {
+		return x.Use
+	}
+	return ""
+}
+
+type AssessmentTenantServiceListManagedReportTemplatesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*CatalogItem         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesResponse) Reset() {
+	*x = AssessmentTenantServiceListManagedReportTemplatesResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[155]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceListManagedReportTemplatesResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[155]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceListManagedReportTemplatesResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceListManagedReportTemplatesResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{155}
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesResponse) GetData() []*CatalogItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListManagedReportTemplatesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+type AssessmentTenantServiceComposeResultRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	CommandId          string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	AssignmentId       string                 `protobuf:"bytes,2,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
+	TargetKey          string                 `protobuf:"bytes,3,opt,name=target_key,json=targetKey,proto3" json:"target_key,omitempty"`
+	ExpectedPlanDigest string                 `protobuf:"bytes,4,opt,name=expected_plan_digest,json=expectedPlanDigest,proto3" json:"expected_plan_digest,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceComposeResultRequest) Reset() {
+	*x = AssessmentTenantServiceComposeResultRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[156]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceComposeResultRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceComposeResultRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceComposeResultRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[156]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceComposeResultRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceComposeResultRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{156}
+}
+
+func (x *AssessmentTenantServiceComposeResultRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceComposeResultRequest) GetAssignmentId() string {
+	if x != nil {
+		return x.AssignmentId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceComposeResultRequest) GetTargetKey() string {
+	if x != nil {
+		return x.TargetKey
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceComposeResultRequest) GetExpectedPlanDigest() string {
+	if x != nil {
+		return x.ExpectedPlanDigest
+	}
+	return ""
+}
+
+type AssessmentTenantServiceComposeResultResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResultId      string                 `protobuf:"bytes,1,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,2,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	ReleaseId     string                 `protobuf:"bytes,4,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	Values        []*ScoreValue          `protobuf:"bytes,5,rep,name=values,proto3" json:"values,omitempty"`
+	Origin        string                 `protobuf:"bytes,6,opt,name=origin,proto3" json:"origin,omitempty"`
+	State         string                 `protobuf:"bytes,7,opt,name=state,proto3" json:"state,omitempty"`
+	ChangeId      string                 `protobuf:"bytes,8,opt,name=change_id,json=changeId,proto3" json:"change_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceComposeResultResponse) Reset() {
+	*x = AssessmentTenantServiceComposeResultResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[157]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceComposeResultResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceComposeResultResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceComposeResultResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[157]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceComposeResultResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceComposeResultResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{157}
+}
+
+func (x *AssessmentTenantServiceComposeResultResponse) GetResultId() string {
+	if x != nil {
+		return x.ResultId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceComposeResultResponse) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceComposeResultResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceComposeResultResponse) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceComposeResultResponse) GetValues() []*ScoreValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceComposeResultResponse) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceComposeResultResponse) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceComposeResultResponse) GetChangeId() string {
+	if x != nil {
+		return x.ChangeId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceRevokeResultRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	ResultId      string                 `protobuf:"bytes,2,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,3,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	ReasonCode    string                 `protobuf:"bytes,4,opt,name=reason_code,json=reasonCode,proto3" json:"reason_code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceRevokeResultRequest) Reset() {
+	*x = AssessmentTenantServiceRevokeResultRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[158]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceRevokeResultRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceRevokeResultRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceRevokeResultRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[158]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceRevokeResultRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceRevokeResultRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{158}
+}
+
+func (x *AssessmentTenantServiceRevokeResultRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRevokeResultRequest) GetResultId() string {
+	if x != nil {
+		return x.ResultId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRevokeResultRequest) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRevokeResultRequest) GetReasonCode() string {
+	if x != nil {
+		return x.ReasonCode
+	}
+	return ""
+}
+
+type AssessmentTenantServiceRevokeResultResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResultId      string                 `protobuf:"bytes,1,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,2,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	ReleaseId     string                 `protobuf:"bytes,4,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	Values        []*ScoreValue          `protobuf:"bytes,5,rep,name=values,proto3" json:"values,omitempty"`
+	Origin        string                 `protobuf:"bytes,6,opt,name=origin,proto3" json:"origin,omitempty"`
+	State         string                 `protobuf:"bytes,7,opt,name=state,proto3" json:"state,omitempty"`
+	ChangeId      string                 `protobuf:"bytes,8,opt,name=change_id,json=changeId,proto3" json:"change_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceRevokeResultResponse) Reset() {
+	*x = AssessmentTenantServiceRevokeResultResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[159]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceRevokeResultResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceRevokeResultResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceRevokeResultResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[159]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceRevokeResultResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceRevokeResultResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{159}
+}
+
+func (x *AssessmentTenantServiceRevokeResultResponse) GetResultId() string {
+	if x != nil {
+		return x.ResultId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRevokeResultResponse) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRevokeResultResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceRevokeResultResponse) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRevokeResultResponse) GetValues() []*ScoreValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceRevokeResultResponse) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRevokeResultResponse) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceRevokeResultResponse) GetChangeId() string {
+	if x != nil {
+		return x.ChangeId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceGetResultRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResultId      string                 `protobuf:"bytes,1,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceGetResultRequest) Reset() {
+	*x = AssessmentTenantServiceGetResultRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[160]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceGetResultRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceGetResultRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceGetResultRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[160]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceGetResultRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceGetResultRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{160}
+}
+
+func (x *AssessmentTenantServiceGetResultRequest) GetResultId() string {
+	if x != nil {
+		return x.ResultId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceGetResultResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResultId      string                 `protobuf:"bytes,1,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,2,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	ReleaseId     string                 `protobuf:"bytes,4,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	Values        []*ScoreValue          `protobuf:"bytes,5,rep,name=values,proto3" json:"values,omitempty"`
+	Origin        string                 `protobuf:"bytes,6,opt,name=origin,proto3" json:"origin,omitempty"`
+	State         string                 `protobuf:"bytes,7,opt,name=state,proto3" json:"state,omitempty"`
+	ChangeId      string                 `protobuf:"bytes,8,opt,name=change_id,json=changeId,proto3" json:"change_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceGetResultResponse) Reset() {
+	*x = AssessmentTenantServiceGetResultResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[161]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceGetResultResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceGetResultResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceGetResultResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[161]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceGetResultResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceGetResultResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{161}
+}
+
+func (x *AssessmentTenantServiceGetResultResponse) GetResultId() string {
+	if x != nil {
+		return x.ResultId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceGetResultResponse) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceGetResultResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceGetResultResponse) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceGetResultResponse) GetValues() []*ScoreValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceGetResultResponse) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceGetResultResponse) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceGetResultResponse) GetChangeId() string {
+	if x != nil {
+		return x.ChangeId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceListMyEvaluationTasksRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AssignmentId  string                 `protobuf:"bytes,1,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksRequest) Reset() {
+	*x = AssessmentTenantServiceListMyEvaluationTasksRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[162]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceListMyEvaluationTasksRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[162]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceListMyEvaluationTasksRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceListMyEvaluationTasksRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{162}
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksRequest) GetAssignmentId() string {
+	if x != nil {
+		return x.AssignmentId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksRequest) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type AssessmentTenantServiceListMyEvaluationTasksResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*EvaluationSummary   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksResponse) Reset() {
+	*x = AssessmentTenantServiceListMyEvaluationTasksResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[163]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceListMyEvaluationTasksResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[163]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceListMyEvaluationTasksResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceListMyEvaluationTasksResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{163}
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksResponse) GetData() []*EvaluationSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListMyEvaluationTasksResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+type AssessmentTenantServiceGetMyEvaluationTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TaskId        string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceGetMyEvaluationTaskRequest) Reset() {
+	*x = AssessmentTenantServiceGetMyEvaluationTaskRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[164]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceGetMyEvaluationTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceGetMyEvaluationTaskRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceGetMyEvaluationTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[164]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceGetMyEvaluationTaskRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceGetMyEvaluationTaskRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{164}
+}
+
+func (x *AssessmentTenantServiceGetMyEvaluationTaskRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceGetMyEvaluationTaskResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Task          *EvaluationSummary     `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
+	Form          *EvaluationForm        `protobuf:"bytes,2,opt,name=form,proto3" json:"form,omitempty"`
+	Rating        *RatingBody            `protobuf:"bytes,3,opt,name=rating,proto3" json:"rating,omitempty"`
+	ReturnReason  string                 `protobuf:"bytes,4,opt,name=return_reason,json=returnReason,proto3" json:"return_reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceGetMyEvaluationTaskResponse) Reset() {
+	*x = AssessmentTenantServiceGetMyEvaluationTaskResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[165]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceGetMyEvaluationTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceGetMyEvaluationTaskResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceGetMyEvaluationTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[165]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceGetMyEvaluationTaskResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceGetMyEvaluationTaskResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{165}
+}
+
+func (x *AssessmentTenantServiceGetMyEvaluationTaskResponse) GetTask() *EvaluationSummary {
+	if x != nil {
+		return x.Task
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceGetMyEvaluationTaskResponse) GetForm() *EvaluationForm {
+	if x != nil {
+		return x.Form
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceGetMyEvaluationTaskResponse) GetRating() *RatingBody {
+	if x != nil {
+		return x.Rating
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceGetMyEvaluationTaskResponse) GetReturnReason() string {
+	if x != nil {
+		return x.ReturnReason
+	}
+	return ""
+}
+
+type AssessmentTenantServiceSaveMyRatingRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandId        string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	TaskId           string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	Rating           *RatingBody            `protobuf:"bytes,4,opt,name=rating,proto3" json:"rating,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingRequest) Reset() {
+	*x = AssessmentTenantServiceSaveMyRatingRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[166]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceSaveMyRatingRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceSaveMyRatingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[166]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceSaveMyRatingRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceSaveMyRatingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{166}
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingRequest) GetRating() *RatingBody {
+	if x != nil {
+		return x.Rating
+	}
+	return nil
+}
+
+type AssessmentTenantServiceSaveMyRatingResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TaskId         string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	AssignmentId   string                 `protobuf:"bytes,2,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
+	Title          string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	TargetKey      string                 `protobuf:"bytes,4,opt,name=target_key,json=targetKey,proto3" json:"target_key,omitempty"`
+	RoleKey        string                 `protobuf:"bytes,5,opt,name=role_key,json=roleKey,proto3" json:"role_key,omitempty"`
+	SlotKey        string                 `protobuf:"bytes,6,opt,name=slot_key,json=slotKey,proto3" json:"slot_key,omitempty"`
+	RoundNo        int32                  `protobuf:"varint,7,opt,name=round_no,json=roundNo,proto3" json:"round_no,omitempty"`
+	State          string                 `protobuf:"bytes,8,opt,name=state,proto3" json:"state,omitempty"`
+	Revision       int64                  `protobuf:"varint,9,opt,name=revision,proto3" json:"revision,omitempty"`
+	DueAt          *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=due_at,json=dueAt,proto3" json:"due_at,omitempty"`
+	SubmittedAt    *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
+	PreviousTaskId string                 `protobuf:"bytes,12,opt,name=previous_task_id,json=previousTaskId,proto3" json:"previous_task_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) Reset() {
+	*x = AssessmentTenantServiceSaveMyRatingResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[167]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceSaveMyRatingResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[167]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceSaveMyRatingResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceSaveMyRatingResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{167}
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetAssignmentId() string {
+	if x != nil {
+		return x.AssignmentId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetTargetKey() string {
+	if x != nil {
+		return x.TargetKey
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetRoleKey() string {
+	if x != nil {
+		return x.RoleKey
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetSlotKey() string {
+	if x != nil {
+		return x.SlotKey
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetRoundNo() int32 {
+	if x != nil {
+		return x.RoundNo
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetDueAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DueAt
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetSubmittedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.SubmittedAt
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceSaveMyRatingResponse) GetPreviousTaskId() string {
+	if x != nil {
+		return x.PreviousTaskId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceSubmitMyRatingRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandId        string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	TaskId           string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	Rating           *RatingBody            `protobuf:"bytes,4,opt,name=rating,proto3" json:"rating,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingRequest) Reset() {
+	*x = AssessmentTenantServiceSubmitMyRatingRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[168]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceSubmitMyRatingRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceSubmitMyRatingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[168]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceSubmitMyRatingRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceSubmitMyRatingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{168}
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingRequest) GetRating() *RatingBody {
+	if x != nil {
+		return x.Rating
+	}
+	return nil
+}
+
+type AssessmentTenantServiceSubmitMyRatingResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TaskId         string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	AssignmentId   string                 `protobuf:"bytes,2,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
+	Title          string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	TargetKey      string                 `protobuf:"bytes,4,opt,name=target_key,json=targetKey,proto3" json:"target_key,omitempty"`
+	RoleKey        string                 `protobuf:"bytes,5,opt,name=role_key,json=roleKey,proto3" json:"role_key,omitempty"`
+	SlotKey        string                 `protobuf:"bytes,6,opt,name=slot_key,json=slotKey,proto3" json:"slot_key,omitempty"`
+	RoundNo        int32                  `protobuf:"varint,7,opt,name=round_no,json=roundNo,proto3" json:"round_no,omitempty"`
+	State          string                 `protobuf:"bytes,8,opt,name=state,proto3" json:"state,omitempty"`
+	Revision       int64                  `protobuf:"varint,9,opt,name=revision,proto3" json:"revision,omitempty"`
+	DueAt          *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=due_at,json=dueAt,proto3" json:"due_at,omitempty"`
+	SubmittedAt    *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
+	PreviousTaskId string                 `protobuf:"bytes,12,opt,name=previous_task_id,json=previousTaskId,proto3" json:"previous_task_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) Reset() {
+	*x = AssessmentTenantServiceSubmitMyRatingResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[169]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceSubmitMyRatingResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[169]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceSubmitMyRatingResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceSubmitMyRatingResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{169}
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetAssignmentId() string {
+	if x != nil {
+		return x.AssignmentId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetTargetKey() string {
+	if x != nil {
+		return x.TargetKey
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetRoleKey() string {
+	if x != nil {
+		return x.RoleKey
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetSlotKey() string {
+	if x != nil {
+		return x.SlotKey
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetRoundNo() int32 {
+	if x != nil {
+		return x.RoundNo
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetDueAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DueAt
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetSubmittedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.SubmittedAt
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceSubmitMyRatingResponse) GetPreviousTaskId() string {
+	if x != nil {
+		return x.PreviousTaskId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceListRatingReviewsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AssignmentId  string                 `protobuf:"bytes,1,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsRequest) Reset() {
+	*x = AssessmentTenantServiceListRatingReviewsRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[170]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceListRatingReviewsRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceListRatingReviewsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[170]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceListRatingReviewsRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceListRatingReviewsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{170}
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsRequest) GetAssignmentId() string {
+	if x != nil {
+		return x.AssignmentId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsRequest) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type AssessmentTenantServiceListRatingReviewsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*EvaluationSummary   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsResponse) Reset() {
+	*x = AssessmentTenantServiceListRatingReviewsResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[171]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceListRatingReviewsResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceListRatingReviewsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[171]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceListRatingReviewsResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceListRatingReviewsResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{171}
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsResponse) GetData() []*EvaluationSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListRatingReviewsResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+type AssessmentTenantServiceGetRatingReviewRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TaskId        string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceGetRatingReviewRequest) Reset() {
+	*x = AssessmentTenantServiceGetRatingReviewRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[172]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceGetRatingReviewRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceGetRatingReviewRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceGetRatingReviewRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[172]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceGetRatingReviewRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceGetRatingReviewRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{172}
+}
+
+func (x *AssessmentTenantServiceGetRatingReviewRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceGetRatingReviewResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Task          *EvaluationSummary     `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
+	Form          *EvaluationForm        `protobuf:"bytes,2,opt,name=form,proto3" json:"form,omitempty"`
+	Rating        *RatingBody            `protobuf:"bytes,3,opt,name=rating,proto3" json:"rating,omitempty"`
+	ReturnReason  string                 `protobuf:"bytes,4,opt,name=return_reason,json=returnReason,proto3" json:"return_reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceGetRatingReviewResponse) Reset() {
+	*x = AssessmentTenantServiceGetRatingReviewResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[173]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceGetRatingReviewResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceGetRatingReviewResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceGetRatingReviewResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[173]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceGetRatingReviewResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceGetRatingReviewResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{173}
+}
+
+func (x *AssessmentTenantServiceGetRatingReviewResponse) GetTask() *EvaluationSummary {
+	if x != nil {
+		return x.Task
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceGetRatingReviewResponse) GetForm() *EvaluationForm {
+	if x != nil {
+		return x.Form
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceGetRatingReviewResponse) GetRating() *RatingBody {
+	if x != nil {
+		return x.Rating
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceGetRatingReviewResponse) GetReturnReason() string {
+	if x != nil {
+		return x.ReturnReason
+	}
+	return ""
+}
+
+type AssessmentTenantServiceReviewRatingRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandId        string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	TaskId           string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	Action           string                 `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
+	ReasonCode       string                 `protobuf:"bytes,5,opt,name=reason_code,json=reasonCode,proto3" json:"reason_code,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceReviewRatingRequest) Reset() {
+	*x = AssessmentTenantServiceReviewRatingRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[174]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceReviewRatingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceReviewRatingRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceReviewRatingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[174]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceReviewRatingRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceReviewRatingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{174}
+}
+
+func (x *AssessmentTenantServiceReviewRatingRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceReviewRatingRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceReviewRatingRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceReviewRatingRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceReviewRatingRequest) GetReasonCode() string {
+	if x != nil {
+		return x.ReasonCode
+	}
+	return ""
+}
+
+type AssessmentTenantServiceReviewRatingResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TaskId         string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	AssignmentId   string                 `protobuf:"bytes,2,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
+	Title          string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	TargetKey      string                 `protobuf:"bytes,4,opt,name=target_key,json=targetKey,proto3" json:"target_key,omitempty"`
+	RoleKey        string                 `protobuf:"bytes,5,opt,name=role_key,json=roleKey,proto3" json:"role_key,omitempty"`
+	SlotKey        string                 `protobuf:"bytes,6,opt,name=slot_key,json=slotKey,proto3" json:"slot_key,omitempty"`
+	RoundNo        int32                  `protobuf:"varint,7,opt,name=round_no,json=roundNo,proto3" json:"round_no,omitempty"`
+	State          string                 `protobuf:"bytes,8,opt,name=state,proto3" json:"state,omitempty"`
+	Revision       int64                  `protobuf:"varint,9,opt,name=revision,proto3" json:"revision,omitempty"`
+	DueAt          *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=due_at,json=dueAt,proto3" json:"due_at,omitempty"`
+	SubmittedAt    *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
+	PreviousTaskId string                 `protobuf:"bytes,12,opt,name=previous_task_id,json=previousTaskId,proto3" json:"previous_task_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) Reset() {
+	*x = AssessmentTenantServiceReviewRatingResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[175]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceReviewRatingResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[175]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceReviewRatingResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceReviewRatingResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{175}
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetAssignmentId() string {
+	if x != nil {
+		return x.AssignmentId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetTargetKey() string {
+	if x != nil {
+		return x.TargetKey
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetRoleKey() string {
+	if x != nil {
+		return x.RoleKey
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetSlotKey() string {
+	if x != nil {
+		return x.SlotKey
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetRoundNo() int32 {
+	if x != nil {
+		return x.RoundNo
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetDueAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DueAt
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetSubmittedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.SubmittedAt
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceReviewRatingResponse) GetPreviousTaskId() string {
+	if x != nil {
+		return x.PreviousTaskId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceCalculateEvaluationRequest struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	CommandId              string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	AssignmentId           string                 `protobuf:"bytes,2,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
+	ExpectedConfigRevision int64                  `protobuf:"varint,3,opt,name=expected_config_revision,json=expectedConfigRevision,proto3" json:"expected_config_revision,omitempty"`
+	TargetKey              string                 `protobuf:"bytes,4,opt,name=target_key,json=targetKey,proto3" json:"target_key,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceCalculateEvaluationRequest) Reset() {
+	*x = AssessmentTenantServiceCalculateEvaluationRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[176]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceCalculateEvaluationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceCalculateEvaluationRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceCalculateEvaluationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[176]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceCalculateEvaluationRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceCalculateEvaluationRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{176}
+}
+
+func (x *AssessmentTenantServiceCalculateEvaluationRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceCalculateEvaluationRequest) GetAssignmentId() string {
+	if x != nil {
+		return x.AssignmentId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceCalculateEvaluationRequest) GetExpectedConfigRevision() int64 {
+	if x != nil {
+		return x.ExpectedConfigRevision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceCalculateEvaluationRequest) GetTargetKey() string {
+	if x != nil {
+		return x.TargetKey
+	}
+	return ""
+}
+
+type AssessmentTenantServiceCalculateEvaluationResponse struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	ResultRevisionId     string                 `protobuf:"bytes,1,opt,name=result_revision_id,json=resultRevisionId,proto3" json:"result_revision_id,omitempty"`
+	AssignmentRevisionId string                 `protobuf:"bytes,2,opt,name=assignment_revision_id,json=assignmentRevisionId,proto3" json:"assignment_revision_id,omitempty"`
+	ResultId             string                 `protobuf:"bytes,3,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceCalculateEvaluationResponse) Reset() {
+	*x = AssessmentTenantServiceCalculateEvaluationResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[177]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceCalculateEvaluationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceCalculateEvaluationResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceCalculateEvaluationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[177]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceCalculateEvaluationResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceCalculateEvaluationResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{177}
+}
+
+func (x *AssessmentTenantServiceCalculateEvaluationResponse) GetResultRevisionId() string {
+	if x != nil {
+		return x.ResultRevisionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceCalculateEvaluationResponse) GetAssignmentRevisionId() string {
+	if x != nil {
+		return x.AssignmentRevisionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceCalculateEvaluationResponse) GetResultId() string {
+	if x != nil {
+		return x.ResultId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceIssueReportRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	CommandId         string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	AssignmentId      string                 `protobuf:"bytes,2,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
+	TemplateVersionId string                 `protobuf:"bytes,3,opt,name=template_version_id,json=templateVersionId,proto3" json:"template_version_id,omitempty"`
+	Sources           []*ReportSource        `protobuf:"bytes,4,rep,name=sources,proto3" json:"sources,omitempty"`
+	Audience          string                 `protobuf:"bytes,5,opt,name=audience,proto3" json:"audience,omitempty"`
+	ReasonCode        string                 `protobuf:"bytes,6,opt,name=reason_code,json=reasonCode,proto3" json:"reason_code,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceIssueReportRequest) Reset() {
+	*x = AssessmentTenantServiceIssueReportRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[178]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceIssueReportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceIssueReportRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceIssueReportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[178]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceIssueReportRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceIssueReportRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{178}
+}
+
+func (x *AssessmentTenantServiceIssueReportRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueReportRequest) GetAssignmentId() string {
+	if x != nil {
+		return x.AssignmentId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueReportRequest) GetTemplateVersionId() string {
+	if x != nil {
+		return x.TemplateVersionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueReportRequest) GetSources() []*ReportSource {
+	if x != nil {
+		return x.Sources
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceIssueReportRequest) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueReportRequest) GetReasonCode() string {
+	if x != nil {
+		return x.ReasonCode
+	}
+	return ""
+}
+
+type AssessmentTenantServiceIssueReportResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	EditionId         string                 `protobuf:"bytes,1,opt,name=edition_id,json=editionId,proto3" json:"edition_id,omitempty"`
+	Title             string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Audience          string                 `protobuf:"bytes,3,opt,name=audience,proto3" json:"audience,omitempty"`
+	IssuedAt          *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=issued_at,json=issuedAt,proto3" json:"issued_at,omitempty"`
+	TemplateVersionId string                 `protobuf:"bytes,5,opt,name=template_version_id,json=templateVersionId,proto3" json:"template_version_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceIssueReportResponse) Reset() {
+	*x = AssessmentTenantServiceIssueReportResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[179]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceIssueReportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceIssueReportResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceIssueReportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[179]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceIssueReportResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceIssueReportResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{179}
+}
+
+func (x *AssessmentTenantServiceIssueReportResponse) GetEditionId() string {
+	if x != nil {
+		return x.EditionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueReportResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueReportResponse) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueReportResponse) GetIssuedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.IssuedAt
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceIssueReportResponse) GetTemplateVersionId() string {
+	if x != nil {
+		return x.TemplateVersionId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceSetReportDisclosureRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandId        string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	EditionId        string                 `protobuf:"bytes,2,opt,name=edition_id,json=editionId,proto3" json:"edition_id,omitempty"`
+	ReaderKind       string                 `protobuf:"bytes,3,opt,name=reader_kind,json=readerKind,proto3" json:"reader_kind,omitempty"`
+	ReaderId         string                 `protobuf:"bytes,4,opt,name=reader_id,json=readerId,proto3" json:"reader_id,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,5,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	Revoke           bool                   `protobuf:"varint,6,opt,name=revoke,proto3" json:"revoke,omitempty"`
+	ExpiresAt        *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureRequest) Reset() {
+	*x = AssessmentTenantServiceSetReportDisclosureRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[180]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceSetReportDisclosureRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceSetReportDisclosureRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[180]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceSetReportDisclosureRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceSetReportDisclosureRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{180}
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureRequest) GetEditionId() string {
+	if x != nil {
+		return x.EditionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureRequest) GetReaderKind() string {
+	if x != nil {
+		return x.ReaderKind
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureRequest) GetReaderId() string {
+	if x != nil {
+		return x.ReaderId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureRequest) GetRevoke() bool {
+	if x != nil {
+		return x.Revoke
+	}
+	return false
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureRequest) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+type AssessmentTenantServiceSetReportDisclosureResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Revision      int64                  `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	Revoked       bool                   `protobuf:"varint,3,opt,name=revoked,proto3" json:"revoked,omitempty"`
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureResponse) Reset() {
+	*x = AssessmentTenantServiceSetReportDisclosureResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[181]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceSetReportDisclosureResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceSetReportDisclosureResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[181]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceSetReportDisclosureResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceSetReportDisclosureResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{181}
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureResponse) GetRevoked() bool {
+	if x != nil {
+		return x.Revoked
+	}
+	return false
+}
+
+func (x *AssessmentTenantServiceSetReportDisclosureResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+type AssessmentTenantServiceIssueMyReportRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	AttemptId     string                 `protobuf:"bytes,2,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,3,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceIssueMyReportRequest) Reset() {
+	*x = AssessmentTenantServiceIssueMyReportRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[182]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceIssueMyReportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceIssueMyReportRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceIssueMyReportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[182]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceIssueMyReportRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceIssueMyReportRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{182}
+}
+
+func (x *AssessmentTenantServiceIssueMyReportRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueMyReportRequest) GetAttemptId() string {
+	if x != nil {
+		return x.AttemptId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueMyReportRequest) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceIssueMyReportResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	EditionId         string                 `protobuf:"bytes,1,opt,name=edition_id,json=editionId,proto3" json:"edition_id,omitempty"`
+	Title             string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Audience          string                 `protobuf:"bytes,3,opt,name=audience,proto3" json:"audience,omitempty"`
+	IssuedAt          *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=issued_at,json=issuedAt,proto3" json:"issued_at,omitempty"`
+	TemplateVersionId string                 `protobuf:"bytes,5,opt,name=template_version_id,json=templateVersionId,proto3" json:"template_version_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceIssueMyReportResponse) Reset() {
+	*x = AssessmentTenantServiceIssueMyReportResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[183]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceIssueMyReportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceIssueMyReportResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceIssueMyReportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[183]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceIssueMyReportResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceIssueMyReportResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{183}
+}
+
+func (x *AssessmentTenantServiceIssueMyReportResponse) GetEditionId() string {
+	if x != nil {
+		return x.EditionId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueMyReportResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueMyReportResponse) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceIssueMyReportResponse) GetIssuedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.IssuedAt
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceIssueMyReportResponse) GetTemplateVersionId() string {
+	if x != nil {
+		return x.TemplateVersionId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceListMyReportsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	AfterId       string                 `protobuf:"bytes,2,opt,name=after_id,json=afterId,proto3" json:"after_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceListMyReportsRequest) Reset() {
+	*x = AssessmentTenantServiceListMyReportsRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[184]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceListMyReportsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceListMyReportsRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceListMyReportsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[184]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceListMyReportsRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceListMyReportsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{184}
+}
+
+func (x *AssessmentTenantServiceListMyReportsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AssessmentTenantServiceListMyReportsRequest) GetAfterId() string {
+	if x != nil {
+		return x.AfterId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceListMyReportsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ReportSummary       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextId        string                 `protobuf:"bytes,2,opt,name=next_id,json=nextId,proto3" json:"next_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceListMyReportsResponse) Reset() {
+	*x = AssessmentTenantServiceListMyReportsResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[185]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceListMyReportsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceListMyReportsResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceListMyReportsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[185]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceListMyReportsResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceListMyReportsResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{185}
+}
+
+func (x *AssessmentTenantServiceListMyReportsResponse) GetData() []*ReportSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceListMyReportsResponse) GetNextId() string {
+	if x != nil {
+		return x.NextId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceGetMyReportRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EditionId     string                 `protobuf:"bytes,1,opt,name=edition_id,json=editionId,proto3" json:"edition_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceGetMyReportRequest) Reset() {
+	*x = AssessmentTenantServiceGetMyReportRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[186]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceGetMyReportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceGetMyReportRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceGetMyReportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[186]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceGetMyReportRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceGetMyReportRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{186}
+}
+
+func (x *AssessmentTenantServiceGetMyReportRequest) GetEditionId() string {
+	if x != nil {
+		return x.EditionId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceGetMyReportResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Info          *ReportSummary         `protobuf:"bytes,1,opt,name=info,proto3" json:"info,omitempty"`
+	Document      *ReportDocument        `protobuf:"bytes,2,opt,name=document,proto3" json:"document,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceGetMyReportResponse) Reset() {
+	*x = AssessmentTenantServiceGetMyReportResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[187]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceGetMyReportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceGetMyReportResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceGetMyReportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[187]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceGetMyReportResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceGetMyReportResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{187}
+}
+
+func (x *AssessmentTenantServiceGetMyReportResponse) GetInfo() *ReportSummary {
+	if x != nil {
+		return x.Info
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceGetMyReportResponse) GetDocument() *ReportDocument {
+	if x != nil {
+		return x.Document
+	}
+	return nil
+}
+
+type AssessmentTenantServiceExportMyReportsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	EditionIds    []string               `protobuf:"bytes,2,rep,name=edition_ids,json=editionIds,proto3" json:"edition_ids,omitempty"`
+	Format        string                 `protobuf:"bytes,3,opt,name=format,proto3" json:"format,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceExportMyReportsRequest) Reset() {
+	*x = AssessmentTenantServiceExportMyReportsRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[188]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceExportMyReportsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceExportMyReportsRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceExportMyReportsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[188]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceExportMyReportsRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceExportMyReportsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{188}
+}
+
+func (x *AssessmentTenantServiceExportMyReportsRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceExportMyReportsRequest) GetEditionIds() []string {
+	if x != nil {
+		return x.EditionIds
+	}
+	return nil
+}
+
+func (x *AssessmentTenantServiceExportMyReportsRequest) GetFormat() string {
+	if x != nil {
+		return x.Format
+	}
+	return ""
+}
+
+type AssessmentTenantServiceExportMyReportsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ArtifactId    string                 `protobuf:"bytes,1,opt,name=artifact_id,json=artifactId,proto3" json:"artifact_id,omitempty"`
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceExportMyReportsResponse) Reset() {
+	*x = AssessmentTenantServiceExportMyReportsResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[189]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceExportMyReportsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceExportMyReportsResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceExportMyReportsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[189]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceExportMyReportsResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceExportMyReportsResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{189}
+}
+
+func (x *AssessmentTenantServiceExportMyReportsResponse) GetArtifactId() string {
+	if x != nil {
+		return x.ArtifactId
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceExportMyReportsResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+type AssessmentTenantServiceDownloadMyReportRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ArtifactId    string                 `protobuf:"bytes,1,opt,name=artifact_id,json=artifactId,proto3" json:"artifact_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceDownloadMyReportRequest) Reset() {
+	*x = AssessmentTenantServiceDownloadMyReportRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[190]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceDownloadMyReportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceDownloadMyReportRequest) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceDownloadMyReportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[190]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceDownloadMyReportRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceDownloadMyReportRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{190}
+}
+
+func (x *AssessmentTenantServiceDownloadMyReportRequest) GetArtifactId() string {
+	if x != nil {
+		return x.ArtifactId
+	}
+	return ""
+}
+
+type AssessmentTenantServiceDownloadMyReportResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MimeType      string                 `protobuf:"bytes,1,opt,name=mime_type,json=mimeType,proto3" json:"mime_type,omitempty"`
+	FileName      string                 `protobuf:"bytes,2,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	Content       []byte                 `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentTenantServiceDownloadMyReportResponse) Reset() {
+	*x = AssessmentTenantServiceDownloadMyReportResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[191]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentTenantServiceDownloadMyReportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentTenantServiceDownloadMyReportResponse) ProtoMessage() {}
+
+func (x *AssessmentTenantServiceDownloadMyReportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[191]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentTenantServiceDownloadMyReportResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentTenantServiceDownloadMyReportResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{191}
+}
+
+func (x *AssessmentTenantServiceDownloadMyReportResponse) GetMimeType() string {
+	if x != nil {
+		return x.MimeType
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceDownloadMyReportResponse) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *AssessmentTenantServiceDownloadMyReportResponse) GetContent() []byte {
+	if x != nil {
+		return x.Content
+	}
+	return nil
+}
+
 type AssessmentMemberServiceListVisibleAssignmentsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Page          int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
@@ -10160,7 +13620,7 @@ type AssessmentMemberServiceListVisibleAssignmentsRequest struct {
 
 func (x *AssessmentMemberServiceListVisibleAssignmentsRequest) Reset() {
 	*x = AssessmentMemberServiceListVisibleAssignmentsRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[144]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10172,7 +13632,7 @@ func (x *AssessmentMemberServiceListVisibleAssignmentsRequest) String() string {
 func (*AssessmentMemberServiceListVisibleAssignmentsRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceListVisibleAssignmentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[144]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10185,7 +13645,7 @@ func (x *AssessmentMemberServiceListVisibleAssignmentsRequest) ProtoReflect() pr
 
 // Deprecated: Use AssessmentMemberServiceListVisibleAssignmentsRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceListVisibleAssignmentsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{144}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *AssessmentMemberServiceListVisibleAssignmentsRequest) GetPage() int32 {
@@ -10242,7 +13702,7 @@ type AssessmentMemberServiceListVisibleAssignmentsResponse struct {
 
 func (x *AssessmentMemberServiceListVisibleAssignmentsResponse) Reset() {
 	*x = AssessmentMemberServiceListVisibleAssignmentsResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[145]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10254,7 +13714,7 @@ func (x *AssessmentMemberServiceListVisibleAssignmentsResponse) String() string 
 func (*AssessmentMemberServiceListVisibleAssignmentsResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceListVisibleAssignmentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[145]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10267,7 +13727,7 @@ func (x *AssessmentMemberServiceListVisibleAssignmentsResponse) ProtoReflect() p
 
 // Deprecated: Use AssessmentMemberServiceListVisibleAssignmentsResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceListVisibleAssignmentsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{145}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *AssessmentMemberServiceListVisibleAssignmentsResponse) GetData() []*AssignmentView {
@@ -10307,7 +13767,7 @@ type AssessmentMemberServiceGetVisibleAssignmentRequest struct {
 
 func (x *AssessmentMemberServiceGetVisibleAssignmentRequest) Reset() {
 	*x = AssessmentMemberServiceGetVisibleAssignmentRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[146]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10319,7 +13779,7 @@ func (x *AssessmentMemberServiceGetVisibleAssignmentRequest) String() string {
 func (*AssessmentMemberServiceGetVisibleAssignmentRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetVisibleAssignmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[146]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10332,7 +13792,7 @@ func (x *AssessmentMemberServiceGetVisibleAssignmentRequest) ProtoReflect() prot
 
 // Deprecated: Use AssessmentMemberServiceGetVisibleAssignmentRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetVisibleAssignmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{146}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{194}
 }
 
 func (x *AssessmentMemberServiceGetVisibleAssignmentRequest) GetId() string {
@@ -10361,7 +13821,7 @@ type AssessmentMemberServiceGetVisibleAssignmentResponse struct {
 
 func (x *AssessmentMemberServiceGetVisibleAssignmentResponse) Reset() {
 	*x = AssessmentMemberServiceGetVisibleAssignmentResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[147]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10373,7 +13833,7 @@ func (x *AssessmentMemberServiceGetVisibleAssignmentResponse) String() string {
 func (*AssessmentMemberServiceGetVisibleAssignmentResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetVisibleAssignmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[147]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10386,7 +13846,7 @@ func (x *AssessmentMemberServiceGetVisibleAssignmentResponse) ProtoReflect() pro
 
 // Deprecated: Use AssessmentMemberServiceGetVisibleAssignmentResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetVisibleAssignmentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{147}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{195}
 }
 
 func (x *AssessmentMemberServiceGetVisibleAssignmentResponse) GetId() string {
@@ -10476,7 +13936,7 @@ type AssessmentMemberServiceStartMyAttemptRequest struct {
 
 func (x *AssessmentMemberServiceStartMyAttemptRequest) Reset() {
 	*x = AssessmentMemberServiceStartMyAttemptRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[148]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10488,7 +13948,7 @@ func (x *AssessmentMemberServiceStartMyAttemptRequest) String() string {
 func (*AssessmentMemberServiceStartMyAttemptRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceStartMyAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[148]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10501,7 +13961,7 @@ func (x *AssessmentMemberServiceStartMyAttemptRequest) ProtoReflect() protorefle
 
 // Deprecated: Use AssessmentMemberServiceStartMyAttemptRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceStartMyAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{148}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *AssessmentMemberServiceStartMyAttemptRequest) GetAssignmentId() string {
@@ -10535,7 +13995,7 @@ type AssessmentMemberServiceStartMyAttemptResponse struct {
 
 func (x *AssessmentMemberServiceStartMyAttemptResponse) Reset() {
 	*x = AssessmentMemberServiceStartMyAttemptResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[149]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10547,7 +14007,7 @@ func (x *AssessmentMemberServiceStartMyAttemptResponse) String() string {
 func (*AssessmentMemberServiceStartMyAttemptResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceStartMyAttemptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[149]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10560,7 +14020,7 @@ func (x *AssessmentMemberServiceStartMyAttemptResponse) ProtoReflect() protorefl
 
 // Deprecated: Use AssessmentMemberServiceStartMyAttemptResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceStartMyAttemptResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{149}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *AssessmentMemberServiceStartMyAttemptResponse) GetAttemptId() string {
@@ -10635,7 +14095,7 @@ type AssessmentMemberServiceGetMyAttemptRequest struct {
 
 func (x *AssessmentMemberServiceGetMyAttemptRequest) Reset() {
 	*x = AssessmentMemberServiceGetMyAttemptRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[150]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10647,7 +14107,7 @@ func (x *AssessmentMemberServiceGetMyAttemptRequest) String() string {
 func (*AssessmentMemberServiceGetMyAttemptRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetMyAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[150]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10660,7 +14120,7 @@ func (x *AssessmentMemberServiceGetMyAttemptRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use AssessmentMemberServiceGetMyAttemptRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetMyAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{150}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *AssessmentMemberServiceGetMyAttemptRequest) GetAttemptId() string {
@@ -10687,7 +14147,7 @@ type AssessmentMemberServiceGetMyAttemptResponse struct {
 
 func (x *AssessmentMemberServiceGetMyAttemptResponse) Reset() {
 	*x = AssessmentMemberServiceGetMyAttemptResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[151]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10699,7 +14159,7 @@ func (x *AssessmentMemberServiceGetMyAttemptResponse) String() string {
 func (*AssessmentMemberServiceGetMyAttemptResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetMyAttemptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[151]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10712,7 +14172,7 @@ func (x *AssessmentMemberServiceGetMyAttemptResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use AssessmentMemberServiceGetMyAttemptResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetMyAttemptResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{151}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *AssessmentMemberServiceGetMyAttemptResponse) GetAttemptId() string {
@@ -10790,7 +14250,7 @@ type AssessmentMemberServiceSaveMyAnswersRequest struct {
 
 func (x *AssessmentMemberServiceSaveMyAnswersRequest) Reset() {
 	*x = AssessmentMemberServiceSaveMyAnswersRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[152]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10802,7 +14262,7 @@ func (x *AssessmentMemberServiceSaveMyAnswersRequest) String() string {
 func (*AssessmentMemberServiceSaveMyAnswersRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceSaveMyAnswersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[152]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10815,7 +14275,7 @@ func (x *AssessmentMemberServiceSaveMyAnswersRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use AssessmentMemberServiceSaveMyAnswersRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceSaveMyAnswersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{152}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{200}
 }
 
 func (x *AssessmentMemberServiceSaveMyAnswersRequest) GetCommandId() string {
@@ -10856,7 +14316,7 @@ type AssessmentMemberServiceSaveMyAnswersResponse struct {
 
 func (x *AssessmentMemberServiceSaveMyAnswersResponse) Reset() {
 	*x = AssessmentMemberServiceSaveMyAnswersResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[153]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10868,7 +14328,7 @@ func (x *AssessmentMemberServiceSaveMyAnswersResponse) String() string {
 func (*AssessmentMemberServiceSaveMyAnswersResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceSaveMyAnswersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[153]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10881,7 +14341,7 @@ func (x *AssessmentMemberServiceSaveMyAnswersResponse) ProtoReflect() protorefle
 
 // Deprecated: Use AssessmentMemberServiceSaveMyAnswersResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceSaveMyAnswersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{153}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *AssessmentMemberServiceSaveMyAnswersResponse) GetAnswerRevision() int64 {
@@ -10910,7 +14370,7 @@ type AssessmentMemberServiceSubmitMyAttemptRequest struct {
 
 func (x *AssessmentMemberServiceSubmitMyAttemptRequest) Reset() {
 	*x = AssessmentMemberServiceSubmitMyAttemptRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[154]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10922,7 +14382,7 @@ func (x *AssessmentMemberServiceSubmitMyAttemptRequest) String() string {
 func (*AssessmentMemberServiceSubmitMyAttemptRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceSubmitMyAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[154]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10935,7 +14395,7 @@ func (x *AssessmentMemberServiceSubmitMyAttemptRequest) ProtoReflect() protorefl
 
 // Deprecated: Use AssessmentMemberServiceSubmitMyAttemptRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceSubmitMyAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{154}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *AssessmentMemberServiceSubmitMyAttemptRequest) GetCommandId() string {
@@ -10967,8 +14427,8 @@ func (x *AssessmentMemberServiceSubmitMyAttemptRequest) GetLastChanges() []*Answ
 }
 
 type AssessmentMemberServiceSubmitMyAttemptResponse struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	ReceiptId      string                 `protobuf:"bytes,1,opt,name=receipt_id,json=receiptId,proto3" json:"receipt_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 每次作答只能签收一次，签收编号即作答编号。
 	AttemptId      string                 `protobuf:"bytes,2,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
 	SubmittedAt    *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
 	SubmittedBy    string                 `protobuf:"bytes,4,opt,name=submitted_by,json=submittedBy,proto3" json:"submitted_by,omitempty"`
@@ -10981,7 +14441,7 @@ type AssessmentMemberServiceSubmitMyAttemptResponse struct {
 
 func (x *AssessmentMemberServiceSubmitMyAttemptResponse) Reset() {
 	*x = AssessmentMemberServiceSubmitMyAttemptResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[155]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10993,7 +14453,7 @@ func (x *AssessmentMemberServiceSubmitMyAttemptResponse) String() string {
 func (*AssessmentMemberServiceSubmitMyAttemptResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceSubmitMyAttemptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[155]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11006,14 +14466,7 @@ func (x *AssessmentMemberServiceSubmitMyAttemptResponse) ProtoReflect() protoref
 
 // Deprecated: Use AssessmentMemberServiceSubmitMyAttemptResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceSubmitMyAttemptResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{155}
-}
-
-func (x *AssessmentMemberServiceSubmitMyAttemptResponse) GetReceiptId() string {
-	if x != nil {
-		return x.ReceiptId
-	}
-	return ""
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *AssessmentMemberServiceSubmitMyAttemptResponse) GetAttemptId() string {
@@ -11070,7 +14523,7 @@ type AssessmentMemberServiceListMyAttemptsRequest struct {
 
 func (x *AssessmentMemberServiceListMyAttemptsRequest) Reset() {
 	*x = AssessmentMemberServiceListMyAttemptsRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[156]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11082,7 +14535,7 @@ func (x *AssessmentMemberServiceListMyAttemptsRequest) String() string {
 func (*AssessmentMemberServiceListMyAttemptsRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceListMyAttemptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[156]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11095,7 +14548,7 @@ func (x *AssessmentMemberServiceListMyAttemptsRequest) ProtoReflect() protorefle
 
 // Deprecated: Use AssessmentMemberServiceListMyAttemptsRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceListMyAttemptsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{156}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *AssessmentMemberServiceListMyAttemptsRequest) GetPage() int32 {
@@ -11138,7 +14591,7 @@ type AssessmentMemberServiceListMyAttemptsResponse struct {
 
 func (x *AssessmentMemberServiceListMyAttemptsResponse) Reset() {
 	*x = AssessmentMemberServiceListMyAttemptsResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[157]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11150,7 +14603,7 @@ func (x *AssessmentMemberServiceListMyAttemptsResponse) String() string {
 func (*AssessmentMemberServiceListMyAttemptsResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceListMyAttemptsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[157]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11163,7 +14616,7 @@ func (x *AssessmentMemberServiceListMyAttemptsResponse) ProtoReflect() protorefl
 
 // Deprecated: Use AssessmentMemberServiceListMyAttemptsResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceListMyAttemptsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{157}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *AssessmentMemberServiceListMyAttemptsResponse) GetData() []*AttemptSummary {
@@ -11203,7 +14656,7 @@ type AssessmentMemberServiceGetMyReceiptRequest struct {
 
 func (x *AssessmentMemberServiceGetMyReceiptRequest) Reset() {
 	*x = AssessmentMemberServiceGetMyReceiptRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[158]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11215,7 +14668,7 @@ func (x *AssessmentMemberServiceGetMyReceiptRequest) String() string {
 func (*AssessmentMemberServiceGetMyReceiptRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetMyReceiptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[158]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11228,7 +14681,7 @@ func (x *AssessmentMemberServiceGetMyReceiptRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use AssessmentMemberServiceGetMyReceiptRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetMyReceiptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{158}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *AssessmentMemberServiceGetMyReceiptRequest) GetAttemptId() string {
@@ -11239,8 +14692,8 @@ func (x *AssessmentMemberServiceGetMyReceiptRequest) GetAttemptId() string {
 }
 
 type AssessmentMemberServiceGetMyReceiptResponse struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	ReceiptId      string                 `protobuf:"bytes,1,opt,name=receipt_id,json=receiptId,proto3" json:"receipt_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 每次作答只能签收一次，签收编号即作答编号。
 	AttemptId      string                 `protobuf:"bytes,2,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
 	SubmittedAt    *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
 	SubmittedBy    string                 `protobuf:"bytes,4,opt,name=submitted_by,json=submittedBy,proto3" json:"submitted_by,omitempty"`
@@ -11253,7 +14706,7 @@ type AssessmentMemberServiceGetMyReceiptResponse struct {
 
 func (x *AssessmentMemberServiceGetMyReceiptResponse) Reset() {
 	*x = AssessmentMemberServiceGetMyReceiptResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[159]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11265,7 +14718,7 @@ func (x *AssessmentMemberServiceGetMyReceiptResponse) String() string {
 func (*AssessmentMemberServiceGetMyReceiptResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetMyReceiptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[159]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11278,14 +14731,7 @@ func (x *AssessmentMemberServiceGetMyReceiptResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use AssessmentMemberServiceGetMyReceiptResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetMyReceiptResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{159}
-}
-
-func (x *AssessmentMemberServiceGetMyReceiptResponse) GetReceiptId() string {
-	if x != nil {
-		return x.ReceiptId
-	}
-	return ""
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *AssessmentMemberServiceGetMyReceiptResponse) GetAttemptId() string {
@@ -11339,7 +14785,7 @@ type AssessmentMemberServiceGetMyResultRequest struct {
 
 func (x *AssessmentMemberServiceGetMyResultRequest) Reset() {
 	*x = AssessmentMemberServiceGetMyResultRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[160]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11351,7 +14797,7 @@ func (x *AssessmentMemberServiceGetMyResultRequest) String() string {
 func (*AssessmentMemberServiceGetMyResultRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetMyResultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[160]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11364,7 +14810,7 @@ func (x *AssessmentMemberServiceGetMyResultRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use AssessmentMemberServiceGetMyResultRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetMyResultRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{160}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{208}
 }
 
 func (x *AssessmentMemberServiceGetMyResultRequest) GetAttemptId() string {
@@ -11387,13 +14833,16 @@ type AssessmentMemberServiceGetMyResultResponse struct {
 	Passed        *bool                  `protobuf:"varint,9,opt,name=passed,proto3,oneof" json:"passed,omitempty"`
 	Items         []*FeedbackItem        `protobuf:"bytes,10,rep,name=items,proto3" json:"items,omitempty"`
 	AppealUntil   *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=appeal_until,json=appealUntil,proto3" json:"appeal_until,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,12,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	ReleaseId     string                 `protobuf:"bytes,13,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	Values        []*ScoreValue          `protobuf:"bytes,14,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AssessmentMemberServiceGetMyResultResponse) Reset() {
 	*x = AssessmentMemberServiceGetMyResultResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[161]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11405,7 +14854,7 @@ func (x *AssessmentMemberServiceGetMyResultResponse) String() string {
 func (*AssessmentMemberServiceGetMyResultResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetMyResultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[161]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11418,7 +14867,7 @@ func (x *AssessmentMemberServiceGetMyResultResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use AssessmentMemberServiceGetMyResultResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetMyResultResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{161}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{209}
 }
 
 func (x *AssessmentMemberServiceGetMyResultResponse) GetAttemptId() string {
@@ -11498,10 +14947,31 @@ func (x *AssessmentMemberServiceGetMyResultResponse) GetAppealUntil() *timestamp
 	return nil
 }
 
+func (x *AssessmentMemberServiceGetMyResultResponse) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceGetMyResultResponse) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceGetMyResultResponse) GetValues() []*ScoreValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
 type AssessmentMemberServiceRequestMyReviewRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
-	ResultId      string                 `protobuf:"bytes,2,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,4,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
 	Reason        string                 `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -11509,7 +14979,7 @@ type AssessmentMemberServiceRequestMyReviewRequest struct {
 
 func (x *AssessmentMemberServiceRequestMyReviewRequest) Reset() {
 	*x = AssessmentMemberServiceRequestMyReviewRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[162]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11521,7 +14991,7 @@ func (x *AssessmentMemberServiceRequestMyReviewRequest) String() string {
 func (*AssessmentMemberServiceRequestMyReviewRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceRequestMyReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[162]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11534,7 +15004,7 @@ func (x *AssessmentMemberServiceRequestMyReviewRequest) ProtoReflect() protorefl
 
 // Deprecated: Use AssessmentMemberServiceRequestMyReviewRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceRequestMyReviewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{162}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{210}
 }
 
 func (x *AssessmentMemberServiceRequestMyReviewRequest) GetCommandId() string {
@@ -11544,9 +15014,9 @@ func (x *AssessmentMemberServiceRequestMyReviewRequest) GetCommandId() string {
 	return ""
 }
 
-func (x *AssessmentMemberServiceRequestMyReviewRequest) GetResultId() string {
+func (x *AssessmentMemberServiceRequestMyReviewRequest) GetRevisionId() string {
 	if x != nil {
-		return x.ResultId
+		return x.RevisionId
 	}
 	return ""
 }
@@ -11561,7 +15031,7 @@ func (x *AssessmentMemberServiceRequestMyReviewRequest) GetReason() string {
 type AssessmentMemberServiceRequestMyReviewResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AppealId      string                 `protobuf:"bytes,1,opt,name=appeal_id,json=appealId,proto3" json:"appeal_id,omitempty"`
-	ResultId      string                 `protobuf:"bytes,2,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,6,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
 	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
 	Resolution    *string                `protobuf:"bytes,4,opt,name=resolution,proto3,oneof" json:"resolution,omitempty"`
 	SubmittedAt   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
@@ -11571,7 +15041,7 @@ type AssessmentMemberServiceRequestMyReviewResponse struct {
 
 func (x *AssessmentMemberServiceRequestMyReviewResponse) Reset() {
 	*x = AssessmentMemberServiceRequestMyReviewResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[163]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11583,7 +15053,7 @@ func (x *AssessmentMemberServiceRequestMyReviewResponse) String() string {
 func (*AssessmentMemberServiceRequestMyReviewResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceRequestMyReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[163]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11596,7 +15066,7 @@ func (x *AssessmentMemberServiceRequestMyReviewResponse) ProtoReflect() protoref
 
 // Deprecated: Use AssessmentMemberServiceRequestMyReviewResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceRequestMyReviewResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{163}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{211}
 }
 
 func (x *AssessmentMemberServiceRequestMyReviewResponse) GetAppealId() string {
@@ -11606,9 +15076,9 @@ func (x *AssessmentMemberServiceRequestMyReviewResponse) GetAppealId() string {
 	return ""
 }
 
-func (x *AssessmentMemberServiceRequestMyReviewResponse) GetResultId() string {
+func (x *AssessmentMemberServiceRequestMyReviewResponse) GetRevisionId() string {
 	if x != nil {
-		return x.ResultId
+		return x.RevisionId
 	}
 	return ""
 }
@@ -11643,7 +15113,7 @@ type AssessmentMemberServiceGetMyAppealRequest struct {
 
 func (x *AssessmentMemberServiceGetMyAppealRequest) Reset() {
 	*x = AssessmentMemberServiceGetMyAppealRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[164]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[212]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11655,7 +15125,7 @@ func (x *AssessmentMemberServiceGetMyAppealRequest) String() string {
 func (*AssessmentMemberServiceGetMyAppealRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetMyAppealRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[164]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[212]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11668,7 +15138,7 @@ func (x *AssessmentMemberServiceGetMyAppealRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use AssessmentMemberServiceGetMyAppealRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetMyAppealRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{164}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{212}
 }
 
 func (x *AssessmentMemberServiceGetMyAppealRequest) GetAppealId() string {
@@ -11681,7 +15151,7 @@ func (x *AssessmentMemberServiceGetMyAppealRequest) GetAppealId() string {
 type AssessmentMemberServiceGetMyAppealResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AppealId      string                 `protobuf:"bytes,1,opt,name=appeal_id,json=appealId,proto3" json:"appeal_id,omitempty"`
-	ResultId      string                 `protobuf:"bytes,2,opt,name=result_id,json=resultId,proto3" json:"result_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,6,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
 	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
 	Resolution    *string                `protobuf:"bytes,4,opt,name=resolution,proto3,oneof" json:"resolution,omitempty"`
 	SubmittedAt   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
@@ -11691,7 +15161,7 @@ type AssessmentMemberServiceGetMyAppealResponse struct {
 
 func (x *AssessmentMemberServiceGetMyAppealResponse) Reset() {
 	*x = AssessmentMemberServiceGetMyAppealResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[165]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[213]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11703,7 +15173,7 @@ func (x *AssessmentMemberServiceGetMyAppealResponse) String() string {
 func (*AssessmentMemberServiceGetMyAppealResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetMyAppealResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[165]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[213]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11716,7 +15186,7 @@ func (x *AssessmentMemberServiceGetMyAppealResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use AssessmentMemberServiceGetMyAppealResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetMyAppealResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{165}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{213}
 }
 
 func (x *AssessmentMemberServiceGetMyAppealResponse) GetAppealId() string {
@@ -11726,9 +15196,9 @@ func (x *AssessmentMemberServiceGetMyAppealResponse) GetAppealId() string {
 	return ""
 }
 
-func (x *AssessmentMemberServiceGetMyAppealResponse) GetResultId() string {
+func (x *AssessmentMemberServiceGetMyAppealResponse) GetRevisionId() string {
 	if x != nil {
-		return x.ResultId
+		return x.RevisionId
 	}
 	return ""
 }
@@ -11766,7 +15236,7 @@ type AssessmentMemberServiceListMyMistakesRequest struct {
 
 func (x *AssessmentMemberServiceListMyMistakesRequest) Reset() {
 	*x = AssessmentMemberServiceListMyMistakesRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[166]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[214]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11778,7 +15248,7 @@ func (x *AssessmentMemberServiceListMyMistakesRequest) String() string {
 func (*AssessmentMemberServiceListMyMistakesRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceListMyMistakesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[166]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[214]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11791,7 +15261,7 @@ func (x *AssessmentMemberServiceListMyMistakesRequest) ProtoReflect() protorefle
 
 // Deprecated: Use AssessmentMemberServiceListMyMistakesRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceListMyMistakesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{166}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{214}
 }
 
 func (x *AssessmentMemberServiceListMyMistakesRequest) GetPage() int32 {
@@ -11834,7 +15304,7 @@ type AssessmentMemberServiceListMyMistakesResponse struct {
 
 func (x *AssessmentMemberServiceListMyMistakesResponse) Reset() {
 	*x = AssessmentMemberServiceListMyMistakesResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[167]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[215]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11846,7 +15316,7 @@ func (x *AssessmentMemberServiceListMyMistakesResponse) String() string {
 func (*AssessmentMemberServiceListMyMistakesResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceListMyMistakesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[167]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[215]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11859,7 +15329,7 @@ func (x *AssessmentMemberServiceListMyMistakesResponse) ProtoReflect() protorefl
 
 // Deprecated: Use AssessmentMemberServiceListMyMistakesResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceListMyMistakesResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{167}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{215}
 }
 
 func (x *AssessmentMemberServiceListMyMistakesResponse) GetData() []*MistakeView {
@@ -11899,7 +15369,7 @@ type AssessmentMemberServiceGetMyMistakeRequest struct {
 
 func (x *AssessmentMemberServiceGetMyMistakeRequest) Reset() {
 	*x = AssessmentMemberServiceGetMyMistakeRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[168]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[216]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11911,7 +15381,7 @@ func (x *AssessmentMemberServiceGetMyMistakeRequest) String() string {
 func (*AssessmentMemberServiceGetMyMistakeRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetMyMistakeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[168]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[216]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11924,7 +15394,7 @@ func (x *AssessmentMemberServiceGetMyMistakeRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use AssessmentMemberServiceGetMyMistakeRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetMyMistakeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{168}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{216}
 }
 
 func (x *AssessmentMemberServiceGetMyMistakeRequest) GetEntryId() string {
@@ -11950,7 +15420,7 @@ type AssessmentMemberServiceGetMyMistakeResponse struct {
 
 func (x *AssessmentMemberServiceGetMyMistakeResponse) Reset() {
 	*x = AssessmentMemberServiceGetMyMistakeResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[169]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[217]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11962,7 +15432,7 @@ func (x *AssessmentMemberServiceGetMyMistakeResponse) String() string {
 func (*AssessmentMemberServiceGetMyMistakeResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceGetMyMistakeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[169]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[217]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11975,7 +15445,7 @@ func (x *AssessmentMemberServiceGetMyMistakeResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use AssessmentMemberServiceGetMyMistakeResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceGetMyMistakeResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{169}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{217}
 }
 
 func (x *AssessmentMemberServiceGetMyMistakeResponse) GetEntryId() string {
@@ -12046,7 +15516,7 @@ type AssessmentMemberServiceSetMyMistakeHiddenRequest struct {
 
 func (x *AssessmentMemberServiceSetMyMistakeHiddenRequest) Reset() {
 	*x = AssessmentMemberServiceSetMyMistakeHiddenRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[170]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[218]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12058,7 +15528,7 @@ func (x *AssessmentMemberServiceSetMyMistakeHiddenRequest) String() string {
 func (*AssessmentMemberServiceSetMyMistakeHiddenRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceSetMyMistakeHiddenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[170]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[218]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12071,7 +15541,7 @@ func (x *AssessmentMemberServiceSetMyMistakeHiddenRequest) ProtoReflect() protor
 
 // Deprecated: Use AssessmentMemberServiceSetMyMistakeHiddenRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceSetMyMistakeHiddenRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{170}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{218}
 }
 
 func (x *AssessmentMemberServiceSetMyMistakeHiddenRequest) GetCommandId() string {
@@ -12112,7 +15582,7 @@ type AssessmentMemberServiceSetMyMistakeHiddenResponse struct {
 
 func (x *AssessmentMemberServiceSetMyMistakeHiddenResponse) Reset() {
 	*x = AssessmentMemberServiceSetMyMistakeHiddenResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[171]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[219]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12124,7 +15594,7 @@ func (x *AssessmentMemberServiceSetMyMistakeHiddenResponse) String() string {
 func (*AssessmentMemberServiceSetMyMistakeHiddenResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceSetMyMistakeHiddenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[171]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[219]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12137,7 +15607,7 @@ func (x *AssessmentMemberServiceSetMyMistakeHiddenResponse) ProtoReflect() proto
 
 // Deprecated: Use AssessmentMemberServiceSetMyMistakeHiddenResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceSetMyMistakeHiddenResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{171}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{219}
 }
 
 func (x *AssessmentMemberServiceSetMyMistakeHiddenResponse) GetId() string {
@@ -12165,7 +15635,7 @@ type AssessmentMemberServiceStartMyPracticeRequest struct {
 
 func (x *AssessmentMemberServiceStartMyPracticeRequest) Reset() {
 	*x = AssessmentMemberServiceStartMyPracticeRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[172]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[220]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12177,7 +15647,7 @@ func (x *AssessmentMemberServiceStartMyPracticeRequest) String() string {
 func (*AssessmentMemberServiceStartMyPracticeRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceStartMyPracticeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[172]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[220]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12190,7 +15660,7 @@ func (x *AssessmentMemberServiceStartMyPracticeRequest) ProtoReflect() protorefl
 
 // Deprecated: Use AssessmentMemberServiceStartMyPracticeRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceStartMyPracticeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{172}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{220}
 }
 
 func (x *AssessmentMemberServiceStartMyPracticeRequest) GetCommandId() string {
@@ -12231,7 +15701,7 @@ type AssessmentMemberServiceStartMyPracticeResponse struct {
 
 func (x *AssessmentMemberServiceStartMyPracticeResponse) Reset() {
 	*x = AssessmentMemberServiceStartMyPracticeResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[173]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[221]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12243,7 +15713,7 @@ func (x *AssessmentMemberServiceStartMyPracticeResponse) String() string {
 func (*AssessmentMemberServiceStartMyPracticeResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceStartMyPracticeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[173]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[221]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12256,7 +15726,7 @@ func (x *AssessmentMemberServiceStartMyPracticeResponse) ProtoReflect() protoref
 
 // Deprecated: Use AssessmentMemberServiceStartMyPracticeResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceStartMyPracticeResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{173}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{221}
 }
 
 func (x *AssessmentMemberServiceStartMyPracticeResponse) GetAttemptId() string {
@@ -12334,7 +15804,7 @@ type AssessmentMemberServiceSignMyMediaRequest struct {
 
 func (x *AssessmentMemberServiceSignMyMediaRequest) Reset() {
 	*x = AssessmentMemberServiceSignMyMediaRequest{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[174]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[222]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12346,7 +15816,7 @@ func (x *AssessmentMemberServiceSignMyMediaRequest) String() string {
 func (*AssessmentMemberServiceSignMyMediaRequest) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceSignMyMediaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[174]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[222]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12359,7 +15829,7 @@ func (x *AssessmentMemberServiceSignMyMediaRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use AssessmentMemberServiceSignMyMediaRequest.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceSignMyMediaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{174}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{222}
 }
 
 func (x *AssessmentMemberServiceSignMyMediaRequest) GetAttemptId() string {
@@ -12400,7 +15870,7 @@ type AssessmentMemberServiceSignMyMediaResponse struct {
 
 func (x *AssessmentMemberServiceSignMyMediaResponse) Reset() {
 	*x = AssessmentMemberServiceSignMyMediaResponse{}
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[175]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[223]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12412,7 +15882,7 @@ func (x *AssessmentMemberServiceSignMyMediaResponse) String() string {
 func (*AssessmentMemberServiceSignMyMediaResponse) ProtoMessage() {}
 
 func (x *AssessmentMemberServiceSignMyMediaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[175]
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[223]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12425,7 +15895,7 @@ func (x *AssessmentMemberServiceSignMyMediaResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use AssessmentMemberServiceSignMyMediaResponse.ProtoReflect.Descriptor instead.
 func (*AssessmentMemberServiceSignMyMediaResponse) Descriptor() ([]byte, []int) {
-	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{175}
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{223}
 }
 
 func (x *AssessmentMemberServiceSignMyMediaResponse) GetUrl() string {
@@ -12442,11 +15912,1211 @@ func (x *AssessmentMemberServiceSignMyMediaResponse) GetExpiresAt() *timestamppb
 	return nil
 }
 
+type AssessmentMemberServiceListMyEvaluationTasksRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AssignmentId  string                 `protobuf:"bytes,1,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksRequest) Reset() {
+	*x = AssessmentMemberServiceListMyEvaluationTasksRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[224]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceListMyEvaluationTasksRequest) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[224]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceListMyEvaluationTasksRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceListMyEvaluationTasksRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{224}
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksRequest) GetAssignmentId() string {
+	if x != nil {
+		return x.AssignmentId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksRequest) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type AssessmentMemberServiceListMyEvaluationTasksResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*EvaluationSummary   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksResponse) Reset() {
+	*x = AssessmentMemberServiceListMyEvaluationTasksResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[225]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceListMyEvaluationTasksResponse) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[225]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceListMyEvaluationTasksResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceListMyEvaluationTasksResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{225}
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksResponse) GetData() []*EvaluationSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AssessmentMemberServiceListMyEvaluationTasksResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+type AssessmentMemberServiceGetMyEvaluationTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TaskId        string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceGetMyEvaluationTaskRequest) Reset() {
+	*x = AssessmentMemberServiceGetMyEvaluationTaskRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[226]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceGetMyEvaluationTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceGetMyEvaluationTaskRequest) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceGetMyEvaluationTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[226]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceGetMyEvaluationTaskRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceGetMyEvaluationTaskRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{226}
+}
+
+func (x *AssessmentMemberServiceGetMyEvaluationTaskRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+type AssessmentMemberServiceGetMyEvaluationTaskResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Task          *EvaluationSummary     `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
+	Form          *EvaluationForm        `protobuf:"bytes,2,opt,name=form,proto3" json:"form,omitempty"`
+	Rating        *RatingBody            `protobuf:"bytes,3,opt,name=rating,proto3" json:"rating,omitempty"`
+	ReturnReason  string                 `protobuf:"bytes,4,opt,name=return_reason,json=returnReason,proto3" json:"return_reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceGetMyEvaluationTaskResponse) Reset() {
+	*x = AssessmentMemberServiceGetMyEvaluationTaskResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[227]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceGetMyEvaluationTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceGetMyEvaluationTaskResponse) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceGetMyEvaluationTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[227]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceGetMyEvaluationTaskResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceGetMyEvaluationTaskResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{227}
+}
+
+func (x *AssessmentMemberServiceGetMyEvaluationTaskResponse) GetTask() *EvaluationSummary {
+	if x != nil {
+		return x.Task
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceGetMyEvaluationTaskResponse) GetForm() *EvaluationForm {
+	if x != nil {
+		return x.Form
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceGetMyEvaluationTaskResponse) GetRating() *RatingBody {
+	if x != nil {
+		return x.Rating
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceGetMyEvaluationTaskResponse) GetReturnReason() string {
+	if x != nil {
+		return x.ReturnReason
+	}
+	return ""
+}
+
+type AssessmentMemberServiceSaveMyRatingRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandId        string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	TaskId           string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	Rating           *RatingBody            `protobuf:"bytes,4,opt,name=rating,proto3" json:"rating,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingRequest) Reset() {
+	*x = AssessmentMemberServiceSaveMyRatingRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[228]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceSaveMyRatingRequest) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceSaveMyRatingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[228]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceSaveMyRatingRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceSaveMyRatingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{228}
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingRequest) GetRating() *RatingBody {
+	if x != nil {
+		return x.Rating
+	}
+	return nil
+}
+
+type AssessmentMemberServiceSaveMyRatingResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TaskId         string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	AssignmentId   string                 `protobuf:"bytes,2,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
+	Title          string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	TargetKey      string                 `protobuf:"bytes,4,opt,name=target_key,json=targetKey,proto3" json:"target_key,omitempty"`
+	RoleKey        string                 `protobuf:"bytes,5,opt,name=role_key,json=roleKey,proto3" json:"role_key,omitempty"`
+	SlotKey        string                 `protobuf:"bytes,6,opt,name=slot_key,json=slotKey,proto3" json:"slot_key,omitempty"`
+	RoundNo        int32                  `protobuf:"varint,7,opt,name=round_no,json=roundNo,proto3" json:"round_no,omitempty"`
+	State          string                 `protobuf:"bytes,8,opt,name=state,proto3" json:"state,omitempty"`
+	Revision       int64                  `protobuf:"varint,9,opt,name=revision,proto3" json:"revision,omitempty"`
+	DueAt          *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=due_at,json=dueAt,proto3" json:"due_at,omitempty"`
+	SubmittedAt    *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
+	PreviousTaskId string                 `protobuf:"bytes,12,opt,name=previous_task_id,json=previousTaskId,proto3" json:"previous_task_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) Reset() {
+	*x = AssessmentMemberServiceSaveMyRatingResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[229]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceSaveMyRatingResponse) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[229]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceSaveMyRatingResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceSaveMyRatingResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{229}
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetAssignmentId() string {
+	if x != nil {
+		return x.AssignmentId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetTargetKey() string {
+	if x != nil {
+		return x.TargetKey
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetRoleKey() string {
+	if x != nil {
+		return x.RoleKey
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetSlotKey() string {
+	if x != nil {
+		return x.SlotKey
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetRoundNo() int32 {
+	if x != nil {
+		return x.RoundNo
+	}
+	return 0
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetDueAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DueAt
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetSubmittedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.SubmittedAt
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceSaveMyRatingResponse) GetPreviousTaskId() string {
+	if x != nil {
+		return x.PreviousTaskId
+	}
+	return ""
+}
+
+type AssessmentMemberServiceSubmitMyRatingRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandId        string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	TaskId           string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	Rating           *RatingBody            `protobuf:"bytes,4,opt,name=rating,proto3" json:"rating,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingRequest) Reset() {
+	*x = AssessmentMemberServiceSubmitMyRatingRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[230]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceSubmitMyRatingRequest) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceSubmitMyRatingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[230]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceSubmitMyRatingRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceSubmitMyRatingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{230}
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingRequest) GetRating() *RatingBody {
+	if x != nil {
+		return x.Rating
+	}
+	return nil
+}
+
+type AssessmentMemberServiceSubmitMyRatingResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TaskId         string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	AssignmentId   string                 `protobuf:"bytes,2,opt,name=assignment_id,json=assignmentId,proto3" json:"assignment_id,omitempty"`
+	Title          string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	TargetKey      string                 `protobuf:"bytes,4,opt,name=target_key,json=targetKey,proto3" json:"target_key,omitempty"`
+	RoleKey        string                 `protobuf:"bytes,5,opt,name=role_key,json=roleKey,proto3" json:"role_key,omitempty"`
+	SlotKey        string                 `protobuf:"bytes,6,opt,name=slot_key,json=slotKey,proto3" json:"slot_key,omitempty"`
+	RoundNo        int32                  `protobuf:"varint,7,opt,name=round_no,json=roundNo,proto3" json:"round_no,omitempty"`
+	State          string                 `protobuf:"bytes,8,opt,name=state,proto3" json:"state,omitempty"`
+	Revision       int64                  `protobuf:"varint,9,opt,name=revision,proto3" json:"revision,omitempty"`
+	DueAt          *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=due_at,json=dueAt,proto3" json:"due_at,omitempty"`
+	SubmittedAt    *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
+	PreviousTaskId string                 `protobuf:"bytes,12,opt,name=previous_task_id,json=previousTaskId,proto3" json:"previous_task_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) Reset() {
+	*x = AssessmentMemberServiceSubmitMyRatingResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[231]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceSubmitMyRatingResponse) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[231]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceSubmitMyRatingResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceSubmitMyRatingResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{231}
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetAssignmentId() string {
+	if x != nil {
+		return x.AssignmentId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetTargetKey() string {
+	if x != nil {
+		return x.TargetKey
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetRoleKey() string {
+	if x != nil {
+		return x.RoleKey
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetSlotKey() string {
+	if x != nil {
+		return x.SlotKey
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetRoundNo() int32 {
+	if x != nil {
+		return x.RoundNo
+	}
+	return 0
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetDueAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DueAt
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetSubmittedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.SubmittedAt
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceSubmitMyRatingResponse) GetPreviousTaskId() string {
+	if x != nil {
+		return x.PreviousTaskId
+	}
+	return ""
+}
+
+type AssessmentMemberServiceIssueMyReportRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	AttemptId     string                 `protobuf:"bytes,2,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,3,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceIssueMyReportRequest) Reset() {
+	*x = AssessmentMemberServiceIssueMyReportRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[232]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceIssueMyReportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceIssueMyReportRequest) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceIssueMyReportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[232]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceIssueMyReportRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceIssueMyReportRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{232}
+}
+
+func (x *AssessmentMemberServiceIssueMyReportRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceIssueMyReportRequest) GetAttemptId() string {
+	if x != nil {
+		return x.AttemptId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceIssueMyReportRequest) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+type AssessmentMemberServiceIssueMyReportResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	EditionId         string                 `protobuf:"bytes,1,opt,name=edition_id,json=editionId,proto3" json:"edition_id,omitempty"`
+	Title             string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Audience          string                 `protobuf:"bytes,3,opt,name=audience,proto3" json:"audience,omitempty"`
+	IssuedAt          *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=issued_at,json=issuedAt,proto3" json:"issued_at,omitempty"`
+	TemplateVersionId string                 `protobuf:"bytes,5,opt,name=template_version_id,json=templateVersionId,proto3" json:"template_version_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceIssueMyReportResponse) Reset() {
+	*x = AssessmentMemberServiceIssueMyReportResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[233]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceIssueMyReportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceIssueMyReportResponse) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceIssueMyReportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[233]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceIssueMyReportResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceIssueMyReportResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{233}
+}
+
+func (x *AssessmentMemberServiceIssueMyReportResponse) GetEditionId() string {
+	if x != nil {
+		return x.EditionId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceIssueMyReportResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceIssueMyReportResponse) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceIssueMyReportResponse) GetIssuedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.IssuedAt
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceIssueMyReportResponse) GetTemplateVersionId() string {
+	if x != nil {
+		return x.TemplateVersionId
+	}
+	return ""
+}
+
+type AssessmentMemberServiceListMyReportsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	AfterId       string                 `protobuf:"bytes,2,opt,name=after_id,json=afterId,proto3" json:"after_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceListMyReportsRequest) Reset() {
+	*x = AssessmentMemberServiceListMyReportsRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[234]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceListMyReportsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceListMyReportsRequest) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceListMyReportsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[234]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceListMyReportsRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceListMyReportsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{234}
+}
+
+func (x *AssessmentMemberServiceListMyReportsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AssessmentMemberServiceListMyReportsRequest) GetAfterId() string {
+	if x != nil {
+		return x.AfterId
+	}
+	return ""
+}
+
+type AssessmentMemberServiceListMyReportsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ReportSummary       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextId        string                 `protobuf:"bytes,2,opt,name=next_id,json=nextId,proto3" json:"next_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceListMyReportsResponse) Reset() {
+	*x = AssessmentMemberServiceListMyReportsResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[235]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceListMyReportsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceListMyReportsResponse) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceListMyReportsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[235]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceListMyReportsResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceListMyReportsResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{235}
+}
+
+func (x *AssessmentMemberServiceListMyReportsResponse) GetData() []*ReportSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceListMyReportsResponse) GetNextId() string {
+	if x != nil {
+		return x.NextId
+	}
+	return ""
+}
+
+type AssessmentMemberServiceGetMyReportRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EditionId     string                 `protobuf:"bytes,1,opt,name=edition_id,json=editionId,proto3" json:"edition_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceGetMyReportRequest) Reset() {
+	*x = AssessmentMemberServiceGetMyReportRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[236]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceGetMyReportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceGetMyReportRequest) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceGetMyReportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[236]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceGetMyReportRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceGetMyReportRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{236}
+}
+
+func (x *AssessmentMemberServiceGetMyReportRequest) GetEditionId() string {
+	if x != nil {
+		return x.EditionId
+	}
+	return ""
+}
+
+type AssessmentMemberServiceGetMyReportResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Info          *ReportSummary         `protobuf:"bytes,1,opt,name=info,proto3" json:"info,omitempty"`
+	Document      *ReportDocument        `protobuf:"bytes,2,opt,name=document,proto3" json:"document,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceGetMyReportResponse) Reset() {
+	*x = AssessmentMemberServiceGetMyReportResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[237]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceGetMyReportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceGetMyReportResponse) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceGetMyReportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[237]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceGetMyReportResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceGetMyReportResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{237}
+}
+
+func (x *AssessmentMemberServiceGetMyReportResponse) GetInfo() *ReportSummary {
+	if x != nil {
+		return x.Info
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceGetMyReportResponse) GetDocument() *ReportDocument {
+	if x != nil {
+		return x.Document
+	}
+	return nil
+}
+
+type AssessmentMemberServiceExportMyReportsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	EditionIds    []string               `protobuf:"bytes,2,rep,name=edition_ids,json=editionIds,proto3" json:"edition_ids,omitempty"`
+	Format        string                 `protobuf:"bytes,3,opt,name=format,proto3" json:"format,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceExportMyReportsRequest) Reset() {
+	*x = AssessmentMemberServiceExportMyReportsRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[238]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceExportMyReportsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceExportMyReportsRequest) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceExportMyReportsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[238]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceExportMyReportsRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceExportMyReportsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{238}
+}
+
+func (x *AssessmentMemberServiceExportMyReportsRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceExportMyReportsRequest) GetEditionIds() []string {
+	if x != nil {
+		return x.EditionIds
+	}
+	return nil
+}
+
+func (x *AssessmentMemberServiceExportMyReportsRequest) GetFormat() string {
+	if x != nil {
+		return x.Format
+	}
+	return ""
+}
+
+type AssessmentMemberServiceExportMyReportsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ArtifactId    string                 `protobuf:"bytes,1,opt,name=artifact_id,json=artifactId,proto3" json:"artifact_id,omitempty"`
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceExportMyReportsResponse) Reset() {
+	*x = AssessmentMemberServiceExportMyReportsResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[239]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceExportMyReportsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceExportMyReportsResponse) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceExportMyReportsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[239]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceExportMyReportsResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceExportMyReportsResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{239}
+}
+
+func (x *AssessmentMemberServiceExportMyReportsResponse) GetArtifactId() string {
+	if x != nil {
+		return x.ArtifactId
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceExportMyReportsResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+type AssessmentMemberServiceDownloadMyReportRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ArtifactId    string                 `protobuf:"bytes,1,opt,name=artifact_id,json=artifactId,proto3" json:"artifact_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceDownloadMyReportRequest) Reset() {
+	*x = AssessmentMemberServiceDownloadMyReportRequest{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[240]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceDownloadMyReportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceDownloadMyReportRequest) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceDownloadMyReportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[240]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceDownloadMyReportRequest.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceDownloadMyReportRequest) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{240}
+}
+
+func (x *AssessmentMemberServiceDownloadMyReportRequest) GetArtifactId() string {
+	if x != nil {
+		return x.ArtifactId
+	}
+	return ""
+}
+
+type AssessmentMemberServiceDownloadMyReportResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MimeType      string                 `protobuf:"bytes,1,opt,name=mime_type,json=mimeType,proto3" json:"mime_type,omitempty"`
+	FileName      string                 `protobuf:"bytes,2,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	Content       []byte                 `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssessmentMemberServiceDownloadMyReportResponse) Reset() {
+	*x = AssessmentMemberServiceDownloadMyReportResponse{}
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[241]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssessmentMemberServiceDownloadMyReportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssessmentMemberServiceDownloadMyReportResponse) ProtoMessage() {}
+
+func (x *AssessmentMemberServiceDownloadMyReportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_assessment_v1_message_command_auto_proto_msgTypes[241]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssessmentMemberServiceDownloadMyReportResponse.ProtoReflect.Descriptor instead.
+func (*AssessmentMemberServiceDownloadMyReportResponse) Descriptor() ([]byte, []int) {
+	return file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP(), []int{241}
+}
+
+func (x *AssessmentMemberServiceDownloadMyReportResponse) GetMimeType() string {
+	if x != nil {
+		return x.MimeType
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceDownloadMyReportResponse) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *AssessmentMemberServiceDownloadMyReportResponse) GetContent() []byte {
+	if x != nil {
+		return x.Content
+	}
+	return nil
+}
+
 var File_shared_assessment_v1_message_command_auto_proto protoreflect.FileDescriptor
 
 const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
-	"/shared/assessment/v1/message_command_auto.proto\x12\x14shared.assessment.v1\x1a$apicommon/v1/resource_metadata.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a-shared/assessment/v1/message_assessment.proto\"\xd7\x01\n" +
+	"/shared/assessment/v1/message_command_auto.proto\x12\x14shared.assessment.v1\x1a$apicommon/v1/resource_metadata.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a-shared/assessment/v1/message_assessment.proto\x1a-shared/assessment/v1/message_evaluation.proto\x1a)shared/assessment/v1/message_report.proto\x1a)shared/assessment/v1/message_result.proto\"\xd7\x01\n" +
 	"(AssessmentTenantServiceCreateBankRequest\x12:\n" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12\x1c\n" +
@@ -12801,7 +17471,7 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12,\n" +
 	"\rassignment_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fassignmentId\x128\n" +
 	"\x18expected_config_revision\x18\x03 \x01(\x03R\x16expectedConfigRevision\x12;\n" +
-	"\x05input\x18\x04 \x01(\v2%.shared.assessment.v1.AssignmentInputR\x05input\"\xfd\x03\n" +
+	"\x05input\x18\x04 \x01(\v2%.shared.assessment.v1.AssignmentInputR\x05input\"\xb6\x04\n" +
 	"-AssessmentTenantServiceSaveAssignmentResponse\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x02id\x12;\n" +
 	"\x05input\x18\x02 \x01(\v2%.shared.assessment.v1.AssignmentInputR\x05input\x12'\n" +
@@ -12815,7 +17485,8 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"pending_id\x18\t \x01(\tB\a\xbaH\x04r\x02(\x0fR\tpendingId\x12!\n" +
 	"\fai_suspended\x18\n" +
 	" \x01(\bR\vaiSuspended\x128\n" +
-	"\x13grading_plan_digest\x18\v \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x11gradingPlanDigest\"\xc2\x01\n" +
+	"\x13grading_plan_digest\x18\v \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x11gradingPlanDigest\x127\n" +
+	"\x13current_revision_id\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11currentRevisionId\"\xc2\x01\n" +
 	"4AssessmentTenantServiceListManagedAssignmentsRequest\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
@@ -12829,7 +17500,7 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\"O\n" +
 	"2AssessmentTenantServiceGetManagedAssignmentRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\"\x83\x04\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\"\xbc\x04\n" +
 	"3AssessmentTenantServiceGetManagedAssignmentResponse\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x02id\x12;\n" +
 	"\x05input\x18\x02 \x01(\v2%.shared.assessment.v1.AssignmentInputR\x05input\x12'\n" +
@@ -12843,7 +17514,8 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"pending_id\x18\t \x01(\tB\a\xbaH\x04r\x02(\x0fR\tpendingId\x12!\n" +
 	"\fai_suspended\x18\n" +
 	" \x01(\bR\vaiSuspended\x128\n" +
-	"\x13grading_plan_digest\x18\v \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x11gradingPlanDigest\"\xf6\x01\n" +
+	"\x13grading_plan_digest\x18\v \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x11gradingPlanDigest\x127\n" +
+	"\x13current_revision_id\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11currentRevisionId\"\xf6\x01\n" +
 	".AssessmentTenantServiceBeginRosterBatchRequest\x12:\n" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12.\n" +
@@ -12890,7 +17562,7 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\x0fdisclosure_mask\x18\a \x01(\x05H\x00R\x0edisclosureMask\x88\x01\x01\x12\xaa\x01\n" +
 	"\bclose_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampBs\xbaHp\xba\x01m\n" +
 	"\x1bassessment.close_at.seconds\x12\x18invalid second timestamp\x1a4this >= timestamp(0) && this == timestamp(int(this))R\acloseAtB\x12\n" +
-	"\x10_disclosure_mask\"\xff\x03\n" +
+	"\x10_disclosure_mask\"\xb8\x04\n" +
 	"/AssessmentTenantServiceChangeAssignmentResponse\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x02id\x12;\n" +
 	"\x05input\x18\x02 \x01(\v2%.shared.assessment.v1.AssignmentInputR\x05input\x12'\n" +
@@ -12904,7 +17576,8 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"pending_id\x18\t \x01(\tB\a\xbaH\x04r\x02(\x0fR\tpendingId\x12!\n" +
 	"\fai_suspended\x18\n" +
 	" \x01(\bR\vaiSuspended\x128\n" +
-	"\x13grading_plan_digest\x18\v \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x11gradingPlanDigest\"\x8f\x03\n" +
+	"\x13grading_plan_digest\x18\v \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x11gradingPlanDigest\x127\n" +
+	"\x13current_revision_id\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11currentRevisionId\"\x8f\x03\n" +
 	"-AssessmentTenantServiceAdjustCandidateRequest\x12:\n" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12;\n" +
@@ -12943,15 +17616,17 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
 	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\"\x93\x01\n" +
-	"6AssessmentTenantServiceGetParticipantSubmissionRequest\x12.\n" +
-	"\rsubmission_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fsubmissionId\x12)\n" +
+	"6AssessmentTenantServiceGetParticipantSubmissionRequest\x12(\n" +
+	"\n" +
+	"attempt_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\x12)\n" +
 	"\vreason_code\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\n" +
-	"reasonCode\"\xae\x02\n" +
-	"7AssessmentTenantServiceGetParticipantSubmissionResponse\x12,\n" +
-	"\rsubmission_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fsubmissionId\x12@\n" +
+	"reasonCodeJ\x04\b\x01\x10\x02\"\xae\x02\n" +
+	"7AssessmentTenantServiceGetParticipantSubmissionResponse\x12&\n" +
+	"\n" +
+	"attempt_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12@\n" +
 	"\tcandidate\x18\x02 \x01(\v2\".shared.assessment.v1.CandidateRefR\tcandidate\x12=\n" +
 	"\fsubmitted_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12D\n" +
-	"\x05items\x18\x04 \x03(\v2#.shared.assessment.v1.PresentedItemB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x05items\"\xcc\x01\n" +
+	"\x05items\x18\x04 \x03(\v2#.shared.assessment.v1.PresentedItemB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x05itemsJ\x04\b\x01\x10\x02\"\xcc\x01\n" +
 	"0AssessmentTenantServiceListManagedResultsRequest\x12.\n" +
 	"\rassignment_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x12\x1e\n" +
 	"\x04page\x18\x02 \x01(\x05B\n" +
@@ -12974,7 +17649,7 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12.\n" +
 	"\rassignment_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x12*\n" +
-	"\x06fields\x18\x03 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\t\"\x06r\x04 \x01(\x1fR\x06fields\x12)\n" +
+	"\x06fields\x18\x03 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\v\"\x06r\x04 \x01(\x1fR\x06fields\x12)\n" +
 	"\vreason_code\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\n" +
 	"reasonCode\"\xb2\x01\n" +
 	",AssessmentTenantServiceExportResultsResponse\x123\n" +
@@ -13031,17 +17706,15 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"attempt_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\x128\n" +
 	"\x18expected_answer_revision\x18\x03 \x01(\x03R\x16expectedAnswerRevision\x12O\n" +
-	"\flast_changes\x18\x04 \x03(\v2\".shared.assessment.v1.AnswerChangeB\b\xbaH\x05\x92\x01\x02\x102R\vlastChanges\"\xe4\x02\n" +
+	"\flast_changes\x18\x04 \x03(\v2\".shared.assessment.v1.AnswerChangeB\b\xbaH\x05\x92\x01\x02\x102R\vlastChanges\"\xc2\x02\n" +
 	".AssessmentTenantServiceSubmitMyAttemptResponse\x12&\n" +
-	"\n" +
-	"receipt_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\treceiptId\x12&\n" +
 	"\n" +
 	"attempt_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12=\n" +
 	"\fsubmitted_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12+\n" +
 	"\fsubmitted_by\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\vsubmittedBy\x12'\n" +
 	"\x0fanswer_revision\x18\x05 \x01(\x03R\x0eanswerRevision\x12\x1e\n" +
 	"\x05state\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12-\n" +
-	"\rgrading_state\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\fgradingState\"\xc8\x01\n" +
+	"\rgrading_state\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\fgradingStateJ\x04\b\x01\x10\x02\"\xc8\x01\n" +
 	",AssessmentTenantServiceListMyAttemptsRequest\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
@@ -13056,20 +17729,18 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\"V\n" +
 	"*AssessmentTenantServiceGetMyReceiptRequest\x12(\n" +
 	"\n" +
-	"attempt_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\"\xe1\x02\n" +
+	"attempt_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\"\xbf\x02\n" +
 	"+AssessmentTenantServiceGetMyReceiptResponse\x12&\n" +
-	"\n" +
-	"receipt_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\treceiptId\x12&\n" +
 	"\n" +
 	"attempt_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12=\n" +
 	"\fsubmitted_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12+\n" +
 	"\fsubmitted_by\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\vsubmittedBy\x12'\n" +
 	"\x0fanswer_revision\x18\x05 \x01(\x03R\x0eanswerRevision\x12\x1e\n" +
 	"\x05state\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12-\n" +
-	"\rgrading_state\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\fgradingState\"U\n" +
+	"\rgrading_state\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\fgradingStateJ\x04\b\x01\x10\x02\"U\n" +
 	")AssessmentTenantServiceGetMyResultRequest\x12(\n" +
 	"\n" +
-	"attempt_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\"\xc5\x04\n" +
+	"attempt_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\"\xdc\x05\n" +
 	"*AssessmentTenantServiceGetMyResultResponse\x12&\n" +
 	"\n" +
 	"attempt_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12$\n" +
@@ -13086,37 +17757,45 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\x06passed\x18\t \x01(\bH\x03R\x06passed\x88\x01\x01\x12C\n" +
 	"\x05items\x18\n" +
 	" \x03(\v2\".shared.assessment.v1.FeedbackItemB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x05items\x12=\n" +
-	"\fappeal_until\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vappealUntilB\x0e\n" +
+	"\fappeal_until\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vappealUntil\x12(\n" +
+	"\vrevision_id\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12&\n" +
+	"\n" +
+	"release_id\x18\r \x01(\tB\a\xbaH\x04r\x02(\x0fR\treleaseId\x12C\n" +
+	"\x06values\x18\x0e \x03(\v2 .shared.assessment.v1.ScoreValueB\t\xbaH\x06\x92\x01\x03\x10\x80\x01R\x06valuesB\x0e\n" +
 	"\f_total_unitsB\f\n" +
 	"\n" +
 	"_max_unitsB\x0e\n" +
 	"\f_grade_labelB\t\n" +
-	"\a_passed\"\xb6\x01\n" +
+	"\a_passed\"\xcb\x01\n" +
 	"-AssessmentTenantServiceRequestMyReviewRequest\x12:\n" +
 	"\n" +
-	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12&\n" +
-	"\tresult_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bresultId\x12!\n" +
-	"\x06reason\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\x06reason\"\x9a\x02\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12*\n" +
+	"\vrevision_id\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"revisionId\x12!\n" +
+	"\x06reason\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\x06reasonJ\x04\b\x02\x10\x03R\tresult_id\"\xaf\x02\n" +
 	".AssessmentTenantServiceRequestMyReviewResponse\x12$\n" +
-	"\tappeal_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bappealId\x12$\n" +
-	"\tresult_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bresultId\x12\x1e\n" +
+	"\tappeal_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bappealId\x12(\n" +
+	"\vrevision_id\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12\x1e\n" +
 	"\x05state\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12.\n" +
 	"\n" +
 	"resolution\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02H\x00R\n" +
 	"resolution\x88\x01\x01\x12=\n" +
 	"\fsubmitted_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAtB\r\n" +
-	"\v_resolution\"S\n" +
+	"\v_resolutionJ\x04\b\x02\x10\x03R\tresult_id\"S\n" +
 	")AssessmentTenantServiceGetMyAppealRequest\x12&\n" +
-	"\tappeal_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bappealId\"\x96\x02\n" +
+	"\tappeal_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bappealId\"\xab\x02\n" +
 	"*AssessmentTenantServiceGetMyAppealResponse\x12$\n" +
-	"\tappeal_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bappealId\x12$\n" +
-	"\tresult_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bresultId\x12\x1e\n" +
+	"\tappeal_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bappealId\x12(\n" +
+	"\vrevision_id\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12\x1e\n" +
 	"\x05state\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12.\n" +
 	"\n" +
 	"resolution\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02H\x00R\n" +
 	"resolution\x88\x01\x01\x12=\n" +
 	"\fsubmitted_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAtB\r\n" +
-	"\v_resolution\"\xc7\x01\n" +
+	"\v_resolutionJ\x04\b\x02\x10\x03R\tresult_id\"\xc7\x01\n" +
 	",AssessmentTenantServiceListMyMistakesRequest\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
@@ -13226,20 +17905,19 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"reasonCode\x12.\n" +
 	"\x0fai_grade_run_id\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\faiGradeRunId\x12$\n" +
 	"\badoption\x18\b \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\badoption\x12.\n" +
-	"\rchange_reason\x18\t \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\fchangeReason\"\xc9\x01\n" +
-	"-AssessmentTenantServiceRecordDecisionResponse\x12(\n" +
-	"\vdecision_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
-	"decisionId\x12\x1a\n" +
+	"\rchange_reason\x18\t \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\fchangeReason\"\xc7\x01\n" +
+	"-AssessmentTenantServiceRecordDecisionResponse\x12 \n" +
+	"\atask_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06taskId\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\x12\x1f\n" +
 	"\vscore_units\x18\x03 \x01(\x03R\n" +
 	"scoreUnits\x121\n" +
-	"\x10grading_round_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0egradingRoundId\"\x8e\x02\n" +
+	"\x10grading_round_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0egradingRoundIdJ\x04\b\x01\x10\x02\"\x8c\x02\n" +
 	"+AssessmentTenantServiceFinalizeGradeRequest\x12:\n" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x123\n" +
 	"\x10grading_round_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x0egradingRoundId\x128\n" +
-	"\x18expected_result_revision\x18\x03 \x01(\x03R\x16expectedResultRevision\x124\n" +
-	"\fdecision_ids\x18\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04 \x01(\x0fR\vdecisionIds\"\xf2\x04\n" +
+	"\x18expected_result_revision\x18\x03 \x01(\x03R\x16expectedResultRevision\x12,\n" +
+	"\btask_ids\x18\x05 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04 \x01(\x0fR\ataskIdsJ\x04\b\x04\x10\x05\"\xe7\a\n" +
 	",AssessmentTenantServiceFinalizeGradeResponse\x12&\n" +
 	"\n" +
 	"attempt_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12$\n" +
@@ -13255,14 +17933,25 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\breleased\x18\t \x01(\bR\breleased\x12@\n" +
 	"\tcandidate\x18\n" +
 	" \x01(\v2\".shared.assessment.v1.CandidateRefR\tcandidate\x12+\n" +
-	"\x11released_revision\x18\v \x01(\x03R\x10releasedRevision\x12,\n" +
-	"\rsubmission_id\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\fsubmissionId\x121\n" +
-	"\x10grading_round_id\x18\r \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0egradingRoundIdB\x0e\n" +
+	"\x11released_revision\x18\v \x01(\x03R\x10releasedRevision\x121\n" +
+	"\x10grading_round_id\x18\r \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0egradingRoundId\x12(\n" +
+	"\vrevision_id\x18\x0e \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12&\n" +
+	"\n" +
+	"release_id\x18\x0f \x01(\tB\a\xbaH\x04r\x02(\x0fR\treleaseId\x12C\n" +
+	"\x06values\x18\x10 \x03(\v2 .shared.assessment.v1.ScoreValueB\t\xbaH\x06\x92\x01\x03\x10\x80\x01R\x06values\x12\x1f\n" +
+	"\x06origin\x18\x11 \x01(\tB\a\xbaH\x04r\x02(\x1fR\x06origin\x12&\n" +
+	"\n" +
+	"target_key\x18\x12 \x01(\tB\a\xbaH\x04r\x02(\x7fR\ttargetKey\x129\n" +
+	"\x14released_revision_id\x18\x13 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12releasedRevisionId\x123\n" +
+	"\x11released_event_id\x18\x14 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0freleasedEventId\x12\x1c\n" +
+	"\teffective\x18\x15 \x01(\bR\teffective\x12-\n" +
+	"\x12selection_revision\x18\x16 \x01(\x03R\x11selectionRevisionB\x0e\n" +
 	"\f_total_unitsB\f\n" +
 	"\n" +
 	"_max_unitsB\x0e\n" +
 	"\f_grade_labelB\t\n" +
-	"\a_passed\"\xe4\x01\n" +
+	"\a_passedJ\x04\b\f\x10\r\"\xe4\x01\n" +
 	",AssessmentTenantServiceReleaseResultsRequest\x12:\n" +
 	"\n" +
 	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12.\n" +
@@ -13346,11 +18035,12 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"binding_id\x18\x05 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\tbindingId\"\x7f\n" +
 	"0AssessmentTenantServiceListGradingAgentsResponse\x127\n" +
 	"\x04data\x18\x01 \x03(\v2#.shared.assessment.v1.BindingChoiceR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xeb\x01\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xba\x02\n" +
 	"0AssessmentTenantServicePreviewGradingPlanRequest\x12.\n" +
 	"\rassignment_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x128\n" +
 	"\x18expected_config_revision\x18\x02 \x01(\x03R\x16expectedConfigRevision\x12M\n" +
-	"\x0eregrade_target\x18\x03 \x01(\v2&.shared.assessment.v1.RegradeSelectionR\rregradeTarget\"\xff\x01\n" +
+	"\x0eregrade_target\x18\x03 \x01(\v2&.shared.assessment.v1.RegradeSelectionR\rregradeTarget\x12M\n" +
+	"\x12desired_score_spec\x18\x04 \x01(\v2\x1f.shared.assessment.v1.ScoreSpecR\x10desiredScoreSpec\"\xff\x01\n" +
 	"1AssessmentTenantServicePreviewGradingPlanResponse\x122\n" +
 	"\x04plan\x18\x01 \x01(\v2\x1e.shared.assessment.v1.PlanViewR\x04plan\x12H\n" +
 	"\x06issues\x18\x02 \x03(\v2%.shared.assessment.v1.ValidationIssueB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x06issues\x12&\n" +
@@ -13393,7 +18083,319 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\x06higher\x18\t \x01(\x05R\x06higher\x12\x14\n" +
 	"\x05lower\x18\n" +
 	" \x01(\x05R\x05lower\x12,\n" +
-	"\x12same_total_changed\x18\v \x01(\x05R\x10sameTotalChanged\"\x87\x04\n" +
+	"\x12same_total_changed\x18\v \x01(\x05R\x10sameTotalChanged\"\xe6\x01\n" +
+	"5AssessmentTenantServiceSaveReportTemplateDraftRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x123\n" +
+	"\x04base\x18\x02 \x01(\v2\x1f.shared.assessment.v1.DraftBaseR\x04base\x12<\n" +
+	"\x04body\x18\x03 \x01(\v2(.shared.assessment.v1.ReportTemplateBodyR\x04body\"\xab\x01\n" +
+	"6AssessmentTenantServiceSaveReportTemplateDraftResponse\x123\n" +
+	"\x04info\x18\x01 \x01(\v2\x1f.shared.assessment.v1.DraftInfoR\x04info\x12<\n" +
+	"\x04body\x18\x02 \x01(\v2(.shared.assessment.v1.ReportTemplateBodyR\x04body\"\xab\x01\n" +
+	"8AssessmentTenantServiceDiscardReportTemplateDraftRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x123\n" +
+	"\x04base\x18\x02 \x01(\v2\x1f.shared.assessment.v1.DraftBaseR\x04base\"q\n" +
+	"9AssessmentTenantServiceDiscardReportTemplateDraftResponse\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x02id\x12\x1a\n" +
+	"\brevision\x18\x02 \x01(\x03R\brevision\"\xae\x01\n" +
+	"8AssessmentTenantServiceListReportTemplateVersionsRequest\x12*\n" +
+	"\vresource_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"resourceId\x12\x1e\n" +
+	"\x04page\x18\x02 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
+	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\xde\x01\n" +
+	"9AssessmentTenantServiceListReportTemplateVersionsResponse\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2$.shared.assessment.v1.VersionSummaryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x04data\x12\x1e\n" +
+	"\x04page\x18\x02 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
+	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\"\x8e\x01\n" +
+	"6AssessmentTenantServiceGetReportTemplateVersionRequest\x12*\n" +
+	"\vresource_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"resourceId\x12(\n" +
+	"\n" +
+	"version_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tversionId\"\xb1\x01\n" +
+	"7AssessmentTenantServiceGetReportTemplateVersionResponse\x128\n" +
+	"\x04info\x18\x01 \x01(\v2$.shared.assessment.v1.VersionSummaryR\x04info\x12<\n" +
+	"\x04body\x18\x02 \x01(\v2(.shared.assessment.v1.ReportTemplateBodyR\x04body\"\xa7\x03\n" +
+	"4AssessmentTenantServiceRestrictReportTemplateRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x129\n" +
+	"\x05guard\x18\x02 \x01(\v2#.shared.assessment.v1.ResourceGuardR\x05guard\x12*\n" +
+	"\vrestriction\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\vrestriction\x12)\n" +
+	"\vreason_code\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\n" +
+	"reasonCode\x12&\n" +
+	"\n" +
+	"version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12:\n" +
+	"\baudience\x18\x06 \x01(\v2\x1e.shared.assessment.v1.AudienceR\baudience\x12*\n" +
+	"\x0edisclosure_cap\x18\a \x01(\x05H\x00R\rdisclosureCap\x88\x01\x01B\x11\n" +
+	"\x0f_disclosure_cap\"z\n" +
+	"5AssessmentTenantServiceRestrictReportTemplateResponse\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x02id\x12'\n" +
+	"\x0faccess_revision\x18\x02 \x01(\x03R\x0eaccessRevision\"\x9d\x03\n" +
+	"8AssessmentTenantServiceListManagedReportTemplatesRequest\x12 \n" +
+	"\abank_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06bankId\x12\x1e\n" +
+	"\x04page\x18\x02 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
+	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12 \n" +
+	"\x06status\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x06status\x12D\n" +
+	"\bmetadata\x18\x05 \x01(\v2(.apicommon.v1.ResourceMetadataExpressionR\bmetadata\x12+\n" +
+	"\bbank_ids\x18\x06 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10@\"\x06r\x04 \x01(\x0fR\abankIds\x12\x1c\n" +
+	"\x04kind\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x04kind\x12(\n" +
+	"\n" +
+	"difficulty\x18\b \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\n" +
+	"difficulty\x12\x1a\n" +
+	"\x03use\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x03use\"\xdb\x01\n" +
+	"9AssessmentTenantServiceListManagedReportTemplatesResponse\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2!.shared.assessment.v1.CatalogItemB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x04data\x12\x1e\n" +
+	"\x04page\x18\x02 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
+	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\"\xff\x01\n" +
+	"+AssessmentTenantServiceComposeResultRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12.\n" +
+	"\rassignment_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x12(\n" +
+	"\n" +
+	"target_key\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\ttargetKey\x12:\n" +
+	"\x14expected_plan_digest\x18\x04 \x01(\tB\b\xbaH\x05r\x03\xa0\x01@R\x12expectedPlanDigest\"\xed\x02\n" +
+	",AssessmentTenantServiceComposeResultResponse\x12$\n" +
+	"\tresult_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bresultId\x12(\n" +
+	"\vrevision_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12&\n" +
+	"\n" +
+	"release_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\treleaseId\x12C\n" +
+	"\x06values\x18\x05 \x03(\v2 .shared.assessment.v1.ScoreValueB\t\xbaH\x06\x92\x01\x03\x10\x80\x01R\x06values\x12\x1f\n" +
+	"\x06origin\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x1fR\x06origin\x12\x1d\n" +
+	"\x05state\x18\a \x01(\tB\a\xbaH\x04r\x02(\x1fR\x05state\x12$\n" +
+	"\tchange_id\x18\b \x01(\tB\a\xbaH\x04r\x02(\x0fR\bchangeId\"\xe8\x01\n" +
+	"*AssessmentTenantServiceRevokeResultRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12&\n" +
+	"\tresult_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bresultId\x12*\n" +
+	"\vrevision_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"revisionId\x12*\n" +
+	"\vreason_code\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
+	"reasonCode\"\xec\x02\n" +
+	"+AssessmentTenantServiceRevokeResultResponse\x12$\n" +
+	"\tresult_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bresultId\x12(\n" +
+	"\vrevision_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12&\n" +
+	"\n" +
+	"release_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\treleaseId\x12C\n" +
+	"\x06values\x18\x05 \x03(\v2 .shared.assessment.v1.ScoreValueB\t\xbaH\x06\x92\x01\x03\x10\x80\x01R\x06values\x12\x1f\n" +
+	"\x06origin\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x1fR\x06origin\x12\x1d\n" +
+	"\x05state\x18\a \x01(\tB\a\xbaH\x04r\x02(\x1fR\x05state\x12$\n" +
+	"\tchange_id\x18\b \x01(\tB\a\xbaH\x04r\x02(\x0fR\bchangeId\"Q\n" +
+	"'AssessmentTenantServiceGetResultRequest\x12&\n" +
+	"\tresult_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bresultId\"\xe9\x02\n" +
+	"(AssessmentTenantServiceGetResultResponse\x12$\n" +
+	"\tresult_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bresultId\x12(\n" +
+	"\vrevision_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12&\n" +
+	"\n" +
+	"release_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\treleaseId\x12C\n" +
+	"\x06values\x18\x05 \x03(\v2 .shared.assessment.v1.ScoreValueB\t\xbaH\x06\x92\x01\x03\x10\x80\x01R\x06values\x12\x1f\n" +
+	"\x06origin\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x1fR\x06origin\x12\x1d\n" +
+	"\x05state\x18\a \x01(\tB\a\xbaH\x04r\x02(\x1fR\x05state\x12$\n" +
+	"\tchange_id\x18\b \x01(\tB\a\xbaH\x04r\x02(\x0fR\bchangeId\"\xca\x01\n" +
+	"3AssessmentTenantServiceListMyEvaluationTasksRequest\x12,\n" +
+	"\rassignment_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fassignmentId\x12\x1d\n" +
+	"\x05state\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x1fR\x05state\x12\x1e\n" +
+	"\x04page\x18\x03 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
+	"\tpage_size\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\xc4\x01\n" +
+	"4AssessmentTenantServiceListMyEvaluationTasksResponse\x12E\n" +
+	"\x04data\x18\x01 \x03(\v2'.shared.assessment.v1.EvaluationSummaryB\b\xbaH\x05\x92\x01\x02\x10dR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\"W\n" +
+	"1AssessmentTenantServiceGetMyEvaluationTaskRequest\x12\"\n" +
+	"\atask_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06taskId\"\x8a\x02\n" +
+	"2AssessmentTenantServiceGetMyEvaluationTaskResponse\x12;\n" +
+	"\x04task\x18\x01 \x01(\v2'.shared.assessment.v1.EvaluationSummaryR\x04task\x128\n" +
+	"\x04form\x18\x02 \x01(\v2$.shared.assessment.v1.EvaluationFormR\x04form\x128\n" +
+	"\x06rating\x18\x03 \x01(\v2 .shared.assessment.v1.RatingBodyR\x06rating\x12#\n" +
+	"\rreturn_reason\x18\x04 \x01(\tR\freturnReason\"\xfc\x01\n" +
+	"*AssessmentTenantServiceSaveMyRatingRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12\"\n" +
+	"\atask_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06taskId\x124\n" +
+	"\x11expected_revision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x128\n" +
+	"\x06rating\x18\x04 \x01(\v2 .shared.assessment.v1.RatingBodyR\x06rating\"\xbf\x03\n" +
+	"+AssessmentTenantServiceSaveMyRatingResponse\x12\x17\n" +
+	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12#\n" +
+	"\rassignment_id\x18\x02 \x01(\tR\fassignmentId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x1d\n" +
+	"\n" +
+	"target_key\x18\x04 \x01(\tR\ttargetKey\x12\x19\n" +
+	"\brole_key\x18\x05 \x01(\tR\aroleKey\x12\x19\n" +
+	"\bslot_key\x18\x06 \x01(\tR\aslotKey\x12\x19\n" +
+	"\bround_no\x18\a \x01(\x05R\aroundNo\x12\x14\n" +
+	"\x05state\x18\b \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\t \x01(\x03R\brevision\x121\n" +
+	"\x06due_at\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\x05dueAt\x12=\n" +
+	"\fsubmitted_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12(\n" +
+	"\x10previous_task_id\x18\f \x01(\tR\x0epreviousTaskId\"\xfe\x01\n" +
+	",AssessmentTenantServiceSubmitMyRatingRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12\"\n" +
+	"\atask_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06taskId\x124\n" +
+	"\x11expected_revision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x128\n" +
+	"\x06rating\x18\x04 \x01(\v2 .shared.assessment.v1.RatingBodyR\x06rating\"\xc1\x03\n" +
+	"-AssessmentTenantServiceSubmitMyRatingResponse\x12\x17\n" +
+	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12#\n" +
+	"\rassignment_id\x18\x02 \x01(\tR\fassignmentId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x1d\n" +
+	"\n" +
+	"target_key\x18\x04 \x01(\tR\ttargetKey\x12\x19\n" +
+	"\brole_key\x18\x05 \x01(\tR\aroleKey\x12\x19\n" +
+	"\bslot_key\x18\x06 \x01(\tR\aslotKey\x12\x19\n" +
+	"\bround_no\x18\a \x01(\x05R\aroundNo\x12\x14\n" +
+	"\x05state\x18\b \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\t \x01(\x03R\brevision\x121\n" +
+	"\x06due_at\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\x05dueAt\x12=\n" +
+	"\fsubmitted_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12(\n" +
+	"\x10previous_task_id\x18\f \x01(\tR\x0epreviousTaskId\"\xc6\x01\n" +
+	"/AssessmentTenantServiceListRatingReviewsRequest\x12,\n" +
+	"\rassignment_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fassignmentId\x12\x1d\n" +
+	"\x05state\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x1fR\x05state\x12\x1e\n" +
+	"\x04page\x18\x03 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
+	"\tpage_size\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\xc0\x01\n" +
+	"0AssessmentTenantServiceListRatingReviewsResponse\x12E\n" +
+	"\x04data\x18\x01 \x03(\v2'.shared.assessment.v1.EvaluationSummaryB\b\xbaH\x05\x92\x01\x02\x10dR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\"S\n" +
+	"-AssessmentTenantServiceGetRatingReviewRequest\x12\"\n" +
+	"\atask_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06taskId\"\x86\x02\n" +
+	".AssessmentTenantServiceGetRatingReviewResponse\x12;\n" +
+	"\x04task\x18\x01 \x01(\v2'.shared.assessment.v1.EvaluationSummaryR\x04task\x128\n" +
+	"\x04form\x18\x02 \x01(\v2$.shared.assessment.v1.EvaluationFormR\x04form\x128\n" +
+	"\x06rating\x18\x03 \x01(\v2 .shared.assessment.v1.RatingBodyR\x06rating\x12#\n" +
+	"\rreturn_reason\x18\x04 \x01(\tR\freturnReason\"\x9d\x02\n" +
+	"*AssessmentTenantServiceReviewRatingRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12\"\n" +
+	"\atask_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06taskId\x124\n" +
+	"\x11expected_revision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12-\n" +
+	"\x06action\x18\x04 \x01(\tB\x15\xbaH\x12r\x10R\x06acceptR\x06returnR\x06action\x12*\n" +
+	"\vreason_code\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
+	"reasonCode\"\xbf\x03\n" +
+	"+AssessmentTenantServiceReviewRatingResponse\x12\x17\n" +
+	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12#\n" +
+	"\rassignment_id\x18\x02 \x01(\tR\fassignmentId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x1d\n" +
+	"\n" +
+	"target_key\x18\x04 \x01(\tR\ttargetKey\x12\x19\n" +
+	"\brole_key\x18\x05 \x01(\tR\aroleKey\x12\x19\n" +
+	"\bslot_key\x18\x06 \x01(\tR\aslotKey\x12\x19\n" +
+	"\bround_no\x18\a \x01(\x05R\aroundNo\x12\x14\n" +
+	"\x05state\x18\b \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\t \x01(\x03R\brevision\x121\n" +
+	"\x06due_at\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\x05dueAt\x12=\n" +
+	"\fsubmitted_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12(\n" +
+	"\x10previous_task_id\x18\f \x01(\tR\x0epreviousTaskId\"\x8c\x02\n" +
+	"1AssessmentTenantServiceCalculateEvaluationRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12.\n" +
+	"\rassignment_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x12A\n" +
+	"\x18expected_config_revision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x16expectedConfigRevision\x12(\n" +
+	"\n" +
+	"target_key\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\ttargetKey\"\xb5\x01\n" +
+	"2AssessmentTenantServiceCalculateEvaluationResponse\x12,\n" +
+	"\x12result_revision_id\x18\x01 \x01(\tR\x10resultRevisionId\x124\n" +
+	"\x16assignment_revision_id\x18\x02 \x01(\tR\x14assignmentRevisionId\x12\x1b\n" +
+	"\tresult_id\x18\x03 \x01(\tR\bresultId\"\xfd\x02\n" +
+	")AssessmentTenantServiceIssueReportRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12.\n" +
+	"\rassignment_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fassignmentId\x127\n" +
+	"\x13template_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11templateVersionId\x12I\n" +
+	"\asources\x18\x04 \x03(\v2\".shared.assessment.v1.ReportSourceB\v\xbaH\b\x92\x01\x05\b\x01\x10\xf4\x03R\asources\x124\n" +
+	"\baudience\x18\x05 \x01(\tB\x18\xbaH\x15r\x13R\n" +
+	"individualR\x05groupR\baudience\x12*\n" +
+	"\vreason_code\x18\x06 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
+	"reasonCode\"\x8b\x02\n" +
+	"*AssessmentTenantServiceIssueReportResponse\x12&\n" +
+	"\n" +
+	"edition_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\teditionId\x12\x1e\n" +
+	"\x05title\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xfc\aR\x05title\x12#\n" +
+	"\baudience\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x1fR\baudience\x127\n" +
+	"\tissued_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\bissuedAt\x127\n" +
+	"\x13template_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11templateVersionId\"\x81\x03\n" +
+	"1AssessmentTenantServiceSetReportDisclosureRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12(\n" +
+	"\n" +
+	"edition_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\teditionId\x125\n" +
+	"\vreader_kind\x18\x03 \x01(\tB\x14\xbaH\x11r\x0fR\x05staffR\x06memberR\n" +
+	"readerKind\x12&\n" +
+	"\treader_id\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\breaderId\x124\n" +
+	"\x11expected_revision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\x12\x16\n" +
+	"\x06revoke\x18\x06 \x01(\bR\x06revoke\x129\n" +
+	"\n" +
+	"expires_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xbe\x01\n" +
+	"2AssessmentTenantServiceSetReportDisclosureResponse\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12\x1a\n" +
+	"\brevision\x18\x02 \x01(\x03R\brevision\x12\x18\n" +
+	"\arevoked\x18\x03 \x01(\bR\arevoked\x129\n" +
+	"\n" +
+	"expires_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xbf\x01\n" +
+	"+AssessmentTenantServiceIssueMyReportRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12(\n" +
+	"\n" +
+	"attempt_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\x12*\n" +
+	"\vrevision_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"revisionId\"\x8d\x02\n" +
+	",AssessmentTenantServiceIssueMyReportResponse\x12&\n" +
+	"\n" +
+	"edition_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\teditionId\x12\x1e\n" +
+	"\x05title\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xfc\aR\x05title\x12#\n" +
+	"\baudience\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x1fR\baudience\x127\n" +
+	"\tissued_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\bissuedAt\x127\n" +
+	"\x13template_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11templateVersionId\"y\n" +
+	"+AssessmentTenantServiceListMyReportsRequest\x12&\n" +
+	"\tpage_size\x18\x01 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\bpageSize\x12\"\n" +
+	"\bafter_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\aafterId\"\x93\x01\n" +
+	",AssessmentTenantServiceListMyReportsResponse\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2#.shared.assessment.v1.ReportSummaryB\b\xbaH\x05\x92\x01\x02\x102R\x04data\x12 \n" +
+	"\anext_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06nextId\"U\n" +
+	")AssessmentTenantServiceGetMyReportRequest\x12(\n" +
+	"\n" +
+	"edition_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\teditionId\"\xa7\x01\n" +
+	"*AssessmentTenantServiceGetMyReportResponse\x127\n" +
+	"\x04info\x18\x01 \x01(\v2#.shared.assessment.v1.ReportSummaryR\x04info\x12@\n" +
+	"\bdocument\x18\x02 \x01(\v2$.shared.assessment.v1.ReportDocumentR\bdocument\"\xd7\x01\n" +
+	"-AssessmentTenantServiceExportMyReportsRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x125\n" +
+	"\vedition_ids\x18\x02 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10\x14\x18\x01\"\x06r\x04 \x01(\x0fR\n" +
+	"editionIds\x123\n" +
+	"\x06format\x18\x03 \x01(\tB\x1b\xbaH\x18r\x16R\x04htmlR\x03pdfR\x04jsonR\x03csvR\x06format\"\x95\x01\n" +
+	".AssessmentTenantServiceExportMyReportsResponse\x12(\n" +
+	"\vartifact_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"artifactId\x129\n" +
+	"\n" +
+	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\\\n" +
+	".AssessmentTenantServiceDownloadMyReportRequest\x12*\n" +
+	"\vartifact_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"artifactId\"\xa3\x01\n" +
+	"/AssessmentTenantServiceDownloadMyReportResponse\x12$\n" +
+	"\tmime_type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fR\bmimeType\x12$\n" +
+	"\tfile_name\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\bfileName\x12$\n" +
+	"\acontent\x18\x03 \x01(\fB\n" +
+	"\xbaH\az\x05\x18\x80\x80\x80\x01R\acontent\"\x87\x04\n" +
 	"4AssessmentMemberServiceListVisibleAssignmentsRequest\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
@@ -13475,17 +18477,15 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"attempt_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\x128\n" +
 	"\x18expected_answer_revision\x18\x03 \x01(\x03R\x16expectedAnswerRevision\x12O\n" +
-	"\flast_changes\x18\x04 \x03(\v2\".shared.assessment.v1.AnswerChangeB\b\xbaH\x05\x92\x01\x02\x102R\vlastChanges\"\xe4\x02\n" +
+	"\flast_changes\x18\x04 \x03(\v2\".shared.assessment.v1.AnswerChangeB\b\xbaH\x05\x92\x01\x02\x102R\vlastChanges\"\xc2\x02\n" +
 	".AssessmentMemberServiceSubmitMyAttemptResponse\x12&\n" +
-	"\n" +
-	"receipt_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\treceiptId\x12&\n" +
 	"\n" +
 	"attempt_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12=\n" +
 	"\fsubmitted_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12+\n" +
 	"\fsubmitted_by\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\vsubmittedBy\x12'\n" +
 	"\x0fanswer_revision\x18\x05 \x01(\x03R\x0eanswerRevision\x12\x1e\n" +
 	"\x05state\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12-\n" +
-	"\rgrading_state\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\fgradingState\"\xc8\x01\n" +
+	"\rgrading_state\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\fgradingStateJ\x04\b\x01\x10\x02\"\xc8\x01\n" +
 	",AssessmentMemberServiceListMyAttemptsRequest\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
@@ -13500,20 +18500,18 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\"V\n" +
 	"*AssessmentMemberServiceGetMyReceiptRequest\x12(\n" +
 	"\n" +
-	"attempt_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\"\xe1\x02\n" +
+	"attempt_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\"\xbf\x02\n" +
 	"+AssessmentMemberServiceGetMyReceiptResponse\x12&\n" +
-	"\n" +
-	"receipt_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\treceiptId\x12&\n" +
 	"\n" +
 	"attempt_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12=\n" +
 	"\fsubmitted_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12+\n" +
 	"\fsubmitted_by\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\vsubmittedBy\x12'\n" +
 	"\x0fanswer_revision\x18\x05 \x01(\x03R\x0eanswerRevision\x12\x1e\n" +
 	"\x05state\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12-\n" +
-	"\rgrading_state\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\fgradingState\"U\n" +
+	"\rgrading_state\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\fgradingStateJ\x04\b\x01\x10\x02\"U\n" +
 	")AssessmentMemberServiceGetMyResultRequest\x12(\n" +
 	"\n" +
-	"attempt_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\"\xc5\x04\n" +
+	"attempt_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\"\xdc\x05\n" +
 	"*AssessmentMemberServiceGetMyResultResponse\x12&\n" +
 	"\n" +
 	"attempt_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tattemptId\x12$\n" +
@@ -13530,37 +18528,45 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"\x06passed\x18\t \x01(\bH\x03R\x06passed\x88\x01\x01\x12C\n" +
 	"\x05items\x18\n" +
 	" \x03(\v2\".shared.assessment.v1.FeedbackItemB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x05items\x12=\n" +
-	"\fappeal_until\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vappealUntilB\x0e\n" +
+	"\fappeal_until\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vappealUntil\x12(\n" +
+	"\vrevision_id\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12&\n" +
+	"\n" +
+	"release_id\x18\r \x01(\tB\a\xbaH\x04r\x02(\x0fR\treleaseId\x12C\n" +
+	"\x06values\x18\x0e \x03(\v2 .shared.assessment.v1.ScoreValueB\t\xbaH\x06\x92\x01\x03\x10\x80\x01R\x06valuesB\x0e\n" +
 	"\f_total_unitsB\f\n" +
 	"\n" +
 	"_max_unitsB\x0e\n" +
 	"\f_grade_labelB\t\n" +
-	"\a_passed\"\xb6\x01\n" +
+	"\a_passed\"\xcb\x01\n" +
 	"-AssessmentMemberServiceRequestMyReviewRequest\x12:\n" +
 	"\n" +
-	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12&\n" +
-	"\tresult_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bresultId\x12!\n" +
-	"\x06reason\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\x06reason\"\x9a\x02\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12*\n" +
+	"\vrevision_id\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"revisionId\x12!\n" +
+	"\x06reason\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\x06reasonJ\x04\b\x02\x10\x03R\tresult_id\"\xaf\x02\n" +
 	".AssessmentMemberServiceRequestMyReviewResponse\x12$\n" +
-	"\tappeal_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bappealId\x12$\n" +
-	"\tresult_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bresultId\x12\x1e\n" +
+	"\tappeal_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bappealId\x12(\n" +
+	"\vrevision_id\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12\x1e\n" +
 	"\x05state\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12.\n" +
 	"\n" +
 	"resolution\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02H\x00R\n" +
 	"resolution\x88\x01\x01\x12=\n" +
 	"\fsubmitted_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAtB\r\n" +
-	"\v_resolution\"S\n" +
+	"\v_resolutionJ\x04\b\x02\x10\x03R\tresult_id\"S\n" +
 	")AssessmentMemberServiceGetMyAppealRequest\x12&\n" +
-	"\tappeal_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bappealId\"\x96\x02\n" +
+	"\tappeal_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bappealId\"\xab\x02\n" +
 	"*AssessmentMemberServiceGetMyAppealResponse\x12$\n" +
-	"\tappeal_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bappealId\x12$\n" +
-	"\tresult_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bresultId\x12\x1e\n" +
+	"\tappeal_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bappealId\x12(\n" +
+	"\vrevision_id\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"revisionId\x12\x1e\n" +
 	"\x05state\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12.\n" +
 	"\n" +
 	"resolution\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02H\x00R\n" +
 	"resolution\x88\x01\x01\x12=\n" +
 	"\fsubmitted_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAtB\r\n" +
-	"\v_resolution\"\xc7\x01\n" +
+	"\v_resolutionJ\x04\b\x02\x10\x03R\tresult_id\"\xc7\x01\n" +
 	",AssessmentMemberServiceListMyMistakesRequest\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
@@ -13622,7 +18628,112 @@ const file_shared_assessment_v1_message_command_auto_proto_rawDesc = "" +
 	"*AssessmentMemberServiceSignMyMediaResponse\x12\x1b\n" +
 	"\x03url\x18\x01 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\x03url\x129\n" +
 	"\n" +
-	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAtBCZAgithub.com/zhixingdx/public/api/shared/assessment/v1;assessmentv1b\x06proto3"
+	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xca\x01\n" +
+	"3AssessmentMemberServiceListMyEvaluationTasksRequest\x12,\n" +
+	"\rassignment_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fassignmentId\x12\x1d\n" +
+	"\x05state\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x1fR\x05state\x12\x1e\n" +
+	"\x04page\x18\x03 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12&\n" +
+	"\tpage_size\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\xc4\x01\n" +
+	"4AssessmentMemberServiceListMyEvaluationTasksResponse\x12E\n" +
+	"\x04data\x18\x01 \x03(\v2'.shared.assessment.v1.EvaluationSummaryB\b\xbaH\x05\x92\x01\x02\x10dR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\"W\n" +
+	"1AssessmentMemberServiceGetMyEvaluationTaskRequest\x12\"\n" +
+	"\atask_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06taskId\"\x8a\x02\n" +
+	"2AssessmentMemberServiceGetMyEvaluationTaskResponse\x12;\n" +
+	"\x04task\x18\x01 \x01(\v2'.shared.assessment.v1.EvaluationSummaryR\x04task\x128\n" +
+	"\x04form\x18\x02 \x01(\v2$.shared.assessment.v1.EvaluationFormR\x04form\x128\n" +
+	"\x06rating\x18\x03 \x01(\v2 .shared.assessment.v1.RatingBodyR\x06rating\x12#\n" +
+	"\rreturn_reason\x18\x04 \x01(\tR\freturnReason\"\xfc\x01\n" +
+	"*AssessmentMemberServiceSaveMyRatingRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12\"\n" +
+	"\atask_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06taskId\x124\n" +
+	"\x11expected_revision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x128\n" +
+	"\x06rating\x18\x04 \x01(\v2 .shared.assessment.v1.RatingBodyR\x06rating\"\xbf\x03\n" +
+	"+AssessmentMemberServiceSaveMyRatingResponse\x12\x17\n" +
+	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12#\n" +
+	"\rassignment_id\x18\x02 \x01(\tR\fassignmentId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x1d\n" +
+	"\n" +
+	"target_key\x18\x04 \x01(\tR\ttargetKey\x12\x19\n" +
+	"\brole_key\x18\x05 \x01(\tR\aroleKey\x12\x19\n" +
+	"\bslot_key\x18\x06 \x01(\tR\aslotKey\x12\x19\n" +
+	"\bround_no\x18\a \x01(\x05R\aroundNo\x12\x14\n" +
+	"\x05state\x18\b \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\t \x01(\x03R\brevision\x121\n" +
+	"\x06due_at\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\x05dueAt\x12=\n" +
+	"\fsubmitted_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12(\n" +
+	"\x10previous_task_id\x18\f \x01(\tR\x0epreviousTaskId\"\xfe\x01\n" +
+	",AssessmentMemberServiceSubmitMyRatingRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12\"\n" +
+	"\atask_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06taskId\x124\n" +
+	"\x11expected_revision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x128\n" +
+	"\x06rating\x18\x04 \x01(\v2 .shared.assessment.v1.RatingBodyR\x06rating\"\xc1\x03\n" +
+	"-AssessmentMemberServiceSubmitMyRatingResponse\x12\x17\n" +
+	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12#\n" +
+	"\rassignment_id\x18\x02 \x01(\tR\fassignmentId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x1d\n" +
+	"\n" +
+	"target_key\x18\x04 \x01(\tR\ttargetKey\x12\x19\n" +
+	"\brole_key\x18\x05 \x01(\tR\aroleKey\x12\x19\n" +
+	"\bslot_key\x18\x06 \x01(\tR\aslotKey\x12\x19\n" +
+	"\bround_no\x18\a \x01(\x05R\aroundNo\x12\x14\n" +
+	"\x05state\x18\b \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\t \x01(\x03R\brevision\x121\n" +
+	"\x06due_at\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\x05dueAt\x12=\n" +
+	"\fsubmitted_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12(\n" +
+	"\x10previous_task_id\x18\f \x01(\tR\x0epreviousTaskId\"\xbf\x01\n" +
+	"+AssessmentMemberServiceIssueMyReportRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x12(\n" +
+	"\n" +
+	"attempt_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tattemptId\x12*\n" +
+	"\vrevision_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"revisionId\"\x8d\x02\n" +
+	",AssessmentMemberServiceIssueMyReportResponse\x12&\n" +
+	"\n" +
+	"edition_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\teditionId\x12\x1e\n" +
+	"\x05title\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xfc\aR\x05title\x12#\n" +
+	"\baudience\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x1fR\baudience\x127\n" +
+	"\tissued_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\bissuedAt\x127\n" +
+	"\x13template_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11templateVersionId\"y\n" +
+	"+AssessmentMemberServiceListMyReportsRequest\x12&\n" +
+	"\tpage_size\x18\x01 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\bpageSize\x12\"\n" +
+	"\bafter_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\aafterId\"\x93\x01\n" +
+	",AssessmentMemberServiceListMyReportsResponse\x12A\n" +
+	"\x04data\x18\x01 \x03(\v2#.shared.assessment.v1.ReportSummaryB\b\xbaH\x05\x92\x01\x02\x102R\x04data\x12 \n" +
+	"\anext_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06nextId\"U\n" +
+	")AssessmentMemberServiceGetMyReportRequest\x12(\n" +
+	"\n" +
+	"edition_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\teditionId\"\xa7\x01\n" +
+	"*AssessmentMemberServiceGetMyReportResponse\x127\n" +
+	"\x04info\x18\x01 \x01(\v2#.shared.assessment.v1.ReportSummaryR\x04info\x12@\n" +
+	"\bdocument\x18\x02 \x01(\v2$.shared.assessment.v1.ReportDocumentR\bdocument\"\xd7\x01\n" +
+	"-AssessmentMemberServiceExportMyReportsRequest\x12:\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\x1b\xbaH\x18r\x16 \x10(@2\x10^[a-zA-Z0-9_-]+$R\tcommandId\x125\n" +
+	"\vedition_ids\x18\x02 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10\x14\x18\x01\"\x06r\x04 \x01(\x0fR\n" +
+	"editionIds\x123\n" +
+	"\x06format\x18\x03 \x01(\tB\x1b\xbaH\x18r\x16R\x04htmlR\x03pdfR\x04jsonR\x03csvR\x06format\"\x95\x01\n" +
+	".AssessmentMemberServiceExportMyReportsResponse\x12(\n" +
+	"\vartifact_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"artifactId\x129\n" +
+	"\n" +
+	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\\\n" +
+	".AssessmentMemberServiceDownloadMyReportRequest\x12*\n" +
+	"\vartifact_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"artifactId\"\xa3\x01\n" +
+	"/AssessmentMemberServiceDownloadMyReportResponse\x12$\n" +
+	"\tmime_type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fR\bmimeType\x12$\n" +
+	"\tfile_name\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\bfileName\x12$\n" +
+	"\acontent\x18\x03 \x01(\fB\n" +
+	"\xbaH\az\x05\x18\x80\x80\x80\x01R\acontentBCZAgithub.com/zhixingdx/public/api/shared/assessment/v1;assessmentv1b\x06proto3"
 
 var (
 	file_shared_assessment_v1_message_command_auto_proto_rawDescOnce sync.Once
@@ -13636,388 +18747,522 @@ func file_shared_assessment_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_shared_assessment_v1_message_command_auto_proto_rawDescData
 }
 
-var file_shared_assessment_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 176)
+var file_shared_assessment_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 242)
 var file_shared_assessment_v1_message_command_auto_proto_goTypes = []any{
-	(*AssessmentTenantServiceCreateBankRequest)(nil),                // 0: shared.assessment.v1.AssessmentTenantServiceCreateBankRequest
-	(*AssessmentTenantServiceCreateBankResponse)(nil),               // 1: shared.assessment.v1.AssessmentTenantServiceCreateBankResponse
-	(*AssessmentTenantServiceListBanksRequest)(nil),                 // 2: shared.assessment.v1.AssessmentTenantServiceListBanksRequest
-	(*AssessmentTenantServiceListBanksResponse)(nil),                // 3: shared.assessment.v1.AssessmentTenantServiceListBanksResponse
-	(*AssessmentTenantServiceChangeBankRequest)(nil),                // 4: shared.assessment.v1.AssessmentTenantServiceChangeBankRequest
-	(*AssessmentTenantServiceChangeBankResponse)(nil),               // 5: shared.assessment.v1.AssessmentTenantServiceChangeBankResponse
-	(*AssessmentTenantServiceSetBankGrantRequest)(nil),              // 6: shared.assessment.v1.AssessmentTenantServiceSetBankGrantRequest
-	(*AssessmentTenantServiceSetBankGrantResponse)(nil),             // 7: shared.assessment.v1.AssessmentTenantServiceSetBankGrantResponse
-	(*AssessmentTenantServiceListComposableQuestionsRequest)(nil),   // 8: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsRequest
-	(*AssessmentTenantServiceListComposableQuestionsResponse)(nil),  // 9: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsResponse
-	(*AssessmentTenantServiceCleanOrphanDraftRequest)(nil),          // 10: shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftRequest
-	(*AssessmentTenantServiceCleanOrphanDraftResponse)(nil),         // 11: shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftResponse
-	(*AssessmentTenantServiceGetQuestionSecretRequest)(nil),         // 12: shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretRequest
-	(*AssessmentTenantServiceGetQuestionSecretResponse)(nil),        // 13: shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretResponse
-	(*AssessmentTenantServiceDeriveQuestionDraftRequest)(nil),       // 14: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftRequest
-	(*AssessmentTenantServiceDeriveQuestionDraftResponse)(nil),      // 15: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftResponse
-	(*AssessmentTenantServiceBuildPaperDraftRequest)(nil),           // 16: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest
-	(*AssessmentTenantServiceBuildPaperDraftResponse)(nil),          // 17: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftResponse
-	(*AssessmentTenantServiceValidatePaperRequest)(nil),             // 18: shared.assessment.v1.AssessmentTenantServiceValidatePaperRequest
-	(*AssessmentTenantServiceValidatePaperResponse)(nil),            // 19: shared.assessment.v1.AssessmentTenantServiceValidatePaperResponse
-	(*AssessmentTenantServiceSaveQuestionDraftRequest)(nil),         // 20: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest
-	(*AssessmentTenantServiceSaveQuestionDraftResponse)(nil),        // 21: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftResponse
-	(*AssessmentTenantServiceDiscardQuestionDraftRequest)(nil),      // 22: shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftRequest
-	(*AssessmentTenantServiceDiscardQuestionDraftResponse)(nil),     // 23: shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftResponse
-	(*AssessmentTenantServiceListQuestionVersionsRequest)(nil),      // 24: shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsRequest
-	(*AssessmentTenantServiceListQuestionVersionsResponse)(nil),     // 25: shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsResponse
-	(*AssessmentTenantServiceGetQuestionVersionRequest)(nil),        // 26: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionRequest
-	(*AssessmentTenantServiceGetQuestionVersionResponse)(nil),       // 27: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionResponse
-	(*AssessmentTenantServiceRestrictQuestionRequest)(nil),          // 28: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionRequest
-	(*AssessmentTenantServiceRestrictQuestionResponse)(nil),         // 29: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionResponse
-	(*AssessmentTenantServiceListManagedQuestionsRequest)(nil),      // 30: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsRequest
-	(*AssessmentTenantServiceListManagedQuestionsResponse)(nil),     // 31: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsResponse
-	(*AssessmentTenantServiceSaveRubricDraftRequest)(nil),           // 32: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftRequest
-	(*AssessmentTenantServiceSaveRubricDraftResponse)(nil),          // 33: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftResponse
-	(*AssessmentTenantServiceDiscardRubricDraftRequest)(nil),        // 34: shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftRequest
-	(*AssessmentTenantServiceDiscardRubricDraftResponse)(nil),       // 35: shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftResponse
-	(*AssessmentTenantServiceListRubricVersionsRequest)(nil),        // 36: shared.assessment.v1.AssessmentTenantServiceListRubricVersionsRequest
-	(*AssessmentTenantServiceListRubricVersionsResponse)(nil),       // 37: shared.assessment.v1.AssessmentTenantServiceListRubricVersionsResponse
-	(*AssessmentTenantServiceGetRubricVersionRequest)(nil),          // 38: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionRequest
-	(*AssessmentTenantServiceGetRubricVersionResponse)(nil),         // 39: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionResponse
-	(*AssessmentTenantServiceRestrictRubricRequest)(nil),            // 40: shared.assessment.v1.AssessmentTenantServiceRestrictRubricRequest
-	(*AssessmentTenantServiceRestrictRubricResponse)(nil),           // 41: shared.assessment.v1.AssessmentTenantServiceRestrictRubricResponse
-	(*AssessmentTenantServiceListManagedRubricsRequest)(nil),        // 42: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsRequest
-	(*AssessmentTenantServiceListManagedRubricsResponse)(nil),       // 43: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsResponse
-	(*AssessmentTenantServiceSavePaperDraftRequest)(nil),            // 44: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftRequest
-	(*AssessmentTenantServiceSavePaperDraftResponse)(nil),           // 45: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftResponse
-	(*AssessmentTenantServiceDiscardPaperDraftRequest)(nil),         // 46: shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftRequest
-	(*AssessmentTenantServiceDiscardPaperDraftResponse)(nil),        // 47: shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftResponse
-	(*AssessmentTenantServiceListPaperVersionsRequest)(nil),         // 48: shared.assessment.v1.AssessmentTenantServiceListPaperVersionsRequest
-	(*AssessmentTenantServiceListPaperVersionsResponse)(nil),        // 49: shared.assessment.v1.AssessmentTenantServiceListPaperVersionsResponse
-	(*AssessmentTenantServiceGetPaperVersionRequest)(nil),           // 50: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionRequest
-	(*AssessmentTenantServiceGetPaperVersionResponse)(nil),          // 51: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionResponse
-	(*AssessmentTenantServiceRestrictPaperRequest)(nil),             // 52: shared.assessment.v1.AssessmentTenantServiceRestrictPaperRequest
-	(*AssessmentTenantServiceRestrictPaperResponse)(nil),            // 53: shared.assessment.v1.AssessmentTenantServiceRestrictPaperResponse
-	(*AssessmentTenantServiceListManagedPapersRequest)(nil),         // 54: shared.assessment.v1.AssessmentTenantServiceListManagedPapersRequest
-	(*AssessmentTenantServiceListManagedPapersResponse)(nil),        // 55: shared.assessment.v1.AssessmentTenantServiceListManagedPapersResponse
-	(*AssessmentTenantServiceSaveAssignmentRequest)(nil),            // 56: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentRequest
-	(*AssessmentTenantServiceSaveAssignmentResponse)(nil),           // 57: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentResponse
-	(*AssessmentTenantServiceListManagedAssignmentsRequest)(nil),    // 58: shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsRequest
-	(*AssessmentTenantServiceListManagedAssignmentsResponse)(nil),   // 59: shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsResponse
-	(*AssessmentTenantServiceGetManagedAssignmentRequest)(nil),      // 60: shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentRequest
-	(*AssessmentTenantServiceGetManagedAssignmentResponse)(nil),     // 61: shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentResponse
-	(*AssessmentTenantServiceBeginRosterBatchRequest)(nil),          // 62: shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchRequest
-	(*AssessmentTenantServiceBeginRosterBatchResponse)(nil),         // 63: shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchResponse
-	(*AssessmentTenantServiceAppendRosterBatchRequest)(nil),         // 64: shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchRequest
-	(*AssessmentTenantServiceAppendRosterBatchResponse)(nil),        // 65: shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchResponse
-	(*AssessmentTenantServiceSealRosterBatchRequest)(nil),           // 66: shared.assessment.v1.AssessmentTenantServiceSealRosterBatchRequest
-	(*AssessmentTenantServiceSealRosterBatchResponse)(nil),          // 67: shared.assessment.v1.AssessmentTenantServiceSealRosterBatchResponse
-	(*AssessmentTenantServiceChangeAssignmentRequest)(nil),          // 68: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest
-	(*AssessmentTenantServiceChangeAssignmentResponse)(nil),         // 69: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentResponse
-	(*AssessmentTenantServiceAdjustCandidateRequest)(nil),           // 70: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateRequest
-	(*AssessmentTenantServiceAdjustCandidateResponse)(nil),          // 71: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateResponse
-	(*AssessmentTenantServiceGetRosterBatchRequest)(nil),            // 72: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchRequest
-	(*AssessmentTenantServiceGetRosterBatchResponse)(nil),           // 73: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchResponse
-	(*AssessmentTenantServiceListParticipantsRequest)(nil),          // 74: shared.assessment.v1.AssessmentTenantServiceListParticipantsRequest
-	(*AssessmentTenantServiceListParticipantsResponse)(nil),         // 75: shared.assessment.v1.AssessmentTenantServiceListParticipantsResponse
-	(*AssessmentTenantServiceGetParticipantSubmissionRequest)(nil),  // 76: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionRequest
-	(*AssessmentTenantServiceGetParticipantSubmissionResponse)(nil), // 77: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse
-	(*AssessmentTenantServiceListManagedResultsRequest)(nil),        // 78: shared.assessment.v1.AssessmentTenantServiceListManagedResultsRequest
-	(*AssessmentTenantServiceListManagedResultsResponse)(nil),       // 79: shared.assessment.v1.AssessmentTenantServiceListManagedResultsResponse
-	(*AssessmentTenantServiceDownloadResultsRequest)(nil),           // 80: shared.assessment.v1.AssessmentTenantServiceDownloadResultsRequest
-	(*AssessmentTenantServiceDownloadResultsResponse)(nil),          // 81: shared.assessment.v1.AssessmentTenantServiceDownloadResultsResponse
-	(*AssessmentTenantServiceExportResultsRequest)(nil),             // 82: shared.assessment.v1.AssessmentTenantServiceExportResultsRequest
-	(*AssessmentTenantServiceExportResultsResponse)(nil),            // 83: shared.assessment.v1.AssessmentTenantServiceExportResultsResponse
-	(*AssessmentTenantServiceStartMyAttemptRequest)(nil),            // 84: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptRequest
-	(*AssessmentTenantServiceStartMyAttemptResponse)(nil),           // 85: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse
-	(*AssessmentTenantServiceGetMyAttemptRequest)(nil),              // 86: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptRequest
-	(*AssessmentTenantServiceGetMyAttemptResponse)(nil),             // 87: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse
-	(*AssessmentTenantServiceSaveMyAnswersRequest)(nil),             // 88: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersRequest
-	(*AssessmentTenantServiceSaveMyAnswersResponse)(nil),            // 89: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersResponse
-	(*AssessmentTenantServiceSubmitMyAttemptRequest)(nil),           // 90: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptRequest
-	(*AssessmentTenantServiceSubmitMyAttemptResponse)(nil),          // 91: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptResponse
-	(*AssessmentTenantServiceListMyAttemptsRequest)(nil),            // 92: shared.assessment.v1.AssessmentTenantServiceListMyAttemptsRequest
-	(*AssessmentTenantServiceListMyAttemptsResponse)(nil),           // 93: shared.assessment.v1.AssessmentTenantServiceListMyAttemptsResponse
-	(*AssessmentTenantServiceGetMyReceiptRequest)(nil),              // 94: shared.assessment.v1.AssessmentTenantServiceGetMyReceiptRequest
-	(*AssessmentTenantServiceGetMyReceiptResponse)(nil),             // 95: shared.assessment.v1.AssessmentTenantServiceGetMyReceiptResponse
-	(*AssessmentTenantServiceGetMyResultRequest)(nil),               // 96: shared.assessment.v1.AssessmentTenantServiceGetMyResultRequest
-	(*AssessmentTenantServiceGetMyResultResponse)(nil),              // 97: shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse
-	(*AssessmentTenantServiceRequestMyReviewRequest)(nil),           // 98: shared.assessment.v1.AssessmentTenantServiceRequestMyReviewRequest
-	(*AssessmentTenantServiceRequestMyReviewResponse)(nil),          // 99: shared.assessment.v1.AssessmentTenantServiceRequestMyReviewResponse
-	(*AssessmentTenantServiceGetMyAppealRequest)(nil),               // 100: shared.assessment.v1.AssessmentTenantServiceGetMyAppealRequest
-	(*AssessmentTenantServiceGetMyAppealResponse)(nil),              // 101: shared.assessment.v1.AssessmentTenantServiceGetMyAppealResponse
-	(*AssessmentTenantServiceListMyMistakesRequest)(nil),            // 102: shared.assessment.v1.AssessmentTenantServiceListMyMistakesRequest
-	(*AssessmentTenantServiceListMyMistakesResponse)(nil),           // 103: shared.assessment.v1.AssessmentTenantServiceListMyMistakesResponse
-	(*AssessmentTenantServiceGetMyMistakeRequest)(nil),              // 104: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeRequest
-	(*AssessmentTenantServiceGetMyMistakeResponse)(nil),             // 105: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeResponse
-	(*AssessmentTenantServiceSetMyMistakeHiddenRequest)(nil),        // 106: shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenRequest
-	(*AssessmentTenantServiceSetMyMistakeHiddenResponse)(nil),       // 107: shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenResponse
-	(*AssessmentTenantServiceStartMyPracticeRequest)(nil),           // 108: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeRequest
-	(*AssessmentTenantServiceStartMyPracticeResponse)(nil),          // 109: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse
-	(*AssessmentTenantServiceSignMyMediaRequest)(nil),               // 110: shared.assessment.v1.AssessmentTenantServiceSignMyMediaRequest
-	(*AssessmentTenantServiceSignMyMediaResponse)(nil),              // 111: shared.assessment.v1.AssessmentTenantServiceSignMyMediaResponse
-	(*AssessmentTenantServiceAssignReviewRequest)(nil),              // 112: shared.assessment.v1.AssessmentTenantServiceAssignReviewRequest
-	(*AssessmentTenantServiceAssignReviewResponse)(nil),             // 113: shared.assessment.v1.AssessmentTenantServiceAssignReviewResponse
-	(*AssessmentTenantServiceListReviewTasksRequest)(nil),           // 114: shared.assessment.v1.AssessmentTenantServiceListReviewTasksRequest
-	(*AssessmentTenantServiceListReviewTasksResponse)(nil),          // 115: shared.assessment.v1.AssessmentTenantServiceListReviewTasksResponse
-	(*AssessmentTenantServiceGetReviewTaskRequest)(nil),             // 116: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskRequest
-	(*AssessmentTenantServiceGetReviewTaskResponse)(nil),            // 117: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse
-	(*AssessmentTenantServiceRecordDecisionRequest)(nil),            // 118: shared.assessment.v1.AssessmentTenantServiceRecordDecisionRequest
-	(*AssessmentTenantServiceRecordDecisionResponse)(nil),           // 119: shared.assessment.v1.AssessmentTenantServiceRecordDecisionResponse
-	(*AssessmentTenantServiceFinalizeGradeRequest)(nil),             // 120: shared.assessment.v1.AssessmentTenantServiceFinalizeGradeRequest
-	(*AssessmentTenantServiceFinalizeGradeResponse)(nil),            // 121: shared.assessment.v1.AssessmentTenantServiceFinalizeGradeResponse
-	(*AssessmentTenantServiceReleaseResultsRequest)(nil),            // 122: shared.assessment.v1.AssessmentTenantServiceReleaseResultsRequest
-	(*AssessmentTenantServiceReleaseResultsResponse)(nil),           // 123: shared.assessment.v1.AssessmentTenantServiceReleaseResultsResponse
-	(*AssessmentTenantServiceListAppealsRequest)(nil),               // 124: shared.assessment.v1.AssessmentTenantServiceListAppealsRequest
-	(*AssessmentTenantServiceListAppealsResponse)(nil),              // 125: shared.assessment.v1.AssessmentTenantServiceListAppealsResponse
-	(*AssessmentTenantServiceResolveAppealRequest)(nil),             // 126: shared.assessment.v1.AssessmentTenantServiceResolveAppealRequest
-	(*AssessmentTenantServiceResolveAppealResponse)(nil),            // 127: shared.assessment.v1.AssessmentTenantServiceResolveAppealResponse
-	(*AssessmentTenantServicePreviewRegradeRequest)(nil),            // 128: shared.assessment.v1.AssessmentTenantServicePreviewRegradeRequest
-	(*AssessmentTenantServicePreviewRegradeResponse)(nil),           // 129: shared.assessment.v1.AssessmentTenantServicePreviewRegradeResponse
-	(*AssessmentTenantServiceApplyRegradeRequest)(nil),              // 130: shared.assessment.v1.AssessmentTenantServiceApplyRegradeRequest
-	(*AssessmentTenantServiceApplyRegradeResponse)(nil),             // 131: shared.assessment.v1.AssessmentTenantServiceApplyRegradeResponse
-	(*AssessmentTenantServiceGetRegradeProgressRequest)(nil),        // 132: shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressRequest
-	(*AssessmentTenantServiceGetRegradeProgressResponse)(nil),       // 133: shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressResponse
-	(*AssessmentTenantServiceListGradingAgentsRequest)(nil),         // 134: shared.assessment.v1.AssessmentTenantServiceListGradingAgentsRequest
-	(*AssessmentTenantServiceListGradingAgentsResponse)(nil),        // 135: shared.assessment.v1.AssessmentTenantServiceListGradingAgentsResponse
-	(*AssessmentTenantServicePreviewGradingPlanRequest)(nil),        // 136: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanRequest
-	(*AssessmentTenantServicePreviewGradingPlanResponse)(nil),       // 137: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanResponse
-	(*AssessmentTenantServiceGetGradingPlanRequest)(nil),            // 138: shared.assessment.v1.AssessmentTenantServiceGetGradingPlanRequest
-	(*AssessmentTenantServiceGetGradingPlanResponse)(nil),           // 139: shared.assessment.v1.AssessmentTenantServiceGetGradingPlanResponse
-	(*AssessmentTenantServiceListAiGradeRunsRequest)(nil),           // 140: shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsRequest
-	(*AssessmentTenantServiceListAiGradeRunsResponse)(nil),          // 141: shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsResponse
-	(*AssessmentTenantServiceGetGradingEffectsRequest)(nil),         // 142: shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsRequest
-	(*AssessmentTenantServiceGetGradingEffectsResponse)(nil),        // 143: shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsResponse
-	(*AssessmentMemberServiceListVisibleAssignmentsRequest)(nil),    // 144: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsRequest
-	(*AssessmentMemberServiceListVisibleAssignmentsResponse)(nil),   // 145: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsResponse
-	(*AssessmentMemberServiceGetVisibleAssignmentRequest)(nil),      // 146: shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentRequest
-	(*AssessmentMemberServiceGetVisibleAssignmentResponse)(nil),     // 147: shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentResponse
-	(*AssessmentMemberServiceStartMyAttemptRequest)(nil),            // 148: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptRequest
-	(*AssessmentMemberServiceStartMyAttemptResponse)(nil),           // 149: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse
-	(*AssessmentMemberServiceGetMyAttemptRequest)(nil),              // 150: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptRequest
-	(*AssessmentMemberServiceGetMyAttemptResponse)(nil),             // 151: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse
-	(*AssessmentMemberServiceSaveMyAnswersRequest)(nil),             // 152: shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersRequest
-	(*AssessmentMemberServiceSaveMyAnswersResponse)(nil),            // 153: shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersResponse
-	(*AssessmentMemberServiceSubmitMyAttemptRequest)(nil),           // 154: shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptRequest
-	(*AssessmentMemberServiceSubmitMyAttemptResponse)(nil),          // 155: shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptResponse
-	(*AssessmentMemberServiceListMyAttemptsRequest)(nil),            // 156: shared.assessment.v1.AssessmentMemberServiceListMyAttemptsRequest
-	(*AssessmentMemberServiceListMyAttemptsResponse)(nil),           // 157: shared.assessment.v1.AssessmentMemberServiceListMyAttemptsResponse
-	(*AssessmentMemberServiceGetMyReceiptRequest)(nil),              // 158: shared.assessment.v1.AssessmentMemberServiceGetMyReceiptRequest
-	(*AssessmentMemberServiceGetMyReceiptResponse)(nil),             // 159: shared.assessment.v1.AssessmentMemberServiceGetMyReceiptResponse
-	(*AssessmentMemberServiceGetMyResultRequest)(nil),               // 160: shared.assessment.v1.AssessmentMemberServiceGetMyResultRequest
-	(*AssessmentMemberServiceGetMyResultResponse)(nil),              // 161: shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse
-	(*AssessmentMemberServiceRequestMyReviewRequest)(nil),           // 162: shared.assessment.v1.AssessmentMemberServiceRequestMyReviewRequest
-	(*AssessmentMemberServiceRequestMyReviewResponse)(nil),          // 163: shared.assessment.v1.AssessmentMemberServiceRequestMyReviewResponse
-	(*AssessmentMemberServiceGetMyAppealRequest)(nil),               // 164: shared.assessment.v1.AssessmentMemberServiceGetMyAppealRequest
-	(*AssessmentMemberServiceGetMyAppealResponse)(nil),              // 165: shared.assessment.v1.AssessmentMemberServiceGetMyAppealResponse
-	(*AssessmentMemberServiceListMyMistakesRequest)(nil),            // 166: shared.assessment.v1.AssessmentMemberServiceListMyMistakesRequest
-	(*AssessmentMemberServiceListMyMistakesResponse)(nil),           // 167: shared.assessment.v1.AssessmentMemberServiceListMyMistakesResponse
-	(*AssessmentMemberServiceGetMyMistakeRequest)(nil),              // 168: shared.assessment.v1.AssessmentMemberServiceGetMyMistakeRequest
-	(*AssessmentMemberServiceGetMyMistakeResponse)(nil),             // 169: shared.assessment.v1.AssessmentMemberServiceGetMyMistakeResponse
-	(*AssessmentMemberServiceSetMyMistakeHiddenRequest)(nil),        // 170: shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenRequest
-	(*AssessmentMemberServiceSetMyMistakeHiddenResponse)(nil),       // 171: shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenResponse
-	(*AssessmentMemberServiceStartMyPracticeRequest)(nil),           // 172: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeRequest
-	(*AssessmentMemberServiceStartMyPracticeResponse)(nil),          // 173: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse
-	(*AssessmentMemberServiceSignMyMediaRequest)(nil),               // 174: shared.assessment.v1.AssessmentMemberServiceSignMyMediaRequest
-	(*AssessmentMemberServiceSignMyMediaResponse)(nil),              // 175: shared.assessment.v1.AssessmentMemberServiceSignMyMediaResponse
-	(*BankView)(nil),                      // 176: shared.assessment.v1.BankView
-	(*timestamppb.Timestamp)(nil),         // 177: google.protobuf.Timestamp
-	(*v1.ResourceMetadataExpression)(nil), // 178: apicommon.v1.ResourceMetadataExpression
-	(*CatalogItem)(nil),                   // 179: shared.assessment.v1.CatalogItem
-	(*DraftBase)(nil),                     // 180: shared.assessment.v1.DraftBase
-	(*SecretSpec)(nil),                    // 181: shared.assessment.v1.SecretSpec
-	(*DraftInfo)(nil),                     // 182: shared.assessment.v1.DraftInfo
-	(*QuestionBody)(nil),                  // 183: shared.assessment.v1.QuestionBody
-	(*Blueprint)(nil),                     // 184: shared.assessment.v1.Blueprint
-	(*ScoringSpec)(nil),                   // 185: shared.assessment.v1.ScoringSpec
-	(*PaperDraftView)(nil),                // 186: shared.assessment.v1.PaperDraftView
-	(*ValidationIssue)(nil),               // 187: shared.assessment.v1.ValidationIssue
-	(*Audience)(nil),                      // 188: shared.assessment.v1.Audience
-	(*SecretChange)(nil),                  // 189: shared.assessment.v1.SecretChange
-	(*VersionSummary)(nil),                // 190: shared.assessment.v1.VersionSummary
-	(*ResourceGuard)(nil),                 // 191: shared.assessment.v1.ResourceGuard
-	(*RubricBody)(nil),                    // 192: shared.assessment.v1.RubricBody
-	(*PaperBody)(nil),                     // 193: shared.assessment.v1.PaperBody
-	(*AssignmentInput)(nil),               // 194: shared.assessment.v1.AssignmentInput
-	(*AssignmentAdminView)(nil),           // 195: shared.assessment.v1.AssignmentAdminView
-	(*RosterInput)(nil),                   // 196: shared.assessment.v1.RosterInput
-	(*AssignmentGuard)(nil),               // 197: shared.assessment.v1.AssignmentGuard
-	(*CandidateRef)(nil),                  // 198: shared.assessment.v1.CandidateRef
-	(*RosterSnapshot)(nil),                // 199: shared.assessment.v1.RosterSnapshot
-	(*Participant)(nil),                   // 200: shared.assessment.v1.Participant
-	(*PresentedItem)(nil),                 // 201: shared.assessment.v1.PresentedItem
-	(*ResultAdminView)(nil),               // 202: shared.assessment.v1.ResultAdminView
-	(*AnswerChange)(nil),                  // 203: shared.assessment.v1.AnswerChange
-	(*AttemptSummary)(nil),                // 204: shared.assessment.v1.AttemptSummary
-	(*FeedbackItem)(nil),                  // 205: shared.assessment.v1.FeedbackItem
-	(*MistakeView)(nil),                   // 206: shared.assessment.v1.MistakeView
-	(*MistakeEvidence)(nil),               // 207: shared.assessment.v1.MistakeEvidence
-	(*TaskSummary)(nil),                   // 208: shared.assessment.v1.TaskSummary
-	(*GradeSuggestion)(nil),               // 209: shared.assessment.v1.GradeSuggestion
-	(*PriorDecision)(nil),                 // 210: shared.assessment.v1.PriorDecision
-	(*Dimension)(nil),                     // 211: shared.assessment.v1.Dimension
-	(*ReleaseTarget)(nil),                 // 212: shared.assessment.v1.ReleaseTarget
-	(*ReleaseLine)(nil),                   // 213: shared.assessment.v1.ReleaseLine
-	(*AppealAdminView)(nil),               // 214: shared.assessment.v1.AppealAdminView
-	(*AppealView)(nil),                    // 215: shared.assessment.v1.AppealView
-	(*RegradeCorrection)(nil),             // 216: shared.assessment.v1.RegradeCorrection
-	(*RegradeSelection)(nil),              // 217: shared.assessment.v1.RegradeSelection
-	(*BindingChoice)(nil),                 // 218: shared.assessment.v1.BindingChoice
-	(*PlanView)(nil),                      // 219: shared.assessment.v1.PlanView
-	(*BindingView)(nil),                   // 220: shared.assessment.v1.BindingView
-	(*RunSummary)(nil),                    // 221: shared.assessment.v1.RunSummary
-	(*AssignmentView)(nil),                // 222: shared.assessment.v1.AssignmentView
+	(*AssessmentTenantServiceCreateBankRequest)(nil),                  // 0: shared.assessment.v1.AssessmentTenantServiceCreateBankRequest
+	(*AssessmentTenantServiceCreateBankResponse)(nil),                 // 1: shared.assessment.v1.AssessmentTenantServiceCreateBankResponse
+	(*AssessmentTenantServiceListBanksRequest)(nil),                   // 2: shared.assessment.v1.AssessmentTenantServiceListBanksRequest
+	(*AssessmentTenantServiceListBanksResponse)(nil),                  // 3: shared.assessment.v1.AssessmentTenantServiceListBanksResponse
+	(*AssessmentTenantServiceChangeBankRequest)(nil),                  // 4: shared.assessment.v1.AssessmentTenantServiceChangeBankRequest
+	(*AssessmentTenantServiceChangeBankResponse)(nil),                 // 5: shared.assessment.v1.AssessmentTenantServiceChangeBankResponse
+	(*AssessmentTenantServiceSetBankGrantRequest)(nil),                // 6: shared.assessment.v1.AssessmentTenantServiceSetBankGrantRequest
+	(*AssessmentTenantServiceSetBankGrantResponse)(nil),               // 7: shared.assessment.v1.AssessmentTenantServiceSetBankGrantResponse
+	(*AssessmentTenantServiceListComposableQuestionsRequest)(nil),     // 8: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsRequest
+	(*AssessmentTenantServiceListComposableQuestionsResponse)(nil),    // 9: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsResponse
+	(*AssessmentTenantServiceCleanOrphanDraftRequest)(nil),            // 10: shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftRequest
+	(*AssessmentTenantServiceCleanOrphanDraftResponse)(nil),           // 11: shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftResponse
+	(*AssessmentTenantServiceGetQuestionSecretRequest)(nil),           // 12: shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretRequest
+	(*AssessmentTenantServiceGetQuestionSecretResponse)(nil),          // 13: shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretResponse
+	(*AssessmentTenantServiceDeriveQuestionDraftRequest)(nil),         // 14: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftRequest
+	(*AssessmentTenantServiceDeriveQuestionDraftResponse)(nil),        // 15: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftResponse
+	(*AssessmentTenantServiceBuildPaperDraftRequest)(nil),             // 16: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest
+	(*AssessmentTenantServiceBuildPaperDraftResponse)(nil),            // 17: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftResponse
+	(*AssessmentTenantServiceValidatePaperRequest)(nil),               // 18: shared.assessment.v1.AssessmentTenantServiceValidatePaperRequest
+	(*AssessmentTenantServiceValidatePaperResponse)(nil),              // 19: shared.assessment.v1.AssessmentTenantServiceValidatePaperResponse
+	(*AssessmentTenantServiceSaveQuestionDraftRequest)(nil),           // 20: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest
+	(*AssessmentTenantServiceSaveQuestionDraftResponse)(nil),          // 21: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftResponse
+	(*AssessmentTenantServiceDiscardQuestionDraftRequest)(nil),        // 22: shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftRequest
+	(*AssessmentTenantServiceDiscardQuestionDraftResponse)(nil),       // 23: shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftResponse
+	(*AssessmentTenantServiceListQuestionVersionsRequest)(nil),        // 24: shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsRequest
+	(*AssessmentTenantServiceListQuestionVersionsResponse)(nil),       // 25: shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsResponse
+	(*AssessmentTenantServiceGetQuestionVersionRequest)(nil),          // 26: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionRequest
+	(*AssessmentTenantServiceGetQuestionVersionResponse)(nil),         // 27: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionResponse
+	(*AssessmentTenantServiceRestrictQuestionRequest)(nil),            // 28: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionRequest
+	(*AssessmentTenantServiceRestrictQuestionResponse)(nil),           // 29: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionResponse
+	(*AssessmentTenantServiceListManagedQuestionsRequest)(nil),        // 30: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsRequest
+	(*AssessmentTenantServiceListManagedQuestionsResponse)(nil),       // 31: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsResponse
+	(*AssessmentTenantServiceSaveRubricDraftRequest)(nil),             // 32: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftRequest
+	(*AssessmentTenantServiceSaveRubricDraftResponse)(nil),            // 33: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftResponse
+	(*AssessmentTenantServiceDiscardRubricDraftRequest)(nil),          // 34: shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftRequest
+	(*AssessmentTenantServiceDiscardRubricDraftResponse)(nil),         // 35: shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftResponse
+	(*AssessmentTenantServiceListRubricVersionsRequest)(nil),          // 36: shared.assessment.v1.AssessmentTenantServiceListRubricVersionsRequest
+	(*AssessmentTenantServiceListRubricVersionsResponse)(nil),         // 37: shared.assessment.v1.AssessmentTenantServiceListRubricVersionsResponse
+	(*AssessmentTenantServiceGetRubricVersionRequest)(nil),            // 38: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionRequest
+	(*AssessmentTenantServiceGetRubricVersionResponse)(nil),           // 39: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionResponse
+	(*AssessmentTenantServiceRestrictRubricRequest)(nil),              // 40: shared.assessment.v1.AssessmentTenantServiceRestrictRubricRequest
+	(*AssessmentTenantServiceRestrictRubricResponse)(nil),             // 41: shared.assessment.v1.AssessmentTenantServiceRestrictRubricResponse
+	(*AssessmentTenantServiceListManagedRubricsRequest)(nil),          // 42: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsRequest
+	(*AssessmentTenantServiceListManagedRubricsResponse)(nil),         // 43: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsResponse
+	(*AssessmentTenantServiceSavePaperDraftRequest)(nil),              // 44: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftRequest
+	(*AssessmentTenantServiceSavePaperDraftResponse)(nil),             // 45: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftResponse
+	(*AssessmentTenantServiceDiscardPaperDraftRequest)(nil),           // 46: shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftRequest
+	(*AssessmentTenantServiceDiscardPaperDraftResponse)(nil),          // 47: shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftResponse
+	(*AssessmentTenantServiceListPaperVersionsRequest)(nil),           // 48: shared.assessment.v1.AssessmentTenantServiceListPaperVersionsRequest
+	(*AssessmentTenantServiceListPaperVersionsResponse)(nil),          // 49: shared.assessment.v1.AssessmentTenantServiceListPaperVersionsResponse
+	(*AssessmentTenantServiceGetPaperVersionRequest)(nil),             // 50: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionRequest
+	(*AssessmentTenantServiceGetPaperVersionResponse)(nil),            // 51: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionResponse
+	(*AssessmentTenantServiceRestrictPaperRequest)(nil),               // 52: shared.assessment.v1.AssessmentTenantServiceRestrictPaperRequest
+	(*AssessmentTenantServiceRestrictPaperResponse)(nil),              // 53: shared.assessment.v1.AssessmentTenantServiceRestrictPaperResponse
+	(*AssessmentTenantServiceListManagedPapersRequest)(nil),           // 54: shared.assessment.v1.AssessmentTenantServiceListManagedPapersRequest
+	(*AssessmentTenantServiceListManagedPapersResponse)(nil),          // 55: shared.assessment.v1.AssessmentTenantServiceListManagedPapersResponse
+	(*AssessmentTenantServiceSaveAssignmentRequest)(nil),              // 56: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentRequest
+	(*AssessmentTenantServiceSaveAssignmentResponse)(nil),             // 57: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentResponse
+	(*AssessmentTenantServiceListManagedAssignmentsRequest)(nil),      // 58: shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsRequest
+	(*AssessmentTenantServiceListManagedAssignmentsResponse)(nil),     // 59: shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsResponse
+	(*AssessmentTenantServiceGetManagedAssignmentRequest)(nil),        // 60: shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentRequest
+	(*AssessmentTenantServiceGetManagedAssignmentResponse)(nil),       // 61: shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentResponse
+	(*AssessmentTenantServiceBeginRosterBatchRequest)(nil),            // 62: shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchRequest
+	(*AssessmentTenantServiceBeginRosterBatchResponse)(nil),           // 63: shared.assessment.v1.AssessmentTenantServiceBeginRosterBatchResponse
+	(*AssessmentTenantServiceAppendRosterBatchRequest)(nil),           // 64: shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchRequest
+	(*AssessmentTenantServiceAppendRosterBatchResponse)(nil),          // 65: shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchResponse
+	(*AssessmentTenantServiceSealRosterBatchRequest)(nil),             // 66: shared.assessment.v1.AssessmentTenantServiceSealRosterBatchRequest
+	(*AssessmentTenantServiceSealRosterBatchResponse)(nil),            // 67: shared.assessment.v1.AssessmentTenantServiceSealRosterBatchResponse
+	(*AssessmentTenantServiceChangeAssignmentRequest)(nil),            // 68: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest
+	(*AssessmentTenantServiceChangeAssignmentResponse)(nil),           // 69: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentResponse
+	(*AssessmentTenantServiceAdjustCandidateRequest)(nil),             // 70: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateRequest
+	(*AssessmentTenantServiceAdjustCandidateResponse)(nil),            // 71: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateResponse
+	(*AssessmentTenantServiceGetRosterBatchRequest)(nil),              // 72: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchRequest
+	(*AssessmentTenantServiceGetRosterBatchResponse)(nil),             // 73: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchResponse
+	(*AssessmentTenantServiceListParticipantsRequest)(nil),            // 74: shared.assessment.v1.AssessmentTenantServiceListParticipantsRequest
+	(*AssessmentTenantServiceListParticipantsResponse)(nil),           // 75: shared.assessment.v1.AssessmentTenantServiceListParticipantsResponse
+	(*AssessmentTenantServiceGetParticipantSubmissionRequest)(nil),    // 76: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionRequest
+	(*AssessmentTenantServiceGetParticipantSubmissionResponse)(nil),   // 77: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse
+	(*AssessmentTenantServiceListManagedResultsRequest)(nil),          // 78: shared.assessment.v1.AssessmentTenantServiceListManagedResultsRequest
+	(*AssessmentTenantServiceListManagedResultsResponse)(nil),         // 79: shared.assessment.v1.AssessmentTenantServiceListManagedResultsResponse
+	(*AssessmentTenantServiceDownloadResultsRequest)(nil),             // 80: shared.assessment.v1.AssessmentTenantServiceDownloadResultsRequest
+	(*AssessmentTenantServiceDownloadResultsResponse)(nil),            // 81: shared.assessment.v1.AssessmentTenantServiceDownloadResultsResponse
+	(*AssessmentTenantServiceExportResultsRequest)(nil),               // 82: shared.assessment.v1.AssessmentTenantServiceExportResultsRequest
+	(*AssessmentTenantServiceExportResultsResponse)(nil),              // 83: shared.assessment.v1.AssessmentTenantServiceExportResultsResponse
+	(*AssessmentTenantServiceStartMyAttemptRequest)(nil),              // 84: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptRequest
+	(*AssessmentTenantServiceStartMyAttemptResponse)(nil),             // 85: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse
+	(*AssessmentTenantServiceGetMyAttemptRequest)(nil),                // 86: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptRequest
+	(*AssessmentTenantServiceGetMyAttemptResponse)(nil),               // 87: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse
+	(*AssessmentTenantServiceSaveMyAnswersRequest)(nil),               // 88: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersRequest
+	(*AssessmentTenantServiceSaveMyAnswersResponse)(nil),              // 89: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersResponse
+	(*AssessmentTenantServiceSubmitMyAttemptRequest)(nil),             // 90: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptRequest
+	(*AssessmentTenantServiceSubmitMyAttemptResponse)(nil),            // 91: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptResponse
+	(*AssessmentTenantServiceListMyAttemptsRequest)(nil),              // 92: shared.assessment.v1.AssessmentTenantServiceListMyAttemptsRequest
+	(*AssessmentTenantServiceListMyAttemptsResponse)(nil),             // 93: shared.assessment.v1.AssessmentTenantServiceListMyAttemptsResponse
+	(*AssessmentTenantServiceGetMyReceiptRequest)(nil),                // 94: shared.assessment.v1.AssessmentTenantServiceGetMyReceiptRequest
+	(*AssessmentTenantServiceGetMyReceiptResponse)(nil),               // 95: shared.assessment.v1.AssessmentTenantServiceGetMyReceiptResponse
+	(*AssessmentTenantServiceGetMyResultRequest)(nil),                 // 96: shared.assessment.v1.AssessmentTenantServiceGetMyResultRequest
+	(*AssessmentTenantServiceGetMyResultResponse)(nil),                // 97: shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse
+	(*AssessmentTenantServiceRequestMyReviewRequest)(nil),             // 98: shared.assessment.v1.AssessmentTenantServiceRequestMyReviewRequest
+	(*AssessmentTenantServiceRequestMyReviewResponse)(nil),            // 99: shared.assessment.v1.AssessmentTenantServiceRequestMyReviewResponse
+	(*AssessmentTenantServiceGetMyAppealRequest)(nil),                 // 100: shared.assessment.v1.AssessmentTenantServiceGetMyAppealRequest
+	(*AssessmentTenantServiceGetMyAppealResponse)(nil),                // 101: shared.assessment.v1.AssessmentTenantServiceGetMyAppealResponse
+	(*AssessmentTenantServiceListMyMistakesRequest)(nil),              // 102: shared.assessment.v1.AssessmentTenantServiceListMyMistakesRequest
+	(*AssessmentTenantServiceListMyMistakesResponse)(nil),             // 103: shared.assessment.v1.AssessmentTenantServiceListMyMistakesResponse
+	(*AssessmentTenantServiceGetMyMistakeRequest)(nil),                // 104: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeRequest
+	(*AssessmentTenantServiceGetMyMistakeResponse)(nil),               // 105: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeResponse
+	(*AssessmentTenantServiceSetMyMistakeHiddenRequest)(nil),          // 106: shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenRequest
+	(*AssessmentTenantServiceSetMyMistakeHiddenResponse)(nil),         // 107: shared.assessment.v1.AssessmentTenantServiceSetMyMistakeHiddenResponse
+	(*AssessmentTenantServiceStartMyPracticeRequest)(nil),             // 108: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeRequest
+	(*AssessmentTenantServiceStartMyPracticeResponse)(nil),            // 109: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse
+	(*AssessmentTenantServiceSignMyMediaRequest)(nil),                 // 110: shared.assessment.v1.AssessmentTenantServiceSignMyMediaRequest
+	(*AssessmentTenantServiceSignMyMediaResponse)(nil),                // 111: shared.assessment.v1.AssessmentTenantServiceSignMyMediaResponse
+	(*AssessmentTenantServiceAssignReviewRequest)(nil),                // 112: shared.assessment.v1.AssessmentTenantServiceAssignReviewRequest
+	(*AssessmentTenantServiceAssignReviewResponse)(nil),               // 113: shared.assessment.v1.AssessmentTenantServiceAssignReviewResponse
+	(*AssessmentTenantServiceListReviewTasksRequest)(nil),             // 114: shared.assessment.v1.AssessmentTenantServiceListReviewTasksRequest
+	(*AssessmentTenantServiceListReviewTasksResponse)(nil),            // 115: shared.assessment.v1.AssessmentTenantServiceListReviewTasksResponse
+	(*AssessmentTenantServiceGetReviewTaskRequest)(nil),               // 116: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskRequest
+	(*AssessmentTenantServiceGetReviewTaskResponse)(nil),              // 117: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse
+	(*AssessmentTenantServiceRecordDecisionRequest)(nil),              // 118: shared.assessment.v1.AssessmentTenantServiceRecordDecisionRequest
+	(*AssessmentTenantServiceRecordDecisionResponse)(nil),             // 119: shared.assessment.v1.AssessmentTenantServiceRecordDecisionResponse
+	(*AssessmentTenantServiceFinalizeGradeRequest)(nil),               // 120: shared.assessment.v1.AssessmentTenantServiceFinalizeGradeRequest
+	(*AssessmentTenantServiceFinalizeGradeResponse)(nil),              // 121: shared.assessment.v1.AssessmentTenantServiceFinalizeGradeResponse
+	(*AssessmentTenantServiceReleaseResultsRequest)(nil),              // 122: shared.assessment.v1.AssessmentTenantServiceReleaseResultsRequest
+	(*AssessmentTenantServiceReleaseResultsResponse)(nil),             // 123: shared.assessment.v1.AssessmentTenantServiceReleaseResultsResponse
+	(*AssessmentTenantServiceListAppealsRequest)(nil),                 // 124: shared.assessment.v1.AssessmentTenantServiceListAppealsRequest
+	(*AssessmentTenantServiceListAppealsResponse)(nil),                // 125: shared.assessment.v1.AssessmentTenantServiceListAppealsResponse
+	(*AssessmentTenantServiceResolveAppealRequest)(nil),               // 126: shared.assessment.v1.AssessmentTenantServiceResolveAppealRequest
+	(*AssessmentTenantServiceResolveAppealResponse)(nil),              // 127: shared.assessment.v1.AssessmentTenantServiceResolveAppealResponse
+	(*AssessmentTenantServicePreviewRegradeRequest)(nil),              // 128: shared.assessment.v1.AssessmentTenantServicePreviewRegradeRequest
+	(*AssessmentTenantServicePreviewRegradeResponse)(nil),             // 129: shared.assessment.v1.AssessmentTenantServicePreviewRegradeResponse
+	(*AssessmentTenantServiceApplyRegradeRequest)(nil),                // 130: shared.assessment.v1.AssessmentTenantServiceApplyRegradeRequest
+	(*AssessmentTenantServiceApplyRegradeResponse)(nil),               // 131: shared.assessment.v1.AssessmentTenantServiceApplyRegradeResponse
+	(*AssessmentTenantServiceGetRegradeProgressRequest)(nil),          // 132: shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressRequest
+	(*AssessmentTenantServiceGetRegradeProgressResponse)(nil),         // 133: shared.assessment.v1.AssessmentTenantServiceGetRegradeProgressResponse
+	(*AssessmentTenantServiceListGradingAgentsRequest)(nil),           // 134: shared.assessment.v1.AssessmentTenantServiceListGradingAgentsRequest
+	(*AssessmentTenantServiceListGradingAgentsResponse)(nil),          // 135: shared.assessment.v1.AssessmentTenantServiceListGradingAgentsResponse
+	(*AssessmentTenantServicePreviewGradingPlanRequest)(nil),          // 136: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanRequest
+	(*AssessmentTenantServicePreviewGradingPlanResponse)(nil),         // 137: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanResponse
+	(*AssessmentTenantServiceGetGradingPlanRequest)(nil),              // 138: shared.assessment.v1.AssessmentTenantServiceGetGradingPlanRequest
+	(*AssessmentTenantServiceGetGradingPlanResponse)(nil),             // 139: shared.assessment.v1.AssessmentTenantServiceGetGradingPlanResponse
+	(*AssessmentTenantServiceListAiGradeRunsRequest)(nil),             // 140: shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsRequest
+	(*AssessmentTenantServiceListAiGradeRunsResponse)(nil),            // 141: shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsResponse
+	(*AssessmentTenantServiceGetGradingEffectsRequest)(nil),           // 142: shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsRequest
+	(*AssessmentTenantServiceGetGradingEffectsResponse)(nil),          // 143: shared.assessment.v1.AssessmentTenantServiceGetGradingEffectsResponse
+	(*AssessmentTenantServiceSaveReportTemplateDraftRequest)(nil),     // 144: shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftRequest
+	(*AssessmentTenantServiceSaveReportTemplateDraftResponse)(nil),    // 145: shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftResponse
+	(*AssessmentTenantServiceDiscardReportTemplateDraftRequest)(nil),  // 146: shared.assessment.v1.AssessmentTenantServiceDiscardReportTemplateDraftRequest
+	(*AssessmentTenantServiceDiscardReportTemplateDraftResponse)(nil), // 147: shared.assessment.v1.AssessmentTenantServiceDiscardReportTemplateDraftResponse
+	(*AssessmentTenantServiceListReportTemplateVersionsRequest)(nil),  // 148: shared.assessment.v1.AssessmentTenantServiceListReportTemplateVersionsRequest
+	(*AssessmentTenantServiceListReportTemplateVersionsResponse)(nil), // 149: shared.assessment.v1.AssessmentTenantServiceListReportTemplateVersionsResponse
+	(*AssessmentTenantServiceGetReportTemplateVersionRequest)(nil),    // 150: shared.assessment.v1.AssessmentTenantServiceGetReportTemplateVersionRequest
+	(*AssessmentTenantServiceGetReportTemplateVersionResponse)(nil),   // 151: shared.assessment.v1.AssessmentTenantServiceGetReportTemplateVersionResponse
+	(*AssessmentTenantServiceRestrictReportTemplateRequest)(nil),      // 152: shared.assessment.v1.AssessmentTenantServiceRestrictReportTemplateRequest
+	(*AssessmentTenantServiceRestrictReportTemplateResponse)(nil),     // 153: shared.assessment.v1.AssessmentTenantServiceRestrictReportTemplateResponse
+	(*AssessmentTenantServiceListManagedReportTemplatesRequest)(nil),  // 154: shared.assessment.v1.AssessmentTenantServiceListManagedReportTemplatesRequest
+	(*AssessmentTenantServiceListManagedReportTemplatesResponse)(nil), // 155: shared.assessment.v1.AssessmentTenantServiceListManagedReportTemplatesResponse
+	(*AssessmentTenantServiceComposeResultRequest)(nil),               // 156: shared.assessment.v1.AssessmentTenantServiceComposeResultRequest
+	(*AssessmentTenantServiceComposeResultResponse)(nil),              // 157: shared.assessment.v1.AssessmentTenantServiceComposeResultResponse
+	(*AssessmentTenantServiceRevokeResultRequest)(nil),                // 158: shared.assessment.v1.AssessmentTenantServiceRevokeResultRequest
+	(*AssessmentTenantServiceRevokeResultResponse)(nil),               // 159: shared.assessment.v1.AssessmentTenantServiceRevokeResultResponse
+	(*AssessmentTenantServiceGetResultRequest)(nil),                   // 160: shared.assessment.v1.AssessmentTenantServiceGetResultRequest
+	(*AssessmentTenantServiceGetResultResponse)(nil),                  // 161: shared.assessment.v1.AssessmentTenantServiceGetResultResponse
+	(*AssessmentTenantServiceListMyEvaluationTasksRequest)(nil),       // 162: shared.assessment.v1.AssessmentTenantServiceListMyEvaluationTasksRequest
+	(*AssessmentTenantServiceListMyEvaluationTasksResponse)(nil),      // 163: shared.assessment.v1.AssessmentTenantServiceListMyEvaluationTasksResponse
+	(*AssessmentTenantServiceGetMyEvaluationTaskRequest)(nil),         // 164: shared.assessment.v1.AssessmentTenantServiceGetMyEvaluationTaskRequest
+	(*AssessmentTenantServiceGetMyEvaluationTaskResponse)(nil),        // 165: shared.assessment.v1.AssessmentTenantServiceGetMyEvaluationTaskResponse
+	(*AssessmentTenantServiceSaveMyRatingRequest)(nil),                // 166: shared.assessment.v1.AssessmentTenantServiceSaveMyRatingRequest
+	(*AssessmentTenantServiceSaveMyRatingResponse)(nil),               // 167: shared.assessment.v1.AssessmentTenantServiceSaveMyRatingResponse
+	(*AssessmentTenantServiceSubmitMyRatingRequest)(nil),              // 168: shared.assessment.v1.AssessmentTenantServiceSubmitMyRatingRequest
+	(*AssessmentTenantServiceSubmitMyRatingResponse)(nil),             // 169: shared.assessment.v1.AssessmentTenantServiceSubmitMyRatingResponse
+	(*AssessmentTenantServiceListRatingReviewsRequest)(nil),           // 170: shared.assessment.v1.AssessmentTenantServiceListRatingReviewsRequest
+	(*AssessmentTenantServiceListRatingReviewsResponse)(nil),          // 171: shared.assessment.v1.AssessmentTenantServiceListRatingReviewsResponse
+	(*AssessmentTenantServiceGetRatingReviewRequest)(nil),             // 172: shared.assessment.v1.AssessmentTenantServiceGetRatingReviewRequest
+	(*AssessmentTenantServiceGetRatingReviewResponse)(nil),            // 173: shared.assessment.v1.AssessmentTenantServiceGetRatingReviewResponse
+	(*AssessmentTenantServiceReviewRatingRequest)(nil),                // 174: shared.assessment.v1.AssessmentTenantServiceReviewRatingRequest
+	(*AssessmentTenantServiceReviewRatingResponse)(nil),               // 175: shared.assessment.v1.AssessmentTenantServiceReviewRatingResponse
+	(*AssessmentTenantServiceCalculateEvaluationRequest)(nil),         // 176: shared.assessment.v1.AssessmentTenantServiceCalculateEvaluationRequest
+	(*AssessmentTenantServiceCalculateEvaluationResponse)(nil),        // 177: shared.assessment.v1.AssessmentTenantServiceCalculateEvaluationResponse
+	(*AssessmentTenantServiceIssueReportRequest)(nil),                 // 178: shared.assessment.v1.AssessmentTenantServiceIssueReportRequest
+	(*AssessmentTenantServiceIssueReportResponse)(nil),                // 179: shared.assessment.v1.AssessmentTenantServiceIssueReportResponse
+	(*AssessmentTenantServiceSetReportDisclosureRequest)(nil),         // 180: shared.assessment.v1.AssessmentTenantServiceSetReportDisclosureRequest
+	(*AssessmentTenantServiceSetReportDisclosureResponse)(nil),        // 181: shared.assessment.v1.AssessmentTenantServiceSetReportDisclosureResponse
+	(*AssessmentTenantServiceIssueMyReportRequest)(nil),               // 182: shared.assessment.v1.AssessmentTenantServiceIssueMyReportRequest
+	(*AssessmentTenantServiceIssueMyReportResponse)(nil),              // 183: shared.assessment.v1.AssessmentTenantServiceIssueMyReportResponse
+	(*AssessmentTenantServiceListMyReportsRequest)(nil),               // 184: shared.assessment.v1.AssessmentTenantServiceListMyReportsRequest
+	(*AssessmentTenantServiceListMyReportsResponse)(nil),              // 185: shared.assessment.v1.AssessmentTenantServiceListMyReportsResponse
+	(*AssessmentTenantServiceGetMyReportRequest)(nil),                 // 186: shared.assessment.v1.AssessmentTenantServiceGetMyReportRequest
+	(*AssessmentTenantServiceGetMyReportResponse)(nil),                // 187: shared.assessment.v1.AssessmentTenantServiceGetMyReportResponse
+	(*AssessmentTenantServiceExportMyReportsRequest)(nil),             // 188: shared.assessment.v1.AssessmentTenantServiceExportMyReportsRequest
+	(*AssessmentTenantServiceExportMyReportsResponse)(nil),            // 189: shared.assessment.v1.AssessmentTenantServiceExportMyReportsResponse
+	(*AssessmentTenantServiceDownloadMyReportRequest)(nil),            // 190: shared.assessment.v1.AssessmentTenantServiceDownloadMyReportRequest
+	(*AssessmentTenantServiceDownloadMyReportResponse)(nil),           // 191: shared.assessment.v1.AssessmentTenantServiceDownloadMyReportResponse
+	(*AssessmentMemberServiceListVisibleAssignmentsRequest)(nil),      // 192: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsRequest
+	(*AssessmentMemberServiceListVisibleAssignmentsResponse)(nil),     // 193: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsResponse
+	(*AssessmentMemberServiceGetVisibleAssignmentRequest)(nil),        // 194: shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentRequest
+	(*AssessmentMemberServiceGetVisibleAssignmentResponse)(nil),       // 195: shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentResponse
+	(*AssessmentMemberServiceStartMyAttemptRequest)(nil),              // 196: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptRequest
+	(*AssessmentMemberServiceStartMyAttemptResponse)(nil),             // 197: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse
+	(*AssessmentMemberServiceGetMyAttemptRequest)(nil),                // 198: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptRequest
+	(*AssessmentMemberServiceGetMyAttemptResponse)(nil),               // 199: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse
+	(*AssessmentMemberServiceSaveMyAnswersRequest)(nil),               // 200: shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersRequest
+	(*AssessmentMemberServiceSaveMyAnswersResponse)(nil),              // 201: shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersResponse
+	(*AssessmentMemberServiceSubmitMyAttemptRequest)(nil),             // 202: shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptRequest
+	(*AssessmentMemberServiceSubmitMyAttemptResponse)(nil),            // 203: shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptResponse
+	(*AssessmentMemberServiceListMyAttemptsRequest)(nil),              // 204: shared.assessment.v1.AssessmentMemberServiceListMyAttemptsRequest
+	(*AssessmentMemberServiceListMyAttemptsResponse)(nil),             // 205: shared.assessment.v1.AssessmentMemberServiceListMyAttemptsResponse
+	(*AssessmentMemberServiceGetMyReceiptRequest)(nil),                // 206: shared.assessment.v1.AssessmentMemberServiceGetMyReceiptRequest
+	(*AssessmentMemberServiceGetMyReceiptResponse)(nil),               // 207: shared.assessment.v1.AssessmentMemberServiceGetMyReceiptResponse
+	(*AssessmentMemberServiceGetMyResultRequest)(nil),                 // 208: shared.assessment.v1.AssessmentMemberServiceGetMyResultRequest
+	(*AssessmentMemberServiceGetMyResultResponse)(nil),                // 209: shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse
+	(*AssessmentMemberServiceRequestMyReviewRequest)(nil),             // 210: shared.assessment.v1.AssessmentMemberServiceRequestMyReviewRequest
+	(*AssessmentMemberServiceRequestMyReviewResponse)(nil),            // 211: shared.assessment.v1.AssessmentMemberServiceRequestMyReviewResponse
+	(*AssessmentMemberServiceGetMyAppealRequest)(nil),                 // 212: shared.assessment.v1.AssessmentMemberServiceGetMyAppealRequest
+	(*AssessmentMemberServiceGetMyAppealResponse)(nil),                // 213: shared.assessment.v1.AssessmentMemberServiceGetMyAppealResponse
+	(*AssessmentMemberServiceListMyMistakesRequest)(nil),              // 214: shared.assessment.v1.AssessmentMemberServiceListMyMistakesRequest
+	(*AssessmentMemberServiceListMyMistakesResponse)(nil),             // 215: shared.assessment.v1.AssessmentMemberServiceListMyMistakesResponse
+	(*AssessmentMemberServiceGetMyMistakeRequest)(nil),                // 216: shared.assessment.v1.AssessmentMemberServiceGetMyMistakeRequest
+	(*AssessmentMemberServiceGetMyMistakeResponse)(nil),               // 217: shared.assessment.v1.AssessmentMemberServiceGetMyMistakeResponse
+	(*AssessmentMemberServiceSetMyMistakeHiddenRequest)(nil),          // 218: shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenRequest
+	(*AssessmentMemberServiceSetMyMistakeHiddenResponse)(nil),         // 219: shared.assessment.v1.AssessmentMemberServiceSetMyMistakeHiddenResponse
+	(*AssessmentMemberServiceStartMyPracticeRequest)(nil),             // 220: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeRequest
+	(*AssessmentMemberServiceStartMyPracticeResponse)(nil),            // 221: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse
+	(*AssessmentMemberServiceSignMyMediaRequest)(nil),                 // 222: shared.assessment.v1.AssessmentMemberServiceSignMyMediaRequest
+	(*AssessmentMemberServiceSignMyMediaResponse)(nil),                // 223: shared.assessment.v1.AssessmentMemberServiceSignMyMediaResponse
+	(*AssessmentMemberServiceListMyEvaluationTasksRequest)(nil),       // 224: shared.assessment.v1.AssessmentMemberServiceListMyEvaluationTasksRequest
+	(*AssessmentMemberServiceListMyEvaluationTasksResponse)(nil),      // 225: shared.assessment.v1.AssessmentMemberServiceListMyEvaluationTasksResponse
+	(*AssessmentMemberServiceGetMyEvaluationTaskRequest)(nil),         // 226: shared.assessment.v1.AssessmentMemberServiceGetMyEvaluationTaskRequest
+	(*AssessmentMemberServiceGetMyEvaluationTaskResponse)(nil),        // 227: shared.assessment.v1.AssessmentMemberServiceGetMyEvaluationTaskResponse
+	(*AssessmentMemberServiceSaveMyRatingRequest)(nil),                // 228: shared.assessment.v1.AssessmentMemberServiceSaveMyRatingRequest
+	(*AssessmentMemberServiceSaveMyRatingResponse)(nil),               // 229: shared.assessment.v1.AssessmentMemberServiceSaveMyRatingResponse
+	(*AssessmentMemberServiceSubmitMyRatingRequest)(nil),              // 230: shared.assessment.v1.AssessmentMemberServiceSubmitMyRatingRequest
+	(*AssessmentMemberServiceSubmitMyRatingResponse)(nil),             // 231: shared.assessment.v1.AssessmentMemberServiceSubmitMyRatingResponse
+	(*AssessmentMemberServiceIssueMyReportRequest)(nil),               // 232: shared.assessment.v1.AssessmentMemberServiceIssueMyReportRequest
+	(*AssessmentMemberServiceIssueMyReportResponse)(nil),              // 233: shared.assessment.v1.AssessmentMemberServiceIssueMyReportResponse
+	(*AssessmentMemberServiceListMyReportsRequest)(nil),               // 234: shared.assessment.v1.AssessmentMemberServiceListMyReportsRequest
+	(*AssessmentMemberServiceListMyReportsResponse)(nil),              // 235: shared.assessment.v1.AssessmentMemberServiceListMyReportsResponse
+	(*AssessmentMemberServiceGetMyReportRequest)(nil),                 // 236: shared.assessment.v1.AssessmentMemberServiceGetMyReportRequest
+	(*AssessmentMemberServiceGetMyReportResponse)(nil),                // 237: shared.assessment.v1.AssessmentMemberServiceGetMyReportResponse
+	(*AssessmentMemberServiceExportMyReportsRequest)(nil),             // 238: shared.assessment.v1.AssessmentMemberServiceExportMyReportsRequest
+	(*AssessmentMemberServiceExportMyReportsResponse)(nil),            // 239: shared.assessment.v1.AssessmentMemberServiceExportMyReportsResponse
+	(*AssessmentMemberServiceDownloadMyReportRequest)(nil),            // 240: shared.assessment.v1.AssessmentMemberServiceDownloadMyReportRequest
+	(*AssessmentMemberServiceDownloadMyReportResponse)(nil),           // 241: shared.assessment.v1.AssessmentMemberServiceDownloadMyReportResponse
+	(*BankView)(nil),                      // 242: shared.assessment.v1.BankView
+	(*timestamppb.Timestamp)(nil),         // 243: google.protobuf.Timestamp
+	(*v1.ResourceMetadataExpression)(nil), // 244: apicommon.v1.ResourceMetadataExpression
+	(*CatalogItem)(nil),                   // 245: shared.assessment.v1.CatalogItem
+	(*DraftBase)(nil),                     // 246: shared.assessment.v1.DraftBase
+	(*SecretSpec)(nil),                    // 247: shared.assessment.v1.SecretSpec
+	(*DraftInfo)(nil),                     // 248: shared.assessment.v1.DraftInfo
+	(*QuestionBody)(nil),                  // 249: shared.assessment.v1.QuestionBody
+	(*Blueprint)(nil),                     // 250: shared.assessment.v1.Blueprint
+	(*ScoringSpec)(nil),                   // 251: shared.assessment.v1.ScoringSpec
+	(*PaperDraftView)(nil),                // 252: shared.assessment.v1.PaperDraftView
+	(*ValidationIssue)(nil),               // 253: shared.assessment.v1.ValidationIssue
+	(*Audience)(nil),                      // 254: shared.assessment.v1.Audience
+	(*SecretChange)(nil),                  // 255: shared.assessment.v1.SecretChange
+	(*VersionSummary)(nil),                // 256: shared.assessment.v1.VersionSummary
+	(*ResourceGuard)(nil),                 // 257: shared.assessment.v1.ResourceGuard
+	(*RubricBody)(nil),                    // 258: shared.assessment.v1.RubricBody
+	(*PaperBody)(nil),                     // 259: shared.assessment.v1.PaperBody
+	(*AssignmentInput)(nil),               // 260: shared.assessment.v1.AssignmentInput
+	(*AssignmentAdminView)(nil),           // 261: shared.assessment.v1.AssignmentAdminView
+	(*RosterInput)(nil),                   // 262: shared.assessment.v1.RosterInput
+	(*AssignmentGuard)(nil),               // 263: shared.assessment.v1.AssignmentGuard
+	(*CandidateRef)(nil),                  // 264: shared.assessment.v1.CandidateRef
+	(*RosterSnapshot)(nil),                // 265: shared.assessment.v1.RosterSnapshot
+	(*Participant)(nil),                   // 266: shared.assessment.v1.Participant
+	(*PresentedItem)(nil),                 // 267: shared.assessment.v1.PresentedItem
+	(*ResultAdminView)(nil),               // 268: shared.assessment.v1.ResultAdminView
+	(*AnswerChange)(nil),                  // 269: shared.assessment.v1.AnswerChange
+	(*AttemptSummary)(nil),                // 270: shared.assessment.v1.AttemptSummary
+	(*FeedbackItem)(nil),                  // 271: shared.assessment.v1.FeedbackItem
+	(*ScoreValue)(nil),                    // 272: shared.assessment.v1.ScoreValue
+	(*MistakeView)(nil),                   // 273: shared.assessment.v1.MistakeView
+	(*MistakeEvidence)(nil),               // 274: shared.assessment.v1.MistakeEvidence
+	(*TaskSummary)(nil),                   // 275: shared.assessment.v1.TaskSummary
+	(*GradeSuggestion)(nil),               // 276: shared.assessment.v1.GradeSuggestion
+	(*PriorDecision)(nil),                 // 277: shared.assessment.v1.PriorDecision
+	(*Dimension)(nil),                     // 278: shared.assessment.v1.Dimension
+	(*ReleaseTarget)(nil),                 // 279: shared.assessment.v1.ReleaseTarget
+	(*ReleaseLine)(nil),                   // 280: shared.assessment.v1.ReleaseLine
+	(*AppealAdminView)(nil),               // 281: shared.assessment.v1.AppealAdminView
+	(*AppealView)(nil),                    // 282: shared.assessment.v1.AppealView
+	(*RegradeCorrection)(nil),             // 283: shared.assessment.v1.RegradeCorrection
+	(*RegradeSelection)(nil),              // 284: shared.assessment.v1.RegradeSelection
+	(*BindingChoice)(nil),                 // 285: shared.assessment.v1.BindingChoice
+	(*ScoreSpec)(nil),                     // 286: shared.assessment.v1.ScoreSpec
+	(*PlanView)(nil),                      // 287: shared.assessment.v1.PlanView
+	(*BindingView)(nil),                   // 288: shared.assessment.v1.BindingView
+	(*RunSummary)(nil),                    // 289: shared.assessment.v1.RunSummary
+	(*ReportTemplateBody)(nil),            // 290: shared.assessment.v1.ReportTemplateBody
+	(*EvaluationSummary)(nil),             // 291: shared.assessment.v1.EvaluationSummary
+	(*EvaluationForm)(nil),                // 292: shared.assessment.v1.EvaluationForm
+	(*RatingBody)(nil),                    // 293: shared.assessment.v1.RatingBody
+	(*ReportSource)(nil),                  // 294: shared.assessment.v1.ReportSource
+	(*ReportSummary)(nil),                 // 295: shared.assessment.v1.ReportSummary
+	(*ReportDocument)(nil),                // 296: shared.assessment.v1.ReportDocument
+	(*AssignmentView)(nil),                // 297: shared.assessment.v1.AssignmentView
 }
 var file_shared_assessment_v1_message_command_auto_proto_depIdxs = []int32{
-	176, // 0: shared.assessment.v1.AssessmentTenantServiceListBanksResponse.data:type_name -> shared.assessment.v1.BankView
-	177, // 1: shared.assessment.v1.AssessmentTenantServiceSetBankGrantRequest.valid_from:type_name -> google.protobuf.Timestamp
-	177, // 2: shared.assessment.v1.AssessmentTenantServiceSetBankGrantRequest.valid_until:type_name -> google.protobuf.Timestamp
-	178, // 3: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	179, // 4: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsResponse.data:type_name -> shared.assessment.v1.CatalogItem
-	180, // 5: shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	181, // 6: shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretResponse.spec:type_name -> shared.assessment.v1.SecretSpec
-	182, // 7: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftResponse.info:type_name -> shared.assessment.v1.DraftInfo
-	183, // 8: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftResponse.body:type_name -> shared.assessment.v1.QuestionBody
-	180, // 9: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	184, // 10: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest.blueprint:type_name -> shared.assessment.v1.Blueprint
-	185, // 11: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest.scoring_spec:type_name -> shared.assessment.v1.ScoringSpec
-	186, // 12: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftResponse.draft:type_name -> shared.assessment.v1.PaperDraftView
-	187, // 13: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftResponse.issues:type_name -> shared.assessment.v1.ValidationIssue
-	188, // 14: shared.assessment.v1.AssessmentTenantServiceValidatePaperRequest.audience:type_name -> shared.assessment.v1.Audience
-	187, // 15: shared.assessment.v1.AssessmentTenantServiceValidatePaperResponse.issues:type_name -> shared.assessment.v1.ValidationIssue
-	180, // 16: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	183, // 17: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest.body:type_name -> shared.assessment.v1.QuestionBody
-	189, // 18: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest.secret_changes:type_name -> shared.assessment.v1.SecretChange
-	182, // 19: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftResponse.info:type_name -> shared.assessment.v1.DraftInfo
-	183, // 20: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftResponse.body:type_name -> shared.assessment.v1.QuestionBody
-	180, // 21: shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	190, // 22: shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsResponse.data:type_name -> shared.assessment.v1.VersionSummary
-	190, // 23: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionResponse.info:type_name -> shared.assessment.v1.VersionSummary
-	183, // 24: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionResponse.body:type_name -> shared.assessment.v1.QuestionBody
-	191, // 25: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionRequest.guard:type_name -> shared.assessment.v1.ResourceGuard
-	188, // 26: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionRequest.audience:type_name -> shared.assessment.v1.Audience
-	178, // 27: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	179, // 28: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsResponse.data:type_name -> shared.assessment.v1.CatalogItem
-	180, // 29: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	192, // 30: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftRequest.body:type_name -> shared.assessment.v1.RubricBody
-	182, // 31: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftResponse.info:type_name -> shared.assessment.v1.DraftInfo
-	192, // 32: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftResponse.body:type_name -> shared.assessment.v1.RubricBody
-	180, // 33: shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	190, // 34: shared.assessment.v1.AssessmentTenantServiceListRubricVersionsResponse.data:type_name -> shared.assessment.v1.VersionSummary
-	190, // 35: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionResponse.info:type_name -> shared.assessment.v1.VersionSummary
-	192, // 36: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionResponse.body:type_name -> shared.assessment.v1.RubricBody
-	191, // 37: shared.assessment.v1.AssessmentTenantServiceRestrictRubricRequest.guard:type_name -> shared.assessment.v1.ResourceGuard
-	188, // 38: shared.assessment.v1.AssessmentTenantServiceRestrictRubricRequest.audience:type_name -> shared.assessment.v1.Audience
-	178, // 39: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	179, // 40: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsResponse.data:type_name -> shared.assessment.v1.CatalogItem
-	180, // 41: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	193, // 42: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftRequest.body:type_name -> shared.assessment.v1.PaperBody
-	182, // 43: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftResponse.info:type_name -> shared.assessment.v1.DraftInfo
-	193, // 44: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftResponse.body:type_name -> shared.assessment.v1.PaperBody
-	180, // 45: shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
-	190, // 46: shared.assessment.v1.AssessmentTenantServiceListPaperVersionsResponse.data:type_name -> shared.assessment.v1.VersionSummary
-	190, // 47: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionResponse.info:type_name -> shared.assessment.v1.VersionSummary
-	193, // 48: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionResponse.body:type_name -> shared.assessment.v1.PaperBody
-	191, // 49: shared.assessment.v1.AssessmentTenantServiceRestrictPaperRequest.guard:type_name -> shared.assessment.v1.ResourceGuard
-	188, // 50: shared.assessment.v1.AssessmentTenantServiceRestrictPaperRequest.audience:type_name -> shared.assessment.v1.Audience
-	178, // 51: shared.assessment.v1.AssessmentTenantServiceListManagedPapersRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	179, // 52: shared.assessment.v1.AssessmentTenantServiceListManagedPapersResponse.data:type_name -> shared.assessment.v1.CatalogItem
-	194, // 53: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentRequest.input:type_name -> shared.assessment.v1.AssignmentInput
-	194, // 54: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentResponse.input:type_name -> shared.assessment.v1.AssignmentInput
-	195, // 55: shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsResponse.data:type_name -> shared.assessment.v1.AssignmentAdminView
-	194, // 56: shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentResponse.input:type_name -> shared.assessment.v1.AssignmentInput
-	196, // 57: shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchRequest.entries:type_name -> shared.assessment.v1.RosterInput
-	197, // 58: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest.guard:type_name -> shared.assessment.v1.AssignmentGuard
-	188, // 59: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest.audience:type_name -> shared.assessment.v1.Audience
-	177, // 60: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest.close_at:type_name -> google.protobuf.Timestamp
-	194, // 61: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentResponse.input:type_name -> shared.assessment.v1.AssignmentInput
-	197, // 62: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateRequest.guard:type_name -> shared.assessment.v1.AssignmentGuard
-	198, // 63: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateRequest.candidate:type_name -> shared.assessment.v1.CandidateRef
-	199, // 64: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchResponse.snapshot:type_name -> shared.assessment.v1.RosterSnapshot
-	196, // 65: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchResponse.data:type_name -> shared.assessment.v1.RosterInput
-	200, // 66: shared.assessment.v1.AssessmentTenantServiceListParticipantsResponse.data:type_name -> shared.assessment.v1.Participant
-	198, // 67: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse.candidate:type_name -> shared.assessment.v1.CandidateRef
-	177, // 68: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse.submitted_at:type_name -> google.protobuf.Timestamp
-	201, // 69: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse.items:type_name -> shared.assessment.v1.PresentedItem
-	202, // 70: shared.assessment.v1.AssessmentTenantServiceListManagedResultsResponse.data:type_name -> shared.assessment.v1.ResultAdminView
-	177, // 71: shared.assessment.v1.AssessmentTenantServiceExportResultsResponse.expires_at:type_name -> google.protobuf.Timestamp
-	177, // 72: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse.started_at:type_name -> google.protobuf.Timestamp
-	177, // 73: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse.deadline:type_name -> google.protobuf.Timestamp
-	177, // 74: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse.server_time:type_name -> google.protobuf.Timestamp
-	201, // 75: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse.items:type_name -> shared.assessment.v1.PresentedItem
-	177, // 76: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse.started_at:type_name -> google.protobuf.Timestamp
-	177, // 77: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse.deadline:type_name -> google.protobuf.Timestamp
-	177, // 78: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse.server_time:type_name -> google.protobuf.Timestamp
-	201, // 79: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse.items:type_name -> shared.assessment.v1.PresentedItem
-	203, // 80: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersRequest.changes:type_name -> shared.assessment.v1.AnswerChange
-	177, // 81: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersResponse.saved_at:type_name -> google.protobuf.Timestamp
-	203, // 82: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptRequest.last_changes:type_name -> shared.assessment.v1.AnswerChange
-	177, // 83: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptResponse.submitted_at:type_name -> google.protobuf.Timestamp
-	204, // 84: shared.assessment.v1.AssessmentTenantServiceListMyAttemptsResponse.data:type_name -> shared.assessment.v1.AttemptSummary
-	177, // 85: shared.assessment.v1.AssessmentTenantServiceGetMyReceiptResponse.submitted_at:type_name -> google.protobuf.Timestamp
-	177, // 86: shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse.released_at:type_name -> google.protobuf.Timestamp
-	205, // 87: shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse.items:type_name -> shared.assessment.v1.FeedbackItem
-	177, // 88: shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse.appeal_until:type_name -> google.protobuf.Timestamp
-	177, // 89: shared.assessment.v1.AssessmentTenantServiceRequestMyReviewResponse.submitted_at:type_name -> google.protobuf.Timestamp
-	177, // 90: shared.assessment.v1.AssessmentTenantServiceGetMyAppealResponse.submitted_at:type_name -> google.protobuf.Timestamp
-	206, // 91: shared.assessment.v1.AssessmentTenantServiceListMyMistakesResponse.data:type_name -> shared.assessment.v1.MistakeView
-	177, // 92: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeResponse.next_due_at:type_name -> google.protobuf.Timestamp
-	207, // 93: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeResponse.evidence:type_name -> shared.assessment.v1.MistakeEvidence
-	177, // 94: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse.started_at:type_name -> google.protobuf.Timestamp
-	177, // 95: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse.deadline:type_name -> google.protobuf.Timestamp
-	177, // 96: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse.server_time:type_name -> google.protobuf.Timestamp
-	201, // 97: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse.items:type_name -> shared.assessment.v1.PresentedItem
-	177, // 98: shared.assessment.v1.AssessmentTenantServiceSignMyMediaResponse.expires_at:type_name -> google.protobuf.Timestamp
-	208, // 99: shared.assessment.v1.AssessmentTenantServiceListReviewTasksResponse.data:type_name -> shared.assessment.v1.TaskSummary
-	201, // 100: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse.item:type_name -> shared.assessment.v1.PresentedItem
-	192, // 101: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse.rubric:type_name -> shared.assessment.v1.RubricBody
-	209, // 102: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse.suggestion:type_name -> shared.assessment.v1.GradeSuggestion
-	210, // 103: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse.prior:type_name -> shared.assessment.v1.PriorDecision
-	211, // 104: shared.assessment.v1.AssessmentTenantServiceRecordDecisionRequest.criteria:type_name -> shared.assessment.v1.Dimension
-	198, // 105: shared.assessment.v1.AssessmentTenantServiceFinalizeGradeResponse.candidate:type_name -> shared.assessment.v1.CandidateRef
-	212, // 106: shared.assessment.v1.AssessmentTenantServiceReleaseResultsRequest.targets:type_name -> shared.assessment.v1.ReleaseTarget
-	213, // 107: shared.assessment.v1.AssessmentTenantServiceReleaseResultsResponse.data:type_name -> shared.assessment.v1.ReleaseLine
-	214, // 108: shared.assessment.v1.AssessmentTenantServiceListAppealsResponse.data:type_name -> shared.assessment.v1.AppealAdminView
-	215, // 109: shared.assessment.v1.AssessmentTenantServiceResolveAppealResponse.appeal:type_name -> shared.assessment.v1.AppealView
-	216, // 110: shared.assessment.v1.AssessmentTenantServicePreviewRegradeRequest.correction:type_name -> shared.assessment.v1.RegradeCorrection
-	217, // 111: shared.assessment.v1.AssessmentTenantServicePreviewRegradeRequest.regrade_target:type_name -> shared.assessment.v1.RegradeSelection
-	218, // 112: shared.assessment.v1.AssessmentTenantServiceListGradingAgentsResponse.data:type_name -> shared.assessment.v1.BindingChoice
-	217, // 113: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanRequest.regrade_target:type_name -> shared.assessment.v1.RegradeSelection
-	219, // 114: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanResponse.plan:type_name -> shared.assessment.v1.PlanView
-	187, // 115: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanResponse.issues:type_name -> shared.assessment.v1.ValidationIssue
-	220, // 116: shared.assessment.v1.AssessmentTenantServiceGetGradingPlanResponse.bindings:type_name -> shared.assessment.v1.BindingView
-	221, // 117: shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsResponse.data:type_name -> shared.assessment.v1.RunSummary
-	177, // 118: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsRequest.from:type_name -> google.protobuf.Timestamp
-	177, // 119: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsRequest.until:type_name -> google.protobuf.Timestamp
-	222, // 120: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsResponse.data:type_name -> shared.assessment.v1.AssignmentView
-	177, // 121: shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentResponse.open_at:type_name -> google.protobuf.Timestamp
-	177, // 122: shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentResponse.close_at:type_name -> google.protobuf.Timestamp
-	177, // 123: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse.started_at:type_name -> google.protobuf.Timestamp
-	177, // 124: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse.deadline:type_name -> google.protobuf.Timestamp
-	177, // 125: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse.server_time:type_name -> google.protobuf.Timestamp
-	201, // 126: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse.items:type_name -> shared.assessment.v1.PresentedItem
-	177, // 127: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse.started_at:type_name -> google.protobuf.Timestamp
-	177, // 128: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse.deadline:type_name -> google.protobuf.Timestamp
-	177, // 129: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse.server_time:type_name -> google.protobuf.Timestamp
-	201, // 130: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse.items:type_name -> shared.assessment.v1.PresentedItem
-	203, // 131: shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersRequest.changes:type_name -> shared.assessment.v1.AnswerChange
-	177, // 132: shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersResponse.saved_at:type_name -> google.protobuf.Timestamp
-	203, // 133: shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptRequest.last_changes:type_name -> shared.assessment.v1.AnswerChange
-	177, // 134: shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptResponse.submitted_at:type_name -> google.protobuf.Timestamp
-	204, // 135: shared.assessment.v1.AssessmentMemberServiceListMyAttemptsResponse.data:type_name -> shared.assessment.v1.AttemptSummary
-	177, // 136: shared.assessment.v1.AssessmentMemberServiceGetMyReceiptResponse.submitted_at:type_name -> google.protobuf.Timestamp
-	177, // 137: shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse.released_at:type_name -> google.protobuf.Timestamp
-	205, // 138: shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse.items:type_name -> shared.assessment.v1.FeedbackItem
-	177, // 139: shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse.appeal_until:type_name -> google.protobuf.Timestamp
-	177, // 140: shared.assessment.v1.AssessmentMemberServiceRequestMyReviewResponse.submitted_at:type_name -> google.protobuf.Timestamp
-	177, // 141: shared.assessment.v1.AssessmentMemberServiceGetMyAppealResponse.submitted_at:type_name -> google.protobuf.Timestamp
-	206, // 142: shared.assessment.v1.AssessmentMemberServiceListMyMistakesResponse.data:type_name -> shared.assessment.v1.MistakeView
-	177, // 143: shared.assessment.v1.AssessmentMemberServiceGetMyMistakeResponse.next_due_at:type_name -> google.protobuf.Timestamp
-	207, // 144: shared.assessment.v1.AssessmentMemberServiceGetMyMistakeResponse.evidence:type_name -> shared.assessment.v1.MistakeEvidence
-	177, // 145: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse.started_at:type_name -> google.protobuf.Timestamp
-	177, // 146: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse.deadline:type_name -> google.protobuf.Timestamp
-	177, // 147: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse.server_time:type_name -> google.protobuf.Timestamp
-	201, // 148: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse.items:type_name -> shared.assessment.v1.PresentedItem
-	177, // 149: shared.assessment.v1.AssessmentMemberServiceSignMyMediaResponse.expires_at:type_name -> google.protobuf.Timestamp
-	150, // [150:150] is the sub-list for method output_type
-	150, // [150:150] is the sub-list for method input_type
-	150, // [150:150] is the sub-list for extension type_name
-	150, // [150:150] is the sub-list for extension extendee
-	0,   // [0:150] is the sub-list for field type_name
+	242, // 0: shared.assessment.v1.AssessmentTenantServiceListBanksResponse.data:type_name -> shared.assessment.v1.BankView
+	243, // 1: shared.assessment.v1.AssessmentTenantServiceSetBankGrantRequest.valid_from:type_name -> google.protobuf.Timestamp
+	243, // 2: shared.assessment.v1.AssessmentTenantServiceSetBankGrantRequest.valid_until:type_name -> google.protobuf.Timestamp
+	244, // 3: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	245, // 4: shared.assessment.v1.AssessmentTenantServiceListComposableQuestionsResponse.data:type_name -> shared.assessment.v1.CatalogItem
+	246, // 5: shared.assessment.v1.AssessmentTenantServiceCleanOrphanDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	247, // 6: shared.assessment.v1.AssessmentTenantServiceGetQuestionSecretResponse.spec:type_name -> shared.assessment.v1.SecretSpec
+	248, // 7: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftResponse.info:type_name -> shared.assessment.v1.DraftInfo
+	249, // 8: shared.assessment.v1.AssessmentTenantServiceDeriveQuestionDraftResponse.body:type_name -> shared.assessment.v1.QuestionBody
+	246, // 9: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	250, // 10: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest.blueprint:type_name -> shared.assessment.v1.Blueprint
+	251, // 11: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftRequest.scoring_spec:type_name -> shared.assessment.v1.ScoringSpec
+	252, // 12: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftResponse.draft:type_name -> shared.assessment.v1.PaperDraftView
+	253, // 13: shared.assessment.v1.AssessmentTenantServiceBuildPaperDraftResponse.issues:type_name -> shared.assessment.v1.ValidationIssue
+	254, // 14: shared.assessment.v1.AssessmentTenantServiceValidatePaperRequest.audience:type_name -> shared.assessment.v1.Audience
+	253, // 15: shared.assessment.v1.AssessmentTenantServiceValidatePaperResponse.issues:type_name -> shared.assessment.v1.ValidationIssue
+	246, // 16: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	249, // 17: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest.body:type_name -> shared.assessment.v1.QuestionBody
+	255, // 18: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftRequest.secret_changes:type_name -> shared.assessment.v1.SecretChange
+	248, // 19: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftResponse.info:type_name -> shared.assessment.v1.DraftInfo
+	249, // 20: shared.assessment.v1.AssessmentTenantServiceSaveQuestionDraftResponse.body:type_name -> shared.assessment.v1.QuestionBody
+	246, // 21: shared.assessment.v1.AssessmentTenantServiceDiscardQuestionDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	256, // 22: shared.assessment.v1.AssessmentTenantServiceListQuestionVersionsResponse.data:type_name -> shared.assessment.v1.VersionSummary
+	256, // 23: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionResponse.info:type_name -> shared.assessment.v1.VersionSummary
+	249, // 24: shared.assessment.v1.AssessmentTenantServiceGetQuestionVersionResponse.body:type_name -> shared.assessment.v1.QuestionBody
+	257, // 25: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionRequest.guard:type_name -> shared.assessment.v1.ResourceGuard
+	254, // 26: shared.assessment.v1.AssessmentTenantServiceRestrictQuestionRequest.audience:type_name -> shared.assessment.v1.Audience
+	244, // 27: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	245, // 28: shared.assessment.v1.AssessmentTenantServiceListManagedQuestionsResponse.data:type_name -> shared.assessment.v1.CatalogItem
+	246, // 29: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	258, // 30: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftRequest.body:type_name -> shared.assessment.v1.RubricBody
+	248, // 31: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftResponse.info:type_name -> shared.assessment.v1.DraftInfo
+	258, // 32: shared.assessment.v1.AssessmentTenantServiceSaveRubricDraftResponse.body:type_name -> shared.assessment.v1.RubricBody
+	246, // 33: shared.assessment.v1.AssessmentTenantServiceDiscardRubricDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	256, // 34: shared.assessment.v1.AssessmentTenantServiceListRubricVersionsResponse.data:type_name -> shared.assessment.v1.VersionSummary
+	256, // 35: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionResponse.info:type_name -> shared.assessment.v1.VersionSummary
+	258, // 36: shared.assessment.v1.AssessmentTenantServiceGetRubricVersionResponse.body:type_name -> shared.assessment.v1.RubricBody
+	257, // 37: shared.assessment.v1.AssessmentTenantServiceRestrictRubricRequest.guard:type_name -> shared.assessment.v1.ResourceGuard
+	254, // 38: shared.assessment.v1.AssessmentTenantServiceRestrictRubricRequest.audience:type_name -> shared.assessment.v1.Audience
+	244, // 39: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	245, // 40: shared.assessment.v1.AssessmentTenantServiceListManagedRubricsResponse.data:type_name -> shared.assessment.v1.CatalogItem
+	246, // 41: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	259, // 42: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftRequest.body:type_name -> shared.assessment.v1.PaperBody
+	248, // 43: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftResponse.info:type_name -> shared.assessment.v1.DraftInfo
+	259, // 44: shared.assessment.v1.AssessmentTenantServiceSavePaperDraftResponse.body:type_name -> shared.assessment.v1.PaperBody
+	246, // 45: shared.assessment.v1.AssessmentTenantServiceDiscardPaperDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	256, // 46: shared.assessment.v1.AssessmentTenantServiceListPaperVersionsResponse.data:type_name -> shared.assessment.v1.VersionSummary
+	256, // 47: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionResponse.info:type_name -> shared.assessment.v1.VersionSummary
+	259, // 48: shared.assessment.v1.AssessmentTenantServiceGetPaperVersionResponse.body:type_name -> shared.assessment.v1.PaperBody
+	257, // 49: shared.assessment.v1.AssessmentTenantServiceRestrictPaperRequest.guard:type_name -> shared.assessment.v1.ResourceGuard
+	254, // 50: shared.assessment.v1.AssessmentTenantServiceRestrictPaperRequest.audience:type_name -> shared.assessment.v1.Audience
+	244, // 51: shared.assessment.v1.AssessmentTenantServiceListManagedPapersRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	245, // 52: shared.assessment.v1.AssessmentTenantServiceListManagedPapersResponse.data:type_name -> shared.assessment.v1.CatalogItem
+	260, // 53: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentRequest.input:type_name -> shared.assessment.v1.AssignmentInput
+	260, // 54: shared.assessment.v1.AssessmentTenantServiceSaveAssignmentResponse.input:type_name -> shared.assessment.v1.AssignmentInput
+	261, // 55: shared.assessment.v1.AssessmentTenantServiceListManagedAssignmentsResponse.data:type_name -> shared.assessment.v1.AssignmentAdminView
+	260, // 56: shared.assessment.v1.AssessmentTenantServiceGetManagedAssignmentResponse.input:type_name -> shared.assessment.v1.AssignmentInput
+	262, // 57: shared.assessment.v1.AssessmentTenantServiceAppendRosterBatchRequest.entries:type_name -> shared.assessment.v1.RosterInput
+	263, // 58: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest.guard:type_name -> shared.assessment.v1.AssignmentGuard
+	254, // 59: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest.audience:type_name -> shared.assessment.v1.Audience
+	243, // 60: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentRequest.close_at:type_name -> google.protobuf.Timestamp
+	260, // 61: shared.assessment.v1.AssessmentTenantServiceChangeAssignmentResponse.input:type_name -> shared.assessment.v1.AssignmentInput
+	263, // 62: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateRequest.guard:type_name -> shared.assessment.v1.AssignmentGuard
+	264, // 63: shared.assessment.v1.AssessmentTenantServiceAdjustCandidateRequest.candidate:type_name -> shared.assessment.v1.CandidateRef
+	265, // 64: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchResponse.snapshot:type_name -> shared.assessment.v1.RosterSnapshot
+	262, // 65: shared.assessment.v1.AssessmentTenantServiceGetRosterBatchResponse.data:type_name -> shared.assessment.v1.RosterInput
+	266, // 66: shared.assessment.v1.AssessmentTenantServiceListParticipantsResponse.data:type_name -> shared.assessment.v1.Participant
+	264, // 67: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse.candidate:type_name -> shared.assessment.v1.CandidateRef
+	243, // 68: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	267, // 69: shared.assessment.v1.AssessmentTenantServiceGetParticipantSubmissionResponse.items:type_name -> shared.assessment.v1.PresentedItem
+	268, // 70: shared.assessment.v1.AssessmentTenantServiceListManagedResultsResponse.data:type_name -> shared.assessment.v1.ResultAdminView
+	243, // 71: shared.assessment.v1.AssessmentTenantServiceExportResultsResponse.expires_at:type_name -> google.protobuf.Timestamp
+	243, // 72: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse.started_at:type_name -> google.protobuf.Timestamp
+	243, // 73: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse.deadline:type_name -> google.protobuf.Timestamp
+	243, // 74: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse.server_time:type_name -> google.protobuf.Timestamp
+	267, // 75: shared.assessment.v1.AssessmentTenantServiceStartMyAttemptResponse.items:type_name -> shared.assessment.v1.PresentedItem
+	243, // 76: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse.started_at:type_name -> google.protobuf.Timestamp
+	243, // 77: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse.deadline:type_name -> google.protobuf.Timestamp
+	243, // 78: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse.server_time:type_name -> google.protobuf.Timestamp
+	267, // 79: shared.assessment.v1.AssessmentTenantServiceGetMyAttemptResponse.items:type_name -> shared.assessment.v1.PresentedItem
+	269, // 80: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersRequest.changes:type_name -> shared.assessment.v1.AnswerChange
+	243, // 81: shared.assessment.v1.AssessmentTenantServiceSaveMyAnswersResponse.saved_at:type_name -> google.protobuf.Timestamp
+	269, // 82: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptRequest.last_changes:type_name -> shared.assessment.v1.AnswerChange
+	243, // 83: shared.assessment.v1.AssessmentTenantServiceSubmitMyAttemptResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	270, // 84: shared.assessment.v1.AssessmentTenantServiceListMyAttemptsResponse.data:type_name -> shared.assessment.v1.AttemptSummary
+	243, // 85: shared.assessment.v1.AssessmentTenantServiceGetMyReceiptResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	243, // 86: shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse.released_at:type_name -> google.protobuf.Timestamp
+	271, // 87: shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse.items:type_name -> shared.assessment.v1.FeedbackItem
+	243, // 88: shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse.appeal_until:type_name -> google.protobuf.Timestamp
+	272, // 89: shared.assessment.v1.AssessmentTenantServiceGetMyResultResponse.values:type_name -> shared.assessment.v1.ScoreValue
+	243, // 90: shared.assessment.v1.AssessmentTenantServiceRequestMyReviewResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	243, // 91: shared.assessment.v1.AssessmentTenantServiceGetMyAppealResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	273, // 92: shared.assessment.v1.AssessmentTenantServiceListMyMistakesResponse.data:type_name -> shared.assessment.v1.MistakeView
+	243, // 93: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeResponse.next_due_at:type_name -> google.protobuf.Timestamp
+	274, // 94: shared.assessment.v1.AssessmentTenantServiceGetMyMistakeResponse.evidence:type_name -> shared.assessment.v1.MistakeEvidence
+	243, // 95: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse.started_at:type_name -> google.protobuf.Timestamp
+	243, // 96: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse.deadline:type_name -> google.protobuf.Timestamp
+	243, // 97: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse.server_time:type_name -> google.protobuf.Timestamp
+	267, // 98: shared.assessment.v1.AssessmentTenantServiceStartMyPracticeResponse.items:type_name -> shared.assessment.v1.PresentedItem
+	243, // 99: shared.assessment.v1.AssessmentTenantServiceSignMyMediaResponse.expires_at:type_name -> google.protobuf.Timestamp
+	275, // 100: shared.assessment.v1.AssessmentTenantServiceListReviewTasksResponse.data:type_name -> shared.assessment.v1.TaskSummary
+	267, // 101: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse.item:type_name -> shared.assessment.v1.PresentedItem
+	258, // 102: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse.rubric:type_name -> shared.assessment.v1.RubricBody
+	276, // 103: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse.suggestion:type_name -> shared.assessment.v1.GradeSuggestion
+	277, // 104: shared.assessment.v1.AssessmentTenantServiceGetReviewTaskResponse.prior:type_name -> shared.assessment.v1.PriorDecision
+	278, // 105: shared.assessment.v1.AssessmentTenantServiceRecordDecisionRequest.criteria:type_name -> shared.assessment.v1.Dimension
+	264, // 106: shared.assessment.v1.AssessmentTenantServiceFinalizeGradeResponse.candidate:type_name -> shared.assessment.v1.CandidateRef
+	272, // 107: shared.assessment.v1.AssessmentTenantServiceFinalizeGradeResponse.values:type_name -> shared.assessment.v1.ScoreValue
+	279, // 108: shared.assessment.v1.AssessmentTenantServiceReleaseResultsRequest.targets:type_name -> shared.assessment.v1.ReleaseTarget
+	280, // 109: shared.assessment.v1.AssessmentTenantServiceReleaseResultsResponse.data:type_name -> shared.assessment.v1.ReleaseLine
+	281, // 110: shared.assessment.v1.AssessmentTenantServiceListAppealsResponse.data:type_name -> shared.assessment.v1.AppealAdminView
+	282, // 111: shared.assessment.v1.AssessmentTenantServiceResolveAppealResponse.appeal:type_name -> shared.assessment.v1.AppealView
+	283, // 112: shared.assessment.v1.AssessmentTenantServicePreviewRegradeRequest.correction:type_name -> shared.assessment.v1.RegradeCorrection
+	284, // 113: shared.assessment.v1.AssessmentTenantServicePreviewRegradeRequest.regrade_target:type_name -> shared.assessment.v1.RegradeSelection
+	285, // 114: shared.assessment.v1.AssessmentTenantServiceListGradingAgentsResponse.data:type_name -> shared.assessment.v1.BindingChoice
+	284, // 115: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanRequest.regrade_target:type_name -> shared.assessment.v1.RegradeSelection
+	286, // 116: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanRequest.desired_score_spec:type_name -> shared.assessment.v1.ScoreSpec
+	287, // 117: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanResponse.plan:type_name -> shared.assessment.v1.PlanView
+	253, // 118: shared.assessment.v1.AssessmentTenantServicePreviewGradingPlanResponse.issues:type_name -> shared.assessment.v1.ValidationIssue
+	288, // 119: shared.assessment.v1.AssessmentTenantServiceGetGradingPlanResponse.bindings:type_name -> shared.assessment.v1.BindingView
+	289, // 120: shared.assessment.v1.AssessmentTenantServiceListAiGradeRunsResponse.data:type_name -> shared.assessment.v1.RunSummary
+	246, // 121: shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	290, // 122: shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftRequest.body:type_name -> shared.assessment.v1.ReportTemplateBody
+	248, // 123: shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftResponse.info:type_name -> shared.assessment.v1.DraftInfo
+	290, // 124: shared.assessment.v1.AssessmentTenantServiceSaveReportTemplateDraftResponse.body:type_name -> shared.assessment.v1.ReportTemplateBody
+	246, // 125: shared.assessment.v1.AssessmentTenantServiceDiscardReportTemplateDraftRequest.base:type_name -> shared.assessment.v1.DraftBase
+	256, // 126: shared.assessment.v1.AssessmentTenantServiceListReportTemplateVersionsResponse.data:type_name -> shared.assessment.v1.VersionSummary
+	256, // 127: shared.assessment.v1.AssessmentTenantServiceGetReportTemplateVersionResponse.info:type_name -> shared.assessment.v1.VersionSummary
+	290, // 128: shared.assessment.v1.AssessmentTenantServiceGetReportTemplateVersionResponse.body:type_name -> shared.assessment.v1.ReportTemplateBody
+	257, // 129: shared.assessment.v1.AssessmentTenantServiceRestrictReportTemplateRequest.guard:type_name -> shared.assessment.v1.ResourceGuard
+	254, // 130: shared.assessment.v1.AssessmentTenantServiceRestrictReportTemplateRequest.audience:type_name -> shared.assessment.v1.Audience
+	244, // 131: shared.assessment.v1.AssessmentTenantServiceListManagedReportTemplatesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	245, // 132: shared.assessment.v1.AssessmentTenantServiceListManagedReportTemplatesResponse.data:type_name -> shared.assessment.v1.CatalogItem
+	272, // 133: shared.assessment.v1.AssessmentTenantServiceComposeResultResponse.values:type_name -> shared.assessment.v1.ScoreValue
+	272, // 134: shared.assessment.v1.AssessmentTenantServiceRevokeResultResponse.values:type_name -> shared.assessment.v1.ScoreValue
+	272, // 135: shared.assessment.v1.AssessmentTenantServiceGetResultResponse.values:type_name -> shared.assessment.v1.ScoreValue
+	291, // 136: shared.assessment.v1.AssessmentTenantServiceListMyEvaluationTasksResponse.data:type_name -> shared.assessment.v1.EvaluationSummary
+	291, // 137: shared.assessment.v1.AssessmentTenantServiceGetMyEvaluationTaskResponse.task:type_name -> shared.assessment.v1.EvaluationSummary
+	292, // 138: shared.assessment.v1.AssessmentTenantServiceGetMyEvaluationTaskResponse.form:type_name -> shared.assessment.v1.EvaluationForm
+	293, // 139: shared.assessment.v1.AssessmentTenantServiceGetMyEvaluationTaskResponse.rating:type_name -> shared.assessment.v1.RatingBody
+	293, // 140: shared.assessment.v1.AssessmentTenantServiceSaveMyRatingRequest.rating:type_name -> shared.assessment.v1.RatingBody
+	243, // 141: shared.assessment.v1.AssessmentTenantServiceSaveMyRatingResponse.due_at:type_name -> google.protobuf.Timestamp
+	243, // 142: shared.assessment.v1.AssessmentTenantServiceSaveMyRatingResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	293, // 143: shared.assessment.v1.AssessmentTenantServiceSubmitMyRatingRequest.rating:type_name -> shared.assessment.v1.RatingBody
+	243, // 144: shared.assessment.v1.AssessmentTenantServiceSubmitMyRatingResponse.due_at:type_name -> google.protobuf.Timestamp
+	243, // 145: shared.assessment.v1.AssessmentTenantServiceSubmitMyRatingResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	291, // 146: shared.assessment.v1.AssessmentTenantServiceListRatingReviewsResponse.data:type_name -> shared.assessment.v1.EvaluationSummary
+	291, // 147: shared.assessment.v1.AssessmentTenantServiceGetRatingReviewResponse.task:type_name -> shared.assessment.v1.EvaluationSummary
+	292, // 148: shared.assessment.v1.AssessmentTenantServiceGetRatingReviewResponse.form:type_name -> shared.assessment.v1.EvaluationForm
+	293, // 149: shared.assessment.v1.AssessmentTenantServiceGetRatingReviewResponse.rating:type_name -> shared.assessment.v1.RatingBody
+	243, // 150: shared.assessment.v1.AssessmentTenantServiceReviewRatingResponse.due_at:type_name -> google.protobuf.Timestamp
+	243, // 151: shared.assessment.v1.AssessmentTenantServiceReviewRatingResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	294, // 152: shared.assessment.v1.AssessmentTenantServiceIssueReportRequest.sources:type_name -> shared.assessment.v1.ReportSource
+	243, // 153: shared.assessment.v1.AssessmentTenantServiceIssueReportResponse.issued_at:type_name -> google.protobuf.Timestamp
+	243, // 154: shared.assessment.v1.AssessmentTenantServiceSetReportDisclosureRequest.expires_at:type_name -> google.protobuf.Timestamp
+	243, // 155: shared.assessment.v1.AssessmentTenantServiceSetReportDisclosureResponse.expires_at:type_name -> google.protobuf.Timestamp
+	243, // 156: shared.assessment.v1.AssessmentTenantServiceIssueMyReportResponse.issued_at:type_name -> google.protobuf.Timestamp
+	295, // 157: shared.assessment.v1.AssessmentTenantServiceListMyReportsResponse.data:type_name -> shared.assessment.v1.ReportSummary
+	295, // 158: shared.assessment.v1.AssessmentTenantServiceGetMyReportResponse.info:type_name -> shared.assessment.v1.ReportSummary
+	296, // 159: shared.assessment.v1.AssessmentTenantServiceGetMyReportResponse.document:type_name -> shared.assessment.v1.ReportDocument
+	243, // 160: shared.assessment.v1.AssessmentTenantServiceExportMyReportsResponse.expires_at:type_name -> google.protobuf.Timestamp
+	243, // 161: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsRequest.from:type_name -> google.protobuf.Timestamp
+	243, // 162: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsRequest.until:type_name -> google.protobuf.Timestamp
+	297, // 163: shared.assessment.v1.AssessmentMemberServiceListVisibleAssignmentsResponse.data:type_name -> shared.assessment.v1.AssignmentView
+	243, // 164: shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentResponse.open_at:type_name -> google.protobuf.Timestamp
+	243, // 165: shared.assessment.v1.AssessmentMemberServiceGetVisibleAssignmentResponse.close_at:type_name -> google.protobuf.Timestamp
+	243, // 166: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse.started_at:type_name -> google.protobuf.Timestamp
+	243, // 167: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse.deadline:type_name -> google.protobuf.Timestamp
+	243, // 168: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse.server_time:type_name -> google.protobuf.Timestamp
+	267, // 169: shared.assessment.v1.AssessmentMemberServiceStartMyAttemptResponse.items:type_name -> shared.assessment.v1.PresentedItem
+	243, // 170: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse.started_at:type_name -> google.protobuf.Timestamp
+	243, // 171: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse.deadline:type_name -> google.protobuf.Timestamp
+	243, // 172: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse.server_time:type_name -> google.protobuf.Timestamp
+	267, // 173: shared.assessment.v1.AssessmentMemberServiceGetMyAttemptResponse.items:type_name -> shared.assessment.v1.PresentedItem
+	269, // 174: shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersRequest.changes:type_name -> shared.assessment.v1.AnswerChange
+	243, // 175: shared.assessment.v1.AssessmentMemberServiceSaveMyAnswersResponse.saved_at:type_name -> google.protobuf.Timestamp
+	269, // 176: shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptRequest.last_changes:type_name -> shared.assessment.v1.AnswerChange
+	243, // 177: shared.assessment.v1.AssessmentMemberServiceSubmitMyAttemptResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	270, // 178: shared.assessment.v1.AssessmentMemberServiceListMyAttemptsResponse.data:type_name -> shared.assessment.v1.AttemptSummary
+	243, // 179: shared.assessment.v1.AssessmentMemberServiceGetMyReceiptResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	243, // 180: shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse.released_at:type_name -> google.protobuf.Timestamp
+	271, // 181: shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse.items:type_name -> shared.assessment.v1.FeedbackItem
+	243, // 182: shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse.appeal_until:type_name -> google.protobuf.Timestamp
+	272, // 183: shared.assessment.v1.AssessmentMemberServiceGetMyResultResponse.values:type_name -> shared.assessment.v1.ScoreValue
+	243, // 184: shared.assessment.v1.AssessmentMemberServiceRequestMyReviewResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	243, // 185: shared.assessment.v1.AssessmentMemberServiceGetMyAppealResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	273, // 186: shared.assessment.v1.AssessmentMemberServiceListMyMistakesResponse.data:type_name -> shared.assessment.v1.MistakeView
+	243, // 187: shared.assessment.v1.AssessmentMemberServiceGetMyMistakeResponse.next_due_at:type_name -> google.protobuf.Timestamp
+	274, // 188: shared.assessment.v1.AssessmentMemberServiceGetMyMistakeResponse.evidence:type_name -> shared.assessment.v1.MistakeEvidence
+	243, // 189: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse.started_at:type_name -> google.protobuf.Timestamp
+	243, // 190: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse.deadline:type_name -> google.protobuf.Timestamp
+	243, // 191: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse.server_time:type_name -> google.protobuf.Timestamp
+	267, // 192: shared.assessment.v1.AssessmentMemberServiceStartMyPracticeResponse.items:type_name -> shared.assessment.v1.PresentedItem
+	243, // 193: shared.assessment.v1.AssessmentMemberServiceSignMyMediaResponse.expires_at:type_name -> google.protobuf.Timestamp
+	291, // 194: shared.assessment.v1.AssessmentMemberServiceListMyEvaluationTasksResponse.data:type_name -> shared.assessment.v1.EvaluationSummary
+	291, // 195: shared.assessment.v1.AssessmentMemberServiceGetMyEvaluationTaskResponse.task:type_name -> shared.assessment.v1.EvaluationSummary
+	292, // 196: shared.assessment.v1.AssessmentMemberServiceGetMyEvaluationTaskResponse.form:type_name -> shared.assessment.v1.EvaluationForm
+	293, // 197: shared.assessment.v1.AssessmentMemberServiceGetMyEvaluationTaskResponse.rating:type_name -> shared.assessment.v1.RatingBody
+	293, // 198: shared.assessment.v1.AssessmentMemberServiceSaveMyRatingRequest.rating:type_name -> shared.assessment.v1.RatingBody
+	243, // 199: shared.assessment.v1.AssessmentMemberServiceSaveMyRatingResponse.due_at:type_name -> google.protobuf.Timestamp
+	243, // 200: shared.assessment.v1.AssessmentMemberServiceSaveMyRatingResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	293, // 201: shared.assessment.v1.AssessmentMemberServiceSubmitMyRatingRequest.rating:type_name -> shared.assessment.v1.RatingBody
+	243, // 202: shared.assessment.v1.AssessmentMemberServiceSubmitMyRatingResponse.due_at:type_name -> google.protobuf.Timestamp
+	243, // 203: shared.assessment.v1.AssessmentMemberServiceSubmitMyRatingResponse.submitted_at:type_name -> google.protobuf.Timestamp
+	243, // 204: shared.assessment.v1.AssessmentMemberServiceIssueMyReportResponse.issued_at:type_name -> google.protobuf.Timestamp
+	295, // 205: shared.assessment.v1.AssessmentMemberServiceListMyReportsResponse.data:type_name -> shared.assessment.v1.ReportSummary
+	295, // 206: shared.assessment.v1.AssessmentMemberServiceGetMyReportResponse.info:type_name -> shared.assessment.v1.ReportSummary
+	296, // 207: shared.assessment.v1.AssessmentMemberServiceGetMyReportResponse.document:type_name -> shared.assessment.v1.ReportDocument
+	243, // 208: shared.assessment.v1.AssessmentMemberServiceExportMyReportsResponse.expires_at:type_name -> google.protobuf.Timestamp
+	209, // [209:209] is the sub-list for method output_type
+	209, // [209:209] is the sub-list for method input_type
+	209, // [209:209] is the sub-list for extension type_name
+	209, // [209:209] is the sub-list for extension extendee
+	0,   // [0:209] is the sub-list for field type_name
 }
 
 func init() { file_shared_assessment_v1_message_command_auto_proto_init() }
@@ -14026,6 +19271,9 @@ func file_shared_assessment_v1_message_command_auto_proto_init() {
 		return
 	}
 	file_shared_assessment_v1_message_assessment_proto_init()
+	file_shared_assessment_v1_message_evaluation_proto_init()
+	file_shared_assessment_v1_message_report_proto_init()
+	file_shared_assessment_v1_message_result_proto_init()
 	file_shared_assessment_v1_message_command_auto_proto_msgTypes[28].OneofWrappers = []any{}
 	file_shared_assessment_v1_message_command_auto_proto_msgTypes[40].OneofWrappers = []any{}
 	file_shared_assessment_v1_message_command_auto_proto_msgTypes[52].OneofWrappers = []any{}
@@ -14034,16 +19282,17 @@ func file_shared_assessment_v1_message_command_auto_proto_init() {
 	file_shared_assessment_v1_message_command_auto_proto_msgTypes[99].OneofWrappers = []any{}
 	file_shared_assessment_v1_message_command_auto_proto_msgTypes[101].OneofWrappers = []any{}
 	file_shared_assessment_v1_message_command_auto_proto_msgTypes[121].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_command_auto_proto_msgTypes[161].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_command_auto_proto_msgTypes[163].OneofWrappers = []any{}
-	file_shared_assessment_v1_message_command_auto_proto_msgTypes[165].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_command_auto_proto_msgTypes[152].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_command_auto_proto_msgTypes[209].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_command_auto_proto_msgTypes[211].OneofWrappers = []any{}
+	file_shared_assessment_v1_message_command_auto_proto_msgTypes[213].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_assessment_v1_message_command_auto_proto_rawDesc), len(file_shared_assessment_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   176,
+			NumMessages:   242,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

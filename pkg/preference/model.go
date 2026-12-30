@@ -11,7 +11,7 @@ import (
 )
 
 var (
-	// ErrInvalid 表示未登记的配置或不满足约束的请求。
+	// ErrInvalid 表示偏好类型、业务键或请求内容不满足约束。
 	ErrInvalid = errors.New("个人偏好参数不符合约定")
 	// ErrForbidden 表示主体、应用、端类型或对象范围不符合准入条件。
 	ErrForbidden = errors.New("当前身份不允许访问个人偏好")
@@ -43,7 +43,7 @@ type Owner struct {
 type Key struct {
 	// Kind 决定对象结构和同步规则。
 	Kind string
-	// PreferenceKey 是注册的稳定业务键。
+	// PreferenceKey 是稳定业务键，表格使用业务页面定义的点分键。
 	PreferenceKey string
 	// ChannelScope 为跨端的 all 或可信端类型。
 	ChannelScope string

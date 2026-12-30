@@ -648,4 +648,103 @@ service ArtifactPlatformService {
       body: "*"
     };
   }
+  // 查询本单位制品任务的运维摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc ListTaskSummaries(ArtifactPlatformServiceListTaskSummariesRequest) returns (ArtifactPlatformServiceListTaskSummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/artifact/taskSummaries:list"
+      body: "*"
+    };
+  }
+  // 按单位与主键核验任务状态。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc GetTaskSummary(ArtifactPlatformServiceGetTaskSummaryRequest) returns (ArtifactPlatformServiceGetTaskSummaryResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {get: "/api/platform/v1/base/artifact/taskSummaries/{id}"};
+  }
+  // 取消本单位尚未结束的制品任务，只返回运维状态。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc CancelTaskSummary(ArtifactPlatformServiceCancelTaskSummaryRequest) returns (ArtifactPlatformServiceCancelTaskSummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/artifact/taskSummaries/{id}:cancel"
+      body: "*"
+    };
+  }
+  // 从原始快照重试终态任务，只返回新任务的运维状态。
+  // [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+  rpc RetryTaskSummary(ArtifactPlatformServiceRetryTaskSummaryRequest) returns (ArtifactPlatformServiceRetryTaskSummaryResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_TARGET
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/artifact/taskSummaries/{id}:retry"
+      body: "*"
+    };
+  }
+  // 查询全局处理器运维摘要，禁止返回参数和对象路径。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc ListProcessorSummaries(ArtifactPlatformServiceListProcessorSummariesRequest) returns (ArtifactPlatformServiceListProcessorSummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/artifact/processorSummaries:list"
+      body: "*"
+    };
+  }
+  // 查询全局处理预设运维摘要，禁止返回参数和对象路径。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc ListPresetSummaries(ArtifactPlatformServiceListPresetSummariesRequest) returns (ArtifactPlatformServiceListPresetSummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/artifact/presetSummaries:list"
+      body: "*"
+    };
+  }
+  // 查询全局存储配置运维摘要，禁止返回参数和对象路径。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc ListStorageProfileSummaries(ArtifactPlatformServiceListStorageProfileSummariesRequest) returns (ArtifactPlatformServiceListStorageProfileSummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/artifact/storageProfileSummaries:list"
+      body: "*"
+    };
+  }
+  // 查询全局调用策略运维摘要，禁止返回参数和对象路径。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc ListCallerPolicySummaries(ArtifactPlatformServiceListCallerPolicySummariesRequest) returns (ArtifactPlatformServiceListCallerPolicySummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/artifact/callerPolicySummaries:list"
+      body: "*"
+    };
+  }
 }

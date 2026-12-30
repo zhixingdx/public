@@ -25,6 +25,582 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type AnalysisPlatformServiceListJobSummariesRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TenantId       string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Id             *string                `protobuf:"bytes,2,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Status         *string                `protobuf:"bytes,3,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	RetryOfJobId   *string                `protobuf:"bytes,4,opt,name=retry_of_job_id,json=retryOfJobId,proto3,oneof" json:"retry_of_job_id,omitempty"`
+	RetryRequestId *string                `protobuf:"bytes,5,opt,name=retry_request_id,json=retryRequestId,proto3,oneof" json:"retry_request_id,omitempty"`
+	Page           *int32                 `protobuf:"varint,6,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize       *int32                 `protobuf:"varint,7,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesRequest) Reset() {
+	*x = AnalysisPlatformServiceListJobSummariesRequest{}
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisPlatformServiceListJobSummariesRequest) ProtoMessage() {}
+
+func (x *AnalysisPlatformServiceListJobSummariesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisPlatformServiceListJobSummariesRequest.ProtoReflect.Descriptor instead.
+func (*AnalysisPlatformServiceListJobSummariesRequest) Descriptor() ([]byte, []int) {
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesRequest) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesRequest) GetRetryOfJobId() string {
+	if x != nil && x.RetryOfJobId != nil {
+		return *x.RetryOfJobId
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesRequest) GetRetryRequestId() string {
+	if x != nil && x.RetryRequestId != nil {
+		return *x.RetryRequestId
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+type AnalysisPlatformServiceListJobSummariesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*JobSummary          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesResponse) Reset() {
+	*x = AnalysisPlatformServiceListJobSummariesResponse{}
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisPlatformServiceListJobSummariesResponse) ProtoMessage() {}
+
+func (x *AnalysisPlatformServiceListJobSummariesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisPlatformServiceListJobSummariesResponse.ProtoReflect.Descriptor instead.
+func (*AnalysisPlatformServiceListJobSummariesResponse) Descriptor() ([]byte, []int) {
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesResponse) GetData() []*JobSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AnalysisPlatformServiceListJobSummariesResponse) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type AnalysisPlatformServiceCancelJobBySummaryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryRequest) Reset() {
+	*x = AnalysisPlatformServiceCancelJobBySummaryRequest{}
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisPlatformServiceCancelJobBySummaryRequest) ProtoMessage() {}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisPlatformServiceCancelJobBySummaryRequest.ProtoReflect.Descriptor instead.
+func (*AnalysisPlatformServiceCancelJobBySummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+type AnalysisPlatformServiceCancelJobBySummaryResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId        string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	PipelineCode    string                 `protobuf:"bytes,3,opt,name=pipeline_code,json=pipelineCode,proto3" json:"pipeline_code,omitempty"`
+	Status          string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	Stage           string                 `protobuf:"bytes,5,opt,name=stage,proto3" json:"stage,omitempty"`
+	Progress        int32                  `protobuf:"varint,6,opt,name=progress,proto3" json:"progress,omitempty"`
+	Attempt         int32                  `protobuf:"varint,7,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	RetryOfJobId    string                 `protobuf:"bytes,8,opt,name=retry_of_job_id,json=retryOfJobId,proto3" json:"retry_of_job_id,omitempty"`
+	ErrorCode       string                 `protobuf:"bytes,9,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	CancelRequested bool                   `protobuf:"varint,10,opt,name=cancel_requested,json=cancelRequested,proto3" json:"cancel_requested,omitempty"`
+	ModelTask       bool                   `protobuf:"varint,11,opt,name=model_task,json=modelTask,proto3" json:"model_task,omitempty"`
+	StartedAt       *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
+	FinishedAt      *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	UpdateTime      *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) Reset() {
+	*x = AnalysisPlatformServiceCancelJobBySummaryResponse{}
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisPlatformServiceCancelJobBySummaryResponse) ProtoMessage() {}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisPlatformServiceCancelJobBySummaryResponse.ProtoReflect.Descriptor instead.
+func (*AnalysisPlatformServiceCancelJobBySummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetPipelineCode() string {
+	if x != nil {
+		return x.PipelineCode
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetStage() string {
+	if x != nil {
+		return x.Stage
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetProgress() int32 {
+	if x != nil {
+		return x.Progress
+	}
+	return 0
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetRetryOfJobId() string {
+	if x != nil {
+		return x.RetryOfJobId
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetErrorCode() string {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetCancelRequested() bool {
+	if x != nil {
+		return x.CancelRequested
+	}
+	return false
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetModelTask() bool {
+	if x != nil {
+		return x.ModelTask
+	}
+	return false
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetStartedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartedAt
+	}
+	return nil
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetFinishedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.FinishedAt
+	}
+	return nil
+}
+
+func (x *AnalysisPlatformServiceCancelJobBySummaryResponse) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type AnalysisPlatformServiceRetryJobBySummaryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	RequestId     string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryRequest) Reset() {
+	*x = AnalysisPlatformServiceRetryJobBySummaryRequest{}
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisPlatformServiceRetryJobBySummaryRequest) ProtoMessage() {}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisPlatformServiceRetryJobBySummaryRequest.ProtoReflect.Descriptor instead.
+func (*AnalysisPlatformServiceRetryJobBySummaryRequest) Descriptor() ([]byte, []int) {
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+type AnalysisPlatformServiceRetryJobBySummaryResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId        string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	PipelineCode    string                 `protobuf:"bytes,3,opt,name=pipeline_code,json=pipelineCode,proto3" json:"pipeline_code,omitempty"`
+	Status          string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	Stage           string                 `protobuf:"bytes,5,opt,name=stage,proto3" json:"stage,omitempty"`
+	Progress        int32                  `protobuf:"varint,6,opt,name=progress,proto3" json:"progress,omitempty"`
+	Attempt         int32                  `protobuf:"varint,7,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	RetryOfJobId    string                 `protobuf:"bytes,8,opt,name=retry_of_job_id,json=retryOfJobId,proto3" json:"retry_of_job_id,omitempty"`
+	ErrorCode       string                 `protobuf:"bytes,9,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	CancelRequested bool                   `protobuf:"varint,10,opt,name=cancel_requested,json=cancelRequested,proto3" json:"cancel_requested,omitempty"`
+	ModelTask       bool                   `protobuf:"varint,11,opt,name=model_task,json=modelTask,proto3" json:"model_task,omitempty"`
+	StartedAt       *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
+	FinishedAt      *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	UpdateTime      *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) Reset() {
+	*x = AnalysisPlatformServiceRetryJobBySummaryResponse{}
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisPlatformServiceRetryJobBySummaryResponse) ProtoMessage() {}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisPlatformServiceRetryJobBySummaryResponse.ProtoReflect.Descriptor instead.
+func (*AnalysisPlatformServiceRetryJobBySummaryResponse) Descriptor() ([]byte, []int) {
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetPipelineCode() string {
+	if x != nil {
+		return x.PipelineCode
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetStage() string {
+	if x != nil {
+		return x.Stage
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetProgress() int32 {
+	if x != nil {
+		return x.Progress
+	}
+	return 0
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetRetryOfJobId() string {
+	if x != nil {
+		return x.RetryOfJobId
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetErrorCode() string {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ""
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetCancelRequested() bool {
+	if x != nil {
+		return x.CancelRequested
+	}
+	return false
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetModelTask() bool {
+	if x != nil {
+		return x.ModelTask
+	}
+	return false
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetStartedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartedAt
+	}
+	return nil
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetFinishedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.FinishedAt
+	}
+	return nil
+}
+
+func (x *AnalysisPlatformServiceRetryJobBySummaryResponse) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
 type AnalysisPlatformServiceSubmitJobRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CallerService string                 `protobuf:"bytes,1,opt,name=caller_service,json=callerService,proto3" json:"caller_service,omitempty"`
@@ -36,7 +612,7 @@ type AnalysisPlatformServiceSubmitJobRequest struct {
 
 func (x *AnalysisPlatformServiceSubmitJobRequest) Reset() {
 	*x = AnalysisPlatformServiceSubmitJobRequest{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[0]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -48,7 +624,7 @@ func (x *AnalysisPlatformServiceSubmitJobRequest) String() string {
 func (*AnalysisPlatformServiceSubmitJobRequest) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceSubmitJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[0]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -61,7 +637,7 @@ func (x *AnalysisPlatformServiceSubmitJobRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AnalysisPlatformServiceSubmitJobRequest.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceSubmitJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{0}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *AnalysisPlatformServiceSubmitJobRequest) GetCallerService() string {
@@ -163,7 +739,7 @@ type AnalysisPlatformServiceSubmitJobResponse struct {
 
 func (x *AnalysisPlatformServiceSubmitJobResponse) Reset() {
 	*x = AnalysisPlatformServiceSubmitJobResponse{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[1]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -175,7 +751,7 @@ func (x *AnalysisPlatformServiceSubmitJobResponse) String() string {
 func (*AnalysisPlatformServiceSubmitJobResponse) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceSubmitJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[1]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -188,7 +764,7 @@ func (x *AnalysisPlatformServiceSubmitJobResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AnalysisPlatformServiceSubmitJobResponse.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceSubmitJobResponse) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{1}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *AnalysisPlatformServiceSubmitJobResponse) GetId() string {
@@ -446,7 +1022,7 @@ type AnalysisPlatformServiceGetJobRuntimeRequest struct {
 
 func (x *AnalysisPlatformServiceGetJobRuntimeRequest) Reset() {
 	*x = AnalysisPlatformServiceGetJobRuntimeRequest{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[2]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -458,7 +1034,7 @@ func (x *AnalysisPlatformServiceGetJobRuntimeRequest) String() string {
 func (*AnalysisPlatformServiceGetJobRuntimeRequest) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceGetJobRuntimeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[2]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -471,7 +1047,7 @@ func (x *AnalysisPlatformServiceGetJobRuntimeRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use AnalysisPlatformServiceGetJobRuntimeRequest.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceGetJobRuntimeRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{2}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *AnalysisPlatformServiceGetJobRuntimeRequest) GetId() string {
@@ -499,7 +1075,7 @@ type AnalysisPlatformServiceGetJobRuntimeResponse struct {
 
 func (x *AnalysisPlatformServiceGetJobRuntimeResponse) Reset() {
 	*x = AnalysisPlatformServiceGetJobRuntimeResponse{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[3]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -511,7 +1087,7 @@ func (x *AnalysisPlatformServiceGetJobRuntimeResponse) String() string {
 func (*AnalysisPlatformServiceGetJobRuntimeResponse) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceGetJobRuntimeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[3]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -524,7 +1100,7 @@ func (x *AnalysisPlatformServiceGetJobRuntimeResponse) ProtoReflect() protorefle
 
 // Deprecated: Use AnalysisPlatformServiceGetJobRuntimeResponse.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceGetJobRuntimeResponse) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{3}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *AnalysisPlatformServiceGetJobRuntimeResponse) GetJob() *AnalysisJobDetailReply {
@@ -558,7 +1134,7 @@ type AnalysisPlatformServiceCancelJobRequest struct {
 
 func (x *AnalysisPlatformServiceCancelJobRequest) Reset() {
 	*x = AnalysisPlatformServiceCancelJobRequest{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[4]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -570,7 +1146,7 @@ func (x *AnalysisPlatformServiceCancelJobRequest) String() string {
 func (*AnalysisPlatformServiceCancelJobRequest) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceCancelJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[4]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -583,7 +1159,7 @@ func (x *AnalysisPlatformServiceCancelJobRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AnalysisPlatformServiceCancelJobRequest.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceCancelJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{4}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *AnalysisPlatformServiceCancelJobRequest) GetId() string {
@@ -611,7 +1187,7 @@ type AnalysisPlatformServiceCancelJobResponse struct {
 
 func (x *AnalysisPlatformServiceCancelJobResponse) Reset() {
 	*x = AnalysisPlatformServiceCancelJobResponse{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[5]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -623,7 +1199,7 @@ func (x *AnalysisPlatformServiceCancelJobResponse) String() string {
 func (*AnalysisPlatformServiceCancelJobResponse) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceCancelJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[5]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -636,7 +1212,7 @@ func (x *AnalysisPlatformServiceCancelJobResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AnalysisPlatformServiceCancelJobResponse.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceCancelJobResponse) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{5}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *AnalysisPlatformServiceCancelJobResponse) GetJob() *AnalysisJobDetailReply {
@@ -671,7 +1247,7 @@ type AnalysisPlatformServiceRetryJobRequest struct {
 
 func (x *AnalysisPlatformServiceRetryJobRequest) Reset() {
 	*x = AnalysisPlatformServiceRetryJobRequest{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -683,7 +1259,7 @@ func (x *AnalysisPlatformServiceRetryJobRequest) String() string {
 func (*AnalysisPlatformServiceRetryJobRequest) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceRetryJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -696,7 +1272,7 @@ func (x *AnalysisPlatformServiceRetryJobRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AnalysisPlatformServiceRetryJobRequest.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceRetryJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *AnalysisPlatformServiceRetryJobRequest) GetId() string {
@@ -798,7 +1374,7 @@ type AnalysisPlatformServiceRetryJobResponse struct {
 
 func (x *AnalysisPlatformServiceRetryJobResponse) Reset() {
 	*x = AnalysisPlatformServiceRetryJobResponse{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -810,7 +1386,7 @@ func (x *AnalysisPlatformServiceRetryJobResponse) String() string {
 func (*AnalysisPlatformServiceRetryJobResponse) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceRetryJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -823,7 +1399,7 @@ func (x *AnalysisPlatformServiceRetryJobResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AnalysisPlatformServiceRetryJobResponse.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceRetryJobResponse) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *AnalysisPlatformServiceRetryJobResponse) GetId() string {
@@ -1082,7 +1658,7 @@ type AnalysisPlatformServiceListJobOutputsRequest struct {
 
 func (x *AnalysisPlatformServiceListJobOutputsRequest) Reset() {
 	*x = AnalysisPlatformServiceListJobOutputsRequest{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1094,7 +1670,7 @@ func (x *AnalysisPlatformServiceListJobOutputsRequest) String() string {
 func (*AnalysisPlatformServiceListJobOutputsRequest) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceListJobOutputsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1107,7 +1683,7 @@ func (x *AnalysisPlatformServiceListJobOutputsRequest) ProtoReflect() protorefle
 
 // Deprecated: Use AnalysisPlatformServiceListJobOutputsRequest.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceListJobOutputsRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *AnalysisPlatformServiceListJobOutputsRequest) GetId() string {
@@ -1140,7 +1716,7 @@ type AnalysisPlatformServiceListJobOutputsResponse struct {
 
 func (x *AnalysisPlatformServiceListJobOutputsResponse) Reset() {
 	*x = AnalysisPlatformServiceListJobOutputsResponse{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1152,7 +1728,7 @@ func (x *AnalysisPlatformServiceListJobOutputsResponse) String() string {
 func (*AnalysisPlatformServiceListJobOutputsResponse) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceListJobOutputsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1165,7 +1741,7 @@ func (x *AnalysisPlatformServiceListJobOutputsResponse) ProtoReflect() protorefl
 
 // Deprecated: Use AnalysisPlatformServiceListJobOutputsResponse.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceListJobOutputsResponse) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *AnalysisPlatformServiceListJobOutputsResponse) GetData() []*AnalysisOutputDetailReply {
@@ -1186,7 +1762,7 @@ type AnalysisPlatformServiceGetOutputAccessRequest struct {
 
 func (x *AnalysisPlatformServiceGetOutputAccessRequest) Reset() {
 	*x = AnalysisPlatformServiceGetOutputAccessRequest{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1198,7 +1774,7 @@ func (x *AnalysisPlatformServiceGetOutputAccessRequest) String() string {
 func (*AnalysisPlatformServiceGetOutputAccessRequest) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceGetOutputAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1211,7 +1787,7 @@ func (x *AnalysisPlatformServiceGetOutputAccessRequest) ProtoReflect() protorefl
 
 // Deprecated: Use AnalysisPlatformServiceGetOutputAccessRequest.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceGetOutputAccessRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *AnalysisPlatformServiceGetOutputAccessRequest) GetId() string {
@@ -1250,7 +1826,7 @@ type AnalysisPlatformServiceGetOutputAccessResponse struct {
 
 func (x *AnalysisPlatformServiceGetOutputAccessResponse) Reset() {
 	*x = AnalysisPlatformServiceGetOutputAccessResponse{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1262,7 +1838,7 @@ func (x *AnalysisPlatformServiceGetOutputAccessResponse) String() string {
 func (*AnalysisPlatformServiceGetOutputAccessResponse) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceGetOutputAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1275,7 +1851,7 @@ func (x *AnalysisPlatformServiceGetOutputAccessResponse) ProtoReflect() protoref
 
 // Deprecated: Use AnalysisPlatformServiceGetOutputAccessResponse.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceGetOutputAccessResponse) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *AnalysisPlatformServiceGetOutputAccessResponse) GetOutputId() string {
@@ -1338,7 +1914,7 @@ type AnalysisPlatformServiceGetDashboardSummaryRequest struct {
 
 func (x *AnalysisPlatformServiceGetDashboardSummaryRequest) Reset() {
 	*x = AnalysisPlatformServiceGetDashboardSummaryRequest{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1350,7 +1926,7 @@ func (x *AnalysisPlatformServiceGetDashboardSummaryRequest) String() string {
 func (*AnalysisPlatformServiceGetDashboardSummaryRequest) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceGetDashboardSummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1363,7 +1939,7 @@ func (x *AnalysisPlatformServiceGetDashboardSummaryRequest) ProtoReflect() proto
 
 // Deprecated: Use AnalysisPlatformServiceGetDashboardSummaryRequest.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceGetDashboardSummaryRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *AnalysisPlatformServiceGetDashboardSummaryRequest) GetCreateTimeGte() *timestamppb.Timestamp {
@@ -1403,7 +1979,7 @@ type AnalysisPlatformServiceGetDashboardSummaryResponse struct {
 
 func (x *AnalysisPlatformServiceGetDashboardSummaryResponse) Reset() {
 	*x = AnalysisPlatformServiceGetDashboardSummaryResponse{}
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1415,7 +1991,7 @@ func (x *AnalysisPlatformServiceGetDashboardSummaryResponse) String() string {
 func (*AnalysisPlatformServiceGetDashboardSummaryResponse) ProtoMessage() {}
 
 func (x *AnalysisPlatformServiceGetDashboardSummaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_base_analysis_v1_message_command_auto_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1428,7 +2004,7 @@ func (x *AnalysisPlatformServiceGetDashboardSummaryResponse) ProtoReflect() prot
 
 // Deprecated: Use AnalysisPlatformServiceGetDashboardSummaryResponse.ProtoReflect.Descriptor instead.
 func (*AnalysisPlatformServiceGetDashboardSummaryResponse) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
+	return file_base_analysis_v1_message_command_auto_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *AnalysisPlatformServiceGetDashboardSummaryResponse) GetTotal() int64 {
@@ -1491,7 +2067,79 @@ var File_base_analysis_v1_message_command_auto_proto protoreflect.FileDescriptor
 
 const file_base_analysis_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
-	"+base/analysis/v1/message_command_auto.proto\x12\x10base.analysis.v1\x1a*base/analysis/v1/message_domain_auto.proto\x1a\"base/analysis/v1/message_job.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc9\x01\n" +
+	"+base/analysis/v1/message_command_auto.proto\x12\x10base.analysis.v1\x1a*base/analysis/v1/message_domain_auto.proto\x1a\"base/analysis/v1/message_job.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb1\x03\n" +
+	".AnalysisPlatformServiceListJobSummariesRequest\x12&\n" +
+	"\ttenant_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\x12\x1e\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fH\x00R\x02id\x88\x01\x01\x12&\n" +
+	"\x06status\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fH\x01R\x06status\x88\x01\x01\x125\n" +
+	"\x0fretry_of_job_id\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fH\x02R\fretryOfJobId\x88\x01\x01\x127\n" +
+	"\x10retry_request_id\x18\x05 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x03R\x0eretryRequestId\x88\x01\x01\x12 \n" +
+	"\x04page\x18\x06 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x04R\x04page\x88\x01\x01\x12+\n" +
+	"\tpage_size\x18\a \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01H\x05R\bpageSize\x88\x01\x01B\x05\n" +
+	"\x03_idB\t\n" +
+	"\a_statusB\x12\n" +
+	"\x10_retry_of_job_idB\x13\n" +
+	"\x11_retry_request_idB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_size\"\xcb\x01\n" +
+	"/AnalysisPlatformServiceListJobSummariesResponse\x120\n" +
+	"\x04data\x18\x01 \x03(\v2\x1c.base.analysis.v1.JobSummaryR\x04data\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"u\n" +
+	"0AnalysisPlatformServiceCancelJobBySummaryRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12&\n" +
+	"\ttenant_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\"\xae\x04\n" +
+	"1AnalysisPlatformServiceCancelJobBySummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12#\n" +
+	"\rpipeline_code\x18\x03 \x01(\tR\fpipelineCode\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\x12\x14\n" +
+	"\x05stage\x18\x05 \x01(\tR\x05stage\x12\x1a\n" +
+	"\bprogress\x18\x06 \x01(\x05R\bprogress\x12\x18\n" +
+	"\aattempt\x18\a \x01(\x05R\aattempt\x12%\n" +
+	"\x0fretry_of_job_id\x18\b \x01(\tR\fretryOfJobId\x12\x1d\n" +
+	"\n" +
+	"error_code\x18\t \x01(\tR\terrorCode\x12)\n" +
+	"\x10cancel_requested\x18\n" +
+	" \x01(\bR\x0fcancelRequested\x12\x1d\n" +
+	"\n" +
+	"model_task\x18\v \x01(\bR\tmodelTask\x129\n" +
+	"\n" +
+	"started_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x12;\n" +
+	"\vfinished_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"finishedAt\x12;\n" +
+	"\vupdate_time\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"\x9d\x01\n" +
+	"/AnalysisPlatformServiceRetryJobBySummaryRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12&\n" +
+	"\ttenant_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\x12'\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\trequestId\"\xad\x04\n" +
+	"0AnalysisPlatformServiceRetryJobBySummaryResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12#\n" +
+	"\rpipeline_code\x18\x03 \x01(\tR\fpipelineCode\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\x12\x14\n" +
+	"\x05stage\x18\x05 \x01(\tR\x05stage\x12\x1a\n" +
+	"\bprogress\x18\x06 \x01(\x05R\bprogress\x12\x18\n" +
+	"\aattempt\x18\a \x01(\x05R\aattempt\x12%\n" +
+	"\x0fretry_of_job_id\x18\b \x01(\tR\fretryOfJobId\x12\x1d\n" +
+	"\n" +
+	"error_code\x18\t \x01(\tR\terrorCode\x12)\n" +
+	"\x10cancel_requested\x18\n" +
+	" \x01(\bR\x0fcancelRequested\x12\x1d\n" +
+	"\n" +
+	"model_task\x18\v \x01(\bR\tmodelTask\x129\n" +
+	"\n" +
+	"started_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x12;\n" +
+	"\vfinished_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"finishedAt\x12;\n" +
+	"\vupdate_time\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"\xc9\x01\n" +
 	"'AnalysisPlatformServiceSubmitJobRequest\x123\n" +
 	"\x0ecaller_service\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(?R\rcallerService\x12&\n" +
 	"\ttenant_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\x12A\n" +
@@ -1686,53 +2334,67 @@ func file_base_analysis_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_base_analysis_v1_message_command_auto_proto_rawDescData
 }
 
-var file_base_analysis_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_base_analysis_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_base_analysis_v1_message_command_auto_proto_goTypes = []any{
-	(*AnalysisPlatformServiceSubmitJobRequest)(nil),            // 0: base.analysis.v1.AnalysisPlatformServiceSubmitJobRequest
-	(*AnalysisPlatformServiceSubmitJobResponse)(nil),           // 1: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse
-	(*AnalysisPlatformServiceGetJobRuntimeRequest)(nil),        // 2: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeRequest
-	(*AnalysisPlatformServiceGetJobRuntimeResponse)(nil),       // 3: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse
-	(*AnalysisPlatformServiceCancelJobRequest)(nil),            // 4: base.analysis.v1.AnalysisPlatformServiceCancelJobRequest
-	(*AnalysisPlatformServiceCancelJobResponse)(nil),           // 5: base.analysis.v1.AnalysisPlatformServiceCancelJobResponse
-	(*AnalysisPlatformServiceRetryJobRequest)(nil),             // 6: base.analysis.v1.AnalysisPlatformServiceRetryJobRequest
-	(*AnalysisPlatformServiceRetryJobResponse)(nil),            // 7: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse
-	(*AnalysisPlatformServiceListJobOutputsRequest)(nil),       // 8: base.analysis.v1.AnalysisPlatformServiceListJobOutputsRequest
-	(*AnalysisPlatformServiceListJobOutputsResponse)(nil),      // 9: base.analysis.v1.AnalysisPlatformServiceListJobOutputsResponse
-	(*AnalysisPlatformServiceGetOutputAccessRequest)(nil),      // 10: base.analysis.v1.AnalysisPlatformServiceGetOutputAccessRequest
-	(*AnalysisPlatformServiceGetOutputAccessResponse)(nil),     // 11: base.analysis.v1.AnalysisPlatformServiceGetOutputAccessResponse
-	(*AnalysisPlatformServiceGetDashboardSummaryRequest)(nil),  // 12: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryRequest
-	(*AnalysisPlatformServiceGetDashboardSummaryResponse)(nil), // 13: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryResponse
-	(*SubmitAnalysisRequest)(nil),                              // 14: base.analysis.v1.SubmitAnalysisRequest
-	(*timestamppb.Timestamp)(nil),                              // 15: google.protobuf.Timestamp
-	(*AnalysisJobDetailReply)(nil),                             // 16: base.analysis.v1.AnalysisJobDetailReply
-	(*AnalysisJobStageDetailReply)(nil),                        // 17: base.analysis.v1.AnalysisJobStageDetailReply
-	(*AnalysisOutputDetailReply)(nil),                          // 18: base.analysis.v1.AnalysisOutputDetailReply
+	(*AnalysisPlatformServiceListJobSummariesRequest)(nil),     // 0: base.analysis.v1.AnalysisPlatformServiceListJobSummariesRequest
+	(*AnalysisPlatformServiceListJobSummariesResponse)(nil),    // 1: base.analysis.v1.AnalysisPlatformServiceListJobSummariesResponse
+	(*AnalysisPlatformServiceCancelJobBySummaryRequest)(nil),   // 2: base.analysis.v1.AnalysisPlatformServiceCancelJobBySummaryRequest
+	(*AnalysisPlatformServiceCancelJobBySummaryResponse)(nil),  // 3: base.analysis.v1.AnalysisPlatformServiceCancelJobBySummaryResponse
+	(*AnalysisPlatformServiceRetryJobBySummaryRequest)(nil),    // 4: base.analysis.v1.AnalysisPlatformServiceRetryJobBySummaryRequest
+	(*AnalysisPlatformServiceRetryJobBySummaryResponse)(nil),   // 5: base.analysis.v1.AnalysisPlatformServiceRetryJobBySummaryResponse
+	(*AnalysisPlatformServiceSubmitJobRequest)(nil),            // 6: base.analysis.v1.AnalysisPlatformServiceSubmitJobRequest
+	(*AnalysisPlatformServiceSubmitJobResponse)(nil),           // 7: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse
+	(*AnalysisPlatformServiceGetJobRuntimeRequest)(nil),        // 8: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeRequest
+	(*AnalysisPlatformServiceGetJobRuntimeResponse)(nil),       // 9: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse
+	(*AnalysisPlatformServiceCancelJobRequest)(nil),            // 10: base.analysis.v1.AnalysisPlatformServiceCancelJobRequest
+	(*AnalysisPlatformServiceCancelJobResponse)(nil),           // 11: base.analysis.v1.AnalysisPlatformServiceCancelJobResponse
+	(*AnalysisPlatformServiceRetryJobRequest)(nil),             // 12: base.analysis.v1.AnalysisPlatformServiceRetryJobRequest
+	(*AnalysisPlatformServiceRetryJobResponse)(nil),            // 13: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse
+	(*AnalysisPlatformServiceListJobOutputsRequest)(nil),       // 14: base.analysis.v1.AnalysisPlatformServiceListJobOutputsRequest
+	(*AnalysisPlatformServiceListJobOutputsResponse)(nil),      // 15: base.analysis.v1.AnalysisPlatformServiceListJobOutputsResponse
+	(*AnalysisPlatformServiceGetOutputAccessRequest)(nil),      // 16: base.analysis.v1.AnalysisPlatformServiceGetOutputAccessRequest
+	(*AnalysisPlatformServiceGetOutputAccessResponse)(nil),     // 17: base.analysis.v1.AnalysisPlatformServiceGetOutputAccessResponse
+	(*AnalysisPlatformServiceGetDashboardSummaryRequest)(nil),  // 18: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryRequest
+	(*AnalysisPlatformServiceGetDashboardSummaryResponse)(nil), // 19: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryResponse
+	(*JobSummary)(nil),                  // 20: base.analysis.v1.JobSummary
+	(*timestamppb.Timestamp)(nil),       // 21: google.protobuf.Timestamp
+	(*SubmitAnalysisRequest)(nil),       // 22: base.analysis.v1.SubmitAnalysisRequest
+	(*AnalysisJobDetailReply)(nil),      // 23: base.analysis.v1.AnalysisJobDetailReply
+	(*AnalysisJobStageDetailReply)(nil), // 24: base.analysis.v1.AnalysisJobStageDetailReply
+	(*AnalysisOutputDetailReply)(nil),   // 25: base.analysis.v1.AnalysisOutputDetailReply
 }
 var file_base_analysis_v1_message_command_auto_proto_depIdxs = []int32{
-	14, // 0: base.analysis.v1.AnalysisPlatformServiceSubmitJobRequest.job:type_name -> base.analysis.v1.SubmitAnalysisRequest
-	15, // 1: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse.started_at:type_name -> google.protobuf.Timestamp
-	15, // 2: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse.finished_at:type_name -> google.protobuf.Timestamp
-	15, // 3: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse.create_time:type_name -> google.protobuf.Timestamp
-	15, // 4: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse.update_time:type_name -> google.protobuf.Timestamp
-	16, // 5: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse.job:type_name -> base.analysis.v1.AnalysisJobDetailReply
-	17, // 6: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse.stages:type_name -> base.analysis.v1.AnalysisJobStageDetailReply
-	18, // 7: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse.outputs:type_name -> base.analysis.v1.AnalysisOutputDetailReply
-	16, // 8: base.analysis.v1.AnalysisPlatformServiceCancelJobResponse.job:type_name -> base.analysis.v1.AnalysisJobDetailReply
-	17, // 9: base.analysis.v1.AnalysisPlatformServiceCancelJobResponse.stages:type_name -> base.analysis.v1.AnalysisJobStageDetailReply
-	18, // 10: base.analysis.v1.AnalysisPlatformServiceCancelJobResponse.outputs:type_name -> base.analysis.v1.AnalysisOutputDetailReply
-	15, // 11: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse.started_at:type_name -> google.protobuf.Timestamp
-	15, // 12: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse.finished_at:type_name -> google.protobuf.Timestamp
-	15, // 13: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse.create_time:type_name -> google.protobuf.Timestamp
-	15, // 14: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse.update_time:type_name -> google.protobuf.Timestamp
-	18, // 15: base.analysis.v1.AnalysisPlatformServiceListJobOutputsResponse.data:type_name -> base.analysis.v1.AnalysisOutputDetailReply
-	15, // 16: base.analysis.v1.AnalysisPlatformServiceGetOutputAccessResponse.expires_at:type_name -> google.protobuf.Timestamp
-	15, // 17: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	15, // 18: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	19, // [19:19] is the sub-list for method output_type
-	19, // [19:19] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	20, // 0: base.analysis.v1.AnalysisPlatformServiceListJobSummariesResponse.data:type_name -> base.analysis.v1.JobSummary
+	21, // 1: base.analysis.v1.AnalysisPlatformServiceCancelJobBySummaryResponse.started_at:type_name -> google.protobuf.Timestamp
+	21, // 2: base.analysis.v1.AnalysisPlatformServiceCancelJobBySummaryResponse.finished_at:type_name -> google.protobuf.Timestamp
+	21, // 3: base.analysis.v1.AnalysisPlatformServiceCancelJobBySummaryResponse.update_time:type_name -> google.protobuf.Timestamp
+	21, // 4: base.analysis.v1.AnalysisPlatformServiceRetryJobBySummaryResponse.started_at:type_name -> google.protobuf.Timestamp
+	21, // 5: base.analysis.v1.AnalysisPlatformServiceRetryJobBySummaryResponse.finished_at:type_name -> google.protobuf.Timestamp
+	21, // 6: base.analysis.v1.AnalysisPlatformServiceRetryJobBySummaryResponse.update_time:type_name -> google.protobuf.Timestamp
+	22, // 7: base.analysis.v1.AnalysisPlatformServiceSubmitJobRequest.job:type_name -> base.analysis.v1.SubmitAnalysisRequest
+	21, // 8: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse.started_at:type_name -> google.protobuf.Timestamp
+	21, // 9: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse.finished_at:type_name -> google.protobuf.Timestamp
+	21, // 10: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse.create_time:type_name -> google.protobuf.Timestamp
+	21, // 11: base.analysis.v1.AnalysisPlatformServiceSubmitJobResponse.update_time:type_name -> google.protobuf.Timestamp
+	23, // 12: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse.job:type_name -> base.analysis.v1.AnalysisJobDetailReply
+	24, // 13: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse.stages:type_name -> base.analysis.v1.AnalysisJobStageDetailReply
+	25, // 14: base.analysis.v1.AnalysisPlatformServiceGetJobRuntimeResponse.outputs:type_name -> base.analysis.v1.AnalysisOutputDetailReply
+	23, // 15: base.analysis.v1.AnalysisPlatformServiceCancelJobResponse.job:type_name -> base.analysis.v1.AnalysisJobDetailReply
+	24, // 16: base.analysis.v1.AnalysisPlatformServiceCancelJobResponse.stages:type_name -> base.analysis.v1.AnalysisJobStageDetailReply
+	25, // 17: base.analysis.v1.AnalysisPlatformServiceCancelJobResponse.outputs:type_name -> base.analysis.v1.AnalysisOutputDetailReply
+	21, // 18: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse.started_at:type_name -> google.protobuf.Timestamp
+	21, // 19: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse.finished_at:type_name -> google.protobuf.Timestamp
+	21, // 20: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse.create_time:type_name -> google.protobuf.Timestamp
+	21, // 21: base.analysis.v1.AnalysisPlatformServiceRetryJobResponse.update_time:type_name -> google.protobuf.Timestamp
+	25, // 22: base.analysis.v1.AnalysisPlatformServiceListJobOutputsResponse.data:type_name -> base.analysis.v1.AnalysisOutputDetailReply
+	21, // 23: base.analysis.v1.AnalysisPlatformServiceGetOutputAccessResponse.expires_at:type_name -> google.protobuf.Timestamp
+	21, // 24: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	21, // 25: base.analysis.v1.AnalysisPlatformServiceGetDashboardSummaryRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	26, // [26:26] is the sub-list for method output_type
+	26, // [26:26] is the sub-list for method input_type
+	26, // [26:26] is the sub-list for extension type_name
+	26, // [26:26] is the sub-list for extension extendee
+	0,  // [0:26] is the sub-list for field type_name
 }
 
 func init() { file_base_analysis_v1_message_command_auto_proto_init() }
@@ -1742,18 +2404,19 @@ func file_base_analysis_v1_message_command_auto_proto_init() {
 	}
 	file_base_analysis_v1_message_domain_auto_proto_init()
 	file_base_analysis_v1_message_job_proto_init()
-	file_base_analysis_v1_message_command_auto_proto_msgTypes[1].OneofWrappers = []any{}
-	file_base_analysis_v1_message_command_auto_proto_msgTypes[2].OneofWrappers = []any{}
+	file_base_analysis_v1_message_command_auto_proto_msgTypes[0].OneofWrappers = []any{}
 	file_base_analysis_v1_message_command_auto_proto_msgTypes[7].OneofWrappers = []any{}
 	file_base_analysis_v1_message_command_auto_proto_msgTypes[8].OneofWrappers = []any{}
-	file_base_analysis_v1_message_command_auto_proto_msgTypes[12].OneofWrappers = []any{}
+	file_base_analysis_v1_message_command_auto_proto_msgTypes[13].OneofWrappers = []any{}
+	file_base_analysis_v1_message_command_auto_proto_msgTypes[14].OneofWrappers = []any{}
+	file_base_analysis_v1_message_command_auto_proto_msgTypes[18].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_analysis_v1_message_command_auto_proto_rawDesc), len(file_base_analysis_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

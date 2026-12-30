@@ -29,6 +29,278 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type UserPlatformServiceListUserSummariesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Page          *int32                 `protobuf:"varint,2,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize      *int32                 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserPlatformServiceListUserSummariesRequest) Reset() {
+	*x = UserPlatformServiceListUserSummariesRequest{}
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserPlatformServiceListUserSummariesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserPlatformServiceListUserSummariesRequest) ProtoMessage() {}
+
+func (x *UserPlatformServiceListUserSummariesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserPlatformServiceListUserSummariesRequest.ProtoReflect.Descriptor instead.
+func (*UserPlatformServiceListUserSummariesRequest) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *UserPlatformServiceListUserSummariesRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *UserPlatformServiceListUserSummariesRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *UserPlatformServiceListUserSummariesRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+type UserPlatformServiceListUserSummariesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*UserSummary         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserPlatformServiceListUserSummariesResponse) Reset() {
+	*x = UserPlatformServiceListUserSummariesResponse{}
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserPlatformServiceListUserSummariesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserPlatformServiceListUserSummariesResponse) ProtoMessage() {}
+
+func (x *UserPlatformServiceListUserSummariesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserPlatformServiceListUserSummariesResponse.ProtoReflect.Descriptor instead.
+func (*UserPlatformServiceListUserSummariesResponse) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *UserPlatformServiceListUserSummariesResponse) GetData() []*UserSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *UserPlatformServiceListUserSummariesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *UserPlatformServiceListUserSummariesResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *UserPlatformServiceListUserSummariesResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *UserPlatformServiceListUserSummariesResponse) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type UserPlatformServiceListAppSummariesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Page          *int32                 `protobuf:"varint,2,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize      *int32                 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserPlatformServiceListAppSummariesRequest) Reset() {
+	*x = UserPlatformServiceListAppSummariesRequest{}
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserPlatformServiceListAppSummariesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserPlatformServiceListAppSummariesRequest) ProtoMessage() {}
+
+func (x *UserPlatformServiceListAppSummariesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserPlatformServiceListAppSummariesRequest.ProtoReflect.Descriptor instead.
+func (*UserPlatformServiceListAppSummariesRequest) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *UserPlatformServiceListAppSummariesRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *UserPlatformServiceListAppSummariesRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *UserPlatformServiceListAppSummariesRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+type UserPlatformServiceListAppSummariesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*AppSummary          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserPlatformServiceListAppSummariesResponse) Reset() {
+	*x = UserPlatformServiceListAppSummariesResponse{}
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserPlatformServiceListAppSummariesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserPlatformServiceListAppSummariesResponse) ProtoMessage() {}
+
+func (x *UserPlatformServiceListAppSummariesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserPlatformServiceListAppSummariesResponse.ProtoReflect.Descriptor instead.
+func (*UserPlatformServiceListAppSummariesResponse) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *UserPlatformServiceListAppSummariesResponse) GetData() []*AppSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *UserPlatformServiceListAppSummariesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *UserPlatformServiceListAppSummariesResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *UserPlatformServiceListAppSummariesResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *UserPlatformServiceListAppSummariesResponse) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
 type UserPlatformServiceCreateUploadCredentialRequest struct {
 	state      protoimpl.MessageState `protogen:"open.v1"`
 	Type       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -45,7 +317,7 @@ type UserPlatformServiceCreateUploadCredentialRequest struct {
 
 func (x *UserPlatformServiceCreateUploadCredentialRequest) Reset() {
 	*x = UserPlatformServiceCreateUploadCredentialRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[0]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -57,7 +329,7 @@ func (x *UserPlatformServiceCreateUploadCredentialRequest) String() string {
 func (*UserPlatformServiceCreateUploadCredentialRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceCreateUploadCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[0]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -70,7 +342,7 @@ func (x *UserPlatformServiceCreateUploadCredentialRequest) ProtoReflect() protor
 
 // Deprecated: Use UserPlatformServiceCreateUploadCredentialRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceCreateUploadCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{0}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *UserPlatformServiceCreateUploadCredentialRequest) GetType() string {
@@ -133,7 +405,7 @@ type UserPlatformServiceCreateUploadCredentialResponse struct {
 
 func (x *UserPlatformServiceCreateUploadCredentialResponse) Reset() {
 	*x = UserPlatformServiceCreateUploadCredentialResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[1]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -145,7 +417,7 @@ func (x *UserPlatformServiceCreateUploadCredentialResponse) String() string {
 func (*UserPlatformServiceCreateUploadCredentialResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceCreateUploadCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[1]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -158,7 +430,7 @@ func (x *UserPlatformServiceCreateUploadCredentialResponse) ProtoReflect() proto
 
 // Deprecated: Use UserPlatformServiceCreateUploadCredentialResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceCreateUploadCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{1}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *UserPlatformServiceCreateUploadCredentialResponse) GetUploadUrl() string {
@@ -183,7 +455,7 @@ type UserPlatformServiceGetAuthRequest struct {
 
 func (x *UserPlatformServiceGetAuthRequest) Reset() {
 	*x = UserPlatformServiceGetAuthRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[2]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -195,7 +467,7 @@ func (x *UserPlatformServiceGetAuthRequest) String() string {
 func (*UserPlatformServiceGetAuthRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceGetAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[2]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -208,7 +480,7 @@ func (x *UserPlatformServiceGetAuthRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UserPlatformServiceGetAuthRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceGetAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{2}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
 }
 
 type UserPlatformServiceGetAuthResponse struct {
@@ -233,7 +505,7 @@ type UserPlatformServiceGetAuthResponse struct {
 
 func (x *UserPlatformServiceGetAuthResponse) Reset() {
 	*x = UserPlatformServiceGetAuthResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[3]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -245,7 +517,7 @@ func (x *UserPlatformServiceGetAuthResponse) String() string {
 func (*UserPlatformServiceGetAuthResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceGetAuthResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[3]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -258,7 +530,7 @@ func (x *UserPlatformServiceGetAuthResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UserPlatformServiceGetAuthResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceGetAuthResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{3}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *UserPlatformServiceGetAuthResponse) GetId() string {
@@ -325,7 +597,7 @@ type UserPlatformServiceUpdateAuthRequest struct {
 
 func (x *UserPlatformServiceUpdateAuthRequest) Reset() {
 	*x = UserPlatformServiceUpdateAuthRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[4]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -337,7 +609,7 @@ func (x *UserPlatformServiceUpdateAuthRequest) String() string {
 func (*UserPlatformServiceUpdateAuthRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceUpdateAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[4]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -350,7 +622,7 @@ func (x *UserPlatformServiceUpdateAuthRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UserPlatformServiceUpdateAuthRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceUpdateAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{4}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *UserPlatformServiceUpdateAuthRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
@@ -403,7 +675,7 @@ type UserPlatformServiceUpdateAuthResponse struct {
 
 func (x *UserPlatformServiceUpdateAuthResponse) Reset() {
 	*x = UserPlatformServiceUpdateAuthResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[5]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -415,7 +687,7 @@ func (x *UserPlatformServiceUpdateAuthResponse) String() string {
 func (*UserPlatformServiceUpdateAuthResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceUpdateAuthResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[5]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -428,7 +700,7 @@ func (x *UserPlatformServiceUpdateAuthResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserPlatformServiceUpdateAuthResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceUpdateAuthResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{5}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *UserPlatformServiceUpdateAuthResponse) GetId() string {
@@ -488,7 +760,7 @@ type UserPlatformServiceGetAuthCacheRequest struct {
 
 func (x *UserPlatformServiceGetAuthCacheRequest) Reset() {
 	*x = UserPlatformServiceGetAuthCacheRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -500,7 +772,7 @@ func (x *UserPlatformServiceGetAuthCacheRequest) String() string {
 func (*UserPlatformServiceGetAuthCacheRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceGetAuthCacheRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -513,7 +785,7 @@ func (x *UserPlatformServiceGetAuthCacheRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UserPlatformServiceGetAuthCacheRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceGetAuthCacheRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
 }
 
 type UserPlatformServiceGetAuthCacheResponse struct {
@@ -538,7 +810,7 @@ type UserPlatformServiceGetAuthCacheResponse struct {
 
 func (x *UserPlatformServiceGetAuthCacheResponse) Reset() {
 	*x = UserPlatformServiceGetAuthCacheResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -550,7 +822,7 @@ func (x *UserPlatformServiceGetAuthCacheResponse) String() string {
 func (*UserPlatformServiceGetAuthCacheResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceGetAuthCacheResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -563,7 +835,7 @@ func (x *UserPlatformServiceGetAuthCacheResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UserPlatformServiceGetAuthCacheResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceGetAuthCacheResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UserPlatformServiceGetAuthCacheResponse) GetId() string {
@@ -623,7 +895,7 @@ type UserPlatformServiceRefreshAuthCacheRequest struct {
 
 func (x *UserPlatformServiceRefreshAuthCacheRequest) Reset() {
 	*x = UserPlatformServiceRefreshAuthCacheRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -635,7 +907,7 @@ func (x *UserPlatformServiceRefreshAuthCacheRequest) String() string {
 func (*UserPlatformServiceRefreshAuthCacheRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceRefreshAuthCacheRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -648,7 +920,7 @@ func (x *UserPlatformServiceRefreshAuthCacheRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use UserPlatformServiceRefreshAuthCacheRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceRefreshAuthCacheRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
 }
 
 type UserPlatformServiceRefreshAuthCacheResponse struct {
@@ -660,7 +932,7 @@ type UserPlatformServiceRefreshAuthCacheResponse struct {
 
 func (x *UserPlatformServiceRefreshAuthCacheResponse) Reset() {
 	*x = UserPlatformServiceRefreshAuthCacheResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -672,7 +944,7 @@ func (x *UserPlatformServiceRefreshAuthCacheResponse) String() string {
 func (*UserPlatformServiceRefreshAuthCacheResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceRefreshAuthCacheResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -685,7 +957,7 @@ func (x *UserPlatformServiceRefreshAuthCacheResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use UserPlatformServiceRefreshAuthCacheResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceRefreshAuthCacheResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *UserPlatformServiceRefreshAuthCacheResponse) GetValue() bool {
@@ -703,7 +975,7 @@ type UserPlatformServiceDeleteAuthCacheRequest struct {
 
 func (x *UserPlatformServiceDeleteAuthCacheRequest) Reset() {
 	*x = UserPlatformServiceDeleteAuthCacheRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -715,7 +987,7 @@ func (x *UserPlatformServiceDeleteAuthCacheRequest) String() string {
 func (*UserPlatformServiceDeleteAuthCacheRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceDeleteAuthCacheRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -728,7 +1000,7 @@ func (x *UserPlatformServiceDeleteAuthCacheRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use UserPlatformServiceDeleteAuthCacheRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceDeleteAuthCacheRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
 }
 
 type UserPlatformServiceDeleteAuthCacheResponse struct {
@@ -740,7 +1012,7 @@ type UserPlatformServiceDeleteAuthCacheResponse struct {
 
 func (x *UserPlatformServiceDeleteAuthCacheResponse) Reset() {
 	*x = UserPlatformServiceDeleteAuthCacheResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -752,7 +1024,7 @@ func (x *UserPlatformServiceDeleteAuthCacheResponse) String() string {
 func (*UserPlatformServiceDeleteAuthCacheResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceDeleteAuthCacheResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -765,7 +1037,7 @@ func (x *UserPlatformServiceDeleteAuthCacheResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use UserPlatformServiceDeleteAuthCacheResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceDeleteAuthCacheResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *UserPlatformServiceDeleteAuthCacheResponse) GetValue() bool {
@@ -784,7 +1056,7 @@ type UserPlatformServiceQueryRecycledUsersRequest struct {
 
 func (x *UserPlatformServiceQueryRecycledUsersRequest) Reset() {
 	*x = UserPlatformServiceQueryRecycledUsersRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -796,7 +1068,7 @@ func (x *UserPlatformServiceQueryRecycledUsersRequest) String() string {
 func (*UserPlatformServiceQueryRecycledUsersRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceQueryRecycledUsersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -809,7 +1081,7 @@ func (x *UserPlatformServiceQueryRecycledUsersRequest) ProtoReflect() protorefle
 
 // Deprecated: Use UserPlatformServiceQueryRecycledUsersRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceQueryRecycledUsersRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *UserPlatformServiceQueryRecycledUsersRequest) GetAccountIds() []string {
@@ -828,7 +1100,7 @@ type UserPlatformServiceQueryRecycledUsersResponse struct {
 
 func (x *UserPlatformServiceQueryRecycledUsersResponse) Reset() {
 	*x = UserPlatformServiceQueryRecycledUsersResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -840,7 +1112,7 @@ func (x *UserPlatformServiceQueryRecycledUsersResponse) String() string {
 func (*UserPlatformServiceQueryRecycledUsersResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceQueryRecycledUsersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -853,7 +1125,7 @@ func (x *UserPlatformServiceQueryRecycledUsersResponse) ProtoReflect() protorefl
 
 // Deprecated: Use UserPlatformServiceQueryRecycledUsersResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceQueryRecycledUsersResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *UserPlatformServiceQueryRecycledUsersResponse) GetItems() []*RecycledUser {
@@ -874,7 +1146,7 @@ type UserPlatformServiceRestoreUserRequest struct {
 
 func (x *UserPlatformServiceRestoreUserRequest) Reset() {
 	*x = UserPlatformServiceRestoreUserRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[14]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -886,7 +1158,7 @@ func (x *UserPlatformServiceRestoreUserRequest) String() string {
 func (*UserPlatformServiceRestoreUserRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceRestoreUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[14]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -899,7 +1171,7 @@ func (x *UserPlatformServiceRestoreUserRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserPlatformServiceRestoreUserRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceRestoreUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *UserPlatformServiceRestoreUserRequest) GetAccountId() string {
@@ -932,7 +1204,7 @@ type UserPlatformServiceRestoreUserResponse struct {
 
 func (x *UserPlatformServiceRestoreUserResponse) Reset() {
 	*x = UserPlatformServiceRestoreUserResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[15]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -944,7 +1216,7 @@ func (x *UserPlatformServiceRestoreUserResponse) String() string {
 func (*UserPlatformServiceRestoreUserResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceRestoreUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[15]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -957,7 +1229,7 @@ func (x *UserPlatformServiceRestoreUserResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UserPlatformServiceRestoreUserResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceRestoreUserResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *UserPlatformServiceRestoreUserResponse) GetValue() bool {
@@ -978,7 +1250,7 @@ type UserPlatformServiceCloseUserRequest struct {
 
 func (x *UserPlatformServiceCloseUserRequest) Reset() {
 	*x = UserPlatformServiceCloseUserRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[16]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -990,7 +1262,7 @@ func (x *UserPlatformServiceCloseUserRequest) String() string {
 func (*UserPlatformServiceCloseUserRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceCloseUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[16]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1003,7 +1275,7 @@ func (x *UserPlatformServiceCloseUserRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UserPlatformServiceCloseUserRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceCloseUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *UserPlatformServiceCloseUserRequest) GetAccountId() string {
@@ -1036,7 +1308,7 @@ type UserPlatformServiceCloseUserResponse struct {
 
 func (x *UserPlatformServiceCloseUserResponse) Reset() {
 	*x = UserPlatformServiceCloseUserResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[17]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1048,7 +1320,7 @@ func (x *UserPlatformServiceCloseUserResponse) String() string {
 func (*UserPlatformServiceCloseUserResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceCloseUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[17]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1061,7 +1333,7 @@ func (x *UserPlatformServiceCloseUserResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UserPlatformServiceCloseUserResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceCloseUserResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *UserPlatformServiceCloseUserResponse) GetValue() bool {
@@ -1086,7 +1358,7 @@ type UserPlatformServiceRestoreAppRequest struct {
 
 func (x *UserPlatformServiceRestoreAppRequest) Reset() {
 	*x = UserPlatformServiceRestoreAppRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[18]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1098,7 +1370,7 @@ func (x *UserPlatformServiceRestoreAppRequest) String() string {
 func (*UserPlatformServiceRestoreAppRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceRestoreAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[18]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1111,7 +1383,7 @@ func (x *UserPlatformServiceRestoreAppRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UserPlatformServiceRestoreAppRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceRestoreAppRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{18}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *UserPlatformServiceRestoreAppRequest) GetRecordId() string {
@@ -1158,7 +1430,7 @@ type UserPlatformServiceRestoreAppResponse struct {
 
 func (x *UserPlatformServiceRestoreAppResponse) Reset() {
 	*x = UserPlatformServiceRestoreAppResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[19]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1170,7 +1442,7 @@ func (x *UserPlatformServiceRestoreAppResponse) String() string {
 func (*UserPlatformServiceRestoreAppResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceRestoreAppResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[19]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1183,7 +1455,7 @@ func (x *UserPlatformServiceRestoreAppResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserPlatformServiceRestoreAppResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceRestoreAppResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{19}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *UserPlatformServiceRestoreAppResponse) GetValue() string {
@@ -1207,7 +1479,7 @@ type UserPlatformServiceDeleteThirdAccountSyncRequest struct {
 
 func (x *UserPlatformServiceDeleteThirdAccountSyncRequest) Reset() {
 	*x = UserPlatformServiceDeleteThirdAccountSyncRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[20]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1219,7 +1491,7 @@ func (x *UserPlatformServiceDeleteThirdAccountSyncRequest) String() string {
 func (*UserPlatformServiceDeleteThirdAccountSyncRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceDeleteThirdAccountSyncRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[20]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1232,7 +1504,7 @@ func (x *UserPlatformServiceDeleteThirdAccountSyncRequest) ProtoReflect() protor
 
 // Deprecated: Use UserPlatformServiceDeleteThirdAccountSyncRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceDeleteThirdAccountSyncRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{20}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *UserPlatformServiceDeleteThirdAccountSyncRequest) GetBatchId() string {
@@ -1277,7 +1549,7 @@ type UserPlatformServiceDeleteThirdAccountSyncResponse struct {
 
 func (x *UserPlatformServiceDeleteThirdAccountSyncResponse) Reset() {
 	*x = UserPlatformServiceDeleteThirdAccountSyncResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[21]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1289,7 +1561,7 @@ func (x *UserPlatformServiceDeleteThirdAccountSyncResponse) String() string {
 func (*UserPlatformServiceDeleteThirdAccountSyncResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceDeleteThirdAccountSyncResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[21]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1302,7 +1574,7 @@ func (x *UserPlatformServiceDeleteThirdAccountSyncResponse) ProtoReflect() proto
 
 // Deprecated: Use UserPlatformServiceDeleteThirdAccountSyncResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceDeleteThirdAccountSyncResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{21}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *UserPlatformServiceDeleteThirdAccountSyncResponse) GetProcessed() int64 {
@@ -1361,7 +1633,7 @@ type UserPlatformServiceProcessThirdAccountSyncRequest struct {
 
 func (x *UserPlatformServiceProcessThirdAccountSyncRequest) Reset() {
 	*x = UserPlatformServiceProcessThirdAccountSyncRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[22]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1373,7 +1645,7 @@ func (x *UserPlatformServiceProcessThirdAccountSyncRequest) String() string {
 func (*UserPlatformServiceProcessThirdAccountSyncRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceProcessThirdAccountSyncRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[22]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1386,7 +1658,7 @@ func (x *UserPlatformServiceProcessThirdAccountSyncRequest) ProtoReflect() proto
 
 // Deprecated: Use UserPlatformServiceProcessThirdAccountSyncRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceProcessThirdAccountSyncRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{22}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *UserPlatformServiceProcessThirdAccountSyncRequest) GetBatchId() string {
@@ -1431,7 +1703,7 @@ type UserPlatformServiceProcessThirdAccountSyncResponse struct {
 
 func (x *UserPlatformServiceProcessThirdAccountSyncResponse) Reset() {
 	*x = UserPlatformServiceProcessThirdAccountSyncResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[23]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1443,7 +1715,7 @@ func (x *UserPlatformServiceProcessThirdAccountSyncResponse) String() string {
 func (*UserPlatformServiceProcessThirdAccountSyncResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceProcessThirdAccountSyncResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[23]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1456,7 +1728,7 @@ func (x *UserPlatformServiceProcessThirdAccountSyncResponse) ProtoReflect() prot
 
 // Deprecated: Use UserPlatformServiceProcessThirdAccountSyncResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceProcessThirdAccountSyncResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{23}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *UserPlatformServiceProcessThirdAccountSyncResponse) GetProcessed() int64 {
@@ -1516,7 +1788,7 @@ type UserPlatformServiceStartProfileBackfillRequest struct {
 
 func (x *UserPlatformServiceStartProfileBackfillRequest) Reset() {
 	*x = UserPlatformServiceStartProfileBackfillRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[24]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1528,7 +1800,7 @@ func (x *UserPlatformServiceStartProfileBackfillRequest) String() string {
 func (*UserPlatformServiceStartProfileBackfillRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceStartProfileBackfillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[24]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1541,7 +1813,7 @@ func (x *UserPlatformServiceStartProfileBackfillRequest) ProtoReflect() protoref
 
 // Deprecated: Use UserPlatformServiceStartProfileBackfillRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceStartProfileBackfillRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{24}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *UserPlatformServiceStartProfileBackfillRequest) GetProvider() string {
@@ -1605,7 +1877,7 @@ type UserPlatformServiceStartProfileBackfillResponse struct {
 
 func (x *UserPlatformServiceStartProfileBackfillResponse) Reset() {
 	*x = UserPlatformServiceStartProfileBackfillResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[25]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1617,7 +1889,7 @@ func (x *UserPlatformServiceStartProfileBackfillResponse) String() string {
 func (*UserPlatformServiceStartProfileBackfillResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceStartProfileBackfillResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[25]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1630,7 +1902,7 @@ func (x *UserPlatformServiceStartProfileBackfillResponse) ProtoReflect() protore
 
 // Deprecated: Use UserPlatformServiceStartProfileBackfillResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceStartProfileBackfillResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{25}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *UserPlatformServiceStartProfileBackfillResponse) GetProvider() string {
@@ -1767,7 +2039,7 @@ type UserPlatformServiceGetProfileBackfillRequest struct {
 
 func (x *UserPlatformServiceGetProfileBackfillRequest) Reset() {
 	*x = UserPlatformServiceGetProfileBackfillRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[26]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1779,7 +2051,7 @@ func (x *UserPlatformServiceGetProfileBackfillRequest) String() string {
 func (*UserPlatformServiceGetProfileBackfillRequest) ProtoMessage() {}
 
 func (x *UserPlatformServiceGetProfileBackfillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[26]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1792,7 +2064,7 @@ func (x *UserPlatformServiceGetProfileBackfillRequest) ProtoReflect() protorefle
 
 // Deprecated: Use UserPlatformServiceGetProfileBackfillRequest.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceGetProfileBackfillRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{26}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{30}
 }
 
 type UserPlatformServiceGetProfileBackfillResponse struct {
@@ -1821,7 +2093,7 @@ type UserPlatformServiceGetProfileBackfillResponse struct {
 
 func (x *UserPlatformServiceGetProfileBackfillResponse) Reset() {
 	*x = UserPlatformServiceGetProfileBackfillResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[27]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1833,7 +2105,7 @@ func (x *UserPlatformServiceGetProfileBackfillResponse) String() string {
 func (*UserPlatformServiceGetProfileBackfillResponse) ProtoMessage() {}
 
 func (x *UserPlatformServiceGetProfileBackfillResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[27]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1846,7 +2118,7 @@ func (x *UserPlatformServiceGetProfileBackfillResponse) ProtoReflect() protorefl
 
 // Deprecated: Use UserPlatformServiceGetProfileBackfillResponse.ProtoReflect.Descriptor instead.
 func (*UserPlatformServiceGetProfileBackfillResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{27}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *UserPlatformServiceGetProfileBackfillResponse) GetProvider() string {
@@ -1984,7 +2256,7 @@ type UserTenantServiceBatchGetMyPreferencesRequest struct {
 
 func (x *UserTenantServiceBatchGetMyPreferencesRequest) Reset() {
 	*x = UserTenantServiceBatchGetMyPreferencesRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[28]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1996,7 +2268,7 @@ func (x *UserTenantServiceBatchGetMyPreferencesRequest) String() string {
 func (*UserTenantServiceBatchGetMyPreferencesRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceBatchGetMyPreferencesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[28]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2009,7 +2281,7 @@ func (x *UserTenantServiceBatchGetMyPreferencesRequest) ProtoReflect() protorefl
 
 // Deprecated: Use UserTenantServiceBatchGetMyPreferencesRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBatchGetMyPreferencesRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{28}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *UserTenantServiceBatchGetMyPreferencesRequest) GetItems() []*MyPreferenceQuery {
@@ -2028,7 +2300,7 @@ type UserTenantServiceBatchGetMyPreferencesResponse struct {
 
 func (x *UserTenantServiceBatchGetMyPreferencesResponse) Reset() {
 	*x = UserTenantServiceBatchGetMyPreferencesResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[29]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2040,7 +2312,7 @@ func (x *UserTenantServiceBatchGetMyPreferencesResponse) String() string {
 func (*UserTenantServiceBatchGetMyPreferencesResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceBatchGetMyPreferencesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[29]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2053,7 +2325,7 @@ func (x *UserTenantServiceBatchGetMyPreferencesResponse) ProtoReflect() protoref
 
 // Deprecated: Use UserTenantServiceBatchGetMyPreferencesResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBatchGetMyPreferencesResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{29}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *UserTenantServiceBatchGetMyPreferencesResponse) GetItems() []*MyPreferenceSnapshot {
@@ -2076,7 +2348,7 @@ type UserTenantServiceSaveMyPreferenceRequest struct {
 
 func (x *UserTenantServiceSaveMyPreferenceRequest) Reset() {
 	*x = UserTenantServiceSaveMyPreferenceRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[30]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2088,7 +2360,7 @@ func (x *UserTenantServiceSaveMyPreferenceRequest) String() string {
 func (*UserTenantServiceSaveMyPreferenceRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceSaveMyPreferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[30]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2101,7 +2373,7 @@ func (x *UserTenantServiceSaveMyPreferenceRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UserTenantServiceSaveMyPreferenceRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceSaveMyPreferenceRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{30}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *UserTenantServiceSaveMyPreferenceRequest) GetKind() string {
@@ -2154,7 +2426,7 @@ type UserTenantServiceSaveMyPreferenceResponse struct {
 
 func (x *UserTenantServiceSaveMyPreferenceResponse) Reset() {
 	*x = UserTenantServiceSaveMyPreferenceResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[31]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2166,7 +2438,7 @@ func (x *UserTenantServiceSaveMyPreferenceResponse) String() string {
 func (*UserTenantServiceSaveMyPreferenceResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceSaveMyPreferenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[31]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2179,7 +2451,7 @@ func (x *UserTenantServiceSaveMyPreferenceResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use UserTenantServiceSaveMyPreferenceResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceSaveMyPreferenceResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{31}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *UserTenantServiceSaveMyPreferenceResponse) GetKind() string {
@@ -2242,7 +2514,7 @@ type UserTenantServiceResetMyPreferenceRequest struct {
 
 func (x *UserTenantServiceResetMyPreferenceRequest) Reset() {
 	*x = UserTenantServiceResetMyPreferenceRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[32]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2254,7 +2526,7 @@ func (x *UserTenantServiceResetMyPreferenceRequest) String() string {
 func (*UserTenantServiceResetMyPreferenceRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceResetMyPreferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[32]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2267,7 +2539,7 @@ func (x *UserTenantServiceResetMyPreferenceRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use UserTenantServiceResetMyPreferenceRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceResetMyPreferenceRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{32}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *UserTenantServiceResetMyPreferenceRequest) GetKind() string {
@@ -2306,7 +2578,7 @@ type UserTenantServiceResetMyPreferenceResponse struct {
 
 func (x *UserTenantServiceResetMyPreferenceResponse) Reset() {
 	*x = UserTenantServiceResetMyPreferenceResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[33]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2318,7 +2590,7 @@ func (x *UserTenantServiceResetMyPreferenceResponse) String() string {
 func (*UserTenantServiceResetMyPreferenceResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceResetMyPreferenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[33]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2331,7 +2603,7 @@ func (x *UserTenantServiceResetMyPreferenceResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use UserTenantServiceResetMyPreferenceResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceResetMyPreferenceResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{33}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *UserTenantServiceResetMyPreferenceResponse) GetKind() string {
@@ -2394,7 +2666,7 @@ type UserTenantServiceCreateThirdAuthURLRequest struct {
 
 func (x *UserTenantServiceCreateThirdAuthURLRequest) Reset() {
 	*x = UserTenantServiceCreateThirdAuthURLRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[34]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2406,7 +2678,7 @@ func (x *UserTenantServiceCreateThirdAuthURLRequest) String() string {
 func (*UserTenantServiceCreateThirdAuthURLRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceCreateThirdAuthURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[34]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2419,7 +2691,7 @@ func (x *UserTenantServiceCreateThirdAuthURLRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use UserTenantServiceCreateThirdAuthURLRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceCreateThirdAuthURLRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{34}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *UserTenantServiceCreateThirdAuthURLRequest) GetProvider() string {
@@ -2453,7 +2725,7 @@ type UserTenantServiceCreateThirdAuthURLResponse struct {
 
 func (x *UserTenantServiceCreateThirdAuthURLResponse) Reset() {
 	*x = UserTenantServiceCreateThirdAuthURLResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[35]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2465,7 +2737,7 @@ func (x *UserTenantServiceCreateThirdAuthURLResponse) String() string {
 func (*UserTenantServiceCreateThirdAuthURLResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceCreateThirdAuthURLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[35]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2478,7 +2750,7 @@ func (x *UserTenantServiceCreateThirdAuthURLResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use UserTenantServiceCreateThirdAuthURLResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceCreateThirdAuthURLResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{35}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *UserTenantServiceCreateThirdAuthURLResponse) GetAuthorizeUrl() string {
@@ -2504,7 +2776,7 @@ type UserTenantServiceGetAppDisplayRequest struct {
 
 func (x *UserTenantServiceGetAppDisplayRequest) Reset() {
 	*x = UserTenantServiceGetAppDisplayRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[36]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2516,7 +2788,7 @@ func (x *UserTenantServiceGetAppDisplayRequest) String() string {
 func (*UserTenantServiceGetAppDisplayRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceGetAppDisplayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[36]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2529,7 +2801,7 @@ func (x *UserTenantServiceGetAppDisplayRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserTenantServiceGetAppDisplayRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetAppDisplayRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{36}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *UserTenantServiceGetAppDisplayRequest) GetId() string {
@@ -2554,7 +2826,7 @@ type UserTenantServiceGetAppDisplayResponse struct {
 
 func (x *UserTenantServiceGetAppDisplayResponse) Reset() {
 	*x = UserTenantServiceGetAppDisplayResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[37]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2566,7 +2838,7 @@ func (x *UserTenantServiceGetAppDisplayResponse) String() string {
 func (*UserTenantServiceGetAppDisplayResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceGetAppDisplayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[37]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2579,7 +2851,7 @@ func (x *UserTenantServiceGetAppDisplayResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UserTenantServiceGetAppDisplayResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetAppDisplayResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{37}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *UserTenantServiceGetAppDisplayResponse) GetId() string {
@@ -2639,7 +2911,7 @@ type UserTenantServiceGetTimestampRequest struct {
 
 func (x *UserTenantServiceGetTimestampRequest) Reset() {
 	*x = UserTenantServiceGetTimestampRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[38]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2651,7 +2923,7 @@ func (x *UserTenantServiceGetTimestampRequest) String() string {
 func (*UserTenantServiceGetTimestampRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceGetTimestampRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[38]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2664,7 +2936,7 @@ func (x *UserTenantServiceGetTimestampRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UserTenantServiceGetTimestampRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetTimestampRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{38}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{42}
 }
 
 type UserTenantServiceGetTimestampResponse struct {
@@ -2676,7 +2948,7 @@ type UserTenantServiceGetTimestampResponse struct {
 
 func (x *UserTenantServiceGetTimestampResponse) Reset() {
 	*x = UserTenantServiceGetTimestampResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[39]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2688,7 +2960,7 @@ func (x *UserTenantServiceGetTimestampResponse) String() string {
 func (*UserTenantServiceGetTimestampResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceGetTimestampResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[39]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2701,7 +2973,7 @@ func (x *UserTenantServiceGetTimestampResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserTenantServiceGetTimestampResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetTimestampResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{39}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *UserTenantServiceGetTimestampResponse) GetValue() string {
@@ -2719,7 +2991,7 @@ type UserTenantServiceCreateIDRequest struct {
 
 func (x *UserTenantServiceCreateIDRequest) Reset() {
 	*x = UserTenantServiceCreateIDRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[40]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2731,7 +3003,7 @@ func (x *UserTenantServiceCreateIDRequest) String() string {
 func (*UserTenantServiceCreateIDRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceCreateIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[40]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2744,7 +3016,7 @@ func (x *UserTenantServiceCreateIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserTenantServiceCreateIDRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceCreateIDRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{40}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{44}
 }
 
 type UserTenantServiceCreateIDResponse struct {
@@ -2756,7 +3028,7 @@ type UserTenantServiceCreateIDResponse struct {
 
 func (x *UserTenantServiceCreateIDResponse) Reset() {
 	*x = UserTenantServiceCreateIDResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[41]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2768,7 +3040,7 @@ func (x *UserTenantServiceCreateIDResponse) String() string {
 func (*UserTenantServiceCreateIDResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceCreateIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[41]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2781,7 +3053,7 @@ func (x *UserTenantServiceCreateIDResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UserTenantServiceCreateIDResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceCreateIDResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{41}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *UserTenantServiceCreateIDResponse) GetValue() string {
@@ -2800,7 +3072,7 @@ type UserTenantServiceCreatePasswordKeyRequest struct {
 
 func (x *UserTenantServiceCreatePasswordKeyRequest) Reset() {
 	*x = UserTenantServiceCreatePasswordKeyRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[42]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2812,7 +3084,7 @@ func (x *UserTenantServiceCreatePasswordKeyRequest) String() string {
 func (*UserTenantServiceCreatePasswordKeyRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceCreatePasswordKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[42]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2825,7 +3097,7 @@ func (x *UserTenantServiceCreatePasswordKeyRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use UserTenantServiceCreatePasswordKeyRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceCreatePasswordKeyRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{42}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *UserTenantServiceCreatePasswordKeyRequest) GetAction() string {
@@ -2847,7 +3119,7 @@ type UserTenantServiceCreatePasswordKeyResponse struct {
 
 func (x *UserTenantServiceCreatePasswordKeyResponse) Reset() {
 	*x = UserTenantServiceCreatePasswordKeyResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[43]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2859,7 +3131,7 @@ func (x *UserTenantServiceCreatePasswordKeyResponse) String() string {
 func (*UserTenantServiceCreatePasswordKeyResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceCreatePasswordKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[43]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2872,7 +3144,7 @@ func (x *UserTenantServiceCreatePasswordKeyResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use UserTenantServiceCreatePasswordKeyResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceCreatePasswordKeyResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{43}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *UserTenantServiceCreatePasswordKeyResponse) GetKid() string {
@@ -2915,7 +3187,7 @@ type UserTenantServiceCreateMyUploadCredentialRequest struct {
 
 func (x *UserTenantServiceCreateMyUploadCredentialRequest) Reset() {
 	*x = UserTenantServiceCreateMyUploadCredentialRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[44]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2927,7 +3199,7 @@ func (x *UserTenantServiceCreateMyUploadCredentialRequest) String() string {
 func (*UserTenantServiceCreateMyUploadCredentialRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceCreateMyUploadCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[44]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2940,7 +3212,7 @@ func (x *UserTenantServiceCreateMyUploadCredentialRequest) ProtoReflect() protor
 
 // Deprecated: Use UserTenantServiceCreateMyUploadCredentialRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceCreateMyUploadCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{44}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *UserTenantServiceCreateMyUploadCredentialRequest) GetType() string {
@@ -2982,7 +3254,7 @@ type UserTenantServiceCreateMyUploadCredentialResponse struct {
 
 func (x *UserTenantServiceCreateMyUploadCredentialResponse) Reset() {
 	*x = UserTenantServiceCreateMyUploadCredentialResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[45]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2994,7 +3266,7 @@ func (x *UserTenantServiceCreateMyUploadCredentialResponse) String() string {
 func (*UserTenantServiceCreateMyUploadCredentialResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceCreateMyUploadCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[45]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3007,7 +3279,7 @@ func (x *UserTenantServiceCreateMyUploadCredentialResponse) ProtoReflect() proto
 
 // Deprecated: Use UserTenantServiceCreateMyUploadCredentialResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceCreateMyUploadCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{45}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *UserTenantServiceCreateMyUploadCredentialResponse) GetUploadUrl() string {
@@ -3033,7 +3305,7 @@ type UserTenantServiceCreateImageCaptchaRequest struct {
 
 func (x *UserTenantServiceCreateImageCaptchaRequest) Reset() {
 	*x = UserTenantServiceCreateImageCaptchaRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[46]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3045,7 +3317,7 @@ func (x *UserTenantServiceCreateImageCaptchaRequest) String() string {
 func (*UserTenantServiceCreateImageCaptchaRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceCreateImageCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[46]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3058,7 +3330,7 @@ func (x *UserTenantServiceCreateImageCaptchaRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use UserTenantServiceCreateImageCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceCreateImageCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{46}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *UserTenantServiceCreateImageCaptchaRequest) GetPurpose() string {
@@ -3079,7 +3351,7 @@ type UserTenantServiceCreateImageCaptchaResponse struct {
 
 func (x *UserTenantServiceCreateImageCaptchaResponse) Reset() {
 	*x = UserTenantServiceCreateImageCaptchaResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[47]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3091,7 +3363,7 @@ func (x *UserTenantServiceCreateImageCaptchaResponse) String() string {
 func (*UserTenantServiceCreateImageCaptchaResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceCreateImageCaptchaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[47]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3104,7 +3376,7 @@ func (x *UserTenantServiceCreateImageCaptchaResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use UserTenantServiceCreateImageCaptchaResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceCreateImageCaptchaResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{47}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *UserTenantServiceCreateImageCaptchaResponse) GetImage() string {
@@ -3129,7 +3401,7 @@ type UserTenantServiceGetAuthConfigRequest struct {
 
 func (x *UserTenantServiceGetAuthConfigRequest) Reset() {
 	*x = UserTenantServiceGetAuthConfigRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[48]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3141,7 +3413,7 @@ func (x *UserTenantServiceGetAuthConfigRequest) String() string {
 func (*UserTenantServiceGetAuthConfigRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceGetAuthConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[48]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3154,7 +3426,7 @@ func (x *UserTenantServiceGetAuthConfigRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserTenantServiceGetAuthConfigRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetAuthConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{48}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{52}
 }
 
 type UserTenantServiceGetAuthConfigResponse struct {
@@ -3168,7 +3440,7 @@ type UserTenantServiceGetAuthConfigResponse struct {
 
 func (x *UserTenantServiceGetAuthConfigResponse) Reset() {
 	*x = UserTenantServiceGetAuthConfigResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[49]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3180,7 +3452,7 @@ func (x *UserTenantServiceGetAuthConfigResponse) String() string {
 func (*UserTenantServiceGetAuthConfigResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceGetAuthConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[49]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3193,7 +3465,7 @@ func (x *UserTenantServiceGetAuthConfigResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UserTenantServiceGetAuthConfigResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetAuthConfigResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{49}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *UserTenantServiceGetAuthConfigResponse) GetJoin() *JoinConfig {
@@ -3225,7 +3497,7 @@ type UserTenantServiceGetAuthCacheRequest struct {
 
 func (x *UserTenantServiceGetAuthCacheRequest) Reset() {
 	*x = UserTenantServiceGetAuthCacheRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[50]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3237,7 +3509,7 @@ func (x *UserTenantServiceGetAuthCacheRequest) String() string {
 func (*UserTenantServiceGetAuthCacheRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceGetAuthCacheRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[50]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3250,7 +3522,7 @@ func (x *UserTenantServiceGetAuthCacheRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UserTenantServiceGetAuthCacheRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetAuthCacheRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{50}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{54}
 }
 
 type UserTenantServiceGetAuthCacheResponse struct {
@@ -3273,7 +3545,7 @@ type UserTenantServiceGetAuthCacheResponse struct {
 
 func (x *UserTenantServiceGetAuthCacheResponse) Reset() {
 	*x = UserTenantServiceGetAuthCacheResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[51]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3285,7 +3557,7 @@ func (x *UserTenantServiceGetAuthCacheResponse) String() string {
 func (*UserTenantServiceGetAuthCacheResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceGetAuthCacheResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[51]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3298,7 +3570,7 @@ func (x *UserTenantServiceGetAuthCacheResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserTenantServiceGetAuthCacheResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetAuthCacheResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{51}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *UserTenantServiceGetAuthCacheResponse) GetId() string {
@@ -3360,7 +3632,7 @@ type UserTenantServiceLoginRequest struct {
 
 func (x *UserTenantServiceLoginRequest) Reset() {
 	*x = UserTenantServiceLoginRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[52]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3372,7 +3644,7 @@ func (x *UserTenantServiceLoginRequest) String() string {
 func (*UserTenantServiceLoginRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[52]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3385,7 +3657,7 @@ func (x *UserTenantServiceLoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserTenantServiceLoginRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{52}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *UserTenantServiceLoginRequest) GetName() string {
@@ -3452,7 +3724,7 @@ type UserTenantServiceLoginResponse struct {
 
 func (x *UserTenantServiceLoginResponse) Reset() {
 	*x = UserTenantServiceLoginResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[53]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3464,7 +3736,7 @@ func (x *UserTenantServiceLoginResponse) String() string {
 func (*UserTenantServiceLoginResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[53]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3477,7 +3749,7 @@ func (x *UserTenantServiceLoginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserTenantServiceLoginResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{53}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *UserTenantServiceLoginResponse) GetUser() *UserPortalDetailReply {
@@ -3551,7 +3823,7 @@ type UserTenantServiceRefreshSessionRequest struct {
 
 func (x *UserTenantServiceRefreshSessionRequest) Reset() {
 	*x = UserTenantServiceRefreshSessionRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[54]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3563,7 +3835,7 @@ func (x *UserTenantServiceRefreshSessionRequest) String() string {
 func (*UserTenantServiceRefreshSessionRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceRefreshSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[54]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3576,7 +3848,7 @@ func (x *UserTenantServiceRefreshSessionRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UserTenantServiceRefreshSessionRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceRefreshSessionRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{54}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{58}
 }
 
 type UserTenantServiceRefreshSessionResponse struct {
@@ -3601,7 +3873,7 @@ type UserTenantServiceRefreshSessionResponse struct {
 
 func (x *UserTenantServiceRefreshSessionResponse) Reset() {
 	*x = UserTenantServiceRefreshSessionResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[55]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3613,7 +3885,7 @@ func (x *UserTenantServiceRefreshSessionResponse) String() string {
 func (*UserTenantServiceRefreshSessionResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceRefreshSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[55]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3626,7 +3898,7 @@ func (x *UserTenantServiceRefreshSessionResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UserTenantServiceRefreshSessionResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceRefreshSessionResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{55}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *UserTenantServiceRefreshSessionResponse) GetUser() *UserPortalDetailReply {
@@ -3706,7 +3978,7 @@ type UserTenantServiceRegisterRequest struct {
 
 func (x *UserTenantServiceRegisterRequest) Reset() {
 	*x = UserTenantServiceRegisterRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[56]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3718,7 +3990,7 @@ func (x *UserTenantServiceRegisterRequest) String() string {
 func (*UserTenantServiceRegisterRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceRegisterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[56]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3731,7 +4003,7 @@ func (x *UserTenantServiceRegisterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserTenantServiceRegisterRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceRegisterRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{56}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *UserTenantServiceRegisterRequest) GetName() string {
@@ -3791,7 +4063,7 @@ type UserTenantServiceRegisterResponse struct {
 
 func (x *UserTenantServiceRegisterResponse) Reset() {
 	*x = UserTenantServiceRegisterResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[57]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3803,7 +4075,7 @@ func (x *UserTenantServiceRegisterResponse) String() string {
 func (*UserTenantServiceRegisterResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceRegisterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[57]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3816,7 +4088,7 @@ func (x *UserTenantServiceRegisterResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UserTenantServiceRegisterResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceRegisterResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{57}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *UserTenantServiceRegisterResponse) GetUser() *UserPortalDetailReply {
@@ -3890,7 +4162,7 @@ type UserTenantServiceLogoutRequest struct {
 
 func (x *UserTenantServiceLogoutRequest) Reset() {
 	*x = UserTenantServiceLogoutRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[58]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3902,7 +4174,7 @@ func (x *UserTenantServiceLogoutRequest) String() string {
 func (*UserTenantServiceLogoutRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceLogoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[58]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3915,7 +4187,7 @@ func (x *UserTenantServiceLogoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserTenantServiceLogoutRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLogoutRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{58}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{62}
 }
 
 type UserTenantServiceLogoutResponse struct {
@@ -3927,7 +4199,7 @@ type UserTenantServiceLogoutResponse struct {
 
 func (x *UserTenantServiceLogoutResponse) Reset() {
 	*x = UserTenantServiceLogoutResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[59]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3939,7 +4211,7 @@ func (x *UserTenantServiceLogoutResponse) String() string {
 func (*UserTenantServiceLogoutResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceLogoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[59]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3952,7 +4224,7 @@ func (x *UserTenantServiceLogoutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserTenantServiceLogoutResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLogoutResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{59}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *UserTenantServiceLogoutResponse) GetValue() bool {
@@ -3974,7 +4246,7 @@ type UserTenantServiceGetMyInfoRequest struct {
 
 func (x *UserTenantServiceGetMyInfoRequest) Reset() {
 	*x = UserTenantServiceGetMyInfoRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[60]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3986,7 +4258,7 @@ func (x *UserTenantServiceGetMyInfoRequest) String() string {
 func (*UserTenantServiceGetMyInfoRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceGetMyInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[60]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3999,7 +4271,7 @@ func (x *UserTenantServiceGetMyInfoRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UserTenantServiceGetMyInfoRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetMyInfoRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{60}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *UserTenantServiceGetMyInfoRequest) GetToken() string {
@@ -4038,7 +4310,7 @@ type UserTenantServiceGetMyInfoResponse struct {
 
 func (x *UserTenantServiceGetMyInfoResponse) Reset() {
 	*x = UserTenantServiceGetMyInfoResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[61]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4050,7 +4322,7 @@ func (x *UserTenantServiceGetMyInfoResponse) String() string {
 func (*UserTenantServiceGetMyInfoResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceGetMyInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[61]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4063,7 +4335,7 @@ func (x *UserTenantServiceGetMyInfoResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UserTenantServiceGetMyInfoResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetMyInfoResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{61}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *UserTenantServiceGetMyInfoResponse) GetUser() *UserPortalDetailReply {
@@ -4142,7 +4414,7 @@ type UserTenantServiceSendPhoneCaptchaRequest struct {
 
 func (x *UserTenantServiceSendPhoneCaptchaRequest) Reset() {
 	*x = UserTenantServiceSendPhoneCaptchaRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[62]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4154,7 +4426,7 @@ func (x *UserTenantServiceSendPhoneCaptchaRequest) String() string {
 func (*UserTenantServiceSendPhoneCaptchaRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceSendPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[62]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4167,7 +4439,7 @@ func (x *UserTenantServiceSendPhoneCaptchaRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UserTenantServiceSendPhoneCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceSendPhoneCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{62}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *UserTenantServiceSendPhoneCaptchaRequest) GetPurpose() string {
@@ -4216,7 +4488,7 @@ type UserTenantServiceSendPhoneCaptchaResponse struct {
 
 func (x *UserTenantServiceSendPhoneCaptchaResponse) Reset() {
 	*x = UserTenantServiceSendPhoneCaptchaResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[63]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4228,7 +4500,7 @@ func (x *UserTenantServiceSendPhoneCaptchaResponse) String() string {
 func (*UserTenantServiceSendPhoneCaptchaResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceSendPhoneCaptchaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[63]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4241,7 +4513,7 @@ func (x *UserTenantServiceSendPhoneCaptchaResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use UserTenantServiceSendPhoneCaptchaResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceSendPhoneCaptchaResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{63}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *UserTenantServiceSendPhoneCaptchaResponse) GetChallengeId() string {
@@ -4268,7 +4540,7 @@ type UserTenantServiceSendMyPhoneCaptchaRequest struct {
 
 func (x *UserTenantServiceSendMyPhoneCaptchaRequest) Reset() {
 	*x = UserTenantServiceSendMyPhoneCaptchaRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[64]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4280,7 +4552,7 @@ func (x *UserTenantServiceSendMyPhoneCaptchaRequest) String() string {
 func (*UserTenantServiceSendMyPhoneCaptchaRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceSendMyPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[64]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4293,7 +4565,7 @@ func (x *UserTenantServiceSendMyPhoneCaptchaRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use UserTenantServiceSendMyPhoneCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceSendMyPhoneCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{64}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *UserTenantServiceSendMyPhoneCaptchaRequest) GetCaptchaId() string {
@@ -4321,7 +4593,7 @@ type UserTenantServiceSendMyPhoneCaptchaResponse struct {
 
 func (x *UserTenantServiceSendMyPhoneCaptchaResponse) Reset() {
 	*x = UserTenantServiceSendMyPhoneCaptchaResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[65]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4333,7 +4605,7 @@ func (x *UserTenantServiceSendMyPhoneCaptchaResponse) String() string {
 func (*UserTenantServiceSendMyPhoneCaptchaResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceSendMyPhoneCaptchaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[65]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4346,7 +4618,7 @@ func (x *UserTenantServiceSendMyPhoneCaptchaResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use UserTenantServiceSendMyPhoneCaptchaResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceSendMyPhoneCaptchaResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{65}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *UserTenantServiceSendMyPhoneCaptchaResponse) GetChallengeId() string {
@@ -4373,7 +4645,7 @@ type UserTenantServiceVerifyMyPhoneCaptchaRequest struct {
 
 func (x *UserTenantServiceVerifyMyPhoneCaptchaRequest) Reset() {
 	*x = UserTenantServiceVerifyMyPhoneCaptchaRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[66]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4385,7 +4657,7 @@ func (x *UserTenantServiceVerifyMyPhoneCaptchaRequest) String() string {
 func (*UserTenantServiceVerifyMyPhoneCaptchaRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceVerifyMyPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[66]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4398,7 +4670,7 @@ func (x *UserTenantServiceVerifyMyPhoneCaptchaRequest) ProtoReflect() protorefle
 
 // Deprecated: Use UserTenantServiceVerifyMyPhoneCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceVerifyMyPhoneCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{66}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *UserTenantServiceVerifyMyPhoneCaptchaRequest) GetChallengeId() string {
@@ -4424,7 +4696,7 @@ type UserTenantServiceVerifyMyPhoneCaptchaResponse struct {
 
 func (x *UserTenantServiceVerifyMyPhoneCaptchaResponse) Reset() {
 	*x = UserTenantServiceVerifyMyPhoneCaptchaResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[67]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4436,7 +4708,7 @@ func (x *UserTenantServiceVerifyMyPhoneCaptchaResponse) String() string {
 func (*UserTenantServiceVerifyMyPhoneCaptchaResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceVerifyMyPhoneCaptchaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[67]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4449,7 +4721,7 @@ func (x *UserTenantServiceVerifyMyPhoneCaptchaResponse) ProtoReflect() protorefl
 
 // Deprecated: Use UserTenantServiceVerifyMyPhoneCaptchaResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceVerifyMyPhoneCaptchaResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{67}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *UserTenantServiceVerifyMyPhoneCaptchaResponse) GetValue() bool {
@@ -4475,7 +4747,7 @@ type UserTenantServiceLoginByPhoneRequest struct {
 
 func (x *UserTenantServiceLoginByPhoneRequest) Reset() {
 	*x = UserTenantServiceLoginByPhoneRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[68]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4487,7 +4759,7 @@ func (x *UserTenantServiceLoginByPhoneRequest) String() string {
 func (*UserTenantServiceLoginByPhoneRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByPhoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[68]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4500,7 +4772,7 @@ func (x *UserTenantServiceLoginByPhoneRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UserTenantServiceLoginByPhoneRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByPhoneRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{68}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *UserTenantServiceLoginByPhoneRequest) GetChallengeId() string {
@@ -4567,7 +4839,7 @@ type UserTenantServiceLoginByPhoneResponse struct {
 
 func (x *UserTenantServiceLoginByPhoneResponse) Reset() {
 	*x = UserTenantServiceLoginByPhoneResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[69]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4579,7 +4851,7 @@ func (x *UserTenantServiceLoginByPhoneResponse) String() string {
 func (*UserTenantServiceLoginByPhoneResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByPhoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[69]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4592,7 +4864,7 @@ func (x *UserTenantServiceLoginByPhoneResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserTenantServiceLoginByPhoneResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByPhoneResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{69}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *UserTenantServiceLoginByPhoneResponse) GetUser() *UserPortalDetailReply {
@@ -4670,7 +4942,7 @@ type UserTenantServiceSendMailCaptchaRequest struct {
 
 func (x *UserTenantServiceSendMailCaptchaRequest) Reset() {
 	*x = UserTenantServiceSendMailCaptchaRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[70]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4682,7 +4954,7 @@ func (x *UserTenantServiceSendMailCaptchaRequest) String() string {
 func (*UserTenantServiceSendMailCaptchaRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceSendMailCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[70]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4695,7 +4967,7 @@ func (x *UserTenantServiceSendMailCaptchaRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UserTenantServiceSendMailCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceSendMailCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{70}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *UserTenantServiceSendMailCaptchaRequest) GetPurpose() string {
@@ -4737,7 +5009,7 @@ type UserTenantServiceSendMailCaptchaResponse struct {
 
 func (x *UserTenantServiceSendMailCaptchaResponse) Reset() {
 	*x = UserTenantServiceSendMailCaptchaResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[71]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4749,7 +5021,7 @@ func (x *UserTenantServiceSendMailCaptchaResponse) String() string {
 func (*UserTenantServiceSendMailCaptchaResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceSendMailCaptchaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[71]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4762,7 +5034,7 @@ func (x *UserTenantServiceSendMailCaptchaResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UserTenantServiceSendMailCaptchaResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceSendMailCaptchaResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{71}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *UserTenantServiceSendMailCaptchaResponse) GetChallengeId() string {
@@ -4794,7 +5066,7 @@ type UserTenantServiceLoginByMailRequest struct {
 
 func (x *UserTenantServiceLoginByMailRequest) Reset() {
 	*x = UserTenantServiceLoginByMailRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[72]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4806,7 +5078,7 @@ func (x *UserTenantServiceLoginByMailRequest) String() string {
 func (*UserTenantServiceLoginByMailRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByMailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[72]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4819,7 +5091,7 @@ func (x *UserTenantServiceLoginByMailRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UserTenantServiceLoginByMailRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByMailRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{72}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *UserTenantServiceLoginByMailRequest) GetChallengeId() string {
@@ -4879,7 +5151,7 @@ type UserTenantServiceLoginByMailResponse struct {
 
 func (x *UserTenantServiceLoginByMailResponse) Reset() {
 	*x = UserTenantServiceLoginByMailResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[73]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4891,7 +5163,7 @@ func (x *UserTenantServiceLoginByMailResponse) String() string {
 func (*UserTenantServiceLoginByMailResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByMailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[73]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4904,7 +5176,7 @@ func (x *UserTenantServiceLoginByMailResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UserTenantServiceLoginByMailResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByMailResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{73}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *UserTenantServiceLoginByMailResponse) GetUser() *UserPortalDetailReply {
@@ -4980,7 +5252,7 @@ type UserTenantServiceLoginByWechatMiniCodeRequest struct {
 
 func (x *UserTenantServiceLoginByWechatMiniCodeRequest) Reset() {
 	*x = UserTenantServiceLoginByWechatMiniCodeRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[74]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4992,7 +5264,7 @@ func (x *UserTenantServiceLoginByWechatMiniCodeRequest) String() string {
 func (*UserTenantServiceLoginByWechatMiniCodeRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByWechatMiniCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[74]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5005,7 +5277,7 @@ func (x *UserTenantServiceLoginByWechatMiniCodeRequest) ProtoReflect() protorefl
 
 // Deprecated: Use UserTenantServiceLoginByWechatMiniCodeRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByWechatMiniCodeRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{74}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *UserTenantServiceLoginByWechatMiniCodeRequest) GetJsCode() string {
@@ -5044,7 +5316,7 @@ type UserTenantServiceLoginByWechatMiniCodeResponse struct {
 
 func (x *UserTenantServiceLoginByWechatMiniCodeResponse) Reset() {
 	*x = UserTenantServiceLoginByWechatMiniCodeResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[75]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5056,7 +5328,7 @@ func (x *UserTenantServiceLoginByWechatMiniCodeResponse) String() string {
 func (*UserTenantServiceLoginByWechatMiniCodeResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByWechatMiniCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[75]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5069,7 +5341,7 @@ func (x *UserTenantServiceLoginByWechatMiniCodeResponse) ProtoReflect() protoref
 
 // Deprecated: Use UserTenantServiceLoginByWechatMiniCodeResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByWechatMiniCodeResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{75}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *UserTenantServiceLoginByWechatMiniCodeResponse) GetUser() *UserPortalDetailReply {
@@ -5146,7 +5418,7 @@ type UserTenantServiceLoginByWechatMiniPhoneRequest struct {
 
 func (x *UserTenantServiceLoginByWechatMiniPhoneRequest) Reset() {
 	*x = UserTenantServiceLoginByWechatMiniPhoneRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[76]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5158,7 +5430,7 @@ func (x *UserTenantServiceLoginByWechatMiniPhoneRequest) String() string {
 func (*UserTenantServiceLoginByWechatMiniPhoneRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByWechatMiniPhoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[76]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5171,7 +5443,7 @@ func (x *UserTenantServiceLoginByWechatMiniPhoneRequest) ProtoReflect() protoref
 
 // Deprecated: Use UserTenantServiceLoginByWechatMiniPhoneRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByWechatMiniPhoneRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{76}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *UserTenantServiceLoginByWechatMiniPhoneRequest) GetCode() string {
@@ -5217,7 +5489,7 @@ type UserTenantServiceLoginByWechatMiniPhoneResponse struct {
 
 func (x *UserTenantServiceLoginByWechatMiniPhoneResponse) Reset() {
 	*x = UserTenantServiceLoginByWechatMiniPhoneResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[77]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5229,7 +5501,7 @@ func (x *UserTenantServiceLoginByWechatMiniPhoneResponse) String() string {
 func (*UserTenantServiceLoginByWechatMiniPhoneResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByWechatMiniPhoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[77]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5242,7 +5514,7 @@ func (x *UserTenantServiceLoginByWechatMiniPhoneResponse) ProtoReflect() protore
 
 // Deprecated: Use UserTenantServiceLoginByWechatMiniPhoneResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByWechatMiniPhoneResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{77}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *UserTenantServiceLoginByWechatMiniPhoneResponse) GetUser() *UserPortalDetailReply {
@@ -5324,7 +5596,7 @@ type UserTenantServiceBindMyPhoneRequest struct {
 
 func (x *UserTenantServiceBindMyPhoneRequest) Reset() {
 	*x = UserTenantServiceBindMyPhoneRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[78]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5336,7 +5608,7 @@ func (x *UserTenantServiceBindMyPhoneRequest) String() string {
 func (*UserTenantServiceBindMyPhoneRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceBindMyPhoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[78]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5349,7 +5621,7 @@ func (x *UserTenantServiceBindMyPhoneRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UserTenantServiceBindMyPhoneRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBindMyPhoneRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{78}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *UserTenantServiceBindMyPhoneRequest) GetChallengeId() string {
@@ -5416,7 +5688,7 @@ type UserTenantServiceBindMyPhoneResponse struct {
 
 func (x *UserTenantServiceBindMyPhoneResponse) Reset() {
 	*x = UserTenantServiceBindMyPhoneResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[79]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5428,7 +5700,7 @@ func (x *UserTenantServiceBindMyPhoneResponse) String() string {
 func (*UserTenantServiceBindMyPhoneResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceBindMyPhoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[79]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5441,7 +5713,7 @@ func (x *UserTenantServiceBindMyPhoneResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UserTenantServiceBindMyPhoneResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBindMyPhoneResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{79}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *UserTenantServiceBindMyPhoneResponse) GetUser() *UserPortalDetailReply {
@@ -5517,7 +5789,7 @@ type UserTenantServiceBindMyPhoneByWechatRequest struct {
 
 func (x *UserTenantServiceBindMyPhoneByWechatRequest) Reset() {
 	*x = UserTenantServiceBindMyPhoneByWechatRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[80]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5529,7 +5801,7 @@ func (x *UserTenantServiceBindMyPhoneByWechatRequest) String() string {
 func (*UserTenantServiceBindMyPhoneByWechatRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceBindMyPhoneByWechatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[80]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5542,7 +5814,7 @@ func (x *UserTenantServiceBindMyPhoneByWechatRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use UserTenantServiceBindMyPhoneByWechatRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBindMyPhoneByWechatRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{80}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *UserTenantServiceBindMyPhoneByWechatRequest) GetCode() string {
@@ -5581,7 +5853,7 @@ type UserTenantServiceBindMyPhoneByWechatResponse struct {
 
 func (x *UserTenantServiceBindMyPhoneByWechatResponse) Reset() {
 	*x = UserTenantServiceBindMyPhoneByWechatResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[81]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5593,7 +5865,7 @@ func (x *UserTenantServiceBindMyPhoneByWechatResponse) String() string {
 func (*UserTenantServiceBindMyPhoneByWechatResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceBindMyPhoneByWechatResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[81]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5606,7 +5878,7 @@ func (x *UserTenantServiceBindMyPhoneByWechatResponse) ProtoReflect() protorefle
 
 // Deprecated: Use UserTenantServiceBindMyPhoneByWechatResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBindMyPhoneByWechatResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{81}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *UserTenantServiceBindMyPhoneByWechatResponse) GetUser() *UserPortalDetailReply {
@@ -5681,7 +5953,7 @@ type UserTenantServiceBindMyWechatMiniRequest struct {
 
 func (x *UserTenantServiceBindMyWechatMiniRequest) Reset() {
 	*x = UserTenantServiceBindMyWechatMiniRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[82]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5693,7 +5965,7 @@ func (x *UserTenantServiceBindMyWechatMiniRequest) String() string {
 func (*UserTenantServiceBindMyWechatMiniRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceBindMyWechatMiniRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[82]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5706,7 +5978,7 @@ func (x *UserTenantServiceBindMyWechatMiniRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UserTenantServiceBindMyWechatMiniRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBindMyWechatMiniRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{82}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *UserTenantServiceBindMyWechatMiniRequest) GetJsCode() string {
@@ -5725,7 +5997,7 @@ type UserTenantServiceBindMyWechatMiniResponse struct {
 
 func (x *UserTenantServiceBindMyWechatMiniResponse) Reset() {
 	*x = UserTenantServiceBindMyWechatMiniResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[83]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5737,7 +6009,7 @@ func (x *UserTenantServiceBindMyWechatMiniResponse) String() string {
 func (*UserTenantServiceBindMyWechatMiniResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceBindMyWechatMiniResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[83]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5750,7 +6022,7 @@ func (x *UserTenantServiceBindMyWechatMiniResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use UserTenantServiceBindMyWechatMiniResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBindMyWechatMiniResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{83}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *UserTenantServiceBindMyWechatMiniResponse) GetValue() bool {
@@ -5768,7 +6040,7 @@ type UserTenantServiceGetMyBindingStatusRequest struct {
 
 func (x *UserTenantServiceGetMyBindingStatusRequest) Reset() {
 	*x = UserTenantServiceGetMyBindingStatusRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[84]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5780,7 +6052,7 @@ func (x *UserTenantServiceGetMyBindingStatusRequest) String() string {
 func (*UserTenantServiceGetMyBindingStatusRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceGetMyBindingStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[84]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5793,7 +6065,7 @@ func (x *UserTenantServiceGetMyBindingStatusRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use UserTenantServiceGetMyBindingStatusRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetMyBindingStatusRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{84}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{88}
 }
 
 type UserTenantServiceGetMyBindingStatusResponse struct {
@@ -5805,7 +6077,7 @@ type UserTenantServiceGetMyBindingStatusResponse struct {
 
 func (x *UserTenantServiceGetMyBindingStatusResponse) Reset() {
 	*x = UserTenantServiceGetMyBindingStatusResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[85]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5817,7 +6089,7 @@ func (x *UserTenantServiceGetMyBindingStatusResponse) String() string {
 func (*UserTenantServiceGetMyBindingStatusResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceGetMyBindingStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[85]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5830,7 +6102,7 @@ func (x *UserTenantServiceGetMyBindingStatusResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use UserTenantServiceGetMyBindingStatusResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetMyBindingStatusResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{85}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *UserTenantServiceGetMyBindingStatusResponse) GetValue() bool {
@@ -5848,7 +6120,7 @@ type UserTenantServiceDeleteMyAccountRequest struct {
 
 func (x *UserTenantServiceDeleteMyAccountRequest) Reset() {
 	*x = UserTenantServiceDeleteMyAccountRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[86]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5860,7 +6132,7 @@ func (x *UserTenantServiceDeleteMyAccountRequest) String() string {
 func (*UserTenantServiceDeleteMyAccountRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceDeleteMyAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[86]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5873,7 +6145,7 @@ func (x *UserTenantServiceDeleteMyAccountRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UserTenantServiceDeleteMyAccountRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceDeleteMyAccountRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{86}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{90}
 }
 
 type UserTenantServiceDeleteMyAccountResponse struct {
@@ -5885,7 +6157,7 @@ type UserTenantServiceDeleteMyAccountResponse struct {
 
 func (x *UserTenantServiceDeleteMyAccountResponse) Reset() {
 	*x = UserTenantServiceDeleteMyAccountResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[87]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5897,7 +6169,7 @@ func (x *UserTenantServiceDeleteMyAccountResponse) String() string {
 func (*UserTenantServiceDeleteMyAccountResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceDeleteMyAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[87]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5910,7 +6182,7 @@ func (x *UserTenantServiceDeleteMyAccountResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UserTenantServiceDeleteMyAccountResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceDeleteMyAccountResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{87}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *UserTenantServiceDeleteMyAccountResponse) GetValue() bool {
@@ -5929,7 +6201,7 @@ type UserTenantServiceReplaceMyAvatarRequest struct {
 
 func (x *UserTenantServiceReplaceMyAvatarRequest) Reset() {
 	*x = UserTenantServiceReplaceMyAvatarRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[88]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5941,7 +6213,7 @@ func (x *UserTenantServiceReplaceMyAvatarRequest) String() string {
 func (*UserTenantServiceReplaceMyAvatarRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceReplaceMyAvatarRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[88]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5954,7 +6226,7 @@ func (x *UserTenantServiceReplaceMyAvatarRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UserTenantServiceReplaceMyAvatarRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceReplaceMyAvatarRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{88}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *UserTenantServiceReplaceMyAvatarRequest) GetAvatar() string {
@@ -5998,7 +6270,7 @@ type UserTenantServiceReplaceMyAvatarResponse struct {
 
 func (x *UserTenantServiceReplaceMyAvatarResponse) Reset() {
 	*x = UserTenantServiceReplaceMyAvatarResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[89]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6010,7 +6282,7 @@ func (x *UserTenantServiceReplaceMyAvatarResponse) String() string {
 func (*UserTenantServiceReplaceMyAvatarResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceReplaceMyAvatarResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[89]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6023,7 +6295,7 @@ func (x *UserTenantServiceReplaceMyAvatarResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UserTenantServiceReplaceMyAvatarResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceReplaceMyAvatarResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{89}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *UserTenantServiceReplaceMyAvatarResponse) GetId() string {
@@ -6129,7 +6401,7 @@ type UserTenantServiceUpdateMyInfoRequest struct {
 
 func (x *UserTenantServiceUpdateMyInfoRequest) Reset() {
 	*x = UserTenantServiceUpdateMyInfoRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[90]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6141,7 +6413,7 @@ func (x *UserTenantServiceUpdateMyInfoRequest) String() string {
 func (*UserTenantServiceUpdateMyInfoRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceUpdateMyInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[90]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6154,7 +6426,7 @@ func (x *UserTenantServiceUpdateMyInfoRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UserTenantServiceUpdateMyInfoRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceUpdateMyInfoRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{90}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *UserTenantServiceUpdateMyInfoRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
@@ -6219,7 +6491,7 @@ type UserTenantServiceUpdateMyInfoResponse struct {
 
 func (x *UserTenantServiceUpdateMyInfoResponse) Reset() {
 	*x = UserTenantServiceUpdateMyInfoResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[91]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6231,7 +6503,7 @@ func (x *UserTenantServiceUpdateMyInfoResponse) String() string {
 func (*UserTenantServiceUpdateMyInfoResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceUpdateMyInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[91]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6244,7 +6516,7 @@ func (x *UserTenantServiceUpdateMyInfoResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserTenantServiceUpdateMyInfoResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceUpdateMyInfoResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{91}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *UserTenantServiceUpdateMyInfoResponse) GetId() string {
@@ -6348,7 +6620,7 @@ type UserTenantServiceInitializeMyPasswordRequest struct {
 
 func (x *UserTenantServiceInitializeMyPasswordRequest) Reset() {
 	*x = UserTenantServiceInitializeMyPasswordRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[92]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6360,7 +6632,7 @@ func (x *UserTenantServiceInitializeMyPasswordRequest) String() string {
 func (*UserTenantServiceInitializeMyPasswordRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceInitializeMyPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[92]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6373,7 +6645,7 @@ func (x *UserTenantServiceInitializeMyPasswordRequest) ProtoReflect() protorefle
 
 // Deprecated: Use UserTenantServiceInitializeMyPasswordRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceInitializeMyPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{92}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *UserTenantServiceInitializeMyPasswordRequest) GetPassword() string {
@@ -6399,7 +6671,7 @@ type UserTenantServiceInitializeMyPasswordResponse struct {
 
 func (x *UserTenantServiceInitializeMyPasswordResponse) Reset() {
 	*x = UserTenantServiceInitializeMyPasswordResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[93]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6411,7 +6683,7 @@ func (x *UserTenantServiceInitializeMyPasswordResponse) String() string {
 func (*UserTenantServiceInitializeMyPasswordResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceInitializeMyPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[93]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6424,7 +6696,7 @@ func (x *UserTenantServiceInitializeMyPasswordResponse) ProtoReflect() protorefl
 
 // Deprecated: Use UserTenantServiceInitializeMyPasswordResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceInitializeMyPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{93}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *UserTenantServiceInitializeMyPasswordResponse) GetValue() bool {
@@ -6450,7 +6722,7 @@ type UserTenantServiceChangeMyPasswordRequest struct {
 
 func (x *UserTenantServiceChangeMyPasswordRequest) Reset() {
 	*x = UserTenantServiceChangeMyPasswordRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[94]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6462,7 +6734,7 @@ func (x *UserTenantServiceChangeMyPasswordRequest) String() string {
 func (*UserTenantServiceChangeMyPasswordRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceChangeMyPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[94]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6475,7 +6747,7 @@ func (x *UserTenantServiceChangeMyPasswordRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UserTenantServiceChangeMyPasswordRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceChangeMyPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{94}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *UserTenantServiceChangeMyPasswordRequest) GetChallengeId() string {
@@ -6522,7 +6794,7 @@ type UserTenantServiceChangeMyPasswordResponse struct {
 
 func (x *UserTenantServiceChangeMyPasswordResponse) Reset() {
 	*x = UserTenantServiceChangeMyPasswordResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[95]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6534,7 +6806,7 @@ func (x *UserTenantServiceChangeMyPasswordResponse) String() string {
 func (*UserTenantServiceChangeMyPasswordResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceChangeMyPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[95]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6547,7 +6819,7 @@ func (x *UserTenantServiceChangeMyPasswordResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use UserTenantServiceChangeMyPasswordResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceChangeMyPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{95}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *UserTenantServiceChangeMyPasswordResponse) GetValue() bool {
@@ -6572,7 +6844,7 @@ type UserTenantServiceResetPasswordRequest struct {
 
 func (x *UserTenantServiceResetPasswordRequest) Reset() {
 	*x = UserTenantServiceResetPasswordRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[96]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6584,7 +6856,7 @@ func (x *UserTenantServiceResetPasswordRequest) String() string {
 func (*UserTenantServiceResetPasswordRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceResetPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[96]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6597,7 +6869,7 @@ func (x *UserTenantServiceResetPasswordRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserTenantServiceResetPasswordRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceResetPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{96}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *UserTenantServiceResetPasswordRequest) GetChallengeId() string {
@@ -6658,7 +6930,7 @@ type UserTenantServiceResetPasswordResponse struct {
 
 func (x *UserTenantServiceResetPasswordResponse) Reset() {
 	*x = UserTenantServiceResetPasswordResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[97]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6670,7 +6942,7 @@ func (x *UserTenantServiceResetPasswordResponse) String() string {
 func (*UserTenantServiceResetPasswordResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceResetPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[97]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6683,7 +6955,7 @@ func (x *UserTenantServiceResetPasswordResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UserTenantServiceResetPasswordResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceResetPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{97}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *UserTenantServiceResetPasswordResponse) GetValue() bool {
@@ -6711,7 +6983,7 @@ type UserTenantServiceLoginByThirdOAuthCodeRequest struct {
 
 func (x *UserTenantServiceLoginByThirdOAuthCodeRequest) Reset() {
 	*x = UserTenantServiceLoginByThirdOAuthCodeRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[98]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6723,7 +6995,7 @@ func (x *UserTenantServiceLoginByThirdOAuthCodeRequest) String() string {
 func (*UserTenantServiceLoginByThirdOAuthCodeRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByThirdOAuthCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[98]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6736,7 +7008,7 @@ func (x *UserTenantServiceLoginByThirdOAuthCodeRequest) ProtoReflect() protorefl
 
 // Deprecated: Use UserTenantServiceLoginByThirdOAuthCodeRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByThirdOAuthCodeRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{98}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *UserTenantServiceLoginByThirdOAuthCodeRequest) GetProvider() string {
@@ -6803,7 +7075,7 @@ type UserTenantServiceLoginByThirdOAuthCodeResponse struct {
 
 func (x *UserTenantServiceLoginByThirdOAuthCodeResponse) Reset() {
 	*x = UserTenantServiceLoginByThirdOAuthCodeResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[99]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6815,7 +7087,7 @@ func (x *UserTenantServiceLoginByThirdOAuthCodeResponse) String() string {
 func (*UserTenantServiceLoginByThirdOAuthCodeResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByThirdOAuthCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[99]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6828,7 +7100,7 @@ func (x *UserTenantServiceLoginByThirdOAuthCodeResponse) ProtoReflect() protoref
 
 // Deprecated: Use UserTenantServiceLoginByThirdOAuthCodeResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByThirdOAuthCodeResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{99}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *UserTenantServiceLoginByThirdOAuthCodeResponse) GetUser() *UserPortalDetailReply {
@@ -6903,7 +7175,7 @@ type UserTenantServiceResolveDeviceAuthorizationRequest struct {
 
 func (x *UserTenantServiceResolveDeviceAuthorizationRequest) Reset() {
 	*x = UserTenantServiceResolveDeviceAuthorizationRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[100]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6915,7 +7187,7 @@ func (x *UserTenantServiceResolveDeviceAuthorizationRequest) String() string {
 func (*UserTenantServiceResolveDeviceAuthorizationRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceResolveDeviceAuthorizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[100]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6928,7 +7200,7 @@ func (x *UserTenantServiceResolveDeviceAuthorizationRequest) ProtoReflect() prot
 
 // Deprecated: Use UserTenantServiceResolveDeviceAuthorizationRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceResolveDeviceAuthorizationRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{100}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *UserTenantServiceResolveDeviceAuthorizationRequest) GetUserCode() string {
@@ -6947,7 +7219,7 @@ type UserTenantServiceResolveDeviceAuthorizationResponse struct {
 
 func (x *UserTenantServiceResolveDeviceAuthorizationResponse) Reset() {
 	*x = UserTenantServiceResolveDeviceAuthorizationResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[101]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6959,7 +7231,7 @@ func (x *UserTenantServiceResolveDeviceAuthorizationResponse) String() string {
 func (*UserTenantServiceResolveDeviceAuthorizationResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceResolveDeviceAuthorizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[101]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6972,7 +7244,7 @@ func (x *UserTenantServiceResolveDeviceAuthorizationResponse) ProtoReflect() pro
 
 // Deprecated: Use UserTenantServiceResolveDeviceAuthorizationResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceResolveDeviceAuthorizationResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{101}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *UserTenantServiceResolveDeviceAuthorizationResponse) GetChallenge() string {
@@ -6991,7 +7263,7 @@ type UserTenantServiceDescribeAuthorizationRequest struct {
 
 func (x *UserTenantServiceDescribeAuthorizationRequest) Reset() {
 	*x = UserTenantServiceDescribeAuthorizationRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[102]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7003,7 +7275,7 @@ func (x *UserTenantServiceDescribeAuthorizationRequest) String() string {
 func (*UserTenantServiceDescribeAuthorizationRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceDescribeAuthorizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[102]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7016,7 +7288,7 @@ func (x *UserTenantServiceDescribeAuthorizationRequest) ProtoReflect() protorefl
 
 // Deprecated: Use UserTenantServiceDescribeAuthorizationRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceDescribeAuthorizationRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{102}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *UserTenantServiceDescribeAuthorizationRequest) GetChallenge() string {
@@ -7044,7 +7316,7 @@ type UserTenantServiceDescribeAuthorizationResponse struct {
 
 func (x *UserTenantServiceDescribeAuthorizationResponse) Reset() {
 	*x = UserTenantServiceDescribeAuthorizationResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[103]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7056,7 +7328,7 @@ func (x *UserTenantServiceDescribeAuthorizationResponse) String() string {
 func (*UserTenantServiceDescribeAuthorizationResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceDescribeAuthorizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[103]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7069,7 +7341,7 @@ func (x *UserTenantServiceDescribeAuthorizationResponse) ProtoReflect() protoref
 
 // Deprecated: Use UserTenantServiceDescribeAuthorizationResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceDescribeAuthorizationResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{103}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *UserTenantServiceDescribeAuthorizationResponse) GetIssuer() string {
@@ -7153,7 +7425,7 @@ type UserTenantServiceDecideAuthorizationRequest struct {
 
 func (x *UserTenantServiceDecideAuthorizationRequest) Reset() {
 	*x = UserTenantServiceDecideAuthorizationRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[104]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7165,7 +7437,7 @@ func (x *UserTenantServiceDecideAuthorizationRequest) String() string {
 func (*UserTenantServiceDecideAuthorizationRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceDecideAuthorizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[104]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7178,7 +7450,7 @@ func (x *UserTenantServiceDecideAuthorizationRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use UserTenantServiceDecideAuthorizationRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceDecideAuthorizationRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{104}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *UserTenantServiceDecideAuthorizationRequest) GetChallenge() string {
@@ -7212,7 +7484,7 @@ type UserTenantServiceDecideAuthorizationResponse struct {
 
 func (x *UserTenantServiceDecideAuthorizationResponse) Reset() {
 	*x = UserTenantServiceDecideAuthorizationResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[105]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7224,7 +7496,7 @@ func (x *UserTenantServiceDecideAuthorizationResponse) String() string {
 func (*UserTenantServiceDecideAuthorizationResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceDecideAuthorizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[105]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7237,7 +7509,7 @@ func (x *UserTenantServiceDecideAuthorizationResponse) ProtoReflect() protorefle
 
 // Deprecated: Use UserTenantServiceDecideAuthorizationResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceDecideAuthorizationResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{105}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *UserTenantServiceDecideAuthorizationResponse) GetRedirectUri() string {
@@ -7262,7 +7534,7 @@ type UserTenantServiceGetSecuritySummaryRequest struct {
 
 func (x *UserTenantServiceGetSecuritySummaryRequest) Reset() {
 	*x = UserTenantServiceGetSecuritySummaryRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[106]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7274,7 +7546,7 @@ func (x *UserTenantServiceGetSecuritySummaryRequest) String() string {
 func (*UserTenantServiceGetSecuritySummaryRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceGetSecuritySummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[106]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7287,7 +7559,7 @@ func (x *UserTenantServiceGetSecuritySummaryRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use UserTenantServiceGetSecuritySummaryRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetSecuritySummaryRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{106}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{110}
 }
 
 type UserTenantServiceGetSecuritySummaryResponse struct {
@@ -7304,7 +7576,7 @@ type UserTenantServiceGetSecuritySummaryResponse struct {
 
 func (x *UserTenantServiceGetSecuritySummaryResponse) Reset() {
 	*x = UserTenantServiceGetSecuritySummaryResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[107]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7316,7 +7588,7 @@ func (x *UserTenantServiceGetSecuritySummaryResponse) String() string {
 func (*UserTenantServiceGetSecuritySummaryResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceGetSecuritySummaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[107]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7329,7 +7601,7 @@ func (x *UserTenantServiceGetSecuritySummaryResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use UserTenantServiceGetSecuritySummaryResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceGetSecuritySummaryResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{107}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *UserTenantServiceGetSecuritySummaryResponse) GetSubjectVersion() uint64 {
@@ -7382,7 +7654,7 @@ type UserTenantServiceBeginTotpEnrollmentRequest struct {
 
 func (x *UserTenantServiceBeginTotpEnrollmentRequest) Reset() {
 	*x = UserTenantServiceBeginTotpEnrollmentRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[108]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7394,7 +7666,7 @@ func (x *UserTenantServiceBeginTotpEnrollmentRequest) String() string {
 func (*UserTenantServiceBeginTotpEnrollmentRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceBeginTotpEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[108]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7407,7 +7679,7 @@ func (x *UserTenantServiceBeginTotpEnrollmentRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use UserTenantServiceBeginTotpEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBeginTotpEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{108}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{112}
 }
 
 type UserTenantServiceBeginTotpEnrollmentResponse struct {
@@ -7421,7 +7693,7 @@ type UserTenantServiceBeginTotpEnrollmentResponse struct {
 
 func (x *UserTenantServiceBeginTotpEnrollmentResponse) Reset() {
 	*x = UserTenantServiceBeginTotpEnrollmentResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[109]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7433,7 +7705,7 @@ func (x *UserTenantServiceBeginTotpEnrollmentResponse) String() string {
 func (*UserTenantServiceBeginTotpEnrollmentResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceBeginTotpEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[109]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7446,7 +7718,7 @@ func (x *UserTenantServiceBeginTotpEnrollmentResponse) ProtoReflect() protorefle
 
 // Deprecated: Use UserTenantServiceBeginTotpEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBeginTotpEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{109}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *UserTenantServiceBeginTotpEnrollmentResponse) GetChallenge() string {
@@ -7480,7 +7752,7 @@ type UserTenantServiceConfirmTotpEnrollmentRequest struct {
 
 func (x *UserTenantServiceConfirmTotpEnrollmentRequest) Reset() {
 	*x = UserTenantServiceConfirmTotpEnrollmentRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[110]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7492,7 +7764,7 @@ func (x *UserTenantServiceConfirmTotpEnrollmentRequest) String() string {
 func (*UserTenantServiceConfirmTotpEnrollmentRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceConfirmTotpEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[110]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7505,7 +7777,7 @@ func (x *UserTenantServiceConfirmTotpEnrollmentRequest) ProtoReflect() protorefl
 
 // Deprecated: Use UserTenantServiceConfirmTotpEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceConfirmTotpEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{110}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *UserTenantServiceConfirmTotpEnrollmentRequest) GetChallenge() string {
@@ -7532,7 +7804,7 @@ type UserTenantServiceConfirmTotpEnrollmentResponse struct {
 
 func (x *UserTenantServiceConfirmTotpEnrollmentResponse) Reset() {
 	*x = UserTenantServiceConfirmTotpEnrollmentResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[111]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7544,7 +7816,7 @@ func (x *UserTenantServiceConfirmTotpEnrollmentResponse) String() string {
 func (*UserTenantServiceConfirmTotpEnrollmentResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceConfirmTotpEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[111]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7557,7 +7829,7 @@ func (x *UserTenantServiceConfirmTotpEnrollmentResponse) ProtoReflect() protoref
 
 // Deprecated: Use UserTenantServiceConfirmTotpEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceConfirmTotpEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{111}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *UserTenantServiceConfirmTotpEnrollmentResponse) GetCodes() []string {
@@ -7583,7 +7855,7 @@ type UserTenantServiceDisableTotpRequest struct {
 
 func (x *UserTenantServiceDisableTotpRequest) Reset() {
 	*x = UserTenantServiceDisableTotpRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[112]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7595,7 +7867,7 @@ func (x *UserTenantServiceDisableTotpRequest) String() string {
 func (*UserTenantServiceDisableTotpRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceDisableTotpRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[112]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7608,7 +7880,7 @@ func (x *UserTenantServiceDisableTotpRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UserTenantServiceDisableTotpRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceDisableTotpRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{112}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *UserTenantServiceDisableTotpRequest) GetSecondFactor() string {
@@ -7627,7 +7899,7 @@ type UserTenantServiceDisableTotpResponse struct {
 
 func (x *UserTenantServiceDisableTotpResponse) Reset() {
 	*x = UserTenantServiceDisableTotpResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[113]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7639,7 +7911,7 @@ func (x *UserTenantServiceDisableTotpResponse) String() string {
 func (*UserTenantServiceDisableTotpResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceDisableTotpResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[113]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7652,7 +7924,7 @@ func (x *UserTenantServiceDisableTotpResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UserTenantServiceDisableTotpResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceDisableTotpResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{113}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *UserTenantServiceDisableTotpResponse) GetVersion() uint64 {
@@ -7670,7 +7942,7 @@ type UserTenantServiceBeginPasskeyEnrollmentRequest struct {
 
 func (x *UserTenantServiceBeginPasskeyEnrollmentRequest) Reset() {
 	*x = UserTenantServiceBeginPasskeyEnrollmentRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[114]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7682,7 +7954,7 @@ func (x *UserTenantServiceBeginPasskeyEnrollmentRequest) String() string {
 func (*UserTenantServiceBeginPasskeyEnrollmentRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceBeginPasskeyEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[114]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7695,7 +7967,7 @@ func (x *UserTenantServiceBeginPasskeyEnrollmentRequest) ProtoReflect() protoref
 
 // Deprecated: Use UserTenantServiceBeginPasskeyEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBeginPasskeyEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{114}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{118}
 }
 
 type UserTenantServiceBeginPasskeyEnrollmentResponse struct {
@@ -7709,7 +7981,7 @@ type UserTenantServiceBeginPasskeyEnrollmentResponse struct {
 
 func (x *UserTenantServiceBeginPasskeyEnrollmentResponse) Reset() {
 	*x = UserTenantServiceBeginPasskeyEnrollmentResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[115]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7721,7 +7993,7 @@ func (x *UserTenantServiceBeginPasskeyEnrollmentResponse) String() string {
 func (*UserTenantServiceBeginPasskeyEnrollmentResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceBeginPasskeyEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[115]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7734,7 +8006,7 @@ func (x *UserTenantServiceBeginPasskeyEnrollmentResponse) ProtoReflect() protore
 
 // Deprecated: Use UserTenantServiceBeginPasskeyEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBeginPasskeyEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{115}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *UserTenantServiceBeginPasskeyEnrollmentResponse) GetChallenge() string {
@@ -7768,7 +8040,7 @@ type UserTenantServiceConfirmPasskeyEnrollmentRequest struct {
 
 func (x *UserTenantServiceConfirmPasskeyEnrollmentRequest) Reset() {
 	*x = UserTenantServiceConfirmPasskeyEnrollmentRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[116]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7780,7 +8052,7 @@ func (x *UserTenantServiceConfirmPasskeyEnrollmentRequest) String() string {
 func (*UserTenantServiceConfirmPasskeyEnrollmentRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceConfirmPasskeyEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[116]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7793,7 +8065,7 @@ func (x *UserTenantServiceConfirmPasskeyEnrollmentRequest) ProtoReflect() protor
 
 // Deprecated: Use UserTenantServiceConfirmPasskeyEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceConfirmPasskeyEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{116}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *UserTenantServiceConfirmPasskeyEnrollmentRequest) GetChallenge() string {
@@ -7820,7 +8092,7 @@ type UserTenantServiceConfirmPasskeyEnrollmentResponse struct {
 
 func (x *UserTenantServiceConfirmPasskeyEnrollmentResponse) Reset() {
 	*x = UserTenantServiceConfirmPasskeyEnrollmentResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[117]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7832,7 +8104,7 @@ func (x *UserTenantServiceConfirmPasskeyEnrollmentResponse) String() string {
 func (*UserTenantServiceConfirmPasskeyEnrollmentResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceConfirmPasskeyEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[117]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7845,7 +8117,7 @@ func (x *UserTenantServiceConfirmPasskeyEnrollmentResponse) ProtoReflect() proto
 
 // Deprecated: Use UserTenantServiceConfirmPasskeyEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceConfirmPasskeyEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{117}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *UserTenantServiceConfirmPasskeyEnrollmentResponse) GetCredentialId() string {
@@ -7871,7 +8143,7 @@ type UserTenantServiceRemovePasskeyRequest struct {
 
 func (x *UserTenantServiceRemovePasskeyRequest) Reset() {
 	*x = UserTenantServiceRemovePasskeyRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[118]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7883,7 +8155,7 @@ func (x *UserTenantServiceRemovePasskeyRequest) String() string {
 func (*UserTenantServiceRemovePasskeyRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceRemovePasskeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[118]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7896,7 +8168,7 @@ func (x *UserTenantServiceRemovePasskeyRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserTenantServiceRemovePasskeyRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceRemovePasskeyRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{118}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *UserTenantServiceRemovePasskeyRequest) GetCredentialId() string {
@@ -7915,7 +8187,7 @@ type UserTenantServiceRemovePasskeyResponse struct {
 
 func (x *UserTenantServiceRemovePasskeyResponse) Reset() {
 	*x = UserTenantServiceRemovePasskeyResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[119]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7927,7 +8199,7 @@ func (x *UserTenantServiceRemovePasskeyResponse) String() string {
 func (*UserTenantServiceRemovePasskeyResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceRemovePasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[119]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7940,7 +8212,7 @@ func (x *UserTenantServiceRemovePasskeyResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UserTenantServiceRemovePasskeyResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceRemovePasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{119}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *UserTenantServiceRemovePasskeyResponse) GetVersion() uint64 {
@@ -7958,7 +8230,7 @@ type UserTenantServiceRememberDeviceRequest struct {
 
 func (x *UserTenantServiceRememberDeviceRequest) Reset() {
 	*x = UserTenantServiceRememberDeviceRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[120]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7970,7 +8242,7 @@ func (x *UserTenantServiceRememberDeviceRequest) String() string {
 func (*UserTenantServiceRememberDeviceRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceRememberDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[120]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7983,7 +8255,7 @@ func (x *UserTenantServiceRememberDeviceRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UserTenantServiceRememberDeviceRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceRememberDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{120}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{124}
 }
 
 type UserTenantServiceRememberDeviceResponse struct {
@@ -7995,7 +8267,7 @@ type UserTenantServiceRememberDeviceResponse struct {
 
 func (x *UserTenantServiceRememberDeviceResponse) Reset() {
 	*x = UserTenantServiceRememberDeviceResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[121]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8007,7 +8279,7 @@ func (x *UserTenantServiceRememberDeviceResponse) String() string {
 func (*UserTenantServiceRememberDeviceResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceRememberDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[121]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8020,7 +8292,7 @@ func (x *UserTenantServiceRememberDeviceResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UserTenantServiceRememberDeviceResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceRememberDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{121}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *UserTenantServiceRememberDeviceResponse) GetTrusted() bool {
@@ -8039,7 +8311,7 @@ type UserTenantServiceForgetDeviceRequest struct {
 
 func (x *UserTenantServiceForgetDeviceRequest) Reset() {
 	*x = UserTenantServiceForgetDeviceRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[122]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8051,7 +8323,7 @@ func (x *UserTenantServiceForgetDeviceRequest) String() string {
 func (*UserTenantServiceForgetDeviceRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceForgetDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[122]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8064,7 +8336,7 @@ func (x *UserTenantServiceForgetDeviceRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UserTenantServiceForgetDeviceRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceForgetDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{122}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *UserTenantServiceForgetDeviceRequest) GetId() string {
@@ -8083,7 +8355,7 @@ type UserTenantServiceForgetDeviceResponse struct {
 
 func (x *UserTenantServiceForgetDeviceResponse) Reset() {
 	*x = UserTenantServiceForgetDeviceResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[123]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8095,7 +8367,7 @@ func (x *UserTenantServiceForgetDeviceResponse) String() string {
 func (*UserTenantServiceForgetDeviceResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceForgetDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[123]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8108,7 +8380,7 @@ func (x *UserTenantServiceForgetDeviceResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UserTenantServiceForgetDeviceResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceForgetDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{123}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *UserTenantServiceForgetDeviceResponse) GetTrusted() bool {
@@ -8130,7 +8402,7 @@ type UserTenantServiceBeginPasskeyLoginRequest struct {
 
 func (x *UserTenantServiceBeginPasskeyLoginRequest) Reset() {
 	*x = UserTenantServiceBeginPasskeyLoginRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[124]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8142,7 +8414,7 @@ func (x *UserTenantServiceBeginPasskeyLoginRequest) String() string {
 func (*UserTenantServiceBeginPasskeyLoginRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceBeginPasskeyLoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[124]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8155,7 +8427,7 @@ func (x *UserTenantServiceBeginPasskeyLoginRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use UserTenantServiceBeginPasskeyLoginRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBeginPasskeyLoginRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{124}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *UserTenantServiceBeginPasskeyLoginRequest) GetName() string {
@@ -8197,7 +8469,7 @@ type UserTenantServiceBeginPasskeyLoginResponse struct {
 
 func (x *UserTenantServiceBeginPasskeyLoginResponse) Reset() {
 	*x = UserTenantServiceBeginPasskeyLoginResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[125]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8209,7 +8481,7 @@ func (x *UserTenantServiceBeginPasskeyLoginResponse) String() string {
 func (*UserTenantServiceBeginPasskeyLoginResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceBeginPasskeyLoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[125]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8222,7 +8494,7 @@ func (x *UserTenantServiceBeginPasskeyLoginResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use UserTenantServiceBeginPasskeyLoginResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceBeginPasskeyLoginResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{125}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *UserTenantServiceBeginPasskeyLoginResponse) GetChallenge() string {
@@ -8258,7 +8530,7 @@ type UserTenantServiceLoginByPasskeyRequest struct {
 
 func (x *UserTenantServiceLoginByPasskeyRequest) Reset() {
 	*x = UserTenantServiceLoginByPasskeyRequest{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[126]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8270,7 +8542,7 @@ func (x *UserTenantServiceLoginByPasskeyRequest) String() string {
 func (*UserTenantServiceLoginByPasskeyRequest) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByPasskeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[126]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8283,7 +8555,7 @@ func (x *UserTenantServiceLoginByPasskeyRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UserTenantServiceLoginByPasskeyRequest.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByPasskeyRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{126}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *UserTenantServiceLoginByPasskeyRequest) GetName() string {
@@ -8336,7 +8608,7 @@ type UserTenantServiceLoginByPasskeyResponse struct {
 
 func (x *UserTenantServiceLoginByPasskeyResponse) Reset() {
 	*x = UserTenantServiceLoginByPasskeyResponse{}
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[127]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8348,7 +8620,7 @@ func (x *UserTenantServiceLoginByPasskeyResponse) String() string {
 func (*UserTenantServiceLoginByPasskeyResponse) ProtoMessage() {}
 
 func (x *UserTenantServiceLoginByPasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[127]
+	mi := &file_base_user_v1_message_command_auto_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8361,7 +8633,7 @@ func (x *UserTenantServiceLoginByPasskeyResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UserTenantServiceLoginByPasskeyResponse.ProtoReflect.Descriptor instead.
 func (*UserTenantServiceLoginByPasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{127}
+	return file_base_user_v1_message_command_auto_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *UserTenantServiceLoginByPasskeyResponse) GetUser() *UserPortalDetailReply {
@@ -8431,7 +8703,37 @@ var File_base_user_v1_message_command_auto_proto protoreflect.FileDescriptor
 
 const file_base_user_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
-	"'base/user/v1/message_command_auto.proto\x12\fbase.user.v1\x1a!base/auth/v1/message_factor.proto\x1a\x1fbase/user/v1/message_auth.proto\x1a&base/user/v1/message_domain_auto.proto\x1a%base/user/v1/message_preference.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb9\x02\n" +
+	"'base/user/v1/message_command_auto.proto\x12\fbase.user.v1\x1a!base/auth/v1/message_factor.proto\x1a\x1fbase/user/v1/message_auth.proto\x1a&base/user/v1/message_domain_auto.proto\x1a%base/user/v1/message_preference.proto\x1a\"base/user/v1/message_summary.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xba\x01\n" +
+	"+UserPlatformServiceListUserSummariesRequest\x12\x1e\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fH\x00R\x02id\x88\x01\x01\x12 \n" +
+	"\x04page\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x01R\x04page\x88\x01\x01\x12+\n" +
+	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01H\x02R\bpageSize\x88\x01\x01B\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_size\"\xc5\x01\n" +
+	",UserPlatformServiceListUserSummariesResponse\x12-\n" +
+	"\x04data\x18\x01 \x03(\v2\x19.base.user.v1.UserSummaryR\x04data\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\xb9\x01\n" +
+	"*UserPlatformServiceListAppSummariesRequest\x12\x1e\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fH\x00R\x02id\x88\x01\x01\x12 \n" +
+	"\x04page\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x01R\x04page\x88\x01\x01\x12+\n" +
+	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01H\x02R\bpageSize\x88\x01\x01B\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_size\"\xc3\x01\n" +
+	"+UserPlatformServiceListAppSummariesResponse\x12,\n" +
+	"\x04data\x18\x01 \x03(\v2\x18.base.user.v1.AppSummaryR\x04data\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\xb9\x02\n" +
 	"0UserPlatformServiceCreateUploadCredentialRequest\x12\x1d\n" +
 	"\x04type\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\x04type\x12&\n" +
 	"\bfilename\x18\x02 \x01(\tB\n" +
@@ -9279,242 +9581,250 @@ func file_base_user_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_base_user_v1_message_command_auto_proto_rawDescData
 }
 
-var file_base_user_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 130)
+var file_base_user_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 134)
 var file_base_user_v1_message_command_auto_proto_goTypes = []any{
-	(*UserPlatformServiceCreateUploadCredentialRequest)(nil),    // 0: base.user.v1.UserPlatformServiceCreateUploadCredentialRequest
-	(*UserPlatformServiceCreateUploadCredentialResponse)(nil),   // 1: base.user.v1.UserPlatformServiceCreateUploadCredentialResponse
-	(*UserPlatformServiceGetAuthRequest)(nil),                   // 2: base.user.v1.UserPlatformServiceGetAuthRequest
-	(*UserPlatformServiceGetAuthResponse)(nil),                  // 3: base.user.v1.UserPlatformServiceGetAuthResponse
-	(*UserPlatformServiceUpdateAuthRequest)(nil),                // 4: base.user.v1.UserPlatformServiceUpdateAuthRequest
-	(*UserPlatformServiceUpdateAuthResponse)(nil),               // 5: base.user.v1.UserPlatformServiceUpdateAuthResponse
-	(*UserPlatformServiceGetAuthCacheRequest)(nil),              // 6: base.user.v1.UserPlatformServiceGetAuthCacheRequest
-	(*UserPlatformServiceGetAuthCacheResponse)(nil),             // 7: base.user.v1.UserPlatformServiceGetAuthCacheResponse
-	(*UserPlatformServiceRefreshAuthCacheRequest)(nil),          // 8: base.user.v1.UserPlatformServiceRefreshAuthCacheRequest
-	(*UserPlatformServiceRefreshAuthCacheResponse)(nil),         // 9: base.user.v1.UserPlatformServiceRefreshAuthCacheResponse
-	(*UserPlatformServiceDeleteAuthCacheRequest)(nil),           // 10: base.user.v1.UserPlatformServiceDeleteAuthCacheRequest
-	(*UserPlatformServiceDeleteAuthCacheResponse)(nil),          // 11: base.user.v1.UserPlatformServiceDeleteAuthCacheResponse
-	(*UserPlatformServiceQueryRecycledUsersRequest)(nil),        // 12: base.user.v1.UserPlatformServiceQueryRecycledUsersRequest
-	(*UserPlatformServiceQueryRecycledUsersResponse)(nil),       // 13: base.user.v1.UserPlatformServiceQueryRecycledUsersResponse
-	(*UserPlatformServiceRestoreUserRequest)(nil),               // 14: base.user.v1.UserPlatformServiceRestoreUserRequest
-	(*UserPlatformServiceRestoreUserResponse)(nil),              // 15: base.user.v1.UserPlatformServiceRestoreUserResponse
-	(*UserPlatformServiceCloseUserRequest)(nil),                 // 16: base.user.v1.UserPlatformServiceCloseUserRequest
-	(*UserPlatformServiceCloseUserResponse)(nil),                // 17: base.user.v1.UserPlatformServiceCloseUserResponse
-	(*UserPlatformServiceRestoreAppRequest)(nil),                // 18: base.user.v1.UserPlatformServiceRestoreAppRequest
-	(*UserPlatformServiceRestoreAppResponse)(nil),               // 19: base.user.v1.UserPlatformServiceRestoreAppResponse
-	(*UserPlatformServiceDeleteThirdAccountSyncRequest)(nil),    // 20: base.user.v1.UserPlatformServiceDeleteThirdAccountSyncRequest
-	(*UserPlatformServiceDeleteThirdAccountSyncResponse)(nil),   // 21: base.user.v1.UserPlatformServiceDeleteThirdAccountSyncResponse
-	(*UserPlatformServiceProcessThirdAccountSyncRequest)(nil),   // 22: base.user.v1.UserPlatformServiceProcessThirdAccountSyncRequest
-	(*UserPlatformServiceProcessThirdAccountSyncResponse)(nil),  // 23: base.user.v1.UserPlatformServiceProcessThirdAccountSyncResponse
-	(*UserPlatformServiceStartProfileBackfillRequest)(nil),      // 24: base.user.v1.UserPlatformServiceStartProfileBackfillRequest
-	(*UserPlatformServiceStartProfileBackfillResponse)(nil),     // 25: base.user.v1.UserPlatformServiceStartProfileBackfillResponse
-	(*UserPlatformServiceGetProfileBackfillRequest)(nil),        // 26: base.user.v1.UserPlatformServiceGetProfileBackfillRequest
-	(*UserPlatformServiceGetProfileBackfillResponse)(nil),       // 27: base.user.v1.UserPlatformServiceGetProfileBackfillResponse
-	(*UserTenantServiceBatchGetMyPreferencesRequest)(nil),       // 28: base.user.v1.UserTenantServiceBatchGetMyPreferencesRequest
-	(*UserTenantServiceBatchGetMyPreferencesResponse)(nil),      // 29: base.user.v1.UserTenantServiceBatchGetMyPreferencesResponse
-	(*UserTenantServiceSaveMyPreferenceRequest)(nil),            // 30: base.user.v1.UserTenantServiceSaveMyPreferenceRequest
-	(*UserTenantServiceSaveMyPreferenceResponse)(nil),           // 31: base.user.v1.UserTenantServiceSaveMyPreferenceResponse
-	(*UserTenantServiceResetMyPreferenceRequest)(nil),           // 32: base.user.v1.UserTenantServiceResetMyPreferenceRequest
-	(*UserTenantServiceResetMyPreferenceResponse)(nil),          // 33: base.user.v1.UserTenantServiceResetMyPreferenceResponse
-	(*UserTenantServiceCreateThirdAuthURLRequest)(nil),          // 34: base.user.v1.UserTenantServiceCreateThirdAuthURLRequest
-	(*UserTenantServiceCreateThirdAuthURLResponse)(nil),         // 35: base.user.v1.UserTenantServiceCreateThirdAuthURLResponse
-	(*UserTenantServiceGetAppDisplayRequest)(nil),               // 36: base.user.v1.UserTenantServiceGetAppDisplayRequest
-	(*UserTenantServiceGetAppDisplayResponse)(nil),              // 37: base.user.v1.UserTenantServiceGetAppDisplayResponse
-	(*UserTenantServiceGetTimestampRequest)(nil),                // 38: base.user.v1.UserTenantServiceGetTimestampRequest
-	(*UserTenantServiceGetTimestampResponse)(nil),               // 39: base.user.v1.UserTenantServiceGetTimestampResponse
-	(*UserTenantServiceCreateIDRequest)(nil),                    // 40: base.user.v1.UserTenantServiceCreateIDRequest
-	(*UserTenantServiceCreateIDResponse)(nil),                   // 41: base.user.v1.UserTenantServiceCreateIDResponse
-	(*UserTenantServiceCreatePasswordKeyRequest)(nil),           // 42: base.user.v1.UserTenantServiceCreatePasswordKeyRequest
-	(*UserTenantServiceCreatePasswordKeyResponse)(nil),          // 43: base.user.v1.UserTenantServiceCreatePasswordKeyResponse
-	(*UserTenantServiceCreateMyUploadCredentialRequest)(nil),    // 44: base.user.v1.UserTenantServiceCreateMyUploadCredentialRequest
-	(*UserTenantServiceCreateMyUploadCredentialResponse)(nil),   // 45: base.user.v1.UserTenantServiceCreateMyUploadCredentialResponse
-	(*UserTenantServiceCreateImageCaptchaRequest)(nil),          // 46: base.user.v1.UserTenantServiceCreateImageCaptchaRequest
-	(*UserTenantServiceCreateImageCaptchaResponse)(nil),         // 47: base.user.v1.UserTenantServiceCreateImageCaptchaResponse
-	(*UserTenantServiceGetAuthConfigRequest)(nil),               // 48: base.user.v1.UserTenantServiceGetAuthConfigRequest
-	(*UserTenantServiceGetAuthConfigResponse)(nil),              // 49: base.user.v1.UserTenantServiceGetAuthConfigResponse
-	(*UserTenantServiceGetAuthCacheRequest)(nil),                // 50: base.user.v1.UserTenantServiceGetAuthCacheRequest
-	(*UserTenantServiceGetAuthCacheResponse)(nil),               // 51: base.user.v1.UserTenantServiceGetAuthCacheResponse
-	(*UserTenantServiceLoginRequest)(nil),                       // 52: base.user.v1.UserTenantServiceLoginRequest
-	(*UserTenantServiceLoginResponse)(nil),                      // 53: base.user.v1.UserTenantServiceLoginResponse
-	(*UserTenantServiceRefreshSessionRequest)(nil),              // 54: base.user.v1.UserTenantServiceRefreshSessionRequest
-	(*UserTenantServiceRefreshSessionResponse)(nil),             // 55: base.user.v1.UserTenantServiceRefreshSessionResponse
-	(*UserTenantServiceRegisterRequest)(nil),                    // 56: base.user.v1.UserTenantServiceRegisterRequest
-	(*UserTenantServiceRegisterResponse)(nil),                   // 57: base.user.v1.UserTenantServiceRegisterResponse
-	(*UserTenantServiceLogoutRequest)(nil),                      // 58: base.user.v1.UserTenantServiceLogoutRequest
-	(*UserTenantServiceLogoutResponse)(nil),                     // 59: base.user.v1.UserTenantServiceLogoutResponse
-	(*UserTenantServiceGetMyInfoRequest)(nil),                   // 60: base.user.v1.UserTenantServiceGetMyInfoRequest
-	(*UserTenantServiceGetMyInfoResponse)(nil),                  // 61: base.user.v1.UserTenantServiceGetMyInfoResponse
-	(*UserTenantServiceSendPhoneCaptchaRequest)(nil),            // 62: base.user.v1.UserTenantServiceSendPhoneCaptchaRequest
-	(*UserTenantServiceSendPhoneCaptchaResponse)(nil),           // 63: base.user.v1.UserTenantServiceSendPhoneCaptchaResponse
-	(*UserTenantServiceSendMyPhoneCaptchaRequest)(nil),          // 64: base.user.v1.UserTenantServiceSendMyPhoneCaptchaRequest
-	(*UserTenantServiceSendMyPhoneCaptchaResponse)(nil),         // 65: base.user.v1.UserTenantServiceSendMyPhoneCaptchaResponse
-	(*UserTenantServiceVerifyMyPhoneCaptchaRequest)(nil),        // 66: base.user.v1.UserTenantServiceVerifyMyPhoneCaptchaRequest
-	(*UserTenantServiceVerifyMyPhoneCaptchaResponse)(nil),       // 67: base.user.v1.UserTenantServiceVerifyMyPhoneCaptchaResponse
-	(*UserTenantServiceLoginByPhoneRequest)(nil),                // 68: base.user.v1.UserTenantServiceLoginByPhoneRequest
-	(*UserTenantServiceLoginByPhoneResponse)(nil),               // 69: base.user.v1.UserTenantServiceLoginByPhoneResponse
-	(*UserTenantServiceSendMailCaptchaRequest)(nil),             // 70: base.user.v1.UserTenantServiceSendMailCaptchaRequest
-	(*UserTenantServiceSendMailCaptchaResponse)(nil),            // 71: base.user.v1.UserTenantServiceSendMailCaptchaResponse
-	(*UserTenantServiceLoginByMailRequest)(nil),                 // 72: base.user.v1.UserTenantServiceLoginByMailRequest
-	(*UserTenantServiceLoginByMailResponse)(nil),                // 73: base.user.v1.UserTenantServiceLoginByMailResponse
-	(*UserTenantServiceLoginByWechatMiniCodeRequest)(nil),       // 74: base.user.v1.UserTenantServiceLoginByWechatMiniCodeRequest
-	(*UserTenantServiceLoginByWechatMiniCodeResponse)(nil),      // 75: base.user.v1.UserTenantServiceLoginByWechatMiniCodeResponse
-	(*UserTenantServiceLoginByWechatMiniPhoneRequest)(nil),      // 76: base.user.v1.UserTenantServiceLoginByWechatMiniPhoneRequest
-	(*UserTenantServiceLoginByWechatMiniPhoneResponse)(nil),     // 77: base.user.v1.UserTenantServiceLoginByWechatMiniPhoneResponse
-	(*UserTenantServiceBindMyPhoneRequest)(nil),                 // 78: base.user.v1.UserTenantServiceBindMyPhoneRequest
-	(*UserTenantServiceBindMyPhoneResponse)(nil),                // 79: base.user.v1.UserTenantServiceBindMyPhoneResponse
-	(*UserTenantServiceBindMyPhoneByWechatRequest)(nil),         // 80: base.user.v1.UserTenantServiceBindMyPhoneByWechatRequest
-	(*UserTenantServiceBindMyPhoneByWechatResponse)(nil),        // 81: base.user.v1.UserTenantServiceBindMyPhoneByWechatResponse
-	(*UserTenantServiceBindMyWechatMiniRequest)(nil),            // 82: base.user.v1.UserTenantServiceBindMyWechatMiniRequest
-	(*UserTenantServiceBindMyWechatMiniResponse)(nil),           // 83: base.user.v1.UserTenantServiceBindMyWechatMiniResponse
-	(*UserTenantServiceGetMyBindingStatusRequest)(nil),          // 84: base.user.v1.UserTenantServiceGetMyBindingStatusRequest
-	(*UserTenantServiceGetMyBindingStatusResponse)(nil),         // 85: base.user.v1.UserTenantServiceGetMyBindingStatusResponse
-	(*UserTenantServiceDeleteMyAccountRequest)(nil),             // 86: base.user.v1.UserTenantServiceDeleteMyAccountRequest
-	(*UserTenantServiceDeleteMyAccountResponse)(nil),            // 87: base.user.v1.UserTenantServiceDeleteMyAccountResponse
-	(*UserTenantServiceReplaceMyAvatarRequest)(nil),             // 88: base.user.v1.UserTenantServiceReplaceMyAvatarRequest
-	(*UserTenantServiceReplaceMyAvatarResponse)(nil),            // 89: base.user.v1.UserTenantServiceReplaceMyAvatarResponse
-	(*UserTenantServiceUpdateMyInfoRequest)(nil),                // 90: base.user.v1.UserTenantServiceUpdateMyInfoRequest
-	(*UserTenantServiceUpdateMyInfoResponse)(nil),               // 91: base.user.v1.UserTenantServiceUpdateMyInfoResponse
-	(*UserTenantServiceInitializeMyPasswordRequest)(nil),        // 92: base.user.v1.UserTenantServiceInitializeMyPasswordRequest
-	(*UserTenantServiceInitializeMyPasswordResponse)(nil),       // 93: base.user.v1.UserTenantServiceInitializeMyPasswordResponse
-	(*UserTenantServiceChangeMyPasswordRequest)(nil),            // 94: base.user.v1.UserTenantServiceChangeMyPasswordRequest
-	(*UserTenantServiceChangeMyPasswordResponse)(nil),           // 95: base.user.v1.UserTenantServiceChangeMyPasswordResponse
-	(*UserTenantServiceResetPasswordRequest)(nil),               // 96: base.user.v1.UserTenantServiceResetPasswordRequest
-	(*UserTenantServiceResetPasswordResponse)(nil),              // 97: base.user.v1.UserTenantServiceResetPasswordResponse
-	(*UserTenantServiceLoginByThirdOAuthCodeRequest)(nil),       // 98: base.user.v1.UserTenantServiceLoginByThirdOAuthCodeRequest
-	(*UserTenantServiceLoginByThirdOAuthCodeResponse)(nil),      // 99: base.user.v1.UserTenantServiceLoginByThirdOAuthCodeResponse
-	(*UserTenantServiceResolveDeviceAuthorizationRequest)(nil),  // 100: base.user.v1.UserTenantServiceResolveDeviceAuthorizationRequest
-	(*UserTenantServiceResolveDeviceAuthorizationResponse)(nil), // 101: base.user.v1.UserTenantServiceResolveDeviceAuthorizationResponse
-	(*UserTenantServiceDescribeAuthorizationRequest)(nil),       // 102: base.user.v1.UserTenantServiceDescribeAuthorizationRequest
-	(*UserTenantServiceDescribeAuthorizationResponse)(nil),      // 103: base.user.v1.UserTenantServiceDescribeAuthorizationResponse
-	(*UserTenantServiceDecideAuthorizationRequest)(nil),         // 104: base.user.v1.UserTenantServiceDecideAuthorizationRequest
-	(*UserTenantServiceDecideAuthorizationResponse)(nil),        // 105: base.user.v1.UserTenantServiceDecideAuthorizationResponse
-	(*UserTenantServiceGetSecuritySummaryRequest)(nil),          // 106: base.user.v1.UserTenantServiceGetSecuritySummaryRequest
-	(*UserTenantServiceGetSecuritySummaryResponse)(nil),         // 107: base.user.v1.UserTenantServiceGetSecuritySummaryResponse
-	(*UserTenantServiceBeginTotpEnrollmentRequest)(nil),         // 108: base.user.v1.UserTenantServiceBeginTotpEnrollmentRequest
-	(*UserTenantServiceBeginTotpEnrollmentResponse)(nil),        // 109: base.user.v1.UserTenantServiceBeginTotpEnrollmentResponse
-	(*UserTenantServiceConfirmTotpEnrollmentRequest)(nil),       // 110: base.user.v1.UserTenantServiceConfirmTotpEnrollmentRequest
-	(*UserTenantServiceConfirmTotpEnrollmentResponse)(nil),      // 111: base.user.v1.UserTenantServiceConfirmTotpEnrollmentResponse
-	(*UserTenantServiceDisableTotpRequest)(nil),                 // 112: base.user.v1.UserTenantServiceDisableTotpRequest
-	(*UserTenantServiceDisableTotpResponse)(nil),                // 113: base.user.v1.UserTenantServiceDisableTotpResponse
-	(*UserTenantServiceBeginPasskeyEnrollmentRequest)(nil),      // 114: base.user.v1.UserTenantServiceBeginPasskeyEnrollmentRequest
-	(*UserTenantServiceBeginPasskeyEnrollmentResponse)(nil),     // 115: base.user.v1.UserTenantServiceBeginPasskeyEnrollmentResponse
-	(*UserTenantServiceConfirmPasskeyEnrollmentRequest)(nil),    // 116: base.user.v1.UserTenantServiceConfirmPasskeyEnrollmentRequest
-	(*UserTenantServiceConfirmPasskeyEnrollmentResponse)(nil),   // 117: base.user.v1.UserTenantServiceConfirmPasskeyEnrollmentResponse
-	(*UserTenantServiceRemovePasskeyRequest)(nil),               // 118: base.user.v1.UserTenantServiceRemovePasskeyRequest
-	(*UserTenantServiceRemovePasskeyResponse)(nil),              // 119: base.user.v1.UserTenantServiceRemovePasskeyResponse
-	(*UserTenantServiceRememberDeviceRequest)(nil),              // 120: base.user.v1.UserTenantServiceRememberDeviceRequest
-	(*UserTenantServiceRememberDeviceResponse)(nil),             // 121: base.user.v1.UserTenantServiceRememberDeviceResponse
-	(*UserTenantServiceForgetDeviceRequest)(nil),                // 122: base.user.v1.UserTenantServiceForgetDeviceRequest
-	(*UserTenantServiceForgetDeviceResponse)(nil),               // 123: base.user.v1.UserTenantServiceForgetDeviceResponse
-	(*UserTenantServiceBeginPasskeyLoginRequest)(nil),           // 124: base.user.v1.UserTenantServiceBeginPasskeyLoginRequest
-	(*UserTenantServiceBeginPasskeyLoginResponse)(nil),          // 125: base.user.v1.UserTenantServiceBeginPasskeyLoginResponse
-	(*UserTenantServiceLoginByPasskeyRequest)(nil),              // 126: base.user.v1.UserTenantServiceLoginByPasskeyRequest
-	(*UserTenantServiceLoginByPasskeyResponse)(nil),             // 127: base.user.v1.UserTenantServiceLoginByPasskeyResponse
-	nil,                                  // 128: base.user.v1.UserPlatformServiceStartProfileBackfillResponse.ProblemReasonsEntry
-	nil,                                  // 129: base.user.v1.UserPlatformServiceGetProfileBackfillResponse.ProblemReasonsEntry
-	(*JoinConfig)(nil),                   // 130: base.user.v1.JoinConfig
-	(*LoginConfig)(nil),                  // 131: base.user.v1.LoginConfig
-	(*timestamppb.Timestamp)(nil),        // 132: google.protobuf.Timestamp
-	(*fieldmaskpb.FieldMask)(nil),        // 133: google.protobuf.FieldMask
-	(*RecycledUser)(nil),                 // 134: base.user.v1.RecycledUser
-	(*MyPreferenceQuery)(nil),            // 135: base.user.v1.MyPreferenceQuery
-	(*MyPreferenceSnapshot)(nil),         // 136: base.user.v1.MyPreferenceSnapshot
-	(*structpb.Struct)(nil),              // 137: google.protobuf.Struct
-	(*ThirdOAuthProviderItem)(nil),       // 138: base.user.v1.ThirdOAuthProviderItem
-	(*UserPortalDetailReply)(nil),        // 139: base.user.v1.UserPortalDetailReply
-	(*v1.PasskeyRegistration)(nil),       // 140: base.auth.v1.PasskeyRegistration
-	(*v1.TrustedDeviceRegistration)(nil), // 141: base.auth.v1.TrustedDeviceRegistration
+	(*UserPlatformServiceListUserSummariesRequest)(nil),         // 0: base.user.v1.UserPlatformServiceListUserSummariesRequest
+	(*UserPlatformServiceListUserSummariesResponse)(nil),        // 1: base.user.v1.UserPlatformServiceListUserSummariesResponse
+	(*UserPlatformServiceListAppSummariesRequest)(nil),          // 2: base.user.v1.UserPlatformServiceListAppSummariesRequest
+	(*UserPlatformServiceListAppSummariesResponse)(nil),         // 3: base.user.v1.UserPlatformServiceListAppSummariesResponse
+	(*UserPlatformServiceCreateUploadCredentialRequest)(nil),    // 4: base.user.v1.UserPlatformServiceCreateUploadCredentialRequest
+	(*UserPlatformServiceCreateUploadCredentialResponse)(nil),   // 5: base.user.v1.UserPlatformServiceCreateUploadCredentialResponse
+	(*UserPlatformServiceGetAuthRequest)(nil),                   // 6: base.user.v1.UserPlatformServiceGetAuthRequest
+	(*UserPlatformServiceGetAuthResponse)(nil),                  // 7: base.user.v1.UserPlatformServiceGetAuthResponse
+	(*UserPlatformServiceUpdateAuthRequest)(nil),                // 8: base.user.v1.UserPlatformServiceUpdateAuthRequest
+	(*UserPlatformServiceUpdateAuthResponse)(nil),               // 9: base.user.v1.UserPlatformServiceUpdateAuthResponse
+	(*UserPlatformServiceGetAuthCacheRequest)(nil),              // 10: base.user.v1.UserPlatformServiceGetAuthCacheRequest
+	(*UserPlatformServiceGetAuthCacheResponse)(nil),             // 11: base.user.v1.UserPlatformServiceGetAuthCacheResponse
+	(*UserPlatformServiceRefreshAuthCacheRequest)(nil),          // 12: base.user.v1.UserPlatformServiceRefreshAuthCacheRequest
+	(*UserPlatformServiceRefreshAuthCacheResponse)(nil),         // 13: base.user.v1.UserPlatformServiceRefreshAuthCacheResponse
+	(*UserPlatformServiceDeleteAuthCacheRequest)(nil),           // 14: base.user.v1.UserPlatformServiceDeleteAuthCacheRequest
+	(*UserPlatformServiceDeleteAuthCacheResponse)(nil),          // 15: base.user.v1.UserPlatformServiceDeleteAuthCacheResponse
+	(*UserPlatformServiceQueryRecycledUsersRequest)(nil),        // 16: base.user.v1.UserPlatformServiceQueryRecycledUsersRequest
+	(*UserPlatformServiceQueryRecycledUsersResponse)(nil),       // 17: base.user.v1.UserPlatformServiceQueryRecycledUsersResponse
+	(*UserPlatformServiceRestoreUserRequest)(nil),               // 18: base.user.v1.UserPlatformServiceRestoreUserRequest
+	(*UserPlatformServiceRestoreUserResponse)(nil),              // 19: base.user.v1.UserPlatformServiceRestoreUserResponse
+	(*UserPlatformServiceCloseUserRequest)(nil),                 // 20: base.user.v1.UserPlatformServiceCloseUserRequest
+	(*UserPlatformServiceCloseUserResponse)(nil),                // 21: base.user.v1.UserPlatformServiceCloseUserResponse
+	(*UserPlatformServiceRestoreAppRequest)(nil),                // 22: base.user.v1.UserPlatformServiceRestoreAppRequest
+	(*UserPlatformServiceRestoreAppResponse)(nil),               // 23: base.user.v1.UserPlatformServiceRestoreAppResponse
+	(*UserPlatformServiceDeleteThirdAccountSyncRequest)(nil),    // 24: base.user.v1.UserPlatformServiceDeleteThirdAccountSyncRequest
+	(*UserPlatformServiceDeleteThirdAccountSyncResponse)(nil),   // 25: base.user.v1.UserPlatformServiceDeleteThirdAccountSyncResponse
+	(*UserPlatformServiceProcessThirdAccountSyncRequest)(nil),   // 26: base.user.v1.UserPlatformServiceProcessThirdAccountSyncRequest
+	(*UserPlatformServiceProcessThirdAccountSyncResponse)(nil),  // 27: base.user.v1.UserPlatformServiceProcessThirdAccountSyncResponse
+	(*UserPlatformServiceStartProfileBackfillRequest)(nil),      // 28: base.user.v1.UserPlatformServiceStartProfileBackfillRequest
+	(*UserPlatformServiceStartProfileBackfillResponse)(nil),     // 29: base.user.v1.UserPlatformServiceStartProfileBackfillResponse
+	(*UserPlatformServiceGetProfileBackfillRequest)(nil),        // 30: base.user.v1.UserPlatformServiceGetProfileBackfillRequest
+	(*UserPlatformServiceGetProfileBackfillResponse)(nil),       // 31: base.user.v1.UserPlatformServiceGetProfileBackfillResponse
+	(*UserTenantServiceBatchGetMyPreferencesRequest)(nil),       // 32: base.user.v1.UserTenantServiceBatchGetMyPreferencesRequest
+	(*UserTenantServiceBatchGetMyPreferencesResponse)(nil),      // 33: base.user.v1.UserTenantServiceBatchGetMyPreferencesResponse
+	(*UserTenantServiceSaveMyPreferenceRequest)(nil),            // 34: base.user.v1.UserTenantServiceSaveMyPreferenceRequest
+	(*UserTenantServiceSaveMyPreferenceResponse)(nil),           // 35: base.user.v1.UserTenantServiceSaveMyPreferenceResponse
+	(*UserTenantServiceResetMyPreferenceRequest)(nil),           // 36: base.user.v1.UserTenantServiceResetMyPreferenceRequest
+	(*UserTenantServiceResetMyPreferenceResponse)(nil),          // 37: base.user.v1.UserTenantServiceResetMyPreferenceResponse
+	(*UserTenantServiceCreateThirdAuthURLRequest)(nil),          // 38: base.user.v1.UserTenantServiceCreateThirdAuthURLRequest
+	(*UserTenantServiceCreateThirdAuthURLResponse)(nil),         // 39: base.user.v1.UserTenantServiceCreateThirdAuthURLResponse
+	(*UserTenantServiceGetAppDisplayRequest)(nil),               // 40: base.user.v1.UserTenantServiceGetAppDisplayRequest
+	(*UserTenantServiceGetAppDisplayResponse)(nil),              // 41: base.user.v1.UserTenantServiceGetAppDisplayResponse
+	(*UserTenantServiceGetTimestampRequest)(nil),                // 42: base.user.v1.UserTenantServiceGetTimestampRequest
+	(*UserTenantServiceGetTimestampResponse)(nil),               // 43: base.user.v1.UserTenantServiceGetTimestampResponse
+	(*UserTenantServiceCreateIDRequest)(nil),                    // 44: base.user.v1.UserTenantServiceCreateIDRequest
+	(*UserTenantServiceCreateIDResponse)(nil),                   // 45: base.user.v1.UserTenantServiceCreateIDResponse
+	(*UserTenantServiceCreatePasswordKeyRequest)(nil),           // 46: base.user.v1.UserTenantServiceCreatePasswordKeyRequest
+	(*UserTenantServiceCreatePasswordKeyResponse)(nil),          // 47: base.user.v1.UserTenantServiceCreatePasswordKeyResponse
+	(*UserTenantServiceCreateMyUploadCredentialRequest)(nil),    // 48: base.user.v1.UserTenantServiceCreateMyUploadCredentialRequest
+	(*UserTenantServiceCreateMyUploadCredentialResponse)(nil),   // 49: base.user.v1.UserTenantServiceCreateMyUploadCredentialResponse
+	(*UserTenantServiceCreateImageCaptchaRequest)(nil),          // 50: base.user.v1.UserTenantServiceCreateImageCaptchaRequest
+	(*UserTenantServiceCreateImageCaptchaResponse)(nil),         // 51: base.user.v1.UserTenantServiceCreateImageCaptchaResponse
+	(*UserTenantServiceGetAuthConfigRequest)(nil),               // 52: base.user.v1.UserTenantServiceGetAuthConfigRequest
+	(*UserTenantServiceGetAuthConfigResponse)(nil),              // 53: base.user.v1.UserTenantServiceGetAuthConfigResponse
+	(*UserTenantServiceGetAuthCacheRequest)(nil),                // 54: base.user.v1.UserTenantServiceGetAuthCacheRequest
+	(*UserTenantServiceGetAuthCacheResponse)(nil),               // 55: base.user.v1.UserTenantServiceGetAuthCacheResponse
+	(*UserTenantServiceLoginRequest)(nil),                       // 56: base.user.v1.UserTenantServiceLoginRequest
+	(*UserTenantServiceLoginResponse)(nil),                      // 57: base.user.v1.UserTenantServiceLoginResponse
+	(*UserTenantServiceRefreshSessionRequest)(nil),              // 58: base.user.v1.UserTenantServiceRefreshSessionRequest
+	(*UserTenantServiceRefreshSessionResponse)(nil),             // 59: base.user.v1.UserTenantServiceRefreshSessionResponse
+	(*UserTenantServiceRegisterRequest)(nil),                    // 60: base.user.v1.UserTenantServiceRegisterRequest
+	(*UserTenantServiceRegisterResponse)(nil),                   // 61: base.user.v1.UserTenantServiceRegisterResponse
+	(*UserTenantServiceLogoutRequest)(nil),                      // 62: base.user.v1.UserTenantServiceLogoutRequest
+	(*UserTenantServiceLogoutResponse)(nil),                     // 63: base.user.v1.UserTenantServiceLogoutResponse
+	(*UserTenantServiceGetMyInfoRequest)(nil),                   // 64: base.user.v1.UserTenantServiceGetMyInfoRequest
+	(*UserTenantServiceGetMyInfoResponse)(nil),                  // 65: base.user.v1.UserTenantServiceGetMyInfoResponse
+	(*UserTenantServiceSendPhoneCaptchaRequest)(nil),            // 66: base.user.v1.UserTenantServiceSendPhoneCaptchaRequest
+	(*UserTenantServiceSendPhoneCaptchaResponse)(nil),           // 67: base.user.v1.UserTenantServiceSendPhoneCaptchaResponse
+	(*UserTenantServiceSendMyPhoneCaptchaRequest)(nil),          // 68: base.user.v1.UserTenantServiceSendMyPhoneCaptchaRequest
+	(*UserTenantServiceSendMyPhoneCaptchaResponse)(nil),         // 69: base.user.v1.UserTenantServiceSendMyPhoneCaptchaResponse
+	(*UserTenantServiceVerifyMyPhoneCaptchaRequest)(nil),        // 70: base.user.v1.UserTenantServiceVerifyMyPhoneCaptchaRequest
+	(*UserTenantServiceVerifyMyPhoneCaptchaResponse)(nil),       // 71: base.user.v1.UserTenantServiceVerifyMyPhoneCaptchaResponse
+	(*UserTenantServiceLoginByPhoneRequest)(nil),                // 72: base.user.v1.UserTenantServiceLoginByPhoneRequest
+	(*UserTenantServiceLoginByPhoneResponse)(nil),               // 73: base.user.v1.UserTenantServiceLoginByPhoneResponse
+	(*UserTenantServiceSendMailCaptchaRequest)(nil),             // 74: base.user.v1.UserTenantServiceSendMailCaptchaRequest
+	(*UserTenantServiceSendMailCaptchaResponse)(nil),            // 75: base.user.v1.UserTenantServiceSendMailCaptchaResponse
+	(*UserTenantServiceLoginByMailRequest)(nil),                 // 76: base.user.v1.UserTenantServiceLoginByMailRequest
+	(*UserTenantServiceLoginByMailResponse)(nil),                // 77: base.user.v1.UserTenantServiceLoginByMailResponse
+	(*UserTenantServiceLoginByWechatMiniCodeRequest)(nil),       // 78: base.user.v1.UserTenantServiceLoginByWechatMiniCodeRequest
+	(*UserTenantServiceLoginByWechatMiniCodeResponse)(nil),      // 79: base.user.v1.UserTenantServiceLoginByWechatMiniCodeResponse
+	(*UserTenantServiceLoginByWechatMiniPhoneRequest)(nil),      // 80: base.user.v1.UserTenantServiceLoginByWechatMiniPhoneRequest
+	(*UserTenantServiceLoginByWechatMiniPhoneResponse)(nil),     // 81: base.user.v1.UserTenantServiceLoginByWechatMiniPhoneResponse
+	(*UserTenantServiceBindMyPhoneRequest)(nil),                 // 82: base.user.v1.UserTenantServiceBindMyPhoneRequest
+	(*UserTenantServiceBindMyPhoneResponse)(nil),                // 83: base.user.v1.UserTenantServiceBindMyPhoneResponse
+	(*UserTenantServiceBindMyPhoneByWechatRequest)(nil),         // 84: base.user.v1.UserTenantServiceBindMyPhoneByWechatRequest
+	(*UserTenantServiceBindMyPhoneByWechatResponse)(nil),        // 85: base.user.v1.UserTenantServiceBindMyPhoneByWechatResponse
+	(*UserTenantServiceBindMyWechatMiniRequest)(nil),            // 86: base.user.v1.UserTenantServiceBindMyWechatMiniRequest
+	(*UserTenantServiceBindMyWechatMiniResponse)(nil),           // 87: base.user.v1.UserTenantServiceBindMyWechatMiniResponse
+	(*UserTenantServiceGetMyBindingStatusRequest)(nil),          // 88: base.user.v1.UserTenantServiceGetMyBindingStatusRequest
+	(*UserTenantServiceGetMyBindingStatusResponse)(nil),         // 89: base.user.v1.UserTenantServiceGetMyBindingStatusResponse
+	(*UserTenantServiceDeleteMyAccountRequest)(nil),             // 90: base.user.v1.UserTenantServiceDeleteMyAccountRequest
+	(*UserTenantServiceDeleteMyAccountResponse)(nil),            // 91: base.user.v1.UserTenantServiceDeleteMyAccountResponse
+	(*UserTenantServiceReplaceMyAvatarRequest)(nil),             // 92: base.user.v1.UserTenantServiceReplaceMyAvatarRequest
+	(*UserTenantServiceReplaceMyAvatarResponse)(nil),            // 93: base.user.v1.UserTenantServiceReplaceMyAvatarResponse
+	(*UserTenantServiceUpdateMyInfoRequest)(nil),                // 94: base.user.v1.UserTenantServiceUpdateMyInfoRequest
+	(*UserTenantServiceUpdateMyInfoResponse)(nil),               // 95: base.user.v1.UserTenantServiceUpdateMyInfoResponse
+	(*UserTenantServiceInitializeMyPasswordRequest)(nil),        // 96: base.user.v1.UserTenantServiceInitializeMyPasswordRequest
+	(*UserTenantServiceInitializeMyPasswordResponse)(nil),       // 97: base.user.v1.UserTenantServiceInitializeMyPasswordResponse
+	(*UserTenantServiceChangeMyPasswordRequest)(nil),            // 98: base.user.v1.UserTenantServiceChangeMyPasswordRequest
+	(*UserTenantServiceChangeMyPasswordResponse)(nil),           // 99: base.user.v1.UserTenantServiceChangeMyPasswordResponse
+	(*UserTenantServiceResetPasswordRequest)(nil),               // 100: base.user.v1.UserTenantServiceResetPasswordRequest
+	(*UserTenantServiceResetPasswordResponse)(nil),              // 101: base.user.v1.UserTenantServiceResetPasswordResponse
+	(*UserTenantServiceLoginByThirdOAuthCodeRequest)(nil),       // 102: base.user.v1.UserTenantServiceLoginByThirdOAuthCodeRequest
+	(*UserTenantServiceLoginByThirdOAuthCodeResponse)(nil),      // 103: base.user.v1.UserTenantServiceLoginByThirdOAuthCodeResponse
+	(*UserTenantServiceResolveDeviceAuthorizationRequest)(nil),  // 104: base.user.v1.UserTenantServiceResolveDeviceAuthorizationRequest
+	(*UserTenantServiceResolveDeviceAuthorizationResponse)(nil), // 105: base.user.v1.UserTenantServiceResolveDeviceAuthorizationResponse
+	(*UserTenantServiceDescribeAuthorizationRequest)(nil),       // 106: base.user.v1.UserTenantServiceDescribeAuthorizationRequest
+	(*UserTenantServiceDescribeAuthorizationResponse)(nil),      // 107: base.user.v1.UserTenantServiceDescribeAuthorizationResponse
+	(*UserTenantServiceDecideAuthorizationRequest)(nil),         // 108: base.user.v1.UserTenantServiceDecideAuthorizationRequest
+	(*UserTenantServiceDecideAuthorizationResponse)(nil),        // 109: base.user.v1.UserTenantServiceDecideAuthorizationResponse
+	(*UserTenantServiceGetSecuritySummaryRequest)(nil),          // 110: base.user.v1.UserTenantServiceGetSecuritySummaryRequest
+	(*UserTenantServiceGetSecuritySummaryResponse)(nil),         // 111: base.user.v1.UserTenantServiceGetSecuritySummaryResponse
+	(*UserTenantServiceBeginTotpEnrollmentRequest)(nil),         // 112: base.user.v1.UserTenantServiceBeginTotpEnrollmentRequest
+	(*UserTenantServiceBeginTotpEnrollmentResponse)(nil),        // 113: base.user.v1.UserTenantServiceBeginTotpEnrollmentResponse
+	(*UserTenantServiceConfirmTotpEnrollmentRequest)(nil),       // 114: base.user.v1.UserTenantServiceConfirmTotpEnrollmentRequest
+	(*UserTenantServiceConfirmTotpEnrollmentResponse)(nil),      // 115: base.user.v1.UserTenantServiceConfirmTotpEnrollmentResponse
+	(*UserTenantServiceDisableTotpRequest)(nil),                 // 116: base.user.v1.UserTenantServiceDisableTotpRequest
+	(*UserTenantServiceDisableTotpResponse)(nil),                // 117: base.user.v1.UserTenantServiceDisableTotpResponse
+	(*UserTenantServiceBeginPasskeyEnrollmentRequest)(nil),      // 118: base.user.v1.UserTenantServiceBeginPasskeyEnrollmentRequest
+	(*UserTenantServiceBeginPasskeyEnrollmentResponse)(nil),     // 119: base.user.v1.UserTenantServiceBeginPasskeyEnrollmentResponse
+	(*UserTenantServiceConfirmPasskeyEnrollmentRequest)(nil),    // 120: base.user.v1.UserTenantServiceConfirmPasskeyEnrollmentRequest
+	(*UserTenantServiceConfirmPasskeyEnrollmentResponse)(nil),   // 121: base.user.v1.UserTenantServiceConfirmPasskeyEnrollmentResponse
+	(*UserTenantServiceRemovePasskeyRequest)(nil),               // 122: base.user.v1.UserTenantServiceRemovePasskeyRequest
+	(*UserTenantServiceRemovePasskeyResponse)(nil),              // 123: base.user.v1.UserTenantServiceRemovePasskeyResponse
+	(*UserTenantServiceRememberDeviceRequest)(nil),              // 124: base.user.v1.UserTenantServiceRememberDeviceRequest
+	(*UserTenantServiceRememberDeviceResponse)(nil),             // 125: base.user.v1.UserTenantServiceRememberDeviceResponse
+	(*UserTenantServiceForgetDeviceRequest)(nil),                // 126: base.user.v1.UserTenantServiceForgetDeviceRequest
+	(*UserTenantServiceForgetDeviceResponse)(nil),               // 127: base.user.v1.UserTenantServiceForgetDeviceResponse
+	(*UserTenantServiceBeginPasskeyLoginRequest)(nil),           // 128: base.user.v1.UserTenantServiceBeginPasskeyLoginRequest
+	(*UserTenantServiceBeginPasskeyLoginResponse)(nil),          // 129: base.user.v1.UserTenantServiceBeginPasskeyLoginResponse
+	(*UserTenantServiceLoginByPasskeyRequest)(nil),              // 130: base.user.v1.UserTenantServiceLoginByPasskeyRequest
+	(*UserTenantServiceLoginByPasskeyResponse)(nil),             // 131: base.user.v1.UserTenantServiceLoginByPasskeyResponse
+	nil,                                  // 132: base.user.v1.UserPlatformServiceStartProfileBackfillResponse.ProblemReasonsEntry
+	nil,                                  // 133: base.user.v1.UserPlatformServiceGetProfileBackfillResponse.ProblemReasonsEntry
+	(*UserSummary)(nil),                  // 134: base.user.v1.UserSummary
+	(*AppSummary)(nil),                   // 135: base.user.v1.AppSummary
+	(*JoinConfig)(nil),                   // 136: base.user.v1.JoinConfig
+	(*LoginConfig)(nil),                  // 137: base.user.v1.LoginConfig
+	(*timestamppb.Timestamp)(nil),        // 138: google.protobuf.Timestamp
+	(*fieldmaskpb.FieldMask)(nil),        // 139: google.protobuf.FieldMask
+	(*RecycledUser)(nil),                 // 140: base.user.v1.RecycledUser
+	(*MyPreferenceQuery)(nil),            // 141: base.user.v1.MyPreferenceQuery
+	(*MyPreferenceSnapshot)(nil),         // 142: base.user.v1.MyPreferenceSnapshot
+	(*structpb.Struct)(nil),              // 143: google.protobuf.Struct
+	(*ThirdOAuthProviderItem)(nil),       // 144: base.user.v1.ThirdOAuthProviderItem
+	(*UserPortalDetailReply)(nil),        // 145: base.user.v1.UserPortalDetailReply
+	(*v1.PasskeyRegistration)(nil),       // 146: base.auth.v1.PasskeyRegistration
+	(*v1.TrustedDeviceRegistration)(nil), // 147: base.auth.v1.TrustedDeviceRegistration
 }
 var file_base_user_v1_message_command_auto_proto_depIdxs = []int32{
-	130, // 0: base.user.v1.UserPlatformServiceGetAuthResponse.join:type_name -> base.user.v1.JoinConfig
-	131, // 1: base.user.v1.UserPlatformServiceGetAuthResponse.login:type_name -> base.user.v1.LoginConfig
-	132, // 2: base.user.v1.UserPlatformServiceGetAuthResponse.create_time:type_name -> google.protobuf.Timestamp
-	132, // 3: base.user.v1.UserPlatformServiceGetAuthResponse.update_time:type_name -> google.protobuf.Timestamp
-	133, // 4: base.user.v1.UserPlatformServiceUpdateAuthRequest.update_mask:type_name -> google.protobuf.FieldMask
-	130, // 5: base.user.v1.UserPlatformServiceUpdateAuthRequest.join:type_name -> base.user.v1.JoinConfig
-	131, // 6: base.user.v1.UserPlatformServiceUpdateAuthRequest.login:type_name -> base.user.v1.LoginConfig
-	130, // 7: base.user.v1.UserPlatformServiceUpdateAuthResponse.join:type_name -> base.user.v1.JoinConfig
-	131, // 8: base.user.v1.UserPlatformServiceUpdateAuthResponse.login:type_name -> base.user.v1.LoginConfig
-	132, // 9: base.user.v1.UserPlatformServiceUpdateAuthResponse.create_time:type_name -> google.protobuf.Timestamp
-	132, // 10: base.user.v1.UserPlatformServiceUpdateAuthResponse.update_time:type_name -> google.protobuf.Timestamp
-	130, // 11: base.user.v1.UserPlatformServiceGetAuthCacheResponse.join:type_name -> base.user.v1.JoinConfig
-	131, // 12: base.user.v1.UserPlatformServiceGetAuthCacheResponse.login:type_name -> base.user.v1.LoginConfig
-	132, // 13: base.user.v1.UserPlatformServiceGetAuthCacheResponse.create_time:type_name -> google.protobuf.Timestamp
-	132, // 14: base.user.v1.UserPlatformServiceGetAuthCacheResponse.update_time:type_name -> google.protobuf.Timestamp
-	134, // 15: base.user.v1.UserPlatformServiceQueryRecycledUsersResponse.items:type_name -> base.user.v1.RecycledUser
-	132, // 16: base.user.v1.UserPlatformServiceStartProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
-	132, // 17: base.user.v1.UserPlatformServiceStartProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
-	128, // 18: base.user.v1.UserPlatformServiceStartProfileBackfillResponse.problem_reasons:type_name -> base.user.v1.UserPlatformServiceStartProfileBackfillResponse.ProblemReasonsEntry
-	132, // 19: base.user.v1.UserPlatformServiceGetProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
-	132, // 20: base.user.v1.UserPlatformServiceGetProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
-	129, // 21: base.user.v1.UserPlatformServiceGetProfileBackfillResponse.problem_reasons:type_name -> base.user.v1.UserPlatformServiceGetProfileBackfillResponse.ProblemReasonsEntry
-	135, // 22: base.user.v1.UserTenantServiceBatchGetMyPreferencesRequest.items:type_name -> base.user.v1.MyPreferenceQuery
-	136, // 23: base.user.v1.UserTenantServiceBatchGetMyPreferencesResponse.items:type_name -> base.user.v1.MyPreferenceSnapshot
-	137, // 24: base.user.v1.UserTenantServiceSaveMyPreferenceRequest.payload:type_name -> google.protobuf.Struct
-	137, // 25: base.user.v1.UserTenantServiceSaveMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
-	137, // 26: base.user.v1.UserTenantServiceResetMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
-	137, // 27: base.user.v1.UserTenantServiceGetAppDisplayResponse.theme:type_name -> google.protobuf.Struct
-	130, // 28: base.user.v1.UserTenantServiceGetAuthConfigResponse.join:type_name -> base.user.v1.JoinConfig
-	131, // 29: base.user.v1.UserTenantServiceGetAuthConfigResponse.login:type_name -> base.user.v1.LoginConfig
-	138, // 30: base.user.v1.UserTenantServiceGetAuthConfigResponse.oauth2:type_name -> base.user.v1.ThirdOAuthProviderItem
-	130, // 31: base.user.v1.UserTenantServiceGetAuthCacheResponse.join:type_name -> base.user.v1.JoinConfig
-	131, // 32: base.user.v1.UserTenantServiceGetAuthCacheResponse.login:type_name -> base.user.v1.LoginConfig
-	132, // 33: base.user.v1.UserTenantServiceGetAuthCacheResponse.create_time:type_name -> google.protobuf.Timestamp
-	132, // 34: base.user.v1.UserTenantServiceGetAuthCacheResponse.update_time:type_name -> google.protobuf.Timestamp
-	139, // 35: base.user.v1.UserTenantServiceLoginResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 36: base.user.v1.UserTenantServiceLoginResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 37: base.user.v1.UserTenantServiceLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 38: base.user.v1.UserTenantServiceRefreshSessionResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 39: base.user.v1.UserTenantServiceRefreshSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 40: base.user.v1.UserTenantServiceRefreshSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 41: base.user.v1.UserTenantServiceRegisterResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 42: base.user.v1.UserTenantServiceRegisterResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 43: base.user.v1.UserTenantServiceRegisterResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 44: base.user.v1.UserTenantServiceGetMyInfoResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 45: base.user.v1.UserTenantServiceGetMyInfoResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 46: base.user.v1.UserTenantServiceGetMyInfoResponse.expires_at:type_name -> google.protobuf.Timestamp
-	132, // 47: base.user.v1.UserTenantServiceSendPhoneCaptchaResponse.expires_at:type_name -> google.protobuf.Timestamp
-	132, // 48: base.user.v1.UserTenantServiceSendMyPhoneCaptchaResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 49: base.user.v1.UserTenantServiceLoginByPhoneResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 50: base.user.v1.UserTenantServiceLoginByPhoneResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 51: base.user.v1.UserTenantServiceLoginByPhoneResponse.expires_at:type_name -> google.protobuf.Timestamp
-	132, // 52: base.user.v1.UserTenantServiceSendMailCaptchaResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 53: base.user.v1.UserTenantServiceLoginByMailResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 54: base.user.v1.UserTenantServiceLoginByMailResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 55: base.user.v1.UserTenantServiceLoginByMailResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 56: base.user.v1.UserTenantServiceLoginByWechatMiniCodeResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 57: base.user.v1.UserTenantServiceLoginByWechatMiniCodeResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 58: base.user.v1.UserTenantServiceLoginByWechatMiniCodeResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 59: base.user.v1.UserTenantServiceLoginByWechatMiniPhoneResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 60: base.user.v1.UserTenantServiceLoginByWechatMiniPhoneResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 61: base.user.v1.UserTenantServiceLoginByWechatMiniPhoneResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 62: base.user.v1.UserTenantServiceBindMyPhoneResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 63: base.user.v1.UserTenantServiceBindMyPhoneResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 64: base.user.v1.UserTenantServiceBindMyPhoneResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 65: base.user.v1.UserTenantServiceBindMyPhoneByWechatResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 66: base.user.v1.UserTenantServiceBindMyPhoneByWechatResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 67: base.user.v1.UserTenantServiceBindMyPhoneByWechatResponse.expires_at:type_name -> google.protobuf.Timestamp
-	132, // 68: base.user.v1.UserTenantServiceReplaceMyAvatarResponse.create_time:type_name -> google.protobuf.Timestamp
-	132, // 69: base.user.v1.UserTenantServiceReplaceMyAvatarResponse.update_time:type_name -> google.protobuf.Timestamp
-	133, // 70: base.user.v1.UserTenantServiceUpdateMyInfoRequest.update_mask:type_name -> google.protobuf.FieldMask
-	132, // 71: base.user.v1.UserTenantServiceUpdateMyInfoResponse.create_time:type_name -> google.protobuf.Timestamp
-	132, // 72: base.user.v1.UserTenantServiceUpdateMyInfoResponse.update_time:type_name -> google.protobuf.Timestamp
-	139, // 73: base.user.v1.UserTenantServiceLoginByThirdOAuthCodeResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 74: base.user.v1.UserTenantServiceLoginByThirdOAuthCodeResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 75: base.user.v1.UserTenantServiceLoginByThirdOAuthCodeResponse.expires_at:type_name -> google.protobuf.Timestamp
-	132, // 76: base.user.v1.UserTenantServiceDescribeAuthorizationResponse.expires_at:type_name -> google.protobuf.Timestamp
-	140, // 77: base.user.v1.UserTenantServiceGetSecuritySummaryResponse.passkeys:type_name -> base.auth.v1.PasskeyRegistration
-	141, // 78: base.user.v1.UserTenantServiceGetSecuritySummaryResponse.devices:type_name -> base.auth.v1.TrustedDeviceRegistration
-	132, // 79: base.user.v1.UserTenantServiceBeginTotpEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	132, // 80: base.user.v1.UserTenantServiceBeginPasskeyEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	132, // 81: base.user.v1.UserTenantServiceBeginPasskeyLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 82: base.user.v1.UserTenantServiceLoginByPasskeyResponse.user:type_name -> base.user.v1.UserPortalDetailReply
-	132, // 83: base.user.v1.UserTenantServiceLoginByPasskeyResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	132, // 84: base.user.v1.UserTenantServiceLoginByPasskeyResponse.expires_at:type_name -> google.protobuf.Timestamp
-	85,  // [85:85] is the sub-list for method output_type
-	85,  // [85:85] is the sub-list for method input_type
-	85,  // [85:85] is the sub-list for extension type_name
-	85,  // [85:85] is the sub-list for extension extendee
-	0,   // [0:85] is the sub-list for field type_name
+	134, // 0: base.user.v1.UserPlatformServiceListUserSummariesResponse.data:type_name -> base.user.v1.UserSummary
+	135, // 1: base.user.v1.UserPlatformServiceListAppSummariesResponse.data:type_name -> base.user.v1.AppSummary
+	136, // 2: base.user.v1.UserPlatformServiceGetAuthResponse.join:type_name -> base.user.v1.JoinConfig
+	137, // 3: base.user.v1.UserPlatformServiceGetAuthResponse.login:type_name -> base.user.v1.LoginConfig
+	138, // 4: base.user.v1.UserPlatformServiceGetAuthResponse.create_time:type_name -> google.protobuf.Timestamp
+	138, // 5: base.user.v1.UserPlatformServiceGetAuthResponse.update_time:type_name -> google.protobuf.Timestamp
+	139, // 6: base.user.v1.UserPlatformServiceUpdateAuthRequest.update_mask:type_name -> google.protobuf.FieldMask
+	136, // 7: base.user.v1.UserPlatformServiceUpdateAuthRequest.join:type_name -> base.user.v1.JoinConfig
+	137, // 8: base.user.v1.UserPlatformServiceUpdateAuthRequest.login:type_name -> base.user.v1.LoginConfig
+	136, // 9: base.user.v1.UserPlatformServiceUpdateAuthResponse.join:type_name -> base.user.v1.JoinConfig
+	137, // 10: base.user.v1.UserPlatformServiceUpdateAuthResponse.login:type_name -> base.user.v1.LoginConfig
+	138, // 11: base.user.v1.UserPlatformServiceUpdateAuthResponse.create_time:type_name -> google.protobuf.Timestamp
+	138, // 12: base.user.v1.UserPlatformServiceUpdateAuthResponse.update_time:type_name -> google.protobuf.Timestamp
+	136, // 13: base.user.v1.UserPlatformServiceGetAuthCacheResponse.join:type_name -> base.user.v1.JoinConfig
+	137, // 14: base.user.v1.UserPlatformServiceGetAuthCacheResponse.login:type_name -> base.user.v1.LoginConfig
+	138, // 15: base.user.v1.UserPlatformServiceGetAuthCacheResponse.create_time:type_name -> google.protobuf.Timestamp
+	138, // 16: base.user.v1.UserPlatformServiceGetAuthCacheResponse.update_time:type_name -> google.protobuf.Timestamp
+	140, // 17: base.user.v1.UserPlatformServiceQueryRecycledUsersResponse.items:type_name -> base.user.v1.RecycledUser
+	138, // 18: base.user.v1.UserPlatformServiceStartProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
+	138, // 19: base.user.v1.UserPlatformServiceStartProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
+	132, // 20: base.user.v1.UserPlatformServiceStartProfileBackfillResponse.problem_reasons:type_name -> base.user.v1.UserPlatformServiceStartProfileBackfillResponse.ProblemReasonsEntry
+	138, // 21: base.user.v1.UserPlatformServiceGetProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
+	138, // 22: base.user.v1.UserPlatformServiceGetProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
+	133, // 23: base.user.v1.UserPlatformServiceGetProfileBackfillResponse.problem_reasons:type_name -> base.user.v1.UserPlatformServiceGetProfileBackfillResponse.ProblemReasonsEntry
+	141, // 24: base.user.v1.UserTenantServiceBatchGetMyPreferencesRequest.items:type_name -> base.user.v1.MyPreferenceQuery
+	142, // 25: base.user.v1.UserTenantServiceBatchGetMyPreferencesResponse.items:type_name -> base.user.v1.MyPreferenceSnapshot
+	143, // 26: base.user.v1.UserTenantServiceSaveMyPreferenceRequest.payload:type_name -> google.protobuf.Struct
+	143, // 27: base.user.v1.UserTenantServiceSaveMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
+	143, // 28: base.user.v1.UserTenantServiceResetMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
+	143, // 29: base.user.v1.UserTenantServiceGetAppDisplayResponse.theme:type_name -> google.protobuf.Struct
+	136, // 30: base.user.v1.UserTenantServiceGetAuthConfigResponse.join:type_name -> base.user.v1.JoinConfig
+	137, // 31: base.user.v1.UserTenantServiceGetAuthConfigResponse.login:type_name -> base.user.v1.LoginConfig
+	144, // 32: base.user.v1.UserTenantServiceGetAuthConfigResponse.oauth2:type_name -> base.user.v1.ThirdOAuthProviderItem
+	136, // 33: base.user.v1.UserTenantServiceGetAuthCacheResponse.join:type_name -> base.user.v1.JoinConfig
+	137, // 34: base.user.v1.UserTenantServiceGetAuthCacheResponse.login:type_name -> base.user.v1.LoginConfig
+	138, // 35: base.user.v1.UserTenantServiceGetAuthCacheResponse.create_time:type_name -> google.protobuf.Timestamp
+	138, // 36: base.user.v1.UserTenantServiceGetAuthCacheResponse.update_time:type_name -> google.protobuf.Timestamp
+	145, // 37: base.user.v1.UserTenantServiceLoginResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 38: base.user.v1.UserTenantServiceLoginResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 39: base.user.v1.UserTenantServiceLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
+	145, // 40: base.user.v1.UserTenantServiceRefreshSessionResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 41: base.user.v1.UserTenantServiceRefreshSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 42: base.user.v1.UserTenantServiceRefreshSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
+	145, // 43: base.user.v1.UserTenantServiceRegisterResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 44: base.user.v1.UserTenantServiceRegisterResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 45: base.user.v1.UserTenantServiceRegisterResponse.expires_at:type_name -> google.protobuf.Timestamp
+	145, // 46: base.user.v1.UserTenantServiceGetMyInfoResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 47: base.user.v1.UserTenantServiceGetMyInfoResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 48: base.user.v1.UserTenantServiceGetMyInfoResponse.expires_at:type_name -> google.protobuf.Timestamp
+	138, // 49: base.user.v1.UserTenantServiceSendPhoneCaptchaResponse.expires_at:type_name -> google.protobuf.Timestamp
+	138, // 50: base.user.v1.UserTenantServiceSendMyPhoneCaptchaResponse.expires_at:type_name -> google.protobuf.Timestamp
+	145, // 51: base.user.v1.UserTenantServiceLoginByPhoneResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 52: base.user.v1.UserTenantServiceLoginByPhoneResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 53: base.user.v1.UserTenantServiceLoginByPhoneResponse.expires_at:type_name -> google.protobuf.Timestamp
+	138, // 54: base.user.v1.UserTenantServiceSendMailCaptchaResponse.expires_at:type_name -> google.protobuf.Timestamp
+	145, // 55: base.user.v1.UserTenantServiceLoginByMailResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 56: base.user.v1.UserTenantServiceLoginByMailResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 57: base.user.v1.UserTenantServiceLoginByMailResponse.expires_at:type_name -> google.protobuf.Timestamp
+	145, // 58: base.user.v1.UserTenantServiceLoginByWechatMiniCodeResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 59: base.user.v1.UserTenantServiceLoginByWechatMiniCodeResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 60: base.user.v1.UserTenantServiceLoginByWechatMiniCodeResponse.expires_at:type_name -> google.protobuf.Timestamp
+	145, // 61: base.user.v1.UserTenantServiceLoginByWechatMiniPhoneResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 62: base.user.v1.UserTenantServiceLoginByWechatMiniPhoneResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 63: base.user.v1.UserTenantServiceLoginByWechatMiniPhoneResponse.expires_at:type_name -> google.protobuf.Timestamp
+	145, // 64: base.user.v1.UserTenantServiceBindMyPhoneResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 65: base.user.v1.UserTenantServiceBindMyPhoneResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 66: base.user.v1.UserTenantServiceBindMyPhoneResponse.expires_at:type_name -> google.protobuf.Timestamp
+	145, // 67: base.user.v1.UserTenantServiceBindMyPhoneByWechatResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 68: base.user.v1.UserTenantServiceBindMyPhoneByWechatResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 69: base.user.v1.UserTenantServiceBindMyPhoneByWechatResponse.expires_at:type_name -> google.protobuf.Timestamp
+	138, // 70: base.user.v1.UserTenantServiceReplaceMyAvatarResponse.create_time:type_name -> google.protobuf.Timestamp
+	138, // 71: base.user.v1.UserTenantServiceReplaceMyAvatarResponse.update_time:type_name -> google.protobuf.Timestamp
+	139, // 72: base.user.v1.UserTenantServiceUpdateMyInfoRequest.update_mask:type_name -> google.protobuf.FieldMask
+	138, // 73: base.user.v1.UserTenantServiceUpdateMyInfoResponse.create_time:type_name -> google.protobuf.Timestamp
+	138, // 74: base.user.v1.UserTenantServiceUpdateMyInfoResponse.update_time:type_name -> google.protobuf.Timestamp
+	145, // 75: base.user.v1.UserTenantServiceLoginByThirdOAuthCodeResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 76: base.user.v1.UserTenantServiceLoginByThirdOAuthCodeResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 77: base.user.v1.UserTenantServiceLoginByThirdOAuthCodeResponse.expires_at:type_name -> google.protobuf.Timestamp
+	138, // 78: base.user.v1.UserTenantServiceDescribeAuthorizationResponse.expires_at:type_name -> google.protobuf.Timestamp
+	146, // 79: base.user.v1.UserTenantServiceGetSecuritySummaryResponse.passkeys:type_name -> base.auth.v1.PasskeyRegistration
+	147, // 80: base.user.v1.UserTenantServiceGetSecuritySummaryResponse.devices:type_name -> base.auth.v1.TrustedDeviceRegistration
+	138, // 81: base.user.v1.UserTenantServiceBeginTotpEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	138, // 82: base.user.v1.UserTenantServiceBeginPasskeyEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	138, // 83: base.user.v1.UserTenantServiceBeginPasskeyLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
+	145, // 84: base.user.v1.UserTenantServiceLoginByPasskeyResponse.user:type_name -> base.user.v1.UserPortalDetailReply
+	138, // 85: base.user.v1.UserTenantServiceLoginByPasskeyResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	138, // 86: base.user.v1.UserTenantServiceLoginByPasskeyResponse.expires_at:type_name -> google.protobuf.Timestamp
+	87,  // [87:87] is the sub-list for method output_type
+	87,  // [87:87] is the sub-list for method input_type
+	87,  // [87:87] is the sub-list for extension type_name
+	87,  // [87:87] is the sub-list for extension extendee
+	0,   // [0:87] is the sub-list for field type_name
 }
 
 func init() { file_base_user_v1_message_command_auto_proto_init() }
@@ -9525,48 +9835,51 @@ func file_base_user_v1_message_command_auto_proto_init() {
 	file_base_user_v1_message_auth_proto_init()
 	file_base_user_v1_message_domain_auto_proto_init()
 	file_base_user_v1_message_preference_proto_init()
-	file_base_user_v1_message_command_auto_proto_msgTypes[3].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[4].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[5].OneofWrappers = []any{}
+	file_base_user_v1_message_summary_proto_init()
+	file_base_user_v1_message_command_auto_proto_msgTypes[0].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[2].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[7].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[24].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[30].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[32].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[37].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[52].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[53].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[55].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[8].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[9].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[11].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[28].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[34].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[36].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[41].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[56].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[57].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[59].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[60].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[61].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[62].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[64].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[65].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[66].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[68].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[69].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[70].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[72].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[73].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[75].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[74].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[76].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[77].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[78].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[79].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[80].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[81].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[89].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[90].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[91].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[82].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[83].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[84].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[85].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[93].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[94].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[95].OneofWrappers = []any{}
 	file_base_user_v1_message_command_auto_proto_msgTypes[98].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[99].OneofWrappers = []any{}
-	file_base_user_v1_message_command_auto_proto_msgTypes[127].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[102].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[103].OneofWrappers = []any{}
+	file_base_user_v1_message_command_auto_proto_msgTypes[131].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_user_v1_message_command_auto_proto_rawDesc), len(file_base_user_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   130,
+			NumMessages:   134,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

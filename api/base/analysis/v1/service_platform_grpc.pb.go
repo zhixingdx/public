@@ -78,6 +78,9 @@ const (
 	AnalysisPlatformService_QuerySchemaVersionRows_FullMethodName      = "/base.analysis.v1.AnalysisPlatformService/QuerySchemaVersionRows"
 	AnalysisPlatformService_CountSchemaVersions_FullMethodName         = "/base.analysis.v1.AnalysisPlatformService/CountSchemaVersions"
 	AnalysisPlatformService_ListSchemaVersions_FullMethodName          = "/base.analysis.v1.AnalysisPlatformService/ListSchemaVersions"
+	AnalysisPlatformService_ListJobSummaries_FullMethodName            = "/base.analysis.v1.AnalysisPlatformService/ListJobSummaries"
+	AnalysisPlatformService_CancelJobBySummary_FullMethodName          = "/base.analysis.v1.AnalysisPlatformService/CancelJobBySummary"
+	AnalysisPlatformService_RetryJobBySummary_FullMethodName           = "/base.analysis.v1.AnalysisPlatformService/RetryJobBySummary"
 	AnalysisPlatformService_SubmitJob_FullMethodName                   = "/base.analysis.v1.AnalysisPlatformService/SubmitJob"
 	AnalysisPlatformService_GetJobRuntime_FullMethodName               = "/base.analysis.v1.AnalysisPlatformService/GetJobRuntime"
 	AnalysisPlatformService_CancelJob_FullMethodName                   = "/base.analysis.v1.AnalysisPlatformService/CancelJob"
@@ -264,6 +267,15 @@ type AnalysisPlatformServiceClient interface {
 	// 获取分析 Schema 版本列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListSchemaVersions(ctx context.Context, in *AnalysisPlatformServiceListSchemaVersionsRequest, opts ...grpc.CallOption) (*AnalysisPlatformServiceListSchemaVersionsResponse, error)
+	// 查询指定单位任务的运维摘要，独立于任务详情和产物权限。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListJobSummaries(ctx context.Context, in *AnalysisPlatformServiceListJobSummariesRequest, opts ...grpc.CallOption) (*AnalysisPlatformServiceListJobSummariesResponse, error)
+	// 取消指定单位的任务，只返回运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CancelJobBySummary(ctx context.Context, in *AnalysisPlatformServiceCancelJobBySummaryRequest, opts ...grpc.CallOption) (*AnalysisPlatformServiceCancelJobBySummaryResponse, error)
+	// 沿用原调用策略重试普通任务，不返回原始输入、来源和内部错误。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	RetryJobBySummary(ctx context.Context, in *AnalysisPlatformServiceRetryJobBySummaryRequest, opts ...grpc.CallOption) (*AnalysisPlatformServiceRetryJobBySummaryResponse, error)
 	// 提交平台管理侧分析任务。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	SubmitJob(ctx context.Context, in *AnalysisPlatformServiceSubmitJobRequest, opts ...grpc.CallOption) (*AnalysisPlatformServiceSubmitJobResponse, error)
@@ -865,6 +877,36 @@ func (c *analysisPlatformServiceClient) ListSchemaVersions(ctx context.Context, 
 	return out, nil
 }
 
+func (c *analysisPlatformServiceClient) ListJobSummaries(ctx context.Context, in *AnalysisPlatformServiceListJobSummariesRequest, opts ...grpc.CallOption) (*AnalysisPlatformServiceListJobSummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnalysisPlatformServiceListJobSummariesResponse)
+	err := c.cc.Invoke(ctx, AnalysisPlatformService_ListJobSummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *analysisPlatformServiceClient) CancelJobBySummary(ctx context.Context, in *AnalysisPlatformServiceCancelJobBySummaryRequest, opts ...grpc.CallOption) (*AnalysisPlatformServiceCancelJobBySummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnalysisPlatformServiceCancelJobBySummaryResponse)
+	err := c.cc.Invoke(ctx, AnalysisPlatformService_CancelJobBySummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *analysisPlatformServiceClient) RetryJobBySummary(ctx context.Context, in *AnalysisPlatformServiceRetryJobBySummaryRequest, opts ...grpc.CallOption) (*AnalysisPlatformServiceRetryJobBySummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnalysisPlatformServiceRetryJobBySummaryResponse)
+	err := c.cc.Invoke(ctx, AnalysisPlatformService_RetryJobBySummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *analysisPlatformServiceClient) SubmitJob(ctx context.Context, in *AnalysisPlatformServiceSubmitJobRequest, opts ...grpc.CallOption) (*AnalysisPlatformServiceSubmitJobResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AnalysisPlatformServiceSubmitJobResponse)
@@ -1112,6 +1154,15 @@ type AnalysisPlatformServiceServer interface {
 	// 获取分析 Schema 版本列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListSchemaVersions(context.Context, *AnalysisPlatformServiceListSchemaVersionsRequest) (*AnalysisPlatformServiceListSchemaVersionsResponse, error)
+	// 查询指定单位任务的运维摘要，独立于任务详情和产物权限。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListJobSummaries(context.Context, *AnalysisPlatformServiceListJobSummariesRequest) (*AnalysisPlatformServiceListJobSummariesResponse, error)
+	// 取消指定单位的任务，只返回运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CancelJobBySummary(context.Context, *AnalysisPlatformServiceCancelJobBySummaryRequest) (*AnalysisPlatformServiceCancelJobBySummaryResponse, error)
+	// 沿用原调用策略重试普通任务，不返回原始输入、来源和内部错误。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	RetryJobBySummary(context.Context, *AnalysisPlatformServiceRetryJobBySummaryRequest) (*AnalysisPlatformServiceRetryJobBySummaryResponse, error)
 	// 提交平台管理侧分析任务。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	SubmitJob(context.Context, *AnalysisPlatformServiceSubmitJobRequest) (*AnalysisPlatformServiceSubmitJobResponse, error)
@@ -1313,6 +1364,15 @@ func (UnimplementedAnalysisPlatformServiceServer) CountSchemaVersions(context.Co
 }
 func (UnimplementedAnalysisPlatformServiceServer) ListSchemaVersions(context.Context, *AnalysisPlatformServiceListSchemaVersionsRequest) (*AnalysisPlatformServiceListSchemaVersionsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSchemaVersions not implemented")
+}
+func (UnimplementedAnalysisPlatformServiceServer) ListJobSummaries(context.Context, *AnalysisPlatformServiceListJobSummariesRequest) (*AnalysisPlatformServiceListJobSummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListJobSummaries not implemented")
+}
+func (UnimplementedAnalysisPlatformServiceServer) CancelJobBySummary(context.Context, *AnalysisPlatformServiceCancelJobBySummaryRequest) (*AnalysisPlatformServiceCancelJobBySummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelJobBySummary not implemented")
+}
+func (UnimplementedAnalysisPlatformServiceServer) RetryJobBySummary(context.Context, *AnalysisPlatformServiceRetryJobBySummaryRequest) (*AnalysisPlatformServiceRetryJobBySummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RetryJobBySummary not implemented")
 }
 func (UnimplementedAnalysisPlatformServiceServer) SubmitJob(context.Context, *AnalysisPlatformServiceSubmitJobRequest) (*AnalysisPlatformServiceSubmitJobResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SubmitJob not implemented")
@@ -2383,6 +2443,60 @@ func _AnalysisPlatformService_ListSchemaVersions_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AnalysisPlatformService_ListJobSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnalysisPlatformServiceListJobSummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AnalysisPlatformServiceServer).ListJobSummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AnalysisPlatformService_ListJobSummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AnalysisPlatformServiceServer).ListJobSummaries(ctx, req.(*AnalysisPlatformServiceListJobSummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AnalysisPlatformService_CancelJobBySummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnalysisPlatformServiceCancelJobBySummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AnalysisPlatformServiceServer).CancelJobBySummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AnalysisPlatformService_CancelJobBySummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AnalysisPlatformServiceServer).CancelJobBySummary(ctx, req.(*AnalysisPlatformServiceCancelJobBySummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AnalysisPlatformService_RetryJobBySummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnalysisPlatformServiceRetryJobBySummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AnalysisPlatformServiceServer).RetryJobBySummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AnalysisPlatformService_RetryJobBySummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AnalysisPlatformServiceServer).RetryJobBySummary(ctx, req.(*AnalysisPlatformServiceRetryJobBySummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AnalysisPlatformService_SubmitJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AnalysisPlatformServiceSubmitJobRequest)
 	if err := dec(in); err != nil {
@@ -2743,6 +2857,18 @@ var AnalysisPlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListSchemaVersions",
 			Handler:    _AnalysisPlatformService_ListSchemaVersions_Handler,
+		},
+		{
+			MethodName: "ListJobSummaries",
+			Handler:    _AnalysisPlatformService_ListJobSummaries_Handler,
+		},
+		{
+			MethodName: "CancelJobBySummary",
+			Handler:    _AnalysisPlatformService_CancelJobBySummary_Handler,
+		},
+		{
+			MethodName: "RetryJobBySummary",
+			Handler:    _AnalysisPlatformService_RetryJobBySummary_Handler,
 		},
 		{
 			MethodName: "SubmitJob",

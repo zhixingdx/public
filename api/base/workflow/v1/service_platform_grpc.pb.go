@@ -99,6 +99,15 @@ const (
 	WorkflowPlatformService_TriggerSchedule_FullMethodName               = "/base.workflow.v1.WorkflowPlatformService/TriggerSchedule"
 	WorkflowPlatformService_ListTaskQueues_FullMethodName                = "/base.workflow.v1.WorkflowPlatformService/ListTaskQueues"
 	WorkflowPlatformService_GetTaskQueue_FullMethodName                  = "/base.workflow.v1.WorkflowPlatformService/GetTaskQueue"
+	WorkflowPlatformService_GetInstanceSummary_FullMethodName            = "/base.workflow.v1.WorkflowPlatformService/GetInstanceSummary"
+	WorkflowPlatformService_CancelInstanceWithSummary_FullMethodName     = "/base.workflow.v1.WorkflowPlatformService/CancelInstanceWithSummary"
+	WorkflowPlatformService_TerminateInstanceWithSummary_FullMethodName  = "/base.workflow.v1.WorkflowPlatformService/TerminateInstanceWithSummary"
+	WorkflowPlatformService_RefreshInstanceWithSummary_FullMethodName    = "/base.workflow.v1.WorkflowPlatformService/RefreshInstanceWithSummary"
+	WorkflowPlatformService_GetScheduleSummary_FullMethodName            = "/base.workflow.v1.WorkflowPlatformService/GetScheduleSummary"
+	WorkflowPlatformService_ListScheduleSummaries_FullMethodName         = "/base.workflow.v1.WorkflowPlatformService/ListScheduleSummaries"
+	WorkflowPlatformService_PauseScheduleWithSummary_FullMethodName      = "/base.workflow.v1.WorkflowPlatformService/PauseScheduleWithSummary"
+	WorkflowPlatformService_ResumeScheduleWithSummary_FullMethodName     = "/base.workflow.v1.WorkflowPlatformService/ResumeScheduleWithSummary"
+	WorkflowPlatformService_TriggerScheduleWithSummary_FullMethodName    = "/base.workflow.v1.WorkflowPlatformService/TriggerScheduleWithSummary"
 )
 
 // WorkflowPlatformServiceClient is the client API for WorkflowPlatformService service.
@@ -341,6 +350,33 @@ type WorkflowPlatformServiceClient interface {
 	// 按完整队列名读取实时状态。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetTaskQueue(ctx context.Context, in *WorkflowPlatformServiceGetTaskQueueRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceGetTaskQueueResponse, error)
+	// 读取实例绑定和状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetInstanceSummary(ctx context.Context, in *WorkflowPlatformServiceGetInstanceSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceGetInstanceSummaryResponse, error)
+	// 协作式取消实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CancelInstanceWithSummary(ctx context.Context, in *WorkflowPlatformServiceCancelInstanceWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceCancelInstanceWithSummaryResponse, error)
+	// 强制终止实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	TerminateInstanceWithSummary(ctx context.Context, in *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceTerminateInstanceWithSummaryResponse, error)
+	// 回源刷新实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	RefreshInstanceWithSummary(ctx context.Context, in *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceRefreshInstanceWithSummaryResponse, error)
+	// 按完整计划标识查询控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetScheduleSummary(ctx context.Context, in *WorkflowPlatformServiceGetScheduleSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceGetScheduleSummaryResponse, error)
+	// 分页读取计划摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListScheduleSummaries(ctx context.Context, in *WorkflowPlatformServiceListScheduleSummariesRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceListScheduleSummariesResponse, error)
+	// 暂停托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	PauseScheduleWithSummary(ctx context.Context, in *WorkflowPlatformServicePauseScheduleWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServicePauseScheduleWithSummaryResponse, error)
+	// 恢复托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ResumeScheduleWithSummary(ctx context.Context, in *WorkflowPlatformServiceResumeScheduleWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceResumeScheduleWithSummaryResponse, error)
+	// 单次触发托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	TriggerScheduleWithSummary(ctx context.Context, in *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceTriggerScheduleWithSummaryResponse, error)
 }
 
 type workflowPlatformServiceClient struct {
@@ -1131,6 +1167,96 @@ func (c *workflowPlatformServiceClient) GetTaskQueue(ctx context.Context, in *Wo
 	return out, nil
 }
 
+func (c *workflowPlatformServiceClient) GetInstanceSummary(ctx context.Context, in *WorkflowPlatformServiceGetInstanceSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceGetInstanceSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkflowPlatformServiceGetInstanceSummaryResponse)
+	err := c.cc.Invoke(ctx, WorkflowPlatformService_GetInstanceSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowPlatformServiceClient) CancelInstanceWithSummary(ctx context.Context, in *WorkflowPlatformServiceCancelInstanceWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceCancelInstanceWithSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkflowPlatformServiceCancelInstanceWithSummaryResponse)
+	err := c.cc.Invoke(ctx, WorkflowPlatformService_CancelInstanceWithSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowPlatformServiceClient) TerminateInstanceWithSummary(ctx context.Context, in *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceTerminateInstanceWithSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkflowPlatformServiceTerminateInstanceWithSummaryResponse)
+	err := c.cc.Invoke(ctx, WorkflowPlatformService_TerminateInstanceWithSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowPlatformServiceClient) RefreshInstanceWithSummary(ctx context.Context, in *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceRefreshInstanceWithSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkflowPlatformServiceRefreshInstanceWithSummaryResponse)
+	err := c.cc.Invoke(ctx, WorkflowPlatformService_RefreshInstanceWithSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowPlatformServiceClient) GetScheduleSummary(ctx context.Context, in *WorkflowPlatformServiceGetScheduleSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceGetScheduleSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkflowPlatformServiceGetScheduleSummaryResponse)
+	err := c.cc.Invoke(ctx, WorkflowPlatformService_GetScheduleSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowPlatformServiceClient) ListScheduleSummaries(ctx context.Context, in *WorkflowPlatformServiceListScheduleSummariesRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceListScheduleSummariesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkflowPlatformServiceListScheduleSummariesResponse)
+	err := c.cc.Invoke(ctx, WorkflowPlatformService_ListScheduleSummaries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowPlatformServiceClient) PauseScheduleWithSummary(ctx context.Context, in *WorkflowPlatformServicePauseScheduleWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServicePauseScheduleWithSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkflowPlatformServicePauseScheduleWithSummaryResponse)
+	err := c.cc.Invoke(ctx, WorkflowPlatformService_PauseScheduleWithSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowPlatformServiceClient) ResumeScheduleWithSummary(ctx context.Context, in *WorkflowPlatformServiceResumeScheduleWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceResumeScheduleWithSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkflowPlatformServiceResumeScheduleWithSummaryResponse)
+	err := c.cc.Invoke(ctx, WorkflowPlatformService_ResumeScheduleWithSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowPlatformServiceClient) TriggerScheduleWithSummary(ctx context.Context, in *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest, opts ...grpc.CallOption) (*WorkflowPlatformServiceTriggerScheduleWithSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkflowPlatformServiceTriggerScheduleWithSummaryResponse)
+	err := c.cc.Invoke(ctx, WorkflowPlatformService_TriggerScheduleWithSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // WorkflowPlatformServiceServer is the server API for WorkflowPlatformService service.
 // All implementations must embed UnimplementedWorkflowPlatformServiceServer
 // for forward compatibility.
@@ -1371,6 +1497,33 @@ type WorkflowPlatformServiceServer interface {
 	// 按完整队列名读取实时状态。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	GetTaskQueue(context.Context, *WorkflowPlatformServiceGetTaskQueueRequest) (*WorkflowPlatformServiceGetTaskQueueResponse, error)
+	// 读取实例绑定和状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetInstanceSummary(context.Context, *WorkflowPlatformServiceGetInstanceSummaryRequest) (*WorkflowPlatformServiceGetInstanceSummaryResponse, error)
+	// 协作式取消实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CancelInstanceWithSummary(context.Context, *WorkflowPlatformServiceCancelInstanceWithSummaryRequest) (*WorkflowPlatformServiceCancelInstanceWithSummaryResponse, error)
+	// 强制终止实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	TerminateInstanceWithSummary(context.Context, *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest) (*WorkflowPlatformServiceTerminateInstanceWithSummaryResponse, error)
+	// 回源刷新实例，仅返回状态摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	RefreshInstanceWithSummary(context.Context, *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest) (*WorkflowPlatformServiceRefreshInstanceWithSummaryResponse, error)
+	// 按完整计划标识查询控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetScheduleSummary(context.Context, *WorkflowPlatformServiceGetScheduleSummaryRequest) (*WorkflowPlatformServiceGetScheduleSummaryResponse, error)
+	// 分页读取计划摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListScheduleSummaries(context.Context, *WorkflowPlatformServiceListScheduleSummariesRequest) (*WorkflowPlatformServiceListScheduleSummariesResponse, error)
+	// 暂停托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	PauseScheduleWithSummary(context.Context, *WorkflowPlatformServicePauseScheduleWithSummaryRequest) (*WorkflowPlatformServicePauseScheduleWithSummaryResponse, error)
+	// 恢复托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ResumeScheduleWithSummary(context.Context, *WorkflowPlatformServiceResumeScheduleWithSummaryRequest) (*WorkflowPlatformServiceResumeScheduleWithSummaryResponse, error)
+	// 单次触发托管计划并返回控制摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	TriggerScheduleWithSummary(context.Context, *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest) (*WorkflowPlatformServiceTriggerScheduleWithSummaryResponse, error)
 	mustEmbedUnimplementedWorkflowPlatformServiceServer()
 }
 
@@ -1614,6 +1767,33 @@ func (UnimplementedWorkflowPlatformServiceServer) ListTaskQueues(context.Context
 }
 func (UnimplementedWorkflowPlatformServiceServer) GetTaskQueue(context.Context, *WorkflowPlatformServiceGetTaskQueueRequest) (*WorkflowPlatformServiceGetTaskQueueResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTaskQueue not implemented")
+}
+func (UnimplementedWorkflowPlatformServiceServer) GetInstanceSummary(context.Context, *WorkflowPlatformServiceGetInstanceSummaryRequest) (*WorkflowPlatformServiceGetInstanceSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetInstanceSummary not implemented")
+}
+func (UnimplementedWorkflowPlatformServiceServer) CancelInstanceWithSummary(context.Context, *WorkflowPlatformServiceCancelInstanceWithSummaryRequest) (*WorkflowPlatformServiceCancelInstanceWithSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelInstanceWithSummary not implemented")
+}
+func (UnimplementedWorkflowPlatformServiceServer) TerminateInstanceWithSummary(context.Context, *WorkflowPlatformServiceTerminateInstanceWithSummaryRequest) (*WorkflowPlatformServiceTerminateInstanceWithSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method TerminateInstanceWithSummary not implemented")
+}
+func (UnimplementedWorkflowPlatformServiceServer) RefreshInstanceWithSummary(context.Context, *WorkflowPlatformServiceRefreshInstanceWithSummaryRequest) (*WorkflowPlatformServiceRefreshInstanceWithSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RefreshInstanceWithSummary not implemented")
+}
+func (UnimplementedWorkflowPlatformServiceServer) GetScheduleSummary(context.Context, *WorkflowPlatformServiceGetScheduleSummaryRequest) (*WorkflowPlatformServiceGetScheduleSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetScheduleSummary not implemented")
+}
+func (UnimplementedWorkflowPlatformServiceServer) ListScheduleSummaries(context.Context, *WorkflowPlatformServiceListScheduleSummariesRequest) (*WorkflowPlatformServiceListScheduleSummariesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListScheduleSummaries not implemented")
+}
+func (UnimplementedWorkflowPlatformServiceServer) PauseScheduleWithSummary(context.Context, *WorkflowPlatformServicePauseScheduleWithSummaryRequest) (*WorkflowPlatformServicePauseScheduleWithSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PauseScheduleWithSummary not implemented")
+}
+func (UnimplementedWorkflowPlatformServiceServer) ResumeScheduleWithSummary(context.Context, *WorkflowPlatformServiceResumeScheduleWithSummaryRequest) (*WorkflowPlatformServiceResumeScheduleWithSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResumeScheduleWithSummary not implemented")
+}
+func (UnimplementedWorkflowPlatformServiceServer) TriggerScheduleWithSummary(context.Context, *WorkflowPlatformServiceTriggerScheduleWithSummaryRequest) (*WorkflowPlatformServiceTriggerScheduleWithSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method TriggerScheduleWithSummary not implemented")
 }
 func (UnimplementedWorkflowPlatformServiceServer) mustEmbedUnimplementedWorkflowPlatformServiceServer() {
 }
@@ -3041,6 +3221,168 @@ func _WorkflowPlatformService_GetTaskQueue_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WorkflowPlatformService_GetInstanceSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WorkflowPlatformServiceGetInstanceSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowPlatformServiceServer).GetInstanceSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowPlatformService_GetInstanceSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowPlatformServiceServer).GetInstanceSummary(ctx, req.(*WorkflowPlatformServiceGetInstanceSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowPlatformService_CancelInstanceWithSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WorkflowPlatformServiceCancelInstanceWithSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowPlatformServiceServer).CancelInstanceWithSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowPlatformService_CancelInstanceWithSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowPlatformServiceServer).CancelInstanceWithSummary(ctx, req.(*WorkflowPlatformServiceCancelInstanceWithSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowPlatformService_TerminateInstanceWithSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WorkflowPlatformServiceTerminateInstanceWithSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowPlatformServiceServer).TerminateInstanceWithSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowPlatformService_TerminateInstanceWithSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowPlatformServiceServer).TerminateInstanceWithSummary(ctx, req.(*WorkflowPlatformServiceTerminateInstanceWithSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowPlatformService_RefreshInstanceWithSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WorkflowPlatformServiceRefreshInstanceWithSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowPlatformServiceServer).RefreshInstanceWithSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowPlatformService_RefreshInstanceWithSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowPlatformServiceServer).RefreshInstanceWithSummary(ctx, req.(*WorkflowPlatformServiceRefreshInstanceWithSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowPlatformService_GetScheduleSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WorkflowPlatformServiceGetScheduleSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowPlatformServiceServer).GetScheduleSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowPlatformService_GetScheduleSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowPlatformServiceServer).GetScheduleSummary(ctx, req.(*WorkflowPlatformServiceGetScheduleSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowPlatformService_ListScheduleSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WorkflowPlatformServiceListScheduleSummariesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowPlatformServiceServer).ListScheduleSummaries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowPlatformService_ListScheduleSummaries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowPlatformServiceServer).ListScheduleSummaries(ctx, req.(*WorkflowPlatformServiceListScheduleSummariesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowPlatformService_PauseScheduleWithSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WorkflowPlatformServicePauseScheduleWithSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowPlatformServiceServer).PauseScheduleWithSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowPlatformService_PauseScheduleWithSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowPlatformServiceServer).PauseScheduleWithSummary(ctx, req.(*WorkflowPlatformServicePauseScheduleWithSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowPlatformService_ResumeScheduleWithSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WorkflowPlatformServiceResumeScheduleWithSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowPlatformServiceServer).ResumeScheduleWithSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowPlatformService_ResumeScheduleWithSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowPlatformServiceServer).ResumeScheduleWithSummary(ctx, req.(*WorkflowPlatformServiceResumeScheduleWithSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowPlatformService_TriggerScheduleWithSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WorkflowPlatformServiceTriggerScheduleWithSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowPlatformServiceServer).TriggerScheduleWithSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowPlatformService_TriggerScheduleWithSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowPlatformServiceServer).TriggerScheduleWithSummary(ctx, req.(*WorkflowPlatformServiceTriggerScheduleWithSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // WorkflowPlatformService_ServiceDesc is the grpc.ServiceDesc for WorkflowPlatformService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3359,6 +3701,42 @@ var WorkflowPlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetTaskQueue",
 			Handler:    _WorkflowPlatformService_GetTaskQueue_Handler,
+		},
+		{
+			MethodName: "GetInstanceSummary",
+			Handler:    _WorkflowPlatformService_GetInstanceSummary_Handler,
+		},
+		{
+			MethodName: "CancelInstanceWithSummary",
+			Handler:    _WorkflowPlatformService_CancelInstanceWithSummary_Handler,
+		},
+		{
+			MethodName: "TerminateInstanceWithSummary",
+			Handler:    _WorkflowPlatformService_TerminateInstanceWithSummary_Handler,
+		},
+		{
+			MethodName: "RefreshInstanceWithSummary",
+			Handler:    _WorkflowPlatformService_RefreshInstanceWithSummary_Handler,
+		},
+		{
+			MethodName: "GetScheduleSummary",
+			Handler:    _WorkflowPlatformService_GetScheduleSummary_Handler,
+		},
+		{
+			MethodName: "ListScheduleSummaries",
+			Handler:    _WorkflowPlatformService_ListScheduleSummaries_Handler,
+		},
+		{
+			MethodName: "PauseScheduleWithSummary",
+			Handler:    _WorkflowPlatformService_PauseScheduleWithSummary_Handler,
+		},
+		{
+			MethodName: "ResumeScheduleWithSummary",
+			Handler:    _WorkflowPlatformService_ResumeScheduleWithSummary_Handler,
+		},
+		{
+			MethodName: "TriggerScheduleWithSummary",
+			Handler:    _WorkflowPlatformService_TriggerScheduleWithSummary_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

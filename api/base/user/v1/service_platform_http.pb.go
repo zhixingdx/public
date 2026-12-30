@@ -70,10 +70,12 @@ const OperationUserPlatformServiceGetThirdAuthProvider = "/base.user.v1.UserPlat
 const OperationUserPlatformServiceGetUser = "/base.user.v1.UserPlatformService/GetUser"
 const OperationUserPlatformServiceGetWechat = "/base.user.v1.UserPlatformService/GetWechat"
 const OperationUserPlatformServiceHealth = "/base.user.v1.UserPlatformService/Health"
+const OperationUserPlatformServiceListAppSummaries = "/base.user.v1.UserPlatformService/ListAppSummaries"
 const OperationUserPlatformServiceListApps = "/base.user.v1.UserPlatformService/ListApps"
 const OperationUserPlatformServiceListThirdAccountSyncItems = "/base.user.v1.UserPlatformService/ListThirdAccountSyncItems"
 const OperationUserPlatformServiceListThirdAccounts = "/base.user.v1.UserPlatformService/ListThirdAccounts"
 const OperationUserPlatformServiceListThirdAuthProviders = "/base.user.v1.UserPlatformService/ListThirdAuthProviders"
+const OperationUserPlatformServiceListUserSummaries = "/base.user.v1.UserPlatformService/ListUserSummaries"
 const OperationUserPlatformServiceListUsers = "/base.user.v1.UserPlatformService/ListUsers"
 const OperationUserPlatformServiceListWechats = "/base.user.v1.UserPlatformService/ListWechats"
 const OperationUserPlatformServiceProcessThirdAccountSync = "/base.user.v1.UserPlatformService/ProcessThirdAccountSync"
@@ -252,6 +254,9 @@ type UserPlatformServiceHTTPServer interface {
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(context.Context, *UserPlatformServiceHealthRequest) (*UserPlatformServiceHealthResponse, error)
+	// ListAppSummaries 读取非小程序的全局应用摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListAppSummaries(context.Context, *UserPlatformServiceListAppSummariesRequest) (*UserPlatformServiceListAppSummariesResponse, error)
 	// ListApps 获取应用列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListApps(context.Context, *UserPlatformServiceListAppsRequest) (*UserPlatformServiceListAppsResponse, error)
@@ -264,6 +269,9 @@ type UserPlatformServiceHTTPServer interface {
 	// ListThirdAuthProviders 获取第三方 OAuth 认证配置列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListThirdAuthProviders(context.Context, *UserPlatformServiceListThirdAuthProvidersRequest) (*UserPlatformServiceListThirdAuthProvidersResponse, error)
+	// ListUserSummaries 读取通行证账号的核验及启停摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListUserSummaries(context.Context, *UserPlatformServiceListUserSummariesRequest) (*UserPlatformServiceListUserSummariesResponse, error)
 	// ListUsers 获取用户列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListUsers(context.Context, *UserPlatformServiceListUsersRequest) (*UserPlatformServiceListUsersResponse, error)
@@ -391,6 +399,8 @@ func RegisterUserPlatformServiceHTTPServer(s *http.Server, srv UserPlatformServi
 	r.Handle("POST", "/api/platform/v1/base/user/wechats:queryRows", _UserPlatformService_QueryWechatRows0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/wechats:count", _UserPlatformService_CountWechats0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/wechats:list", _UserPlatformService_ListWechats0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/user/userSummaries:list", _UserPlatformService_ListUserSummaries0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/user/appSummaries:list", _UserPlatformService_ListAppSummaries0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/uploadCredentials", _UserPlatformService_CreateUploadCredential0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/platform/v1/base/user/auth", _UserPlatformService_GetAuth0_HTTP_Handler(srv))
 	r.Handle("PATCH", "/api/platform/v1/base/user/auth", _UserPlatformService_UpdateAuth0_HTTP_Handler(srv))
@@ -1631,6 +1641,44 @@ func _UserPlatformService_ListWechats0_HTTP_Handler(srv UserPlatformServiceHTTPS
 	}
 }
 
+func _UserPlatformService_ListUserSummaries0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserPlatformServiceListUserSummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserPlatformServiceListUserSummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListUserSummaries(ctx, req.(*UserPlatformServiceListUserSummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserPlatformServiceListUserSummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _UserPlatformService_ListAppSummaries0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserPlatformServiceListAppSummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserPlatformServiceListAppSummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAppSummaries(ctx, req.(*UserPlatformServiceListAppSummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserPlatformServiceListAppSummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _UserPlatformService_CreateUploadCredential0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in UserPlatformServiceCreateUploadCredentialRequest
@@ -2060,6 +2108,9 @@ type UserPlatformServiceHTTPClient interface {
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(ctx context.Context, req *UserPlatformServiceHealthRequest, opts ...http.CallOption) (rsp *UserPlatformServiceHealthResponse, err error)
+	// ListAppSummaries 读取非小程序的全局应用摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListAppSummaries(ctx context.Context, req *UserPlatformServiceListAppSummariesRequest, opts ...http.CallOption) (rsp *UserPlatformServiceListAppSummariesResponse, err error)
 	// ListApps 获取应用列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListApps(ctx context.Context, req *UserPlatformServiceListAppsRequest, opts ...http.CallOption) (rsp *UserPlatformServiceListAppsResponse, err error)
@@ -2072,6 +2123,9 @@ type UserPlatformServiceHTTPClient interface {
 	// ListThirdAuthProviders 获取第三方 OAuth 认证配置列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListThirdAuthProviders(ctx context.Context, req *UserPlatformServiceListThirdAuthProvidersRequest, opts ...http.CallOption) (rsp *UserPlatformServiceListThirdAuthProvidersResponse, err error)
+	// ListUserSummaries 读取通行证账号的核验及启停摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ListUserSummaries(ctx context.Context, req *UserPlatformServiceListUserSummariesRequest, opts ...http.CallOption) (rsp *UserPlatformServiceListUserSummariesResponse, err error)
 	// ListUsers 获取用户列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListUsers(ctx context.Context, req *UserPlatformServiceListUsersRequest, opts ...http.CallOption) (rsp *UserPlatformServiceListUsersResponse, err error)
@@ -3112,6 +3166,25 @@ func (c *UserPlatformServiceHTTPClientImpl) Health(ctx context.Context, in *User
 	return &out, nil
 }
 
+// ListAppSummaries 读取非小程序的全局应用摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *UserPlatformServiceHTTPClientImpl) ListAppSummaries(ctx context.Context, in *UserPlatformServiceListAppSummariesRequest, opts ...http.CallOption) (*UserPlatformServiceListAppSummariesResponse, error) {
+	var out UserPlatformServiceListAppSummariesResponse
+	pattern := "/api/platform/v1/base/user/appSummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserPlatformServiceListAppSummaries),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListApps 获取应用列表
 // 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *UserPlatformServiceHTTPClientImpl) ListApps(ctx context.Context, in *UserPlatformServiceListAppsRequest, opts ...http.CallOption) (*UserPlatformServiceListAppsResponse, error) {
@@ -3179,6 +3252,25 @@ func (c *UserPlatformServiceHTTPClientImpl) ListThirdAuthProviders(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationUserPlatformServiceListThirdAuthProviders),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListUserSummaries 读取通行证账号的核验及启停摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *UserPlatformServiceHTTPClientImpl) ListUserSummaries(ctx context.Context, in *UserPlatformServiceListUserSummariesRequest, opts ...http.CallOption) (*UserPlatformServiceListUserSummariesResponse, error) {
+	var out UserPlatformServiceListUserSummariesResponse
+	pattern := "/api/platform/v1/base/user/userSummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserPlatformServiceListUserSummaries),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

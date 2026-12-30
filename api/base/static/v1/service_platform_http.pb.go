@@ -97,6 +97,7 @@ const OperationStaticPlatformServiceListImageCategories = "/base.static.v1.Stati
 const OperationStaticPlatformServiceListImages = "/base.static.v1.StaticPlatformService/ListImages"
 const OperationStaticPlatformServiceListSecrets = "/base.static.v1.StaticPlatformService/ListSecrets"
 const OperationStaticPlatformServiceListTags = "/base.static.v1.StaticPlatformService/ListTags"
+const OperationStaticPlatformServiceListUploadTaskSummaries = "/base.static.v1.StaticPlatformService/ListUploadTaskSummaries"
 const OperationStaticPlatformServiceListUploadTasks = "/base.static.v1.StaticPlatformService/ListUploadTasks"
 const OperationStaticPlatformServiceListVideoCategories = "/base.static.v1.StaticPlatformService/ListVideoCategories"
 const OperationStaticPlatformServiceListVideos = "/base.static.v1.StaticPlatformService/ListVideos"
@@ -368,6 +369,9 @@ type StaticPlatformServiceHTTPServer interface {
 	// ListTags 获取标签列表
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListTags(context.Context, *StaticPlatformServiceListTagsRequest) (*StaticPlatformServiceListTagsResponse, error)
+	// ListUploadTaskSummaries 查询本单位转存任务的运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListUploadTaskSummaries(context.Context, *StaticPlatformServiceListUploadTaskSummariesRequest) (*StaticPlatformServiceListUploadTaskSummariesResponse, error)
 	// ListUploadTasks 获取上传任务列表
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListUploadTasks(context.Context, *StaticPlatformServiceListUploadTasksRequest) (*StaticPlatformServiceListUploadTasksResponse, error)
@@ -580,6 +584,7 @@ func RegisterStaticPlatformServiceHTTPServer(s *http.Server, srv StaticPlatformS
 	r.Handle("POST", "/api/platform/v1/base/static/videoCategories:count", _StaticPlatformService_CountVideoCategories0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/static/videoCategories:list", _StaticPlatformService_ListVideoCategories0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/static/allVideoCategories:list", _StaticPlatformService_ListAllVideoCategories0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/static/uploadTaskSummaries:list", _StaticPlatformService_ListUploadTaskSummaries0_HTTP_Handler(srv))
 }
 
 func _StaticPlatformService_Health0_HTTP_Handler(srv StaticPlatformServiceHTTPServer) func(ctx http.Context) error {
@@ -2770,6 +2775,25 @@ func _StaticPlatformService_ListAllVideoCategories0_HTTP_Handler(srv StaticPlatf
 	}
 }
 
+func _StaticPlatformService_ListUploadTaskSummaries0_HTTP_Handler(srv StaticPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in StaticPlatformServiceListUploadTaskSummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationStaticPlatformServiceListUploadTaskSummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListUploadTaskSummaries(ctx, req.(*StaticPlatformServiceListUploadTaskSummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StaticPlatformServiceListUploadTaskSummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type StaticPlatformServiceHTTPClient interface {
 	// BatchGetAudioCategories 获取多个音频分类详情
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
@@ -3008,6 +3032,9 @@ type StaticPlatformServiceHTTPClient interface {
 	// ListTags 获取标签列表
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListTags(ctx context.Context, req *StaticPlatformServiceListTagsRequest, opts ...http.CallOption) (rsp *StaticPlatformServiceListTagsResponse, err error)
+	// ListUploadTaskSummaries 查询本单位转存任务的运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListUploadTaskSummaries(ctx context.Context, req *StaticPlatformServiceListUploadTaskSummariesRequest, opts ...http.CallOption) (rsp *StaticPlatformServiceListUploadTaskSummariesResponse, err error)
 	// ListUploadTasks 获取上传任务列表
 	// 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListUploadTasks(ctx context.Context, req *StaticPlatformServiceListUploadTasksRequest, opts ...http.CallOption) (rsp *StaticPlatformServiceListUploadTasksResponse, err error)
@@ -4583,6 +4610,25 @@ func (c *StaticPlatformServiceHTTPClientImpl) ListTags(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationStaticPlatformServiceListTags),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListUploadTaskSummaries 查询本单位转存任务的运维摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *StaticPlatformServiceHTTPClientImpl) ListUploadTaskSummaries(ctx context.Context, in *StaticPlatformServiceListUploadTaskSummariesRequest, opts ...http.CallOption) (*StaticPlatformServiceListUploadTaskSummariesResponse, error) {
+	var out StaticPlatformServiceListUploadTaskSummariesResponse
+	pattern := "/api/platform/v1/base/static/uploadTaskSummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationStaticPlatformServiceListUploadTaskSummaries),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

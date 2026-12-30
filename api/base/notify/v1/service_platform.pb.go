@@ -28,7 +28,7 @@ var File_base_notify_v1_service_platform_proto protoreflect.FileDescriptor
 
 const file_base_notify_v1_service_platform_proto_rawDesc = "" +
 	"\n" +
-	"%base/notify/v1/service_platform.proto\x12\x0ebase.notify.v1\x1a\x19apicommon/v1/access.proto\x1a!base/notify/v1/message_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xb6\x1d\n" +
+	"%base/notify/v1/service_platform.proto\x12\x0ebase.notify.v1\x1a\x19apicommon/v1/access.proto\x1a!base/notify/v1/message_auto.proto\x1a'base/notify/v1/message_operations.proto\x1a\x1cgoogle/api/annotations.proto2\xee&\n" +
 	"\x15NotifyPlatformService\x12\xd8\x01\n" +
 	"\x06Health\x122.base.notify.v1.NotifyPlatformServiceHealthRequest\x1a3.base.notify.v1.NotifyPlatformServiceHealthResponse\"e\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02TZ-B+\n" +
 	"\x04HEAD\x12#/api/platform/v1/base/notify/health\x12#/api/platform/v1/base/notify/health\x12\xa2\x01\n" +
@@ -51,7 +51,13 @@ const file_base_notify_v1_service_platform_proto_rawDesc = "" +
 	"\rGetMailRecord\x129.base.notify.v1.NotifyPlatformServiceGetMailRecordRequest\x1a:.base.notify.v1.NotifyPlatformServiceGetMailRecordResponse\"@\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02/\x12-/api/platform/v1/base/notify/mailRecords/{id}\x12\xd1\x01\n" +
 	"\x0fListMailRecords\x12;.base.notify.v1.NotifyPlatformServiceListMailRecordsRequest\x1a<.base.notify.v1.NotifyPlatformServiceListMailRecordsResponse\"C\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x022:\x01*\"-/api/platform/v1/base/notify/mailRecords:list\x12\xc4\x01\n" +
 	"\fGetSmsRecord\x128.base.notify.v1.NotifyPlatformServiceGetSmsRecordRequest\x1a9.base.notify.v1.NotifyPlatformServiceGetSmsRecordResponse\"?\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02.\x12,/api/platform/v1/base/notify/smsRecords/{id}\x12\xcd\x01\n" +
-	"\x0eListSmsRecords\x12:.base.notify.v1.NotifyPlatformServiceListSmsRecordsRequest\x1a;.base.notify.v1.NotifyPlatformServiceListSmsRecordsResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x021:\x01*\",/api/platform/v1/base/notify/smsRecords:listB9Z7github.com/zhixingdx/public/api/base/notify/v1;notifyv1b\x06proto3"
+	"\x0eListSmsRecords\x12:.base.notify.v1.NotifyPlatformServiceListSmsRecordsRequest\x1a;.base.notify.v1.NotifyPlatformServiceListSmsRecordsResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x021:\x01*\",/api/platform/v1/base/notify/smsRecords:list\x12\xcb\x01\n" +
+	"\x18ListMailChannelSummaries\x12/.base.notify.v1.ListMailChannelSummariesRequest\x1a0.base.notify.v1.ListMailChannelSummariesResponse\"L\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02;:\x01*\"6/api/platform/v1/base/notify/mailChannelSummaries:list\x12\xbf\x01\n" +
+	"\x15GetMailChannelSummary\x12,.base.notify.v1.GetMailChannelSummaryRequest\x1a-.base.notify.v1.GetMailChannelSummaryResponse\"I\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x028\x126/api/platform/v1/base/notify/mailChannelSummaries/{id}\x12\xcf\x01\n" +
+	"\x19ListMailDeliverySummaries\x120.base.notify.v1.ListMailDeliverySummariesRequest\x1a1.base.notify.v1.ListMailDeliverySummariesResponse\"M\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02<:\x01*\"7/api/platform/v1/base/notify/mailDeliverySummaries:list\x12\xc7\x01\n" +
+	"\x17ListSmsChannelSummaries\x12..base.notify.v1.ListSmsChannelSummariesRequest\x1a/.base.notify.v1.ListSmsChannelSummariesResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02::\x01*\"5/api/platform/v1/base/notify/smsChannelSummaries:list\x12\xbb\x01\n" +
+	"\x14GetSmsChannelSummary\x12+.base.notify.v1.GetSmsChannelSummaryRequest\x1a,.base.notify.v1.GetSmsChannelSummaryResponse\"H\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x027\x125/api/platform/v1/base/notify/smsChannelSummaries/{id}\x12\xcb\x01\n" +
+	"\x18ListSmsDeliverySummaries\x12/.base.notify.v1.ListSmsDeliverySummariesRequest\x1a0.base.notify.v1.ListSmsDeliverySummariesResponse\"L\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02;:\x01*\"6/api/platform/v1/base/notify/smsDeliverySummaries:listB9Z7github.com/zhixingdx/public/api/base/notify/v1;notifyv1b\x06proto3"
 
 var file_base_notify_v1_service_platform_proto_goTypes = []any{
 	(*NotifyPlatformServiceHealthRequest)(nil),           // 0: base.notify.v1.NotifyPlatformServiceHealthRequest
@@ -75,27 +81,39 @@ var file_base_notify_v1_service_platform_proto_goTypes = []any{
 	(*NotifyPlatformServiceListMailRecordsRequest)(nil),  // 18: base.notify.v1.NotifyPlatformServiceListMailRecordsRequest
 	(*NotifyPlatformServiceGetSmsRecordRequest)(nil),     // 19: base.notify.v1.NotifyPlatformServiceGetSmsRecordRequest
 	(*NotifyPlatformServiceListSmsRecordsRequest)(nil),   // 20: base.notify.v1.NotifyPlatformServiceListSmsRecordsRequest
-	(*NotifyPlatformServiceHealthResponse)(nil),          // 21: base.notify.v1.NotifyPlatformServiceHealthResponse
-	(*CreateMailConfigResponse)(nil),                     // 22: base.notify.v1.CreateMailConfigResponse
-	(*UpdateMailConfigResponse)(nil),                     // 23: base.notify.v1.UpdateMailConfigResponse
-	(*EnableMailConfigResponse)(nil),                     // 24: base.notify.v1.EnableMailConfigResponse
-	(*DisableMailConfigResponse)(nil),                    // 25: base.notify.v1.DisableMailConfigResponse
-	(*DeleteMailConfigResponse)(nil),                     // 26: base.notify.v1.DeleteMailConfigResponse
-	(*RestoreMailConfigResponse)(nil),                    // 27: base.notify.v1.RestoreMailConfigResponse
-	(*GetMailConfigResponse)(nil),                        // 28: base.notify.v1.GetMailConfigResponse
-	(*ListMailConfigsResponse)(nil),                      // 29: base.notify.v1.ListMailConfigsResponse
-	(*CreateSmsConfigResponse)(nil),                      // 30: base.notify.v1.CreateSmsConfigResponse
-	(*UpdateSmsConfigResponse)(nil),                      // 31: base.notify.v1.UpdateSmsConfigResponse
-	(*EnableSmsConfigResponse)(nil),                      // 32: base.notify.v1.EnableSmsConfigResponse
-	(*DisableSmsConfigResponse)(nil),                     // 33: base.notify.v1.DisableSmsConfigResponse
-	(*DeleteSmsConfigResponse)(nil),                      // 34: base.notify.v1.DeleteSmsConfigResponse
-	(*RestoreSmsConfigResponse)(nil),                     // 35: base.notify.v1.RestoreSmsConfigResponse
-	(*GetSmsConfigResponse)(nil),                         // 36: base.notify.v1.GetSmsConfigResponse
-	(*ListSmsConfigsResponse)(nil),                       // 37: base.notify.v1.ListSmsConfigsResponse
-	(*NotifyPlatformServiceGetMailRecordResponse)(nil),   // 38: base.notify.v1.NotifyPlatformServiceGetMailRecordResponse
-	(*NotifyPlatformServiceListMailRecordsResponse)(nil), // 39: base.notify.v1.NotifyPlatformServiceListMailRecordsResponse
-	(*NotifyPlatformServiceGetSmsRecordResponse)(nil),    // 40: base.notify.v1.NotifyPlatformServiceGetSmsRecordResponse
-	(*NotifyPlatformServiceListSmsRecordsResponse)(nil),  // 41: base.notify.v1.NotifyPlatformServiceListSmsRecordsResponse
+	(*ListMailChannelSummariesRequest)(nil),              // 21: base.notify.v1.ListMailChannelSummariesRequest
+	(*GetMailChannelSummaryRequest)(nil),                 // 22: base.notify.v1.GetMailChannelSummaryRequest
+	(*ListMailDeliverySummariesRequest)(nil),             // 23: base.notify.v1.ListMailDeliverySummariesRequest
+	(*ListSmsChannelSummariesRequest)(nil),               // 24: base.notify.v1.ListSmsChannelSummariesRequest
+	(*GetSmsChannelSummaryRequest)(nil),                  // 25: base.notify.v1.GetSmsChannelSummaryRequest
+	(*ListSmsDeliverySummariesRequest)(nil),              // 26: base.notify.v1.ListSmsDeliverySummariesRequest
+	(*NotifyPlatformServiceHealthResponse)(nil),          // 27: base.notify.v1.NotifyPlatformServiceHealthResponse
+	(*CreateMailConfigResponse)(nil),                     // 28: base.notify.v1.CreateMailConfigResponse
+	(*UpdateMailConfigResponse)(nil),                     // 29: base.notify.v1.UpdateMailConfigResponse
+	(*EnableMailConfigResponse)(nil),                     // 30: base.notify.v1.EnableMailConfigResponse
+	(*DisableMailConfigResponse)(nil),                    // 31: base.notify.v1.DisableMailConfigResponse
+	(*DeleteMailConfigResponse)(nil),                     // 32: base.notify.v1.DeleteMailConfigResponse
+	(*RestoreMailConfigResponse)(nil),                    // 33: base.notify.v1.RestoreMailConfigResponse
+	(*GetMailConfigResponse)(nil),                        // 34: base.notify.v1.GetMailConfigResponse
+	(*ListMailConfigsResponse)(nil),                      // 35: base.notify.v1.ListMailConfigsResponse
+	(*CreateSmsConfigResponse)(nil),                      // 36: base.notify.v1.CreateSmsConfigResponse
+	(*UpdateSmsConfigResponse)(nil),                      // 37: base.notify.v1.UpdateSmsConfigResponse
+	(*EnableSmsConfigResponse)(nil),                      // 38: base.notify.v1.EnableSmsConfigResponse
+	(*DisableSmsConfigResponse)(nil),                     // 39: base.notify.v1.DisableSmsConfigResponse
+	(*DeleteSmsConfigResponse)(nil),                      // 40: base.notify.v1.DeleteSmsConfigResponse
+	(*RestoreSmsConfigResponse)(nil),                     // 41: base.notify.v1.RestoreSmsConfigResponse
+	(*GetSmsConfigResponse)(nil),                         // 42: base.notify.v1.GetSmsConfigResponse
+	(*ListSmsConfigsResponse)(nil),                       // 43: base.notify.v1.ListSmsConfigsResponse
+	(*NotifyPlatformServiceGetMailRecordResponse)(nil),   // 44: base.notify.v1.NotifyPlatformServiceGetMailRecordResponse
+	(*NotifyPlatformServiceListMailRecordsResponse)(nil), // 45: base.notify.v1.NotifyPlatformServiceListMailRecordsResponse
+	(*NotifyPlatformServiceGetSmsRecordResponse)(nil),    // 46: base.notify.v1.NotifyPlatformServiceGetSmsRecordResponse
+	(*NotifyPlatformServiceListSmsRecordsResponse)(nil),  // 47: base.notify.v1.NotifyPlatformServiceListSmsRecordsResponse
+	(*ListMailChannelSummariesResponse)(nil),             // 48: base.notify.v1.ListMailChannelSummariesResponse
+	(*GetMailChannelSummaryResponse)(nil),                // 49: base.notify.v1.GetMailChannelSummaryResponse
+	(*ListMailDeliverySummariesResponse)(nil),            // 50: base.notify.v1.ListMailDeliverySummariesResponse
+	(*ListSmsChannelSummariesResponse)(nil),              // 51: base.notify.v1.ListSmsChannelSummariesResponse
+	(*GetSmsChannelSummaryResponse)(nil),                 // 52: base.notify.v1.GetSmsChannelSummaryResponse
+	(*ListSmsDeliverySummariesResponse)(nil),             // 53: base.notify.v1.ListSmsDeliverySummariesResponse
 }
 var file_base_notify_v1_service_platform_proto_depIdxs = []int32{
 	0,  // 0: base.notify.v1.NotifyPlatformService.Health:input_type -> base.notify.v1.NotifyPlatformServiceHealthRequest
@@ -119,29 +137,41 @@ var file_base_notify_v1_service_platform_proto_depIdxs = []int32{
 	18, // 18: base.notify.v1.NotifyPlatformService.ListMailRecords:input_type -> base.notify.v1.NotifyPlatformServiceListMailRecordsRequest
 	19, // 19: base.notify.v1.NotifyPlatformService.GetSmsRecord:input_type -> base.notify.v1.NotifyPlatformServiceGetSmsRecordRequest
 	20, // 20: base.notify.v1.NotifyPlatformService.ListSmsRecords:input_type -> base.notify.v1.NotifyPlatformServiceListSmsRecordsRequest
-	21, // 21: base.notify.v1.NotifyPlatformService.Health:output_type -> base.notify.v1.NotifyPlatformServiceHealthResponse
-	22, // 22: base.notify.v1.NotifyPlatformService.CreateMailConfig:output_type -> base.notify.v1.CreateMailConfigResponse
-	23, // 23: base.notify.v1.NotifyPlatformService.UpdateMailConfig:output_type -> base.notify.v1.UpdateMailConfigResponse
-	24, // 24: base.notify.v1.NotifyPlatformService.EnableMailConfig:output_type -> base.notify.v1.EnableMailConfigResponse
-	25, // 25: base.notify.v1.NotifyPlatformService.DisableMailConfig:output_type -> base.notify.v1.DisableMailConfigResponse
-	26, // 26: base.notify.v1.NotifyPlatformService.DeleteMailConfig:output_type -> base.notify.v1.DeleteMailConfigResponse
-	27, // 27: base.notify.v1.NotifyPlatformService.RestoreMailConfig:output_type -> base.notify.v1.RestoreMailConfigResponse
-	28, // 28: base.notify.v1.NotifyPlatformService.GetMailConfig:output_type -> base.notify.v1.GetMailConfigResponse
-	29, // 29: base.notify.v1.NotifyPlatformService.ListMailConfigs:output_type -> base.notify.v1.ListMailConfigsResponse
-	30, // 30: base.notify.v1.NotifyPlatformService.CreateSmsConfig:output_type -> base.notify.v1.CreateSmsConfigResponse
-	31, // 31: base.notify.v1.NotifyPlatformService.UpdateSmsConfig:output_type -> base.notify.v1.UpdateSmsConfigResponse
-	32, // 32: base.notify.v1.NotifyPlatformService.EnableSmsConfig:output_type -> base.notify.v1.EnableSmsConfigResponse
-	33, // 33: base.notify.v1.NotifyPlatformService.DisableSmsConfig:output_type -> base.notify.v1.DisableSmsConfigResponse
-	34, // 34: base.notify.v1.NotifyPlatformService.DeleteSmsConfig:output_type -> base.notify.v1.DeleteSmsConfigResponse
-	35, // 35: base.notify.v1.NotifyPlatformService.RestoreSmsConfig:output_type -> base.notify.v1.RestoreSmsConfigResponse
-	36, // 36: base.notify.v1.NotifyPlatformService.GetSmsConfig:output_type -> base.notify.v1.GetSmsConfigResponse
-	37, // 37: base.notify.v1.NotifyPlatformService.ListSmsConfigs:output_type -> base.notify.v1.ListSmsConfigsResponse
-	38, // 38: base.notify.v1.NotifyPlatformService.GetMailRecord:output_type -> base.notify.v1.NotifyPlatformServiceGetMailRecordResponse
-	39, // 39: base.notify.v1.NotifyPlatformService.ListMailRecords:output_type -> base.notify.v1.NotifyPlatformServiceListMailRecordsResponse
-	40, // 40: base.notify.v1.NotifyPlatformService.GetSmsRecord:output_type -> base.notify.v1.NotifyPlatformServiceGetSmsRecordResponse
-	41, // 41: base.notify.v1.NotifyPlatformService.ListSmsRecords:output_type -> base.notify.v1.NotifyPlatformServiceListSmsRecordsResponse
-	21, // [21:42] is the sub-list for method output_type
-	0,  // [0:21] is the sub-list for method input_type
+	21, // 21: base.notify.v1.NotifyPlatformService.ListMailChannelSummaries:input_type -> base.notify.v1.ListMailChannelSummariesRequest
+	22, // 22: base.notify.v1.NotifyPlatformService.GetMailChannelSummary:input_type -> base.notify.v1.GetMailChannelSummaryRequest
+	23, // 23: base.notify.v1.NotifyPlatformService.ListMailDeliverySummaries:input_type -> base.notify.v1.ListMailDeliverySummariesRequest
+	24, // 24: base.notify.v1.NotifyPlatformService.ListSmsChannelSummaries:input_type -> base.notify.v1.ListSmsChannelSummariesRequest
+	25, // 25: base.notify.v1.NotifyPlatformService.GetSmsChannelSummary:input_type -> base.notify.v1.GetSmsChannelSummaryRequest
+	26, // 26: base.notify.v1.NotifyPlatformService.ListSmsDeliverySummaries:input_type -> base.notify.v1.ListSmsDeliverySummariesRequest
+	27, // 27: base.notify.v1.NotifyPlatformService.Health:output_type -> base.notify.v1.NotifyPlatformServiceHealthResponse
+	28, // 28: base.notify.v1.NotifyPlatformService.CreateMailConfig:output_type -> base.notify.v1.CreateMailConfigResponse
+	29, // 29: base.notify.v1.NotifyPlatformService.UpdateMailConfig:output_type -> base.notify.v1.UpdateMailConfigResponse
+	30, // 30: base.notify.v1.NotifyPlatformService.EnableMailConfig:output_type -> base.notify.v1.EnableMailConfigResponse
+	31, // 31: base.notify.v1.NotifyPlatformService.DisableMailConfig:output_type -> base.notify.v1.DisableMailConfigResponse
+	32, // 32: base.notify.v1.NotifyPlatformService.DeleteMailConfig:output_type -> base.notify.v1.DeleteMailConfigResponse
+	33, // 33: base.notify.v1.NotifyPlatformService.RestoreMailConfig:output_type -> base.notify.v1.RestoreMailConfigResponse
+	34, // 34: base.notify.v1.NotifyPlatformService.GetMailConfig:output_type -> base.notify.v1.GetMailConfigResponse
+	35, // 35: base.notify.v1.NotifyPlatformService.ListMailConfigs:output_type -> base.notify.v1.ListMailConfigsResponse
+	36, // 36: base.notify.v1.NotifyPlatformService.CreateSmsConfig:output_type -> base.notify.v1.CreateSmsConfigResponse
+	37, // 37: base.notify.v1.NotifyPlatformService.UpdateSmsConfig:output_type -> base.notify.v1.UpdateSmsConfigResponse
+	38, // 38: base.notify.v1.NotifyPlatformService.EnableSmsConfig:output_type -> base.notify.v1.EnableSmsConfigResponse
+	39, // 39: base.notify.v1.NotifyPlatformService.DisableSmsConfig:output_type -> base.notify.v1.DisableSmsConfigResponse
+	40, // 40: base.notify.v1.NotifyPlatformService.DeleteSmsConfig:output_type -> base.notify.v1.DeleteSmsConfigResponse
+	41, // 41: base.notify.v1.NotifyPlatformService.RestoreSmsConfig:output_type -> base.notify.v1.RestoreSmsConfigResponse
+	42, // 42: base.notify.v1.NotifyPlatformService.GetSmsConfig:output_type -> base.notify.v1.GetSmsConfigResponse
+	43, // 43: base.notify.v1.NotifyPlatformService.ListSmsConfigs:output_type -> base.notify.v1.ListSmsConfigsResponse
+	44, // 44: base.notify.v1.NotifyPlatformService.GetMailRecord:output_type -> base.notify.v1.NotifyPlatformServiceGetMailRecordResponse
+	45, // 45: base.notify.v1.NotifyPlatformService.ListMailRecords:output_type -> base.notify.v1.NotifyPlatformServiceListMailRecordsResponse
+	46, // 46: base.notify.v1.NotifyPlatformService.GetSmsRecord:output_type -> base.notify.v1.NotifyPlatformServiceGetSmsRecordResponse
+	47, // 47: base.notify.v1.NotifyPlatformService.ListSmsRecords:output_type -> base.notify.v1.NotifyPlatformServiceListSmsRecordsResponse
+	48, // 48: base.notify.v1.NotifyPlatformService.ListMailChannelSummaries:output_type -> base.notify.v1.ListMailChannelSummariesResponse
+	49, // 49: base.notify.v1.NotifyPlatformService.GetMailChannelSummary:output_type -> base.notify.v1.GetMailChannelSummaryResponse
+	50, // 50: base.notify.v1.NotifyPlatformService.ListMailDeliverySummaries:output_type -> base.notify.v1.ListMailDeliverySummariesResponse
+	51, // 51: base.notify.v1.NotifyPlatformService.ListSmsChannelSummaries:output_type -> base.notify.v1.ListSmsChannelSummariesResponse
+	52, // 52: base.notify.v1.NotifyPlatformService.GetSmsChannelSummary:output_type -> base.notify.v1.GetSmsChannelSummaryResponse
+	53, // 53: base.notify.v1.NotifyPlatformService.ListSmsDeliverySummaries:output_type -> base.notify.v1.ListSmsDeliverySummariesResponse
+	27, // [27:54] is the sub-list for method output_type
+	0,  // [0:27] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
@@ -153,6 +183,7 @@ func file_base_notify_v1_service_platform_proto_init() {
 		return
 	}
 	file_base_notify_v1_message_auto_proto_init()
+	file_base_notify_v1_message_operations_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

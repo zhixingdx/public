@@ -210,4 +210,111 @@ service AssessmentMemberService {
       body: "*"
     };
   }
+  // 查询本人可办理的独立评分任务。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc ListMyEvaluationTasks(AssessmentMemberServiceListMyEvaluationTasksRequest) returns (AssessmentMemberServiceListMyEvaluationTasksResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {
+      post: "/api/member/v1/shared/assessment/me/evaluations:list"
+      body: "*"
+    };
+  }
+  // 回读本人的评分表、草稿与交分。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc GetMyEvaluationTask(AssessmentMemberServiceGetMyEvaluationTaskRequest) returns (AssessmentMemberServiceGetMyEvaluationTaskResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {
+      post: "/api/member/v1/shared/assessment/me/evaluations:detail"
+      body: "*"
+    };
+  }
+  // 保存本人评分草稿。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc SaveMyRating(AssessmentMemberServiceSaveMyRatingRequest) returns (AssessmentMemberServiceSaveMyRatingResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {
+      post: "/api/member/v1/shared/assessment/me/evaluations:save"
+      body: "*"
+    };
+  }
+  // 正式交分并封存原件。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc SubmitMyRating(AssessmentMemberServiceSubmitMyRatingRequest) returns (AssessmentMemberServiceSubmitMyRatingResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {
+      post: "/api/member/v1/shared/assessment/me/evaluations:submit"
+      body: "*"
+    };
+  }
+  // 为本人已公布的作答生成私有报告。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc IssueMyReport(AssessmentMemberServiceIssueMyReportRequest) returns (AssessmentMemberServiceIssueMyReportResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {
+      post: "/api/member/v1/shared/assessment/me/reports:issue"
+      body: "*"
+    };
+  }
+  // 列出当前仍有权读取的签发版。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc ListMyReports(AssessmentMemberServiceListMyReportsRequest) returns (AssessmentMemberServiceListMyReportsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {
+      post: "/api/member/v1/shared/assessment/me/reports:list"
+      body: "*"
+    };
+  }
+  // 重新核验报告依赖并审计本人读取。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc GetMyReport(AssessmentMemberServiceGetMyReportRequest) returns (AssessmentMemberServiceGetMyReportResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {get: "/api/member/v1/shared/assessment/me/reports/{edition_id}"};
+  }
+  // 按授权生成短期报告文件或压缩包。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc ExportMyReports(AssessmentMemberServiceExportMyReportsRequest) returns (AssessmentMemberServiceExportMyReportsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {
+      post: "/api/member/v1/shared/assessment/me/reports:export"
+      body: "*"
+    };
+  }
+  // 下载前逐份复核授权、有效期和输入版本。
+  // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+  rpc DownloadMyReport(AssessmentMemberServiceDownloadMyReportRequest) returns (AssessmentMemberServiceDownloadMyReportResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SITE
+    };
+    option (google.api.http) = {get: "/api/member/v1/shared/assessment/me/reportArtifacts/{artifact_id}"};
+  }
 }

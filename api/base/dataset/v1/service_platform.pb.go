@@ -28,7 +28,7 @@ var File_base_dataset_v1_service_platform_proto protoreflect.FileDescriptor
 
 const file_base_dataset_v1_service_platform_proto_rawDesc = "" +
 	"\n" +
-	"&base/dataset/v1/service_platform.proto\x12\x0fbase.dataset.v1\x1a\x19apicommon/v1/access.proto\x1a\"base/dataset/v1/message_auto.proto\x1a*base/dataset/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2Ǖ\x01\n" +
+	"&base/dataset/v1/service_platform.proto\x12\x0fbase.dataset.v1\x1a\x19apicommon/v1/access.proto\x1a\"base/dataset/v1/message_auto.proto\x1a*base/dataset/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xa1\x9a\x01\n" +
 	"\x16DatasetPlatformService\x12\xde\x01\n" +
 	"\x06Health\x124.base.dataset.v1.DatasetPlatformServiceHealthRequest\x1a5.base.dataset.v1.DatasetPlatformServiceHealthResponse\"g\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02VZ.B,\n" +
 	"\x04HEAD\x12$/api/platform/v1/base/dataset/health\x12$/api/platform/v1/base/dataset/health\x12\xd1\x01\n" +
@@ -111,171 +111,177 @@ const file_base_dataset_v1_service_platform_proto_rawDesc = "" +
 	"\x17CountDataSchemaVersions\x12E.base.dataset.v1.DatasetPlatformServiceCountDataSchemaVersionsRequest\x1aF.base.dataset.v1.DatasetPlatformServiceCountDataSchemaVersionsResponse\"L\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02;:\x01*\"6/api/platform/v1/base/dataset/dataSchemaVersions:count\x12\xf2\x01\n" +
 	"\x16ListDataSchemaVersions\x12D.base.dataset.v1.DatasetPlatformServiceListDataSchemaVersionsRequest\x1aE.base.dataset.v1.DatasetPlatformServiceListDataSchemaVersionsResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02::\x01*\"5/api/platform/v1/base/dataset/dataSchemaVersions:list\x12\xe9\x01\n" +
 	"\x16CreateUploadCredential\x12D.base.dataset.v1.DatasetPlatformServiceCreateUploadCredentialRequest\x1aE.base.dataset.v1.DatasetPlatformServiceCreateUploadCredentialResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x024:\x01*\"//api/platform/v1/base/dataset/uploadCredentials\x12\xed\x01\n" +
-	"\x14SetDatasetVisibility\x12B.base.dataset.v1.DatasetPlatformServiceSetDatasetVisibilityRequest\x1aC.base.dataset.v1.DatasetPlatformServiceSetDatasetVisibilityResponse\"L\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02>:\x01*\"9/api/platform/v1/base/dataset/datasets/{id}:setVisibilityB;Z9github.com/zhixingdx/public/api/base/dataset/v1;datasetv1b\x06proto3"
+	"\x14SetDatasetVisibility\x12B.base.dataset.v1.DatasetPlatformServiceSetDatasetVisibilityRequest\x1aC.base.dataset.v1.DatasetPlatformServiceSetDatasetVisibilityResponse\"L\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02>:\x01*\"9/api/platform/v1/base/dataset/datasets/{id}:setVisibility\x12\xaa\x02\n" +
+	"$ActivateDataObjectVersionWithSummary\x12R.base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest\x1aS.base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse\"Y\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02K:\x01*\"F/api/platform/v1/base/dataset/dataObjectVersionSummaries/{id}:activate\x12\xaa\x02\n" +
+	"$ActivateDataSchemaVersionWithSummary\x12R.base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest\x1aS.base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse\"Y\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02K:\x01*\"F/api/platform/v1/base/dataset/dataSchemaVersionSummaries/{id}:activateB;Z9github.com/zhixingdx/public/api/base/dataset/v1;datasetv1b\x06proto3"
 
 var file_base_dataset_v1_service_platform_proto_goTypes = []any{
-	(*DatasetPlatformServiceHealthRequest)(nil),                           // 0: base.dataset.v1.DatasetPlatformServiceHealthRequest
-	(*DatasetPlatformServiceCreateDataObjectRequest)(nil),                 // 1: base.dataset.v1.DatasetPlatformServiceCreateDataObjectRequest
-	(*DatasetPlatformServiceGetDataObjectRequest)(nil),                    // 2: base.dataset.v1.DatasetPlatformServiceGetDataObjectRequest
-	(*DatasetPlatformServiceBatchGetDataObjectsRequest)(nil),              // 3: base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectsRequest
-	(*DatasetPlatformServiceFindUniqueDataObjectRequest)(nil),             // 4: base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectRequest
-	(*DatasetPlatformServiceQueryDataObjectRowsRequest)(nil),              // 5: base.dataset.v1.DatasetPlatformServiceQueryDataObjectRowsRequest
-	(*DatasetPlatformServiceCountDataObjectsRequest)(nil),                 // 6: base.dataset.v1.DatasetPlatformServiceCountDataObjectsRequest
-	(*DatasetPlatformServiceListDataObjectsRequest)(nil),                  // 7: base.dataset.v1.DatasetPlatformServiceListDataObjectsRequest
-	(*DatasetPlatformServiceEnableDataObjectsRequest)(nil),                // 8: base.dataset.v1.DatasetPlatformServiceEnableDataObjectsRequest
-	(*DatasetPlatformServiceDisableDataObjectsRequest)(nil),               // 9: base.dataset.v1.DatasetPlatformServiceDisableDataObjectsRequest
-	(*DatasetPlatformServiceCreateDataObjectDraftRequest)(nil),            // 10: base.dataset.v1.DatasetPlatformServiceCreateDataObjectDraftRequest
-	(*DatasetPlatformServiceReviseDataObjectDraftRequest)(nil),            // 11: base.dataset.v1.DatasetPlatformServiceReviseDataObjectDraftRequest
-	(*DatasetPlatformServicePublishDataObjectDraftRequest)(nil),           // 12: base.dataset.v1.DatasetPlatformServicePublishDataObjectDraftRequest
-	(*DatasetPlatformServiceDiscardDataObjectDraftRequest)(nil),           // 13: base.dataset.v1.DatasetPlatformServiceDiscardDataObjectDraftRequest
-	(*DatasetPlatformServiceDeprecateDataObjectVersionRequest)(nil),       // 14: base.dataset.v1.DatasetPlatformServiceDeprecateDataObjectVersionRequest
-	(*DatasetPlatformServiceActivateDataObjectVersionRequest)(nil),        // 15: base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionRequest
-	(*DatasetPlatformServiceUpdateDataObjectVersionMetadataRequest)(nil),  // 16: base.dataset.v1.DatasetPlatformServiceUpdateDataObjectVersionMetadataRequest
-	(*DatasetPlatformServiceGetDataObjectVersionRequest)(nil),             // 17: base.dataset.v1.DatasetPlatformServiceGetDataObjectVersionRequest
-	(*DatasetPlatformServiceBatchGetDataObjectVersionsRequest)(nil),       // 18: base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectVersionsRequest
-	(*DatasetPlatformServiceFindUniqueDataObjectVersionRequest)(nil),      // 19: base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectVersionRequest
-	(*DatasetPlatformServiceQueryDataObjectVersionRowsRequest)(nil),       // 20: base.dataset.v1.DatasetPlatformServiceQueryDataObjectVersionRowsRequest
-	(*DatasetPlatformServiceCountDataObjectVersionsRequest)(nil),          // 21: base.dataset.v1.DatasetPlatformServiceCountDataObjectVersionsRequest
-	(*DatasetPlatformServiceListDataObjectVersionsRequest)(nil),           // 22: base.dataset.v1.DatasetPlatformServiceListDataObjectVersionsRequest
-	(*DatasetPlatformServiceCreateDataSchemaRequest)(nil),                 // 23: base.dataset.v1.DatasetPlatformServiceCreateDataSchemaRequest
-	(*DatasetPlatformServiceGetDataSchemaRequest)(nil),                    // 24: base.dataset.v1.DatasetPlatformServiceGetDataSchemaRequest
-	(*DatasetPlatformServiceBatchGetDataSchemasRequest)(nil),              // 25: base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemasRequest
-	(*DatasetPlatformServiceFindUniqueDataSchemaRequest)(nil),             // 26: base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaRequest
-	(*DatasetPlatformServiceQueryDataSchemaRowsRequest)(nil),              // 27: base.dataset.v1.DatasetPlatformServiceQueryDataSchemaRowsRequest
-	(*DatasetPlatformServiceCountDataSchemasRequest)(nil),                 // 28: base.dataset.v1.DatasetPlatformServiceCountDataSchemasRequest
-	(*DatasetPlatformServiceListDataSchemasRequest)(nil),                  // 29: base.dataset.v1.DatasetPlatformServiceListDataSchemasRequest
-	(*DatasetPlatformServiceEnableDataSchemasRequest)(nil),                // 30: base.dataset.v1.DatasetPlatformServiceEnableDataSchemasRequest
-	(*DatasetPlatformServiceDisableDataSchemasRequest)(nil),               // 31: base.dataset.v1.DatasetPlatformServiceDisableDataSchemasRequest
-	(*DatasetPlatformServiceCreateDataSchemaDraftRequest)(nil),            // 32: base.dataset.v1.DatasetPlatformServiceCreateDataSchemaDraftRequest
-	(*DatasetPlatformServiceReviseDataSchemaDraftRequest)(nil),            // 33: base.dataset.v1.DatasetPlatformServiceReviseDataSchemaDraftRequest
-	(*DatasetPlatformServicePublishDataSchemaDraftRequest)(nil),           // 34: base.dataset.v1.DatasetPlatformServicePublishDataSchemaDraftRequest
-	(*DatasetPlatformServiceDiscardDataSchemaDraftRequest)(nil),           // 35: base.dataset.v1.DatasetPlatformServiceDiscardDataSchemaDraftRequest
-	(*DatasetPlatformServiceDeprecateDataSchemaVersionRequest)(nil),       // 36: base.dataset.v1.DatasetPlatformServiceDeprecateDataSchemaVersionRequest
-	(*DatasetPlatformServiceActivateDataSchemaVersionRequest)(nil),        // 37: base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionRequest
-	(*DatasetPlatformServiceUpdateDataSchemaVersionMetadataRequest)(nil),  // 38: base.dataset.v1.DatasetPlatformServiceUpdateDataSchemaVersionMetadataRequest
-	(*DatasetPlatformServiceCreateDictionaryRequest)(nil),                 // 39: base.dataset.v1.DatasetPlatformServiceCreateDictionaryRequest
-	(*DatasetPlatformServiceGetDictionaryRequest)(nil),                    // 40: base.dataset.v1.DatasetPlatformServiceGetDictionaryRequest
-	(*DatasetPlatformServiceBatchGetDictionariesRequest)(nil),             // 41: base.dataset.v1.DatasetPlatformServiceBatchGetDictionariesRequest
-	(*DatasetPlatformServiceFindUniqueDictionaryRequest)(nil),             // 42: base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryRequest
-	(*DatasetPlatformServiceQueryDictionaryRowsRequest)(nil),              // 43: base.dataset.v1.DatasetPlatformServiceQueryDictionaryRowsRequest
-	(*DatasetPlatformServiceCountDictionariesRequest)(nil),                // 44: base.dataset.v1.DatasetPlatformServiceCountDictionariesRequest
-	(*DatasetPlatformServiceListDictionariesRequest)(nil),                 // 45: base.dataset.v1.DatasetPlatformServiceListDictionariesRequest
-	(*DatasetPlatformServiceEnableDictionariesRequest)(nil),               // 46: base.dataset.v1.DatasetPlatformServiceEnableDictionariesRequest
-	(*DatasetPlatformServiceDisableDictionariesRequest)(nil),              // 47: base.dataset.v1.DatasetPlatformServiceDisableDictionariesRequest
-	(*DatasetPlatformServiceCreateDictionaryDraftRequest)(nil),            // 48: base.dataset.v1.DatasetPlatformServiceCreateDictionaryDraftRequest
-	(*DatasetPlatformServiceReviseDictionaryDraftRequest)(nil),            // 49: base.dataset.v1.DatasetPlatformServiceReviseDictionaryDraftRequest
-	(*DatasetPlatformServicePublishDictionaryDraftRequest)(nil),           // 50: base.dataset.v1.DatasetPlatformServicePublishDictionaryDraftRequest
-	(*DatasetPlatformServiceDiscardDictionaryDraftRequest)(nil),           // 51: base.dataset.v1.DatasetPlatformServiceDiscardDictionaryDraftRequest
-	(*DatasetPlatformServiceDeprecateDictionaryVersionRequest)(nil),       // 52: base.dataset.v1.DatasetPlatformServiceDeprecateDictionaryVersionRequest
-	(*DatasetPlatformServiceActivateDictionaryVersionRequest)(nil),        // 53: base.dataset.v1.DatasetPlatformServiceActivateDictionaryVersionRequest
-	(*DatasetPlatformServiceUpdateDictionaryVersionMetadataRequest)(nil),  // 54: base.dataset.v1.DatasetPlatformServiceUpdateDictionaryVersionMetadataRequest
-	(*DatasetPlatformServiceGetDictionaryVersionRequest)(nil),             // 55: base.dataset.v1.DatasetPlatformServiceGetDictionaryVersionRequest
-	(*DatasetPlatformServiceBatchGetDictionaryVersionsRequest)(nil),       // 56: base.dataset.v1.DatasetPlatformServiceBatchGetDictionaryVersionsRequest
-	(*DatasetPlatformServiceFindUniqueDictionaryVersionRequest)(nil),      // 57: base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryVersionRequest
-	(*DatasetPlatformServiceQueryDictionaryVersionRowsRequest)(nil),       // 58: base.dataset.v1.DatasetPlatformServiceQueryDictionaryVersionRowsRequest
-	(*DatasetPlatformServiceCountDictionaryVersionsRequest)(nil),          // 59: base.dataset.v1.DatasetPlatformServiceCountDictionaryVersionsRequest
-	(*DatasetPlatformServiceListDictionaryVersionsRequest)(nil),           // 60: base.dataset.v1.DatasetPlatformServiceListDictionaryVersionsRequest
-	(*DatasetPlatformServiceRestoreRegionRequest)(nil),                    // 61: base.dataset.v1.DatasetPlatformServiceRestoreRegionRequest
-	(*DatasetPlatformServiceCreateRegionRequest)(nil),                     // 62: base.dataset.v1.DatasetPlatformServiceCreateRegionRequest
-	(*DatasetPlatformServiceUpdateRegionRequest)(nil),                     // 63: base.dataset.v1.DatasetPlatformServiceUpdateRegionRequest
-	(*DatasetPlatformServiceGetRegionRequest)(nil),                        // 64: base.dataset.v1.DatasetPlatformServiceGetRegionRequest
-	(*DatasetPlatformServiceBatchGetRegionsRequest)(nil),                  // 65: base.dataset.v1.DatasetPlatformServiceBatchGetRegionsRequest
-	(*DatasetPlatformServiceDeleteRegionsRequest)(nil),                    // 66: base.dataset.v1.DatasetPlatformServiceDeleteRegionsRequest
-	(*DatasetPlatformServiceFindUniqueRegionRequest)(nil),                 // 67: base.dataset.v1.DatasetPlatformServiceFindUniqueRegionRequest
-	(*DatasetPlatformServiceQueryRegionRowsRequest)(nil),                  // 68: base.dataset.v1.DatasetPlatformServiceQueryRegionRowsRequest
-	(*DatasetPlatformServiceCountRegionsRequest)(nil),                     // 69: base.dataset.v1.DatasetPlatformServiceCountRegionsRequest
-	(*DatasetPlatformServiceListRegionsRequest)(nil),                      // 70: base.dataset.v1.DatasetPlatformServiceListRegionsRequest
-	(*DatasetPlatformServiceEnableRegionsRequest)(nil),                    // 71: base.dataset.v1.DatasetPlatformServiceEnableRegionsRequest
-	(*DatasetPlatformServiceDisableRegionsRequest)(nil),                   // 72: base.dataset.v1.DatasetPlatformServiceDisableRegionsRequest
-	(*DatasetPlatformServiceGetDataSchemaVersionRequest)(nil),             // 73: base.dataset.v1.DatasetPlatformServiceGetDataSchemaVersionRequest
-	(*DatasetPlatformServiceBatchGetDataSchemaVersionsRequest)(nil),       // 74: base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemaVersionsRequest
-	(*DatasetPlatformServiceFindUniqueDataSchemaVersionRequest)(nil),      // 75: base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaVersionRequest
-	(*DatasetPlatformServiceQueryDataSchemaVersionRowsRequest)(nil),       // 76: base.dataset.v1.DatasetPlatformServiceQueryDataSchemaVersionRowsRequest
-	(*DatasetPlatformServiceCountDataSchemaVersionsRequest)(nil),          // 77: base.dataset.v1.DatasetPlatformServiceCountDataSchemaVersionsRequest
-	(*DatasetPlatformServiceListDataSchemaVersionsRequest)(nil),           // 78: base.dataset.v1.DatasetPlatformServiceListDataSchemaVersionsRequest
-	(*DatasetPlatformServiceCreateUploadCredentialRequest)(nil),           // 79: base.dataset.v1.DatasetPlatformServiceCreateUploadCredentialRequest
-	(*DatasetPlatformServiceSetDatasetVisibilityRequest)(nil),             // 80: base.dataset.v1.DatasetPlatformServiceSetDatasetVisibilityRequest
-	(*DatasetPlatformServiceHealthResponse)(nil),                          // 81: base.dataset.v1.DatasetPlatformServiceHealthResponse
-	(*DatasetPlatformServiceCreateDataObjectResponse)(nil),                // 82: base.dataset.v1.DatasetPlatformServiceCreateDataObjectResponse
-	(*DatasetPlatformServiceGetDataObjectResponse)(nil),                   // 83: base.dataset.v1.DatasetPlatformServiceGetDataObjectResponse
-	(*DatasetPlatformServiceBatchGetDataObjectsResponse)(nil),             // 84: base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectsResponse
-	(*DatasetPlatformServiceFindUniqueDataObjectResponse)(nil),            // 85: base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectResponse
-	(*DatasetPlatformServiceQueryDataObjectRowsResponse)(nil),             // 86: base.dataset.v1.DatasetPlatformServiceQueryDataObjectRowsResponse
-	(*DatasetPlatformServiceCountDataObjectsResponse)(nil),                // 87: base.dataset.v1.DatasetPlatformServiceCountDataObjectsResponse
-	(*DatasetPlatformServiceListDataObjectsResponse)(nil),                 // 88: base.dataset.v1.DatasetPlatformServiceListDataObjectsResponse
-	(*DatasetPlatformServiceEnableDataObjectsResponse)(nil),               // 89: base.dataset.v1.DatasetPlatformServiceEnableDataObjectsResponse
-	(*DatasetPlatformServiceDisableDataObjectsResponse)(nil),              // 90: base.dataset.v1.DatasetPlatformServiceDisableDataObjectsResponse
-	(*DatasetPlatformServiceCreateDataObjectDraftResponse)(nil),           // 91: base.dataset.v1.DatasetPlatformServiceCreateDataObjectDraftResponse
-	(*DatasetPlatformServiceReviseDataObjectDraftResponse)(nil),           // 92: base.dataset.v1.DatasetPlatformServiceReviseDataObjectDraftResponse
-	(*DatasetPlatformServicePublishDataObjectDraftResponse)(nil),          // 93: base.dataset.v1.DatasetPlatformServicePublishDataObjectDraftResponse
-	(*DatasetPlatformServiceDiscardDataObjectDraftResponse)(nil),          // 94: base.dataset.v1.DatasetPlatformServiceDiscardDataObjectDraftResponse
-	(*DatasetPlatformServiceDeprecateDataObjectVersionResponse)(nil),      // 95: base.dataset.v1.DatasetPlatformServiceDeprecateDataObjectVersionResponse
-	(*DatasetPlatformServiceActivateDataObjectVersionResponse)(nil),       // 96: base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionResponse
-	(*DatasetPlatformServiceUpdateDataObjectVersionMetadataResponse)(nil), // 97: base.dataset.v1.DatasetPlatformServiceUpdateDataObjectVersionMetadataResponse
-	(*DatasetPlatformServiceGetDataObjectVersionResponse)(nil),            // 98: base.dataset.v1.DatasetPlatformServiceGetDataObjectVersionResponse
-	(*DatasetPlatformServiceBatchGetDataObjectVersionsResponse)(nil),      // 99: base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectVersionsResponse
-	(*DatasetPlatformServiceFindUniqueDataObjectVersionResponse)(nil),     // 100: base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectVersionResponse
-	(*DatasetPlatformServiceQueryDataObjectVersionRowsResponse)(nil),      // 101: base.dataset.v1.DatasetPlatformServiceQueryDataObjectVersionRowsResponse
-	(*DatasetPlatformServiceCountDataObjectVersionsResponse)(nil),         // 102: base.dataset.v1.DatasetPlatformServiceCountDataObjectVersionsResponse
-	(*DatasetPlatformServiceListDataObjectVersionsResponse)(nil),          // 103: base.dataset.v1.DatasetPlatformServiceListDataObjectVersionsResponse
-	(*DatasetPlatformServiceCreateDataSchemaResponse)(nil),                // 104: base.dataset.v1.DatasetPlatformServiceCreateDataSchemaResponse
-	(*DatasetPlatformServiceGetDataSchemaResponse)(nil),                   // 105: base.dataset.v1.DatasetPlatformServiceGetDataSchemaResponse
-	(*DatasetPlatformServiceBatchGetDataSchemasResponse)(nil),             // 106: base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemasResponse
-	(*DatasetPlatformServiceFindUniqueDataSchemaResponse)(nil),            // 107: base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaResponse
-	(*DatasetPlatformServiceQueryDataSchemaRowsResponse)(nil),             // 108: base.dataset.v1.DatasetPlatformServiceQueryDataSchemaRowsResponse
-	(*DatasetPlatformServiceCountDataSchemasResponse)(nil),                // 109: base.dataset.v1.DatasetPlatformServiceCountDataSchemasResponse
-	(*DatasetPlatformServiceListDataSchemasResponse)(nil),                 // 110: base.dataset.v1.DatasetPlatformServiceListDataSchemasResponse
-	(*DatasetPlatformServiceEnableDataSchemasResponse)(nil),               // 111: base.dataset.v1.DatasetPlatformServiceEnableDataSchemasResponse
-	(*DatasetPlatformServiceDisableDataSchemasResponse)(nil),              // 112: base.dataset.v1.DatasetPlatformServiceDisableDataSchemasResponse
-	(*DatasetPlatformServiceCreateDataSchemaDraftResponse)(nil),           // 113: base.dataset.v1.DatasetPlatformServiceCreateDataSchemaDraftResponse
-	(*DatasetPlatformServiceReviseDataSchemaDraftResponse)(nil),           // 114: base.dataset.v1.DatasetPlatformServiceReviseDataSchemaDraftResponse
-	(*DatasetPlatformServicePublishDataSchemaDraftResponse)(nil),          // 115: base.dataset.v1.DatasetPlatformServicePublishDataSchemaDraftResponse
-	(*DatasetPlatformServiceDiscardDataSchemaDraftResponse)(nil),          // 116: base.dataset.v1.DatasetPlatformServiceDiscardDataSchemaDraftResponse
-	(*DatasetPlatformServiceDeprecateDataSchemaVersionResponse)(nil),      // 117: base.dataset.v1.DatasetPlatformServiceDeprecateDataSchemaVersionResponse
-	(*DatasetPlatformServiceActivateDataSchemaVersionResponse)(nil),       // 118: base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionResponse
-	(*DatasetPlatformServiceUpdateDataSchemaVersionMetadataResponse)(nil), // 119: base.dataset.v1.DatasetPlatformServiceUpdateDataSchemaVersionMetadataResponse
-	(*DatasetPlatformServiceCreateDictionaryResponse)(nil),                // 120: base.dataset.v1.DatasetPlatformServiceCreateDictionaryResponse
-	(*DatasetPlatformServiceGetDictionaryResponse)(nil),                   // 121: base.dataset.v1.DatasetPlatformServiceGetDictionaryResponse
-	(*DatasetPlatformServiceBatchGetDictionariesResponse)(nil),            // 122: base.dataset.v1.DatasetPlatformServiceBatchGetDictionariesResponse
-	(*DatasetPlatformServiceFindUniqueDictionaryResponse)(nil),            // 123: base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryResponse
-	(*DatasetPlatformServiceQueryDictionaryRowsResponse)(nil),             // 124: base.dataset.v1.DatasetPlatformServiceQueryDictionaryRowsResponse
-	(*DatasetPlatformServiceCountDictionariesResponse)(nil),               // 125: base.dataset.v1.DatasetPlatformServiceCountDictionariesResponse
-	(*DatasetPlatformServiceListDictionariesResponse)(nil),                // 126: base.dataset.v1.DatasetPlatformServiceListDictionariesResponse
-	(*DatasetPlatformServiceEnableDictionariesResponse)(nil),              // 127: base.dataset.v1.DatasetPlatformServiceEnableDictionariesResponse
-	(*DatasetPlatformServiceDisableDictionariesResponse)(nil),             // 128: base.dataset.v1.DatasetPlatformServiceDisableDictionariesResponse
-	(*DatasetPlatformServiceCreateDictionaryDraftResponse)(nil),           // 129: base.dataset.v1.DatasetPlatformServiceCreateDictionaryDraftResponse
-	(*DatasetPlatformServiceReviseDictionaryDraftResponse)(nil),           // 130: base.dataset.v1.DatasetPlatformServiceReviseDictionaryDraftResponse
-	(*DatasetPlatformServicePublishDictionaryDraftResponse)(nil),          // 131: base.dataset.v1.DatasetPlatformServicePublishDictionaryDraftResponse
-	(*DatasetPlatformServiceDiscardDictionaryDraftResponse)(nil),          // 132: base.dataset.v1.DatasetPlatformServiceDiscardDictionaryDraftResponse
-	(*DatasetPlatformServiceDeprecateDictionaryVersionResponse)(nil),      // 133: base.dataset.v1.DatasetPlatformServiceDeprecateDictionaryVersionResponse
-	(*DatasetPlatformServiceActivateDictionaryVersionResponse)(nil),       // 134: base.dataset.v1.DatasetPlatformServiceActivateDictionaryVersionResponse
-	(*DatasetPlatformServiceUpdateDictionaryVersionMetadataResponse)(nil), // 135: base.dataset.v1.DatasetPlatformServiceUpdateDictionaryVersionMetadataResponse
-	(*DatasetPlatformServiceGetDictionaryVersionResponse)(nil),            // 136: base.dataset.v1.DatasetPlatformServiceGetDictionaryVersionResponse
-	(*DatasetPlatformServiceBatchGetDictionaryVersionsResponse)(nil),      // 137: base.dataset.v1.DatasetPlatformServiceBatchGetDictionaryVersionsResponse
-	(*DatasetPlatformServiceFindUniqueDictionaryVersionResponse)(nil),     // 138: base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryVersionResponse
-	(*DatasetPlatformServiceQueryDictionaryVersionRowsResponse)(nil),      // 139: base.dataset.v1.DatasetPlatformServiceQueryDictionaryVersionRowsResponse
-	(*DatasetPlatformServiceCountDictionaryVersionsResponse)(nil),         // 140: base.dataset.v1.DatasetPlatformServiceCountDictionaryVersionsResponse
-	(*DatasetPlatformServiceListDictionaryVersionsResponse)(nil),          // 141: base.dataset.v1.DatasetPlatformServiceListDictionaryVersionsResponse
-	(*DatasetPlatformServiceRestoreRegionResponse)(nil),                   // 142: base.dataset.v1.DatasetPlatformServiceRestoreRegionResponse
-	(*DatasetPlatformServiceCreateRegionResponse)(nil),                    // 143: base.dataset.v1.DatasetPlatformServiceCreateRegionResponse
-	(*DatasetPlatformServiceUpdateRegionResponse)(nil),                    // 144: base.dataset.v1.DatasetPlatformServiceUpdateRegionResponse
-	(*DatasetPlatformServiceGetRegionResponse)(nil),                       // 145: base.dataset.v1.DatasetPlatformServiceGetRegionResponse
-	(*DatasetPlatformServiceBatchGetRegionsResponse)(nil),                 // 146: base.dataset.v1.DatasetPlatformServiceBatchGetRegionsResponse
-	(*DatasetPlatformServiceDeleteRegionsResponse)(nil),                   // 147: base.dataset.v1.DatasetPlatformServiceDeleteRegionsResponse
-	(*DatasetPlatformServiceFindUniqueRegionResponse)(nil),                // 148: base.dataset.v1.DatasetPlatformServiceFindUniqueRegionResponse
-	(*DatasetPlatformServiceQueryRegionRowsResponse)(nil),                 // 149: base.dataset.v1.DatasetPlatformServiceQueryRegionRowsResponse
-	(*DatasetPlatformServiceCountRegionsResponse)(nil),                    // 150: base.dataset.v1.DatasetPlatformServiceCountRegionsResponse
-	(*DatasetPlatformServiceListRegionsResponse)(nil),                     // 151: base.dataset.v1.DatasetPlatformServiceListRegionsResponse
-	(*DatasetPlatformServiceEnableRegionsResponse)(nil),                   // 152: base.dataset.v1.DatasetPlatformServiceEnableRegionsResponse
-	(*DatasetPlatformServiceDisableRegionsResponse)(nil),                  // 153: base.dataset.v1.DatasetPlatformServiceDisableRegionsResponse
-	(*DatasetPlatformServiceGetDataSchemaVersionResponse)(nil),            // 154: base.dataset.v1.DatasetPlatformServiceGetDataSchemaVersionResponse
-	(*DatasetPlatformServiceBatchGetDataSchemaVersionsResponse)(nil),      // 155: base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemaVersionsResponse
-	(*DatasetPlatformServiceFindUniqueDataSchemaVersionResponse)(nil),     // 156: base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaVersionResponse
-	(*DatasetPlatformServiceQueryDataSchemaVersionRowsResponse)(nil),      // 157: base.dataset.v1.DatasetPlatformServiceQueryDataSchemaVersionRowsResponse
-	(*DatasetPlatformServiceCountDataSchemaVersionsResponse)(nil),         // 158: base.dataset.v1.DatasetPlatformServiceCountDataSchemaVersionsResponse
-	(*DatasetPlatformServiceListDataSchemaVersionsResponse)(nil),          // 159: base.dataset.v1.DatasetPlatformServiceListDataSchemaVersionsResponse
-	(*DatasetPlatformServiceCreateUploadCredentialResponse)(nil),          // 160: base.dataset.v1.DatasetPlatformServiceCreateUploadCredentialResponse
-	(*DatasetPlatformServiceSetDatasetVisibilityResponse)(nil),            // 161: base.dataset.v1.DatasetPlatformServiceSetDatasetVisibilityResponse
+	(*DatasetPlatformServiceHealthRequest)(nil),                                // 0: base.dataset.v1.DatasetPlatformServiceHealthRequest
+	(*DatasetPlatformServiceCreateDataObjectRequest)(nil),                      // 1: base.dataset.v1.DatasetPlatformServiceCreateDataObjectRequest
+	(*DatasetPlatformServiceGetDataObjectRequest)(nil),                         // 2: base.dataset.v1.DatasetPlatformServiceGetDataObjectRequest
+	(*DatasetPlatformServiceBatchGetDataObjectsRequest)(nil),                   // 3: base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectsRequest
+	(*DatasetPlatformServiceFindUniqueDataObjectRequest)(nil),                  // 4: base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectRequest
+	(*DatasetPlatformServiceQueryDataObjectRowsRequest)(nil),                   // 5: base.dataset.v1.DatasetPlatformServiceQueryDataObjectRowsRequest
+	(*DatasetPlatformServiceCountDataObjectsRequest)(nil),                      // 6: base.dataset.v1.DatasetPlatformServiceCountDataObjectsRequest
+	(*DatasetPlatformServiceListDataObjectsRequest)(nil),                       // 7: base.dataset.v1.DatasetPlatformServiceListDataObjectsRequest
+	(*DatasetPlatformServiceEnableDataObjectsRequest)(nil),                     // 8: base.dataset.v1.DatasetPlatformServiceEnableDataObjectsRequest
+	(*DatasetPlatformServiceDisableDataObjectsRequest)(nil),                    // 9: base.dataset.v1.DatasetPlatformServiceDisableDataObjectsRequest
+	(*DatasetPlatformServiceCreateDataObjectDraftRequest)(nil),                 // 10: base.dataset.v1.DatasetPlatformServiceCreateDataObjectDraftRequest
+	(*DatasetPlatformServiceReviseDataObjectDraftRequest)(nil),                 // 11: base.dataset.v1.DatasetPlatformServiceReviseDataObjectDraftRequest
+	(*DatasetPlatformServicePublishDataObjectDraftRequest)(nil),                // 12: base.dataset.v1.DatasetPlatformServicePublishDataObjectDraftRequest
+	(*DatasetPlatformServiceDiscardDataObjectDraftRequest)(nil),                // 13: base.dataset.v1.DatasetPlatformServiceDiscardDataObjectDraftRequest
+	(*DatasetPlatformServiceDeprecateDataObjectVersionRequest)(nil),            // 14: base.dataset.v1.DatasetPlatformServiceDeprecateDataObjectVersionRequest
+	(*DatasetPlatformServiceActivateDataObjectVersionRequest)(nil),             // 15: base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionRequest
+	(*DatasetPlatformServiceUpdateDataObjectVersionMetadataRequest)(nil),       // 16: base.dataset.v1.DatasetPlatformServiceUpdateDataObjectVersionMetadataRequest
+	(*DatasetPlatformServiceGetDataObjectVersionRequest)(nil),                  // 17: base.dataset.v1.DatasetPlatformServiceGetDataObjectVersionRequest
+	(*DatasetPlatformServiceBatchGetDataObjectVersionsRequest)(nil),            // 18: base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectVersionsRequest
+	(*DatasetPlatformServiceFindUniqueDataObjectVersionRequest)(nil),           // 19: base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectVersionRequest
+	(*DatasetPlatformServiceQueryDataObjectVersionRowsRequest)(nil),            // 20: base.dataset.v1.DatasetPlatformServiceQueryDataObjectVersionRowsRequest
+	(*DatasetPlatformServiceCountDataObjectVersionsRequest)(nil),               // 21: base.dataset.v1.DatasetPlatformServiceCountDataObjectVersionsRequest
+	(*DatasetPlatformServiceListDataObjectVersionsRequest)(nil),                // 22: base.dataset.v1.DatasetPlatformServiceListDataObjectVersionsRequest
+	(*DatasetPlatformServiceCreateDataSchemaRequest)(nil),                      // 23: base.dataset.v1.DatasetPlatformServiceCreateDataSchemaRequest
+	(*DatasetPlatformServiceGetDataSchemaRequest)(nil),                         // 24: base.dataset.v1.DatasetPlatformServiceGetDataSchemaRequest
+	(*DatasetPlatformServiceBatchGetDataSchemasRequest)(nil),                   // 25: base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemasRequest
+	(*DatasetPlatformServiceFindUniqueDataSchemaRequest)(nil),                  // 26: base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaRequest
+	(*DatasetPlatformServiceQueryDataSchemaRowsRequest)(nil),                   // 27: base.dataset.v1.DatasetPlatformServiceQueryDataSchemaRowsRequest
+	(*DatasetPlatformServiceCountDataSchemasRequest)(nil),                      // 28: base.dataset.v1.DatasetPlatformServiceCountDataSchemasRequest
+	(*DatasetPlatformServiceListDataSchemasRequest)(nil),                       // 29: base.dataset.v1.DatasetPlatformServiceListDataSchemasRequest
+	(*DatasetPlatformServiceEnableDataSchemasRequest)(nil),                     // 30: base.dataset.v1.DatasetPlatformServiceEnableDataSchemasRequest
+	(*DatasetPlatformServiceDisableDataSchemasRequest)(nil),                    // 31: base.dataset.v1.DatasetPlatformServiceDisableDataSchemasRequest
+	(*DatasetPlatformServiceCreateDataSchemaDraftRequest)(nil),                 // 32: base.dataset.v1.DatasetPlatformServiceCreateDataSchemaDraftRequest
+	(*DatasetPlatformServiceReviseDataSchemaDraftRequest)(nil),                 // 33: base.dataset.v1.DatasetPlatformServiceReviseDataSchemaDraftRequest
+	(*DatasetPlatformServicePublishDataSchemaDraftRequest)(nil),                // 34: base.dataset.v1.DatasetPlatformServicePublishDataSchemaDraftRequest
+	(*DatasetPlatformServiceDiscardDataSchemaDraftRequest)(nil),                // 35: base.dataset.v1.DatasetPlatformServiceDiscardDataSchemaDraftRequest
+	(*DatasetPlatformServiceDeprecateDataSchemaVersionRequest)(nil),            // 36: base.dataset.v1.DatasetPlatformServiceDeprecateDataSchemaVersionRequest
+	(*DatasetPlatformServiceActivateDataSchemaVersionRequest)(nil),             // 37: base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionRequest
+	(*DatasetPlatformServiceUpdateDataSchemaVersionMetadataRequest)(nil),       // 38: base.dataset.v1.DatasetPlatformServiceUpdateDataSchemaVersionMetadataRequest
+	(*DatasetPlatformServiceCreateDictionaryRequest)(nil),                      // 39: base.dataset.v1.DatasetPlatformServiceCreateDictionaryRequest
+	(*DatasetPlatformServiceGetDictionaryRequest)(nil),                         // 40: base.dataset.v1.DatasetPlatformServiceGetDictionaryRequest
+	(*DatasetPlatformServiceBatchGetDictionariesRequest)(nil),                  // 41: base.dataset.v1.DatasetPlatformServiceBatchGetDictionariesRequest
+	(*DatasetPlatformServiceFindUniqueDictionaryRequest)(nil),                  // 42: base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryRequest
+	(*DatasetPlatformServiceQueryDictionaryRowsRequest)(nil),                   // 43: base.dataset.v1.DatasetPlatformServiceQueryDictionaryRowsRequest
+	(*DatasetPlatformServiceCountDictionariesRequest)(nil),                     // 44: base.dataset.v1.DatasetPlatformServiceCountDictionariesRequest
+	(*DatasetPlatformServiceListDictionariesRequest)(nil),                      // 45: base.dataset.v1.DatasetPlatformServiceListDictionariesRequest
+	(*DatasetPlatformServiceEnableDictionariesRequest)(nil),                    // 46: base.dataset.v1.DatasetPlatformServiceEnableDictionariesRequest
+	(*DatasetPlatformServiceDisableDictionariesRequest)(nil),                   // 47: base.dataset.v1.DatasetPlatformServiceDisableDictionariesRequest
+	(*DatasetPlatformServiceCreateDictionaryDraftRequest)(nil),                 // 48: base.dataset.v1.DatasetPlatformServiceCreateDictionaryDraftRequest
+	(*DatasetPlatformServiceReviseDictionaryDraftRequest)(nil),                 // 49: base.dataset.v1.DatasetPlatformServiceReviseDictionaryDraftRequest
+	(*DatasetPlatformServicePublishDictionaryDraftRequest)(nil),                // 50: base.dataset.v1.DatasetPlatformServicePublishDictionaryDraftRequest
+	(*DatasetPlatformServiceDiscardDictionaryDraftRequest)(nil),                // 51: base.dataset.v1.DatasetPlatformServiceDiscardDictionaryDraftRequest
+	(*DatasetPlatformServiceDeprecateDictionaryVersionRequest)(nil),            // 52: base.dataset.v1.DatasetPlatformServiceDeprecateDictionaryVersionRequest
+	(*DatasetPlatformServiceActivateDictionaryVersionRequest)(nil),             // 53: base.dataset.v1.DatasetPlatformServiceActivateDictionaryVersionRequest
+	(*DatasetPlatformServiceUpdateDictionaryVersionMetadataRequest)(nil),       // 54: base.dataset.v1.DatasetPlatformServiceUpdateDictionaryVersionMetadataRequest
+	(*DatasetPlatformServiceGetDictionaryVersionRequest)(nil),                  // 55: base.dataset.v1.DatasetPlatformServiceGetDictionaryVersionRequest
+	(*DatasetPlatformServiceBatchGetDictionaryVersionsRequest)(nil),            // 56: base.dataset.v1.DatasetPlatformServiceBatchGetDictionaryVersionsRequest
+	(*DatasetPlatformServiceFindUniqueDictionaryVersionRequest)(nil),           // 57: base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryVersionRequest
+	(*DatasetPlatformServiceQueryDictionaryVersionRowsRequest)(nil),            // 58: base.dataset.v1.DatasetPlatformServiceQueryDictionaryVersionRowsRequest
+	(*DatasetPlatformServiceCountDictionaryVersionsRequest)(nil),               // 59: base.dataset.v1.DatasetPlatformServiceCountDictionaryVersionsRequest
+	(*DatasetPlatformServiceListDictionaryVersionsRequest)(nil),                // 60: base.dataset.v1.DatasetPlatformServiceListDictionaryVersionsRequest
+	(*DatasetPlatformServiceRestoreRegionRequest)(nil),                         // 61: base.dataset.v1.DatasetPlatformServiceRestoreRegionRequest
+	(*DatasetPlatformServiceCreateRegionRequest)(nil),                          // 62: base.dataset.v1.DatasetPlatformServiceCreateRegionRequest
+	(*DatasetPlatformServiceUpdateRegionRequest)(nil),                          // 63: base.dataset.v1.DatasetPlatformServiceUpdateRegionRequest
+	(*DatasetPlatformServiceGetRegionRequest)(nil),                             // 64: base.dataset.v1.DatasetPlatformServiceGetRegionRequest
+	(*DatasetPlatformServiceBatchGetRegionsRequest)(nil),                       // 65: base.dataset.v1.DatasetPlatformServiceBatchGetRegionsRequest
+	(*DatasetPlatformServiceDeleteRegionsRequest)(nil),                         // 66: base.dataset.v1.DatasetPlatformServiceDeleteRegionsRequest
+	(*DatasetPlatformServiceFindUniqueRegionRequest)(nil),                      // 67: base.dataset.v1.DatasetPlatformServiceFindUniqueRegionRequest
+	(*DatasetPlatformServiceQueryRegionRowsRequest)(nil),                       // 68: base.dataset.v1.DatasetPlatformServiceQueryRegionRowsRequest
+	(*DatasetPlatformServiceCountRegionsRequest)(nil),                          // 69: base.dataset.v1.DatasetPlatformServiceCountRegionsRequest
+	(*DatasetPlatformServiceListRegionsRequest)(nil),                           // 70: base.dataset.v1.DatasetPlatformServiceListRegionsRequest
+	(*DatasetPlatformServiceEnableRegionsRequest)(nil),                         // 71: base.dataset.v1.DatasetPlatformServiceEnableRegionsRequest
+	(*DatasetPlatformServiceDisableRegionsRequest)(nil),                        // 72: base.dataset.v1.DatasetPlatformServiceDisableRegionsRequest
+	(*DatasetPlatformServiceGetDataSchemaVersionRequest)(nil),                  // 73: base.dataset.v1.DatasetPlatformServiceGetDataSchemaVersionRequest
+	(*DatasetPlatformServiceBatchGetDataSchemaVersionsRequest)(nil),            // 74: base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemaVersionsRequest
+	(*DatasetPlatformServiceFindUniqueDataSchemaVersionRequest)(nil),           // 75: base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaVersionRequest
+	(*DatasetPlatformServiceQueryDataSchemaVersionRowsRequest)(nil),            // 76: base.dataset.v1.DatasetPlatformServiceQueryDataSchemaVersionRowsRequest
+	(*DatasetPlatformServiceCountDataSchemaVersionsRequest)(nil),               // 77: base.dataset.v1.DatasetPlatformServiceCountDataSchemaVersionsRequest
+	(*DatasetPlatformServiceListDataSchemaVersionsRequest)(nil),                // 78: base.dataset.v1.DatasetPlatformServiceListDataSchemaVersionsRequest
+	(*DatasetPlatformServiceCreateUploadCredentialRequest)(nil),                // 79: base.dataset.v1.DatasetPlatformServiceCreateUploadCredentialRequest
+	(*DatasetPlatformServiceSetDatasetVisibilityRequest)(nil),                  // 80: base.dataset.v1.DatasetPlatformServiceSetDatasetVisibilityRequest
+	(*DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest)(nil),  // 81: base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest
+	(*DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest)(nil),  // 82: base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest
+	(*DatasetPlatformServiceHealthResponse)(nil),                               // 83: base.dataset.v1.DatasetPlatformServiceHealthResponse
+	(*DatasetPlatformServiceCreateDataObjectResponse)(nil),                     // 84: base.dataset.v1.DatasetPlatformServiceCreateDataObjectResponse
+	(*DatasetPlatformServiceGetDataObjectResponse)(nil),                        // 85: base.dataset.v1.DatasetPlatformServiceGetDataObjectResponse
+	(*DatasetPlatformServiceBatchGetDataObjectsResponse)(nil),                  // 86: base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectsResponse
+	(*DatasetPlatformServiceFindUniqueDataObjectResponse)(nil),                 // 87: base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectResponse
+	(*DatasetPlatformServiceQueryDataObjectRowsResponse)(nil),                  // 88: base.dataset.v1.DatasetPlatformServiceQueryDataObjectRowsResponse
+	(*DatasetPlatformServiceCountDataObjectsResponse)(nil),                     // 89: base.dataset.v1.DatasetPlatformServiceCountDataObjectsResponse
+	(*DatasetPlatformServiceListDataObjectsResponse)(nil),                      // 90: base.dataset.v1.DatasetPlatformServiceListDataObjectsResponse
+	(*DatasetPlatformServiceEnableDataObjectsResponse)(nil),                    // 91: base.dataset.v1.DatasetPlatformServiceEnableDataObjectsResponse
+	(*DatasetPlatformServiceDisableDataObjectsResponse)(nil),                   // 92: base.dataset.v1.DatasetPlatformServiceDisableDataObjectsResponse
+	(*DatasetPlatformServiceCreateDataObjectDraftResponse)(nil),                // 93: base.dataset.v1.DatasetPlatformServiceCreateDataObjectDraftResponse
+	(*DatasetPlatformServiceReviseDataObjectDraftResponse)(nil),                // 94: base.dataset.v1.DatasetPlatformServiceReviseDataObjectDraftResponse
+	(*DatasetPlatformServicePublishDataObjectDraftResponse)(nil),               // 95: base.dataset.v1.DatasetPlatformServicePublishDataObjectDraftResponse
+	(*DatasetPlatformServiceDiscardDataObjectDraftResponse)(nil),               // 96: base.dataset.v1.DatasetPlatformServiceDiscardDataObjectDraftResponse
+	(*DatasetPlatformServiceDeprecateDataObjectVersionResponse)(nil),           // 97: base.dataset.v1.DatasetPlatformServiceDeprecateDataObjectVersionResponse
+	(*DatasetPlatformServiceActivateDataObjectVersionResponse)(nil),            // 98: base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionResponse
+	(*DatasetPlatformServiceUpdateDataObjectVersionMetadataResponse)(nil),      // 99: base.dataset.v1.DatasetPlatformServiceUpdateDataObjectVersionMetadataResponse
+	(*DatasetPlatformServiceGetDataObjectVersionResponse)(nil),                 // 100: base.dataset.v1.DatasetPlatformServiceGetDataObjectVersionResponse
+	(*DatasetPlatformServiceBatchGetDataObjectVersionsResponse)(nil),           // 101: base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectVersionsResponse
+	(*DatasetPlatformServiceFindUniqueDataObjectVersionResponse)(nil),          // 102: base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectVersionResponse
+	(*DatasetPlatformServiceQueryDataObjectVersionRowsResponse)(nil),           // 103: base.dataset.v1.DatasetPlatformServiceQueryDataObjectVersionRowsResponse
+	(*DatasetPlatformServiceCountDataObjectVersionsResponse)(nil),              // 104: base.dataset.v1.DatasetPlatformServiceCountDataObjectVersionsResponse
+	(*DatasetPlatformServiceListDataObjectVersionsResponse)(nil),               // 105: base.dataset.v1.DatasetPlatformServiceListDataObjectVersionsResponse
+	(*DatasetPlatformServiceCreateDataSchemaResponse)(nil),                     // 106: base.dataset.v1.DatasetPlatformServiceCreateDataSchemaResponse
+	(*DatasetPlatformServiceGetDataSchemaResponse)(nil),                        // 107: base.dataset.v1.DatasetPlatformServiceGetDataSchemaResponse
+	(*DatasetPlatformServiceBatchGetDataSchemasResponse)(nil),                  // 108: base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemasResponse
+	(*DatasetPlatformServiceFindUniqueDataSchemaResponse)(nil),                 // 109: base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaResponse
+	(*DatasetPlatformServiceQueryDataSchemaRowsResponse)(nil),                  // 110: base.dataset.v1.DatasetPlatformServiceQueryDataSchemaRowsResponse
+	(*DatasetPlatformServiceCountDataSchemasResponse)(nil),                     // 111: base.dataset.v1.DatasetPlatformServiceCountDataSchemasResponse
+	(*DatasetPlatformServiceListDataSchemasResponse)(nil),                      // 112: base.dataset.v1.DatasetPlatformServiceListDataSchemasResponse
+	(*DatasetPlatformServiceEnableDataSchemasResponse)(nil),                    // 113: base.dataset.v1.DatasetPlatformServiceEnableDataSchemasResponse
+	(*DatasetPlatformServiceDisableDataSchemasResponse)(nil),                   // 114: base.dataset.v1.DatasetPlatformServiceDisableDataSchemasResponse
+	(*DatasetPlatformServiceCreateDataSchemaDraftResponse)(nil),                // 115: base.dataset.v1.DatasetPlatformServiceCreateDataSchemaDraftResponse
+	(*DatasetPlatformServiceReviseDataSchemaDraftResponse)(nil),                // 116: base.dataset.v1.DatasetPlatformServiceReviseDataSchemaDraftResponse
+	(*DatasetPlatformServicePublishDataSchemaDraftResponse)(nil),               // 117: base.dataset.v1.DatasetPlatformServicePublishDataSchemaDraftResponse
+	(*DatasetPlatformServiceDiscardDataSchemaDraftResponse)(nil),               // 118: base.dataset.v1.DatasetPlatformServiceDiscardDataSchemaDraftResponse
+	(*DatasetPlatformServiceDeprecateDataSchemaVersionResponse)(nil),           // 119: base.dataset.v1.DatasetPlatformServiceDeprecateDataSchemaVersionResponse
+	(*DatasetPlatformServiceActivateDataSchemaVersionResponse)(nil),            // 120: base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionResponse
+	(*DatasetPlatformServiceUpdateDataSchemaVersionMetadataResponse)(nil),      // 121: base.dataset.v1.DatasetPlatformServiceUpdateDataSchemaVersionMetadataResponse
+	(*DatasetPlatformServiceCreateDictionaryResponse)(nil),                     // 122: base.dataset.v1.DatasetPlatformServiceCreateDictionaryResponse
+	(*DatasetPlatformServiceGetDictionaryResponse)(nil),                        // 123: base.dataset.v1.DatasetPlatformServiceGetDictionaryResponse
+	(*DatasetPlatformServiceBatchGetDictionariesResponse)(nil),                 // 124: base.dataset.v1.DatasetPlatformServiceBatchGetDictionariesResponse
+	(*DatasetPlatformServiceFindUniqueDictionaryResponse)(nil),                 // 125: base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryResponse
+	(*DatasetPlatformServiceQueryDictionaryRowsResponse)(nil),                  // 126: base.dataset.v1.DatasetPlatformServiceQueryDictionaryRowsResponse
+	(*DatasetPlatformServiceCountDictionariesResponse)(nil),                    // 127: base.dataset.v1.DatasetPlatformServiceCountDictionariesResponse
+	(*DatasetPlatformServiceListDictionariesResponse)(nil),                     // 128: base.dataset.v1.DatasetPlatformServiceListDictionariesResponse
+	(*DatasetPlatformServiceEnableDictionariesResponse)(nil),                   // 129: base.dataset.v1.DatasetPlatformServiceEnableDictionariesResponse
+	(*DatasetPlatformServiceDisableDictionariesResponse)(nil),                  // 130: base.dataset.v1.DatasetPlatformServiceDisableDictionariesResponse
+	(*DatasetPlatformServiceCreateDictionaryDraftResponse)(nil),                // 131: base.dataset.v1.DatasetPlatformServiceCreateDictionaryDraftResponse
+	(*DatasetPlatformServiceReviseDictionaryDraftResponse)(nil),                // 132: base.dataset.v1.DatasetPlatformServiceReviseDictionaryDraftResponse
+	(*DatasetPlatformServicePublishDictionaryDraftResponse)(nil),               // 133: base.dataset.v1.DatasetPlatformServicePublishDictionaryDraftResponse
+	(*DatasetPlatformServiceDiscardDictionaryDraftResponse)(nil),               // 134: base.dataset.v1.DatasetPlatformServiceDiscardDictionaryDraftResponse
+	(*DatasetPlatformServiceDeprecateDictionaryVersionResponse)(nil),           // 135: base.dataset.v1.DatasetPlatformServiceDeprecateDictionaryVersionResponse
+	(*DatasetPlatformServiceActivateDictionaryVersionResponse)(nil),            // 136: base.dataset.v1.DatasetPlatformServiceActivateDictionaryVersionResponse
+	(*DatasetPlatformServiceUpdateDictionaryVersionMetadataResponse)(nil),      // 137: base.dataset.v1.DatasetPlatformServiceUpdateDictionaryVersionMetadataResponse
+	(*DatasetPlatformServiceGetDictionaryVersionResponse)(nil),                 // 138: base.dataset.v1.DatasetPlatformServiceGetDictionaryVersionResponse
+	(*DatasetPlatformServiceBatchGetDictionaryVersionsResponse)(nil),           // 139: base.dataset.v1.DatasetPlatformServiceBatchGetDictionaryVersionsResponse
+	(*DatasetPlatformServiceFindUniqueDictionaryVersionResponse)(nil),          // 140: base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryVersionResponse
+	(*DatasetPlatformServiceQueryDictionaryVersionRowsResponse)(nil),           // 141: base.dataset.v1.DatasetPlatformServiceQueryDictionaryVersionRowsResponse
+	(*DatasetPlatformServiceCountDictionaryVersionsResponse)(nil),              // 142: base.dataset.v1.DatasetPlatformServiceCountDictionaryVersionsResponse
+	(*DatasetPlatformServiceListDictionaryVersionsResponse)(nil),               // 143: base.dataset.v1.DatasetPlatformServiceListDictionaryVersionsResponse
+	(*DatasetPlatformServiceRestoreRegionResponse)(nil),                        // 144: base.dataset.v1.DatasetPlatformServiceRestoreRegionResponse
+	(*DatasetPlatformServiceCreateRegionResponse)(nil),                         // 145: base.dataset.v1.DatasetPlatformServiceCreateRegionResponse
+	(*DatasetPlatformServiceUpdateRegionResponse)(nil),                         // 146: base.dataset.v1.DatasetPlatformServiceUpdateRegionResponse
+	(*DatasetPlatformServiceGetRegionResponse)(nil),                            // 147: base.dataset.v1.DatasetPlatformServiceGetRegionResponse
+	(*DatasetPlatformServiceBatchGetRegionsResponse)(nil),                      // 148: base.dataset.v1.DatasetPlatformServiceBatchGetRegionsResponse
+	(*DatasetPlatformServiceDeleteRegionsResponse)(nil),                        // 149: base.dataset.v1.DatasetPlatformServiceDeleteRegionsResponse
+	(*DatasetPlatformServiceFindUniqueRegionResponse)(nil),                     // 150: base.dataset.v1.DatasetPlatformServiceFindUniqueRegionResponse
+	(*DatasetPlatformServiceQueryRegionRowsResponse)(nil),                      // 151: base.dataset.v1.DatasetPlatformServiceQueryRegionRowsResponse
+	(*DatasetPlatformServiceCountRegionsResponse)(nil),                         // 152: base.dataset.v1.DatasetPlatformServiceCountRegionsResponse
+	(*DatasetPlatformServiceListRegionsResponse)(nil),                          // 153: base.dataset.v1.DatasetPlatformServiceListRegionsResponse
+	(*DatasetPlatformServiceEnableRegionsResponse)(nil),                        // 154: base.dataset.v1.DatasetPlatformServiceEnableRegionsResponse
+	(*DatasetPlatformServiceDisableRegionsResponse)(nil),                       // 155: base.dataset.v1.DatasetPlatformServiceDisableRegionsResponse
+	(*DatasetPlatformServiceGetDataSchemaVersionResponse)(nil),                 // 156: base.dataset.v1.DatasetPlatformServiceGetDataSchemaVersionResponse
+	(*DatasetPlatformServiceBatchGetDataSchemaVersionsResponse)(nil),           // 157: base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemaVersionsResponse
+	(*DatasetPlatformServiceFindUniqueDataSchemaVersionResponse)(nil),          // 158: base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaVersionResponse
+	(*DatasetPlatformServiceQueryDataSchemaVersionRowsResponse)(nil),           // 159: base.dataset.v1.DatasetPlatformServiceQueryDataSchemaVersionRowsResponse
+	(*DatasetPlatformServiceCountDataSchemaVersionsResponse)(nil),              // 160: base.dataset.v1.DatasetPlatformServiceCountDataSchemaVersionsResponse
+	(*DatasetPlatformServiceListDataSchemaVersionsResponse)(nil),               // 161: base.dataset.v1.DatasetPlatformServiceListDataSchemaVersionsResponse
+	(*DatasetPlatformServiceCreateUploadCredentialResponse)(nil),               // 162: base.dataset.v1.DatasetPlatformServiceCreateUploadCredentialResponse
+	(*DatasetPlatformServiceSetDatasetVisibilityResponse)(nil),                 // 163: base.dataset.v1.DatasetPlatformServiceSetDatasetVisibilityResponse
+	(*DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse)(nil), // 164: base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse
+	(*DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse)(nil), // 165: base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse
 }
 var file_base_dataset_v1_service_platform_proto_depIdxs = []int32{
 	0,   // 0: base.dataset.v1.DatasetPlatformService.Health:input_type -> base.dataset.v1.DatasetPlatformServiceHealthRequest
@@ -359,89 +365,93 @@ var file_base_dataset_v1_service_platform_proto_depIdxs = []int32{
 	78,  // 78: base.dataset.v1.DatasetPlatformService.ListDataSchemaVersions:input_type -> base.dataset.v1.DatasetPlatformServiceListDataSchemaVersionsRequest
 	79,  // 79: base.dataset.v1.DatasetPlatformService.CreateUploadCredential:input_type -> base.dataset.v1.DatasetPlatformServiceCreateUploadCredentialRequest
 	80,  // 80: base.dataset.v1.DatasetPlatformService.SetDatasetVisibility:input_type -> base.dataset.v1.DatasetPlatformServiceSetDatasetVisibilityRequest
-	81,  // 81: base.dataset.v1.DatasetPlatformService.Health:output_type -> base.dataset.v1.DatasetPlatformServiceHealthResponse
-	82,  // 82: base.dataset.v1.DatasetPlatformService.CreateDataObject:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDataObjectResponse
-	83,  // 83: base.dataset.v1.DatasetPlatformService.GetDataObject:output_type -> base.dataset.v1.DatasetPlatformServiceGetDataObjectResponse
-	84,  // 84: base.dataset.v1.DatasetPlatformService.BatchGetDataObjects:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectsResponse
-	85,  // 85: base.dataset.v1.DatasetPlatformService.FindUniqueDataObject:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectResponse
-	86,  // 86: base.dataset.v1.DatasetPlatformService.QueryDataObjectRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDataObjectRowsResponse
-	87,  // 87: base.dataset.v1.DatasetPlatformService.CountDataObjects:output_type -> base.dataset.v1.DatasetPlatformServiceCountDataObjectsResponse
-	88,  // 88: base.dataset.v1.DatasetPlatformService.ListDataObjects:output_type -> base.dataset.v1.DatasetPlatformServiceListDataObjectsResponse
-	89,  // 89: base.dataset.v1.DatasetPlatformService.EnableDataObjects:output_type -> base.dataset.v1.DatasetPlatformServiceEnableDataObjectsResponse
-	90,  // 90: base.dataset.v1.DatasetPlatformService.DisableDataObjects:output_type -> base.dataset.v1.DatasetPlatformServiceDisableDataObjectsResponse
-	91,  // 91: base.dataset.v1.DatasetPlatformService.CreateDataObjectDraft:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDataObjectDraftResponse
-	92,  // 92: base.dataset.v1.DatasetPlatformService.ReviseDataObjectDraft:output_type -> base.dataset.v1.DatasetPlatformServiceReviseDataObjectDraftResponse
-	93,  // 93: base.dataset.v1.DatasetPlatformService.PublishDataObjectDraft:output_type -> base.dataset.v1.DatasetPlatformServicePublishDataObjectDraftResponse
-	94,  // 94: base.dataset.v1.DatasetPlatformService.DiscardDataObjectDraft:output_type -> base.dataset.v1.DatasetPlatformServiceDiscardDataObjectDraftResponse
-	95,  // 95: base.dataset.v1.DatasetPlatformService.DeprecateDataObjectVersion:output_type -> base.dataset.v1.DatasetPlatformServiceDeprecateDataObjectVersionResponse
-	96,  // 96: base.dataset.v1.DatasetPlatformService.ActivateDataObjectVersion:output_type -> base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionResponse
-	97,  // 97: base.dataset.v1.DatasetPlatformService.UpdateDataObjectVersionMetadata:output_type -> base.dataset.v1.DatasetPlatformServiceUpdateDataObjectVersionMetadataResponse
-	98,  // 98: base.dataset.v1.DatasetPlatformService.GetDataObjectVersion:output_type -> base.dataset.v1.DatasetPlatformServiceGetDataObjectVersionResponse
-	99,  // 99: base.dataset.v1.DatasetPlatformService.BatchGetDataObjectVersions:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectVersionsResponse
-	100, // 100: base.dataset.v1.DatasetPlatformService.FindUniqueDataObjectVersion:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectVersionResponse
-	101, // 101: base.dataset.v1.DatasetPlatformService.QueryDataObjectVersionRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDataObjectVersionRowsResponse
-	102, // 102: base.dataset.v1.DatasetPlatformService.CountDataObjectVersions:output_type -> base.dataset.v1.DatasetPlatformServiceCountDataObjectVersionsResponse
-	103, // 103: base.dataset.v1.DatasetPlatformService.ListDataObjectVersions:output_type -> base.dataset.v1.DatasetPlatformServiceListDataObjectVersionsResponse
-	104, // 104: base.dataset.v1.DatasetPlatformService.CreateDataSchema:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDataSchemaResponse
-	105, // 105: base.dataset.v1.DatasetPlatformService.GetDataSchema:output_type -> base.dataset.v1.DatasetPlatformServiceGetDataSchemaResponse
-	106, // 106: base.dataset.v1.DatasetPlatformService.BatchGetDataSchemas:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemasResponse
-	107, // 107: base.dataset.v1.DatasetPlatformService.FindUniqueDataSchema:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaResponse
-	108, // 108: base.dataset.v1.DatasetPlatformService.QueryDataSchemaRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDataSchemaRowsResponse
-	109, // 109: base.dataset.v1.DatasetPlatformService.CountDataSchemas:output_type -> base.dataset.v1.DatasetPlatformServiceCountDataSchemasResponse
-	110, // 110: base.dataset.v1.DatasetPlatformService.ListDataSchemas:output_type -> base.dataset.v1.DatasetPlatformServiceListDataSchemasResponse
-	111, // 111: base.dataset.v1.DatasetPlatformService.EnableDataSchemas:output_type -> base.dataset.v1.DatasetPlatformServiceEnableDataSchemasResponse
-	112, // 112: base.dataset.v1.DatasetPlatformService.DisableDataSchemas:output_type -> base.dataset.v1.DatasetPlatformServiceDisableDataSchemasResponse
-	113, // 113: base.dataset.v1.DatasetPlatformService.CreateDataSchemaDraft:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDataSchemaDraftResponse
-	114, // 114: base.dataset.v1.DatasetPlatformService.ReviseDataSchemaDraft:output_type -> base.dataset.v1.DatasetPlatformServiceReviseDataSchemaDraftResponse
-	115, // 115: base.dataset.v1.DatasetPlatformService.PublishDataSchemaDraft:output_type -> base.dataset.v1.DatasetPlatformServicePublishDataSchemaDraftResponse
-	116, // 116: base.dataset.v1.DatasetPlatformService.DiscardDataSchemaDraft:output_type -> base.dataset.v1.DatasetPlatformServiceDiscardDataSchemaDraftResponse
-	117, // 117: base.dataset.v1.DatasetPlatformService.DeprecateDataSchemaVersion:output_type -> base.dataset.v1.DatasetPlatformServiceDeprecateDataSchemaVersionResponse
-	118, // 118: base.dataset.v1.DatasetPlatformService.ActivateDataSchemaVersion:output_type -> base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionResponse
-	119, // 119: base.dataset.v1.DatasetPlatformService.UpdateDataSchemaVersionMetadata:output_type -> base.dataset.v1.DatasetPlatformServiceUpdateDataSchemaVersionMetadataResponse
-	120, // 120: base.dataset.v1.DatasetPlatformService.CreateDictionary:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDictionaryResponse
-	121, // 121: base.dataset.v1.DatasetPlatformService.GetDictionary:output_type -> base.dataset.v1.DatasetPlatformServiceGetDictionaryResponse
-	122, // 122: base.dataset.v1.DatasetPlatformService.BatchGetDictionaries:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDictionariesResponse
-	123, // 123: base.dataset.v1.DatasetPlatformService.FindUniqueDictionary:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryResponse
-	124, // 124: base.dataset.v1.DatasetPlatformService.QueryDictionaryRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDictionaryRowsResponse
-	125, // 125: base.dataset.v1.DatasetPlatformService.CountDictionaries:output_type -> base.dataset.v1.DatasetPlatformServiceCountDictionariesResponse
-	126, // 126: base.dataset.v1.DatasetPlatformService.ListDictionaries:output_type -> base.dataset.v1.DatasetPlatformServiceListDictionariesResponse
-	127, // 127: base.dataset.v1.DatasetPlatformService.EnableDictionaries:output_type -> base.dataset.v1.DatasetPlatformServiceEnableDictionariesResponse
-	128, // 128: base.dataset.v1.DatasetPlatformService.DisableDictionaries:output_type -> base.dataset.v1.DatasetPlatformServiceDisableDictionariesResponse
-	129, // 129: base.dataset.v1.DatasetPlatformService.CreateDictionaryDraft:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDictionaryDraftResponse
-	130, // 130: base.dataset.v1.DatasetPlatformService.ReviseDictionaryDraft:output_type -> base.dataset.v1.DatasetPlatformServiceReviseDictionaryDraftResponse
-	131, // 131: base.dataset.v1.DatasetPlatformService.PublishDictionaryDraft:output_type -> base.dataset.v1.DatasetPlatformServicePublishDictionaryDraftResponse
-	132, // 132: base.dataset.v1.DatasetPlatformService.DiscardDictionaryDraft:output_type -> base.dataset.v1.DatasetPlatformServiceDiscardDictionaryDraftResponse
-	133, // 133: base.dataset.v1.DatasetPlatformService.DeprecateDictionaryVersion:output_type -> base.dataset.v1.DatasetPlatformServiceDeprecateDictionaryVersionResponse
-	134, // 134: base.dataset.v1.DatasetPlatformService.ActivateDictionaryVersion:output_type -> base.dataset.v1.DatasetPlatformServiceActivateDictionaryVersionResponse
-	135, // 135: base.dataset.v1.DatasetPlatformService.UpdateDictionaryVersionMetadata:output_type -> base.dataset.v1.DatasetPlatformServiceUpdateDictionaryVersionMetadataResponse
-	136, // 136: base.dataset.v1.DatasetPlatformService.GetDictionaryVersion:output_type -> base.dataset.v1.DatasetPlatformServiceGetDictionaryVersionResponse
-	137, // 137: base.dataset.v1.DatasetPlatformService.BatchGetDictionaryVersions:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDictionaryVersionsResponse
-	138, // 138: base.dataset.v1.DatasetPlatformService.FindUniqueDictionaryVersion:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryVersionResponse
-	139, // 139: base.dataset.v1.DatasetPlatformService.QueryDictionaryVersionRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDictionaryVersionRowsResponse
-	140, // 140: base.dataset.v1.DatasetPlatformService.CountDictionaryVersions:output_type -> base.dataset.v1.DatasetPlatformServiceCountDictionaryVersionsResponse
-	141, // 141: base.dataset.v1.DatasetPlatformService.ListDictionaryVersions:output_type -> base.dataset.v1.DatasetPlatformServiceListDictionaryVersionsResponse
-	142, // 142: base.dataset.v1.DatasetPlatformService.RestoreRegion:output_type -> base.dataset.v1.DatasetPlatformServiceRestoreRegionResponse
-	143, // 143: base.dataset.v1.DatasetPlatformService.CreateRegion:output_type -> base.dataset.v1.DatasetPlatformServiceCreateRegionResponse
-	144, // 144: base.dataset.v1.DatasetPlatformService.UpdateRegion:output_type -> base.dataset.v1.DatasetPlatformServiceUpdateRegionResponse
-	145, // 145: base.dataset.v1.DatasetPlatformService.GetRegion:output_type -> base.dataset.v1.DatasetPlatformServiceGetRegionResponse
-	146, // 146: base.dataset.v1.DatasetPlatformService.BatchGetRegions:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetRegionsResponse
-	147, // 147: base.dataset.v1.DatasetPlatformService.DeleteRegions:output_type -> base.dataset.v1.DatasetPlatformServiceDeleteRegionsResponse
-	148, // 148: base.dataset.v1.DatasetPlatformService.FindUniqueRegion:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueRegionResponse
-	149, // 149: base.dataset.v1.DatasetPlatformService.QueryRegionRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryRegionRowsResponse
-	150, // 150: base.dataset.v1.DatasetPlatformService.CountRegions:output_type -> base.dataset.v1.DatasetPlatformServiceCountRegionsResponse
-	151, // 151: base.dataset.v1.DatasetPlatformService.ListRegions:output_type -> base.dataset.v1.DatasetPlatformServiceListRegionsResponse
-	152, // 152: base.dataset.v1.DatasetPlatformService.EnableRegions:output_type -> base.dataset.v1.DatasetPlatformServiceEnableRegionsResponse
-	153, // 153: base.dataset.v1.DatasetPlatformService.DisableRegions:output_type -> base.dataset.v1.DatasetPlatformServiceDisableRegionsResponse
-	154, // 154: base.dataset.v1.DatasetPlatformService.GetDataSchemaVersion:output_type -> base.dataset.v1.DatasetPlatformServiceGetDataSchemaVersionResponse
-	155, // 155: base.dataset.v1.DatasetPlatformService.BatchGetDataSchemaVersions:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemaVersionsResponse
-	156, // 156: base.dataset.v1.DatasetPlatformService.FindUniqueDataSchemaVersion:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaVersionResponse
-	157, // 157: base.dataset.v1.DatasetPlatformService.QueryDataSchemaVersionRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDataSchemaVersionRowsResponse
-	158, // 158: base.dataset.v1.DatasetPlatformService.CountDataSchemaVersions:output_type -> base.dataset.v1.DatasetPlatformServiceCountDataSchemaVersionsResponse
-	159, // 159: base.dataset.v1.DatasetPlatformService.ListDataSchemaVersions:output_type -> base.dataset.v1.DatasetPlatformServiceListDataSchemaVersionsResponse
-	160, // 160: base.dataset.v1.DatasetPlatformService.CreateUploadCredential:output_type -> base.dataset.v1.DatasetPlatformServiceCreateUploadCredentialResponse
-	161, // 161: base.dataset.v1.DatasetPlatformService.SetDatasetVisibility:output_type -> base.dataset.v1.DatasetPlatformServiceSetDatasetVisibilityResponse
-	81,  // [81:162] is the sub-list for method output_type
-	0,   // [0:81] is the sub-list for method input_type
+	81,  // 81: base.dataset.v1.DatasetPlatformService.ActivateDataObjectVersionWithSummary:input_type -> base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest
+	82,  // 82: base.dataset.v1.DatasetPlatformService.ActivateDataSchemaVersionWithSummary:input_type -> base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest
+	83,  // 83: base.dataset.v1.DatasetPlatformService.Health:output_type -> base.dataset.v1.DatasetPlatformServiceHealthResponse
+	84,  // 84: base.dataset.v1.DatasetPlatformService.CreateDataObject:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDataObjectResponse
+	85,  // 85: base.dataset.v1.DatasetPlatformService.GetDataObject:output_type -> base.dataset.v1.DatasetPlatformServiceGetDataObjectResponse
+	86,  // 86: base.dataset.v1.DatasetPlatformService.BatchGetDataObjects:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectsResponse
+	87,  // 87: base.dataset.v1.DatasetPlatformService.FindUniqueDataObject:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectResponse
+	88,  // 88: base.dataset.v1.DatasetPlatformService.QueryDataObjectRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDataObjectRowsResponse
+	89,  // 89: base.dataset.v1.DatasetPlatformService.CountDataObjects:output_type -> base.dataset.v1.DatasetPlatformServiceCountDataObjectsResponse
+	90,  // 90: base.dataset.v1.DatasetPlatformService.ListDataObjects:output_type -> base.dataset.v1.DatasetPlatformServiceListDataObjectsResponse
+	91,  // 91: base.dataset.v1.DatasetPlatformService.EnableDataObjects:output_type -> base.dataset.v1.DatasetPlatformServiceEnableDataObjectsResponse
+	92,  // 92: base.dataset.v1.DatasetPlatformService.DisableDataObjects:output_type -> base.dataset.v1.DatasetPlatformServiceDisableDataObjectsResponse
+	93,  // 93: base.dataset.v1.DatasetPlatformService.CreateDataObjectDraft:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDataObjectDraftResponse
+	94,  // 94: base.dataset.v1.DatasetPlatformService.ReviseDataObjectDraft:output_type -> base.dataset.v1.DatasetPlatformServiceReviseDataObjectDraftResponse
+	95,  // 95: base.dataset.v1.DatasetPlatformService.PublishDataObjectDraft:output_type -> base.dataset.v1.DatasetPlatformServicePublishDataObjectDraftResponse
+	96,  // 96: base.dataset.v1.DatasetPlatformService.DiscardDataObjectDraft:output_type -> base.dataset.v1.DatasetPlatformServiceDiscardDataObjectDraftResponse
+	97,  // 97: base.dataset.v1.DatasetPlatformService.DeprecateDataObjectVersion:output_type -> base.dataset.v1.DatasetPlatformServiceDeprecateDataObjectVersionResponse
+	98,  // 98: base.dataset.v1.DatasetPlatformService.ActivateDataObjectVersion:output_type -> base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionResponse
+	99,  // 99: base.dataset.v1.DatasetPlatformService.UpdateDataObjectVersionMetadata:output_type -> base.dataset.v1.DatasetPlatformServiceUpdateDataObjectVersionMetadataResponse
+	100, // 100: base.dataset.v1.DatasetPlatformService.GetDataObjectVersion:output_type -> base.dataset.v1.DatasetPlatformServiceGetDataObjectVersionResponse
+	101, // 101: base.dataset.v1.DatasetPlatformService.BatchGetDataObjectVersions:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDataObjectVersionsResponse
+	102, // 102: base.dataset.v1.DatasetPlatformService.FindUniqueDataObjectVersion:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDataObjectVersionResponse
+	103, // 103: base.dataset.v1.DatasetPlatformService.QueryDataObjectVersionRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDataObjectVersionRowsResponse
+	104, // 104: base.dataset.v1.DatasetPlatformService.CountDataObjectVersions:output_type -> base.dataset.v1.DatasetPlatformServiceCountDataObjectVersionsResponse
+	105, // 105: base.dataset.v1.DatasetPlatformService.ListDataObjectVersions:output_type -> base.dataset.v1.DatasetPlatformServiceListDataObjectVersionsResponse
+	106, // 106: base.dataset.v1.DatasetPlatformService.CreateDataSchema:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDataSchemaResponse
+	107, // 107: base.dataset.v1.DatasetPlatformService.GetDataSchema:output_type -> base.dataset.v1.DatasetPlatformServiceGetDataSchemaResponse
+	108, // 108: base.dataset.v1.DatasetPlatformService.BatchGetDataSchemas:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemasResponse
+	109, // 109: base.dataset.v1.DatasetPlatformService.FindUniqueDataSchema:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaResponse
+	110, // 110: base.dataset.v1.DatasetPlatformService.QueryDataSchemaRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDataSchemaRowsResponse
+	111, // 111: base.dataset.v1.DatasetPlatformService.CountDataSchemas:output_type -> base.dataset.v1.DatasetPlatformServiceCountDataSchemasResponse
+	112, // 112: base.dataset.v1.DatasetPlatformService.ListDataSchemas:output_type -> base.dataset.v1.DatasetPlatformServiceListDataSchemasResponse
+	113, // 113: base.dataset.v1.DatasetPlatformService.EnableDataSchemas:output_type -> base.dataset.v1.DatasetPlatformServiceEnableDataSchemasResponse
+	114, // 114: base.dataset.v1.DatasetPlatformService.DisableDataSchemas:output_type -> base.dataset.v1.DatasetPlatformServiceDisableDataSchemasResponse
+	115, // 115: base.dataset.v1.DatasetPlatformService.CreateDataSchemaDraft:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDataSchemaDraftResponse
+	116, // 116: base.dataset.v1.DatasetPlatformService.ReviseDataSchemaDraft:output_type -> base.dataset.v1.DatasetPlatformServiceReviseDataSchemaDraftResponse
+	117, // 117: base.dataset.v1.DatasetPlatformService.PublishDataSchemaDraft:output_type -> base.dataset.v1.DatasetPlatformServicePublishDataSchemaDraftResponse
+	118, // 118: base.dataset.v1.DatasetPlatformService.DiscardDataSchemaDraft:output_type -> base.dataset.v1.DatasetPlatformServiceDiscardDataSchemaDraftResponse
+	119, // 119: base.dataset.v1.DatasetPlatformService.DeprecateDataSchemaVersion:output_type -> base.dataset.v1.DatasetPlatformServiceDeprecateDataSchemaVersionResponse
+	120, // 120: base.dataset.v1.DatasetPlatformService.ActivateDataSchemaVersion:output_type -> base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionResponse
+	121, // 121: base.dataset.v1.DatasetPlatformService.UpdateDataSchemaVersionMetadata:output_type -> base.dataset.v1.DatasetPlatformServiceUpdateDataSchemaVersionMetadataResponse
+	122, // 122: base.dataset.v1.DatasetPlatformService.CreateDictionary:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDictionaryResponse
+	123, // 123: base.dataset.v1.DatasetPlatformService.GetDictionary:output_type -> base.dataset.v1.DatasetPlatformServiceGetDictionaryResponse
+	124, // 124: base.dataset.v1.DatasetPlatformService.BatchGetDictionaries:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDictionariesResponse
+	125, // 125: base.dataset.v1.DatasetPlatformService.FindUniqueDictionary:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryResponse
+	126, // 126: base.dataset.v1.DatasetPlatformService.QueryDictionaryRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDictionaryRowsResponse
+	127, // 127: base.dataset.v1.DatasetPlatformService.CountDictionaries:output_type -> base.dataset.v1.DatasetPlatformServiceCountDictionariesResponse
+	128, // 128: base.dataset.v1.DatasetPlatformService.ListDictionaries:output_type -> base.dataset.v1.DatasetPlatformServiceListDictionariesResponse
+	129, // 129: base.dataset.v1.DatasetPlatformService.EnableDictionaries:output_type -> base.dataset.v1.DatasetPlatformServiceEnableDictionariesResponse
+	130, // 130: base.dataset.v1.DatasetPlatformService.DisableDictionaries:output_type -> base.dataset.v1.DatasetPlatformServiceDisableDictionariesResponse
+	131, // 131: base.dataset.v1.DatasetPlatformService.CreateDictionaryDraft:output_type -> base.dataset.v1.DatasetPlatformServiceCreateDictionaryDraftResponse
+	132, // 132: base.dataset.v1.DatasetPlatformService.ReviseDictionaryDraft:output_type -> base.dataset.v1.DatasetPlatformServiceReviseDictionaryDraftResponse
+	133, // 133: base.dataset.v1.DatasetPlatformService.PublishDictionaryDraft:output_type -> base.dataset.v1.DatasetPlatformServicePublishDictionaryDraftResponse
+	134, // 134: base.dataset.v1.DatasetPlatformService.DiscardDictionaryDraft:output_type -> base.dataset.v1.DatasetPlatformServiceDiscardDictionaryDraftResponse
+	135, // 135: base.dataset.v1.DatasetPlatformService.DeprecateDictionaryVersion:output_type -> base.dataset.v1.DatasetPlatformServiceDeprecateDictionaryVersionResponse
+	136, // 136: base.dataset.v1.DatasetPlatformService.ActivateDictionaryVersion:output_type -> base.dataset.v1.DatasetPlatformServiceActivateDictionaryVersionResponse
+	137, // 137: base.dataset.v1.DatasetPlatformService.UpdateDictionaryVersionMetadata:output_type -> base.dataset.v1.DatasetPlatformServiceUpdateDictionaryVersionMetadataResponse
+	138, // 138: base.dataset.v1.DatasetPlatformService.GetDictionaryVersion:output_type -> base.dataset.v1.DatasetPlatformServiceGetDictionaryVersionResponse
+	139, // 139: base.dataset.v1.DatasetPlatformService.BatchGetDictionaryVersions:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDictionaryVersionsResponse
+	140, // 140: base.dataset.v1.DatasetPlatformService.FindUniqueDictionaryVersion:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDictionaryVersionResponse
+	141, // 141: base.dataset.v1.DatasetPlatformService.QueryDictionaryVersionRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDictionaryVersionRowsResponse
+	142, // 142: base.dataset.v1.DatasetPlatformService.CountDictionaryVersions:output_type -> base.dataset.v1.DatasetPlatformServiceCountDictionaryVersionsResponse
+	143, // 143: base.dataset.v1.DatasetPlatformService.ListDictionaryVersions:output_type -> base.dataset.v1.DatasetPlatformServiceListDictionaryVersionsResponse
+	144, // 144: base.dataset.v1.DatasetPlatformService.RestoreRegion:output_type -> base.dataset.v1.DatasetPlatformServiceRestoreRegionResponse
+	145, // 145: base.dataset.v1.DatasetPlatformService.CreateRegion:output_type -> base.dataset.v1.DatasetPlatformServiceCreateRegionResponse
+	146, // 146: base.dataset.v1.DatasetPlatformService.UpdateRegion:output_type -> base.dataset.v1.DatasetPlatformServiceUpdateRegionResponse
+	147, // 147: base.dataset.v1.DatasetPlatformService.GetRegion:output_type -> base.dataset.v1.DatasetPlatformServiceGetRegionResponse
+	148, // 148: base.dataset.v1.DatasetPlatformService.BatchGetRegions:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetRegionsResponse
+	149, // 149: base.dataset.v1.DatasetPlatformService.DeleteRegions:output_type -> base.dataset.v1.DatasetPlatformServiceDeleteRegionsResponse
+	150, // 150: base.dataset.v1.DatasetPlatformService.FindUniqueRegion:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueRegionResponse
+	151, // 151: base.dataset.v1.DatasetPlatformService.QueryRegionRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryRegionRowsResponse
+	152, // 152: base.dataset.v1.DatasetPlatformService.CountRegions:output_type -> base.dataset.v1.DatasetPlatformServiceCountRegionsResponse
+	153, // 153: base.dataset.v1.DatasetPlatformService.ListRegions:output_type -> base.dataset.v1.DatasetPlatformServiceListRegionsResponse
+	154, // 154: base.dataset.v1.DatasetPlatformService.EnableRegions:output_type -> base.dataset.v1.DatasetPlatformServiceEnableRegionsResponse
+	155, // 155: base.dataset.v1.DatasetPlatformService.DisableRegions:output_type -> base.dataset.v1.DatasetPlatformServiceDisableRegionsResponse
+	156, // 156: base.dataset.v1.DatasetPlatformService.GetDataSchemaVersion:output_type -> base.dataset.v1.DatasetPlatformServiceGetDataSchemaVersionResponse
+	157, // 157: base.dataset.v1.DatasetPlatformService.BatchGetDataSchemaVersions:output_type -> base.dataset.v1.DatasetPlatformServiceBatchGetDataSchemaVersionsResponse
+	158, // 158: base.dataset.v1.DatasetPlatformService.FindUniqueDataSchemaVersion:output_type -> base.dataset.v1.DatasetPlatformServiceFindUniqueDataSchemaVersionResponse
+	159, // 159: base.dataset.v1.DatasetPlatformService.QueryDataSchemaVersionRows:output_type -> base.dataset.v1.DatasetPlatformServiceQueryDataSchemaVersionRowsResponse
+	160, // 160: base.dataset.v1.DatasetPlatformService.CountDataSchemaVersions:output_type -> base.dataset.v1.DatasetPlatformServiceCountDataSchemaVersionsResponse
+	161, // 161: base.dataset.v1.DatasetPlatformService.ListDataSchemaVersions:output_type -> base.dataset.v1.DatasetPlatformServiceListDataSchemaVersionsResponse
+	162, // 162: base.dataset.v1.DatasetPlatformService.CreateUploadCredential:output_type -> base.dataset.v1.DatasetPlatformServiceCreateUploadCredentialResponse
+	163, // 163: base.dataset.v1.DatasetPlatformService.SetDatasetVisibility:output_type -> base.dataset.v1.DatasetPlatformServiceSetDatasetVisibilityResponse
+	164, // 164: base.dataset.v1.DatasetPlatformService.ActivateDataObjectVersionWithSummary:output_type -> base.dataset.v1.DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse
+	165, // 165: base.dataset.v1.DatasetPlatformService.ActivateDataSchemaVersionWithSummary:output_type -> base.dataset.v1.DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse
+	83,  // [83:166] is the sub-list for method output_type
+	0,   // [0:83] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

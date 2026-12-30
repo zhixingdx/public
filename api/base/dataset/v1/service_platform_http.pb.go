@@ -19,7 +19,9 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationDatasetPlatformServiceActivateDataObjectVersion = "/base.dataset.v1.DatasetPlatformService/ActivateDataObjectVersion"
+const OperationDatasetPlatformServiceActivateDataObjectVersionWithSummary = "/base.dataset.v1.DatasetPlatformService/ActivateDataObjectVersionWithSummary"
 const OperationDatasetPlatformServiceActivateDataSchemaVersion = "/base.dataset.v1.DatasetPlatformService/ActivateDataSchemaVersion"
+const OperationDatasetPlatformServiceActivateDataSchemaVersionWithSummary = "/base.dataset.v1.DatasetPlatformService/ActivateDataSchemaVersionWithSummary"
 const OperationDatasetPlatformServiceActivateDictionaryVersion = "/base.dataset.v1.DatasetPlatformService/ActivateDictionaryVersion"
 const OperationDatasetPlatformServiceBatchGetDataObjectVersions = "/base.dataset.v1.DatasetPlatformService/BatchGetDataObjectVersions"
 const OperationDatasetPlatformServiceBatchGetDataObjects = "/base.dataset.v1.DatasetPlatformService/BatchGetDataObjects"
@@ -104,9 +106,15 @@ type DatasetPlatformServiceHTTPServer interface {
 	// ActivateDataObjectVersion 激活数据对象历史版本
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ActivateDataObjectVersion(context.Context, *DatasetPlatformServiceActivateDataObjectVersionRequest) (*DatasetPlatformServiceActivateDataObjectVersionResponse, error)
+	// ActivateDataObjectVersionWithSummary 按预期生效版本激活数据对象历史版本，仅返回资源与生效指针。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateDataObjectVersionWithSummary(context.Context, *DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest) (*DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse, error)
 	// ActivateDataSchemaVersion 激活数据 Schema历史版本
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ActivateDataSchemaVersion(context.Context, *DatasetPlatformServiceActivateDataSchemaVersionRequest) (*DatasetPlatformServiceActivateDataSchemaVersionResponse, error)
+	// ActivateDataSchemaVersionWithSummary 按预期生效版本激活 Schema 历史版本，仅返回资源与生效指针。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateDataSchemaVersionWithSummary(context.Context, *DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest) (*DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse, error)
 	// ActivateDictionaryVersion 激活公共字典历史版本
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ActivateDictionaryVersion(context.Context, *DatasetPlatformServiceActivateDictionaryVersionRequest) (*DatasetPlatformServiceActivateDictionaryVersionResponse, error)
@@ -430,6 +438,8 @@ func RegisterDatasetPlatformServiceHTTPServer(s *http.Server, srv DatasetPlatfor
 	r.Handle("POST", "/api/platform/v1/base/dataset/dataSchemaVersions:list", _DatasetPlatformService_ListDataSchemaVersions0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/dataset/uploadCredentials", _DatasetPlatformService_CreateUploadCredential0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/dataset/datasets/{id}:setVisibility", _DatasetPlatformService_SetDatasetVisibility0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/dataset/dataObjectVersionSummaries/{id}:activate", _DatasetPlatformService_ActivateDataObjectVersionWithSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/dataset/dataSchemaVersionSummaries/{id}:activate", _DatasetPlatformService_ActivateDataSchemaVersionWithSummary0_HTTP_Handler(srv))
 }
 
 func _DatasetPlatformService_Health0_HTTP_Handler(srv DatasetPlatformServiceHTTPServer) func(ctx http.Context) error {
@@ -2080,13 +2090,63 @@ func _DatasetPlatformService_SetDatasetVisibility0_HTTP_Handler(srv DatasetPlatf
 	}
 }
 
+func _DatasetPlatformService_ActivateDataObjectVersionWithSummary0_HTTP_Handler(srv DatasetPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDatasetPlatformServiceActivateDataObjectVersionWithSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateDataObjectVersionWithSummary(ctx, req.(*DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DatasetPlatformService_ActivateDataSchemaVersionWithSummary0_HTTP_Handler(srv DatasetPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDatasetPlatformServiceActivateDataSchemaVersionWithSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateDataSchemaVersionWithSummary(ctx, req.(*DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type DatasetPlatformServiceHTTPClient interface {
 	// ActivateDataObjectVersion 激活数据对象历史版本
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ActivateDataObjectVersion(ctx context.Context, req *DatasetPlatformServiceActivateDataObjectVersionRequest, opts ...http.CallOption) (rsp *DatasetPlatformServiceActivateDataObjectVersionResponse, err error)
+	// ActivateDataObjectVersionWithSummary 按预期生效版本激活数据对象历史版本，仅返回资源与生效指针。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateDataObjectVersionWithSummary(ctx context.Context, req *DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest, opts ...http.CallOption) (rsp *DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse, err error)
 	// ActivateDataSchemaVersion 激活数据 Schema历史版本
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ActivateDataSchemaVersion(ctx context.Context, req *DatasetPlatformServiceActivateDataSchemaVersionRequest, opts ...http.CallOption) (rsp *DatasetPlatformServiceActivateDataSchemaVersionResponse, err error)
+	// ActivateDataSchemaVersionWithSummary 按预期生效版本激活 Schema 历史版本，仅返回资源与生效指针。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	ActivateDataSchemaVersionWithSummary(ctx context.Context, req *DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest, opts ...http.CallOption) (rsp *DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse, err error)
 	// ActivateDictionaryVersion 激活公共字典历史版本
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ActivateDictionaryVersion(ctx context.Context, req *DatasetPlatformServiceActivateDictionaryVersionRequest, opts ...http.CallOption) (rsp *DatasetPlatformServiceActivateDictionaryVersionResponse, err error)
@@ -2353,6 +2413,25 @@ func (c *DatasetPlatformServiceHTTPClientImpl) ActivateDataObjectVersion(ctx con
 	return &out, nil
 }
 
+// ActivateDataObjectVersionWithSummary 按预期生效版本激活数据对象历史版本，仅返回资源与生效指针。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *DatasetPlatformServiceHTTPClientImpl) ActivateDataObjectVersionWithSummary(ctx context.Context, in *DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest, opts ...http.CallOption) (*DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse, error) {
+	var out DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse
+	pattern := "/api/platform/v1/base/dataset/dataObjectVersionSummaries/{id}:activate"
+	path := "/api/platform/v1/base/dataset/dataObjectVersionSummaries/" + url.PathEscape(in.GetId()) + ":activate"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDatasetPlatformServiceActivateDataObjectVersionWithSummary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ActivateDataSchemaVersion 激活数据 Schema历史版本
 // 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *DatasetPlatformServiceHTTPClientImpl) ActivateDataSchemaVersion(ctx context.Context, in *DatasetPlatformServiceActivateDataSchemaVersionRequest, opts ...http.CallOption) (*DatasetPlatformServiceActivateDataSchemaVersionResponse, error) {
@@ -2363,6 +2442,25 @@ func (c *DatasetPlatformServiceHTTPClientImpl) ActivateDataSchemaVersion(ctx con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDatasetPlatformServiceActivateDataSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateDataSchemaVersionWithSummary 按预期生效版本激活 Schema 历史版本，仅返回资源与生效指针。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *DatasetPlatformServiceHTTPClientImpl) ActivateDataSchemaVersionWithSummary(ctx context.Context, in *DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest, opts ...http.CallOption) (*DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse, error) {
+	var out DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse
+	pattern := "/api/platform/v1/base/dataset/dataSchemaVersionSummaries/{id}:activate"
+	path := "/api/platform/v1/base/dataset/dataSchemaVersionSummaries/" + url.PathEscape(in.GetId()) + ":activate"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDatasetPlatformServiceActivateDataSchemaVersionWithSummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -75,6 +75,13 @@ func validPresets(name string, obj map[string]any) bool {
 	return true
 }
 
+// 仅这三张表可在布局之外保存筛选值，匹配完整键以免子表继承。
+const (
+	units         = "governance.access.units"
+	realms        = "governance.config.realms"
+	subscriptions = "governance.organization.subscriptions"
+)
+
 // validFilters 只允许已登记的非敏感业务值，禁止自由搜索、联系人及租户选择参数。
 func validFilters(name string, filters map[string]any) bool {
 	if len(filters) == 0 {

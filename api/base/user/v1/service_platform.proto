@@ -754,6 +754,32 @@ service UserPlatformService {
       body: "*"
     };
   }
+  // 读取通行证账号的核验及启停摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc ListUserSummaries(UserPlatformServiceListUserSummariesRequest) returns (UserPlatformServiceListUserSummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/user/userSummaries:list"
+      body: "*"
+    };
+  }
+  // 读取非小程序的全局应用摘要。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc ListAppSummaries(UserPlatformServiceListAppSummariesRequest) returns (UserPlatformServiceListAppSummariesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/user/appSummaries:list"
+      body: "*"
+    };
+  }
   // 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
   // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
   rpc CreateUploadCredential(UserPlatformServiceCreateUploadCredentialRequest) returns (UserPlatformServiceCreateUploadCredentialResponse) {

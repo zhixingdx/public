@@ -106,6 +106,14 @@ service IamInternalService {
       tenant_scope: TENANT_SCOPE_WORKLOAD
     };
   }
+  // 在线核验会话与操作权限，仅在允许时返回本人身份。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc AuthorizeStaffOperation(AuthorizeStaffOperationRequest) returns (AuthorizeStaffOperationResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
   // 获取员工信息
   // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
   rpc GetStaffInfo(GetStaffInfoRequest) returns (GetStaffInfoResponse) {

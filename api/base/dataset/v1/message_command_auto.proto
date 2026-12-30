@@ -72,6 +72,26 @@ message DatasetPlatformServiceSetDatasetVisibilityRequest {
 message DatasetPlatformServiceSetDatasetVisibilityResponse {
   bool value = 1;
 }
+message DatasetPlatformServiceActivateDataObjectVersionWithSummaryRequest {
+  // 目标历史版本 ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  // 操作开始时观察到的生效版本，防止并发覆盖。
+  string expected_published_version_id = 2 [(buf.validate.field).string = {min_len: 1}];
+}
+message DatasetPlatformServiceActivateDataObjectVersionWithSummaryResponse {
+  string id = 1;
+  string published_version_id = 2;
+}
+message DatasetPlatformServiceActivateDataSchemaVersionWithSummaryRequest {
+  // 目标历史版本 ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  // 操作开始时观察到的生效版本，防止并发覆盖。
+  string expected_published_version_id = 2 [(buf.validate.field).string = {min_len: 1}];
+}
+message DatasetPlatformServiceActivateDataSchemaVersionWithSummaryResponse {
+  string id = 1;
+  string published_version_id = 2;
+}
 message DatasetTenantServiceGetDatasetRequest {
   string kind = 1 [(buf.validate.field).string = {
     in: [

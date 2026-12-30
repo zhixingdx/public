@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"slices"
 	"strings"
 
 	"github.com/go-kratos/kratos/v3/middleware"
@@ -82,6 +83,21 @@ func AuthMiddleWithTenant(
 	permissionWhiteList []string,
 	commonLang *lang.CommonLang,
 ) middleware.Middleware {
+	return staffMiddleware(nil, nil, restrictedTenantID, getInfo, checkStaffPermission, whiteList, grayList, permissionWhiteList, commonLang)
+}
+
+// staffMiddleware 观察器需要分阶段获取身份与权限结果。组合调用失败不得改走两步鉴权。
+func staffMiddleware(
+	authorize func(context.Context, *iam.AuthorizeStaffOperationRequest, ...grpc.CallOption) (*iam.AuthorizeStaffOperationResponse, error),
+	combined []string,
+	restrictedTenantID string,
+	getInfo func(ctx context.Context, req *iam.GetStaffInfoRequest, opts ...grpc.CallOption) (*iam.GetStaffInfoResponse, error),
+	checkStaffPermission func(ctx context.Context, in *iam.CheckStaffPermissionRequest, opts ...grpc.CallOption) (*iam.CheckStaffPermissionResponse, error),
+	whiteList []string,
+	grayList []string,
+	permissionWhiteList []string,
+	commonLang *lang.CommonLang,
+) middleware.Middleware {
 	restrictedTenantID = strings.TrimSpace(restrictedTenantID)
 	if restrictedTenantID != "" && !meta.ValidTenantID(restrictedTenantID) {
 		panic("IAM 认证配置的 tenantID 非法")
@@ -131,7 +147,22 @@ func AuthMiddleWithTenant(
 				hasReqTenant = true
 			}
 
-			auth, err := getInfo(authCtx, &iam.GetStaffInfoRequest{Token: token, UserAgent: meta.GetUserAgent(ctx)})
+			needsPermission := !isGray && !someList(operation, permissionWhiteList)
+			observer, _ := ctx.Value(permissionObserverKey{}).(*permissionObserver)
+			useCombined := needsPermission && slices.Contains(combined, operation) && (observer == nil || observer.operation != operation)
+			var auth *iam.GetStaffInfoResponse
+			if useCombined {
+				result, callErr := authorize(authCtx, &iam.AuthorizeStaffOperationRequest{Token: token, UserAgent: meta.GetUserAgent(ctx), Operation: operation, PermissionPath: permissionPath(ctx, operation)})
+				if callErr != nil {
+					return nil, callErr
+				}
+				if result.GetStaff().GetId() == "" || result.GetStaff().GetTenantId() == "" {
+					return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
+				}
+				auth = &iam.GetStaffInfoResponse{Staff: result.Staff, Token: token}
+			} else {
+				auth, err = getInfo(authCtx, &iam.GetStaffInfoRequest{Token: token, UserAgent: meta.GetUserAgent(ctx)})
+			}
 			if err != nil {
 				if !isGray {
 					return nil, err
@@ -178,7 +209,7 @@ func AuthMiddleWithTenant(
 				// Gray 只负责可选认证和身份注入；业务授权由 Handler 自行完成，不能因附带有效员工 Token 反而触发 RBAC 拒绝。
 				return handler(ctx, req)
 			}
-			if !someList(operation, permissionWhiteList) {
+			if needsPermission && !useCombined {
 				path := permissionPath(ctx, operation)
 				has, err := checkStaffPermission(authCtx, &iam.CheckStaffPermissionRequest{Path: path, StaffId: staff.Id})
 				if err == nil && !has.GetValue() {

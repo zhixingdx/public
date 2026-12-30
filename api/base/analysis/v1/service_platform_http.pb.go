@@ -28,6 +28,7 @@ const OperationAnalysisPlatformServiceBatchGetPipelines = "/base.analysis.v1.Ana
 const OperationAnalysisPlatformServiceBatchGetSchemaVersions = "/base.analysis.v1.AnalysisPlatformService/BatchGetSchemaVersions"
 const OperationAnalysisPlatformServiceBatchGetSchemas = "/base.analysis.v1.AnalysisPlatformService/BatchGetSchemas"
 const OperationAnalysisPlatformServiceCancelJob = "/base.analysis.v1.AnalysisPlatformService/CancelJob"
+const OperationAnalysisPlatformServiceCancelJobBySummary = "/base.analysis.v1.AnalysisPlatformService/CancelJobBySummary"
 const OperationAnalysisPlatformServiceCountJobStages = "/base.analysis.v1.AnalysisPlatformService/CountJobStages"
 const OperationAnalysisPlatformServiceCountJobs = "/base.analysis.v1.AnalysisPlatformService/CountJobs"
 const OperationAnalysisPlatformServiceCountModelInvocations = "/base.analysis.v1.AnalysisPlatformService/CountModelInvocations"
@@ -63,6 +64,7 @@ const OperationAnalysisPlatformServiceGetSchemaVersion = "/base.analysis.v1.Anal
 const OperationAnalysisPlatformServiceHealth = "/base.analysis.v1.AnalysisPlatformService/Health"
 const OperationAnalysisPlatformServiceListJobOutputs = "/base.analysis.v1.AnalysisPlatformService/ListJobOutputs"
 const OperationAnalysisPlatformServiceListJobStages = "/base.analysis.v1.AnalysisPlatformService/ListJobStages"
+const OperationAnalysisPlatformServiceListJobSummaries = "/base.analysis.v1.AnalysisPlatformService/ListJobSummaries"
 const OperationAnalysisPlatformServiceListJobs = "/base.analysis.v1.AnalysisPlatformService/ListJobs"
 const OperationAnalysisPlatformServiceListModelInvocations = "/base.analysis.v1.AnalysisPlatformService/ListModelInvocations"
 const OperationAnalysisPlatformServiceListPipelineVersions = "/base.analysis.v1.AnalysisPlatformService/ListPipelineVersions"
@@ -81,6 +83,7 @@ const OperationAnalysisPlatformServiceQuerySchemaVersionRows = "/base.analysis.v
 const OperationAnalysisPlatformServiceReplacePipelineDraftContent = "/base.analysis.v1.AnalysisPlatformService/ReplacePipelineDraftContent"
 const OperationAnalysisPlatformServiceReplaceSchemaDraftContent = "/base.analysis.v1.AnalysisPlatformService/ReplaceSchemaDraftContent"
 const OperationAnalysisPlatformServiceRetryJob = "/base.analysis.v1.AnalysisPlatformService/RetryJob"
+const OperationAnalysisPlatformServiceRetryJobBySummary = "/base.analysis.v1.AnalysisPlatformService/RetryJobBySummary"
 const OperationAnalysisPlatformServiceSubmitJob = "/base.analysis.v1.AnalysisPlatformService/SubmitJob"
 
 type AnalysisPlatformServiceHTTPServer interface {
@@ -114,6 +117,9 @@ type AnalysisPlatformServiceHTTPServer interface {
 	// CancelJob 取消目标租户运行中的任务，按任务记录核对归属。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	CancelJob(context.Context, *AnalysisPlatformServiceCancelJobRequest) (*AnalysisPlatformServiceCancelJobResponse, error)
+	// CancelJobBySummary 取消指定单位的任务，只返回运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CancelJobBySummary(context.Context, *AnalysisPlatformServiceCancelJobBySummaryRequest) (*AnalysisPlatformServiceCancelJobBySummaryResponse, error)
 	// CountJobStages 查询分析任务阶段数量
 	// 需登录并具备对应的 IAM 权限。可在当前项目内跨租户查询，指定租户时只返回该租户的数据。
 	CountJobStages(context.Context, *AnalysisPlatformServiceCountJobStagesRequest) (*AnalysisPlatformServiceCountJobStagesResponse, error)
@@ -219,6 +225,9 @@ type AnalysisPlatformServiceHTTPServer interface {
 	// ListJobStages 获取分析任务阶段列表
 	// 需登录并具备对应的 IAM 权限。可在当前项目内跨租户查询，指定租户时只返回该租户的数据。
 	ListJobStages(context.Context, *AnalysisPlatformServiceListJobStagesRequest) (*AnalysisPlatformServiceListJobStagesResponse, error)
+	// ListJobSummaries 查询指定单位任务的运维摘要，独立于任务详情和产物权限。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListJobSummaries(context.Context, *AnalysisPlatformServiceListJobSummariesRequest) (*AnalysisPlatformServiceListJobSummariesResponse, error)
 	// ListJobs 获取分析任务列表
 	// 需登录并具备对应的 IAM 权限。可在当前项目内跨租户查询，指定租户时只返回该租户的数据。
 	ListJobs(context.Context, *AnalysisPlatformServiceListJobsRequest) (*AnalysisPlatformServiceListJobsResponse, error)
@@ -273,6 +282,9 @@ type AnalysisPlatformServiceHTTPServer interface {
 	// RetryJob 按任务原始快照、调用策略和租户重试。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	RetryJob(context.Context, *AnalysisPlatformServiceRetryJobRequest) (*AnalysisPlatformServiceRetryJobResponse, error)
+	// RetryJobBySummary 沿用原调用策略重试普通任务，不返回原始输入、来源和内部错误。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	RetryJobBySummary(context.Context, *AnalysisPlatformServiceRetryJobBySummaryRequest) (*AnalysisPlatformServiceRetryJobBySummaryResponse, error)
 	// SubmitJob 提交平台管理侧分析任务。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	SubmitJob(context.Context, *AnalysisPlatformServiceSubmitJobRequest) (*AnalysisPlatformServiceSubmitJobResponse, error)
@@ -338,6 +350,9 @@ func RegisterAnalysisPlatformServiceHTTPServer(s *http.Server, srv AnalysisPlatf
 	r.Handle("POST", "/api/platform/v1/base/analysis/schemaVersions:queryRows", _AnalysisPlatformService_QuerySchemaVersionRows0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/analysis/schemaVersions:count", _AnalysisPlatformService_CountSchemaVersions0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/analysis/schemaVersions:list", _AnalysisPlatformService_ListSchemaVersions0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/analysis/jobSummaries:list", _AnalysisPlatformService_ListJobSummaries0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/analysis/jobSummaries/{id}:cancel", _AnalysisPlatformService_CancelJobBySummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/analysis/jobSummaries/{id}:retry", _AnalysisPlatformService_RetryJobBySummary0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/analysis/jobs:submit", _AnalysisPlatformService_SubmitJob0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/platform/v1/base/analysis/jobs/{id}/runtime", _AnalysisPlatformService_GetJobRuntime0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/analysis/jobs/{id}:cancel", _AnalysisPlatformService_CancelJob0_HTTP_Handler(srv))
@@ -1506,6 +1521,69 @@ func _AnalysisPlatformService_ListSchemaVersions0_HTTP_Handler(srv AnalysisPlatf
 	}
 }
 
+func _AnalysisPlatformService_ListJobSummaries0_HTTP_Handler(srv AnalysisPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnalysisPlatformServiceListJobSummariesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAnalysisPlatformServiceListJobSummaries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListJobSummaries(ctx, req.(*AnalysisPlatformServiceListJobSummariesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnalysisPlatformServiceListJobSummariesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AnalysisPlatformService_CancelJobBySummary0_HTTP_Handler(srv AnalysisPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnalysisPlatformServiceCancelJobBySummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAnalysisPlatformServiceCancelJobBySummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelJobBySummary(ctx, req.(*AnalysisPlatformServiceCancelJobBySummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnalysisPlatformServiceCancelJobBySummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AnalysisPlatformService_RetryJobBySummary0_HTTP_Handler(srv AnalysisPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnalysisPlatformServiceRetryJobBySummaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAnalysisPlatformServiceRetryJobBySummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RetryJobBySummary(ctx, req.(*AnalysisPlatformServiceRetryJobBySummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnalysisPlatformServiceRetryJobBySummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _AnalysisPlatformService_SubmitJob0_HTTP_Handler(srv AnalysisPlatformServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AnalysisPlatformServiceSubmitJobRequest
@@ -1685,6 +1763,9 @@ type AnalysisPlatformServiceHTTPClient interface {
 	// CancelJob 取消目标租户运行中的任务，按任务记录核对归属。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	CancelJob(ctx context.Context, req *AnalysisPlatformServiceCancelJobRequest, opts ...http.CallOption) (rsp *AnalysisPlatformServiceCancelJobResponse, err error)
+	// CancelJobBySummary 取消指定单位的任务，只返回运维摘要。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	CancelJobBySummary(ctx context.Context, req *AnalysisPlatformServiceCancelJobBySummaryRequest, opts ...http.CallOption) (rsp *AnalysisPlatformServiceCancelJobBySummaryResponse, err error)
 	// CountJobStages 查询分析任务阶段数量
 	// 需登录并具备对应的 IAM 权限。可在当前项目内跨租户查询，指定租户时只返回该租户的数据。
 	CountJobStages(ctx context.Context, req *AnalysisPlatformServiceCountJobStagesRequest, opts ...http.CallOption) (rsp *AnalysisPlatformServiceCountJobStagesResponse, err error)
@@ -1790,6 +1871,9 @@ type AnalysisPlatformServiceHTTPClient interface {
 	// ListJobStages 获取分析任务阶段列表
 	// 需登录并具备对应的 IAM 权限。可在当前项目内跨租户查询，指定租户时只返回该租户的数据。
 	ListJobStages(ctx context.Context, req *AnalysisPlatformServiceListJobStagesRequest, opts ...http.CallOption) (rsp *AnalysisPlatformServiceListJobStagesResponse, err error)
+	// ListJobSummaries 查询指定单位任务的运维摘要，独立于任务详情和产物权限。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	ListJobSummaries(ctx context.Context, req *AnalysisPlatformServiceListJobSummariesRequest, opts ...http.CallOption) (rsp *AnalysisPlatformServiceListJobSummariesResponse, err error)
 	// ListJobs 获取分析任务列表
 	// 需登录并具备对应的 IAM 权限。可在当前项目内跨租户查询，指定租户时只返回该租户的数据。
 	ListJobs(ctx context.Context, req *AnalysisPlatformServiceListJobsRequest, opts ...http.CallOption) (rsp *AnalysisPlatformServiceListJobsResponse, err error)
@@ -1844,6 +1928,9 @@ type AnalysisPlatformServiceHTTPClient interface {
 	// RetryJob 按任务原始快照、调用策略和租户重试。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	RetryJob(ctx context.Context, req *AnalysisPlatformServiceRetryJobRequest, opts ...http.CallOption) (rsp *AnalysisPlatformServiceRetryJobResponse, err error)
+	// RetryJobBySummary 沿用原调用策略重试普通任务，不返回原始输入、来源和内部错误。
+	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+	RetryJobBySummary(ctx context.Context, req *AnalysisPlatformServiceRetryJobBySummaryRequest, opts ...http.CallOption) (rsp *AnalysisPlatformServiceRetryJobBySummaryResponse, err error)
 	// SubmitJob 提交平台管理侧分析任务。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	SubmitJob(ctx context.Context, req *AnalysisPlatformServiceSubmitJobRequest, opts ...http.CallOption) (rsp *AnalysisPlatformServiceSubmitJobResponse, err error)
@@ -2031,6 +2118,25 @@ func (c *AnalysisPlatformServiceHTTPClientImpl) CancelJob(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAnalysisPlatformServiceCancelJob),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CancelJobBySummary 取消指定单位的任务，只返回运维摘要。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *AnalysisPlatformServiceHTTPClientImpl) CancelJobBySummary(ctx context.Context, in *AnalysisPlatformServiceCancelJobBySummaryRequest, opts ...http.CallOption) (*AnalysisPlatformServiceCancelJobBySummaryResponse, error) {
+	var out AnalysisPlatformServiceCancelJobBySummaryResponse
+	pattern := "/api/platform/v1/base/analysis/jobSummaries/{id}:cancel"
+	path := "/api/platform/v1/base/analysis/jobSummaries/" + url.PathEscape(in.GetId()) + ":cancel"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAnalysisPlatformServiceCancelJobBySummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2694,6 +2800,25 @@ func (c *AnalysisPlatformServiceHTTPClientImpl) ListJobStages(ctx context.Contex
 	return &out, nil
 }
 
+// ListJobSummaries 查询指定单位任务的运维摘要，独立于任务详情和产物权限。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *AnalysisPlatformServiceHTTPClientImpl) ListJobSummaries(ctx context.Context, in *AnalysisPlatformServiceListJobSummariesRequest, opts ...http.CallOption) (*AnalysisPlatformServiceListJobSummariesResponse, error) {
+	var out AnalysisPlatformServiceListJobSummariesResponse
+	pattern := "/api/platform/v1/base/analysis/jobSummaries:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAnalysisPlatformServiceListJobSummaries),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListJobs 获取分析任务列表
 // 需登录并具备对应的 IAM 权限。可在当前项目内跨租户查询，指定租户时只返回该租户的数据。
 func (c *AnalysisPlatformServiceHTTPClientImpl) ListJobs(ctx context.Context, in *AnalysisPlatformServiceListJobsRequest, opts ...http.CallOption) (*AnalysisPlatformServiceListJobsResponse, error) {
@@ -3027,6 +3152,25 @@ func (c *AnalysisPlatformServiceHTTPClientImpl) RetryJob(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAnalysisPlatformServiceRetryJob),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetryJobBySummary 沿用原调用策略重试普通任务，不返回原始输入、来源和内部错误。
+// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
+func (c *AnalysisPlatformServiceHTTPClientImpl) RetryJobBySummary(ctx context.Context, in *AnalysisPlatformServiceRetryJobBySummaryRequest, opts ...http.CallOption) (*AnalysisPlatformServiceRetryJobBySummaryResponse, error) {
+	var out AnalysisPlatformServiceRetryJobBySummaryResponse
+	pattern := "/api/platform/v1/base/analysis/jobSummaries/{id}:retry"
+	path := "/api/platform/v1/base/analysis/jobSummaries/" + url.PathEscape(in.GetId()) + ":retry"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAnalysisPlatformServiceRetryJobBySummary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
