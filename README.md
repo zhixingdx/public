@@ -1,77 +1,57 @@
-# OIPivot 行业开发 SDK
+# Pivot 行业开发 SDK
 
-正式标签提供根模块 `github.com/zhixingdx/public`，包括协议与绑定 `api`、运行时 `pkg`、Ent 注解与驱动 `ent`。同标签的 [Release](https://github.com/zhixingdx/public/releases) 提供开发工具 `oip-dev`。选择一个已有完整附件的正式标签，在对应检出目录运行安装命令。`SDK_VERSION` 依次记录版本和来源提交。
+Go 模块 `github.com/zhixingdx/public` 在同一版本下提供 `api` 的协议与客户端、`pkg` 的公共运行库和 `ent` 的注解与驱动。使用根目录 go.mod 声明的 Go 工具链或更新版本。
 
-## 安装业务开发工具
-
-macOS 与 Linux 支持 amd64、arm64。安装前可通过 `OIP_DEV_BIN_DIR` 指定项目专用目录。
+在独立项目中添加需要的包。例如使用整套版本的审计客户端。
 
 ```sh
-version=$(head -n 1 SDK_VERSION)
-sh install.sh "$version"
-export PATH="$HOME/.local/bin:$PATH"
-oip-dev version
+go get github.com/zhixingdx/public/api/base/audit/v1@v0.3.1
+go list -m github.com/zhixingdx/public
 ```
 
-Windows 支持 x64、ARM64。在 PowerShell 中运行以下命令。
+把源码中的导入路径写成 `github.com/zhixingdx/public/api/base/audit/v1`。执行 `go mod tidy` 后提交项目的 go.mod 和 go.sum，锁定实际解析版本。生产项目请使用已验证的整套版本标签。分支和组件标签按公开仓的提交解析，切换前核对实际选中的版本。
 
-```powershell
-$version = Get-Content SDK_VERSION -First 1
-.\install.ps1 -Version $version
-$env:Path += ";$env:LOCALAPPDATA\OIPivot\bin"
-oip-dev version
-```
+公共 Proto 及依赖锁位于 api 目录。行业服务可使用 InternalService 的 gRPC 客户端，调用仍需受信网络、工作负载证书和对应方法的权限，租户边界由服务端校验。请勿将内部方法暴露为公网 HTTP 接口。
 
-安装程序先核对压缩包 SHA256，再检查 CLI 自报版本。离线安装时，把目标平台的压缩包和同版本的 `SHA256SUMS` 放在同一目录，将 `OIP_DEV_ASSET_DIR` 设为该目录的绝对路径。Go 模块和 Buf 依赖需另外准备缓存。
+## 创建独立行业服务
 
-## 新建行业项目
+使用本仓库 [Releases](https://github.com/zhixingdx/public/releases) 中同一整套版本的 `pivot-dev`。从 v0.3.1 开始可一键创建首个服务。组件标签只标记 SDK 快照。整套预发布需要显式选择完整版本，默认安装最新稳定版。根模块支持 v0 和 v1。
 
-需要 Go 1.26、Make、Node.js 24 和 npm。在父目录运行以下命令，使用已安装的正式版 CLI 锁定同版本 SDK。省略 `--compose` 可跳过前端部署示例。
+先从所选版本下载并检查安装脚本。macOS、Linux 执行 `sh install.sh`，Windows 用 PowerShell 执行 `.\install.ps1`。如需指定版本，把已发布的整套标签作为第一个参数。脚本核对当前平台压缩包的 SHA256SUMS 和程序版本后安装到用户目录。将 `$HOME/.local/bin` 或 `%LOCALAPPDATA%\Pivot\bin` 加入 PATH。支持 amd64 和 arm64。也可以手工校验和解压相同版本的安装包。保留原安装包和工程锁文件以便一起回退。
+
+首次使用需安装 Go 和以下工具。三个协议工具应放在同一目录，使用绝对路径设置 PIVOT_PROTO_BIN，或将该目录加入 PATH。首次生成会按固定版本下载 Kratos 插件和 Buf 依赖，需要访问 Go 模块代理及 Buf Registry。
 
 ```sh
-oip-dev new edu --module github.com/zhixingdx/edu --compose
+export PIVOT_PROTO_BIN="$HOME/.local/pivot/proto"
+mkdir -p "$PIVOT_PROTO_BIN"
+GOBIN="$PIVOT_PROTO_BIN" go install github.com/bufbuild/buf/cmd/buf@v1.76.0
+GOBIN="$PIVOT_PROTO_BIN" go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
+GOBIN="$PIVOT_PROTO_BIN" go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.6.2
+
+pivot-dev version
+pivot-dev new edu --module example.org/edu --service course
 cd edu
-make tools
-make new SERVICE=course
+pivot-dev doctor
+go mod tidy
+pivot-dev check generated edu/course
+go test -mod=readonly ./...
+go build -mod=readonly -o ./out/course ./backend/edu/course/cmd/app
 ```
 
-`make tools` 按 go.mod 中的 SDK 版本安装项目专用的 `.local/bin/oip-dev` 并执行 npm ci。将 go.mod、go.sum、frontend/package.json 和 frontend/package-lock.json 一起提交。恢复旧版本时还原依赖锁和生成结果，再执行 `make tools`。
+指定 `--service course` 时，工具先在临时目录完成初始化、代码生成和服务链接，成功后写入新项目及 README。不会覆盖已有目录。保留分步用法，在父目录运行 `pivot-dev new edu --module example.org/edu`，再进入 edu 依次执行 `pivot-dev init edu/course` 和 `pivot-dev generate edu/course`。同一模块新增服务时只需 init 和 generate，并在生成前分配独立端口。
 
-`make new SERVICE=course` 调用 `oip-dev init edu/course`。在 `backend/course/tables/` 添加业务表，维护 config.yaml 中的端口、权限和审计。已有服务或协议不会被覆盖。
+`new` 创建独立的 go.mod 和 go.sum，锁定 CLI 对应的公开 SDK。请把示例模块换成自己的仓库路径。不要在首次生成前执行 tidy。行业名和服务名使用小写字母开头的字母数字组合。修改 `backend/edu/course/tables` 中的表和注解，再次执行 `pivot-dev generate edu/course`。服务首次生成的手写脚手架由项目维护。派生的 Ent、协议、Go 绑定和 Wire 文件随输入一起提交。检查命令也可写成 `pivot-dev generate edu/course --check`。同一项目的命令在模块根目录运行。生成会编译执行项目的表定义，只应在受信项目使用。
 
-```sh
-make generate SERVICE=course
-make verify
-make e2e
-```
+在[项目目录与开发流程](https://zhixingdx.github.io/public/guide/start/)查看完整示例。启动前用 `-conf` 指定独立运行配置，服务目录里的 config.yaml 仅用于代码生成。
 
-`make verify` 检查依赖、模块登记和各服务的生成结果，再执行测试与构建。也可单独运行 `make test` 或 `make build`。`make e2e` 从临时本地 HTTP 端口验证构建的页面及联邦入口。
+升级请同时更新工具和工程中锁定的根模块，在分支中重新生成并复核差异。工具拒绝浮动版本、与 CLI 不符的 SDK、子模块及本地 replace。协议客户端可独立使用，运行行业服务所需的数据库、服务身份和访问授权需在对应环境另行配置。
 
-`make watch` 前台运行 Vite。`make dev` 默认执行 watch，有 compose.yaml 时在后台启动本地前端并等待就绪。使用 Compose 时通过 `make logs` 和 `make down` 查看日志与停止项目。
+## 从旧项目迁移
 
-生成器使用项目锁定的公共协议，将行业协议写入 `backend/api/course/v1`。服务名为 `edu-course`，HTTP 前缀为 `/api/edu/course`。服务目录下的生成和测试入口转发至根 Makefile。
+先在独立分支保留原有 go.mod、go.sum、生成输入和构建结果。用当前版本工具创建一个空白项目，比对行业、服务目录和模块声明。旧项目需要迁移手写调用并重新生成派生文件，单独更新 SDK 版本不足以完成迁移。
 
-## 核对生成结果
-
-在项目根目录用 `make doctor` 检查 CLI 与 SDK 是否一致，并验证 Go、Wire 与协议工具。首次检查可从 Go 模块代理下载工具。服务目标 `gen`、`api`、`wire` 分别生成表及绑定、只生成绑定、只执行依赖装配，`generate` 完成生成与装配。
-
-```sh
-make check-generated SERVICE=course
-make check-generated SERVICE=course SOURCE=head
-./.local/bin/oip-dev check generated course --json
-```
-
-默认核对工作区的 backend、go.mod 和 go.sum，包括新建但未跟踪的文件。指定 head 读取已提交输入。检查在临时副本生成两轮并编译，发现差异时以非零状态退出。JSON 中的 changes 显示第一轮相对输入的增删改，drift 显示两轮之间的变化。
-
-## 行业前端
-
-同版 Release 的 `oip-dev-web.tgz` 是编译后的项目本地 npm 工具。新项目自动锁定它、Vite 和联邦插件。已有前端可在 package.json 的 devDependencies 中指定同版附件 URL 并安装，随后运行 `oip-dev web init`。默认从 frontend 目录加载包，可指定 `oip-dev web --dir frontend/tenant-web check`。
-
-```sh
-./.local/bin/oip-dev web module edu-workspace --path '/workspace/edu/*'
-./.local/bin/oip-dev web check
-./.local/bin/oip-dev web build edu-workspace
-./.local/bin/oip-dev web build
-```
-
-完整构建生成 dist/modules.json。先部署版本目录再切换登记，回退时恢复原登记与对应版本。详细配置见安装包 README。
+1. 移除 `github.com/zhixingdx/public/api`、`/pkg` 和 `/ent` 三个独立的 require。只锁定 `github.com/zhixingdx/public`，保留公共包导入路径。升级工具链至根模块要求的 Go 版本，参照新工程登记 Wire 工具与依赖。
+2. 将配置包导入改为 `github.com/zhixingdx/public/api/config/v1`，Go 包名仍是 `config`。按当前绑定核对 `GetTenantId`、`OperationId` 等字段及访问器。
+3. 把表、注解和手写协议移入独立服务，在新工作目录先生成一次。把手写业务逻辑迁入新脚手架，逐项核对旧端口、服务名和鉴权。避免直接修改旧的自动生成文件。数据库按 `ent/driver.Open` 的配置和关闭函数接入。普通审计随业务事务入队，敏感操作使用同步必达审计，迁移时应核对业务库的 outbox 表和工作流配置。
+4. 需要调用中枢内网服务时，用 `api/rpcclient.ConnectWithConfig` 建立带目标服务身份的连接，退出时关闭。以 `base-dataset` 地区批量回显为例，使用 `api/base/dataset/v1` 中的 `NewDatasetInternalServiceClient(conn)`、`LookupPublicRegions` 和 `LookupPublicRegionsRequest{Codes: codes}`，每次 1 到 200 个编码。公开地区数据仍要求工作负载身份与方法授权。审计读取通过 `NewAuditInternalServiceClient(conn)`，并按方法携带租户上下文。
+5. 完成生成后运行 `go mod tidy`、`pivot-dev check generated edu/course`、`go test -mod=readonly ./...` 和服务入口构建。将示例 ID 换成实际服务。用隔离环境验证租户访问、拒绝路径、工作负载证书和数据库事务，再切换服务。回退时一同恢复工程、SDK 锁、CLI 和部署版本，另行核对数据库变更。

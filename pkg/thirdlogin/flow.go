@@ -40,17 +40,20 @@ type Attempt struct {
 
 var ErrState = errors.New("第三方登录授权记录无效或已过期")
 
+// randomID 为一次第三方登录申请生成独立随机标识。
 func randomID() string {
 	var b [32]byte
 	rand.Read(b[:])
 	return base64.RawURLEncoding.EncodeToString(b[:])
 }
 
+// valid 核对登录与绑定操作所要求的账号上下文。
 func (c Context) valid() bool {
 	if c.Realm == "" || c.DeviceID == "" || c.ClientID == "" || c.Provider == "" {
 		return false
 	}
-	if !(c.Purpose == "login" && c.ActorID == "" || c.Purpose == "bind" && c.ActorID != "") {
+	validActor := c.Purpose == "login" && c.ActorID == "" || c.Purpose == "bind" && c.ActorID != ""
+	if !validActor {
 		return false
 	}
 	switch c.Domain {

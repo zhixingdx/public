@@ -3,10 +3,13 @@ package cache
 
 import (
 	"context"
+	"errors"
+	"maps"
+	"strings"
+	"sync"
 	"time"
 
 	"github.com/redis/go-redis/v9"
-	"github.com/samber/lo"
 	"github.com/zhixingdx/public/api/fault"
 	"github.com/zhixingdx/public/pkg/lang"
 	"github.com/zhixingdx/public/pkg/logger/kratoslog"
@@ -20,8 +23,6 @@ type RedisCache struct {
 	log    *log.Helper
 	// 缓存前缀
 	prefix string
-	// 空值
-	empty string
 }
 
 // NewRedisCache 创建 RedisCache
@@ -39,15 +40,15 @@ func NewRedisCache(client redis.UniversalClient, prefix string, lang *lang.Commo
 
 // IsEmpty 判断缓存是否为空
 func (r *RedisCache) IsEmpty(value string) bool {
-	return value == r.empty
+	return value == missingValue
 }
 
 // Get 获取缓存
 func (r *RedisCache) Get(ctx context.Context, key string) (string, error) {
 	val, err := r.client.Get(ctx, r.prefix+key).Result()
-	if err != nil {
-		if err == redis.Nil {
-			return val, fault.ErrorNotFound("%s", r.lang.GetCacheNotFoundMsg(ctx))
+	if err != nil || isLoading(val) {
+		if errors.Is(err, redis.Nil) || isLoading(val) {
+			return "", fault.ErrorNotFound("%s", r.lang.GetCacheNotFoundMsg(ctx))
 		}
 		r.log.Errorf("redis get key: %s error: %v", key, err)
 	}
@@ -64,32 +65,64 @@ func (r *RedisCache) MGet(ctx context.Context, keys ...string) (map[string]strin
 
 // PrefixGet 前置匹配获取
 func (r *RedisCache) PrefixGet(ctx context.Context, prefix string, scanCount int64) (map[string]string, error) {
-	var cursor uint64
-	var keys []string
-	var err error
+	if strings.TrimSpace(prefix) == "" || scanCount < 0 {
+		return nil, fault.ErrorBadRequest("%s", r.lang.GetParameterErrorMsg(ctx))
+	}
 	data := make(map[string]string)
-	for {
-		keys, cursor, err = r.client.Scan(ctx, cursor, r.prefix+prefix+"*", scanCount).Result()
+	var mu sync.Mutex
+	err := r.scan(ctx, r.prefix+prefix, scanCount, func(keys []string) error {
+		values, err := r.mGet(ctx, keys...)
 		if err != nil {
-			r.log.Errorf("redis scan prefix: %s error: %v", prefix, err)
-			return nil, fault.ErrorInternalServerError("%s", r.lang.GetCachePreMatchGetFailMsg(ctx))
+			return err
 		}
-		if len(keys) > 0 {
-			values, err := r.mGet(ctx, keys...)
-			if err != nil {
-				return nil, err
-			}
-			data = lo.Assign(data, values)
-		}
-		if cursor == 0 {
-			break
-		}
+		mu.Lock()
+		maps.Copy(data, values)
+		mu.Unlock()
+		return nil
+	})
+	if err != nil {
+		r.log.Errorf("redis scan error: %v", err)
+		return nil, fault.ErrorInternalServerError("%s", r.lang.GetCachePreMatchGetFailMsg(ctx))
 	}
 	return data, nil
 }
 
+// SCAN 的游标属于单个主节点。集群中每个节点单独扫描，按完整键路由批量读写。
+func (r *RedisCache) scan(ctx context.Context, prefix string, count int64, visit func([]string) error) error {
+	pattern := literalPattern(prefix)
+	scan := func(ctx context.Context, client redis.Cmdable) error {
+		var cursor uint64
+		for {
+			keys, next, err := client.Scan(ctx, cursor, pattern, count).Result()
+			if err != nil {
+				return err
+			}
+			if len(keys) > 0 {
+				if err := visit(keys); err != nil {
+					return err
+				}
+			}
+			if next == 0 {
+				return nil
+			}
+			cursor = next
+		}
+	}
+	if cluster, ok := r.client.(*redis.ClusterClient); ok {
+		return cluster.ForEachMaster(ctx, func(ctx context.Context, node *redis.Client) error { return scan(ctx, node) })
+	}
+	return scan(ctx, r.client)
+}
+
 // Set 设置缓存
 func (r *RedisCache) Set(ctx context.Context, key string, val string, expiration time.Duration) error {
+	if r.IsEmpty(val) || isLoading(val) {
+		return fault.ErrorBadRequest("%s", r.lang.GetParameterErrorMsg(ctx))
+	}
+	return r.set(ctx, key, val, expiration)
+}
+
+func (r *RedisCache) set(ctx context.Context, key, val string, expiration time.Duration) error {
 	err := r.client.Set(ctx, r.prefix+key, val, expiration).Err()
 	if err != nil {
 		r.log.Errorf("redis set key: %s error: %v", key, err)
@@ -108,6 +141,9 @@ func (r *RedisCache) MSet(ctx context.Context, data map[string]string, expiratio
 	pipe := r.client.Pipeline()
 	defer pipe.Discard()
 	for key, value := range data {
+		if r.IsEmpty(value) || isLoading(value) {
+			return fault.ErrorBadRequest("%s", r.lang.GetParameterErrorMsg(ctx))
+		}
 		pipe.Set(ctx, r.prefix+key, value, expiration)
 	}
 	_, err := pipe.Exec(ctx)
@@ -121,7 +157,7 @@ func (r *RedisCache) MSet(ctx context.Context, data map[string]string, expiratio
 // SetEmpty 设置空值 防止缓存穿透
 func (r *RedisCache) SetEmpty(ctx context.Context, key string, expiration time.Duration) error {
 	// 不需要再对 key 添加前缀 set 里添加了
-	return r.Set(ctx, key, r.empty, expiration)
+	return r.set(ctx, key, missingValue, expiration)
 }
 
 // MSetEmpty 批量设置空值
@@ -133,7 +169,7 @@ func (r *RedisCache) MSetEmpty(ctx context.Context, keys []string, expiration ti
 	pipe := r.client.Pipeline()
 	defer pipe.Discard()
 	for _, key := range keys {
-		pipe.Set(ctx, r.prefix+key, r.empty, expiration)
+		pipe.Set(ctx, r.prefix+key, missingValue, expiration)
 	}
 	_, err := pipe.Exec(ctx)
 	return err
@@ -154,50 +190,31 @@ func (r *RedisCache) MDel(ctx context.Context, keys ...string) error {
 	return r.mDel(ctx, r.handleKeys(keys...)...)
 }
 
-// PrefixDel 前缀
+// SCAN 的前缀始终视为字面量，配置和调用方都不能扩大匹配范围。
+var escapePattern = strings.NewReplacer("\\", "\\\\", "*", "\\*", "?", "\\?", "[", "\\[", "]", "\\]")
+
+func literalPattern(prefix string) string { return escapePattern.Replace(prefix) + "*" }
+
+// PrefixDel 仅清理非空子前缀。
 func (r *RedisCache) PrefixDel(ctx context.Context, prefix string, scanCount int64) error {
-	var cursor uint64
-	var keys []string
-	var err error
-	for {
-		keys, cursor, err = r.client.Scan(ctx, cursor, r.prefix+prefix+"*", scanCount).Result()
-		if err != nil {
-			r.log.Errorf("redis scan prefix: %s error: %v", prefix, err)
-			return fault.ErrorInternalServerError("%s", r.lang.GetCachePreMatchDelFailMsg(ctx))
-		}
-		if len(keys) > 0 {
-			err = r.mDel(ctx, keys...)
-			if err != nil {
-				return err
-			}
-		}
-		if cursor == 0 {
-			break
-		}
+	if strings.TrimSpace(prefix) == "" {
+		return fault.ErrorBadRequest("%s", r.lang.GetParameterErrorMsg(ctx))
 	}
-	return nil
+	return r.deletePrefix(ctx, r.prefix+prefix, scanCount)
 }
 
-// Clear 清空缓存
+// Clear 没有配置命名空间时禁止清空共享 Redis。
 func (r *RedisCache) Clear(ctx context.Context, scanCount int64) error {
-	var cursor uint64
-	var keys []string
-	var err error
-	for {
-		keys, cursor, err = r.client.Scan(ctx, cursor, r.prefix+"*", scanCount).Result()
-		if err != nil {
-			r.log.Errorf("redis scan error: %v", err)
-			return fault.ErrorInternalServerError("%s", r.lang.GetCacheFlushFailMsg(ctx))
-		}
-		if len(keys) > 0 {
-			err = r.mDel(ctx, keys...)
-			if err != nil {
-				return err
-			}
-		}
-		if cursor == 0 {
-			break
-		}
+	return r.deletePrefix(ctx, r.prefix, scanCount)
+}
+
+func (r *RedisCache) deletePrefix(ctx context.Context, prefix string, scanCount int64) error {
+	if strings.TrimSpace(prefix) == "" || scanCount < 0 {
+		return fault.ErrorBadRequest("%s", r.lang.GetParameterErrorMsg(ctx))
+	}
+	if err := r.scan(ctx, prefix, scanCount, func(keys []string) error { return r.mDel(ctx, keys...) }); err != nil {
+		r.log.Errorf("redis scan error: %v", err)
+		return fault.ErrorInternalServerError("%s", r.lang.GetCachePreMatchDelFailMsg(ctx))
 	}
 	return nil
 }
@@ -232,48 +249,54 @@ func (r *RedisCache) handleKeys(keys ...string) []string {
 	return newKeys
 }
 
-// mGet 批量获取缓存 不处理前缀
+// readValues 输入键已经带前缀。单机用 MGET，集群按槽路由各个 GET，避免跨槽命令。
+func (r *RedisCache) readValues(ctx context.Context, keys []string) (map[string]string, error) {
+	data := make(map[string]string, len(keys))
+	_, cluster := r.client.(*redis.ClusterClient)
+	for len(keys) > 0 {
+		n := min(len(keys), 1000)
+		if !cluster {
+			values, err := r.client.MGet(ctx, keys[:n]...).Result()
+			if err != nil {
+				return nil, err
+			}
+			for i, value := range values {
+				if v, ok := value.(string); ok {
+					data[keys[i]] = v
+				}
+			}
+		} else {
+			pipe := r.client.Pipeline()
+			cmds := make([]*redis.StringCmd, n)
+			for i, key := range keys[:n] {
+				cmds[i] = pipe.Get(ctx, key)
+			}
+			if _, err := pipe.Exec(ctx); err != nil && !errors.Is(err, redis.Nil) {
+				return nil, err
+			}
+			for i, cmd := range cmds {
+				value, err := cmd.Result()
+				if errors.Is(err, redis.Nil) {
+					continue
+				}
+				if err != nil {
+					return nil, err
+				}
+				data[keys[i]] = value
+			}
+		}
+		keys = keys[n:]
+	}
+	return data, nil
+}
+
 func (r *RedisCache) mGet(ctx context.Context, keys ...string) (map[string]string, error) {
-	length := len(keys)
-	if length == 0 {
-		return nil, fault.ErrorBadRequest("%s", r.lang.GetParameterErrorMsg(ctx))
+	data, err := r.readValues(ctx, keys)
+	if err != nil {
+		r.log.Errorf("redis mGet count: %d error: %v", len(keys), err)
+		return nil, fault.ErrorInternalServerError("%s", r.lang.GetCacheMGetFailMsg(ctx))
 	}
-	if length <= 1000 {
-		values, err := r.client.MGet(ctx, keys...).Result()
-		if err != nil {
-			r.log.Errorf("redis mGet keys: %v error: %v", keys, err)
-			return nil, fault.ErrorInternalServerError("%s", r.lang.GetCacheMGetFailMsg(ctx))
-		}
-		strMap := map[string]string{}
-		for i, value := range values {
-			if value != nil {
-				if v, ok := value.(string); ok {
-					strMap[keys[i]] = v
-				}
-			}
-		}
-		return strMap, nil
-	}
-	// 分批获取
-	data := map[string]string{}
-	for i := 0; i < length; i += 1000 {
-		end := i + 1000
-		if end > length {
-			end = length
-		}
-		values, err := r.client.MGet(ctx, keys[i:end]...).Result()
-		if err != nil {
-			r.log.Errorf("redis mGet keys: %v error: %v", keys, err)
-			return nil, fault.ErrorInternalServerError("%s", r.lang.GetCacheMGetFailMsg(ctx))
-		}
-		for j, value := range values {
-			if value != nil {
-				if v, ok := value.(string); ok {
-					data[keys[i+j]] = v
-				}
-			}
-		}
-	}
+	maps.DeleteFunc(data, func(_ string, value string) bool { return isLoading(value) })
 	return data, nil
 }
 
@@ -282,9 +305,18 @@ func (r *RedisCache) mDel(ctx context.Context, keys ...string) error {
 	if len(keys) == 0 {
 		return fault.ErrorBadRequest("%s", r.lang.GetParameterErrorMsg(ctx))
 	}
-	err := r.client.Del(ctx, keys...).Err()
+	var err error
+	if _, cluster := r.client.(*redis.ClusterClient); cluster && len(keys) > 1 {
+		pipe := r.client.Pipeline()
+		for _, key := range keys {
+			pipe.Del(ctx, key)
+		}
+		_, err = pipe.Exec(ctx)
+	} else {
+		err = r.client.Del(ctx, keys...).Err()
+	}
 	if err != nil {
-		r.log.Errorf("redis mDel keys: %v error: %v", keys, err)
+		r.log.Errorf("redis mDel count: %d error: %v", len(keys), err)
 		return fault.ErrorInternalServerError("%s", r.lang.GetCacheMDelFailMsg(ctx))
 	}
 	return nil

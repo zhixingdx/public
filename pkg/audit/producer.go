@@ -10,7 +10,7 @@ import (
 
 	kratosmetadata "github.com/go-kratos/kratos/v3/metadata"
 	public "github.com/zhixingdx/public/api/base/audit/v1"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/api/rpcclient"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
 	"google.golang.org/grpc"
@@ -18,7 +18,7 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 )
 
-// ProducerConfig 可声明无租户列的归属；启用证书模式时同时配置服务端信任根和租户证书。
+// ProducerConfig 可声明无租户列的归属。启用租户专证时同时配置服务端信任根和租户证书。
 type ProducerConfig struct {
 	UnscopedTenant string                      `json:"unscopedTenant,omitempty"`
 	CAFile         string                      `json:"caFile,omitempty"`
@@ -32,20 +32,18 @@ type TenantCredential struct {
 	KeyFile  string `json:"keyFile"`
 }
 
-// ProducerClient 使用部署配置中的固定端点；可信内网共用连接，证书模式按租户隔离连接。
+// ProducerClient 使用部署配置中的固定端点；项目工作负载共用连接，租户专证按租户隔离连接。
 type ProducerClient struct {
-	unscopedTenant      string
-	networkManageClient public.BaseAuditManagePlusClient
-	networkClient       public.BaseAuditPortalPlusClient
-	manageClients       map[string]public.BaseAuditManagePlusClient
-	clients             map[string]public.BaseAuditPortalPlusClient
-	connections         []*grpc.ClientConn
-	SourceDeploymentID  string
-	SourceEnvironment   string
-	ServiceVersion      string
+	unscopedTenant     string
+	networkClient      public.AuditInternalServiceClient
+	clients            map[string]public.AuditInternalServiceClient
+	connections        []*grpc.ClientConn
+	SourceDeploymentID string
+	SourceEnvironment  string
+	ServiceVersion     string
 }
 
-// producerSettings 逐字段校验动态配置，只有明确未启用 TLS 时才允许可信内网连接。
+// producerSettings 逐字段校验动态配置，任一专证字段出现时就必须完整配置租户通道。
 func producerSettings(extra *structpb.Struct) (settings ProducerConfig, hasTLS bool, err error) {
 	fields := extra.GetFields()
 	for key := range fields {
@@ -120,25 +118,20 @@ func NewProducerClient(c *config.Config, service string) (*ProducerClient, error
 	}
 	settings, hasTLS, err := producerSettings(c.GetExtra())
 	if err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrUnavailable, err)
+		return nil, fmt.Errorf("%w: %w", ErrUnavailable, err)
 	}
 	client := &ProducerClient{
 		unscopedTenant: settings.UnscopedTenant, SourceDeploymentID: DeploymentSource(c, service),
 		SourceEnvironment: c.GetServer().GetEnv(), ServiceVersion: c.GetServer().GetVersion(),
 	}
 	if !hasTLS {
-		conn, err := rpcclient.Dial(
-			endpoint,
-			rpcclient.WithCallerService(service),
-			rpcclient.WithTargetService("base-audit"),
-			rpcclient.WithTimeout(0),
-		)
+		// 未指定租户专证时复用项目工作负载身份，仍须通过双向 TLS 握手。
+		conn, err := rpcclient.ConnectWithConfig(endpoint, c, "base-audit", rpcclient.WithCallerService(service), rpcclient.WithTimeout(0))
 		if err != nil {
 			return nil, err
 		}
 		client.connections = []*grpc.ClientConn{conn}
-		client.networkManageClient = public.NewBaseAuditManagePlusClient(conn)
-		client.networkClient = public.NewBaseAuditPortalPlusClient(conn)
+		client.networkClient = public.NewAuditInternalServiceClient(conn)
 		return client, nil
 	}
 	if settings.CAFile == "" || settings.ServerName == "" || len(settings.Tenants) == 0 {
@@ -157,8 +150,7 @@ func NewProducerClient(c *config.Config, service string) (*ProducerClient, error
 	if !roots.AppendCertsFromPEM(pem) {
 		return nil, fmt.Errorf("%w: 无效的审计服务端 CA", ErrUnavailable)
 	}
-	client.manageClients = make(map[string]public.BaseAuditManagePlusClient, len(settings.Tenants))
-	client.clients = make(map[string]public.BaseAuditPortalPlusClient, len(settings.Tenants))
+	client.clients = make(map[string]public.AuditInternalServiceClient, len(settings.Tenants))
 	seen := make(map[string]bool)
 	for tenant, credential := range settings.Tenants {
 		conn, err := dialTenant(endpoint, service, tenant, settings.ServerName, roots, credential, seen)
@@ -167,8 +159,7 @@ func NewProducerClient(c *config.Config, service string) (*ProducerClient, error
 			return nil, fmt.Errorf("初始化租户 %q 的审计身份: %w", tenant, err)
 		}
 		client.connections = append(client.connections, conn)
-		client.manageClients[tenant] = public.NewBaseAuditManagePlusClient(conn)
-		client.clients[tenant] = public.NewBaseAuditPortalPlusClient(conn)
+		client.clients[tenant] = public.NewAuditInternalServiceClient(conn)
 	}
 	return client, nil
 }
@@ -207,8 +198,8 @@ func dialTenant(endpoint, service, tenant, serverName string, roots *x509.CertPo
 	)
 }
 
-// route 按已冻结的实体归属选择门户连接，证书模式中未登记的租户不可发送。
-func (c *ProducerClient) route(tenant string) public.BaseAuditPortalPlusClient {
+// route 按已冻结的实体归属选择生产者连接，证书模式中未登记的租户不可发送。
+func (c *ProducerClient) route(tenant string) public.AuditInternalServiceClient {
 	if c == nil || !meta.ValidTenantID(tenant) {
 		return nil
 	}
@@ -218,57 +209,23 @@ func (c *ProducerClient) route(tenant string) public.BaseAuditPortalPlusClient {
 	return c.clients[tenant]
 }
 
-func (c *ProducerClient) routeManage(tenant string) public.BaseAuditManagePlusClient {
-	if c == nil || !meta.ValidTenantID(tenant) {
-		return nil
-	}
-	if c.networkManageClient != nil {
-		return c.networkManageClient
-	}
-	return c.manageClients[tenant]
-}
-
 func (c *ProducerClient) useManage(tenant string, managePlane bool) bool {
 	return managePlane || (c != nil && c.unscopedTenant != "" && tenant == c.unscopedTenant)
 }
 
-func withoutOutgoingTenantMetadata(ctx context.Context) context.Context {
-	clean := kratosmetadata.NewServerContext(ctx, kratosmetadata.Metadata{})
-	if clientMD, ok := kratosmetadata.FromClientContext(clean); ok {
-		clonedClient := clientMD.Clone()
-		delete(clonedClient, meta.TenantIDHeader)
-		delete(clonedClient, strings.ToLower(meta.TenantIDHeader))
-		clean = kratosmetadata.NewClientContext(clean, clonedClient)
-	}
-	md, ok := metadata.FromOutgoingContext(clean)
-	if !ok {
-		return clean
-	}
-	cloned := md.Copy()
-	delete(cloned, meta.TenantIDHeader)
-	return metadata.NewOutgoingContext(clean, cloned)
-}
-
-// tenantClient 只为门户调用发送本次事件的资源租户，覆盖调用链中已有的租户声明。
-func (c *ProducerClient) tenantClient(ctx context.Context, tenant string) (public.BaseAuditPortalPlusClient, context.Context, error) {
-	client := c.route(tenant)
-	if client == nil {
+// client 按证据归属选择唯一连接。清除入站及旧出站身份，服务名由拨号端固定注入。
+// 平台动作显式提交目标租户，租户动作只发本批次的资源租户头。
+func (c *ProducerClient) client(ctx context.Context, tenant string, platform bool) (public.AuditInternalServiceClient, context.Context, error) {
+	rpc := c.route(tenant)
+	if rpc == nil {
 		return nil, ctx, ErrUnavailable
 	}
 	clean := metadata.NewOutgoingContext(kratosmetadata.NewServerContext(ctx, kratosmetadata.Metadata{}), nil)
-	callCtx := kratosmetadata.NewClientContext(clean, kratosmetadata.New(map[string][]string{
-		meta.TenantIDHeader: {tenant},
-	}))
-	return client, callCtx, nil
-}
-
-// manageClient 为管理面与无租户归属调用返回 BaseAuditManagePlusClient，并剥离出站租户头。
-func (c *ProducerClient) manageClient(ctx context.Context, tenant string) (public.BaseAuditManagePlusClient, context.Context, error) {
-	client := c.routeManage(tenant)
-	if client == nil {
-		return nil, ctx, ErrUnavailable
+	md := kratosmetadata.Metadata{}
+	if !platform {
+		md[meta.TenantIDHeader] = []string{tenant}
 	}
-	return client, withoutOutgoingTenantMetadata(ctx), nil
+	return rpc, kratosmetadata.NewClientContext(clean, md), nil
 }
 
 // Close 释放该来源持有的所有 gRPC 连接；运行时会在排空工作协程后调用。

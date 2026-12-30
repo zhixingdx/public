@@ -6,22 +6,25 @@ import (
 	"encoding/json"
 	"errors"
 	stdhttp "net/http"
+	"net/netip"
 	"strings"
 
-	kratosjson "github.com/go-kratos/kratos/contrib/encoding/json/v3"
+	"github.com/zhixingdx/public/pkg/middleware/meta"
+
+	_ "github.com/go-kratos/kratos/contrib/encoding/json/v3"
 	"github.com/go-kratos/kratos/contrib/otel/v3/metrics"
 	_ "github.com/go-kratos/kratos/v3/encoding/protojson"
 	kerrors "github.com/go-kratos/kratos/v3/errors"
 	"github.com/go-kratos/kratos/v3/middleware"
 	"github.com/go-kratos/kratos/v3/middleware/logging"
-	"github.com/go-kratos/kratos/v3/middleware/metadata"
 	"github.com/go-kratos/kratos/v3/middleware/recovery"
 	"github.com/go-kratos/kratos/v3/transport/http"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/api/fault"
 	"github.com/zhixingdx/public/pkg/lang"
 	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
+	"github.com/zhixingdx/public/pkg/middleware/auth"
 	ymetrics "github.com/zhixingdx/public/pkg/middleware/metrics"
 	"github.com/zhixingdx/public/pkg/middleware/tenantvalidity"
 	"github.com/zhixingdx/public/pkg/middleware/trace"
@@ -30,10 +33,6 @@ import (
 
 // DefaultMaxRequestBodyBytes 是管理端与门户 HTTP 单次请求体的默认最大字节数（4 MiB）。
 const DefaultMaxRequestBodyBytes int64 = 4 << 20
-
-func init() {
-	kratosjson.MarshalOptions.UseProtoNames = true
-}
 
 // SanitizeTransportLogger 使用原生 FilterKey 过滤传输层日志中的 args、request 与 panic 字段，防止凭据或业务载荷落盘。
 func SanitizeTransportLogger(logger log.Logger) log.Logger {
@@ -99,6 +98,9 @@ func WithLocalizedErrors(commonLang *lang.CommonLang) http.ServerOption {
 }
 
 type httpBuildOptions struct {
+	projected        []string
+	localToken       string
+	contractRequests bool
 	maxBodyBytes     int64
 	disableBodyLimit bool
 	tooLargeReason   string
@@ -148,6 +150,11 @@ func WithPayloadTooLargeMessageFunc(fn func(context.Context, ...string) string) 
 	return func(o *httpBuildOptions) {
 		o.tooLargeMsgFn = fn
 	}
+}
+
+// WithLocalAccessTokenHeader 允许本入口读取一个受限令牌头。不会把原值写入传播元数据。
+func WithLocalAccessTokenHeader(name string) HTTPOption {
+	return func(o *httpBuildOptions) { o.localToken = strings.ToLower(name) }
 }
 
 // WithHTTPFilters 追加原生 Kratos HTTP Filter，与内置请求体限流 Filter 按顺序串联而不互相覆盖。
@@ -201,6 +208,9 @@ func NewHTTPServer(
 	if conf.GetMtls() != nil {
 		return nil, errors.New("mtls 仅用于内网 server.grpc")
 	}
+	if conf.GetAccess() != nil {
+		return nil, errors.New("access 仅用于内网 server.grpc")
+	}
 
 	cfg := httpBuildOptions{
 		maxBodyBytes:   DefaultMaxRequestBodyBytes,
@@ -221,6 +231,10 @@ func NewHTTPServer(
 			return commonLang.GetPayloadTooLargeMsg(r.Context(), langs...)
 		}
 		return "Request body exceeds the maximum allowed size"
+	}
+
+	if cfg.contractRequests {
+		contractDecoders(commonLang, cfg.tooLargeReason, cfg.tooLargeMetadata, resolveTooLargeMsg)(&cfg)
 	}
 
 	var filters []http.FilterFunc
@@ -284,9 +298,19 @@ func NewHTTPServer(
 	if commonLang != nil {
 		serverOpts = append(serverOpts, WithLocalizedErrors(commonLang))
 	}
+	serverOpts = append(serverOpts, http.ResponseEncoder(jsonResponse(cfg.projected)))
 	serverOpts = append(serverOpts, cfg.serverOptions...)
 
+	if name := cfg.localToken; name != "" {
+		key, ok := strings.CutPrefix(name, "x-md-global-")
+		key, suffix := strings.CutSuffix(key, "-access-token")
+		if !ok || !suffix || !meta.ValidWorkloadName(key) {
+			return nil, errors.New("仅允许 x-md-global-<名称>-access-token 形式的本跳令牌头")
+		}
+	}
 	srv := buildKratosHTTPServer(conf, traceConf, logger, serverOpts, cfg.middlewares...)
+	// Kratos Filter 选项互相覆盖，统一包在最终 Handler 外，手写路由也经过同一入口。
+	srv.Handler = auth.HTTPMetadata(srv.Handler, cfg.localToken)
 	if cfg.validity != nil {
 		if err := cfg.validity(srv, conf, commonLang); err != nil {
 			return nil, err
@@ -307,9 +331,7 @@ func buildKratosHTTPServer(conf *config.ServerItem, traceConf *config.Trace, log
 		opts = append(opts, http.Timeout(conf.Timeout.AsDuration()))
 	}
 
-	use := []middleware.Middleware{
-		recovery.Recovery(recovery.WithLogger(slogLogger)),
-	}
+	var use []middleware.Middleware
 	if conf.IsTrace {
 		use = append(use, trace.CreateMiddleware(conf, traceConf)...)
 	}
@@ -323,7 +345,8 @@ func buildKratosHTTPServer(conf *config.ServerItem, traceConf *config.Trace, log
 			metrics.WithRequests(metricRequests),
 		))
 	}
-	use = append(use, metadata.Server())
+	// 每个请求只进入一次指标中间件；业务 panic 先恢复，再释放 BBR 并发配额。
+	use = append(use, overload(), recovery.Recovery(recovery.WithLogger(slogLogger)), propagateLanguage)
 	if len(ms) > 0 {
 		use = append(use, ms...)
 	}
@@ -333,7 +356,19 @@ func buildKratosHTTPServer(conf *config.ServerItem, traceConf *config.Trace, log
 
 	srv := http.NewServer(opts...)
 	if conf.IsMetrics {
-		srv.Handle("/metrics", promhttp.Handler())
+		srv.Handle("/metrics", localMetrics(promhttp.Handler()))
 	}
 	return srv
+}
+
+// 业务端口只允许本机直连抓取。集群指标通过 OTLP 主动上报，不根据转发头授予访问。
+func localMetrics(next stdhttp.Handler) stdhttp.Handler {
+	return stdhttp.HandlerFunc(func(w stdhttp.ResponseWriter, r *stdhttp.Request) {
+		peer, err := netip.ParseAddrPort(r.RemoteAddr)
+		if err != nil || !peer.Addr().Unmap().IsLoopback() || r.Header.Get("Forwarded") != "" || r.Header.Get("X-Forwarded-For") != "" || r.Header.Get("X-Real-IP") != "" {
+			stdhttp.NotFound(w, r)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }

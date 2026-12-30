@@ -16,6 +16,9 @@ type Record = pb.RecordEnvelope
 // Receipt 保留存储目标及接收状态，云 accepted 仅表示 Collector 本跳接收。
 type Receipt = pb.RecordReceipt
 
+// 追加、软删确认和恢复确认共用回执检查，不复制各方法的 Protobuf 消息。
+type recordReceipts interface{ GetData() []*Receipt }
+
 var (
 	// ErrInvalidRecords 表示本地批次缺少身份或同一事件出现冲突，仅供内部诊断。
 	ErrInvalidRecords = errors.New("invalid audit records")
@@ -23,55 +26,42 @@ var (
 	ErrInvalidReceipt = errors.New("invalid audit receipt")
 )
 
+// policyKey 对应服务端存储策略，跨策略混批会被整批拒绝。
+type policyKey struct {
+	service, action                   string
+	version                           int32
+	category, captureMode, deleteMode string
+}
+
+// recordPolicy 为即时提交与源库补投使用同一分组条件。
+func recordPolicy(record *Record) policyKey {
+	return policyKey{record.BizCall.Service, record.BizCall.Action, record.PolicyVersion, record.Category, record.CaptureMode, record.DeleteMode}
+}
+
 // BatchAppend 按精确策略键分组后分块，避免数据库与云路由混批及超过服务端 100 条上限。
 // 返回的每条回执已校验，发生错误时保留此前已确认的回执；不自动重试或生成新事件 ID。
 func (c *ProducerClient) BatchAppend(ctx context.Context, tenant string, records []*Record) ([]*Receipt, error) {
-	managePlane := IsManagePlane(ctx)
-	if !managePlane {
-		for _, r := range records {
-			if r != nil && isMarkedManageEvent(r.EventID) {
-				managePlane = true
-				break
-			}
-		}
-	}
-	return c.BatchAppendWithScope(ctx, tenant, managePlane, records)
+	return c.BatchAppendWithScope(ctx, tenant, IsManagePlane(ctx), records)
 }
 
-// BatchAppendWithScope 根据显式平面标识路由至 BaseAuditManagePlus 或 BaseAuditPortalPlus。
+// BatchAppendWithScope 根据显式平面标识选择显式归属或租户上下文。
 func (c *ProducerClient) BatchAppendWithScope(ctx context.Context, tenant string, managePlane bool, records []*Record) ([]*Receipt, error) {
 	useManage := c.useManage(tenant, managePlane)
-	var (
-		manageRPC pb.BaseAuditManagePlusClient
-		portalRPC pb.BaseAuditPortalPlusClient
-		callCtx   context.Context
-		err       error
-	)
-	if useManage {
-		manageRPC, callCtx, err = c.manageClient(ctx, tenant)
-	} else {
-		portalRPC, callCtx, err = c.tenantClient(ctx, tenant)
-	}
+	rpc, callCtx, err := c.client(ctx, tenant, useManage)
 	if err != nil {
 		return nil, err
 	}
 	if len(records) == 0 {
 		return nil, ErrInvalidRecords
 	}
-	type policyKey struct {
-		service                           string
-		action                            string
-		version                           int32
-		category, captureMode, deleteMode string
-	}
 	groups := make(map[policyKey][]*Record)
 	order := make([]policyKey, 0)
 	seen := make(map[[2]string]*Record)
 	for _, record := range records {
-		if record == nil || record.EventID == "" || record.SourceDeploymentID == "" || record.BizCall.GetService() == "" || record.BizCall.GetAction() == "" || record.PolicyVersion <= 0 {
+		if record == nil || record.EventId == "" || record.SourceDeploymentId == "" || record.BizCall.GetService() == "" || record.BizCall.GetAction() == "" || record.PolicyVersion <= 0 {
 			return nil, ErrInvalidRecords
 		}
-		id := [2]string{record.SourceDeploymentID, record.EventID}
+		id := [2]string{record.SourceDeploymentId, record.EventId}
 		if previous, ok := seen[id]; ok {
 			if !proto.Equal(previous, record) {
 				return nil, ErrInvalidRecords
@@ -79,7 +69,7 @@ func (c *ProducerClient) BatchAppendWithScope(ctx context.Context, tenant string
 			continue
 		}
 		seen[id] = record
-		key := policyKey{record.BizCall.Service, record.BizCall.Action, record.PolicyVersion, record.Category, record.CaptureMode, record.DeleteMode}
+		key := recordPolicy(record)
 		if _, ok := groups[key]; !ok {
 			order = append(order, key)
 		}
@@ -90,11 +80,11 @@ func (c *ProducerClient) BatchAppendWithScope(ctx context.Context, tenant string
 		group := groups[key]
 		for offset := 0; offset < len(group); offset += 100 {
 			items := group[offset:min(offset+100, len(group))]
-			var reply *pb.AppendRecordsReply
+			var reply recordReceipts
 			if useManage {
-				reply, err = manageRPC.AppendRecords(callCtx, &pb.ManageAppendRecordsRequest{TenantID: tenant, Items: items})
+				reply, err = rpc.AppendPlatformRecords(callCtx, &pb.AppendPlatformRecordsRequest{TenantId: tenant, Items: items})
 			} else {
-				reply, err = portalRPC.AppendRecords(callCtx, &pb.AppendRecordsRequest{Items: items})
+				reply, err = rpc.AppendRecords(callCtx, &pb.AppendRecordsRequest{Items: items})
 			}
 			if err != nil {
 				return receipts, err
@@ -116,23 +106,23 @@ func validReceipts(records []*Record, receipts []*Receipt) bool {
 	}
 	pending := make(map[[2]string]*Record, len(records))
 	for _, record := range records {
-		pending[[2]string{record.SourceDeploymentID, record.EventID}] = record
+		pending[[2]string{record.SourceDeploymentId, record.EventId}] = record
 	}
 	for _, receipt := range receipts {
 		if receipt == nil {
 			return false
 		}
-		key := [2]string{receipt.SourceDeploymentID, receipt.EventID}
+		key := [2]string{receipt.SourceDeploymentId, receipt.EventId}
 		r := pending[key]
 		if r == nil {
 			return false
 		}
 		delete(pending, key)
 		if r.Category == "data_retention" && r.CaptureMode == "resource_snapshot" && r.DeleteMode == "soft" {
-			if receipt.StorageTarget != "database" || (receipt.Status != "stored" && receipt.Status != "duplicate") || receipt.RecordID == "" {
+			if receipt.StorageTarget != "database" || (receipt.Status != "stored" && receipt.Status != "duplicate") || receipt.RecordId == "" {
 				return false
 			}
-		} else if receipt.StorageTarget != "cloud" || receipt.Status != "accepted" || receipt.RecordID != "" {
+		} else if receipt.StorageTarget != "cloud" || receipt.Status != "accepted" || receipt.RecordId != "" {
 			return false
 		}
 	}

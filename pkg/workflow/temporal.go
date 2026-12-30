@@ -6,7 +6,7 @@ import (
 
 	"github.com/zhixingdx/public/pkg/logger/kratoslog"
 
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"go.temporal.io/sdk/client"
 	tlog "go.temporal.io/sdk/log"
 	"go.temporal.io/sdk/worker"
@@ -37,7 +37,7 @@ func GetTemporalLogger(helper *log.Helper) tlog.Logger {
 }
 
 func GetTemporalClientOptions(config *config.Config) client.Options {
-	f := config.Workflow
+	f := config.GetWorkflow()
 	opt := client.Options{}
 	if f == nil {
 		return opt
@@ -59,7 +59,7 @@ func GetTemporalClientOptions(config *config.Config) client.Options {
 
 func GetTemporalWorkerOptions(workerName string, config *config.Config) worker.Options {
 	opt := worker.Options{}
-	f := config.Workflow
+	f := config.GetWorkflow()
 	if f == nil {
 		return opt
 	}
@@ -94,12 +94,9 @@ func GetTemporalWorkerOptions(workerName string, config *config.Config) worker.O
 	if w.EnableLoggingInReplay {
 		opt.EnableLoggingInReplay = w.EnableLoggingInReplay
 	}
-	if w.StickyScheduleToStartTimeout != 0 {
-		opt.StickyScheduleToStartTimeout = time.Microsecond * time.Duration(w.StickyScheduleToStartTimeout)
-	}
-	if w.WorkerStopTimeout != 0 {
-		opt.WorkerStopTimeout = time.Microsecond * time.Duration(w.WorkerStopTimeout)
-	}
+	// 先转为 int64 纳秒时长再乘毫秒，int32 的全部正值均可表示，0 保留 SDK 默认值。
+	opt.StickyScheduleToStartTimeout = time.Duration(w.StickyScheduleToStartTimeout) * time.Millisecond
+	opt.WorkerStopTimeout = time.Duration(w.WorkerStopTimeout) * time.Millisecond
 	if w.EnableSessionWorker {
 		opt.EnableSessionWorker = w.EnableSessionWorker
 	}
@@ -115,15 +112,9 @@ func GetTemporalWorkerOptions(workerName string, config *config.Config) worker.O
 	if w.Identity != "" {
 		opt.Identity = w.Identity
 	}
-	if w.DeadlockDetectionTimeout != 0 {
-		opt.DeadlockDetectionTimeout = time.Microsecond * time.Duration(w.DeadlockDetectionTimeout)
-	}
-	if w.MaxHeartbeatThrottleInterval != 0 {
-		opt.MaxHeartbeatThrottleInterval = time.Microsecond * time.Duration(w.MaxHeartbeatThrottleInterval)
-	}
-	if w.DefaultHeartbeatThrottleInterval != 0 {
-		opt.DefaultHeartbeatThrottleInterval = time.Microsecond * time.Duration(w.DefaultHeartbeatThrottleInterval)
-	}
+	opt.DeadlockDetectionTimeout = time.Duration(w.DeadlockDetectionTimeout) * time.Millisecond
+	opt.MaxHeartbeatThrottleInterval = time.Duration(w.MaxHeartbeatThrottleInterval) * time.Millisecond
+	opt.DefaultHeartbeatThrottleInterval = time.Duration(w.DefaultHeartbeatThrottleInterval) * time.Millisecond
 	if w.DisableEagerActivities {
 		opt.DisableEagerActivities = w.DisableEagerActivities
 	}
@@ -133,11 +124,9 @@ func GetTemporalWorkerOptions(workerName string, config *config.Config) worker.O
 	if w.DisableRegistrationAliasing {
 		opt.DisableRegistrationAliasing = w.DisableRegistrationAliasing
 	}
-	if w.BuildID != "" {
-		opt.BuildID = w.BuildID
-	}
-	if w.UseBuildIDForVersioning {
-		opt.UseBuildIDForVersioning = w.UseBuildIDForVersioning
+	if w.BuildId != "" || w.UseBuildIdForVersioning {
+		// 工作队列名标识部署，构建 ID 仅在相同部署内区分版本。
+		opt.DeploymentOptions = worker.DeploymentOptions{UseVersioning: w.UseBuildIdForVersioning, Version: worker.WorkerDeploymentVersion{DeploymentName: workerName, BuildID: w.BuildId}}
 	}
 	return opt
 }

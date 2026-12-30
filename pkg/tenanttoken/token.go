@@ -21,7 +21,7 @@ const (
 	Lifetime  = 600
 	issuer    = "base-subscription"
 	audience  = "tenant-business"
-	tokenType = "oipivot-tenant-validity+jwt"
+	tokenType = "pivot-tenant-validity+jwt"
 )
 
 var (
@@ -62,7 +62,7 @@ func decodeBundle(raw, keyType string) ([][]byte, scopeKey, error) {
 		switch block.Type {
 		case keyType:
 			keys = append(keys, block.Bytes)
-		case "OIPIVOT TENANT SCOPE KEY":
+		case "PIVOT TENANT SCOPE KEY":
 			if scope != (scopeKey{}) || len(block.Bytes) != len(scope) || scopeKey(block.Bytes) == (scopeKey{}) {
 				return nil, scopeKey{}, errors.New("租户凭据需要唯一的 32 字节非零范围密钥")
 			}

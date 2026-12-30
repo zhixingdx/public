@@ -86,8 +86,22 @@ func ObtainRenewableLock(
 	retryInterval time.Duration,
 	refreshIntervals ...time.Duration,
 ) (context.Context, ReleaseFunc, error) {
+	lockCtx, _, release, err := ObtainCheckedLock(ctx, rdb, key, ttl, retryInterval, refreshIntervals...)
+	return lockCtx, release, err
+}
+
+// ObtainCheckedLock 返回绑定锁的上下文、主动续租检查和幂等释放函数。
+// 提交前可主动检查本轮令牌，避免等到下一次定时续租才发现失锁。检查失败即停止本轮操作。
+func ObtainCheckedLock(
+	ctx context.Context,
+	rdb redis.UniversalClient,
+	key string,
+	ttl time.Duration,
+	retryInterval time.Duration,
+	refreshIntervals ...time.Duration,
+) (context.Context, func() error, ReleaseFunc, error) {
 	if rdb == nil {
-		return nil, nil, ErrRedisUnavailable
+		return nil, nil, nil, ErrRedisUnavailable
 	}
 	var opts *redislock.Options
 	if retryInterval > 0 {
@@ -98,9 +112,9 @@ func ObtainRenewableLock(
 	lock, err := redislock.New(rdb).Obtain(ctx, key, ttl, opts)
 	if err != nil {
 		if errors.Is(err, redislock.ErrNotObtained) {
-			return nil, nil, ErrLockNotObtained
+			return nil, nil, nil, ErrLockNotObtained
 		}
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 
 	lockCtx, cancelLockCtx := context.WithCancelCause(ctx)
@@ -109,6 +123,27 @@ func ObtainRenewableLock(
 	interval := max(ttl/3, 50*time.Millisecond)
 	if len(refreshIntervals) > 0 && refreshIntervals[0] > 0 && refreshIntervals[0] < ttl {
 		interval = max(refreshIntervals[0], 20*time.Millisecond)
+	}
+
+	// 将主动检查、定时续租和释放串行化。失锁后不允许迟到的续租结果把本轮重新判为有效。
+	var refreshMu sync.Mutex
+	check := func() error {
+		refreshMu.Lock()
+		defer refreshMu.Unlock()
+		if err := context.Cause(lockCtx); err != nil {
+			return err
+		}
+		select {
+		case <-stopRenew:
+			return ErrLockNotObtained
+		default:
+		}
+		refreshCtx, cancel := context.WithTimeout(lockCtx, max(ttl/2, 200*time.Millisecond))
+		defer cancel()
+		if err := lock.Refresh(refreshCtx, ttl, nil); err != nil {
+			cancelLockCtx(fmt.Errorf("续租分布式锁失败: %w", err))
+		}
+		return context.Cause(lockCtx)
 	}
 
 	go func() {
@@ -122,11 +157,7 @@ func ObtainRenewableLock(
 			case <-lockCtx.Done():
 				return
 			case <-ticker.C:
-				refreshCtx, cancel := context.WithTimeout(context.WithoutCancel(lockCtx), max(ttl/2, 200*time.Millisecond))
-				refreshErr := lock.Refresh(refreshCtx, ttl, nil)
-				cancel()
-				if refreshErr != nil {
-					cancelLockCtx(fmt.Errorf("续租分布式锁失败: %w", refreshErr))
+				if check() != nil {
 					return
 				}
 			}
@@ -139,10 +170,12 @@ func ObtainRenewableLock(
 		once.Do(func() {
 			close(stopRenew)
 			<-doneRenew
+			refreshMu.Lock()
+			defer refreshMu.Unlock()
 			baseRelease()
 		})
 	}
-	return lockCtx, release, nil
+	return lockCtx, check, release, nil
 }
 
 func newIdempotentRelease(lock *redislock.Lock, ttl time.Duration) ReleaseFunc {

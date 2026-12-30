@@ -9,11 +9,11 @@ import (
 
 // 标签只使用固定枚举。避免暴露原始凭证、范围、租户或用户，也不在热路径创建标签。
 var events = promauto.NewCounterVec(prometheus.CounterOpts{
-	Name: "oipivot_tenant_validity_events_total",
+	Name: "pivot_tenant_validity_events_total",
 	Help: "Tenant validity middleware events by listener, mode and event.",
 }, []string{"listener", "mode", "event"})
 var issueSeconds = promauto.NewHistogramVec(prometheus.HistogramOpts{
-	Name: "oipivot_tenant_validity_issue_seconds",
+	Name: "pivot_tenant_validity_issue_seconds",
 	Help: "Time spent checking the authority response including the RPC.",
 }, []string{"listener", "mode"})
 

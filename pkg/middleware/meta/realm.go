@@ -20,11 +20,11 @@ var realmNamePattern = regexp.MustCompile(`^[a-z][a-z0-9-]{1,30}$`)
 // GetRealm 获取并规范化当前业务渠道，显式非法值必须失败而不能降级到默认渠道。
 func GetRealm(ctx context.Context) (string, *errors.Error) {
 	value, getErr := GetValue(ctx, realmKey)
-	if getErr != nil {
-		// 内部调用和未适配客户端可能没有 metadata，统一落到 default 保持兼容。
-		return DefaultRealm, nil
+	if getErr == nil {
+		return NormalizeRealm(value)
 	}
-	return NormalizeRealm(value)
+	// 内部调用未携带渠道时才使用默认值，已传值必须通过校验。
+	return DefaultRealm, nil
 }
 
 // NormalizeRealm 规范化来自请求体或 metadata 的业务渠道值。

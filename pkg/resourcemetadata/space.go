@@ -47,7 +47,7 @@ func ValidateSpaces(spaces []*apicommon.ResourceMetadataSpace, limits SpaceLimit
 			return fmt.Errorf("%w: space 不能为空", ErrInvalidEntry)
 		}
 		if err := validateSpace(space.Space); err != nil {
-			return fmt.Errorf("%w: %v", ErrInvalidEntry, err)
+			return fmt.Errorf("%w: %w", ErrInvalidEntry, err)
 		}
 		if _, exists := seenSpaces[space.Space]; exists {
 			return fmt.Errorf("%w: space %q 重复", ErrInvalidEntry, space.Space)
@@ -64,7 +64,7 @@ func ValidateSpaces(spaces []*apicommon.ResourceMetadataSpace, limits SpaceLimit
 		seenEntries := make(map[string]struct{}, len(space.Entries))
 		for _, entry := range space.Entries {
 			if err := validateEntry(entry); err != nil {
-				return fmt.Errorf("%w: %v", ErrInvalidEntry, err)
+				return fmt.Errorf("%w: %w", ErrInvalidEntry, err)
 			}
 			_, isDocument := rawEntryDocument(entry)
 			if previousDocument, exists := modes[entry.Name]; exists && previousDocument != isDocument {
@@ -98,7 +98,7 @@ func ValidateNames(names []string, maxNames int) error {
 	seen := make(map[string]struct{}, len(names))
 	for _, name := range names {
 		if err := validateName(name); err != nil {
-			return fmt.Errorf("%w: %v", ErrInvalidEntry, err)
+			return fmt.Errorf("%w: %w", ErrInvalidEntry, err)
 		}
 		if _, exists := seen[name]; exists {
 			return fmt.Errorf("%w: name %q 重复", ErrInvalidEntry, name)
@@ -125,7 +125,7 @@ func NewValueEntry(name, value string) (*apicommon.ResourceMetadataEntry, error)
 		Payload: &apicommon.ResourceMetadataEntry_Value{Value: value},
 	}
 	if err := validateEntry(entry); err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrInvalidEntry, err)
+		return nil, fmt.Errorf("%w: %w", ErrInvalidEntry, err)
 	}
 	return entry, nil
 }
@@ -137,7 +137,7 @@ func NewDocumentEntry(name string, document *structpb.Struct) (*apicommon.Resour
 		Payload: &apicommon.ResourceMetadataEntry_Document{Document: cloneDocument(document)},
 	}
 	if err := validateEntry(entry); err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrInvalidEntry, err)
+		return nil, fmt.Errorf("%w: %w", ErrInvalidEntry, err)
 	}
 	return entry, nil
 }
@@ -159,7 +159,7 @@ func EntryDocument(entry *apicommon.ResourceMetadataEntry) (*structpb.Struct, bo
 // SelectSpace 从多个业务空间中提取唯一目标 space，并返回不共享可变 PB 状态的副本。
 func SelectSpace(spaces []*apicommon.ResourceMetadataSpace, name string) (*apicommon.ResourceMetadataSpace, bool, error) {
 	if err := validateSpace(name); err != nil {
-		return nil, false, fmt.Errorf("%w: %v", ErrInvalidEntry, err)
+		return nil, false, fmt.Errorf("%w: %w", ErrInvalidEntry, err)
 	}
 	var selected *apicommon.ResourceMetadataSpace
 	for _, space := range spaces {
@@ -284,7 +284,7 @@ func validateDocument(document *structpb.Struct) error {
 		return fmt.Errorf("document 不能为空")
 	}
 	if _, err := protojson.Marshal(document); err != nil {
-		return fmt.Errorf("document 必须是有效 JSON object: %v", err)
+		return fmt.Errorf("document 必须是有效 JSON object: %w", err)
 	}
 	return nil
 }

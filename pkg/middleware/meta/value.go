@@ -36,22 +36,6 @@ func SetValue(ctx context.Context, kv ...string) context.Context {
 	return metadata.NewServerContext(ctx, md)
 }
 
-// SetValueOnCurrent 在当前 ctx 的 metadata map 上原地写入（不 Clone）
-// 适用于函数签名无法返回新 ctx、但需要让同一 ctx 的后续读取者看到更新值的场景
-// 例如：lang.GetAccept 需要把 Accept-Language 写入 metadata 以便 gRPC 跨服务传播
-// 注意：调用方必须确认原地修改不会影响并发安全和上游调用者
-func SetValueOnCurrent(ctx context.Context, kv ...string) {
-	md, ok := metadata.FromServerContext(ctx)
-	if !ok {
-		return
-	}
-	for i, v := range kv {
-		if i%2 != 0 {
-			md.Set(globalPrefix+kv[i-1], v)
-		}
-	}
-}
-
 // GetIntValue 获取 int 类型的元数据
 func GetIntValue(ctx context.Context, key string) (int, *errors.Error) {
 	str, gErr := GetValue(ctx, key)

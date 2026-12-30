@@ -11,6 +11,8 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"sync"
+	"time"
 
 	common "github.com/zhixingdx/public/api/apicommon/v1"
 	pb "github.com/zhixingdx/public/api/shared/approval/v1"
@@ -20,6 +22,7 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 var (
@@ -29,7 +32,7 @@ var (
 
 type Policy struct {
 	Service, Action, ProcessCode, MaterialVersion string
-	IndependentReview, Callback                   bool
+	IndependentReview                             bool
 	ApplyMode                                     string
 }
 
@@ -45,7 +48,7 @@ type Ref struct {
 
 type Source struct {
 	Policy
-	Client pb.SharedApprovalManagePlusClient
+	Client pb.ApprovalInternalServiceClient
 }
 
 func (s Source) valid() bool {
@@ -57,7 +60,7 @@ func (s Source) scoped(ctx context.Context, tenant, realm string) context.Contex
 }
 
 func (s Source) validBinding(b *pb.SourceBinding) bool {
-	return b.GetProcessID() != "" && b.ProcessVersionID != "" && b.SchemaVersionID != "" && b.BindingHash != "" && b.ApplyMode == s.ApplyMode && b.MaterialVersion == s.MaterialVersion && b.IndependentReview == s.IndependentReview
+	return b.GetProcessId() != "" && b.ProcessVersionId != "" && b.SchemaVersionId != "" && b.BindingHash != "" && b.ApplyMode == s.ApplyMode && b.MaterialVersion == s.MaterialVersion && b.IndependentReview == s.IndependentReview
 }
 
 // Binding 仅在新申请时查询。重放和补正沿用本地已经冻结的版本。
@@ -65,10 +68,11 @@ func (s Source) Binding(ctx context.Context, tenant, realm string) (*pb.SourceBi
 	if !s.valid() || tenant == "" || realm == "" {
 		return nil, ErrProcess
 	}
-	b, err := s.Client.ResolveBinding(s.scoped(ctx, tenant, realm), &pb.ResolveBindingRequest{Code: s.ProcessCode, Action: s.Action, MaterialVersion: s.MaterialVersion})
+	response, err := s.Client.ResolveBinding(s.scoped(ctx, tenant, realm), &pb.ResolveBindingRequest{Code: s.ProcessCode, Action: s.Action, MaterialVersion: s.MaterialVersion})
 	if err != nil {
 		return nil, err
 	}
+	b := response.AsSourceBinding()
 	if !s.validBinding(b) {
 		return nil, ErrProcess
 	}
@@ -83,10 +87,10 @@ func (s Source) command(r Ref, action string) string {
 func (s Source) CommandID(r Ref) string { return s.command(r, "submit") }
 
 func (r Ref) account() *pb.AccountRef {
-	return &pb.AccountRef{TenantID: r.Tenant, Type: r.ApplicantType, Id: r.Applicant, IdentityCode: r.IdentityCode}
+	return &pb.AccountRef{TenantId: r.Tenant, Type: r.ApplicantType, Id: r.Applicant, IdentityCode: r.IdentityCode}
 }
 func validAccount(a *pb.AccountRef, tenant string) bool {
-	return a.GetId() != "" && a.TenantID == tenant && (a.Type == "staff" && a.IdentityCode == "" || a.Type == "member" && a.IdentityCode != "")
+	return a.GetId() != "" && a.TenantId == tenant && (a.Type == "staff" && a.IdentityCode == "" || a.Type == "member" && a.IdentityCode != "")
 }
 func validDigest(v string) bool {
 	if len(v) != 64 || strings.ToLower(v) != v {
@@ -95,8 +99,8 @@ func validDigest(v string) bool {
 	_, err := hex.DecodeString(v)
 	return err == nil
 }
-func (s Source) key(r Ref, callback string) *pb.SourceDecisionKey {
-	return &pb.SourceDecisionKey{BizCall: &common.BizCallRequest{Service: s.Service, Action: s.Action, BizId: r.BusinessID}, ApplicantID: r.Applicant, Applicant: r.account(), CommandID: s.CommandID(r), InstanceID: r.InstanceID, Round: r.Round, CallbackRecordID: callback}
+func (s Source) key(r Ref) *pb.SourceDecisionKey {
+	return &pb.SourceDecisionKey{BizCall: &common.BizCallRequest{Service: s.Service, Action: s.Action, BizId: r.BusinessID}, ApplicantId: r.Applicant, Applicant: r.account(), CommandId: s.CommandID(r), InstanceId: r.InstanceID, Round: r.Round}
 }
 func (s Source) bound(r Ref) bool {
 	return s.valid() && s.validBinding(r.Binding) && r.Tenant != "" && r.Realm != "" && validAccount(r.account(), r.Tenant) && (r.Submitter == nil || validAccount(r.Submitter, r.Tenant)) && r.BusinessID != "" && r.CommandID != "" && validDigest(r.RequestDigest) &&
@@ -135,7 +139,14 @@ func (s Source) FreezeRequest(r *Ref, in *pb.SubmitApprovalRequest) ([]byte, err
 	if r.MaterialDigest != "" && r.MaterialDigest != digest {
 		return nil, ErrEvidence
 	}
-	q := &pb.SubmitApprovalRequest{CommandID: s.CommandID(*r), ProcessID: r.Binding.ProcessID, Binding: r.Binding, BizCall: s.key(*r, "").BizCall, Applicant: r.account(), Submitter: r.Submitter, Title: in.Title, Material: in.Material, Attachments: in.Attachments, IndependentReview: s.IndependentReview, ExpiresAt: r.ExpiresAt, PreviousInstanceID: r.InstanceID, PreviousRound: r.Round, ExpectedSequence: r.Sequence, RelatedInstanceID: r.RelatedInstanceID, RequestDigest: r.RequestDigest, MaterialDigest: digest}
+	q := &pb.SubmitApprovalRequest{CommandId: s.CommandID(*r), ProcessId: r.Binding.ProcessId, Binding: r.Binding, BizCall: s.key(*r).BizCall, Applicant: r.account(), Submitter: r.Submitter, Title: in.Title, Material: in.Material, Attachments: in.Attachments, IndependentReview: s.IndependentReview, PreviousInstanceId: r.InstanceID, PreviousRound: r.Round, ExpectedSequence: r.Sequence, RelatedInstanceId: r.RelatedInstanceID, RequestDigest: r.RequestDigest, MaterialDigest: digest}
+	// 来源冻结记录以毫秒保存，未设置时由审批流程计算截止时刻。
+	if r.ExpiresAt != 0 {
+		q.ExpiresAt = timestamppb.New(time.UnixMilli(r.ExpiresAt))
+		if r.ExpiresAt < 0 || !q.ExpiresAt.IsValid() {
+			return nil, ErrEvidence
+		}
+	}
 	if q.Submitter == nil {
 		q.Submitter = q.Applicant
 	}
@@ -157,14 +168,14 @@ type Result struct {
 func (s Source) verify(r Ref, k *pb.SourceDecisionKey, d *pb.SourceDecision) Result {
 	rec := d.GetReceipt()
 	bad := Result{Err: ErrEvidence}
-	if !proto.Equal(d.GetKey(), k) || rec.GetInstanceID() == "" || rec.InstanceID != r.InstanceID || rec.Round != r.Round || rec.Sequence < r.Sequence ||
-		!proto.Equal(r.Binding, d.Binding) || d.RequestDigest != r.RequestDigest || d.MaterialDigest != r.MaterialDigest || r.DecisionID != "" && r.DecisionID != d.DecisionID ||
-		r.State == "approved" && rec.State != "approved" || r.State == "returned" && !ReturnUpdate(rec.State) || d.DecisionID != rec.DecisionID {
+	if !proto.Equal(d.GetKey(), k) || rec.GetInstanceId() == "" || rec.InstanceId != r.InstanceID || rec.Round != r.Round || rec.Sequence < r.Sequence ||
+		!proto.Equal(r.Binding, d.Binding) || d.RequestDigest != r.RequestDigest || d.MaterialDigest != r.MaterialDigest || r.DecisionID != "" && r.DecisionID != d.DecisionId ||
+		r.State == "approved" && rec.State != "approved" || r.State == "returned" && !ReturnUpdate(rec.State) || d.DecisionId != rec.DecisionId {
 		return bad
 	}
 	switch rec.State {
 	case "approved":
-		if d.DecisionID == "" || d.EvidenceHash == "" || s.IndependentReview && !d.IndependentSatisfied {
+		if d.DecisionId == "" || d.EvidenceHash == "" || s.IndependentReview && !d.IndependentSatisfied {
 			return bad
 		}
 	case "in_review", "blocked", "returned", "rejected", "withdrawn", "expired", "terminated":
@@ -182,9 +193,6 @@ const BatchSize = 50
 
 // Read 对每个渠道和租户独立批查。无效条目、网络故障不会污染另一批的决定。
 func (s Source) Read(ctx context.Context, refs []Ref) []Result {
-	return s.read(ctx, refs, "")
-}
-func (s Source) read(ctx context.Context, refs []Ref, callback string) []Result {
 	out := make([]Result, len(refs))
 	type scope struct{ tenant, realm string }
 	groups := map[scope][]int{}
@@ -196,14 +204,14 @@ func (s Source) read(ctx context.Context, refs []Ref, callback string) []Result 
 		k := scope{r.Tenant, r.Realm}
 		groups[k] = append(groups[k], i)
 	}
-	for k, indices := range groups {
+	read := func(ctx context.Context, k scope, indices []int) {
 		for len(indices) > 0 {
 			n := min(BatchSize, len(indices))
 			batch := indices[:n]
 			indices = indices[n:]
-			q := &pb.SourceDecisionsRequest{}
+			q := &pb.BatchReadDecisionsRequest{}
 			for _, i := range batch {
-				q.Keys = append(q.Keys, s.key(refs[i], callback))
+				q.Keys = append(q.Keys, s.key(refs[i]))
 			}
 			res, err := s.Client.BatchReadDecisions(s.scoped(ctx, k.tenant, k.realm), q)
 			for j, i := range batch {
@@ -215,6 +223,25 @@ func (s Source) read(ctx context.Context, refs []Ref, callback string) []Result 
 			}
 		}
 	}
+	// 最多 50 项的后台页并行处理不同范围。前台请求沿用调用方的时间预算。
+	if !Claimed(ctx) || len(groups) < 2 {
+		for k, indices := range groups {
+			read(ctx, k, indices)
+		}
+		return out
+	}
+	var wg sync.WaitGroup
+	slots := make(chan struct{}, 10)
+	for k, indices := range groups {
+		slots <- struct{}{}
+		wg.Go(func() {
+			defer func() { <-slots }()
+			call, cancel := context.WithTimeout(ctx, 2*time.Second)
+			defer cancel()
+			read(call, k, indices)
+		})
+	}
+	wg.Wait()
 	return out
 }
 
@@ -234,22 +261,27 @@ func (s Source) Resolve(ctx context.Context, r Ref, frozen []byte, withdraw bool
 		if err != nil || !bytes.Equal(want, frozen) {
 			return bad
 		}
-		submit := s.Client.Submit
+		var rec *pb.ApprovalReceipt
 		if r.InstanceID != "" {
-			submit = s.Client.Resubmit
+			var response *pb.ResubmitResponse
+			response, err = s.Client.Resubmit(call, q.AsResubmitRequest())
+			rec = response.AsApprovalReceipt()
+		} else {
+			var response *pb.SubmitResponse
+			response, err = s.Client.Submit(call, q.AsSubmitRequest())
+			rec = response.AsApprovalReceipt()
 		}
-		rec, err := submit(call, q)
 		if err != nil {
 			switch status.Code(err) {
 			case codes.InvalidArgument, codes.PermissionDenied, codes.NotFound:
-				return Result{Receipt: &pb.ApprovalReceipt{InstanceID: r.InstanceID, Sequence: r.Sequence, Round: r.Round, State: "invalid"}}
+				return Result{Receipt: &pb.ApprovalReceipt{InstanceId: r.InstanceID, Sequence: r.Sequence, Round: r.Round, State: "invalid"}}
 			}
 			return Result{Err: err}
 		}
-		if rec.GetInstanceID() == "" || r.InstanceID != "" && r.InstanceID != rec.InstanceID || rec.Round != r.Round+1 || rec.Sequence <= r.Sequence {
+		if rec.GetInstanceId() == "" || r.InstanceID != "" && r.InstanceID != rec.InstanceId || rec.Round != r.Round+1 || rec.Sequence <= r.Sequence {
 			return bad
 		}
-		r.InstanceID, r.Round, r.Sequence, r.State = rec.InstanceID, rec.Round, rec.Sequence, rec.State
+		r.InstanceID, r.Round, r.Sequence, r.State = rec.InstanceId, rec.Round, rec.Sequence, rec.State
 	}
 	if withdraw {
 		if r.InstanceID == "" || !Withdrawable(r.State) {
@@ -258,10 +290,10 @@ func (s Source) Resolve(ctx context.Context, r Ref, frozen []byte, withdraw bool
 		// 分派、提醒和已读会先于来源轮询推进序号。只在原来源键、原轮次及状态均未变时使用新序号。
 		// 已转入补正或终态时仅同步结果，不替用户发起另一状态的撤回。
 		current := s.Read(ctx, []Ref{r})[0]
-		if current.Err != nil || current.Receipt.GetState() != r.State || current.Receipt.DecisionID != r.DecisionID {
+		if current.Err != nil || current.Receipt.GetState() != r.State || current.Receipt.DecisionId != r.DecisionID {
 			return current
 		}
-		_, err := s.Client.Withdraw(call, &pb.SourceWithdrawRequest{Key: s.key(r, ""), CommandID: s.command(r, "withdraw"), ExpectedSequence: current.Receipt.Sequence})
+		_, err := s.Client.Withdraw(call, &pb.WithdrawRequest{Key: s.key(r), CommandId: s.command(r, "withdraw"), ExpectedSequence: current.Receipt.Sequence})
 		if err != nil && status.Code(err) != codes.Aborted && status.Code(err) != codes.FailedPrecondition && status.Code(err) != codes.AlreadyExists {
 			return Result{Err: err}
 		}
@@ -275,7 +307,8 @@ func validReportCode(s string, maxLen int) bool {
 	}
 	for i := 0; i < len(s); i++ {
 		ch := s[i]
-		if !(ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9' || ch == '_' || ch == '.' || ch == '/' || ch == ':' || ch == '-') {
+		valid := ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9' || ch == '_' || ch == '.' || ch == '/' || ch == ':' || ch == '-'
+		if !valid {
 			return false
 		}
 	}
@@ -292,19 +325,19 @@ func (s Source) Execution(r Ref, state, reasonCode, businessRef string, revision
 	default:
 		return nil, ErrEvidence
 	}
-	return &pb.ExecutionReport{Key: s.key(r, ""), DecisionID: r.DecisionID, State: state, ReasonCode: reasonCode, BusinessRef: businessRef, RequestDigest: r.RequestDigest, Revision: revision}, nil
+	return &pb.ExecutionReport{Key: s.key(r), DecisionId: r.DecisionID, State: state, ReasonCode: reasonCode, BusinessRef: businessRef, RequestDigest: r.RequestDigest, Revision: revision}, nil
 }
 
 func (s Source) Report(ctx context.Context, tenant, realm string, q *pb.ExecutionReport) error {
 	k := q.GetKey()
-	if !s.valid() || tenant == "" || realm == "" || k.GetBizCall().GetService() != s.Service || k.BizCall.Action != s.Action || !validAccount(k.Applicant, tenant) || k.ApplicantID != k.Applicant.Id || k.InstanceID == "" || k.Round < 1 || q.DecisionID == "" || q.Revision < 1 || !validDigest(q.RequestDigest) {
+	if !s.valid() || tenant == "" || realm == "" || k.GetBizCall().GetService() != s.Service || k.BizCall.Action != s.Action || !validAccount(k.Applicant, tenant) || k.ApplicantId != k.Applicant.Id || k.InstanceId == "" || k.Round < 1 || q.DecisionId == "" || q.Revision < 1 || !validDigest(q.RequestDigest) {
 		return ErrEvidence
 	}
-	rec, err := s.Client.ReportExecution(s.scoped(ctx, tenant, realm), q)
+	rec, err := s.Client.ReportExecution(s.scoped(ctx, tenant, realm), q.AsReportExecutionRequest())
 	if err != nil {
 		return err
 	}
-	if rec.GetInstanceID() != k.InstanceID || rec.Round != k.Round || rec.DecisionID != q.DecisionID || rec.ExecutionRevision < q.Revision || rec.ExecutionRevision == q.Revision && rec.ExecutionState != q.State {
+	if rec.GetInstanceId() != k.InstanceId || rec.Round != k.Round || rec.DecisionId != q.DecisionId || rec.ExecutionRevision < q.Revision || rec.ExecutionRevision == q.Revision && rec.ExecutionState != q.State {
 		return ErrEvidence
 	}
 	return nil
@@ -319,28 +352,20 @@ func (r Ref) Equal(other Ref) bool {
 	return r == other
 }
 
-// ReadCallback 仅消费指定轮次的唤醒，回调本身不携带可信状态。
-func (s Source) ReadCallback(ctx context.Context, r Ref, record string) Result {
-	if !s.Callback || record == "" {
-		return Result{Err: ErrEvidence}
-	}
-	return s.read(ctx, []Ref{r}, record)[0]
-}
-
 // PrepareAttachment 绑定申请账号、目标流程、来源动作和原提交命令，不允许调用方指定目标服务或对象地址。
 func (s Source) PrepareAttachment(ctx context.Context, r Ref, field, name, contentType string, sizeBytes int64) (*pb.AttachmentUploadReply, error) {
 	if !s.bound(r) || r.State != "sending" || field == "" || name == "" || contentType == "" || sizeBytes <= 0 {
 		return nil, ErrEvidence
 	}
-	q := &pb.AttachmentUploadRequest{Type: contentType, SizeBytes: sizeBytes, ProcessID: r.Binding.ProcessID, CommandID: s.CommandID(r), Name: name, Field: field, InstanceID: r.InstanceID, BizCall: s.key(r, "").BizCall, Applicant: r.account()}
+	q := &pb.PrepareAttachmentRequest{Type: contentType, SizeBytes: sizeBytes, ProcessId: r.Binding.ProcessId, CommandId: s.CommandID(r), Name: name, Field: field, InstanceId: r.InstanceID, BizCall: s.key(r).BizCall, Applicant: r.account()}
 	v, err := s.Client.PrepareAttachment(s.asApplicant(ctx, r), q)
 	if err != nil {
 		return nil, objectstore.NormalizeUploadError(err)
 	}
-	if v.GetId() == "" || v.TemporaryURL == "" || v.UploadURL == "" {
+	if v.GetId() == "" || v.TemporaryUrl == "" || v.UploadUrl == "" {
 		return nil, ErrEvidence
 	}
-	return v, nil
+	return v.AsAttachmentUploadReply(), nil
 }
 
 func (s Source) asApplicant(ctx context.Context, r Ref) context.Context {

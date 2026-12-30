@@ -25,10 +25,9 @@ func (CreateTime) Fields() []ent.Field {
 			Immutable().
 			Annotations(
 				ann.Field{
-					PbIndex:      201,
-					AutoCreate:   true,
-					PBTimeToType: ann.PBTimeTypeSecond,
-					Query:        ann.FieldQuery{Range: true},
+					PbIndex:    201,
+					AutoCreate: true,
+					Query:      ann.FieldQuery{Range: true},
 				},
 			),
 	}
@@ -49,11 +48,10 @@ func (UpdateTime) Fields() []ent.Field {
 			UpdateDefault(time.Now).
 			Annotations(
 				ann.Field{
-					PbIndex:      202,
-					AutoCreate:   true,
-					AutoUpdate:   true,
-					PBTimeToType: ann.PBTimeTypeSecond,
-					Query:        ann.FieldQuery{Range: true},
+					PbIndex:    202,
+					AutoCreate: true,
+					AutoUpdate: true,
+					Query:      ann.FieldQuery{Range: true},
 				},
 			),
 	}

@@ -104,6 +104,7 @@ func (s *S3Store) UploadReader(ctx context.Context, key string, reader io.Reader
 	return s.host + "/" + key, nil
 }
 
+// extractKey 从可识别的对象地址解析存储键。
 func (s *S3Store) extractKey(rawURL string) string {
 	key := extractKeyFromURL(rawURL)
 	if hp := extractKeyFromURL(s.host); hp != "" {
@@ -112,6 +113,7 @@ func (s *S3Store) extractKey(rawURL string) string {
 	return key
 }
 
+// Download 按解析后的对象键读取内容并回收响应流。
 func (s *S3Store) Download(ctx context.Context, rawURL string) ([]byte, error) {
 	key := s.extractKey(rawURL)
 	input := &s3.GetObjectInput{
@@ -122,10 +124,11 @@ func (s *S3Store) Download(ctx context.Context, rawURL string) ([]byte, error) {
 	if err != nil {
 		return nil, fmt.Errorf("下载对象失败 key=%s: %w", key, err)
 	}
-	defer output.Body.Close()
+	defer func() { _ = output.Body.Close() }()
 	return io.ReadAll(output.Body)
 }
 
+// Delete 将指定对象键交给存储服务删除。
 func (s *S3Store) Delete(ctx context.Context, rawURL string) error {
 	key := s.extractKey(rawURL)
 	input := &s3.DeleteObjectInput{
@@ -138,6 +141,7 @@ func (s *S3Store) Delete(ctx context.Context, rawURL string) error {
 	return nil
 }
 
+// PresignGet 为单个对象生成限时读取地址。
 func (s *S3Store) PresignGet(ctx context.Context, rawURL string, expiry time.Duration) (string, error) {
 	key := s.extractKey(rawURL)
 	input := &s3.GetObjectInput{
@@ -151,6 +155,7 @@ func (s *S3Store) PresignGet(ctx context.Context, rawURL string, expiry time.Dur
 	return output.URL, nil
 }
 
+// PresignGetMany 按批次为对象集合准备限时访问地址。
 func (s *S3Store) PresignGetMany(ctx context.Context, urls []string, expiry time.Duration) (map[string]string, error) {
 	if len(urls) == 0 {
 		return nil, nil
@@ -168,6 +173,7 @@ func (s *S3Store) PresignGetMany(ctx context.Context, urls []string, expiry time
 	return out, nil
 }
 
+// GetSize 读取对象元数据中的内容长度。
 func (s *S3Store) GetSize(ctx context.Context, rawURL string) (int64, error) {
 	key := s.extractKey(rawURL)
 	input := &s3.HeadObjectInput{
@@ -184,12 +190,14 @@ func (s *S3Store) GetSize(ctx context.Context, rawURL string) (int64, error) {
 	return 0, nil
 }
 
+// Host 返回面向消费者的文件主机地址。
 func (s *S3Store) Host() string {
 	return s.host
 }
 
 // --- 内部工具函数（从 base/static 复用逻辑） ---
 
+// getEndpoint 解析存储客户端实际连接的服务端点。
 func getEndpoint(provider, region, bucket string) string {
 	switch strings.ToLower(provider) {
 	case "tencent":
@@ -205,6 +213,7 @@ func getEndpoint(provider, region, bucket string) string {
 	}
 }
 
+// shouldUsePathStyle 按服务端点决定存储桶是否放在请求路径中。
 func shouldUsePathStyle(endpoint string) bool {
 	if endpoint == "" {
 		return false
@@ -216,6 +225,7 @@ func shouldUsePathStyle(endpoint string) bool {
 		!strings.Contains(endpoint, "volces.com")
 }
 
+// extractKeyFromURL 从完整访问地址提取对象键并剥离查询信息。
 func extractKeyFromURL(rawURL string) string {
 	if strings.HasPrefix(rawURL, "http://") || strings.HasPrefix(rawURL, "https://") {
 		parsedURL, err := url.Parse(rawURL)

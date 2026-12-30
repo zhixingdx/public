@@ -22,7 +22,7 @@ const (
 // ApprovalConfig 只描述来源业务动作。租户发布的流程、任务和角色不进入生成产物。
 type ApprovalConfig struct {
 	Action, ProcessCode, MaterialVersion, ApplyMode string
-	IndependentReview, Callback                     bool
+	IndependentReview                               bool
 	Protected                                       []string
 	Applicant                                       ApprovalApplicant
 	BusinessID                                      string

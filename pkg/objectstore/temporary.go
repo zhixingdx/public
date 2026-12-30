@@ -2,15 +2,32 @@ package objectstore
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"net/url"
 	"strings"
 
+	"github.com/google/uuid"
 	"github.com/zhixingdx/public/api/fault"
 	"github.com/zhixingdx/public/pkg/s3url"
 )
 
 // TemporaryUploadMarker 是受管临时对象独占的路径段，与可配置的清理根目录分离。
 const TemporaryUploadMarker = "_upload"
+
+// ConfirmedUploadID 以临时 UUID 为命名空间，用源版本生成固定长度 UUIDv8。
+// 重复确认复用同一对象，重传不同版本不会覆盖已确认文件。此标识不参与授权。
+func ConfirmedUploadID(temporaryID, etag, version string) string {
+	if len(temporaryID) != 32 || strings.ToLower(temporaryID) != temporaryID || etag == "" {
+		return ""
+	}
+	ns, err := uuid.Parse(temporaryID)
+	if err != nil {
+		return ""
+	}
+	id := uuid.NewHash(sha256.New(), ns, []byte(etag+"\x00"+version), 8)
+	return hex.EncodeToString(id[:])
+}
 
 // IsTemporaryUploadURL 只用于识别须经确认的地址，存储服务另行核验桶、路径与业务范围。
 func IsTemporaryUploadURL(raw string) bool {

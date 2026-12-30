@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package apicommon.v1;
+
+import "google/protobuf/descriptor.proto";
+
+option go_package = "github.com/zhixingdx/public/api/apicommon/v1;apicommon";
+option java_multiple_files = true;
+option java_package = "apicommon.v1";
+
+// 访问规则与具体 RPC 一同发布，未声明的枚举值不产生默认授权。
+enum AuthMode {
+  AUTH_MODE_UNSPECIFIED = 0;
+  AUTH_MODE_RBAC = 1;
+  AUTH_MODE_LOGIN_ONLY = 2;
+  AUTH_MODE_PUBLIC = 3;
+  AUTH_MODE_WORKLOAD = 4;
+  // 成员站点公开读取或用户通行证发送验证码。有凭证时必须验证，验证失败不得降级为匿名。
+  AUTH_MODE_OPTIONAL_LOGIN = 5;
+  // 仅站点游客可提交。携带登录凭证的请求必须走本人入口。
+  AUTH_MODE_GUEST_ONLY = 6;
+  // 本人入驻申请、员工绑定和身份切换使用用户通行证，须核验令牌和本人归属。
+  AUTH_MODE_USER_SESSION = 7;
+  // IAM 仅按已核验的 OAuth 令牌、应用及供应商范围列出绑定租户。
+  AUTH_MODE_OAUTH_TOKEN = 8;
+}
+
+// 资源租户来源。NONE 仅用于无业务租户的操作，不能代表跨租户访问。
+enum TenantScope {
+  TENANT_SCOPE_UNSPECIFIED = 0;
+  TENANT_SCOPE_TARGET = 1;
+  TENANT_SCOPE_SESSION = 2;
+  TENANT_SCOPE_WORKLOAD = 3;
+  TENANT_SCOPE_NONE = 4;
+  // 由受信站点解析租户和渠道，登录时仍须校验成员身份。
+  TENANT_SCOPE_SITE = 5;
+  // 平台经逐方法 IAM 授权后，在当前项目内跨租户只读。指定租户时须限定结果。
+  TENANT_SCOPE_CROSS_TENANT = 6;
+}
+
+message AccessRule {
+  AuthMode auth = 1;
+  TenantScope tenant_scope = 2;
+  // 调用方名单与方法分级由接收方 SDK 和部署配置管理。
+  reserved 3, 4;
+  reserved "allowed_callers", "caller_group";
+}
+
+extend google.protobuf.MethodOptions {
+  AccessRule access = 50001;
+}

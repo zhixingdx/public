@@ -43,7 +43,7 @@ func LoadData[T any](ctx context.Context, cfg *InitData, entityName string) ([]*
 		if err != nil {
 			return nil, fmt.Errorf("初始化%s失败: 请求远程数据异常: %w", entityName, err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		if resp.StatusCode != http.StatusOK {
 			return nil, fmt.Errorf("初始化%s失败: 远程返回状态码 %d", entityName, resp.StatusCode)
 		}

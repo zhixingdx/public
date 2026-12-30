@@ -9,14 +9,15 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 )
 
 type validateOptions struct {
-	allowedScopes           []string
-	allowRequestLog         bool
-	allowDataTrace          bool
-	allowEmptyManageTenant  bool
+	workloadBindings       map[string]string
+	allowedScopes          []string
+	allowRequestLog        bool
+	allowDataTrace         bool
+	allowEmptyManageTenant bool
 }
 
 // ValidateOption 配置启动期平台安全与监听器预检项。
@@ -43,11 +44,16 @@ func WithAllowDataTrace() ValidateOption {
 	}
 }
 
-// WithAllowEmptyManageTenantID 允许不走平台单租户 IAM 管理端限定的特殊监听器跳过 manageAuth.tenantID 必填校验。
+// WithAllowEmptyManageTenantID 允许不走平台单租户 IAM 管理端限定的特殊监听器跳过 manageAuth.tenantId 必填校验。
 func WithAllowEmptyManageTenantID() ValidateOption {
 	return func(o *validateOptions) {
 		o.allowEmptyManageTenant = true
 	}
+}
+
+// WithValidatedWorkloadBindings 在统一预检时核对与监听器相同的逐证书绑定。
+func WithValidatedWorkloadBindings(bindings map[string]string) ValidateOption {
+	return func(o *validateOptions) { o.workloadBindings = bindings }
 }
 
 // ValidateConfig 统一预检服务作用域、禁开请求/SQL/Redis 明文追踪日志、禁止 HTTP 误配 mTLS、管理端租户限定及 gRPC 双向 TLS 证书可读性。
@@ -85,12 +91,20 @@ func ValidateConfig(c *config.Config, opts ...ValidateOption) error {
 		if httpItem.GetMtls() != nil {
 			return errors.New("mtls 仅用于内网 server.grpc")
 		}
+		if httpItem.GetAccess() != nil {
+			return errors.New("access 仅用于内网 server.grpc")
+		}
 	}
 	if !cfg.allowEmptyManageTenant &&
 		strings.TrimSpace(manageItem.GetAddr()) != "" &&
 		strings.TrimSpace(c.GetManageAuth().GetType()) == "iam" &&
-		strings.TrimSpace(c.GetManageAuth().GetTenantID()) == "" {
-		return errors.New("启用 IAM 管理端鉴权时必须配置 manageAuth.tenantID")
+		strings.TrimSpace(c.GetManageAuth().GetTenantId()) == "" {
+		return errors.New("启用 IAM 管理端鉴权时必须配置 manageAuth.tenantId")
+	}
+	if grpcItem.GetAddr() != "" && (c.GetGrpcAccess() != nil || cfg.workloadBindings != nil || requiresWorkloadAuth(grpcItem)) {
+		if _, err := workloadVerifier(grpcItem, cfg.workloadBindings); err != nil {
+			return err
+		}
 	}
 	if mtls := grpcItem.GetMtls(); mtls != nil {
 		if err := ValidateMutualTLS(mtls); err != nil {
@@ -104,20 +118,20 @@ func ValidateConfig(c *config.Config, opts ...ValidateOption) error {
 }
 
 // ValidateMutualTLS 预检内网 gRPC 双向 TLS 服务端证书对与客户端根 CA 可读性。
-func ValidateMutualTLS(files *config.MutualTLS) error {
+func ValidateMutualTLS(files *config.MutualTls) error {
 	_, err := loadGRPCMutualTLS(files)
 	return err
 }
 
-func loadGRPCMutualTLS(files *config.MutualTLS) (*tls.Config, error) {
+func loadGRPCMutualTLS(files *config.MutualTls) (*tls.Config, error) {
 	if files == nil {
 		return nil, nil
 	}
 	certFile := strings.TrimSpace(files.GetCertFile())
 	keyFile := strings.TrimSpace(files.GetKeyFile())
-	caFile := strings.TrimSpace(files.GetClientCAFile())
+	caFile := strings.TrimSpace(files.GetClientCaFile())
 	if certFile == "" || keyFile == "" || caFile == "" {
-		return nil, errors.New("需要 certFile、keyFile 和 clientCAFile")
+		return nil, errors.New("需要 certFile、keyFile 和 clientCaFile")
 	}
 	cert, err := tls.LoadX509KeyPair(certFile, keyFile)
 	if err != nil {

@@ -3,12 +3,16 @@ package logger
 
 import (
 	"context"
+	"io"
 	"os"
 	"regexp"
 	"strings"
 
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
+	"github.com/zhixingdx/public/pkg/internal/otlp"
 	"github.com/zhixingdx/public/pkg/logger/kratoslog"
+	"go.opentelemetry.io/otel/sdk/resource"
+	"go.opentelemetry.io/otel/trace"
 )
 
 var (
@@ -103,25 +107,54 @@ func redactSensitiveLogValues(regexps []*regexp.Regexp) log.FilterOption {
 	})
 }
 
-// GetLogger _
-func GetLogger(conf *config.Config) log.Logger {
-	logger := conf.Logger
-	if logger == nil {
-		return GetStdLogger(conf)
+// Open 保留配置的过滤器和上下文关联，并将底层日志提供者的关闭交给应用生命周期。
+func Open(conf *config.Config, res *resource.Resource) (log.Logger, func(context.Context) error, error) {
+	switch conf.GetLogger().GetProvider() {
+	case "otel":
+		sink, err := newOtelLogger(conf, res)
+		if err != nil {
+			return nil, nil, err
+		}
+		return getLogger(conf.Server, sink, conf.Logger, true), sink.loggerProvider.Shutdown, nil
+	case "tencent":
+		sink, err := NewTencentLogger(conf)
+		if err != nil {
+			return nil, nil, err
+		}
+		return getLogger(conf.Server, sink, conf.Logger, false), func(context.Context) error { return sink.Close() }, nil
+	default:
+		return GetStdLogger(conf), nil, nil
 	}
-	if logger.Provider == "tencent" {
-		return GetTencentLogger(conf)
-	}
-	if logger.Provider == "otel" {
-		return GetOtelLogger(conf)
-	}
-	return GetStdLogger(conf)
 }
 
-// GetStdLogger _
+// GetLogger 供无需托管生命周期的调用方使用。
+func GetLogger(conf *config.Config) log.Logger {
+	logger, _, err := Open(conf, otlp.NewResource(conf.GetServer()))
+	if err != nil {
+		panic(err)
+	}
+	return logger
+}
+
+// GetStdLogger 将当前 span 的标识写入标准输出，不输出完整上下文。
 func GetStdLogger(conf *config.Config) log.Logger {
-	logger := log.NewStdLogger(os.Stdout)
-	return getLogger(conf.Server, logger, conf.Logger, false)
+	return standardLogger(conf, os.Stdout)
+}
+
+// standardLogger 逐条从当前上下文取值，避免复用日志器时泄漏上一个请求的标识。
+func standardLogger(conf *config.Config, w io.Writer) log.Logger {
+	base := getLogger(conf.GetServer(), log.NewStdLogger(w), conf.GetLogger(), false)
+	return log.With(base, "trace_id", log.Valuer(func(ctx context.Context) any {
+		if sc := trace.SpanContextFromContext(ctx); sc.IsValid() {
+			return sc.TraceID().String()
+		}
+		return "-"
+	}), "span_id", log.Valuer(func(ctx context.Context) any {
+		if sc := trace.SpanContextFromContext(ctx); sc.IsValid() {
+			return sc.SpanID().String()
+		}
+		return "-"
+	}))
 }
 
 // getLogger 组合服务日志上下文、配置过滤规则与全局敏感字段保护。
@@ -165,10 +198,11 @@ func getLogger(service *config.Server, logger log.Logger, loggerConf *config.Log
 	kvs := []any{
 		"ts", log.DefaultTimestamp,
 		"caller", log.Caller(8),
-		"service.id", service.Id,
-		"service.name", service.Name,
-		"service.version", service.Version,
-		"deployment.environment", service.Env,
+		"service.id", service.GetId(),
+		"service.instance.id", otlp.InstanceID(),
+		"service.name", service.GetName(),
+		"service.version", service.GetVersion(),
+		"deployment.environment.name", service.GetEnv(),
 	}
 	if isWithCtx {
 		kvs = append(kvs, GetCtxKey, getCtx())

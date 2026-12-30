@@ -54,7 +54,7 @@ func (s Secret) Fields() []ent.Field {
 	}
 }
 
-// Indexes PhoneMxin
+// Indexes 为密钥标识 secretID 建立查询索引。
 func (Secret) Indexes() []ent.Index {
 	return []ent.Index{
 		index.Fields("secretID"),

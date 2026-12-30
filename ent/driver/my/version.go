@@ -3,6 +3,7 @@ package my
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"strings"
 
@@ -10,7 +11,7 @@ import (
 )
 
 const (
-	// MinimumVersion 是 qiyun 业务数据库使用 VALUES 表值构造器的最低 MySQL 版本。
+	// MinimumVersion 是 Pivot 业务数据库使用 VALUES 表值构造器的最低 MySQL 版本。
 	MinimumVersion = "8.0.19"
 	minimumSemver  = "v" + MinimumVersion
 )
@@ -19,7 +20,7 @@ const (
 func ValidateVersion(raw string) error {
 	version := strings.TrimSpace(raw)
 	if strings.Contains(strings.ToLower(version), "mariadb") {
-		return fmt.Errorf("qiyun 业务数据库要求 MySQL >= %s，不支持 MariaDB 版本 %s", MinimumVersion, raw)
+		return fmt.Errorf("业务数据库要求 MySQL >= %s，不支持 MariaDB 版本 %s", MinimumVersion, raw)
 	}
 	// VERSION() 的连字符后缀是发行渠道，不按 SemVer 预发布版本参与能力比较。
 	if suffix := strings.IndexAny(version, "-+"); suffix >= 0 {
@@ -32,13 +33,13 @@ func ValidateVersion(raw string) error {
 		return fmt.Errorf("无法识别 MySQL 版本 %q", raw)
 	}
 	if semver.Compare(version, minimumSemver) < 0 {
-		return fmt.Errorf("qiyun 业务数据库要求 MySQL >= %s，实际为 %s", MinimumVersion, raw)
+		return fmt.Errorf("业务数据库要求 MySQL >= %s，实际为 %s", MinimumVersion, raw)
 	}
 	return nil
 }
 
 // ValidateServer 同时校验版本号和 VALUES ROW 能力，防止兼容数据库仅伪装版本但缺少目标语法。
-func ValidateServer(ctx context.Context, db *sql.DB) error {
+func ValidateServer(ctx context.Context, db *sql.DB) (err error) {
 	if db == nil {
 		return fmt.Errorf("MySQL 连接池不能为空")
 	}
@@ -53,7 +54,7 @@ func ValidateServer(ctx context.Context, db *sql.DB) error {
 	if err != nil {
 		return fmt.Errorf("MySQL %s 缺少 VALUES ROW 表值构造器能力: %w", version, err)
 	}
-	defer rows.Close()
+	defer func() { err = errors.Join(err, rows.Close()) }()
 	if !rows.Next() {
 		if err := rows.Err(); err != nil {
 			return fmt.Errorf("验证 MySQL VALUES ROW 能力失败: %w", err)

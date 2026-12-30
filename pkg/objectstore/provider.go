@@ -3,7 +3,7 @@ package objectstore
 import (
 	"fmt"
 
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"google.golang.org/grpc"
 )
 
@@ -41,7 +41,7 @@ func NewFromConfigWithConn(c *config.Config, staticConn *grpc.ClientConn) (Objec
 	default:
 		store, err := NewS3Store(&S3Config{
 			Provider:  osc.Provider,
-			SecretID:  osc.SecretID,
+			SecretID:  osc.SecretId,
 			SecretKey: osc.SecretKey,
 			Region:    osc.Region,
 			Bucket:    osc.Bucket,

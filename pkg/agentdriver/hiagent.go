@@ -40,12 +40,13 @@ func (r *httpDriver) createHiAgentConversation(ctx context.Context, connection *
 	if err != nil {
 		return "", err
 	}
+	defer func() { _ = response.Body.Close() }()
 	var reply struct {
 		Conversation struct {
 			ID string `json:"AppConversationID"`
 		} `json:"Conversation"`
 	}
-	if err := r.decodeJSON(ctx, response, &reply); err != nil {
+	if err := r.decodeJSON(ctx, response.Body, &reply); err != nil {
 		return "", err
 	}
 	if strings.TrimSpace(reply.Conversation.ID) == "" {
@@ -61,9 +62,10 @@ func (r *httpDriver) chatHiAgent(ctx context.Context, request *ChatRequest, secr
 	if err != nil {
 		return nil, err
 	}
+	defer func() { _ = response.Body.Close() }()
 	result := &Result{ConversationID: request.ConversationID}
 	var answer strings.Builder
-	err = r.consumeSSE(ctx, response, func(event string, body []byte) (bool, error) {
+	err = r.consumeSSE(ctx, response.Body, func(event string, body []byte) (bool, error) {
 		return r.hiAgentStreamEvent(ctx, result, &answer, event, body, emit)
 	})
 	result.Text = answer.String()
@@ -124,7 +126,8 @@ func (r *httpDriver) cancelHiAgent(ctx context.Context, request *CancelRequest, 
 	if err != nil {
 		return err
 	}
+	defer func() { _ = response.Body.Close() }()
 	// 目标 AppAPI 的停止成功契约为 {}；失败由 HTTP 状态与 ResponseMetadata.Error 表达，继续使用同一有界错误解析。
 	var reply map[string]any
-	return r.decodeJSON(ctx, response, &reply)
+	return r.decodeJSON(ctx, response.Body, &reply)
 }

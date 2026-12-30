@@ -21,7 +21,7 @@ const archiveSnapshotLimit = 16 << 20
 type archiveReference struct {
 	ID       json.RawMessage       `json:"id"`
 	TenantID json.RawMessage       `json:"tenantID,omitempty"`
-	Body     *archiveBodyReference `json:"$oipivotArchive,omitempty"`
+	Body     *archiveBodyReference `json:"$pivotArchive,omitempty"`
 }
 type archiveBodyReference struct {
 	Size   int    `json:"bytes"`
@@ -69,7 +69,7 @@ func archiveEnvelope(record *Record) (*Record, string, error) {
 	return envelope, string(canonical), nil
 }
 
-func readArchiveBody(ctx context.Context, db RecoveryStore, tenant, deployment, record string, ref *archiveBodyReference) ([]byte, error) {
+func readArchiveBody(ctx context.Context, db RecoveryStore, tenant, deployment, record string, ref *archiveBodyReference) (content []byte, resultErr error) {
 	if db == nil || ref.Size <= 0 || ref.Size > archiveSnapshotLimit || len(ref.SHA256) != sha256.Size*2 {
 		return nil, ErrProjection
 	}
@@ -79,7 +79,11 @@ func readArchiveBody(ctx context.Context, db RecoveryStore, tenant, deployment, 
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func() {
+		if err := rows.Close(); resultErr == nil {
+			resultErr = err
+		}
+	}()
 	if !rows.Next() {
 		if err := rows.Err(); err != nil {
 			return nil, err

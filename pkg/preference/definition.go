@@ -1,0 +1,89 @@
+package preference
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"regexp"
+	"slices"
+	"strings"
+
+	"github.com/zhixingdx/public/pkg/dict"
+	"github.com/zhixingdx/public/pkg/identity"
+	"github.com/zhixingdx/public/pkg/middleware/meta"
+)
+
+const (
+	// MaxBatch 是一次批量读取中互不重复的偏好对象上限。
+	MaxBatch         = 16
+	schemaVersion    = 1
+	maxTableKeyBytes = 96
+)
+
+var (
+	identifier = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$`)
+	fieldName  = regexp.MustCompile(`^[a-zA-Z][a-zA-Z0-9_]{0,63}$`)
+	tableKey   = regexp.MustCompile(`^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+$`)
+	localPath  = regexp.MustCompile(`^(/[a-zA-Z0-9_-]+)+$`)
+)
+
+// valid 确认本人范围完整，拒绝无主记录、伪租户及无有效身份的成员。
+func (o Owner) valid() bool {
+	if !identifier.MatchString(o.Realm) || !identifier.MatchString(o.AppKey) || !accountID(o.ActorID) {
+		return false
+	}
+	switch o.Kind {
+	case identity.Passport:
+		return o.Directory == "passport" && o.TenantID == "" && o.IdentityID == ""
+	case identity.Staff:
+		return (o.Directory == "platform" || o.Directory == "staff") && meta.ValidUnitID(o.TenantID) && o.IdentityID == ""
+	case identity.Member:
+		return o.Directory == "member" && meta.ValidUnitID(o.TenantID) && accountID(o.IdentityID)
+	default:
+		return false
+	}
+}
+
+// accountID 校验目录中的账号和身份标识，拒绝系统域。
+func accountID(id string) bool {
+	return len(id) <= 15 && id != "0" && identifier.MatchString(id)
+}
+
+// resolve 按偏好类型校验业务键和归属。读取跨端 UI 也要核对真实端，不能传入 all。
+func resolve(o Owner, channel, kind, name string) (Key, error) {
+	if !o.valid() || !slices.Contains(dict.ChannelValues(), channel) {
+		return Key{}, ErrForbidden
+	}
+	k := Key{Kind: kind, PreferenceKey: name, ScopeKind: "account", ScopeKey: "account", ChannelScope: channel}
+	switch kind {
+	case "ui", "workspace":
+		if name != "shell" {
+			return Key{}, ErrInvalid
+		}
+		if kind == "ui" {
+			k.ChannelScope = "all"
+		} else if o.Kind == identity.Member {
+			k.ScopeKind, k.ScopeKey = "identity", o.IdentityID
+		}
+	case "table":
+		if o.Kind != identity.Staff {
+			return Key{}, ErrForbidden
+		}
+		// 表格键由业务页面定义。持久化筛选值另由 validFilters 逐表校验。
+		if len(name) > maxTableKeyBytes || !tableKey.MatchString(name) {
+			return Key{}, ErrInvalid
+		}
+	default:
+		return Key{}, ErrInvalid
+	}
+	return k, nil
+}
+
+// CacheKey 用不可混淆的字段边界生成不含个人明文的逻辑键。Redis 前缀由表缓存统一处理。
+// 当前身份仅通过已核实的 ScopeKey 参与，成员账号级偏好跨身份共享。
+func (r Record) CacheKey() string {
+	o, k := r.Owner, r.Key
+	parts := []string{string(o.Kind), o.Directory, o.Realm, o.AppKey, o.TenantID, o.ActorID,
+		k.ScopeKind, k.ScopeKey, k.ChannelScope, k.Kind, k.PreferenceKey}
+	sum := sha256.Sum256([]byte(strings.Join(parts, "\x00")))
+	return "preference:v1:" + hex.EncodeToString(sum[:])
+}

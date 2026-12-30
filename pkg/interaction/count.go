@@ -6,7 +6,6 @@ import (
 	"slices"
 	"time"
 
-	apicommon "github.com/zhixingdx/public/api/apicommon/v1"
 	pb "github.com/zhixingdx/public/api/base/stat/v1"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
 	"golang.org/x/sync/singleflight"
@@ -16,7 +15,7 @@ import (
 
 // Counter 是 base-stat 复合计数的最小写入接口。
 type Counter interface {
-	CountMapOp(context.Context, *pb.CountMapOpRequest, ...grpc.CallOption) (*apicommon.Bool, error)
+	ApplyCountMapOperations(context.Context, *pb.ApplyCountMapOperationsRequest, ...grpc.CallOption) (*pb.ApplyCountMapOperationsResponse, error)
 }
 
 // SharedCounter 只合并同一后端、同租户且绝对值完全相同的在途请求。
@@ -26,10 +25,10 @@ type SharedCounter struct {
 	group  singleflight.Group
 }
 
-func (c *SharedCounter) CountMapOp(ctx context.Context, req *pb.CountMapOpRequest, opts ...grpc.CallOption) (*apicommon.Bool, error) {
+func (c *SharedCounter) ApplyCountMapOperations(ctx context.Context, req *pb.ApplyCountMapOperationsRequest, opts ...grpc.CallOption) (*pb.ApplyCountMapOperationsResponse, error) {
 	// 增量操作每次都要生效，带有独立调用选项的请求也须分别执行。
 	if len(opts) > 0 || !onlyResets(req) {
-		return c.Client.CountMapOp(ctx, req, opts...)
+		return c.Client.ApplyCountMapOperations(ctx, req, opts...)
 	}
 	tenant, err := meta.GetTenantID(ctx)
 	if err != nil {
@@ -40,7 +39,7 @@ func (c *SharedCounter) CountMapOp(ctx context.Context, req *pb.CountMapOpReques
 		return nil, err
 	}
 	done := c.group.DoChan(tenant+"\x00"+string(payload), func() (any, error) {
-		return c.Client.CountMapOp(ctx, req, opts...)
+		return c.Client.ApplyCountMapOperations(ctx, req, opts...)
 	})
 	select {
 	case <-ctx.Done():
@@ -49,11 +48,11 @@ func (c *SharedCounter) CountMapOp(ctx context.Context, req *pb.CountMapOpReques
 		if result.Err != nil {
 			return nil, result.Err
 		}
-		return result.Val.(*apicommon.Bool), nil
+		return result.Val.(*pb.ApplyCountMapOperationsResponse), nil
 	}
 }
 
-func onlyResets(req *pb.CountMapOpRequest) bool {
+func onlyResets(req *pb.ApplyCountMapOperationsRequest) bool {
 	for _, resource := range req.GetOps() {
 		for _, field := range resource.GetOps() {
 			for _, op := range field.GetOps() {
@@ -82,7 +81,7 @@ func Refresh(ctx context.Context, client Counter, tenant, service, action string
 		if err != nil {
 			return err
 		}
-		req := &pb.CountMapOpRequest{Service: service, Action: action}
+		req := &pb.ApplyCountMapOperationsRequest{Service: service, Action: action}
 		for _, id := range ids {
 			item := &pb.CountMapKeyOpItem{Key: id}
 			for _, code := range codes {
@@ -90,7 +89,7 @@ func Refresh(ctx context.Context, client Counter, tenant, service, action string
 			}
 			req.Ops = append(req.Ops, item)
 		}
-		reply, callErr := client.CountMapOp(ctx, req)
+		reply, callErr := client.ApplyCountMapOperations(ctx, req)
 		lastErr = callErr
 		if lastErr == nil && !reply.GetValue() {
 			lastErr = errors.New("统计服务未确认更新")

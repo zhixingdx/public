@@ -13,19 +13,15 @@ import (
 	"unicode/utf8"
 
 	pb "github.com/zhixingdx/public/api/base/audit/v1"
+	"github.com/zhixingdx/public/pkg/audit/rule"
 	"github.com/zhixingdx/public/pkg/versionedresource"
 )
 
 // ErrProjection 表示源值不能安全、完整地编码，仅供内部诊断及边界本地化。
 var ErrProjection = errors.New("invalid audit projection")
 
-// Field 固定生成时批准的物理列和编码方式，运行时不接受请求决定字段范围。
-type Field struct {
-	Name   string
-	Column string
-	Kind   string
-	System bool
-}
+// Field 与生成器共享相同的存储列投影。
+type Field = rule.Field
 
 // Values 用字段存在性保存 SQL NULL；JSON null 仍以原始 null 文本存在。
 type Values map[string]json.RawMessage
@@ -41,12 +37,7 @@ func ValueText(value json.RawMessage) string {
 
 // CredentialName 为已分类凭据提供额外名称兜底，不能用于推断普通字段已加密。
 func CredentialName(name string) bool {
-	name = strings.ToLower(strings.NewReplacer("_", "", "-", "").Replace(name))
-	switch name {
-	case "password", "passwd", "passwordnonce", "passwordcipher", "secret", "secretkey", "clientsecret", "secretaccesskey", "accesskey", "authorization", "cookie", "token", "accesstoken", "refreshtoken", "privatekey", "verificationcode", "captcha", "passwordhash", "passwordsalt", "apikey", "otp":
-		return true
-	}
-	return false
+	return rule.CredentialName(name)
 }
 
 // Pointer 把 Schema 字段名编码为单个 RFC6901 路径段。

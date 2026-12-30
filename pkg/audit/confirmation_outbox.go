@@ -18,6 +18,7 @@ const (
 const confirmationDDL = `CREATE TABLE IF NOT EXISTS audit_delete_confirmations (
  record_id VARCHAR(128) NOT NULL PRIMARY KEY,
  tenant_id VARCHAR(63) NOT NULL,
+ manage_plane BOOLEAN NOT NULL,
  source_service VARCHAR(128) NOT NULL,
  source_deployment_id VARCHAR(128) NOT NULL,
  next_attempt_at BIGINT NOT NULL,
@@ -26,6 +27,7 @@ const confirmationDDL = `CREATE TABLE IF NOT EXISTS audit_delete_confirmations (
 const restoreConfirmationDDL = `CREATE TABLE IF NOT EXISTS audit_restore_confirmations (
  record_id VARCHAR(128) NOT NULL PRIMARY KEY,
  tenant_id VARCHAR(63) NOT NULL,
+ manage_plane BOOLEAN NOT NULL,
  source_service VARCHAR(128) NOT NULL,
  source_deployment_id VARCHAR(128) NOT NULL,
  restored_biz_id VARCHAR(128) NOT NULL,
@@ -74,20 +76,29 @@ func createOutboxTable(ctx context.Context, db RecoveryStore, table, baseDDL, in
 	return nil
 }
 
+// confirmableTenant 与后台实际执行入口共用租户规则，拒绝无法补投的系统域。
+func confirmableTenant(ctx context.Context, tenant string) bool {
+	_, err := polling.TenantContext(ctx, tenant, meta.DefaultRealm)
+	return err == nil
+}
+
 // EnqueueDeleteConfirmations 必须与删除使用同一源库事务。提交前发生的所有失败都会撤销待办。
 func EnqueueDeleteConfirmations(ctx context.Context, tx RecoveryStore, prepared []PreparedRecord) error {
 	next := time.Now().Add(5 * time.Second).UnixMilli()
 	for offset := 0; offset < len(prepared); offset += confirmMaxRecordIDs {
 		builder := sql.Dialect(tx.AuditDialect()).Insert(confirmationTable).
-			Columns("record_id", "tenant_id", "source_service", "source_deployment_id", "next_attempt_at")
+			Columns("record_id", "tenant_id", "manage_plane", "source_service", "source_deployment_id", "next_attempt_at")
 		for _, item := range prepared[offset:min(offset+confirmMaxRecordIDs, len(prepared))] {
+			if !confirmableTenant(ctx, item.TenantID) {
+				return ErrProjection
+			}
 			if item.archiveBody != "" {
 				statement, args := sql.Dialect(tx.AuditDialect()).Insert(largeSnapshotTable).Columns("tenant_id", "source_deployment_id", "record_id", "content").Values(item.TenantID, item.SourceDeploymentID, item.RecordID, item.archiveBody).Query()
 				if _, err := tx.ExecContext(ctx, statement, args...); err != nil {
 					return err
 				}
 			}
-			builder.Values(item.RecordID, item.TenantID, item.SourceService, item.SourceDeploymentID, next)
+			builder.Values(item.RecordID, item.TenantID, item.ManagePlane, item.SourceService, item.SourceDeploymentID, next)
 		}
 		query, args := builder.Query()
 		if _, err := tx.ExecContext(ctx, query, args...); err != nil {
@@ -102,9 +113,12 @@ func EnqueueRestoreConfirmations(ctx context.Context, tx RecoveryStore, prepared
 	next := time.Now().Add(5 * time.Second).UnixMilli()
 	for offset := 0; offset < len(prepared); offset += confirmMaxRecordIDs {
 		builder := sql.Dialect(tx.AuditDialect()).Insert(restoreConfirmationTable).
-			Columns("record_id", "tenant_id", "source_service", "source_deployment_id", "restored_biz_id", "actor_id", "actor_type", "next_attempt_at")
+			Columns("record_id", "tenant_id", "manage_plane", "source_service", "source_deployment_id", "restored_biz_id", "actor_id", "actor_type", "next_attempt_at")
 		for _, item := range prepared[offset:min(offset+confirmMaxRecordIDs, len(prepared))] {
-			builder.Values(item.RecordID, item.TenantID, item.SourceService, item.SourceDeploymentID, item.RestoredBizID, item.ActorID, item.ActorType, next)
+			if !confirmableTenant(ctx, item.TenantID) {
+				return ErrProjection
+			}
+			builder.Values(item.RecordID, item.TenantID, item.ManagePlane, item.SourceService, item.SourceDeploymentID, item.RestoredBizID, item.ActorID, item.ActorType, next)
 		}
 		query, args := builder.Query()
 		if _, err := tx.ExecContext(ctx, query, args...); err != nil {
@@ -142,7 +156,7 @@ func (r *Runtime) confirmQueuedDeletes(ctx context.Context, db RecoveryStore, pr
 		}
 		first := confirmed[0]
 		query, args := sql.Dialect(db.AuditDialect()).Delete(confirmationTable).
-			Where(immediateConfirmation(first.TenantID, first.SourceService, first.SourceDeploymentID, ids)).Query()
+			Where(immediateConfirmation(first.TenantID, first.SourceService, first.SourceDeploymentID, first.ManagePlane, ids)).Query()
 		if _, err := db.ExecContext(ctx, query, args...); err != nil {
 			r.logDiagnostic("confirm_outbox_ack")
 		}
@@ -157,7 +171,7 @@ func (r *Runtime) confirmQueuedRestores(ctx context.Context, db RecoveryStore, p
 		}
 		first := confirmed[0]
 		query, args := sql.Dialect(db.AuditDialect()).Delete(restoreConfirmationTable).
-			Where(immediateConfirmation(first.TenantID, first.SourceService, first.SourceDeploymentID, ids)).Query()
+			Where(immediateConfirmation(first.TenantID, first.SourceService, first.SourceDeploymentID, first.ManagePlane, ids)).Query()
 		if _, err := db.ExecContext(ctx, query, args...); err != nil {
 			r.logDiagnostic("confirm_restore_outbox_ack")
 		}
@@ -165,19 +179,9 @@ func (r *Runtime) confirmQueuedRestores(ctx context.Context, db RecoveryStore, p
 }
 
 // 同步回执只清理由本次事务登记且尚未被后台领取的行。
-func immediateConfirmation(tenant, service, deployment string, ids []any) *sql.Predicate {
-	return sql.And(sql.EQ("tenant_id", tenant), sql.EQ("source_service", service),
+func immediateConfirmation(tenant, service, deployment string, manage bool, ids []any) *sql.Predicate {
+	return sql.And(sql.EQ("tenant_id", tenant), sql.EQ("manage_plane", manage), sql.EQ("source_service", service),
 		sql.EQ("source_deployment_id", deployment), sql.In("record_id", ids...), sql.EQ("attempts", 0))
-}
-
-// StartConfirmationOutbox 保留旧版生成入口，只验表和绑定。后台重放由所属部署的 Temporal 计划驱动。
-// Deprecated: 新生成的服务请使用 BindConfirmationOutbox 并注册确认计划。
-func (r *Runtime) StartConfirmationOutbox(db RecoveryStore) error {
-	if err := r.BindConfirmationOutbox(db); err != nil {
-		return err
-	}
-	r.logDiagnostic("confirm_outbox_legacy_binding")
-	return nil
 }
 
 // BindConfirmationOutbox 验证源库结构，保留大快照回读和确认所需的原始数据源。
@@ -192,8 +196,8 @@ func (r *Runtime) BindConfirmationOutbox(db RecoveryStore) error {
 		columns []string
 	}{
 		{largeSnapshotTable, []string{"tenant_id", "source_deployment_id", "record_id", "content"}},
-		{confirmationTable, []string{"record_id", "tenant_id", "source_service", "source_deployment_id", "next_attempt_at", "attempts"}},
-		{restoreConfirmationTable, []string{"record_id", "tenant_id", "source_service", "source_deployment_id", "restored_biz_id", "actor_id", "actor_type", "next_attempt_at", "attempts"}},
+		{confirmationTable, confirmationColumns(false)},
+		{restoreConfirmationTable, confirmationColumns(true)},
 	} {
 		query, args := sql.Dialect(db.AuditDialect()).
 			Select(spec.columns...).
@@ -244,7 +248,7 @@ func (c Confirmation) table() string {
 	return confirmationTable
 }
 
-// ConfirmationSource 使用源表既有到期列作为领取版本，与滚动升级中的旧实例互斥。
+// ConfirmationSource 使用源表既有到期列作为领取版本，与其他副本互斥。
 func (r *Runtime) ConfirmationSource() polling.Source[Confirmation] {
 	return polling.Source[Confirmation]{List: r.listConfirmations, Process: r.processConfirmation}
 }
@@ -291,7 +295,7 @@ func (r *Runtime) listConfirmations(ctx context.Context, limit int) ([]polling.I
 	return items, nil
 }
 
-// 旧库可能含系统域或损坏的行。保留原归属并按原版本推迟复查，避免永久挤占整页。
+// 读取系统域或损坏的行时。保留原归属并按原版本推迟复查，避免永久挤占整页。
 // 仍将异常项交给轮询器记为失败，绝不借用其他租户投递。
 func (r *Runtime) deferInvalidConfirmations(ctx context.Context, db RecoveryStore, page []polling.Item[Confirmation]) error {
 	var invalid []*sql.Predicate
@@ -312,11 +316,16 @@ func (r *Runtime) deferInvalidConfirmations(ctx context.Context, db RecoveryStor
 	return err
 }
 
-func (r *Runtime) confirmationPage(ctx context.Context, db RecoveryStore, now int64, restore bool, limit int) ([]polling.Item[Confirmation], error) {
-	columns := []string{"record_id", "tenant_id", "source_service", "source_deployment_id", "next_attempt_at", "attempts"}
+func confirmationColumns(restore bool) []string {
+	columns := []string{"record_id", "tenant_id", "manage_plane", "source_service", "source_deployment_id", "next_attempt_at", "attempts"}
 	if restore {
 		columns = append(columns, "restored_biz_id", "actor_id", "actor_type")
 	}
+	return columns
+}
+
+func (r *Runtime) confirmationPage(ctx context.Context, db RecoveryStore, now int64, restore bool, limit int) (page []polling.Item[Confirmation], resultErr error) {
+	columns := confirmationColumns(restore)
 	table := Confirmation{restore: restore}.table()
 	// 先按租户轮转，再按最早到期和唯一主键截页。失败项领取时已后移，不能长期占住页首。
 	rank := sql.RowNumber().PartitionBy("tenant_id").OrderBy("next_attempt_at", "record_id")
@@ -328,12 +337,16 @@ func (r *Runtime) confirmationPage(ctx context.Context, db RecoveryStore, now in
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func() {
+		if err := rows.Close(); resultErr == nil {
+			resultErr = err
+		}
+	}()
 	var items []polling.Item[Confirmation]
 	for rows.Next() {
 		item := Confirmation{restore: restore}
 		p := &item.record
-		fields := []any{&p.RecordID, &p.TenantID, &p.SourceService, &p.SourceDeploymentID, &item.next, &item.attempts}
+		fields := []any{&p.RecordID, &p.TenantID, &p.ManagePlane, &p.SourceService, &p.SourceDeploymentID, &item.next, &item.attempts}
 		if restore {
 			fields = append(fields, &p.RestoredBizID, &p.ActorID, &p.ActorType)
 		}
@@ -349,7 +362,7 @@ func (r *Runtime) confirmationPage(ctx context.Context, db RecoveryStore, now in
 func (c Confirmation) binding() *sql.Predicate {
 	p := c.record
 	where := sql.And(sql.EQ("record_id", p.RecordID), sql.EQ("tenant_id", p.TenantID),
-		sql.EQ("source_service", p.SourceService), sql.EQ("source_deployment_id", p.SourceDeploymentID),
+		sql.EQ("manage_plane", p.ManagePlane), sql.EQ("source_service", p.SourceService), sql.EQ("source_deployment_id", p.SourceDeploymentID),
 		sql.EQ("next_attempt_at", c.next), sql.EQ("attempts", c.attempts))
 	if c.restore {
 		where = sql.And(where, sql.EQ("restored_biz_id", p.RestoredBizID),
@@ -358,7 +371,7 @@ func (c Confirmation) binding() *sql.Predicate {
 	return where
 }
 
-func (r *Runtime) processConfirmation(ctx context.Context, item Confirmation) error {
+func (r *Runtime) processConfirmation(ctx context.Context, item Confirmation) (result error) {
 	db, err := r.acquireConfirmationStore()
 	if err != nil {
 		return err
@@ -388,13 +401,14 @@ func (r *Runtime) processConfirmation(ctx context.Context, item Confirmation) er
 	if err != nil || n == 0 {
 		return err
 	}
+	defer func() { r.metrics.replayed(ctx, item.restore, result) }()
 	item.attempts, item.next = attempts, next
 	// 只有原部署的确定性 stored/duplicate 回执通过校验，才能清理本次租约。
 	confirmed := false
 	if item.restore {
 		r.confirmArchiveRestore(ctx, []PreparedRestore{p}, func(context.Context, []PreparedRestore) { confirmed = true })
 	} else {
-		record := PreparedRecord{RecordID: p.RecordID, TenantID: p.TenantID, SourceService: p.SourceService, SourceDeploymentID: p.SourceDeploymentID}
+		record := PreparedRecord{RecordID: p.RecordID, TenantID: p.TenantID, ManagePlane: p.ManagePlane, SourceService: p.SourceService, SourceDeploymentID: p.SourceDeploymentID}
 		r.confirmSoftDelete(ctx, []PreparedRecord{record}, func(context.Context, []PreparedRecord) { confirmed = true })
 	}
 	if !confirmed {

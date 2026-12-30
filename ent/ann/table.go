@@ -74,6 +74,8 @@ type Table struct {
 	WriteGuard bool `json:"writeGuard,omitempty"`
 	// DeletionMode 显式选择永久归档后物理删除。空值保留原业务删除方式，任何软删字段均不会隐式启用归档。
 	DeletionMode DeletionMode `json:"deletionMode,omitempty"`
+	// ArchiveChild 要求主表实现自定义恢复，子记录只随主记录在同一事务删除。
+	ArchiveChild *ArchiveChild `json:"archiveChild,omitempty"`
 	// ManageRestore 控制删除归档表是否在 Manage 入口生成按表恢复接口；默认关闭，仅 DeletionModeArchive 允许启用。
 	ManageRestore bool `json:"manageRestore,omitempty"`
 	// Audit 启用普通增改与硬删元数据采集。只设置 DeletionModeArchive 时仅在删除前归档。
@@ -82,9 +84,9 @@ type Table struct {
 	// 表名 用于展示
 	TableName string `json:"tableName"`
 
-	// 默认每页数量 默认 20
-	DefaultPageSize int `json:"defaultPageSize"`
-	// 最大每页数量 默认 1000
+	// MaxQuerySize 限制 QueryRows 返回条数，零值采用默认上限 1000。
+	MaxQuerySize int `json:"maxQuerySize"`
+	// MaxPageSize 仅限制 List 页大小，零值使用 1000。
 	MaxPageSize int `json:"maxPageSize"`
 	// 批量请求最大元素数，0 表示使用全仓硬上限；正数只能进一步收窄，不能超过全仓硬上限。
 	MaxBatchSize int `json:"maxBatchSize"`
@@ -139,11 +141,6 @@ type Table struct {
 	SecretKey string `json:"secretKey"`
 
 	OpProtectConfig OpProtectConfig `json:"operationProtectionConfig"`
-
-	MutationConfig MutationConfig `json:"mutationConfig"`
-
-	// 是否是日志操作表
-	IsOpLogTable bool `json:"isOpLogTable"`
 
 	// 权限配置的ID
 	PermissionsID string `yaml:"permissionsParentID"`
@@ -251,7 +248,7 @@ type Table struct {
 	OwnerIDPortalFn string `json:"ownerIDPortalFn"`
 
 	// ManageReadWithoutMask 配置管理侧「不脱敏」只读 RPC（与常规读接口同请求/响应消息类型，phone/mail 等为明文）。
-	// RPC 由 yimoka 写入 auto_service.proto（service {Repo}Manage），实现见 internal/service/auto_read_without_mask.go。
+	// 生成器按受众输出 RPC 和对应的明文读取实现。
 	// 仅生成 gRPC、不配置 google.api.http；后续须在此类 RPC 上强制接入审计。
 	// 仅当表中存在 ann.Field.MaskEncrypt（等敏感掩码）字段时允许配置；与 Manage 层对应读接口同源，若某读能力为「用户自定义」则不同名生成该 WithoutMask 方法。
 	ManageReadWithoutMask TableReadFn `json:"manageReadWithoutMask"`
@@ -264,6 +261,8 @@ type Table struct {
 // SearchConfig 表级搜索配置
 // 用于配置 OpenSearch 索引映射、数据同步和搜索接口生成
 type SearchConfig struct {
+	// MaxPageSize 单独限制搜索引擎请求的命中条数，零值使用 1000。
+	MaxPageSize int `json:"maxPageSize,omitempty"`
 	// IndexName OpenSearch 索引名（多表共用同一索引时需指定相同名称）
 	// 默认为空，使用表名的 snake_case 形式
 	IndexName string `json:"indexName,omitempty"`
@@ -385,14 +384,17 @@ type SearchExtraField struct {
 	Comment string `json:"comment,omitempty"`
 }
 
+// IsObjectMapping 判断字段是否按对象映射以选择对应生成模板。
 func (f SearchExtraField) IsObjectMapping() bool {
 	return len(f.Properties) > 0
 }
 
+// IsFilterable 确定字段能否参与生成的筛选条件。
 func (f SearchExtraField) IsFilterable() bool {
 	return strings.TrimSpace(f.Type) != "" && !f.IsObjectMapping()
 }
 
+// HasFixedValue 区分固定赋值字段与由请求提供的字段。
 func (f SearchExtraField) HasFixedValue() bool {
 	return strings.TrimSpace(f.Value) != ""
 }
@@ -544,9 +546,6 @@ func (Table) Name() string {
 // GetTableConfig 获取表配置
 func GetTableConfig(node *gen.Type) *Table {
 	ann := node.Annotations[tableNameKey]
-	if ann == nil {
-		return &Table{}
-	}
 	data, err := json.Marshal(ann)
 	if err != nil {
 		log.Fatal(err)
@@ -556,11 +555,14 @@ func GetTableConfig(node *gen.Type) *Table {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if conf.DefaultPageSize <= 0 {
-		conf.DefaultPageSize = 20
+	if conf.MaxQuerySize == 0 {
+		conf.MaxQuerySize = 1000
 	}
-	if conf.MaxPageSize <= 0 {
+	if conf.MaxPageSize == 0 {
 		conf.MaxPageSize = 1000
+	}
+	if conf.SearchConfig != nil && conf.SearchConfig.MaxPageSize == 0 {
+		conf.SearchConfig.MaxPageSize = 1000
 	}
 	if conf.MaxAllSize <= 0 {
 		conf.MaxAllSize = DefaultMaxAllSize
@@ -832,18 +834,6 @@ type OpProtectConfig struct {
 	PortalDisable bool `json:"portalDisable"`
 }
 
-// MutationConfig 突变配置
-type MutationConfig struct {
-	// 启用
-	Enable bool `json:"enable"`
-	// 操作记录表 不填则不启用 需手动创建表,会对表进行需要的字段进行检查
-	OpLogTable string `json:"opLogTable"`
-	// 操作者 获取语句 必须以 operator 开头 例如 operator := meta.GetUserID(ctx)
-	OperatorCode string `json:"operatorCode"`
-	// TODO 同步到搜索
-
-}
-
 // CustomField 自定义字段配置
 // 用于定义业务逻辑字段，这些字段不存在于数据库中，仅用于代码生成
 type CustomField struct {
@@ -864,14 +854,6 @@ type CustomField struct {
 
 	// GoType Go 语言类型定义，用于生成 Go 结构体中的字段类型
 	GoType string `json:"goType"`
-
-	// GoTypeToPb Go 类型转 protobuf 类型的处理代码，如无则直接使用 = 赋值
-	// 例如：当需要特殊转换逻辑时，可以指定转换代码
-	GoTypeToPb string `json:"goTypeToPb"`
-
-	// PbTypeToGo protobuf 类型转 Go 类型的处理代码，如无则直接使用 = 赋值
-	// 例如：当需要特殊转换逻辑时，可以指定转换代码
-	PbTypeToGo string `json:"pbTypeToGo"`
 
 	// 是否在 Add 接口的请求中包含此字段
 	AddRequest bool `json:"addRequest"`
@@ -899,12 +881,12 @@ type CustomField struct {
 
 	// Biz 是否在业务层（biz）生成该字段，true 表示在 biz 层结构体中包含此字段
 	Biz bool `json:"biz"`
-	// BizDetail 是否在业务层详情接口获取值
+	// BizInputOnly 仅供专用写入使用，不参与 JSON、查询投影和数据层计算。
+	BizInputOnly bool `json:"bizInputOnly,omitempty"`
+	// BizDetail 在详情中调用手写 Resolve<实体><字段> 规则获取字段值。
 	BizDetail bool `json:"bizDetail"`
-	// BizQuery 是否在业务层查询接口获取值
+	// BizQuery 在列表中获取字段值。独立列表项使用 Resolve<实体>RowsItem<字段>，其他情况复用详情规则。
 	BizQuery bool `json:"bizQuery"`
-	// BizGetCode 业务层查询接口获取值的代码
-	BizGetCode string `json:"bizGetCode"`
 	// DataGetCode 字段在数据层获取值的代码
 	// 用于在数据层生成该字段的值，通常用于计算字段或从其他数据源获取数据
 	DataGetCode string `json:"dataGetCode"`

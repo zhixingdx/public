@@ -6,15 +6,14 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/go-kratos/kratos/v3/metadata"
 	"github.com/go-kratos/kratos/v3/middleware"
 	"github.com/go-kratos/kratos/v3/transport"
 	"github.com/samber/lo"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/api/fault"
 	"github.com/zhixingdx/public/api/rpcclient"
 	pb "github.com/zhixingdx/public/api/shared/member/v1"
-	"github.com/zhixingdx/public/pkg/dict"
+	"github.com/zhixingdx/public/pkg/identity"
 	"github.com/zhixingdx/public/pkg/lang"
 	"github.com/zhixingdx/public/pkg/middleware/auth"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
@@ -26,7 +25,7 @@ type memberAuthKey struct{}
 // verifiedSession 将成员认证结果绑定到 VerifySession 已核验的资源租户。
 type verifiedSession struct {
 	tenantID string
-	reply    *pb.MemberAuthReply
+	reply    *pb.VerifySessionResponse
 }
 
 // NewMiddlewareWithConfig 基于配置中的 shared-member 地址建立成员鉴权中间件，并返回连接释放函数。
@@ -35,7 +34,7 @@ func NewMiddlewareWithConfig(addr string, rootConf *config.Config, whiteList, gr
 	if addr == "" {
 		return nil, nil, fmt.Errorf("门户 HTTP 须配置 shared-member 认证地址")
 	}
-	conn, err := rpcclient.ConnectWithConfig(addr, rootConf, string(dict.ServiceSharedMember))
+	conn, err := rpcclient.ConnectWithConfig(addr, rootConf, "shared-member")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -52,20 +51,19 @@ func NewMiddlewareWithConn(conn *grpc.ClientConn, whiteList, grayList []string, 
 	if conn == nil {
 		return nil, fmt.Errorf("shared-member 认证连接不能为空")
 	}
-	client := pb.NewSharedMemberManagePlusClient(conn)
+	client := pb.NewMemberInternalServiceClient(conn)
 	return AuthMiddle(client.VerifySession, whiteList, grayList, l), nil
 }
 
 // AuthMiddle 核验租户成员会话令牌并按 x-md-global-identity（缺省取默认身份）注入可信成员与身份上下文。
 func AuthMiddle(
-	verifySession func(ctx context.Context, req *pb.VerifySessionRequest, opts ...grpc.CallOption) (*pb.MemberAuthReply, error),
+	verifySession func(ctx context.Context, req *pb.VerifySessionRequest, opts ...grpc.CallOption) (*pb.VerifySessionResponse, error),
 	whiteList []string,
 	grayList []string,
 	commonLang *lang.CommonLang,
 ) middleware.Middleware {
 	return func(handler middleware.Handler) middleware.Handler {
 		return func(ctx context.Context, req any) (any, error) {
-			requestedIdentity := readRequestedIdentity(ctx)
 			ctx = auth.ClearHTTPIdentity(ctx)
 
 			t, ok := transport.FromServerContext(ctx)
@@ -80,8 +78,8 @@ func AuthMiddle(
 
 			isGray := someList(operation, grayList)
 			tenantID, tErr := meta.GetTenantID(ctx)
-			if tErr != nil {
-				if isGray {
+			if tErr != nil || !meta.ValidUnitID(tenantID) {
+				if isGray && tErr != nil && !meta.HasAccessTokenHeader(ctx) {
 					return handler(ctx, req)
 				}
 				return nil, fault.ErrorBadRequest("%s", commonLang.GetMissingMetadataMsg(ctx, "tenantID"))
@@ -95,6 +93,15 @@ func AuthMiddle(
 				return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
 			}
 
+			// 只接受本次 HTTP 请求的单个选择，不能把传播元数据当作用户选择。
+			var requestedIdentity string
+			selectors := t.RequestHeader().Values(meta.IdentityHeader)
+			if len(selectors) > 1 || len(selectors) == 1 && !identity.ValidMemberIdentityCode(selectors[0]) {
+				return nil, fault.ErrorBadRequest("%s", commonLang.GetParameterErrorMsg(ctx))
+			}
+			if len(selectors) == 1 {
+				requestedIdentity = selectors[0]
+			}
 			reply, err := verifySession(ctx, &pb.VerifySessionRequest{
 				Token:     token,
 				UserAgent: meta.GetUserAgent(ctx),
@@ -104,7 +111,9 @@ func AuthMiddle(
 				return nil, err
 			}
 			if reply == nil || reply.Member == nil || strings.TrimSpace(reply.Member.Id) == "" ||
-				reply.CurrentIdentity == nil || strings.TrimSpace(reply.CurrentIdentity.Code) == "" {
+				reply.CurrentIdentity == nil || strings.TrimSpace(reply.CurrentIdentity.Code) == "" ||
+				!reply.Member.Switch || !reply.CurrentIdentity.Switch || reply.CurrentIdentity.MemberId != reply.Member.Id ||
+				requestedIdentity != "" && requestedIdentity != reply.CurrentIdentity.Code {
 				return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
 			}
 
@@ -119,14 +128,16 @@ func AuthMiddle(
 // VerifiedIdentityCode 仅从已核验成员会话提取当前身份，访客或不完整会话返回 false。
 func VerifiedIdentityCode(ctx context.Context) (string, bool) {
 	reply := verifiedReply(ctx)
-	if reply.GetMember().GetId() == "" || reply.GetCurrentIdentity().GetCode() == "" {
+	// 业务通常另取元数据中的成员 ID 作为资产所有者，派生上下文不能换人复用身份。
+	id, err := meta.GetRequiredMemberID(ctx)
+	if err != nil || reply.GetMember().GetId() != id || reply.GetCurrentIdentity().GetCode() == "" {
 		return "", false
 	}
 	return reply.CurrentIdentity.Code, true
 }
 
 // GetAuth 从上下文读取已验证的成员会话及当前生效身份。
-func GetAuth(ctx context.Context, commonLang *lang.CommonLang) (*pb.MemberAuthReply, error) {
+func GetAuth(ctx context.Context, commonLang *lang.CommonLang) (*pb.VerifySessionResponse, error) {
 	reply := verifiedReply(ctx)
 	if reply.GetMember().GetId() == "" {
 		return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
@@ -156,7 +167,7 @@ func GetCurrentIdentity(ctx context.Context, commonLang *lang.CommonLang) (*pb.I
 }
 
 // SetAuthForTest 供单元测试注入已验证的成员认证上下文，生产代码禁止调用。
-func SetAuthForTest(ctx context.Context, reply *pb.MemberAuthReply) context.Context {
+func SetAuthForTest(ctx context.Context, reply *pb.VerifySessionResponse) context.Context {
 	if reply != nil && reply.Member != nil && reply.Member.Id != "" {
 		ctx = meta.SetMemberID(ctx, reply.Member.Id)
 	}
@@ -167,7 +178,7 @@ func SetAuthForTest(ctx context.Context, reply *pb.MemberAuthReply) context.Cont
 	return context.WithValue(ctx, memberAuthKey{}, verifiedSession{tenantID: tenantID, reply: reply})
 }
 
-func verifiedReply(ctx context.Context) *pb.MemberAuthReply {
+func verifiedReply(ctx context.Context) *pb.VerifySessionResponse {
 	session, ok := ctx.Value(memberAuthKey{}).(verifiedSession)
 	if !ok {
 		return nil
@@ -177,18 +188,6 @@ func verifiedReply(ctx context.Context) *pb.MemberAuthReply {
 		return nil
 	}
 	return session.reply
-}
-
-func readRequestedIdentity(ctx context.Context) string {
-	if h := strings.TrimSpace(meta.GetRequestHeaderVal(ctx, meta.IdentityHeader)); h != "" {
-		return h
-	}
-	if md, ok := metadata.FromServerContext(ctx); ok {
-		if v := strings.TrimSpace(md.Get(meta.IdentityHeader)); v != "" {
-			return v
-		}
-	}
-	return ""
 }
 
 func someList(operation string, list []string) bool {

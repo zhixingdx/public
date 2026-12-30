@@ -16,6 +16,7 @@ import (
 // 外部链接、公开图片和刚签发的临时对象不在本次原值核验范围内。
 type privateReference struct{ field, address string }
 
+// privateReferences 从业务字段中收集受限文件引用。
 func privateReferences(r UploadResource, row map[string]any) (map[privateReference]bool, error) {
 	var refs map[privateReference]bool
 	collect := func(field string) error {
@@ -48,6 +49,7 @@ func privateReferences(r UploadResource, row map[string]any) (map[privateReferen
 	return refs, nil
 }
 
+// validatePrivateFields 联合核对私有对象的字段用途和业务来源。
 func (rules UploadRules) validatePrivateFields(ctx context.Context, l *lang.CommonLang, r UploadResource, op, id string, row map[string]any) error {
 	if rules.ReadSource == nil {
 		return nil

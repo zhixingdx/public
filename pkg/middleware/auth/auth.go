@@ -7,7 +7,7 @@ import (
 
 	"github.com/go-kratos/kratos/v3/middleware"
 	iam "github.com/zhixingdx/public/api/base/iam/v1"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/api/rpcclient"
 	"github.com/zhixingdx/public/pkg/lang"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
@@ -23,7 +23,7 @@ type ListConf struct {
 
 const TypeIam = "iam"
 
-// NewAuthMiddlewareWithConfig 基于服务全局配置创建员工身份鉴权中间件，自动启用 grpcClientTLS、注入本服务标识并返回连接回收函数。
+// NewAuthMiddlewareWithConfig 基于服务全局配置创建员工身份鉴权中间件，自动启用 grpcClientTls、注入本服务标识并返回连接回收函数。
 func NewAuthMiddlewareWithConfig(c *config.Auth, rootConf *config.Config, list *ListConf, l *lang.CommonLang) (middleware.Middleware, func(), error) {
 	if c == nil || c.Type != TypeIam || strings.TrimSpace(c.Addr) == "" {
 		return nil, nil, fmt.Errorf("平台 HTTP 须配置 IAM 认证地址")
@@ -48,13 +48,13 @@ func NewAuthMiddlewareWithConn(c *config.Auth, conn *grpc.ClientConn, list *List
 	if conn == nil {
 		return nil, fmt.Errorf("IAM 认证连接不能为空")
 	}
-	restrictedTenantID := strings.TrimSpace(c.TenantID)
+	restrictedTenantID := strings.TrimSpace(c.TenantId)
 	if restrictedTenantID != "" && !meta.ValidTenantID(restrictedTenantID) {
 		return nil, fmt.Errorf("IAM 认证配置的 tenantID 非法")
 	}
 	if list == nil {
 		list = new(ListConf)
 	}
-	client := iam.NewBaseIamPortalPlusClient(conn)
-	return AuthMiddleWithTenant(restrictedTenantID, client.GetStaffInfo, client.CheckStaffPermission, list.White, list.Gray, list.PermissionWhite, l), nil
+	client := iam.NewIamInternalServiceClient(conn)
+	return StaffRPC{Authorize: client.AuthorizeStaffOperation, Info: client.GetStaffInfo, Check: client.CheckStaffPermission}.Middleware(restrictedTenantID, *list, l), nil
 }

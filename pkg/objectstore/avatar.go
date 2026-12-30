@@ -52,14 +52,16 @@ func HasRestrictedReference(raw string) bool {
 	return privateOwner(raw)
 }
 
+// privateOwner 判断引用是否指向私有对象范围。
 func privateOwner(raw string) bool {
 	return strings.Contains(raw, "/private/staff/") || strings.Contains(raw, "/private/member/") || strings.Contains(raw, "/private/module/")
 }
 
-func ownedAvatar(raw, kind, id string) bool {
+// ownedAvatar 核对头像路径中的服务、身份类别与主体标识。
+func ownedAvatar(raw, service, kind, id string) bool {
 	u, err := url.Parse(raw)
 	if err != nil || id == "" || u.Host == "" || u.Scheme != "https" && u.Scheme != "http" || u.User != nil ||
-		u.Fragment != "" || u.Path != path.Clean(u.Path) || strings.ContainsAny(u.Path, "\\%\r\n") || strings.Count(u.Path, "/private/") != 1 {
+		u.Fragment != "" || u.RawPath != "" || u.Path != path.Clean(u.Path) || strings.ContainsAny(u.Path, "\\%\r\n") || strings.Count(u.Path, "/private/") != 1 {
 		return false
 	}
 	// 必须是单一 URL，不能通过普通字符串、嵌套网址或查询参数带入另一条地址。
@@ -67,21 +69,25 @@ func ownedAvatar(raw, kind, id string) bool {
 	if len(parts) != 1 || parts[0] != raw || strings.Contains(u.RawQuery, "://") {
 		return false
 	}
-	_, suffix, _ := strings.Cut(path.Dir(u.Path), "/private/")
-	p := strings.Split(suffix, "/")
+	_, suffix, _ := strings.Cut(u.Path, "/private/")
+	obj, ok := s3url.ParseManagedPath(suffix)
+	if !ok || obj.Service != service {
+		return false
+	}
+	dir := path.Dir(obj.Tail)
 	switch kind {
 	case "staff":
-		return suffix == "staff/"+id+"/base-iam/avatar/staff_"+id
+		return obj.Kind == kind && obj.Subject == id && dir == "avatar/staff_"+id
 	case "member":
-		return len(p) == 6 && p[0] == "member" && len(p[1]) == 2 && strings.Join(p[2:], "/") == id+"/shared-member/avatar/m_"+id
+		return obj.Kind == kind && obj.Subject == id && dir == "avatar/m_"+id
 	case "user":
-		return len(p) == 6 && p[0] == "module" && p[1] == "user" && len(p[2]) == 6 && strings.Join(p[3:], "/") == "base-user/avatar/u_"+id
+		return obj.Kind == "module" && dir == "avatar/u_"+id
 	}
 	return false
 }
 
 // AvatarGuard 在业务表上注册。成员的归属是 member_id，不能使用可切换的身份行 ID。
-func AvatarGuard(kind string, l *lang.CommonLang) ent.Hook {
+func AvatarGuard(service, kind string, l *lang.CommonLang) ent.Hook {
 	return func(next ent.Mutator) ent.Mutator {
 		return ent.MutateFunc(func(ctx context.Context, mutation ent.Mutation) (ent.Value, error) {
 			m, ok := mutation.(avatarMutation)
@@ -93,7 +99,7 @@ func AvatarGuard(kind string, l *lang.CommonLang) ent.Hook {
 				return next.Mutate(ctx, mutation)
 			}
 			clean := s3url.StripAuthParams(raw)
-			if !hasTemporary(raw) && !IsTemporaryUploadURL(raw) && avatarAllowed(ctx, m, kind, clean) {
+			if !hasTemporary(raw) && !IsTemporaryUploadURL(raw) && avatarAllowed(ctx, m, service, kind, clean) {
 				m.SetAvatar(clean)
 				return next.Mutate(ctx, mutation)
 			}
@@ -102,7 +108,8 @@ func AvatarGuard(kind string, l *lang.CommonLang) ent.Hook {
 	}
 }
 
-func avatarAllowed(ctx context.Context, m avatarMutation, kind, raw string) bool {
+// avatarAllowed 判定当前写入是否可保留已有头像或替换为合法引用。
+func avatarAllowed(ctx context.Context, m avatarMutation, service, kind, raw string) bool {
 	id, _ := m.ID()
 	if kind == "member" {
 		member, ok := m.(memberMutation)
@@ -118,7 +125,7 @@ func avatarAllowed(ctx context.Context, m avatarMutation, kind, raw string) bool
 			id = before
 		}
 	}
-	if ownedAvatar(raw, kind, id) {
+	if ownedAvatar(raw, service, kind, id) {
 		return true
 	}
 	if kind == "staff" {

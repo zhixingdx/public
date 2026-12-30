@@ -7,6 +7,7 @@ import (
 	"io"
 	"reflect"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 
@@ -43,6 +44,19 @@ func WithServiceSchedules(service ScheduledService, extra ...ScheduleConfig) Wor
 // EnsureServiceSchedules 先对整份清单做本地检查，再按 ID 只读核对或补建。
 // queue 同时是本服务的计划前缀和所有者标记，与 scheduleOptions 约定一致。
 func EnsureServiceSchedules(ctx context.Context, sc client.ScheduleClient, queue string, plans []ScheduleConfig) error {
+	return ensureSchedules(ctx, sc, queue, plans, servicePlans)
+}
+
+// scheduleSource 区分生成计划和手写启动计划已有的参数范围、创建失败策略。
+type scheduleSource uint8
+
+const (
+	servicePlans scheduleSource = iota
+	startupPlans
+)
+
+// ensureSchedules 两种来源共用整批预检、只读回查和冲突判定，任何一项不匹配都阻止该 Worker 启动。
+func ensureSchedules(ctx context.Context, sc client.ScheduleClient, queue string, plans []ScheduleConfig, source scheduleSource) error {
 	if queue == "" || strings.TrimSpace(queue) != queue {
 		return errors.New("计划队列名无效")
 	}
@@ -55,10 +69,13 @@ func EnsureServiceSchedules(ctx context.Context, sc client.ScheduleClient, queue
 		if plan.Interval < 0 || plan.Interval%time.Second != 0 || plan.Cron != strings.TrimSpace(plan.Cron) || (plan.Interval == 0) == (plan.Cron == "") {
 			return fmt.Errorf("计划 %s 须设置间隔或 Cron 其中一项", plan.ID)
 		}
+		if plan.Interval > 0 && plan.Interval < time.Minute || cronBelowMinute(plan.Cron) {
+			return fmt.Errorf("计划 %s 的补扫间隔至少为 1 分钟", plan.ID)
+		}
 		if len(plan.Description) > 512 || len(plan.Cron) > 256 || len(plan.Args) > 16 {
 			return fmt.Errorf("计划 %s 超过说明、表达式长度或参数数量限制", plan.ID)
 		}
-		if err := checkHandler(plan); err != nil {
+		if err := checkHandler(plan, source); err != nil {
 			return fmt.Errorf("计划 %s: %w", plan.ID, err)
 		}
 	}
@@ -66,17 +83,35 @@ func EnsureServiceSchedules(ctx context.Context, sc client.ScheduleClient, queue
 		if err := ctx.Err(); err != nil {
 			return err
 		}
-		opt, _ := scheduleOptions(queue, plan)
-		if err := ensureServiceSchedule(ctx, sc, opt); err != nil {
+		opt := scheduleOptions(queue, plan)
+		if err := ensureServiceSchedule(ctx, sc, opt, source); err != nil {
 			return fmt.Errorf("核对计划 %s: %w", opt.ID, err)
 		}
 	}
 	return nil
 }
 
-// 具名方法按 Temporal Go SDK 默认注册名解析。参数只允许固定标量，
-// 以免借由计划常量持久化业务对象或在启动失败时打印其内容。
-func checkHandler(plan ScheduleConfig) error {
+// cronBelowMinute 检查 Temporal 的两种秒级写法。七字段的秒位只允许单一秒值，其他语法交由服务端校验。
+func cronBelowMinute(expr string) bool {
+	expr, _, _ = strings.Cut(expr, "#")
+	fields := strings.Fields(expr)
+	if len(fields) > 0 && (strings.HasPrefix(fields[0], "CRON_TZ=") || strings.HasPrefix(fields[0], "TZ=")) {
+		fields = fields[1:]
+	}
+	if len(fields) == 2 && fields[0] == "@every" {
+		interval, _, _ := strings.Cut(fields[1], "/")
+		d, err := time.ParseDuration(interval)
+		return err == nil && d < time.Minute
+	}
+	if len(fields) == 7 {
+		_, err := strconv.Atoi(fields[0])
+		return err != nil
+	}
+	return false
+}
+
+// checkHandler 检查工作流签名和固定参数。生成计划只允许标量；手写计划的结构体须由所属服务显式校验。
+func checkHandler(plan ScheduleConfig, source scheduleSource) error {
 	fn := reflect.ValueOf(plan.Workflow)
 	if fn.Kind() != reflect.Func || fn.IsNil() {
 		return errors.New("须绑定 Workflow 方法")
@@ -84,7 +119,7 @@ func checkHandler(plan ScheduleConfig) error {
 	t := fn.Type()
 	if t.IsVariadic() || t.NumIn() != len(plan.Args)+1 || t.In(0) != reflect.TypeFor[wf.Context]() ||
 		t.NumOut() < 1 || t.NumOut() > 2 || t.Out(t.NumOut()-1) != reflect.TypeFor[error]() {
-		return errors.New("Workflow 签名或参数个数不匹配")
+		return errors.New("工作流签名或参数个数不匹配")
 	}
 	for i, arg := range plan.Args {
 		switch v := arg.(type) {
@@ -93,6 +128,11 @@ func checkHandler(plan ScheduleConfig) error {
 				return fmt.Errorf("固定参数 %d 超过 256 字节", i)
 			}
 		case bool, int:
+		case interface{ IsFixedScheduleArgument() bool }:
+			// 固定值不携带每次执行才产生的租户、游标或待处理队列，也不在错误中打印输入。
+			if source != startupPlans || reflect.TypeOf(v).Kind() != reflect.Struct || !v.IsFixedScheduleArgument() {
+				return fmt.Errorf("固定参数 %d 不是允许的计划初始值", i)
+			}
 		default:
 			return fmt.Errorf("固定参数 %d 须为字符串、布尔或整数", i)
 		}
@@ -103,7 +143,8 @@ func checkHandler(plan ScheduleConfig) error {
 	return nil
 }
 
-func ensureServiceSchedule(ctx context.Context, sc client.ScheduleClient, opt client.ScheduleOptions) error {
+// ensureServiceSchedule 仅在服务端确认计划缺失时创建，已存在和并发创建的计划都须通过同一回读检查。
+func ensureServiceSchedule(ctx context.Context, sc client.ScheduleClient, opt client.ScheduleOptions, source scheduleSource) error {
 	handle := sc.GetHandle(ctx, opt.ID)
 	desc, err := handle.Describe(ctx)
 	var missing *serviceerror.NotFound
@@ -111,7 +152,9 @@ func ensureServiceSchedule(ctx context.Context, sc client.ScheduleClient, opt cl
 		_, createErr := sc.Create(ctx, opt)
 		// 多副本同时创建或响应中断时只能回读原 ID，不能换名重试或覆盖已有计划。
 		var exists *serviceerror.AlreadyExists
-		if createErr != nil && !errors.Is(createErr, temporal.ErrScheduleAlreadyRunning) && !errors.As(createErr, &exists) && !uncertainCreate(createErr) {
+		// 手写计划由服务自己处理依赖降级。只有服务级计划允许通过成功回读消解不确定的创建结果。
+		if createErr != nil && !errors.Is(createErr, temporal.ErrScheduleAlreadyRunning) && !errors.As(createErr, &exists) &&
+			(source != servicePlans || !uncertainCreate(createErr)) {
 			return createErr
 		}
 		desc, err = handle.Describe(ctx)

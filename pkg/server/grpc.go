@@ -13,7 +13,7 @@ import (
 	"github.com/go-kratos/kratos/v3/middleware/metadata"
 	"github.com/go-kratos/kratos/v3/middleware/recovery"
 	"github.com/go-kratos/kratos/v3/transport/grpc"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/pkg/lang"
 	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
 	ymetrics "github.com/zhixingdx/public/pkg/middleware/metrics"
@@ -36,6 +36,11 @@ func LocalizedGRPCErrorMiddleware(commonLang *lang.CommonLang) middleware.Middle
 }
 
 type grpcBuildOptions struct {
+	trust            []methodTrust
+	workloadBindings map[string]string
+	registrations    []func(*grpc.Server)
+	sensitive        []string
+	methodAccess     []func(GRPCMethodAccess)
 	serverOptions    []grpc.ServerOption
 	middlewares      []middleware.Middleware
 	errorMiddleware  middleware.Middleware
@@ -84,14 +89,40 @@ func NewGRPCServer(
 		}
 	}
 	serverOpts := append([]grpc.ServerOption(nil), cfg.serverOptions...)
-	if files := conf.GetMtls(); files != nil {
-		tlsConfig, err := loadGRPCMutualTLS(files)
-		if err != nil {
-			return nil, fmt.Errorf("server.grpc.mtls: %w", err)
+	rawOpts := utils.GRPCServerKeepaliveOptions()
+	for _, register := range cfg.registrations {
+		if register == nil {
+			return nil, fmt.Errorf("gRPC 注册函数不能为空")
 		}
-		serverOpts = append(serverOpts, grpc.TLSConfig(tlsConfig))
 	}
-
+	if len(cfg.registrations) == 0 {
+		return nil, fmt.Errorf("server.grpc.access 须通过 WithGRPCRegistration 在启动前注册方法")
+	}
+	for _, bind := range cfg.methodAccess {
+		if bind == nil {
+			return nil, fmt.Errorf("WithGRPCMethodAccess 的接收函数不能为空")
+		}
+	}
+	access, err := newGRPCAccess(conf, logger, cfg.workloadBindings)
+	if err != nil {
+		return nil, err
+	}
+	tlsConfig, err := loadGRPCMutualTLS(conf.GetMtls())
+	if err != nil {
+		return nil, fmt.Errorf("server.grpc.mtls: %w", err)
+	}
+	access.domains, err = prepareTrustDomains(tlsConfig, strings.TrimSpace(conf.GetMtls().GetClientCaFile()), cfg.trust)
+	if err != nil {
+		return nil, fmt.Errorf("server.grpc.mtls: %w", err)
+	}
+	if !conf.GetAccess().GetEnabled() {
+		return nil, fmt.Errorf("工作负载监听器须配置 server.grpc.access.enabled=true")
+	}
+	// 原生拦截器先于 Kratos 中间件执行，确保流在读取首条消息前已经鉴权。
+	streamRecovery := recovery.Recovery(recovery.WithLogger(log.AsSlog(SanitizeTransportLogger(logger))))
+	rawOpts = append(rawOpts, googlegrpc.UnaryInterceptor(access.unary), googlegrpc.StreamInterceptor(access.stream),
+		googlegrpc.ChainStreamInterceptor(limitStreams(middleware.Chain(overload(), streamRecovery))))
+	serverOpts = append(serverOpts, grpc.DisableReflection(), grpc.TLSConfig(tlsConfig))
 	var ms []middleware.Middleware
 	if !cfg.disableErrorMW {
 		if cfg.errorMiddleware != nil {
@@ -100,8 +131,53 @@ func NewGRPCServer(
 			ms = append(ms, LocalizedGRPCErrorMiddleware(commonLang))
 		}
 	}
-	ms = append(ms, cfg.middlewares...)
-	return buildKratosGRPCServer(conf, logger, serverOpts, ms...), nil
+	// 标准探针已通过原生证书校验，不携带业务租户。业务自行定义的 Health 仍须通过完整链路。
+	if len(cfg.middlewares) > 0 {
+		business := middleware.Chain(cfg.middlewares...)
+		ms = append(ms, func(next middleware.Handler) middleware.Handler {
+			handle := business(next)
+			return func(ctx context.Context, req any) (any, error) {
+				if method, ok := googlegrpc.Method(ctx); ok && isStandardHealthMethod(method) {
+					return next(ctx, req)
+				}
+				return handle(ctx, req)
+			}
+		})
+	}
+	serverOpts = append(serverOpts, grpc.Options(rawOpts...))
+	srv := buildKratosGRPCServer(conf, logger, serverOpts, ms...)
+	internal := srv.GetServiceInfo()
+	for _, register := range cfg.registrations {
+		register(srv)
+	}
+	business := srv.GetServiceInfo()
+	for service := range internal {
+		delete(business, service)
+	}
+	rules, err := compileGRPCMethods(business, conf.GetAccess(), cfg.sensitive)
+	if err != nil {
+		_ = srv.Stop(context.Background())
+		return nil, fmt.Errorf("server.grpc.access: %w", err)
+	}
+	if err = access.domains.bind(cfg.trust, business); err != nil {
+		_ = srv.Stop(context.Background())
+		return nil, fmt.Errorf("server.grpc.mtls: %w", err)
+	}
+	access.rules = rules
+	for _, bind := range cfg.methodAccess {
+		bind(access.allows)
+	}
+	return srv, nil
+}
+
+// limitStreams 在 Kratos 设置方法上下文后对整条流判断一次，避免按每帧重复占用配额。
+func limitStreams(admit middleware.Middleware) googlegrpc.StreamServerInterceptor {
+	return func(srv any, stream googlegrpc.ServerStream, _ *googlegrpc.StreamServerInfo, next googlegrpc.StreamHandler) error {
+		_, err := admit(func(context.Context, any) (any, error) {
+			return nil, next(srv, stream)
+		})(stream.Context(), nil)
+		return err
+	}
 }
 
 func buildKratosGRPCServer(
@@ -124,9 +200,7 @@ func buildKratosGRPCServer(
 		opts = append(opts, grpc.Timeout(conf.Timeout.AsDuration()))
 	}
 
-	use := []middleware.Middleware{
-		recovery.Recovery(recovery.WithLogger(slogLogger)),
-	}
+	var use []middleware.Middleware
 	if conf.IsTrace {
 		use = append(use, tracing.Server(tracing.WithTracerProvider(otel.GetTracerProvider())))
 	}
@@ -140,14 +214,13 @@ func buildKratosGRPCServer(
 			metrics.WithRequests(metricRequests),
 		))
 	}
-	use = append(use, metadata.Server())
+	// 指标覆盖过载拒绝，恢复位于 BBR 内部，业务 panic 也能归还并发配额。
+	use = append(use, overload(), recovery.Recovery(recovery.WithLogger(slogLogger)), metadata.Server(), propagateLanguage)
 	if len(ms) > 0 {
 		use = append(use, ms...)
 	}
 
 	opts = append(opts, grpc.Middleware(use...))
-	// 添加服务端 keepalive 配置，允许客户端发送 ping，避免 "too_many_pings" 错误
-	opts = append(opts, grpc.Options(utils.GRPCServerKeepaliveOptions()...))
 	return grpc.NewServer(opts...)
 }
 

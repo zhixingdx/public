@@ -24,6 +24,7 @@ func ValidIssuer(raw string) bool {
 
 type limitedTransport struct{ base http.RoundTripper }
 
+// RoundTrip 为身份协议的网络传输施加响应限制。
 func (t limitedTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	if req.URL.Scheme != "https" {
 		return nil, ErrProvider
@@ -51,10 +52,12 @@ type OIDC struct {
 	client   *http.Client
 }
 
+// Discover 使用标准连接配置读取身份提供方元数据。
 func Discover(ctx context.Context, a Attempt, scope, secret string) (*OIDC, error) {
 	return discover(ctx, a, scope, secret, oidcHTTP)
 }
 
+// discover 在调用方指定的客户端上核对发现结果和登录配置。
 func discover(ctx context.Context, a Attempt, scope, secret string, client *http.Client) (*OIDC, error) {
 	if !ValidIssuer(a.Issuer) || a.Verifier == "" || a.Nonce == "" || a.ClientID == "" || a.RedirectURI == "" {
 		return nil, ErrProvider
@@ -87,6 +90,7 @@ func discover(ctx context.Context, a Attempt, scope, secret string, client *http
 	return &OIDC{provider: provider, client: client, attempt: a, config: oauth2.Config{ClientID: a.ClientID, ClientSecret: secret, Endpoint: endpoint, RedirectURL: a.RedirectURI, Scopes: scopes}}, nil
 }
 
+// AuthorizeURL 生成携带本轮状态的第三方登录入口。
 func (c *OIDC) AuthorizeURL(state string) string {
 	return c.config.AuthCodeURL(state, oauth2.S256ChallengeOption(c.attempt.Verifier), oidc.Nonce(c.attempt.Nonce))
 }
@@ -103,6 +107,7 @@ func (p Profile) VerifiedContact(key, value string) bool {
 	return (key == "email" || key == "phone_number") && value != "" && p.Claims[key] == value && p.Claims[key+"_verified"] == true
 }
 
+// Exchange 以一次性授权码取得并核对身份声明。
 func (c *OIDC) Exchange(ctx context.Context, code string) (Profile, error) {
 	ctx = oidc.ClientContext(ctx, c.client)
 	token, err := c.config.Exchange(ctx, code, oauth2.VerifierOption(c.attempt.Verifier))
@@ -171,18 +176,39 @@ type OIDCRepo interface {
 }
 
 // Client 复用标准发现与换票，避免在各服务分别构造底层 HTTP 请求。
-type Client struct{}
+type Client struct{ httpClient *http.Client }
 
-func (Client) OIDCAuthorize(ctx context.Context, a Attempt, scope, state string) (string, error) {
-	c, err := Discover(ctx, a, scope, "")
+// NewClient 仅从部署侧读取允许的私网主机及网段，发现、签名和用户资料沿用同一受控 HTTPS 策略。
+func NewClient(private map[string][]string) (Client, error) {
+	c, err := safehttp.NewPublicClientWithPrivateTargets(15*time.Second, private)
+	if err != nil {
+		return Client{}, ErrProvider
+	}
+	c.Transport = limitedTransport{c.Transport}
+	c.CheckRedirect = func(*http.Request, []*http.Request) error { return ErrProvider }
+	return Client{httpClient: c}, nil
+}
+
+// client 为本轮协议请求提供受限的网络客户端。
+func (v Client) client() *http.Client {
+	if v.httpClient == nil {
+		return oidcHTTP
+	}
+	return v.httpClient
+}
+
+// OIDCAuthorize 从当前尝试构造经过发现校验的授权地址。
+func (v Client) OIDCAuthorize(ctx context.Context, a Attempt, scope, state string) (string, error) {
+	c, err := discover(ctx, a, scope, "", v.client())
 	if err != nil {
 		return "", err
 	}
 	return c.AuthorizeURL(state), nil
 }
 
-func (Client) OIDCExchange(ctx context.Context, a Attempt, scope, secret, code string) (Profile, error) {
-	c, err := Discover(ctx, a, scope, secret)
+// OIDCExchange 使用当前尝试绑定的发行方交换授权结果。
+func (v Client) OIDCExchange(ctx context.Context, a Attempt, scope, secret, code string) (Profile, error) {
+	c, err := discover(ctx, a, scope, secret, v.client())
 	if err != nil {
 		return Profile{}, err
 	}

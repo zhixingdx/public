@@ -9,7 +9,7 @@ deps:
 lint:
   use:
     - STANDARD
-  # base/shared 使用 Qiyun 的四类服务名、字段和请求复用约定；其他历史例外按文件指定。
+  # fault 独立维护错误码枚举。
   ignore_only:
     ENUM_VALUE_PREFIX:
       - fault/fault.proto
@@ -17,87 +17,12 @@ lint:
       - fault/fault.proto
     ENUM_ZERO_VALUE_SUFFIX:
       - fault/fault.proto
-    FIELD_LOWER_SNAKE_CASE:
-      - apicommon/v1/common.proto
-      - apicommon/v1/crdt.proto
-      - apicommon/v1/cross_tenant.proto
-      - config/config.proto
-      - base
-      - shared
-    IMPORT_USED:
-      - base/notify/v1/auto_portal_service.proto
-      - base/static/v1/auto_portal_service.proto
-      # 同一套表生成两端消息，产品额度类型只在 Manage 套餐中使用，Portal 会复用 import。
-      - base/subscription/v1/auto_portal_message.proto
     PACKAGE_DIRECTORY_MATCH:
-      - apicommon/v1/biz_call.proto
-      - apicommon/v1/common.proto
-      - apicommon/v1/crdt.proto
-      - apicommon/v1/cross_tenant.proto
-      - apicommon/v1/file.proto
-      - apicommon/v1/resource_metadata.proto
-      - config/config.proto
       - fault/fault.proto
-      - base
-      - shared
-    PACKAGE_SAME_JAVA_MULTIPLE_FILES:
-      - apicommon/v1/biz_call.proto
-      - apicommon/v1/common.proto
-      - apicommon/v1/crdt.proto
-      - apicommon/v1/cross_tenant.proto
-      - apicommon/v1/file.proto
-      - apicommon/v1/resource_metadata.proto
-    PACKAGE_SAME_JAVA_PACKAGE:
-      - apicommon/v1/biz_call.proto
-      - apicommon/v1/common.proto
-      - apicommon/v1/crdt.proto
-      - apicommon/v1/cross_tenant.proto
-      - apicommon/v1/file.proto
-      - apicommon/v1/resource_metadata.proto
     PACKAGE_VERSION_SUFFIX:
-      - apicommon/v1/biz_call.proto
-      - apicommon/v1/common.proto
-      - apicommon/v1/crdt.proto
-      - apicommon/v1/cross_tenant.proto
-      - apicommon/v1/file.proto
-      - apicommon/v1/resource_metadata.proto
-      - config/config.proto
       - fault/fault.proto
-      - base
-      - shared
-    PROTOVALIDATE:
-      - base/iam/v1/plus_message.proto
-    RPC_REQUEST_RESPONSE_UNIQUE:
-      - base
-      - shared
-    RPC_REQUEST_STANDARD_NAME:
-      - base
-      - shared
-    RPC_RESPONSE_STANDARD_NAME:
-      - base
-      - shared
-    SERVICE_SUFFIX:
-      - base
-      - shared
   disallow_comment_ignores: true
 breaking:
   use:
     - FILE
     - PACKAGE
-  # 本次切换到 BaseAuditPortalPlus，已发布的独立 AuditService 在这三个旧文件中。
-  ignore_only:
-    FILE_NO_DELETE:
-      - oipivot/audit/v1/audit.proto
-      - base/audit/v1/message.proto
-      - base/audit/v1/service.proto
-      - apicommon/v1/trusted_runtime.proto
-    PACKAGE_NO_DELETE:
-      - oipivot/audit/v1/audit.proto
-      - base/audit/v1/message.proto
-      - base/audit/v1/service.proto
-    # 同包内将复合 Runtime Reply 拆分到 plus_message_dag.proto，消除 auto_message <-> plus_message 伪循环，Wire/JSON/Go 类型保持不变。
-    MESSAGE_NO_DELETE:
-      - base/analysis/v1/plus_message.proto
-      - base/artifact/v1/plus_message.proto
-    FIELD_NO_DELETE:
-      - config/config.proto

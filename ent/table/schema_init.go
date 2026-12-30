@@ -116,7 +116,7 @@ func acquireSessionSchemaLock(ctx context.Context, conn *stdsql.Conn, dialectNam
 			}
 		}
 		// MySQL 8.0 限制 GET_LOCK 锁名最长 64 字符；使用 SHA2-256 拼接当前 DATABASE() 固定为 64 字符十六进制并按库隔离。
-		const lockExpr = "SHA2(CONCAT('oipivot:schema_init:', ?, ':', COALESCE(DATABASE(), '')), 256)"
+		const lockExpr = "SHA2(CONCAT('pivot:schema_init:', ?, ':', COALESCE(DATABASE(), '')), 256)"
 		var locked stdsql.NullInt64
 		if err := conn.QueryRowContext(ctx, "SELECT GET_LOCK("+lockExpr+", ?)", lockKey, timeoutSec).Scan(&locked); err != nil {
 			return nil, fmt.Errorf("申请 MySQL 建表互斥锁 %q 失败: %w", lockKey, err)
@@ -132,7 +132,7 @@ func acquireSessionSchemaLock(ctx context.Context, conn *stdsql.Conn, dialectNam
 		}, nil
 	case dialect.Postgres:
 		h := fnv.New64a()
-		_, _ = h.Write([]byte("oipivot:schema_init:" + lockKey))
+		_, _ = h.Write([]byte("pivot:schema_init:" + lockKey))
 		lockID := int64(h.Sum64())
 		if _, err := conn.ExecContext(ctx, "SELECT pg_advisory_lock($1)", lockID); err != nil {
 			return nil, fmt.Errorf("申请 PostgreSQL 建表互斥锁 %q 失败: %w", lockKey, err)

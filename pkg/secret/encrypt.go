@@ -21,6 +21,7 @@ func ValidateKey(key string) error {
 	}
 }
 
+// aead 根据所用保护材料初始化带认证的加密组件。
 func aead(key string) (cipher.AEAD, error) {
 	if err := ValidateKey(key); err != nil {
 		return nil, err

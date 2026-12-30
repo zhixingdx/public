@@ -3,7 +3,7 @@ package search
 import (
 	"strings"
 
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 )
 
 // NewFromConfig 根据全局配置创建 OpenSearch 客户端；未配置任何有效地址时返回 (nil, nil)。
@@ -22,7 +22,7 @@ func NewFromConfig(c *config.Config) (*Client, error) {
 	if c.Server != nil {
 		serviceName = c.Server.GetName()
 	}
-	return NewClient(s.GetAddr(), s.GetAddrs(), s.GetUser(), s.GetPassword(), s.GetPrefix(), serviceName)
+	return newClient(s.GetAddr(), s.GetAddrs(), s.GetUser(), s.GetPassword(), s.GetPrefix(), serviceName, s.GetApiKey())
 }
 
 // hasSearchAddress 判断地址列表中是否至少包含一个有效的 OpenSearch 地址。

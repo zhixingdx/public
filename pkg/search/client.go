@@ -8,13 +8,16 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"math"
 	"net/http"
+	"net/url"
+	"slices"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/opensearch-project/opensearch-go/v4"
 	"github.com/opensearch-project/opensearch-go/v4/opensearchapi"
+	"github.com/zhixingdx/public/pkg/safehttp"
 )
 
 // Client OpenSearch 客户端封装
@@ -28,6 +31,10 @@ type Client struct {
 // prefix：环境前缀（如 "dev-"、"prod-"），用于环境隔离
 // serviceName：服务命名空间（如 "base-iam"），用于避免不同服务相同表名冲突；为空时退化为仅加环境前缀
 func NewClient(addr string, addrs []string, user, password, prefix, serviceName string) (*Client, error) {
+	return newClient(addr, addrs, user, password, prefix, serviceName, "")
+}
+
+func newClient(addr string, addrs []string, user, password, prefix, serviceName, apiKey string) (*Client, error) {
 	addresses := addrs
 	if len(addresses) == 0 && addr != "" {
 		addresses = []string{addr}
@@ -42,7 +49,19 @@ func NewClient(addr string, addrs []string, user, password, prefix, serviceName 
 			TLSClientConfig: &tls.Config{InsecureSkipVerify: true}, //nolint:gosec
 		},
 	}
-	if user != "" {
+	if apiKey != "" {
+		if user != "" || password != "" || strings.ContainsFunc(apiKey, unicode.IsSpace) {
+			return nil, fmt.Errorf("搜索 API Key 不能含空白或与 Basic 凭据同时使用")
+		}
+		for _, address := range addresses {
+			u, err := url.Parse(address)
+			if err != nil || u.Scheme != "https" || u.RawQuery != "" || safehttp.ValidateEndpointURL(address) != nil {
+				return nil, fmt.Errorf("搜索 API Key 连接需要有效的 HTTPS 地址")
+			}
+		}
+		osCfg.Transport = safehttp.NewClusterTransport()
+		osCfg.Header = http.Header{"Authorization": {"ApiKey " + apiKey}}
+	} else if user != "" {
 		osCfg.Username = user
 		osCfg.Password = password
 	}
@@ -55,17 +74,29 @@ func NewClient(addr string, addrs []string, user, password, prefix, serviceName 
 	return &Client{client: apiClient, prefix: prefix, serviceName: serviceName}, nil
 }
 
-// collectBulkAPIErrors OpenSearch Bulk 在 HTTP 200 时仍可能返回 body 内 errors=true，此处汇总失败项便于排查 mapping/权限等问题
+// bulkFailure 将完整的失败键与受长度限制的诊断摘要分开保存。
+type bulkFailure struct {
+	message string
+	ids     []string
+}
+
+// Error 沿用批处理错误的诊断摘要，避免记录整个批次。
+func (e *bulkFailure) Error() string { return e.message }
+
+// FailedIDs 返回全部失败文档的标识副本，供调用方核对批次结果。
+func (e *bulkFailure) FailedIDs() []string { return slices.Clone(e.ids) }
+
+// collectBulkAPIErrors 汇总 HTTP 200 响应体中报告的单项失败，保留完整失败身份。
 func collectBulkAPIErrors(operation, index string, resp *opensearchapi.BulkResp) error {
 	if resp == nil || !resp.Errors {
 		return nil
 	}
 	var b strings.Builder
-	failN := 0
+	var failedIDs []string
 	for _, item := range resp.Items {
 		for op, d := range item {
 			if d.Error != nil {
-				failN++
+				failedIDs = append(failedIDs, d.ID)
 				if b.Len() < 900 {
 					fmt.Fprintf(&b, "[%s id=%s] %s: %s; ", op, d.ID, d.Error.Type, d.Error.Reason)
 				}
@@ -76,17 +107,20 @@ func collectBulkAPIErrors(operation, index string, resp *opensearchapi.BulkResp)
 				continue
 			}
 			if d.Status >= 300 {
-				failN++
+				failedIDs = append(failedIDs, d.ID)
 				if b.Len() < 900 {
 					fmt.Fprintf(&b, "[%s id=%s] status=%d; ", op, d.ID, d.Status)
 				}
 			}
 		}
 	}
-	if failN == 0 {
+	if len(failedIDs) == 0 {
 		return fmt.Errorf("%s 索引 %s Bulk 响应 errors=true 但未解析到失败项", operation, index)
 	}
-	return fmt.Errorf("%s 索引 %s Bulk 存在 %d 项失败: %s", operation, index, failN, strings.TrimSuffix(strings.TrimSpace(b.String()), ";"))
+	return &bulkFailure{
+		message: fmt.Sprintf("%s 索引 %s Bulk 存在 %d 项失败: %s", operation, index, len(failedIDs), strings.TrimSuffix(strings.TrimSpace(b.String()), ";")),
+		ids:     failedIDs,
+	}
 }
 
 // GetPrefix 返回当前环境索引前缀（如 "dev-"、"prod-"、""）
@@ -348,11 +382,18 @@ func (c *Client) Search(ctx context.Context, index string, body map[string]any) 
 // BulkIndex 批量索引文档
 // docs: key 为文档 ID，value 为文档内容
 func (c *Client) BulkIndex(ctx context.Context, index string, docs map[string]any) error {
+	return c.bulkIndex(ctx, index, docs, false)
+}
+
+// bulkIndex 同步任务固定物理索引，普通调用还允许经别名写入。
+func (c *Client) bulkIndex(ctx context.Context, index string, docs map[string]any, physical bool) error {
 	if len(docs) == 0 {
 		return nil
 	}
 	var bulkBody strings.Builder
+	ids := make([]string, 0, len(docs))
 	for id, doc := range docs {
+		ids = append(ids, id)
 		action := map[string]any{
 			"index": map[string]any{
 				"_index": index,
@@ -379,10 +420,10 @@ func (c *Client) BulkIndex(ctx context.Context, index string, docs map[string]an
 	if err != nil {
 		return fmt.Errorf("批量索引到 %s 失败: %w", index, err)
 	}
-	if apiErr := collectBulkAPIErrors("BulkIndex", index, resp); apiErr != nil {
-		return apiErr
+	if !physical {
+		return collectBulkAPIErrors("BulkIndex", index, resp)
 	}
-	return nil
+	return verifyBulk("index", index, ids, resp)
 }
 
 // BulkUpdate 批量局部更新文档，updates 的 key 为文档 ID，value 为 OpenSearch update API 请求体。
@@ -457,68 +498,14 @@ func (c *Client) BulkDelete(ctx context.Context, index string, ids []string) err
 	return nil
 }
 
-// ScrollAllIDs 滚动查询索引中所有文档的 ID（用于全量同步时清理孤儿数据）
+// ScrollAllIDs 返回完整 ID 集合，中途失败不向调用方交付部分结果。
 func (c *Client) ScrollAllIDs(ctx context.Context, index string, query map[string]any) ([]string, error) {
-	body := map[string]any{
-		"size":    1000,
-		"_source": false,
-	}
-	if query != nil {
-		body["query"] = query
-	}
-
-	bodyReader, err := toJSONReader(body)
+	var result []string
+	err := c.WalkDocumentIDs(ctx, index, query, 1000, func(page []string) error { result = append(result, page...); return nil })
 	if err != nil {
 		return nil, err
 	}
-
-	scrollDuration := time.Minute
-	resp, err := c.client.Search(ctx, &opensearchapi.SearchReq{
-		Indices: []string{index},
-		Body:    bodyReader,
-		Params: opensearchapi.SearchParams{
-			Scroll: scrollDuration,
-		},
-	})
-	if err != nil {
-		return nil, fmt.Errorf("scroll 查询 %s 失败: %w", index, err)
-	}
-
-	var ids []string
-	for _, hit := range resp.Hits.Hits {
-		ids = append(ids, hit.ID)
-	}
-
-	scrollID := resp.ScrollID
-	for scrollID != nil && *scrollID != "" && len(resp.Hits.Hits) > 0 {
-		scrollResp, sErr := c.client.Scroll.Get(ctx, opensearchapi.ScrollGetReq{
-			ScrollID: *scrollID,
-			Params: opensearchapi.ScrollGetParams{
-				Scroll: scrollDuration,
-			},
-		})
-		if sErr != nil {
-			break
-		}
-		for _, hit := range scrollResp.Hits.Hits {
-			ids = append(ids, hit.ID)
-		}
-		if scrollResp.ScrollID != nil {
-			scrollID = scrollResp.ScrollID
-		}
-		if len(scrollResp.Hits.Hits) == 0 {
-			break
-		}
-	}
-
-	// 清理 scroll context
-	if scrollID != nil && *scrollID != "" {
-		_, _ = c.client.Scroll.Delete(ctx, opensearchapi.ScrollDeleteReq{
-			ScrollIDs: []string{*scrollID},
-		})
-	}
-
-	return ids, nil
+	return result, nil
 }
 
 // WalkDocumentIDs 逐页遍历命中 ID，任何滚动页失败都会返回错误并尝试释放服务端游标。
@@ -579,82 +566,6 @@ func (c *Client) WalkDocumentIDs(ctx context.Context, index string, query map[st
 		if next.ScrollID != nil {
 			scrollID = *next.ScrollID
 		}
-	}
-}
-
-const aggSyncWatermark = "sync_watermark"
-
-// MaxAggDateField 在指定 query 下对 date 字段做 max 聚合，得到索引侧「当前作用域」最新文档时间，用作增量同步水位
-// query 为 nil 时表示 match_all；无文档或聚合值为空时 ok 为 false
-func (c *Client) MaxAggDateField(ctx context.Context, index, field string, query map[string]any) (t time.Time, ok bool, err error) {
-	body := map[string]any{
-		"size": 0,
-		"query": map[string]any{
-			"match_all": map[string]any{},
-		},
-		"aggs": map[string]any{
-			aggSyncWatermark: map[string]any{
-				"max": map[string]any{"field": field},
-			},
-		},
-	}
-	if query != nil {
-		body["query"] = query
-	}
-	bodyReader, mErr := toJSONReader(body)
-	if mErr != nil {
-		return time.Time{}, false, mErr
-	}
-	resp, sErr := c.client.Search(ctx, &opensearchapi.SearchReq{
-		Indices: []string{index},
-		Body:    bodyReader,
-	})
-	if sErr != nil {
-		if resp != nil {
-			ins := resp.Inspect()
-			if ins.Response != nil && ins.Response.StatusCode == http.StatusNotFound {
-				return time.Time{}, false, nil
-			}
-		}
-		return time.Time{}, false, fmt.Errorf("聚合索引 %s 字段 %s 最大值失败: %w", index, field, sErr)
-	}
-	return parseSyncWatermarkAggregations(resp.Aggregations)
-}
-
-func parseSyncWatermarkAggregations(raw json.RawMessage) (t time.Time, ok bool, err error) {
-	if len(raw) == 0 {
-		return time.Time{}, false, nil
-	}
-	var aggs map[string]json.RawMessage
-	if err = json.Unmarshal(raw, &aggs); err != nil {
-		return time.Time{}, false, fmt.Errorf("解析 aggregations JSON 失败: %w", err)
-	}
-	b, exists := aggs[aggSyncWatermark]
-	if !exists {
-		return time.Time{}, false, nil
-	}
-	var node map[string]any
-	if err = json.Unmarshal(b, &node); err != nil {
-		return time.Time{}, false, fmt.Errorf("解析 sync_watermark 聚合失败: %w", err)
-	}
-	if vas, isStr := node["value_as_string"].(string); isStr && vas != "" {
-		for _, layout := range []string{time.RFC3339Nano, time.RFC3339} {
-			if parsed, pErr := time.Parse(layout, vas); pErr == nil {
-				return parsed, true, nil
-			}
-		}
-		// 部分集群返回非标准日期串，继续尝试数值 value
-	}
-	switch v := node["value"].(type) {
-	case float64:
-		if math.IsNaN(v) {
-			return time.Time{}, false, nil
-		}
-		return time.UnixMilli(int64(v)), true, nil
-	case nil:
-		return time.Time{}, false, nil
-	default:
-		return time.Time{}, false, nil
 	}
 }
 

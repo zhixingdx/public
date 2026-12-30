@@ -8,7 +8,7 @@ import (
 
 	kerrors "github.com/go-kratos/kratos/v3/errors"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
-	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/config/v1"
 	"github.com/zhixingdx/public/api/fault"
 	"github.com/zhixingdx/public/pkg/logger/kratoslog"
 	"golang.org/x/text/language"

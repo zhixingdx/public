@@ -3,38 +3,31 @@ package lang
 
 import (
 	"context"
-	"html/template"
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
+	"sync/atomic"
+	"text/template"
 
 	"github.com/go-kratos/kratos/v3/metadata"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
 )
 
-// GetAccept 获取语言字符串
+// GetAccept 只读获取请求语言。HTTP 解码早于中间件，仍须支持原始请求头。
 func GetAccept(ctx context.Context) string {
-	lang, err := meta.GetValue(ctx, "language")
-	if err == nil && lang != "" {
-		return lang
+	md, _ := metadata.FromServerContext(ctx)
+	if preferred := strings.TrimSpace(md.Get("x-md-global-language")); preferred != "" {
+		return preferred
 	}
-	// HTTP 请求体解码阶段（metadata.Server 中间件尚未执行）回退读取原始 x-md-global-language 请求头。
-	if headerLang := strings.TrimSpace(meta.GetRequestHeaderVal(ctx, "x-md-global-language")); headerLang != "" {
-		return headerLang
+	if preferred := strings.TrimSpace(meta.GetRequestHeaderVal(ctx, "x-md-global-language")); preferred != "" {
+		return preferred
 	}
-	lang = meta.GetAcceptLanguage(ctx)
-	if lang == "" {
-		if md, ok := metadata.FromServerContext(ctx); ok {
-			lang = strings.TrimSpace(md.Get("accept-language"))
-		}
+	if accept := strings.TrimSpace(meta.GetAcceptLanguage(ctx)); accept != "" {
+		return accept
 	}
-	if lang != "" {
-		// 原地写入 metadata，使 gRPC 跨服务调用时 metadata.Client() 能自动传播语言设置
-		meta.SetValueOnCurrent(ctx, "language", lang)
-		return lang
-	}
-	return ""
+	return strings.TrimSpace(md.Get("accept-language"))
 }
 
 // GetAcceptArr 获取语言数组
@@ -201,26 +194,47 @@ func CreateLocalContentMap[T any](ctx context.Context, localContent T) map[strin
 	return m
 }
 
-// 错误处理
+const maxCachedErrorTemplates = 4096
+
+var (
+	errorTemplateCache sync.Map
+	errorTemplateCount atomic.Int32
+)
+
+func loadOrParseErrorTemplate(raw string) (*template.Template, error) {
+	if cached, ok := errorTemplateCache.Load(raw); ok {
+		return cached.(*template.Template), nil
+	}
+	parsed, err := template.New("").Option("missingkey=default").Parse(raw)
+	if err != nil {
+		return nil, err
+	}
+	if errorTemplateCount.Load() < maxCachedErrorTemplates {
+		if _, loaded := errorTemplateCache.LoadOrStore(raw, parsed); !loaded {
+			errorTemplateCount.Add(1)
+		}
+	}
+	return parsed, nil
+}
+
+// HandleError 按与 go-i18n 一致的 text/template 渲染回退错误文案，避免 html/template 转义污染 JSON/gRPC 错误消息，并缓存已编译模板。
 func HandleError(key MsgKey, msg *i18n.Message, templateData interface{}) string {
 	keyStr := key.String()
 	if msg == nil {
 		return keyStr
 	}
 
-	if templateData == nil {
+	if templateData == nil || !strings.Contains(msg.Other, "{{") {
 		return msg.Other
 	}
 
-	t := template.New(keyStr)
-	t, err := t.Parse(msg.Other)
+	t, err := loadOrParseErrorTemplate(msg.Other)
 	if err != nil {
 		return keyStr
 	}
 
 	var b strings.Builder
-	err = t.Execute(&b, templateData)
-	if err != nil {
+	if err := t.Execute(&b, templateData); err != nil {
 		return keyStr
 	}
 

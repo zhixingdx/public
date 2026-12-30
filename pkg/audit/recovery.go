@@ -22,14 +22,18 @@ type RecoveryStore interface {
 	ExecContext(context.Context, string, ...any) (dbsql.Result, error)
 }
 
-func ReadRecovery(ctx context.Context, db RecoveryStore, scope, record, resource string) (string, error) {
+func ReadRecovery(ctx context.Context, db RecoveryStore, scope, record, resource string) (result string, resultErr error) {
 	query, args := sql.Dialect(db.AuditDialect()).Select("new_id").From(sql.Table("archive_recoveries")).
 		Where(sql.And(sql.EQ("scope", scope), sql.EQ("record_id", record), sql.EQ("resource", resource))).Query()
 	rows, err := db.QueryContext(ctx, query, args...)
 	if err != nil {
 		return "", err
 	}
-	defer rows.Close()
+	defer func() {
+		if err := rows.Close(); resultErr == nil {
+			resultErr = err
+		}
+	}()
 	if !rows.Next() {
 		return "", rows.Err()
 	}
@@ -77,7 +81,7 @@ func (r *Runtime) ReadConfirmedDeletion(ctx context.Context, tenant, service, ac
 	metadata := payload.GetMetadata()
 	call := metadata.GetBizCall()
 	softStatus := metadata.GetSoftDeleteStatus()
-	if metadata.GetTenantID() != tenant || metadata.GetRecordID() != record ||
+	if metadata.GetTenantId() != tenant || metadata.GetRecordId() != record ||
 		(softStatus != "deletion_confirmed" && softStatus != "restored") || call.GetService() != service ||
 		call.GetAction() != action || payload.GetKind() != "deleted_snapshot" {
 		return nil, fault.ErrorNotFound("删除归档不存在")
