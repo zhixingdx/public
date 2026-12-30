@@ -138,10 +138,10 @@ func InjectTenantID(ctx context.Context, tenantID string) context.Context {
 // 用于必须按调用方指定租户执行的内部场景（如跨租户运维、回调里重绑租户等）
 // 若 ctx 无 metadata，会先创建再写入；其他 metadata 键保持不变
 func ForceInjectTenantID(ctx context.Context, tenantID string) context.Context {
-	if md, ok := metadata.FromServerContext(ctx); ok {
-		ctx = metadata.NewServerContext(ctx, md.Clone())
-	} else {
-		ctx = metadata.NewServerContext(ctx, metadata.Metadata{})
-	}
-	return SetValue(ctx, tenantIDKey, tenantID)
+	md, _ := metadata.FromServerContext(ctx)
+	clean := md.Clone()
+	// Kratos 的 Set 会忽略空串。先移除旧值，防止空目标意外继承上一个单位。
+	delete(clean, TenantIDHeader)
+	clean.Set(TenantIDHeader, tenantID)
+	return metadata.NewServerContext(ctx, clean)
 }

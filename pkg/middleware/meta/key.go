@@ -10,7 +10,6 @@ const staffIDKey = "staff-id"
 const userIDKey = "user-id"
 const memberIDKey = "member-id"
 const identityKey = "identity"
-const studentIDKey = "student-id"
 
 // MemberIDHeader 是跨服务传递租户成员 ID 的标准 gRPC metadata 键。
 const MemberIDHeader = globalPrefix + memberIDKey

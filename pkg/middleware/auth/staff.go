@@ -83,21 +83,20 @@ func AuthMiddleWithTenant(
 	permissionWhiteList []string,
 	commonLang *lang.CommonLang,
 ) middleware.Middleware {
-	return staffMiddleware(nil, nil, restrictedTenantID, getInfo, checkStaffPermission, whiteList, grayList, permissionWhiteList, commonLang)
+	return StaffRPC{Info: getInfo, Check: checkStaffPermission}.Middleware(restrictedTenantID, ListConf{White: whiteList, Gray: grayList, PermissionWhite: permissionWhiteList}, commonLang)
 }
 
-// staffMiddleware 观察器需要分阶段获取身份与权限结果。组合调用失败不得改走两步鉴权。
-func staffMiddleware(
-	authorize func(context.Context, *iam.AuthorizeStaffOperationRequest, ...grpc.CallOption) (*iam.AuthorizeStaffOperationResponse, error),
-	combined []string,
-	restrictedTenantID string,
-	getInfo func(ctx context.Context, req *iam.GetStaffInfoRequest, opts ...grpc.CallOption) (*iam.GetStaffInfoResponse, error),
-	checkStaffPermission func(ctx context.Context, in *iam.CheckStaffPermissionRequest, opts ...grpc.CallOption) (*iam.CheckStaffPermissionResponse, error),
-	whiteList []string,
-	grayList []string,
-	permissionWhiteList []string,
-	commonLang *lang.CommonLang,
-) middleware.Middleware {
+// StaffRPC 绑定同一鉴权目录的操作。仅需要逐阶段审计的专用入口可省略 Authorize。
+type StaffRPC struct {
+	Authorize func(context.Context, *iam.AuthorizeStaffOperationRequest, ...grpc.CallOption) (*iam.AuthorizeStaffOperationResponse, error)
+	Info      func(context.Context, *iam.GetStaffInfoRequest, ...grpc.CallOption) (*iam.GetStaffInfoResponse, error)
+	Check     func(context.Context, *iam.CheckStaffPermissionRequest, ...grpc.CallOption) (*iam.CheckStaffPermissionResponse, error)
+	// Audited 仅列出拒绝时仍需取得已核验身份的入口。
+	Audited []string
+}
+
+// Middleware 默认一次完成普通员工授权。审计观察器必须先获得身份，组合调用失败禁止降级。
+func (rpc StaffRPC) Middleware(restrictedTenantID string, list ListConf, commonLang *lang.CommonLang) middleware.Middleware {
 	restrictedTenantID = strings.TrimSpace(restrictedTenantID)
 	if restrictedTenantID != "" && !meta.ValidTenantID(restrictedTenantID) {
 		panic("IAM 认证配置的 tenantID 非法")
@@ -115,12 +114,12 @@ func staffMiddleware(
 			}
 
 			operation := t.Operation()
-			if someList(operation, whiteList) {
+			if someList(operation, list.White) {
 				return handler(ctx, req)
 			}
 
 			token := meta.GetAuthorization(ctx)
-			isGray := someList(operation, grayList)
+			isGray := someList(operation, list.Gray)
 			if token == "" {
 				if isGray {
 					return handler(ctx, req)
@@ -141,27 +140,30 @@ func staffMiddleware(
 					}
 					return nil, fault.ErrorBadRequest("%s", commonLang.GetMissingMetadataMsg(ctx, "tenantID"))
 				}
+				if !meta.ValidUnitID(reqTenant) {
+					return nil, fault.ErrorForbidden("%s", commonLang.GetNoPermissionMsg(ctx))
+				}
 				hasReqTenant = true
 			} else if tid, tErr := meta.GetTenantID(ctx); tErr == nil {
 				reqTenant = tid
 				hasReqTenant = true
 			}
 
-			needsPermission := !isGray && !someList(operation, permissionWhiteList)
+			needsPermission := !isGray && !someList(operation, list.PermissionWhite)
 			observer, _ := ctx.Value(permissionObserverKey{}).(*permissionObserver)
-			useCombined := needsPermission && slices.Contains(combined, operation) && (observer == nil || observer.operation != operation)
+			useCombined := needsPermission && rpc.Authorize != nil && !slices.Contains(rpc.Audited, operation) && (observer == nil || observer.operation != operation)
 			var auth *iam.GetStaffInfoResponse
 			if useCombined {
-				result, callErr := authorize(authCtx, &iam.AuthorizeStaffOperationRequest{Token: token, UserAgent: meta.GetUserAgent(ctx), Operation: operation, PermissionPath: permissionPath(ctx, operation)})
+				result, callErr := rpc.Authorize(authCtx, &iam.AuthorizeStaffOperationRequest{Token: token, UserAgent: meta.GetUserAgent(ctx), Operation: operation, PermissionPath: permissionPath(ctx, operation)})
 				if callErr != nil {
 					return nil, callErr
 				}
-				if result.GetStaff().GetId() == "" || result.GetStaff().GetTenantId() == "" {
+				if result.GetStaff().GetTenantId() == "" {
 					return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
 				}
 				auth = &iam.GetStaffInfoResponse{Staff: result.Staff, Token: token}
 			} else {
-				auth, err = getInfo(authCtx, &iam.GetStaffInfoRequest{Token: token, UserAgent: meta.GetUserAgent(ctx)})
+				auth, err = rpc.Info(authCtx, &iam.GetStaffInfoRequest{Token: token, UserAgent: meta.GetUserAgent(ctx)})
 			}
 			if err != nil {
 				if !isGray {
@@ -170,7 +172,7 @@ func staffMiddleware(
 				return handler(ctx, req)
 			}
 
-			if auth == nil || auth.Staff == nil || (restrictedTenantID != "" && strings.TrimSpace(auth.Staff.Id) == "") {
+			if auth == nil || auth.Staff == nil || !meta.ValidMetadataID(auth.Staff.Id) || (hasReqTenant && auth.Staff.TenantId == "") {
 				if isGray {
 					return handler(ctx, req)
 				}
@@ -178,14 +180,14 @@ func staffMiddleware(
 			}
 
 			staff := auth.Staff
-			staffTenant := strings.TrimSpace(staff.GetTenantId())
+			staffTenant := staff.GetTenantId()
 			if restrictedTenantID != "" {
 				if staffTenant != restrictedTenantID {
 					return nil, fault.ErrorForbidden("%s", commonLang.GetNoPermissionMsg(ctx))
 				}
 				ctx = setRestrictedTenant(ctx, restrictedTenantID)
-			} else if staffTenant != "" {
-				if !meta.ValidTenantID(staffTenant) || (hasReqTenant && staffTenant != reqTenant) {
+			} else if hasReqTenant || staffTenant != "" {
+				if !meta.ValidUnitID(staffTenant) || (hasReqTenant && staffTenant != reqTenant) {
 					return nil, fault.ErrorForbidden("%s", commonLang.GetNoPermissionMsg(ctx))
 				}
 				ctx = meta.ForceInjectTenantID(ctx, staffTenant)
@@ -211,7 +213,7 @@ func staffMiddleware(
 			}
 			if needsPermission && !useCombined {
 				path := permissionPath(ctx, operation)
-				has, err := checkStaffPermission(authCtx, &iam.CheckStaffPermissionRequest{Path: path, StaffId: staff.Id})
+				has, err := rpc.Check(authCtx, &iam.CheckStaffPermissionRequest{Path: path, StaffId: staff.Id})
 				if err == nil && !has.GetValue() {
 					err = fault.ErrorForbidden("%s", commonLang.GetNoPermissionMsg(ctx))
 				}

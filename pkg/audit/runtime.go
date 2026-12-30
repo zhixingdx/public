@@ -195,9 +195,6 @@ func ResolveActor(ctx context.Context, fallbackService string) (string, string) 
 	if actor, err := meta.GetUserID(ctx); err == nil && actor != "" {
 		return actor, "user"
 	}
-	if actor, err := meta.GetStudentID(ctx); err == nil && actor != "" {
-		return actor, "student"
-	}
 	return fallbackService, "service"
 }
 

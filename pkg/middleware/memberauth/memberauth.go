@@ -78,8 +78,8 @@ func AuthMiddle(
 
 			isGray := someList(operation, grayList)
 			tenantID, tErr := meta.GetTenantID(ctx)
-			if tErr != nil {
-				if isGray && !meta.HasAccessTokenHeader(ctx) {
+			if tErr != nil || !meta.ValidUnitID(tenantID) {
+				if isGray && tErr != nil && !meta.HasAccessTokenHeader(ctx) {
 					return handler(ctx, req)
 				}
 				return nil, fault.ErrorBadRequest("%s", commonLang.GetMissingMetadataMsg(ctx, "tenantID"))
