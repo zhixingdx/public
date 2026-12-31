@@ -167,7 +167,11 @@ func stringList(value any, limit int, accept func(string) bool) bool {
 func validWorkspace(obj map[string]any) bool {
 	for name, value := range obj {
 		switch name {
-		case "compact", "siderCollapsed":
+		case "density":
+			if !optionalEnum(obj, "density", "relaxed", "normal", "compact") {
+				return false
+			}
+		case "siderCollapsed":
 			if _, ok := value.(bool); !ok {
 				return false
 			}
