@@ -205,6 +205,7 @@ func (rpc StaffRPC) Middleware(restrictedTenantID string, list ListConf, commonL
 
 			ctx = setAuth(ctx, auth)
 			ctx = meta.SetStaffID(ctx, staff.Id)
+			ctx = meta.SetStaffTenant(ctx, staffTenant)
 			authCtx = setAuth(authCtx, auth)
 			authCtx = meta.SetStaffID(authCtx, staff.Id)
 			if isGray {
@@ -244,6 +245,9 @@ func GetAuth(ctx context.Context, commonLang *lang.CommonLang) (*iam.GetStaffInf
 }
 
 func GetID(ctx context.Context, commonLang *lang.CommonLang) (string, error) {
+	if actor, ok := meta.ActorFromWorkload(ctx); ok && actor.Staff != "" {
+		return actor.Staff, nil
+	}
 	auth, err := GetAuth(ctx, commonLang)
 	if err != nil {
 		return "", err
@@ -254,19 +258,25 @@ func GetID(ctx context.Context, commonLang *lang.CommonLang) (string, error) {
 	return auth.Staff.Id, nil
 }
 
-// RestrictedTenantID 返回当前请求由固定租户鉴权中间件验证通过的控制面租户 ID；非固定租户鉴权面返回空字符串。
+// RestrictedTenantID 返回平台 HTTP 或受信 Platform 调用的员工所属租户 ID；非固定租户鉴权面返回空字符串。
 func RestrictedTenantID(ctx context.Context) string {
 	if ctx == nil {
 		return ""
+	}
+	if actor, ok := meta.ActorFromWorkload(ctx); ok && actor.Platform {
+		return actor.StaffTenant
 	}
 	val, _ := ctx.Value(restrictedTenantKey{}).(string)
 	return val
 }
 
-// StaffTenantID 返回当前上下文已通过 IAM 认证的员工所属租户 ID；未认证时返回空字符串。
+// StaffTenantID 返回本次员工会话或受信员工调用的所属租户 ID；未认证时返回空字符串。
 func StaffTenantID(ctx context.Context) string {
 	if ctx == nil {
 		return ""
+	}
+	if actor, ok := meta.ActorFromWorkload(ctx); ok && actor.Staff != "" {
+		return actor.StaffTenant
 	}
 	if restricted := strings.TrimSpace(RestrictedTenantID(ctx)); restricted != "" {
 		return restricted
@@ -317,4 +327,39 @@ func SetAuthForTest(ctx context.Context, auth *iam.GetStaffInfoResponse) context
 // SetRestrictedTenantForTest 注入已验证的固定租户控制面标记供跨包测试使用，不应在生产代码调用。
 func SetRestrictedTenantForTest(ctx context.Context, tenantID string) context.Context {
 	return setRestrictedTenant(ctx, tenantID)
+}
+
+// IsStaffRequest 区分员工 HTTP、受信的员工 gRPC 与 Internal 调用。HTTP 仍由各自的身份中间件核验。
+func IsStaffRequest(ctx context.Context) bool {
+	tr, ok := transport.FromServerContext(ctx)
+	if !ok {
+		return false
+	}
+	if tr.Kind() == transport.KindHTTP {
+		return true
+	}
+	actor, ok := meta.ActorFromWorkload(ctx)
+	return tr.Kind() == transport.KindGRPC && ok && actor.Staff != ""
+}
+
+// StaffSubject 是业务用的员工归属信息，不表示登录凭据。部门信息只从本地 IAM 结果读取。
+type StaffSubject struct {
+	ID, TenantID, EmployeeStatus string
+	Departments                  []string
+}
+
+// ActiveStaff 接收受信调用方传递的员工，或从本次已核验且启用的 HTTP 员工会话读取主体。
+func ActiveStaff(ctx context.Context, commonLang *lang.CommonLang) (StaffSubject, error) {
+	if a, ok := meta.ActorFromWorkload(ctx); ok && a.Staff != "" {
+		return StaffSubject{ID: a.Staff, TenantID: a.StaffTenant}, nil
+	}
+	session, err := GetAuth(ctx, commonLang)
+	if err != nil {
+		return StaffSubject{}, err
+	}
+	staff := session.GetStaff()
+	if !staff.GetSwitch() || staff.GetId() == "" {
+		return StaffSubject{}, fault.ErrorForbidden("inactive staff")
+	}
+	return StaffSubject{ID: staff.GetId(), TenantID: staff.GetTenantId(), Departments: staff.GetDepartmentIds(), EmployeeStatus: staff.GetEmployeeStatus()}, nil
 }

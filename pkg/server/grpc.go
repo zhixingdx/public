@@ -14,9 +14,14 @@ import (
 	"github.com/go-kratos/kratos/v3/middleware/recovery"
 	"github.com/go-kratos/kratos/v3/transport/grpc"
 	"github.com/zhixingdx/public/api/config/v1"
+	"github.com/zhixingdx/public/api/fault"
+	"github.com/zhixingdx/public/pkg/identity"
 	"github.com/zhixingdx/public/pkg/lang"
 	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
+	"github.com/zhixingdx/public/pkg/middleware/caller"
+	"github.com/zhixingdx/public/pkg/middleware/meta"
 	ymetrics "github.com/zhixingdx/public/pkg/middleware/metrics"
+	"github.com/zhixingdx/public/pkg/middleware/validate"
 	"github.com/zhixingdx/public/pkg/utils"
 	"go.opentelemetry.io/otel"
 	googlegrpc "google.golang.org/grpc"
@@ -35,10 +40,16 @@ func LocalizedGRPCErrorMiddleware(commonLang *lang.CommonLang) middleware.Middle
 	}
 }
 
+type grpcAudience struct {
+	register    func(*grpc.Server)
+	middlewares []middleware.Middleware
+}
+
 type grpcBuildOptions struct {
 	trust            []methodTrust
 	workloadBindings map[string]string
 	registrations    []func(*grpc.Server)
+	audiences        []grpcAudience
 	sensitive        []string
 	methodAccess     []func(GRPCMethodAccess)
 	serverOptions    []grpc.ServerOption
@@ -49,6 +60,15 @@ type grpcBuildOptions struct {
 
 // GRPCOption 配置平台标准 gRPC Server 装配参数。
 type GRPCOption func(*grpcBuildOptions)
+
+// WithGRPCAudiences 注册复用 HTTP 处理器的 Platform、Tenant 和 Member 服务。
+// 由本跳工作负载传递业务上下文，保留 mTLS、部署准入和请求校验，不重复执行 HTTP 会话和权限中间件。
+// 额外中间件只作用于本组受众，在绑定本跳身份并校验参数后执行领域审计和业务投影。
+func WithGRPCAudiences(register func(*grpc.Server), ms ...middleware.Middleware) GRPCOption {
+	return func(o *grpcBuildOptions) {
+		o.audiences = append(o.audiences, grpcAudience{register: register, middlewares: ms})
+	}
+}
 
 // WithGRPCServerOptions 追加底层 Kratos gRPC ServerOption。
 func WithGRPCServerOptions(opts ...grpc.ServerOption) GRPCOption {
@@ -95,8 +115,13 @@ func NewGRPCServer(
 			return nil, fmt.Errorf("gRPC 注册函数不能为空")
 		}
 	}
-	if len(cfg.registrations) == 0 {
-		return nil, fmt.Errorf("server.grpc.access 须通过 WithGRPCRegistration 在启动前注册方法")
+	for _, audience := range cfg.audiences {
+		if audience.register == nil {
+			return nil, fmt.Errorf("gRPC 受众注册函数不能为空")
+		}
+	}
+	if len(cfg.registrations) == 0 && len(cfg.audiences) == 0 {
+		return nil, fmt.Errorf("server.grpc.access 须通过 WithGRPCRegistration 或 WithGRPCAudiences 在启动前注册方法")
 	}
 	for _, bind := range cfg.methodAccess {
 		if bind == nil {
@@ -132,12 +157,18 @@ func NewGRPCServer(
 		}
 	}
 	// 标准探针已通过原生证书校验，不携带业务租户。业务自行定义的 Health 仍须通过完整链路。
-	if len(cfg.middlewares) > 0 {
+	// 仅对独立登记的受众服务切换中间件，Internal 继续执行原有来源控制和业务检查。
+	audienceMethods := make(map[string]middleware.Middleware)
+	if len(cfg.middlewares) > 0 || len(cfg.audiences) > 0 {
 		business := middleware.Chain(cfg.middlewares...)
 		ms = append(ms, func(next middleware.Handler) middleware.Handler {
 			handle := business(next)
 			return func(ctx context.Context, req any) (any, error) {
-				if method, ok := googlegrpc.Method(ctx); ok && isStandardHealthMethod(method) {
+				method, _ := googlegrpc.Method(ctx)
+				if delegate := audienceMethods[method]; delegate != nil {
+					return delegate(next)(ctx, req)
+				}
+				if isStandardHealthMethod(method) {
 					return next(ctx, req)
 				}
 				return handle(ctx, req)
@@ -149,6 +180,24 @@ func NewGRPCServer(
 	internal := srv.GetServiceInfo()
 	for _, register := range cfg.registrations {
 		register(srv)
+	}
+	for _, audience := range cfg.audiences {
+		existing := srv.GetServiceInfo()
+		audience.register(srv)
+		chain := []middleware.Middleware{caller.Server(conf), audienceActor, validate.ProtoValidate(validate.WithCommonLang(commonLang))}
+		delegate := middleware.Chain(append(chain, audience.middlewares...)...)
+		for service, info := range srv.GetServiceInfo() {
+			if _, ok := existing[service]; ok {
+				continue
+			}
+			if !isAudienceService(service) {
+				_ = srv.Stop(context.Background())
+				return nil, fmt.Errorf("受众注册不支持 %s", service)
+			}
+			for _, method := range info.Methods {
+				audienceMethods["/"+service+"/"+method.Name] = delegate
+			}
+		}
 	}
 	business := srv.GetServiceInfo()
 	for service := range internal {
@@ -260,4 +309,23 @@ func RegisterGRPCMethods(rpc *grpc.Server, desc *googlegrpc.ServiceDesc, srv any
 		}
 	}
 	rpc.RegisterService(&filtered, srv)
+}
+
+// audienceActor 在证书和调用方校验后绑定明确的业务主体，不附带上游令牌或 HTTP 会话。
+func audienceActor(next middleware.Handler) middleware.Handler {
+	return func(ctx context.Context, req any) (any, error) {
+		method, ok := googlegrpc.Method(ctx)
+		if _, verified := caller.FromContext(ctx); !ok || !verified {
+			return nil, fault.ErrorUnauthorized("verified workload required")
+		}
+		service, _, _ := strings.Cut(strings.TrimPrefix(method, "/"), "/")
+		ctx, err := meta.BindWorkloadActor(ctx, service)
+		if err != nil {
+			return nil, err
+		}
+		if a, ok := meta.ActorFromWorkload(ctx); ok && a.Identity != "" && !identity.ValidMemberIdentityCode(a.Identity) {
+			return nil, fault.ErrorBadRequest("invalid member identity")
+		}
+		return next(ctx, req)
+	}
 }

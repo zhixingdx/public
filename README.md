@@ -11,7 +11,29 @@ go list -m github.com/zhixingdx/public
 
 把源码中的导入路径写成 `github.com/zhixingdx/public/api/base/audit/v1`。执行 `go mod tidy` 后提交项目的 go.mod 和 go.sum，锁定实际解析版本。生产项目请使用已验证的整套版本标签。分支和组件标签按公开仓的提交解析，切换前核对实际选中的版本。
 
-公共 Proto 及依赖锁位于 api 目录。行业服务可使用 InternalService 的 gRPC 客户端，调用仍需受信网络、工作负载证书和对应方法的权限，租户边界由服务端校验。请勿将内部方法暴露为公网 HTTP 接口。
+## 行业服务和 BFF 调用
+
+公共 Proto 和依赖锁位于 api 目录。目标服务升级并启用 mTLS gRPC 后，可使用已声明的 Platform、Tenant 和 Member 客户端。Internal 仍按服务单独登记。通过 `rpcclient.ConnectWithConfig` 按目标服务建立连接，在应用生命周期内复用，在关闭时释放。
+
+下面用 `github.com/zhixingdx/public/api/base/dataset/v1` 的 `dataset` 客户端发起租户查询。BFF 已有经核验的入站上下文时，直接传入该 `ctx`。从业务任务开始时，用 `github.com/zhixingdx/public/pkg/middleware/meta` 写入可信业务信息。
+
+```go
+ctx = meta.InjectTenantID(ctx, tenantID)
+ctx = meta.ForceInjectRealm(ctx, realm)
+ctx = meta.SetStaffID(ctx, staffID)
+client := dataset.NewDatasetTenantServiceClient(conn)
+reply, err := client.LookupRegions(ctx, &dataset.DatasetTenantServiceLookupRegionsRequest{
+    Codes: []string{"CN"},
+})
+```
+
+平台员工所属单位与资源租户不同时，使用 `meta.SetStaffTenant(ctx, staffTenantID)` 单独设置所属单位。成员请求用 `meta.SetMemberID` 和 `meta.SetIdentity` 写入成员 ID 和当前身份代码。按域名读取站点时，用 `meta.SetValue(ctx, "site-host", host)` 传递已经核对的站点主机名。不同主体或租户使用独立上下文。客户端按本跳证书声明服务身份，不沿用上游服务名。
+
+普通业务读写、列表和脱敏摘要默认走 `normal`。仅对关键操作和须严格保护的读取使用 `sensitive`，如变更授权、轮换密钥、审批退款或解密读取原值。新增接口时核对实际副作用和响应投影，在服务的 `internal/server` 逐项声明，如 `server.WithSensitiveMethods("IamPlatformService.GrantRolePolicies")`。仅此方法使用 `sensitive` 名单，未标记的同名方法不受影响。部署可用 `server.grpc.access.overrides` 对单个方法替换名单，空名单拒绝调用。
+
+工作负载按每一跳单独准入。例如行业服务调用 A，A 再调用 B，行业服务只需获准访问 A。A 用自己的连接和证书调用 B，B 校验 A 的准入。保留原请求的 `ctx` 可以传递业务主体，但不会给行业服务授予直连 B 的权限。公告和知识库按部门筛选时，由相应服务自行查询 IAM，调用方无需提交部门列表。
+
+调用方负责外部用户的登录与操作授权，下游不重复执行 HTTP 权限中间件。业务所需的主体、租户、渠道、数据归属和会话凭据约束仍然生效。不要直接转发外部请求的身份头或令牌。
 
 ## 创建独立行业服务
 

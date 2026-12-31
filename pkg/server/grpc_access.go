@@ -108,15 +108,31 @@ func parseCallers(list *structpb.ListValue) (callerSet, error) {
 	return allowed, nil
 }
 
-// 在本监听器内建立别名索引。重名只使对应别名失效，完整路径仍可用于逐次判定。
+// isAudienceService 识别协议声明的三类面向用户的服务。
+func isAudienceService(service string) bool {
+	return strings.HasSuffix(service, "PlatformService") || strings.HasSuffix(service, "TenantService") || strings.HasSuffix(service, "MemberService")
+}
+
+// grpcMethods 为监听器建立别名索引。受众与内部方法重名时，已有内部策略仍只约束内部方法。
 type grpcMethods struct {
-	rules   map[string]callerSet
-	aliases map[string]string
+	rules    map[string]callerSet
+	aliases  map[string]string
+	internal map[string]string
 }
 
 func (m *grpcMethods) add(service, name string, normal callerSet) {
 	path := "/" + service + "/" + name
 	m.rules[path] = normal
+	if !isAudienceService(service) {
+		if m.internal == nil {
+			m.internal = make(map[string]string)
+		}
+		if _, ok := m.internal[name]; ok {
+			m.internal[name] = ""
+		} else {
+			m.internal[name] = path
+		}
+	}
 	short := service[strings.LastIndexByte(service, '.')+1:]
 	for _, alias := range []string{name, short + "." + name} {
 		if _, ok := m.aliases[alias]; ok {
@@ -131,6 +147,9 @@ func (m *grpcMethods) resolve(alias string, seen map[string]string) (string, err
 	path, ok := m.aliases[alias]
 	if !ok {
 		return "", fmt.Errorf("未注册的 gRPC 方法 %q", alias)
+	}
+	if path == "" {
+		path = m.internal[alias]
 	}
 	if path == "" {
 		return "", fmt.Errorf("gRPC 方法 %q 重名，须用唯一的 Service.Method", alias)

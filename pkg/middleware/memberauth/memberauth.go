@@ -125,8 +125,11 @@ func AuthMiddle(
 	}
 }
 
-// VerifiedIdentityCode 仅从已核验成员会话提取当前身份，访客或不完整会话返回 false。
+// VerifiedIdentityCode 从成员会话或受信的成员调用提取当前身份，访客或不完整会话返回 false。
 func VerifiedIdentityCode(ctx context.Context) (string, bool) {
+	if actor, ok := meta.ActorFromWorkload(ctx); ok && actor.Member != "" && identity.ValidMemberIdentityCode(actor.Identity) {
+		return actor.Identity, true
+	}
 	reply := verifiedReply(ctx)
 	// 业务通常另取元数据中的成员 ID 作为资产所有者，派生上下文不能换人复用身份。
 	id, err := meta.GetRequiredMemberID(ctx)
@@ -147,6 +150,9 @@ func GetAuth(ctx context.Context, commonLang *lang.CommonLang) (*pb.VerifySessio
 
 // GetID 从上下文读取已验证的租户成员 ID。
 func GetID(ctx context.Context, commonLang *lang.CommonLang) (string, error) {
+	if actor, ok := meta.ActorFromWorkload(ctx); ok && actor.Member != "" {
+		return actor.Member, nil
+	}
 	reply, err := GetAuth(ctx, commonLang)
 	if err != nil {
 		return "", err
