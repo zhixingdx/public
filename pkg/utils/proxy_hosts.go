@@ -124,3 +124,16 @@ func (trusted TrustedProxyCIDRs) SingleSource(r *http.Request, header string) ne
 	}
 	return source.Unmap()
 }
+
+// AcceptsPeer 仅按本跳 TCP 连接与部署登记的实例 DNS 校验，不信任客户端转发链。
+func (hosts TrustedProxyHosts) AcceptsPeer(r *http.Request) bool {
+	if len(hosts) == 0 || r == nil {
+		return false
+	}
+	remote, err := netip.ParseAddrPort(r.RemoteAddr)
+	if err != nil || remote.Addr().Zone() != "" {
+		return false
+	}
+	peer := remote.Addr().Unmap()
+	return isSourceAddress(peer) && hosts.resolve(r.Context(), peer).contains(peer)
+}

@@ -130,7 +130,7 @@ func (v *SessionVault) locate(ctx context.Context, b SessionBinding, handle stri
 	if handle == "" || len(handle) > 1024 {
 		return location{}, ErrSessionExpired
 	}
-	plain, err := v.keys.Open(ctx, v.scope("handle/"+binding), handle)
+	plain, err := v.keys.Open(ctx, v.scope(v.handleScope(ctx, binding)), handle)
 	var r receipt
 	realm, realmErr := meta.GetRealm(ctx)
 	if err != nil || realmErr != nil || json.Unmarshal([]byte(plain), &r) != nil || r.Realm != realm || r.Sequence == 0 || len(r.ID) != 64 {
@@ -150,7 +150,7 @@ func (v *SessionVault) seal(ctx context.Context, loc location, g Grant) (handle,
 		return "", "", ErrSessionStorage
 	}
 	defer clear(data)
-	handle, e = v.keys.Seal(ctx, v.scope("handle/"+loc.binding), string(h))
+	handle, e = v.keys.Seal(ctx, v.scope(v.handleScope(ctx, loc.binding)), string(h))
 	if e != nil {
 		return "", "", ErrSessionStorage
 	}

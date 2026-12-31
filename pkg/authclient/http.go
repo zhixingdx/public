@@ -94,6 +94,9 @@ func SetSessionCookie(ctx context.Context, scope CookieScope, tenantID string, t
 	if cookie.Valid() != nil {
 		return ErrSessionStorage
 	}
+	if m, ok := mobileFromContext(ctx); ok {
+		return m.deliver(ctx, scope, tenantID, t)
+	}
 	kh.SetCookie(ctx, cookie)
 	return nil
 }
@@ -102,6 +105,9 @@ func SetSessionCookie(ctx context.Context, scope CookieScope, tenantID string, t
 func ClearSessionCookie(ctx context.Context, scope CookieScope, tenantID string) {
 	cookie, err := sessionCookie(ctx, scope, tenantID)
 	if err != nil {
+		return
+	}
+	if _, ok := mobileFromContext(ctx); ok {
 		return
 	}
 	cookie.MaxAge = -1
@@ -133,7 +139,16 @@ func sameSiteRequest(r *http.Request) bool {
 // RefreshHandle 拒绝跨站及重复 Cookie，再取出当前目录的刷新句柄。
 func RefreshHandle(ctx context.Context, scope CookieScope, tenantID string) (string, error) {
 	r, ok := kh.RequestFromServerContext(ctx)
-	if !ok || !sameSiteRequest(r) {
+	if !ok {
+		return "", ErrSessionExpired
+	}
+	if m, isMobile := mobileFromContext(ctx); isMobile {
+		if m.scope != scope || m.tenant != tenantID || !strings.HasSuffix(r.URL.Path, "/sessions:refresh") || single(r.Header, mobileHandle) == "" {
+			return "", ErrSessionExpired
+		}
+		return single(r.Header, mobileHandle), nil
+	}
+	if !sameSiteRequest(r) {
 		return "", ErrSessionExpired
 	}
 	spec, err := sessionCookie(ctx, scope, tenantID)

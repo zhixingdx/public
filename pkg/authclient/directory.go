@@ -17,6 +17,7 @@ import (
 
 // DirectoryConfig 每套目录使用专用 mTLS 身份、公钥集及独立的会话加密文件。
 type DirectoryConfig struct {
+	Mobile       *MobileGateway  `json:"mobile,omitempty"`
 	Domain       identity.Domain `json:"domain"`
 	Namespace    string          `json:"namespace"`
 	Workload     string          `json:"workload"`
@@ -35,7 +36,7 @@ var errDirectory = errors.New("目录认证配置无效")
 
 // Validate 核查目录角色、专属身份和会话材料是否齐备。
 func (c DirectoryConfig) Validate() error {
-	if !meta.ValidWorkloadName(c.Workload) || !c.Cookie().valid() {
+	if (c.Mobile != nil && !c.Mobile.valid(c.Cookie())) || !meta.ValidWorkloadName(c.Workload) || !c.Cookie().valid() {
 		return errDirectory
 	}
 	u, err := url.Parse(c.Issuer)
