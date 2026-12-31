@@ -95,6 +95,7 @@ const OperationAiTenantServiceGetLiveStep = "/shared.ai.v1.AiTenantService/GetLi
 const OperationAiTenantServiceGetMediaPolicy = "/shared.ai.v1.AiTenantService/GetMediaPolicy"
 const OperationAiTenantServiceGetMyAgent = "/shared.ai.v1.AiTenantService/GetMyAgent"
 const OperationAiTenantServiceGetMyAgentChange = "/shared.ai.v1.AiTenantService/GetMyAgentChange"
+const OperationAiTenantServiceGetMyAnswerSpeechOffer = "/shared.ai.v1.AiTenantService/GetMyAnswerSpeechOffer"
 const OperationAiTenantServiceGetMyArtifact = "/shared.ai.v1.AiTenantService/GetMyArtifact"
 const OperationAiTenantServiceGetMyAttachment = "/shared.ai.v1.AiTenantService/GetMyAttachment"
 const OperationAiTenantServiceGetMyConversation = "/shared.ai.v1.AiTenantService/GetMyConversation"
@@ -261,7 +262,7 @@ type AiTenantServiceHTTPServer interface {
 	// CancelLiveStep 取消本人真实单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CancelLiveStep(context.Context, *AiTenantServiceCancelLiveStepRequest) (*AiTenantServiceCancelLiveStepResponse, error)
-	// CancelMySpeech 员工撤回未使用的票据，或停止已提交的本人听写。
+	// CancelMySpeech 员工撤回未使用的票据，或停止已提交的本人语音请求。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CancelMySpeech(context.Context, *AiTenantServiceCancelMySpeechRequest) (*AiTenantServiceCancelMySpeechResponse, error)
 	// CancelRun 按预期修订取消本人隔离试验或已授权的真实试跑。
@@ -303,7 +304,7 @@ type AiTenantServiceHTTPServer interface {
 	// CreateDigitalHuman 创建数字人形象
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateDigitalHuman(context.Context, *AiTenantServiceCreateDigitalHumanRequest) (*AiTenantServiceCreateDigitalHumanResponse, error)
-	// CreateMySpeechSession 签发广场上架或本人自建智能体短期流式语音会话凭证
+	// CreateMySpeechSession 签发广场上架或本人自建智能体短期听写凭证
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CreateMySpeechSession(context.Context, *AiTenantServiceCreateMySpeechSessionRequest) (*AiTenantServiceCreateMySpeechSessionResponse, error)
 	// CreateProvider 创建供应商及首个草稿
@@ -462,6 +463,9 @@ type AiTenantServiceHTTPServer interface {
 	// GetMyAgentChange 按本人命令号读取生效回执
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyAgentChange(context.Context, *AiTenantServiceGetMyAgentChangeRequest) (*AiTenantServiceGetMyAgentChangeResponse, error)
+	// GetMyAnswerSpeechOffer 查询当前员工可朗读的广场回答、音色和单段费用上限。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAnswerSpeechOffer(context.Context, *AiTenantServiceGetMyAnswerSpeechOfferRequest) (*AiTenantServiceGetMyAnswerSpeechOfferResponse, error)
 	// GetMyArtifact 获取本人 AI 生成产物详情与正文
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyArtifact(context.Context, *AiTenantServiceGetMyArtifactRequest) (*AiTenantServiceGetMyArtifactResponse, error)
@@ -477,7 +481,7 @@ type AiTenantServiceHTTPServer interface {
 	// GetMySpeechProfile 获取广场上架或本人自建智能体的语音与数字人配置
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechProfile(context.Context, *AiTenantServiceGetMySpeechProfileRequest) (*AiTenantServiceGetMySpeechProfileResponse, error)
-	// GetMySpeechReceipt 员工按请求号核对本人的听写回执。
+	// GetMySpeechReceipt 员工按请求号核对本人的听写或朗读回执。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechReceipt(context.Context, *AiTenantServiceGetMySpeechReceiptRequest) (*AiTenantServiceGetMySpeechReceiptResponse, error)
 	// GetMyTask 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
@@ -600,7 +604,7 @@ type AiTenantServiceHTTPServer interface {
 	// ListMyMessages 分页查询本人会话消息
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyMessages(context.Context, *AiTenantServiceListMyMessagesRequest) (*AiTenantServiceListMyMessagesResponse, error)
-	// ListMySpeechReceipts 员工按本渠道查询本人近期听写及待核记录。
+	// ListMySpeechReceipts 员工按本渠道查询本人近期语音及待核记录。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMySpeechReceipts(context.Context, *AiTenantServiceListMySpeechReceiptsRequest) (*AiTenantServiceListMySpeechReceiptsResponse, error)
 	// ListMyTasks 列出本人跨助手任务
@@ -660,7 +664,7 @@ type AiTenantServiceHTTPServer interface {
 	// PrepareLiveStep 预览真实节点单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PrepareLiveStep(context.Context, *AiTenantServicePrepareLiveStepRequest) (*AiTenantServicePrepareLiveStepResponse, error)
-	// PrepareMyAttachment 申请一次员工文本附件上传，仅限当前生效来源。
+	// PrepareMyAttachment 申请一次员工文本或图片附件上传，仅限当前生效来源。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	PrepareMyAttachment(context.Context, *AiTenantServicePrepareMyAttachmentRequest) (*AiTenantServicePrepareMyAttachmentResponse, error)
 	// PrepareReadonlyTrial 准备本人一次有界文本试跑，不产生真实调用。
@@ -822,7 +826,7 @@ type AiTenantServiceHTTPServer interface {
 	// SubmitMyMessageFeedback 提交本人消息反馈
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SubmitMyMessageFeedback(context.Context, *AiTenantServiceSubmitMyMessageFeedbackRequest) (*AiTenantServiceSubmitMyMessageFeedbackResponse, error)
-	// SynthesizeMySpeech 调用广场上架或本人自建智能体同步语音合成
+	// SynthesizeMySpeech 按当前本人可读的已完成回答合成一次音频。服务端回读正文，员工不得自带文本。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SynthesizeMySpeech(context.Context, *AiTenantServiceSynthesizeMySpeechRequest) (*AiTenantServiceSynthesizeMySpeechResponse, error)
 	// SynthesizeSpeech 调用租户智能体同步语音合成
@@ -852,7 +856,7 @@ type AiTenantServiceHTTPServer interface {
 	// UpdateDigitalHuman 更新数字人形象
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateDigitalHuman(context.Context, *AiTenantServiceUpdateDigitalHumanRequest) (*AiTenantServiceUpdateDigitalHumanResponse, error)
-	// UpdateMediaPolicy 按预期修订和掩码更新，两个能力独立失效。
+	// UpdateMediaPolicy 按预期修订和掩码更新，各项能力独立失效。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateMediaPolicy(context.Context, *AiTenantServiceUpdateMediaPolicyRequest) (*AiTenantServiceUpdateMediaPolicyResponse, error)
 	// UpdateVoiceTone 更新语音音色
@@ -1078,6 +1082,7 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/speech:streamAsr", _AiTenantService_StreamSpeechASR0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/speech:streamRealtime", _AiTenantService_StreamSpeechRealtime0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/ai/me/speechProfile", _AiTenantService_GetMySpeechProfile0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/answerSpeech:quote", _AiTenantService_GetMyAnswerSpeechOffer0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/speech:synthesize", _AiTenantService_SynthesizeMySpeech0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/speechSessions", _AiTenantService_CreateMySpeechSession0_HTTP_Handler(srv))
 }
@@ -5324,6 +5329,25 @@ func _AiTenantService_GetMySpeechProfile0_HTTP_Handler(srv AiTenantServiceHTTPSe
 	}
 }
 
+func _AiTenantService_GetMyAnswerSpeechOffer0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceGetMyAnswerSpeechOfferRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceGetMyAnswerSpeechOffer)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyAnswerSpeechOffer(ctx, req.(*AiTenantServiceGetMyAnswerSpeechOfferRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceGetMyAnswerSpeechOfferResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _AiTenantService_SynthesizeMySpeech0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceSynthesizeMySpeechRequest
@@ -5393,7 +5417,7 @@ type AiTenantServiceHTTPClient interface {
 	// CancelLiveStep 取消本人真实单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CancelLiveStep(ctx context.Context, req *AiTenantServiceCancelLiveStepRequest, opts ...http.CallOption) (rsp *AiTenantServiceCancelLiveStepResponse, err error)
-	// CancelMySpeech 员工撤回未使用的票据，或停止已提交的本人听写。
+	// CancelMySpeech 员工撤回未使用的票据，或停止已提交的本人语音请求。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CancelMySpeech(ctx context.Context, req *AiTenantServiceCancelMySpeechRequest, opts ...http.CallOption) (rsp *AiTenantServiceCancelMySpeechResponse, err error)
 	// CancelRun 按预期修订取消本人隔离试验或已授权的真实试跑。
@@ -5435,7 +5459,7 @@ type AiTenantServiceHTTPClient interface {
 	// CreateDigitalHuman 创建数字人形象
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateDigitalHuman(ctx context.Context, req *AiTenantServiceCreateDigitalHumanRequest, opts ...http.CallOption) (rsp *AiTenantServiceCreateDigitalHumanResponse, err error)
-	// CreateMySpeechSession 签发广场上架或本人自建智能体短期流式语音会话凭证
+	// CreateMySpeechSession 签发广场上架或本人自建智能体短期听写凭证
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CreateMySpeechSession(ctx context.Context, req *AiTenantServiceCreateMySpeechSessionRequest, opts ...http.CallOption) (rsp *AiTenantServiceCreateMySpeechSessionResponse, err error)
 	// CreateProvider 创建供应商及首个草稿
@@ -5594,6 +5618,9 @@ type AiTenantServiceHTTPClient interface {
 	// GetMyAgentChange 按本人命令号读取生效回执
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyAgentChange(ctx context.Context, req *AiTenantServiceGetMyAgentChangeRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyAgentChangeResponse, err error)
+	// GetMyAnswerSpeechOffer 查询当前员工可朗读的广场回答、音色和单段费用上限。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAnswerSpeechOffer(ctx context.Context, req *AiTenantServiceGetMyAnswerSpeechOfferRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyAnswerSpeechOfferResponse, err error)
 	// GetMyArtifact 获取本人 AI 生成产物详情与正文
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyArtifact(ctx context.Context, req *AiTenantServiceGetMyArtifactRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyArtifactResponse, err error)
@@ -5609,7 +5636,7 @@ type AiTenantServiceHTTPClient interface {
 	// GetMySpeechProfile 获取广场上架或本人自建智能体的语音与数字人配置
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechProfile(ctx context.Context, req *AiTenantServiceGetMySpeechProfileRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMySpeechProfileResponse, err error)
-	// GetMySpeechReceipt 员工按请求号核对本人的听写回执。
+	// GetMySpeechReceipt 员工按请求号核对本人的听写或朗读回执。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechReceipt(ctx context.Context, req *AiTenantServiceGetMySpeechReceiptRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMySpeechReceiptResponse, err error)
 	// GetMyTask 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
@@ -5732,7 +5759,7 @@ type AiTenantServiceHTTPClient interface {
 	// ListMyMessages 分页查询本人会话消息
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyMessages(ctx context.Context, req *AiTenantServiceListMyMessagesRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMyMessagesResponse, err error)
-	// ListMySpeechReceipts 员工按本渠道查询本人近期听写及待核记录。
+	// ListMySpeechReceipts 员工按本渠道查询本人近期语音及待核记录。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMySpeechReceipts(ctx context.Context, req *AiTenantServiceListMySpeechReceiptsRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMySpeechReceiptsResponse, err error)
 	// ListMyTasks 列出本人跨助手任务
@@ -5792,7 +5819,7 @@ type AiTenantServiceHTTPClient interface {
 	// PrepareLiveStep 预览真实节点单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PrepareLiveStep(ctx context.Context, req *AiTenantServicePrepareLiveStepRequest, opts ...http.CallOption) (rsp *AiTenantServicePrepareLiveStepResponse, err error)
-	// PrepareMyAttachment 申请一次员工文本附件上传，仅限当前生效来源。
+	// PrepareMyAttachment 申请一次员工文本或图片附件上传，仅限当前生效来源。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	PrepareMyAttachment(ctx context.Context, req *AiTenantServicePrepareMyAttachmentRequest, opts ...http.CallOption) (rsp *AiTenantServicePrepareMyAttachmentResponse, err error)
 	// PrepareReadonlyTrial 准备本人一次有界文本试跑，不产生真实调用。
@@ -5954,7 +5981,7 @@ type AiTenantServiceHTTPClient interface {
 	// SubmitMyMessageFeedback 提交本人消息反馈
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SubmitMyMessageFeedback(ctx context.Context, req *AiTenantServiceSubmitMyMessageFeedbackRequest, opts ...http.CallOption) (rsp *AiTenantServiceSubmitMyMessageFeedbackResponse, err error)
-	// SynthesizeMySpeech 调用广场上架或本人自建智能体同步语音合成
+	// SynthesizeMySpeech 按当前本人可读的已完成回答合成一次音频。服务端回读正文，员工不得自带文本。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SynthesizeMySpeech(ctx context.Context, req *AiTenantServiceSynthesizeMySpeechRequest, opts ...http.CallOption) (rsp *AiTenantServiceSynthesizeMySpeechResponse, err error)
 	// SynthesizeSpeech 调用租户智能体同步语音合成
@@ -5984,7 +6011,7 @@ type AiTenantServiceHTTPClient interface {
 	// UpdateDigitalHuman 更新数字人形象
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateDigitalHuman(ctx context.Context, req *AiTenantServiceUpdateDigitalHumanRequest, opts ...http.CallOption) (rsp *AiTenantServiceUpdateDigitalHumanResponse, err error)
-	// UpdateMediaPolicy 按预期修订和掩码更新，两个能力独立失效。
+	// UpdateMediaPolicy 按预期修订和掩码更新，各项能力独立失效。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateMediaPolicy(ctx context.Context, req *AiTenantServiceUpdateMediaPolicyRequest, opts ...http.CallOption) (rsp *AiTenantServiceUpdateMediaPolicyResponse, err error)
 	// UpdateVoiceTone 更新语音音色
@@ -6196,7 +6223,7 @@ func (c *AiTenantServiceHTTPClientImpl) CancelLiveStep(ctx context.Context, in *
 	return &out, nil
 }
 
-// CancelMySpeech 员工撤回未使用的票据，或停止已提交的本人听写。
+// CancelMySpeech 员工撤回未使用的票据，或停止已提交的本人语音请求。
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) CancelMySpeech(ctx context.Context, in *AiTenantServiceCancelMySpeechRequest, opts ...http.CallOption) (*AiTenantServiceCancelMySpeechResponse, error) {
 	var out AiTenantServiceCancelMySpeechResponse
@@ -6462,7 +6489,7 @@ func (c *AiTenantServiceHTTPClientImpl) CreateDigitalHuman(ctx context.Context, 
 	return &out, nil
 }
 
-// CreateMySpeechSession 签发广场上架或本人自建智能体短期流式语音会话凭证
+// CreateMySpeechSession 签发广场上架或本人自建智能体短期听写凭证
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) CreateMySpeechSession(ctx context.Context, in *AiTenantServiceCreateMySpeechSessionRequest, opts ...http.CallOption) (*AiTenantServiceCreateMySpeechSessionResponse, error) {
 	var out AiTenantServiceCreateMySpeechSessionResponse
@@ -7453,6 +7480,25 @@ func (c *AiTenantServiceHTTPClientImpl) GetMyAgentChange(ctx context.Context, in
 	return &out, nil
 }
 
+// GetMyAnswerSpeechOffer 查询当前员工可朗读的广场回答、音色和单段费用上限。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) GetMyAnswerSpeechOffer(ctx context.Context, in *AiTenantServiceGetMyAnswerSpeechOfferRequest, opts ...http.CallOption) (*AiTenantServiceGetMyAnswerSpeechOfferResponse, error) {
+	var out AiTenantServiceGetMyAnswerSpeechOfferResponse
+	pattern := "/api/tenant/v1/shared/ai/me/answerSpeech:quote"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceGetMyAnswerSpeechOffer),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetMyArtifact 获取本人 AI 生成产物详情与正文
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) GetMyArtifact(ctx context.Context, in *AiTenantServiceGetMyArtifactRequest, opts ...http.CallOption) (*AiTenantServiceGetMyArtifactResponse, error) {
@@ -7544,7 +7590,7 @@ func (c *AiTenantServiceHTTPClientImpl) GetMySpeechProfile(ctx context.Context, 
 	return &out, nil
 }
 
-// GetMySpeechReceipt 员工按请求号核对本人的听写回执。
+// GetMySpeechReceipt 员工按请求号核对本人的听写或朗读回执。
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) GetMySpeechReceipt(ctx context.Context, in *AiTenantServiceGetMySpeechReceiptRequest, opts ...http.CallOption) (*AiTenantServiceGetMySpeechReceiptResponse, error) {
 	var out AiTenantServiceGetMySpeechReceiptResponse
@@ -8308,7 +8354,7 @@ func (c *AiTenantServiceHTTPClientImpl) ListMyMessages(ctx context.Context, in *
 	return &out, nil
 }
 
-// ListMySpeechReceipts 员工按本渠道查询本人近期听写及待核记录。
+// ListMySpeechReceipts 员工按本渠道查询本人近期语音及待核记录。
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) ListMySpeechReceipts(ctx context.Context, in *AiTenantServiceListMySpeechReceiptsRequest, opts ...http.CallOption) (*AiTenantServiceListMySpeechReceiptsResponse, error) {
 	var out AiTenantServiceListMySpeechReceiptsResponse
@@ -8688,7 +8734,7 @@ func (c *AiTenantServiceHTTPClientImpl) PrepareLiveStep(ctx context.Context, in 
 	return &out, nil
 }
 
-// PrepareMyAttachment 申请一次员工文本附件上传，仅限当前生效来源。
+// PrepareMyAttachment 申请一次员工文本或图片附件上传，仅限当前生效来源。
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) PrepareMyAttachment(ctx context.Context, in *AiTenantServicePrepareMyAttachmentRequest, opts ...http.CallOption) (*AiTenantServicePrepareMyAttachmentResponse, error) {
 	var out AiTenantServicePrepareMyAttachmentResponse
@@ -9714,7 +9760,7 @@ func (c *AiTenantServiceHTTPClientImpl) SubmitMyMessageFeedback(ctx context.Cont
 	return &out, nil
 }
 
-// SynthesizeMySpeech 调用广场上架或本人自建智能体同步语音合成
+// SynthesizeMySpeech 按当前本人可读的已完成回答合成一次音频。服务端回读正文，员工不得自带文本。
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) SynthesizeMySpeech(ctx context.Context, in *AiTenantServiceSynthesizeMySpeechRequest, opts ...http.CallOption) (*AiTenantServiceSynthesizeMySpeechResponse, error) {
 	var out AiTenantServiceSynthesizeMySpeechResponse
@@ -9904,7 +9950,7 @@ func (c *AiTenantServiceHTTPClientImpl) UpdateDigitalHuman(ctx context.Context, 
 	return &out, nil
 }
 
-// UpdateMediaPolicy 按预期修订和掩码更新，两个能力独立失效。
+// UpdateMediaPolicy 按预期修订和掩码更新，各项能力独立失效。
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) UpdateMediaPolicy(ctx context.Context, in *AiTenantServiceUpdateMediaPolicyRequest, opts ...http.CallOption) (*AiTenantServiceUpdateMediaPolicyResponse, error) {
 	var out AiTenantServiceUpdateMediaPolicyResponse

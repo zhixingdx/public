@@ -2128,8 +2128,10 @@ type MyMessageInfo struct {
 	OntologyReferences  []*MyOntologyReference  `protobuf:"bytes,9,rep,name=ontology_references,json=ontologyReferences,proto3" json:"ontology_references,omitempty"`
 	TaskId              string                  `protobuf:"bytes,10,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
 	ClientMessageId     string                  `protobuf:"bytes,11,opt,name=client_message_id,json=clientMessageId,proto3" json:"client_message_id,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// 仅指示是否可尝试朗读，报价及合成仍逐次复核权限。
+	TtsAvailable  bool `protobuf:"varint,12,opt,name=tts_available,json=ttsAvailable,proto3" json:"tts_available,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MyMessageInfo) Reset() {
@@ -2237,6 +2239,13 @@ func (x *MyMessageInfo) GetClientMessageId() string {
 		return x.ClientMessageId
 	}
 	return ""
+}
+
+func (x *MyMessageInfo) GetTtsAvailable() bool {
+	if x != nil {
+		return x.TtsAvailable
+	}
+	return false
 }
 
 type MyMessageList struct {
@@ -9999,19 +10008,15 @@ func (x *TextToSpeechRequest) GetPitchRatio() float64 {
 	return 0
 }
 
+// 原单只绑定用户选择的本人回答、实际音色、报价和唯一请求号。
 type MyTextToSpeechRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 同一业务请求重试必须沿用原调用号。
-	ReqId           string  `protobuf:"bytes,10,opt,name=req_id,json=reqId,proto3" json:"req_id,omitempty"`
-	PublicationId   string  `protobuf:"bytes,1,opt,name=publication_id,json=publicationId,proto3" json:"publication_id,omitempty"`
-	PersonalAgentId string  `protobuf:"bytes,2,opt,name=personal_agent_id,json=personalAgentId,proto3" json:"personal_agent_id,omitempty"`
-	VoiceToneId     string  `protobuf:"bytes,3,opt,name=voice_tone_id,json=voiceToneId,proto3" json:"voice_tone_id,omitempty"`
-	Text            string  `protobuf:"bytes,4,opt,name=text,proto3" json:"text,omitempty"`
-	Encoding        string  `protobuf:"bytes,5,opt,name=encoding,proto3" json:"encoding,omitempty"`
-	SampleRate      int32   `protobuf:"varint,6,opt,name=sample_rate,json=sampleRate,proto3" json:"sample_rate,omitempty"`
-	SpeedRatio      float64 `protobuf:"fixed64,7,opt,name=speed_ratio,json=speedRatio,proto3" json:"speed_ratio,omitempty"`
-	VolumeRatio     float64 `protobuf:"fixed64,8,opt,name=volume_ratio,json=volumeRatio,proto3" json:"volume_ratio,omitempty"`
-	PitchRatio      float64 `protobuf:"fixed64,9,opt,name=pitch_ratio,json=pitchRatio,proto3" json:"pitch_ratio,omitempty"`
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	PublicationId   string                 `protobuf:"bytes,1,opt,name=publication_id,json=publicationId,proto3" json:"publication_id,omitempty"`
+	ConversationId  string                 `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	MessageId       string                 `protobuf:"bytes,3,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	VoiceToneId     string                 `protobuf:"bytes,4,opt,name=voice_tone_id,json=voiceToneId,proto3" json:"voice_tone_id,omitempty"`
+	ReqId           string                 `protobuf:"bytes,5,opt,name=req_id,json=reqId,proto3" json:"req_id,omitempty"`
+	ExpectedQuoteId string                 `protobuf:"bytes,6,opt,name=expected_quote_id,json=expectedQuoteId,proto3" json:"expected_quote_id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -10046,13 +10051,6 @@ func (*MyTextToSpeechRequest) Descriptor() ([]byte, []int) {
 	return file_shared_ai_v1_message_agent_proto_rawDescGZIP(), []int{124}
 }
 
-func (x *MyTextToSpeechRequest) GetReqId() string {
-	if x != nil {
-		return x.ReqId
-	}
-	return ""
-}
-
 func (x *MyTextToSpeechRequest) GetPublicationId() string {
 	if x != nil {
 		return x.PublicationId
@@ -10060,9 +10058,16 @@ func (x *MyTextToSpeechRequest) GetPublicationId() string {
 	return ""
 }
 
-func (x *MyTextToSpeechRequest) GetPersonalAgentId() string {
+func (x *MyTextToSpeechRequest) GetConversationId() string {
 	if x != nil {
-		return x.PersonalAgentId
+		return x.ConversationId
+	}
+	return ""
+}
+
+func (x *MyTextToSpeechRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
 	}
 	return ""
 }
@@ -10074,46 +10079,18 @@ func (x *MyTextToSpeechRequest) GetVoiceToneId() string {
 	return ""
 }
 
-func (x *MyTextToSpeechRequest) GetText() string {
+func (x *MyTextToSpeechRequest) GetReqId() string {
 	if x != nil {
-		return x.Text
+		return x.ReqId
 	}
 	return ""
 }
 
-func (x *MyTextToSpeechRequest) GetEncoding() string {
+func (x *MyTextToSpeechRequest) GetExpectedQuoteId() string {
 	if x != nil {
-		return x.Encoding
+		return x.ExpectedQuoteId
 	}
 	return ""
-}
-
-func (x *MyTextToSpeechRequest) GetSampleRate() int32 {
-	if x != nil {
-		return x.SampleRate
-	}
-	return 0
-}
-
-func (x *MyTextToSpeechRequest) GetSpeedRatio() float64 {
-	if x != nil {
-		return x.SpeedRatio
-	}
-	return 0
-}
-
-func (x *MyTextToSpeechRequest) GetVolumeRatio() float64 {
-	if x != nil {
-		return x.VolumeRatio
-	}
-	return 0
-}
-
-func (x *MyTextToSpeechRequest) GetPitchRatio() float64 {
-	if x != nil {
-		return x.PitchRatio
-	}
-	return 0
 }
 
 type TextToSpeechReply struct {
@@ -24219,7 +24196,7 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"\x06params\x18\b \x03(\v2-.shared.ai.v1.MyOntologyReference.ParamsEntryR\x06params\x1a9\n" +
 	"\vParamsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xf5\x03\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x9a\x04\n" +
 	"\rMyMessageInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06prompt\x18\x02 \x01(\tR\x06prompt\x12\x16\n" +
@@ -24232,7 +24209,8 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"\x13ontology_references\x18\t \x03(\v2!.shared.ai.v1.MyOntologyReferenceR\x12ontologyReferences\x12\x17\n" +
 	"\atask_id\x18\n" +
 	" \x01(\tR\x06taskId\x12*\n" +
-	"\x11client_message_id\x18\v \x01(\tR\x0fclientMessageId\"[\n" +
+	"\x11client_message_id\x18\v \x01(\tR\x0fclientMessageId\x12#\n" +
+	"\rtts_available\x18\f \x01(\bR\fttsAvailable\"[\n" +
 	"\rMyMessageList\x12/\n" +
 	"\x04data\x18\x01 \x03(\v2\x1b.shared.ai.v1.MyMessageInfoR\x04data\x12\x19\n" +
 	"\bhas_more\x18\x02 \x01(\bR\ahasMore\"\\\n" +
@@ -25008,22 +24986,15 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"speedRatio\x12:\n" +
 	"\fvolume_ratio\x18\a \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\b@)\x00\x00\x00\x00\x00\x00\x00\x00R\vvolumeRatio\x128\n" +
 	"\vpitch_ratio\x18\b \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\b@)\x00\x00\x00\x00\x00\x00\x00\x00R\n" +
-	"pitchRatio\"\x9e\x04\n" +
-	"\x15MyTextToSpeechRequest\x123\n" +
-	"\x06req_id\x18\n" +
-	" \x01(\tB\x1c\xbaH\x19r\x172\x15^[a-zA-Z0-9_-]{1,64}$R\x05reqId\x12.\n" +
-	"\x0epublication_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\rpublicationId\x123\n" +
-	"\x11personal_agent_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\x0fpersonalAgentId\x12+\n" +
-	"\rvoice_tone_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\vvoiceToneId\x12\"\n" +
-	"\x04text\x18\x04 \x01(\tB\x0e\xbaH\vr\t\x10\x01\x18\xa0\x1f(\x80\x80\x01R\x04text\x12<\n" +
-	"\bencoding\x18\x05 \x01(\tB \xbaH\x1dr\x1bR\x00R\x03mp3R\x03wavR\x03pcmR\bogg_opusR\bencoding\x12,\n" +
-	"\vsample_rate\x18\x06 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\xf7\x02(\x00R\n" +
-	"sampleRate\x128\n" +
-	"\vspeed_ratio\x18\a \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\x10@)\x00\x00\x00\x00\x00\x00\x00\x00R\n" +
-	"speedRatio\x12:\n" +
-	"\fvolume_ratio\x18\b \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\b@)\x00\x00\x00\x00\x00\x00\x00\x00R\vvolumeRatio\x128\n" +
-	"\vpitch_ratio\x18\t \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\b@)\x00\x00\x00\x00\x00\x00\x00\x00R\n" +
-	"pitchRatio\"\xdf\x01\n" +
+	"pitchRatio\"\xce\x02\n" +
+	"\x15MyTextToSpeechRequest\x120\n" +
+	"\x0epublication_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\rpublicationId\x122\n" +
+	"\x0fconversation_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x0econversationId\x12(\n" +
+	"\n" +
+	"message_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\tmessageId\x12-\n" +
+	"\rvoice_tone_id\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\vvoiceToneId\x123\n" +
+	"\x06req_id\x18\x05 \x01(\tB\x1c\xbaH\x19r\x172\x15^[a-zA-Z0-9_-]{1,64}$R\x05reqId\x12A\n" +
+	"\x11expected_quote_id\x18\x06 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x0fexpectedQuoteId\"\xdf\x01\n" +
 	"\x11TextToSpeechReply\x12\x15\n" +
 	"\x06req_id\x18\x01 \x01(\tR\x05reqId\x12\"\n" +
 	"\rvoice_tone_id\x18\x02 \x01(\tR\vvoiceToneId\x12\x1a\n" +
@@ -25033,12 +25004,11 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"sampleRate\x12\x14\n" +
 	"\x05audio\x18\x06 \x01(\fR\x05audio\x12\x1f\n" +
 	"\vduration_ms\x18\a \x01(\x03R\n" +
-	"durationMs\"\xc7\x02\n" +
+	"durationMs\"\xbb\x02\n" +
 	"\x1cCreateMySpeechSessionRequest\x12.\n" +
 	"\x0epublication_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\rpublicationId\x123\n" +
-	"\x11personal_agent_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\x0fpersonalAgentId\x12@\n" +
-	"\x06scopes\x18\x03 \x03(\tB(\xbaH%\x92\x01\"\b\x01\x10\x01\x18\x01\"\x1ar\x18R\n" +
-	"speech:ttsR\n" +
+	"\x11personal_agent_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\x0fpersonalAgentId\x124\n" +
+	"\x06scopes\x18\x03 \x03(\tB\x1c\xbaH\x19\x92\x01\x16\b\x01\x10\x01\x18\x01\"\x0er\fR\n" +
 	"speech:asrR\x06scopes\x12+\n" +
 	"\vttl_seconds\x18\x04 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xac\x02(\x00R\n" +

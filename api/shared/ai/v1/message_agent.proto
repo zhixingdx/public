@@ -353,6 +353,8 @@ message MyMessageInfo {
   repeated MyOntologyReference ontology_references = 9;
   string task_id = 10;
   string client_message_id = 11;
+  // 仅指示是否可尝试朗读，报价及合成仍逐次复核权限。
+  bool tts_available = 12;
 }
 
 message MyMessageList {
@@ -1718,42 +1720,14 @@ message TextToSpeechRequest {
   }];
 }
 
+// 原单只绑定用户选择的本人回答、实际音色、报价和唯一请求号。
 message MyTextToSpeechRequest {
-  // 同一业务请求重试必须沿用原调用号。
-  string req_id = 10 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{1,64}$"];
-  string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
-  string personal_agent_id = 2 [(buf.validate.field).string = {max_bytes: 63}];
-  string voice_tone_id = 3 [(buf.validate.field).string = {max_bytes: 63}];
-  string text = 4 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 4000
-    max_bytes: 16384
-  }];
-  string encoding = 5 [(buf.validate.field).string = {
-    in: [
-      "",
-      "mp3",
-      "wav",
-      "pcm",
-      "ogg_opus"
-    ]
-  }];
-  int32 sample_rate = 6 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 48000
-  }];
-  double speed_ratio = 7 [(buf.validate.field).double = {
-    gte: 0
-    lte: 4
-  }];
-  double volume_ratio = 8 [(buf.validate.field).double = {
-    gte: 0
-    lte: 3
-  }];
-  double pitch_ratio = 9 [(buf.validate.field).double = {
-    gte: 0
-    lte: 3
-  }];
+  string publication_id = 1 [(buf.validate.field).string = {min_len: 1 max_len: 15}];
+  string conversation_id = 2 [(buf.validate.field).string = {min_len: 1 max_len: 15}];
+  string message_id = 3 [(buf.validate.field).string = {min_len: 1 max_len: 15}];
+  string voice_tone_id = 4 [(buf.validate.field).string = {min_len: 1 max_len: 15}];
+  string req_id = 5 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{1,64}$"];
+  string expected_quote_id = 6 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
 }
 
 message TextToSpeechReply {
@@ -1776,7 +1750,6 @@ message CreateMySpeechSessionRequest {
     items: {
       string: {
         in: [
-          "speech:tts",
           "speech:asr"
         ]
       }

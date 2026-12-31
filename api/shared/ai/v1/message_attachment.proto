@@ -9,7 +9,7 @@ import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;aiv1";
 
-// 员工一次文本附件，来源二选一。申请号只用于幂等，不能当作读取授权。
+// 员工单次文本或图片附件，来源二选一。申请号只用于幂等，不能当作读取授权。
 message PrepareMyAttachmentRequest {
   string request_id = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9._-]{1,96}$"}];
   string personal_agent_id = 2 [(buf.validate.field).string.max_len = 15];
@@ -18,7 +18,7 @@ message PrepareMyAttachmentRequest {
   int64 personal_revision = 5 [(buf.validate.field).int64.gte = 0];
   int64 policy_revision = 6 [(buf.validate.field).int64.gt = 0];
   string name = 7 [(buf.validate.field).string = {min_len: 1 max_bytes: 255}];
-  int64 size_bytes = 8 [(buf.validate.field).int64 = {gt: 0 lte: 32768}];
+  int64 size_bytes = 8 [(buf.validate.field).int64 = {gt: 0 lte: 2097152}];
   string sha256 = 9 [(buf.validate.field).string = {pattern: "^[a-f0-9]{64}$"}];
   // 来自当前员工卡片，绑定接收方、报价和输入边界。
   string expected_offer_id = 10 [(buf.validate.field).string = {pattern: "^[a-f0-9]{64}$"}];

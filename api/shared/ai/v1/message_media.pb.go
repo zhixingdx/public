@@ -35,6 +35,12 @@ type MediaPolicyReply struct {
 	AttachmentSources   []string               `protobuf:"bytes,5,rep,name=attachment_sources,json=attachmentSources,proto3" json:"attachment_sources,omitempty"`
 	SpeechAvailable     bool                   `protobuf:"varint,6,opt,name=speech_available,json=speechAvailable,proto3" json:"speech_available,omitempty"`
 	AttachmentAvailable bool                   `protobuf:"varint,7,opt,name=attachment_available,json=attachmentAvailable,proto3" json:"attachment_available,omitempty"`
+	ImageEnabled        bool                   `protobuf:"varint,8,opt,name=image_enabled,json=imageEnabled,proto3" json:"image_enabled,omitempty"`
+	ImageSources        []string               `protobuf:"bytes,9,rep,name=image_sources,json=imageSources,proto3" json:"image_sources,omitempty"`
+	ImageAvailable      bool                   `protobuf:"varint,10,opt,name=image_available,json=imageAvailable,proto3" json:"image_available,omitempty"`
+	TtsEnabled          bool                   `protobuf:"varint,11,opt,name=tts_enabled,json=ttsEnabled,proto3" json:"tts_enabled,omitempty"`
+	TtsSources          []string               `protobuf:"bytes,12,rep,name=tts_sources,json=ttsSources,proto3" json:"tts_sources,omitempty"`
+	TtsAvailable        bool                   `protobuf:"varint,13,opt,name=tts_available,json=ttsAvailable,proto3" json:"tts_available,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -118,6 +124,48 @@ func (x *MediaPolicyReply) GetAttachmentAvailable() bool {
 	return false
 }
 
+func (x *MediaPolicyReply) GetImageEnabled() bool {
+	if x != nil {
+		return x.ImageEnabled
+	}
+	return false
+}
+
+func (x *MediaPolicyReply) GetImageSources() []string {
+	if x != nil {
+		return x.ImageSources
+	}
+	return nil
+}
+
+func (x *MediaPolicyReply) GetImageAvailable() bool {
+	if x != nil {
+		return x.ImageAvailable
+	}
+	return false
+}
+
+func (x *MediaPolicyReply) GetTtsEnabled() bool {
+	if x != nil {
+		return x.TtsEnabled
+	}
+	return false
+}
+
+func (x *MediaPolicyReply) GetTtsSources() []string {
+	if x != nil {
+		return x.TtsSources
+	}
+	return nil
+}
+
+func (x *MediaPolicyReply) GetTtsAvailable() bool {
+	if x != nil {
+		return x.TtsAvailable
+	}
+	return false
+}
+
 // 首次更新使用修订 0。仅允许更新掩码指定的设置，允许显式关闭。
 type UpdateMediaPolicyRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
@@ -127,6 +175,10 @@ type UpdateMediaPolicyRequest struct {
 	AttachmentEnabled bool                   `protobuf:"varint,4,opt,name=attachment_enabled,json=attachmentEnabled,proto3" json:"attachment_enabled,omitempty"`
 	SpeechSources     []string               `protobuf:"bytes,5,rep,name=speech_sources,json=speechSources,proto3" json:"speech_sources,omitempty"`
 	AttachmentSources []string               `protobuf:"bytes,6,rep,name=attachment_sources,json=attachmentSources,proto3" json:"attachment_sources,omitempty"`
+	ImageEnabled      bool                   `protobuf:"varint,7,opt,name=image_enabled,json=imageEnabled,proto3" json:"image_enabled,omitempty"`
+	ImageSources      []string               `protobuf:"bytes,8,rep,name=image_sources,json=imageSources,proto3" json:"image_sources,omitempty"`
+	TtsEnabled        bool                   `protobuf:"varint,9,opt,name=tts_enabled,json=ttsEnabled,proto3" json:"tts_enabled,omitempty"`
+	TtsSources        []string               `protobuf:"bytes,10,rep,name=tts_sources,json=ttsSources,proto3" json:"tts_sources,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -203,11 +255,39 @@ func (x *UpdateMediaPolicyRequest) GetAttachmentSources() []string {
 	return nil
 }
 
+func (x *UpdateMediaPolicyRequest) GetImageEnabled() bool {
+	if x != nil {
+		return x.ImageEnabled
+	}
+	return false
+}
+
+func (x *UpdateMediaPolicyRequest) GetImageSources() []string {
+	if x != nil {
+		return x.ImageSources
+	}
+	return nil
+}
+
+func (x *UpdateMediaPolicyRequest) GetTtsEnabled() bool {
+	if x != nil {
+		return x.TtsEnabled
+	}
+	return false
+}
+
+func (x *UpdateMediaPolicyRequest) GetTtsSources() []string {
+	if x != nil {
+		return x.TtsSources
+	}
+	return nil
+}
+
 var File_shared_ai_v1_message_media_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_message_media_proto_rawDesc = "" +
 	"\n" +
-	" shared/ai/v1/message_media.proto\x12\fshared.ai.v1\x1a google/protobuf/field_mask.proto\"\xb8\x02\n" +
+	" shared/ai/v1/message_media.proto\x12\fshared.ai.v1\x1a google/protobuf/field_mask.proto\"\x92\x04\n" +
 	"\x10MediaPolicyReply\x12\x1a\n" +
 	"\brevision\x18\x01 \x01(\x03R\brevision\x12%\n" +
 	"\x0espeech_enabled\x18\x02 \x01(\bR\rspeechEnabled\x12-\n" +
@@ -215,7 +295,16 @@ const file_shared_ai_v1_message_media_proto_rawDesc = "" +
 	"\x0espeech_sources\x18\x04 \x03(\tR\rspeechSources\x12-\n" +
 	"\x12attachment_sources\x18\x05 \x03(\tR\x11attachmentSources\x12)\n" +
 	"\x10speech_available\x18\x06 \x01(\bR\x0fspeechAvailable\x121\n" +
-	"\x14attachment_available\x18\a \x01(\bR\x13attachmentAvailable\"\xb0\x02\n" +
+	"\x14attachment_available\x18\a \x01(\bR\x13attachmentAvailable\x12#\n" +
+	"\rimage_enabled\x18\b \x01(\bR\fimageEnabled\x12#\n" +
+	"\rimage_sources\x18\t \x03(\tR\fimageSources\x12'\n" +
+	"\x0fimage_available\x18\n" +
+	" \x01(\bR\x0eimageAvailable\x12\x1f\n" +
+	"\vtts_enabled\x18\v \x01(\bR\n" +
+	"ttsEnabled\x12\x1f\n" +
+	"\vtts_sources\x18\f \x03(\tR\n" +
+	"ttsSources\x12#\n" +
+	"\rtts_available\x18\r \x01(\bR\fttsAvailable\"\xbc\x03\n" +
 	"\x18UpdateMediaPolicyRequest\x12+\n" +
 	"\x11expected_revision\x18\x01 \x01(\x03R\x10expectedRevision\x12;\n" +
 	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskR\n" +
@@ -223,7 +312,14 @@ const file_shared_ai_v1_message_media_proto_rawDesc = "" +
 	"\x0espeech_enabled\x18\x03 \x01(\bR\rspeechEnabled\x12-\n" +
 	"\x12attachment_enabled\x18\x04 \x01(\bR\x11attachmentEnabled\x12%\n" +
 	"\x0espeech_sources\x18\x05 \x03(\tR\rspeechSources\x12-\n" +
-	"\x12attachment_sources\x18\x06 \x03(\tR\x11attachmentSourcesB3Z1github.com/zhixingdx/public/api/shared/ai/v1;aiv1b\x06proto3"
+	"\x12attachment_sources\x18\x06 \x03(\tR\x11attachmentSources\x12#\n" +
+	"\rimage_enabled\x18\a \x01(\bR\fimageEnabled\x12#\n" +
+	"\rimage_sources\x18\b \x03(\tR\fimageSources\x12\x1f\n" +
+	"\vtts_enabled\x18\t \x01(\bR\n" +
+	"ttsEnabled\x12\x1f\n" +
+	"\vtts_sources\x18\n" +
+	" \x03(\tR\n" +
+	"ttsSourcesB3Z1github.com/zhixingdx/public/api/shared/ai/v1;aiv1b\x06proto3"
 
 var (
 	file_shared_ai_v1_message_media_proto_rawDescOnce sync.Once

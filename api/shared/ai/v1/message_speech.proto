@@ -22,6 +22,7 @@ message MySpeechOffer {
 
 message MySpeechRequest {
   string req_id = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,64}$"}];
+  string purpose = 2 [(buf.validate.field).string = {in: ["asr", "tts"]}];
 }
 
 message ListMySpeechReceiptsRequest {
@@ -44,9 +45,35 @@ message MySpeechReceipt {
   optional int64 charged_micros = 8;
   google.protobuf.Timestamp created_at = 9;
   google.protobuf.Timestamp updated_at = 10;
+  // asr 听写或 tts 回答朗读。交付只表明服务端进度。
+  string purpose = 11;
 }
 
 message ListMySpeechReceiptsReply {
   repeated MySpeechReceipt data = 1;
   string next = 2;
+}
+
+// 按本人广场会话的消息编号询价，未选音色时按现行绑定确定默认音色。
+message MyAnswerSpeechRequest {
+  string publication_id = 1 [(buf.validate.field).string = {min_len: 1 max_len: 15}];
+  string conversation_id = 2 [(buf.validate.field).string = {min_len: 1 max_len: 15}];
+  string message_id = 3 [(buf.validate.field).string = {min_len: 1 max_len: 15}];
+  string voice_tone_id = 4 [(buf.validate.field).string.max_len = 15];
+}
+
+// 仅展示已获准的单段朗读边界，报价不返回原始正文或上游凭据。
+message MyAnswerSpeechOffer {
+  string quote_id = 1;
+  string voice_tone_id = 2;
+  string voice_tone_title = 3;
+  string source = 4;
+  string recipient_label = 5;
+  string charge_mode = 6;
+  int64 max_charge_micros = 7;
+  int32 characters = 8;
+  int32 text_bytes = 9;
+  int32 max_characters = 10;
+  int32 max_text_bytes = 11;
+  google.protobuf.Timestamp expires_at = 12;
 }

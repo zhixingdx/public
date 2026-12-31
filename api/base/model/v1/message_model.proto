@@ -152,8 +152,10 @@ message Plan {
   int64 max_media_bytes = 29;
   // 仅合成部署返回本版本允许的音色标识。不得用自由文本指定任意上游音色。
   repeated string speech_voices = 30;
-  // ASR 的有效执行时限，调用方据此预留收尾时间。
+  // 语音计划的有效执行时限，调用方据此预留收尾时间。
   int32 timeout_seconds = 31;
+  // 员工视觉问答已核准的单图像素数。未核实计量上界时不提供。
+  int64 max_image_pixels = 32;
 }
 
 message AvailableReply { repeated Plan data = 1; }
@@ -629,8 +631,10 @@ message ResolvePlanResponse {
   int64 max_media_bytes = 29;
   // 仅合成部署返回本版本允许的音色标识。不得用自由文本指定任意上游音色。
   repeated string speech_voices = 30;
-  // ASR 的有效执行时限，调用方据此预留收尾时间。
+  // 语音计划的有效执行时限，调用方据此预留收尾时间。
   int32 timeout_seconds = 31;
+  // 员工视觉问答已核准的单图像素数。未核实计量上界时不提供。
+  int64 max_image_pixels = 32;
 }
 
 // 由 ResolveRequest 派生，供 ResolvePlan 使用。
@@ -683,8 +687,10 @@ message CheckPlanResponse {
   int64 max_media_bytes = 29;
   // 仅合成部署返回本版本允许的音色标识。不得用自由文本指定任意上游音色。
   repeated string speech_voices = 30;
-  // ASR 的有效执行时限，调用方据此预留收尾时间。
+  // 语音计划的有效执行时限，调用方据此预留收尾时间。
   int32 timeout_seconds = 31;
+  // 员工视觉问答已核准的单图像素数。未核实计量上界时不提供。
+  int64 max_image_pixels = 32;
 }
 
 // 由 CheckRequest 派生，供 CheckPlan 使用。

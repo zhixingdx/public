@@ -230,6 +230,7 @@ const (
 	AiTenantService_StreamSpeechASR_FullMethodName                 = "/shared.ai.v1.AiTenantService/StreamSpeechASR"
 	AiTenantService_StreamSpeechRealtime_FullMethodName            = "/shared.ai.v1.AiTenantService/StreamSpeechRealtime"
 	AiTenantService_GetMySpeechProfile_FullMethodName              = "/shared.ai.v1.AiTenantService/GetMySpeechProfile"
+	AiTenantService_GetMyAnswerSpeechOffer_FullMethodName          = "/shared.ai.v1.AiTenantService/GetMyAnswerSpeechOffer"
 	AiTenantService_SynthesizeMySpeech_FullMethodName              = "/shared.ai.v1.AiTenantService/SynthesizeMySpeech"
 	AiTenantService_CreateMySpeechSession_FullMethodName           = "/shared.ai.v1.AiTenantService/CreateMySpeechSession"
 )
@@ -474,19 +475,19 @@ type AiTenantServiceClient interface {
 	// 查询本单位本渠道员工工作台媒体设置。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetMediaPolicy(ctx context.Context, in *AiTenantServiceGetMediaPolicyRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMediaPolicyResponse, error)
-	// 按预期修订和掩码更新，两个能力独立失效。
+	// 按预期修订和掩码更新，各项能力独立失效。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateMediaPolicy(ctx context.Context, in *AiTenantServiceUpdateMediaPolicyRequest, opts ...grpc.CallOption) (*AiTenantServiceUpdateMediaPolicyResponse, error)
-	// 员工按请求号核对本人的听写回执。
+	// 员工按请求号核对本人的听写或朗读回执。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechReceipt(ctx context.Context, in *AiTenantServiceGetMySpeechReceiptRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMySpeechReceiptResponse, error)
-	// 员工按本渠道查询本人近期听写及待核记录。
+	// 员工按本渠道查询本人近期语音及待核记录。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMySpeechReceipts(ctx context.Context, in *AiTenantServiceListMySpeechReceiptsRequest, opts ...grpc.CallOption) (*AiTenantServiceListMySpeechReceiptsResponse, error)
-	// 员工撤回未使用的票据，或停止已提交的本人听写。
+	// 员工撤回未使用的票据，或停止已提交的本人语音请求。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CancelMySpeech(ctx context.Context, in *AiTenantServiceCancelMySpeechRequest, opts ...grpc.CallOption) (*AiTenantServiceCancelMySpeechResponse, error)
-	// 申请一次员工文本附件上传，仅限当前生效来源。
+	// 申请一次员工文本或图片附件上传，仅限当前生效来源。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	PrepareMyAttachment(ctx context.Context, in *AiTenantServicePrepareMyAttachmentRequest, opts ...grpc.CallOption) (*AiTenantServicePrepareMyAttachmentResponse, error)
 	// 确认本人上传。仅在原件校验通过后允许发送。
@@ -867,10 +868,13 @@ type AiTenantServiceClient interface {
 	// 获取广场上架或本人自建智能体的语音与数字人配置
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechProfile(ctx context.Context, in *AiTenantServiceGetMySpeechProfileRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMySpeechProfileResponse, error)
-	// 调用广场上架或本人自建智能体同步语音合成
+	// 查询当前员工可朗读的广场回答、音色和单段费用上限。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAnswerSpeechOffer(ctx context.Context, in *AiTenantServiceGetMyAnswerSpeechOfferRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyAnswerSpeechOfferResponse, error)
+	// 按当前本人可读的已完成回答合成一次音频。服务端回读正文，员工不得自带文本。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SynthesizeMySpeech(ctx context.Context, in *AiTenantServiceSynthesizeMySpeechRequest, opts ...grpc.CallOption) (*AiTenantServiceSynthesizeMySpeechResponse, error)
-	// 签发广场上架或本人自建智能体短期流式语音会话凭证
+	// 签发广场上架或本人自建智能体短期听写凭证
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CreateMySpeechSession(ctx context.Context, in *AiTenantServiceCreateMySpeechSessionRequest, opts ...grpc.CallOption) (*AiTenantServiceCreateMySpeechSessionResponse, error)
 }
@@ -2973,6 +2977,16 @@ func (c *aiTenantServiceClient) GetMySpeechProfile(ctx context.Context, in *AiTe
 	return out, nil
 }
 
+func (c *aiTenantServiceClient) GetMyAnswerSpeechOffer(ctx context.Context, in *AiTenantServiceGetMyAnswerSpeechOfferRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyAnswerSpeechOfferResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceGetMyAnswerSpeechOfferResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_GetMyAnswerSpeechOffer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *aiTenantServiceClient) SynthesizeMySpeech(ctx context.Context, in *AiTenantServiceSynthesizeMySpeechRequest, opts ...grpc.CallOption) (*AiTenantServiceSynthesizeMySpeechResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AiTenantServiceSynthesizeMySpeechResponse)
@@ -3233,19 +3247,19 @@ type AiTenantServiceServer interface {
 	// 查询本单位本渠道员工工作台媒体设置。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetMediaPolicy(context.Context, *AiTenantServiceGetMediaPolicyRequest) (*AiTenantServiceGetMediaPolicyResponse, error)
-	// 按预期修订和掩码更新，两个能力独立失效。
+	// 按预期修订和掩码更新，各项能力独立失效。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateMediaPolicy(context.Context, *AiTenantServiceUpdateMediaPolicyRequest) (*AiTenantServiceUpdateMediaPolicyResponse, error)
-	// 员工按请求号核对本人的听写回执。
+	// 员工按请求号核对本人的听写或朗读回执。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechReceipt(context.Context, *AiTenantServiceGetMySpeechReceiptRequest) (*AiTenantServiceGetMySpeechReceiptResponse, error)
-	// 员工按本渠道查询本人近期听写及待核记录。
+	// 员工按本渠道查询本人近期语音及待核记录。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMySpeechReceipts(context.Context, *AiTenantServiceListMySpeechReceiptsRequest) (*AiTenantServiceListMySpeechReceiptsResponse, error)
-	// 员工撤回未使用的票据，或停止已提交的本人听写。
+	// 员工撤回未使用的票据，或停止已提交的本人语音请求。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CancelMySpeech(context.Context, *AiTenantServiceCancelMySpeechRequest) (*AiTenantServiceCancelMySpeechResponse, error)
-	// 申请一次员工文本附件上传，仅限当前生效来源。
+	// 申请一次员工文本或图片附件上传，仅限当前生效来源。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	PrepareMyAttachment(context.Context, *AiTenantServicePrepareMyAttachmentRequest) (*AiTenantServicePrepareMyAttachmentResponse, error)
 	// 确认本人上传。仅在原件校验通过后允许发送。
@@ -3626,10 +3640,13 @@ type AiTenantServiceServer interface {
 	// 获取广场上架或本人自建智能体的语音与数字人配置
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechProfile(context.Context, *AiTenantServiceGetMySpeechProfileRequest) (*AiTenantServiceGetMySpeechProfileResponse, error)
-	// 调用广场上架或本人自建智能体同步语音合成
+	// 查询当前员工可朗读的广场回答、音色和单段费用上限。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAnswerSpeechOffer(context.Context, *AiTenantServiceGetMyAnswerSpeechOfferRequest) (*AiTenantServiceGetMyAnswerSpeechOfferResponse, error)
+	// 按当前本人可读的已完成回答合成一次音频。服务端回读正文，员工不得自带文本。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SynthesizeMySpeech(context.Context, *AiTenantServiceSynthesizeMySpeechRequest) (*AiTenantServiceSynthesizeMySpeechResponse, error)
-	// 签发广场上架或本人自建智能体短期流式语音会话凭证
+	// 签发广场上架或本人自建智能体短期听写凭证
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CreateMySpeechSession(context.Context, *AiTenantServiceCreateMySpeechSessionRequest) (*AiTenantServiceCreateMySpeechSessionResponse, error)
 	mustEmbedUnimplementedAiTenantServiceServer()
@@ -4268,6 +4285,9 @@ func (UnimplementedAiTenantServiceServer) StreamSpeechRealtime(context.Context, 
 }
 func (UnimplementedAiTenantServiceServer) GetMySpeechProfile(context.Context, *AiTenantServiceGetMySpeechProfileRequest) (*AiTenantServiceGetMySpeechProfileResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetMySpeechProfile not implemented")
+}
+func (UnimplementedAiTenantServiceServer) GetMyAnswerSpeechOffer(context.Context, *AiTenantServiceGetMyAnswerSpeechOfferRequest) (*AiTenantServiceGetMyAnswerSpeechOfferResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyAnswerSpeechOffer not implemented")
 }
 func (UnimplementedAiTenantServiceServer) SynthesizeMySpeech(context.Context, *AiTenantServiceSynthesizeMySpeechRequest) (*AiTenantServiceSynthesizeMySpeechResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SynthesizeMySpeech not implemented")
@@ -8058,6 +8078,24 @@ func _AiTenantService_GetMySpeechProfile_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AiTenantService_GetMyAnswerSpeechOffer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceGetMyAnswerSpeechOfferRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).GetMyAnswerSpeechOffer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_GetMyAnswerSpeechOffer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).GetMyAnswerSpeechOffer(ctx, req.(*AiTenantServiceGetMyAnswerSpeechOfferRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AiTenantService_SynthesizeMySpeech_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AiTenantServiceSynthesizeMySpeechRequest)
 	if err := dec(in); err != nil {
@@ -8936,6 +8974,10 @@ var AiTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMySpeechProfile",
 			Handler:    _AiTenantService_GetMySpeechProfile_Handler,
+		},
+		{
+			MethodName: "GetMyAnswerSpeechOffer",
+			Handler:    _AiTenantService_GetMyAnswerSpeechOffer_Handler,
 		},
 		{
 			MethodName: "SynthesizeMySpeech",

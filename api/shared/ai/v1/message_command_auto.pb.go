@@ -71,6 +71,12 @@ type AiTenantServiceGetMediaPolicyResponse struct {
 	AttachmentSources   []string               `protobuf:"bytes,5,rep,name=attachment_sources,json=attachmentSources,proto3" json:"attachment_sources,omitempty"`
 	SpeechAvailable     bool                   `protobuf:"varint,6,opt,name=speech_available,json=speechAvailable,proto3" json:"speech_available,omitempty"`
 	AttachmentAvailable bool                   `protobuf:"varint,7,opt,name=attachment_available,json=attachmentAvailable,proto3" json:"attachment_available,omitempty"`
+	ImageEnabled        bool                   `protobuf:"varint,8,opt,name=image_enabled,json=imageEnabled,proto3" json:"image_enabled,omitempty"`
+	ImageSources        []string               `protobuf:"bytes,9,rep,name=image_sources,json=imageSources,proto3" json:"image_sources,omitempty"`
+	ImageAvailable      bool                   `protobuf:"varint,10,opt,name=image_available,json=imageAvailable,proto3" json:"image_available,omitempty"`
+	TtsEnabled          bool                   `protobuf:"varint,11,opt,name=tts_enabled,json=ttsEnabled,proto3" json:"tts_enabled,omitempty"`
+	TtsSources          []string               `protobuf:"bytes,12,rep,name=tts_sources,json=ttsSources,proto3" json:"tts_sources,omitempty"`
+	TtsAvailable        bool                   `protobuf:"varint,13,opt,name=tts_available,json=ttsAvailable,proto3" json:"tts_available,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -154,6 +160,48 @@ func (x *AiTenantServiceGetMediaPolicyResponse) GetAttachmentAvailable() bool {
 	return false
 }
 
+func (x *AiTenantServiceGetMediaPolicyResponse) GetImageEnabled() bool {
+	if x != nil {
+		return x.ImageEnabled
+	}
+	return false
+}
+
+func (x *AiTenantServiceGetMediaPolicyResponse) GetImageSources() []string {
+	if x != nil {
+		return x.ImageSources
+	}
+	return nil
+}
+
+func (x *AiTenantServiceGetMediaPolicyResponse) GetImageAvailable() bool {
+	if x != nil {
+		return x.ImageAvailable
+	}
+	return false
+}
+
+func (x *AiTenantServiceGetMediaPolicyResponse) GetTtsEnabled() bool {
+	if x != nil {
+		return x.TtsEnabled
+	}
+	return false
+}
+
+func (x *AiTenantServiceGetMediaPolicyResponse) GetTtsSources() []string {
+	if x != nil {
+		return x.TtsSources
+	}
+	return nil
+}
+
+func (x *AiTenantServiceGetMediaPolicyResponse) GetTtsAvailable() bool {
+	if x != nil {
+		return x.TtsAvailable
+	}
+	return false
+}
+
 type AiTenantServiceUpdateMediaPolicyRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	ExpectedRevision  int64                  `protobuf:"varint,1,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
@@ -162,6 +210,10 @@ type AiTenantServiceUpdateMediaPolicyRequest struct {
 	AttachmentEnabled bool                   `protobuf:"varint,4,opt,name=attachment_enabled,json=attachmentEnabled,proto3" json:"attachment_enabled,omitempty"`
 	SpeechSources     []string               `protobuf:"bytes,5,rep,name=speech_sources,json=speechSources,proto3" json:"speech_sources,omitempty"`
 	AttachmentSources []string               `protobuf:"bytes,6,rep,name=attachment_sources,json=attachmentSources,proto3" json:"attachment_sources,omitempty"`
+	ImageEnabled      bool                   `protobuf:"varint,7,opt,name=image_enabled,json=imageEnabled,proto3" json:"image_enabled,omitempty"`
+	ImageSources      []string               `protobuf:"bytes,8,rep,name=image_sources,json=imageSources,proto3" json:"image_sources,omitempty"`
+	TtsEnabled        bool                   `protobuf:"varint,9,opt,name=tts_enabled,json=ttsEnabled,proto3" json:"tts_enabled,omitempty"`
+	TtsSources        []string               `protobuf:"bytes,10,rep,name=tts_sources,json=ttsSources,proto3" json:"tts_sources,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -238,6 +290,34 @@ func (x *AiTenantServiceUpdateMediaPolicyRequest) GetAttachmentSources() []strin
 	return nil
 }
 
+func (x *AiTenantServiceUpdateMediaPolicyRequest) GetImageEnabled() bool {
+	if x != nil {
+		return x.ImageEnabled
+	}
+	return false
+}
+
+func (x *AiTenantServiceUpdateMediaPolicyRequest) GetImageSources() []string {
+	if x != nil {
+		return x.ImageSources
+	}
+	return nil
+}
+
+func (x *AiTenantServiceUpdateMediaPolicyRequest) GetTtsEnabled() bool {
+	if x != nil {
+		return x.TtsEnabled
+	}
+	return false
+}
+
+func (x *AiTenantServiceUpdateMediaPolicyRequest) GetTtsSources() []string {
+	if x != nil {
+		return x.TtsSources
+	}
+	return nil
+}
+
 type AiTenantServiceUpdateMediaPolicyResponse struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	Revision            int64                  `protobuf:"varint,1,opt,name=revision,proto3" json:"revision,omitempty"`
@@ -247,6 +327,12 @@ type AiTenantServiceUpdateMediaPolicyResponse struct {
 	AttachmentSources   []string               `protobuf:"bytes,5,rep,name=attachment_sources,json=attachmentSources,proto3" json:"attachment_sources,omitempty"`
 	SpeechAvailable     bool                   `protobuf:"varint,6,opt,name=speech_available,json=speechAvailable,proto3" json:"speech_available,omitempty"`
 	AttachmentAvailable bool                   `protobuf:"varint,7,opt,name=attachment_available,json=attachmentAvailable,proto3" json:"attachment_available,omitempty"`
+	ImageEnabled        bool                   `protobuf:"varint,8,opt,name=image_enabled,json=imageEnabled,proto3" json:"image_enabled,omitempty"`
+	ImageSources        []string               `protobuf:"bytes,9,rep,name=image_sources,json=imageSources,proto3" json:"image_sources,omitempty"`
+	ImageAvailable      bool                   `protobuf:"varint,10,opt,name=image_available,json=imageAvailable,proto3" json:"image_available,omitempty"`
+	TtsEnabled          bool                   `protobuf:"varint,11,opt,name=tts_enabled,json=ttsEnabled,proto3" json:"tts_enabled,omitempty"`
+	TtsSources          []string               `protobuf:"bytes,12,rep,name=tts_sources,json=ttsSources,proto3" json:"tts_sources,omitempty"`
+	TtsAvailable        bool                   `protobuf:"varint,13,opt,name=tts_available,json=ttsAvailable,proto3" json:"tts_available,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -330,9 +416,52 @@ func (x *AiTenantServiceUpdateMediaPolicyResponse) GetAttachmentAvailable() bool
 	return false
 }
 
+func (x *AiTenantServiceUpdateMediaPolicyResponse) GetImageEnabled() bool {
+	if x != nil {
+		return x.ImageEnabled
+	}
+	return false
+}
+
+func (x *AiTenantServiceUpdateMediaPolicyResponse) GetImageSources() []string {
+	if x != nil {
+		return x.ImageSources
+	}
+	return nil
+}
+
+func (x *AiTenantServiceUpdateMediaPolicyResponse) GetImageAvailable() bool {
+	if x != nil {
+		return x.ImageAvailable
+	}
+	return false
+}
+
+func (x *AiTenantServiceUpdateMediaPolicyResponse) GetTtsEnabled() bool {
+	if x != nil {
+		return x.TtsEnabled
+	}
+	return false
+}
+
+func (x *AiTenantServiceUpdateMediaPolicyResponse) GetTtsSources() []string {
+	if x != nil {
+		return x.TtsSources
+	}
+	return nil
+}
+
+func (x *AiTenantServiceUpdateMediaPolicyResponse) GetTtsAvailable() bool {
+	if x != nil {
+		return x.TtsAvailable
+	}
+	return false
+}
+
 type AiTenantServiceGetMySpeechReceiptRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ReqId         string                 `protobuf:"bytes,1,opt,name=req_id,json=reqId,proto3" json:"req_id,omitempty"`
+	Purpose       string                 `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -374,6 +503,13 @@ func (x *AiTenantServiceGetMySpeechReceiptRequest) GetReqId() string {
 	return ""
 }
 
+func (x *AiTenantServiceGetMySpeechReceiptRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
 type AiTenantServiceGetMySpeechReceiptResponse struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	ReqId           string                 `protobuf:"bytes,1,opt,name=req_id,json=reqId,proto3" json:"req_id,omitempty"`
@@ -386,8 +522,10 @@ type AiTenantServiceGetMySpeechReceiptResponse struct {
 	ChargedMicros   *int64                 `protobuf:"varint,8,opt,name=charged_micros,json=chargedMicros,proto3,oneof" json:"charged_micros,omitempty"`
 	CreatedAt       *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt       *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// asr 听写或 tts 回答朗读。交付只表明服务端进度。
+	Purpose       string `protobuf:"bytes,11,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AiTenantServiceGetMySpeechReceiptResponse) Reset() {
@@ -488,6 +626,13 @@ func (x *AiTenantServiceGetMySpeechReceiptResponse) GetUpdatedAt() *timestamppb.
 		return x.UpdatedAt
 	}
 	return nil
+}
+
+func (x *AiTenantServiceGetMySpeechReceiptResponse) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
 }
 
 type AiTenantServiceListMySpeechReceiptsRequest struct {
@@ -597,6 +742,7 @@ func (x *AiTenantServiceListMySpeechReceiptsResponse) GetNext() string {
 type AiTenantServiceCancelMySpeechRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ReqId         string                 `protobuf:"bytes,1,opt,name=req_id,json=reqId,proto3" json:"req_id,omitempty"`
+	Purpose       string                 `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -638,6 +784,13 @@ func (x *AiTenantServiceCancelMySpeechRequest) GetReqId() string {
 	return ""
 }
 
+func (x *AiTenantServiceCancelMySpeechRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
 type AiTenantServiceCancelMySpeechResponse struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	ReqId           string                 `protobuf:"bytes,1,opt,name=req_id,json=reqId,proto3" json:"req_id,omitempty"`
@@ -650,8 +803,10 @@ type AiTenantServiceCancelMySpeechResponse struct {
 	ChargedMicros   *int64                 `protobuf:"varint,8,opt,name=charged_micros,json=chargedMicros,proto3,oneof" json:"charged_micros,omitempty"`
 	CreatedAt       *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt       *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// asr 听写或 tts 回答朗读。交付只表明服务端进度。
+	Purpose       string `protobuf:"bytes,11,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AiTenantServiceCancelMySpeechResponse) Reset() {
@@ -752,6 +907,13 @@ func (x *AiTenantServiceCancelMySpeechResponse) GetUpdatedAt() *timestamppb.Time
 		return x.UpdatedAt
 	}
 	return nil
+}
+
+func (x *AiTenantServiceCancelMySpeechResponse) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
 }
 
 type AiTenantServicePrepareMyAttachmentRequest struct {
@@ -21830,26 +21992,221 @@ func (x *AiTenantServiceGetMySpeechProfileResponse) GetAsr() *MySpeechOffer {
 	return nil
 }
 
+type AiTenantServiceGetMyAnswerSpeechOfferRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	PublicationId  string                 `protobuf:"bytes,1,opt,name=publication_id,json=publicationId,proto3" json:"publication_id,omitempty"`
+	ConversationId string                 `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	MessageId      string                 `protobuf:"bytes,3,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	VoiceToneId    string                 `protobuf:"bytes,4,opt,name=voice_tone_id,json=voiceToneId,proto3" json:"voice_tone_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferRequest) Reset() {
+	*x = AiTenantServiceGetMyAnswerSpeechOfferRequest{}
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[264]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AiTenantServiceGetMyAnswerSpeechOfferRequest) ProtoMessage() {}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[264]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AiTenantServiceGetMyAnswerSpeechOfferRequest.ProtoReflect.Descriptor instead.
+func (*AiTenantServiceGetMyAnswerSpeechOfferRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{264}
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferRequest) GetPublicationId() string {
+	if x != nil {
+		return x.PublicationId
+	}
+	return ""
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferRequest) GetConversationId() string {
+	if x != nil {
+		return x.ConversationId
+	}
+	return ""
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferRequest) GetVoiceToneId() string {
+	if x != nil {
+		return x.VoiceToneId
+	}
+	return ""
+}
+
+type AiTenantServiceGetMyAnswerSpeechOfferResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	QuoteId         string                 `protobuf:"bytes,1,opt,name=quote_id,json=quoteId,proto3" json:"quote_id,omitempty"`
+	VoiceToneId     string                 `protobuf:"bytes,2,opt,name=voice_tone_id,json=voiceToneId,proto3" json:"voice_tone_id,omitempty"`
+	VoiceToneTitle  string                 `protobuf:"bytes,3,opt,name=voice_tone_title,json=voiceToneTitle,proto3" json:"voice_tone_title,omitempty"`
+	Source          string                 `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
+	RecipientLabel  string                 `protobuf:"bytes,5,opt,name=recipient_label,json=recipientLabel,proto3" json:"recipient_label,omitempty"`
+	ChargeMode      string                 `protobuf:"bytes,6,opt,name=charge_mode,json=chargeMode,proto3" json:"charge_mode,omitempty"`
+	MaxChargeMicros int64                  `protobuf:"varint,7,opt,name=max_charge_micros,json=maxChargeMicros,proto3" json:"max_charge_micros,omitempty"`
+	Characters      int32                  `protobuf:"varint,8,opt,name=characters,proto3" json:"characters,omitempty"`
+	TextBytes       int32                  `protobuf:"varint,9,opt,name=text_bytes,json=textBytes,proto3" json:"text_bytes,omitempty"`
+	MaxCharacters   int32                  `protobuf:"varint,10,opt,name=max_characters,json=maxCharacters,proto3" json:"max_characters,omitempty"`
+	MaxTextBytes    int32                  `protobuf:"varint,11,opt,name=max_text_bytes,json=maxTextBytes,proto3" json:"max_text_bytes,omitempty"`
+	ExpiresAt       *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) Reset() {
+	*x = AiTenantServiceGetMyAnswerSpeechOfferResponse{}
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[265]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AiTenantServiceGetMyAnswerSpeechOfferResponse) ProtoMessage() {}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[265]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AiTenantServiceGetMyAnswerSpeechOfferResponse.ProtoReflect.Descriptor instead.
+func (*AiTenantServiceGetMyAnswerSpeechOfferResponse) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{265}
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetQuoteId() string {
+	if x != nil {
+		return x.QuoteId
+	}
+	return ""
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetVoiceToneId() string {
+	if x != nil {
+		return x.VoiceToneId
+	}
+	return ""
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetVoiceToneTitle() string {
+	if x != nil {
+		return x.VoiceToneTitle
+	}
+	return ""
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetRecipientLabel() string {
+	if x != nil {
+		return x.RecipientLabel
+	}
+	return ""
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetMaxChargeMicros() int64 {
+	if x != nil {
+		return x.MaxChargeMicros
+	}
+	return 0
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetCharacters() int32 {
+	if x != nil {
+		return x.Characters
+	}
+	return 0
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetTextBytes() int32 {
+	if x != nil {
+		return x.TextBytes
+	}
+	return 0
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetMaxCharacters() int32 {
+	if x != nil {
+		return x.MaxCharacters
+	}
+	return 0
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetMaxTextBytes() int32 {
+	if x != nil {
+		return x.MaxTextBytes
+	}
+	return 0
+}
+
+func (x *AiTenantServiceGetMyAnswerSpeechOfferResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
 type AiTenantServiceSynthesizeMySpeechRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 同一业务请求重试必须沿用原调用号。
-	ReqId           string  `protobuf:"bytes,10,opt,name=req_id,json=reqId,proto3" json:"req_id,omitempty"`
-	PublicationId   string  `protobuf:"bytes,1,opt,name=publication_id,json=publicationId,proto3" json:"publication_id,omitempty"`
-	PersonalAgentId string  `protobuf:"bytes,2,opt,name=personal_agent_id,json=personalAgentId,proto3" json:"personal_agent_id,omitempty"`
-	VoiceToneId     string  `protobuf:"bytes,3,opt,name=voice_tone_id,json=voiceToneId,proto3" json:"voice_tone_id,omitempty"`
-	Text            string  `protobuf:"bytes,4,opt,name=text,proto3" json:"text,omitempty"`
-	Encoding        string  `protobuf:"bytes,5,opt,name=encoding,proto3" json:"encoding,omitempty"`
-	SampleRate      int32   `protobuf:"varint,6,opt,name=sample_rate,json=sampleRate,proto3" json:"sample_rate,omitempty"`
-	SpeedRatio      float64 `protobuf:"fixed64,7,opt,name=speed_ratio,json=speedRatio,proto3" json:"speed_ratio,omitempty"`
-	VolumeRatio     float64 `protobuf:"fixed64,8,opt,name=volume_ratio,json=volumeRatio,proto3" json:"volume_ratio,omitempty"`
-	PitchRatio      float64 `protobuf:"fixed64,9,opt,name=pitch_ratio,json=pitchRatio,proto3" json:"pitch_ratio,omitempty"`
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	PublicationId   string                 `protobuf:"bytes,1,opt,name=publication_id,json=publicationId,proto3" json:"publication_id,omitempty"`
+	ConversationId  string                 `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	MessageId       string                 `protobuf:"bytes,3,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	VoiceToneId     string                 `protobuf:"bytes,4,opt,name=voice_tone_id,json=voiceToneId,proto3" json:"voice_tone_id,omitempty"`
+	ReqId           string                 `protobuf:"bytes,5,opt,name=req_id,json=reqId,proto3" json:"req_id,omitempty"`
+	ExpectedQuoteId string                 `protobuf:"bytes,6,opt,name=expected_quote_id,json=expectedQuoteId,proto3" json:"expected_quote_id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
 
 func (x *AiTenantServiceSynthesizeMySpeechRequest) Reset() {
 	*x = AiTenantServiceSynthesizeMySpeechRequest{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[264]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[266]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21861,7 +22218,7 @@ func (x *AiTenantServiceSynthesizeMySpeechRequest) String() string {
 func (*AiTenantServiceSynthesizeMySpeechRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceSynthesizeMySpeechRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[264]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[266]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21874,14 +22231,7 @@ func (x *AiTenantServiceSynthesizeMySpeechRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceSynthesizeMySpeechRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceSynthesizeMySpeechRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{264}
-}
-
-func (x *AiTenantServiceSynthesizeMySpeechRequest) GetReqId() string {
-	if x != nil {
-		return x.ReqId
-	}
-	return ""
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{266}
 }
 
 func (x *AiTenantServiceSynthesizeMySpeechRequest) GetPublicationId() string {
@@ -21891,9 +22241,16 @@ func (x *AiTenantServiceSynthesizeMySpeechRequest) GetPublicationId() string {
 	return ""
 }
 
-func (x *AiTenantServiceSynthesizeMySpeechRequest) GetPersonalAgentId() string {
+func (x *AiTenantServiceSynthesizeMySpeechRequest) GetConversationId() string {
 	if x != nil {
-		return x.PersonalAgentId
+		return x.ConversationId
+	}
+	return ""
+}
+
+func (x *AiTenantServiceSynthesizeMySpeechRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
 	}
 	return ""
 }
@@ -21905,46 +22262,18 @@ func (x *AiTenantServiceSynthesizeMySpeechRequest) GetVoiceToneId() string {
 	return ""
 }
 
-func (x *AiTenantServiceSynthesizeMySpeechRequest) GetText() string {
+func (x *AiTenantServiceSynthesizeMySpeechRequest) GetReqId() string {
 	if x != nil {
-		return x.Text
+		return x.ReqId
 	}
 	return ""
 }
 
-func (x *AiTenantServiceSynthesizeMySpeechRequest) GetEncoding() string {
+func (x *AiTenantServiceSynthesizeMySpeechRequest) GetExpectedQuoteId() string {
 	if x != nil {
-		return x.Encoding
+		return x.ExpectedQuoteId
 	}
 	return ""
-}
-
-func (x *AiTenantServiceSynthesizeMySpeechRequest) GetSampleRate() int32 {
-	if x != nil {
-		return x.SampleRate
-	}
-	return 0
-}
-
-func (x *AiTenantServiceSynthesizeMySpeechRequest) GetSpeedRatio() float64 {
-	if x != nil {
-		return x.SpeedRatio
-	}
-	return 0
-}
-
-func (x *AiTenantServiceSynthesizeMySpeechRequest) GetVolumeRatio() float64 {
-	if x != nil {
-		return x.VolumeRatio
-	}
-	return 0
-}
-
-func (x *AiTenantServiceSynthesizeMySpeechRequest) GetPitchRatio() float64 {
-	if x != nil {
-		return x.PitchRatio
-	}
-	return 0
 }
 
 type AiTenantServiceSynthesizeMySpeechResponse struct {
@@ -21962,7 +22291,7 @@ type AiTenantServiceSynthesizeMySpeechResponse struct {
 
 func (x *AiTenantServiceSynthesizeMySpeechResponse) Reset() {
 	*x = AiTenantServiceSynthesizeMySpeechResponse{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[265]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[267]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21974,7 +22303,7 @@ func (x *AiTenantServiceSynthesizeMySpeechResponse) String() string {
 func (*AiTenantServiceSynthesizeMySpeechResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceSynthesizeMySpeechResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[265]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[267]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21987,7 +22316,7 @@ func (x *AiTenantServiceSynthesizeMySpeechResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use AiTenantServiceSynthesizeMySpeechResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceSynthesizeMySpeechResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{265}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{267}
 }
 
 func (x *AiTenantServiceSynthesizeMySpeechResponse) GetReqId() string {
@@ -22053,7 +22382,7 @@ type AiTenantServiceCreateMySpeechSessionRequest struct {
 
 func (x *AiTenantServiceCreateMySpeechSessionRequest) Reset() {
 	*x = AiTenantServiceCreateMySpeechSessionRequest{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[266]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[268]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22065,7 +22394,7 @@ func (x *AiTenantServiceCreateMySpeechSessionRequest) String() string {
 func (*AiTenantServiceCreateMySpeechSessionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateMySpeechSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[266]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[268]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22078,7 +22407,7 @@ func (x *AiTenantServiceCreateMySpeechSessionRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use AiTenantServiceCreateMySpeechSessionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateMySpeechSessionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{266}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{268}
 }
 
 func (x *AiTenantServiceCreateMySpeechSessionRequest) GetPublicationId() string {
@@ -22138,7 +22467,7 @@ type AiTenantServiceCreateMySpeechSessionResponse struct {
 
 func (x *AiTenantServiceCreateMySpeechSessionResponse) Reset() {
 	*x = AiTenantServiceCreateMySpeechSessionResponse{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[267]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[269]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22150,7 +22479,7 @@ func (x *AiTenantServiceCreateMySpeechSessionResponse) String() string {
 func (*AiTenantServiceCreateMySpeechSessionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateMySpeechSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[267]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[269]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22163,7 +22492,7 @@ func (x *AiTenantServiceCreateMySpeechSessionResponse) ProtoReflect() protorefle
 
 // Deprecated: Use AiTenantServiceCreateMySpeechSessionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateMySpeechSessionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{267}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{269}
 }
 
 func (x *AiTenantServiceCreateMySpeechSessionResponse) GetAccessToken() string {
@@ -22228,7 +22557,7 @@ type AiMemberServiceGetMyTaskRequest struct {
 
 func (x *AiMemberServiceGetMyTaskRequest) Reset() {
 	*x = AiMemberServiceGetMyTaskRequest{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[268]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[270]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22240,7 +22569,7 @@ func (x *AiMemberServiceGetMyTaskRequest) String() string {
 func (*AiMemberServiceGetMyTaskRequest) ProtoMessage() {}
 
 func (x *AiMemberServiceGetMyTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[268]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[270]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22253,7 +22582,7 @@ func (x *AiMemberServiceGetMyTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AiMemberServiceGetMyTaskRequest.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceGetMyTaskRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{268}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{270}
 }
 
 func (x *AiMemberServiceGetMyTaskRequest) GetPublicationId() string {
@@ -22319,7 +22648,7 @@ type AiMemberServiceGetMyTaskResponse struct {
 
 func (x *AiMemberServiceGetMyTaskResponse) Reset() {
 	*x = AiMemberServiceGetMyTaskResponse{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[269]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[271]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22331,7 +22660,7 @@ func (x *AiMemberServiceGetMyTaskResponse) String() string {
 func (*AiMemberServiceGetMyTaskResponse) ProtoMessage() {}
 
 func (x *AiMemberServiceGetMyTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[269]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[271]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22344,7 +22673,7 @@ func (x *AiMemberServiceGetMyTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AiMemberServiceGetMyTaskResponse.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceGetMyTaskResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{269}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{271}
 }
 
 func (x *AiMemberServiceGetMyTaskResponse) GetState() string {
@@ -22498,7 +22827,7 @@ type AiMemberServiceListMyTasksRequest struct {
 
 func (x *AiMemberServiceListMyTasksRequest) Reset() {
 	*x = AiMemberServiceListMyTasksRequest{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[270]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[272]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22510,7 +22839,7 @@ func (x *AiMemberServiceListMyTasksRequest) String() string {
 func (*AiMemberServiceListMyTasksRequest) ProtoMessage() {}
 
 func (x *AiMemberServiceListMyTasksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[270]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[272]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22523,7 +22852,7 @@ func (x *AiMemberServiceListMyTasksRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AiMemberServiceListMyTasksRequest.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceListMyTasksRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{270}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{272}
 }
 
 func (x *AiMemberServiceListMyTasksRequest) GetPublicationId() string {
@@ -22557,7 +22886,7 @@ type AiMemberServiceListMyTasksResponse struct {
 
 func (x *AiMemberServiceListMyTasksResponse) Reset() {
 	*x = AiMemberServiceListMyTasksResponse{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[271]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[273]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22569,7 +22898,7 @@ func (x *AiMemberServiceListMyTasksResponse) String() string {
 func (*AiMemberServiceListMyTasksResponse) ProtoMessage() {}
 
 func (x *AiMemberServiceListMyTasksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[271]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[273]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22582,7 +22911,7 @@ func (x *AiMemberServiceListMyTasksResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use AiMemberServiceListMyTasksResponse.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceListMyTasksResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{271}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{273}
 }
 
 func (x *AiMemberServiceListMyTasksResponse) GetData() []*MemberMyTaskProgress {
@@ -22610,7 +22939,7 @@ type AiMemberServiceGetMyInteractionRequest struct {
 
 func (x *AiMemberServiceGetMyInteractionRequest) Reset() {
 	*x = AiMemberServiceGetMyInteractionRequest{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[272]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[274]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22622,7 +22951,7 @@ func (x *AiMemberServiceGetMyInteractionRequest) String() string {
 func (*AiMemberServiceGetMyInteractionRequest) ProtoMessage() {}
 
 func (x *AiMemberServiceGetMyInteractionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[272]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[274]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22635,7 +22964,7 @@ func (x *AiMemberServiceGetMyInteractionRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiMemberServiceGetMyInteractionRequest.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceGetMyInteractionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{272}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{274}
 }
 
 func (x *AiMemberServiceGetMyInteractionRequest) GetPublicationId() string {
@@ -22670,7 +22999,7 @@ type AiMemberServiceGetMyInteractionResponse struct {
 
 func (x *AiMemberServiceGetMyInteractionResponse) Reset() {
 	*x = AiMemberServiceGetMyInteractionResponse{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[273]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[275]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22682,7 +23011,7 @@ func (x *AiMemberServiceGetMyInteractionResponse) String() string {
 func (*AiMemberServiceGetMyInteractionResponse) ProtoMessage() {}
 
 func (x *AiMemberServiceGetMyInteractionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[273]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[275]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22695,7 +23024,7 @@ func (x *AiMemberServiceGetMyInteractionResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiMemberServiceGetMyInteractionResponse.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceGetMyInteractionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{273}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{275}
 }
 
 func (x *AiMemberServiceGetMyInteractionResponse) GetInteractionId() string {
@@ -22733,7 +23062,7 @@ type AiMemberServiceListMyConversationsRequest struct {
 
 func (x *AiMemberServiceListMyConversationsRequest) Reset() {
 	*x = AiMemberServiceListMyConversationsRequest{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[274]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[276]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22745,7 +23074,7 @@ func (x *AiMemberServiceListMyConversationsRequest) String() string {
 func (*AiMemberServiceListMyConversationsRequest) ProtoMessage() {}
 
 func (x *AiMemberServiceListMyConversationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[274]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[276]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22758,7 +23087,7 @@ func (x *AiMemberServiceListMyConversationsRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use AiMemberServiceListMyConversationsRequest.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceListMyConversationsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{274}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{276}
 }
 
 func (x *AiMemberServiceListMyConversationsRequest) GetAgentId() string {
@@ -22813,7 +23142,7 @@ type AiMemberServiceListMyConversationsResponse struct {
 
 func (x *AiMemberServiceListMyConversationsResponse) Reset() {
 	*x = AiMemberServiceListMyConversationsResponse{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[275]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[277]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22825,7 +23154,7 @@ func (x *AiMemberServiceListMyConversationsResponse) String() string {
 func (*AiMemberServiceListMyConversationsResponse) ProtoMessage() {}
 
 func (x *AiMemberServiceListMyConversationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[275]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[277]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22838,7 +23167,7 @@ func (x *AiMemberServiceListMyConversationsResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use AiMemberServiceListMyConversationsResponse.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceListMyConversationsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{275}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{277}
 }
 
 func (x *AiMemberServiceListMyConversationsResponse) GetData() []*MemberMyConversationInfo {
@@ -22864,7 +23193,7 @@ type AiMemberServiceGetMyConversationRequest struct {
 
 func (x *AiMemberServiceGetMyConversationRequest) Reset() {
 	*x = AiMemberServiceGetMyConversationRequest{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[276]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[278]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22876,7 +23205,7 @@ func (x *AiMemberServiceGetMyConversationRequest) String() string {
 func (*AiMemberServiceGetMyConversationRequest) ProtoMessage() {}
 
 func (x *AiMemberServiceGetMyConversationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[276]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[278]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22889,7 +23218,7 @@ func (x *AiMemberServiceGetMyConversationRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiMemberServiceGetMyConversationRequest.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceGetMyConversationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{276}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{278}
 }
 
 func (x *AiMemberServiceGetMyConversationRequest) GetId() string {
@@ -22916,7 +23245,7 @@ type AiMemberServiceGetMyConversationResponse struct {
 
 func (x *AiMemberServiceGetMyConversationResponse) Reset() {
 	*x = AiMemberServiceGetMyConversationResponse{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[277]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[279]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22928,7 +23257,7 @@ func (x *AiMemberServiceGetMyConversationResponse) String() string {
 func (*AiMemberServiceGetMyConversationResponse) ProtoMessage() {}
 
 func (x *AiMemberServiceGetMyConversationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[277]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[279]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22941,7 +23270,7 @@ func (x *AiMemberServiceGetMyConversationResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiMemberServiceGetMyConversationResponse.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceGetMyConversationResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{277}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{279}
 }
 
 func (x *AiMemberServiceGetMyConversationResponse) GetId() string {
@@ -23018,7 +23347,7 @@ type AiMemberServiceListMyMessagesRequest struct {
 
 func (x *AiMemberServiceListMyMessagesRequest) Reset() {
 	*x = AiMemberServiceListMyMessagesRequest{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[278]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[280]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23030,7 +23359,7 @@ func (x *AiMemberServiceListMyMessagesRequest) String() string {
 func (*AiMemberServiceListMyMessagesRequest) ProtoMessage() {}
 
 func (x *AiMemberServiceListMyMessagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[278]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[280]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23043,7 +23372,7 @@ func (x *AiMemberServiceListMyMessagesRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AiMemberServiceListMyMessagesRequest.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceListMyMessagesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{278}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{280}
 }
 
 func (x *AiMemberServiceListMyMessagesRequest) GetConversationId() string {
@@ -23077,7 +23406,7 @@ type AiMemberServiceListMyMessagesResponse struct {
 
 func (x *AiMemberServiceListMyMessagesResponse) Reset() {
 	*x = AiMemberServiceListMyMessagesResponse{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[279]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[281]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23089,7 +23418,7 @@ func (x *AiMemberServiceListMyMessagesResponse) String() string {
 func (*AiMemberServiceListMyMessagesResponse) ProtoMessage() {}
 
 func (x *AiMemberServiceListMyMessagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[279]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[281]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23102,7 +23431,7 @@ func (x *AiMemberServiceListMyMessagesResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiMemberServiceListMyMessagesResponse.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceListMyMessagesResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{279}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{281}
 }
 
 func (x *AiMemberServiceListMyMessagesResponse) GetData() []*MyMessageInfo {
@@ -23132,7 +23461,7 @@ type AiMemberServiceListPlazaAgentsRequest struct {
 
 func (x *AiMemberServiceListPlazaAgentsRequest) Reset() {
 	*x = AiMemberServiceListPlazaAgentsRequest{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[280]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[282]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23144,7 +23473,7 @@ func (x *AiMemberServiceListPlazaAgentsRequest) String() string {
 func (*AiMemberServiceListPlazaAgentsRequest) ProtoMessage() {}
 
 func (x *AiMemberServiceListPlazaAgentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[280]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[282]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23157,7 +23486,7 @@ func (x *AiMemberServiceListPlazaAgentsRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiMemberServiceListPlazaAgentsRequest.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceListPlazaAgentsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{280}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{282}
 }
 
 func (x *AiMemberServiceListPlazaAgentsRequest) GetCategory() string {
@@ -23205,7 +23534,7 @@ type AiMemberServiceListPlazaAgentsResponse struct {
 
 func (x *AiMemberServiceListPlazaAgentsResponse) Reset() {
 	*x = AiMemberServiceListPlazaAgentsResponse{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[281]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[283]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23217,7 +23546,7 @@ func (x *AiMemberServiceListPlazaAgentsResponse) String() string {
 func (*AiMemberServiceListPlazaAgentsResponse) ProtoMessage() {}
 
 func (x *AiMemberServiceListPlazaAgentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[281]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[283]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23230,7 +23559,7 @@ func (x *AiMemberServiceListPlazaAgentsResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiMemberServiceListPlazaAgentsResponse.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceListPlazaAgentsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{281}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{283}
 }
 
 func (x *AiMemberServiceListPlazaAgentsResponse) GetData() []*PlazaAgentItem {
@@ -23256,7 +23585,7 @@ type AiMemberServiceGetPlazaAgentRequest struct {
 
 func (x *AiMemberServiceGetPlazaAgentRequest) Reset() {
 	*x = AiMemberServiceGetPlazaAgentRequest{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[282]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[284]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23268,7 +23597,7 @@ func (x *AiMemberServiceGetPlazaAgentRequest) String() string {
 func (*AiMemberServiceGetPlazaAgentRequest) ProtoMessage() {}
 
 func (x *AiMemberServiceGetPlazaAgentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[282]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[284]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23281,7 +23610,7 @@ func (x *AiMemberServiceGetPlazaAgentRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use AiMemberServiceGetPlazaAgentRequest.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceGetPlazaAgentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{282}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{284}
 }
 
 func (x *AiMemberServiceGetPlazaAgentRequest) GetPublicationId() string {
@@ -23316,7 +23645,7 @@ type AiMemberServiceGetPlazaAgentResponse struct {
 
 func (x *AiMemberServiceGetPlazaAgentResponse) Reset() {
 	*x = AiMemberServiceGetPlazaAgentResponse{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[283]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[285]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23328,7 +23657,7 @@ func (x *AiMemberServiceGetPlazaAgentResponse) String() string {
 func (*AiMemberServiceGetPlazaAgentResponse) ProtoMessage() {}
 
 func (x *AiMemberServiceGetPlazaAgentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[283]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[285]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23341,7 +23670,7 @@ func (x *AiMemberServiceGetPlazaAgentResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AiMemberServiceGetPlazaAgentResponse.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceGetPlazaAgentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{283}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{285}
 }
 
 func (x *AiMemberServiceGetPlazaAgentResponse) GetPublicationId() string {
@@ -23471,7 +23800,7 @@ type AiMemberServiceRunPlazaAgentRequest struct {
 
 func (x *AiMemberServiceRunPlazaAgentRequest) Reset() {
 	*x = AiMemberServiceRunPlazaAgentRequest{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[284]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[286]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23483,7 +23812,7 @@ func (x *AiMemberServiceRunPlazaAgentRequest) String() string {
 func (*AiMemberServiceRunPlazaAgentRequest) ProtoMessage() {}
 
 func (x *AiMemberServiceRunPlazaAgentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[284]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[286]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23496,7 +23825,7 @@ func (x *AiMemberServiceRunPlazaAgentRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use AiMemberServiceRunPlazaAgentRequest.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceRunPlazaAgentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{284}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{286}
 }
 
 type AiMemberServiceRunPlazaAgentResponse struct {
@@ -23507,7 +23836,7 @@ type AiMemberServiceRunPlazaAgentResponse struct {
 
 func (x *AiMemberServiceRunPlazaAgentResponse) Reset() {
 	*x = AiMemberServiceRunPlazaAgentResponse{}
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[285]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[287]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23519,7 +23848,7 @@ func (x *AiMemberServiceRunPlazaAgentResponse) String() string {
 func (*AiMemberServiceRunPlazaAgentResponse) ProtoMessage() {}
 
 func (x *AiMemberServiceRunPlazaAgentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[285]
+	mi := &file_shared_ai_v1_message_command_auto_proto_msgTypes[287]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23532,7 +23861,7 @@ func (x *AiMemberServiceRunPlazaAgentResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AiMemberServiceRunPlazaAgentResponse.ProtoReflect.Descriptor instead.
 func (*AiMemberServiceRunPlazaAgentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{285}
+	return file_shared_ai_v1_message_command_auto_proto_rawDescGZIP(), []int{287}
 }
 
 var File_shared_ai_v1_message_command_auto_proto protoreflect.FileDescriptor
@@ -23540,7 +23869,7 @@ var File_shared_ai_v1_message_command_auto_proto protoreflect.FileDescriptor
 const file_shared_ai_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"'shared/ai/v1/message_command_auto.proto\x12\fshared.ai.v1\x1a\x1bbuf/validate/validate.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a shared/ai/v1/message_agent.proto\x1a\"shared/ai/v1/message_binding.proto\x1a!shared/ai/v1/message_speech.proto\"&\n" +
-	"$AiTenantServiceGetMediaPolicyRequest\"\xcd\x02\n" +
+	"$AiTenantServiceGetMediaPolicyRequest\"\xa7\x04\n" +
 	"%AiTenantServiceGetMediaPolicyResponse\x12\x1a\n" +
 	"\brevision\x18\x01 \x01(\x03R\brevision\x12%\n" +
 	"\x0espeech_enabled\x18\x02 \x01(\bR\rspeechEnabled\x12-\n" +
@@ -23548,7 +23877,16 @@ const file_shared_ai_v1_message_command_auto_proto_rawDesc = "" +
 	"\x0espeech_sources\x18\x04 \x03(\tR\rspeechSources\x12-\n" +
 	"\x12attachment_sources\x18\x05 \x03(\tR\x11attachmentSources\x12)\n" +
 	"\x10speech_available\x18\x06 \x01(\bR\x0fspeechAvailable\x121\n" +
-	"\x14attachment_available\x18\a \x01(\bR\x13attachmentAvailable\"\xbf\x02\n" +
+	"\x14attachment_available\x18\a \x01(\bR\x13attachmentAvailable\x12#\n" +
+	"\rimage_enabled\x18\b \x01(\bR\fimageEnabled\x12#\n" +
+	"\rimage_sources\x18\t \x03(\tR\fimageSources\x12'\n" +
+	"\x0fimage_available\x18\n" +
+	" \x01(\bR\x0eimageAvailable\x12\x1f\n" +
+	"\vtts_enabled\x18\v \x01(\bR\n" +
+	"ttsEnabled\x12\x1f\n" +
+	"\vtts_sources\x18\f \x03(\tR\n" +
+	"ttsSources\x12#\n" +
+	"\rtts_available\x18\r \x01(\bR\fttsAvailable\"\xcb\x03\n" +
 	"'AiTenantServiceUpdateMediaPolicyRequest\x12+\n" +
 	"\x11expected_revision\x18\x01 \x01(\x03R\x10expectedRevision\x12;\n" +
 	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskR\n" +
@@ -23556,7 +23894,14 @@ const file_shared_ai_v1_message_command_auto_proto_rawDesc = "" +
 	"\x0espeech_enabled\x18\x03 \x01(\bR\rspeechEnabled\x12-\n" +
 	"\x12attachment_enabled\x18\x04 \x01(\bR\x11attachmentEnabled\x12%\n" +
 	"\x0espeech_sources\x18\x05 \x03(\tR\rspeechSources\x12-\n" +
-	"\x12attachment_sources\x18\x06 \x03(\tR\x11attachmentSources\"\xd0\x02\n" +
+	"\x12attachment_sources\x18\x06 \x03(\tR\x11attachmentSources\x12#\n" +
+	"\rimage_enabled\x18\a \x01(\bR\fimageEnabled\x12#\n" +
+	"\rimage_sources\x18\b \x03(\tR\fimageSources\x12\x1f\n" +
+	"\vtts_enabled\x18\t \x01(\bR\n" +
+	"ttsEnabled\x12\x1f\n" +
+	"\vtts_sources\x18\n" +
+	" \x03(\tR\n" +
+	"ttsSources\"\xaa\x04\n" +
 	"(AiTenantServiceUpdateMediaPolicyResponse\x12\x1a\n" +
 	"\brevision\x18\x01 \x01(\x03R\brevision\x12%\n" +
 	"\x0espeech_enabled\x18\x02 \x01(\bR\rspeechEnabled\x12-\n" +
@@ -23564,9 +23909,20 @@ const file_shared_ai_v1_message_command_auto_proto_rawDesc = "" +
 	"\x0espeech_sources\x18\x04 \x03(\tR\rspeechSources\x12-\n" +
 	"\x12attachment_sources\x18\x05 \x03(\tR\x11attachmentSources\x12)\n" +
 	"\x10speech_available\x18\x06 \x01(\bR\x0fspeechAvailable\x121\n" +
-	"\x14attachment_available\x18\a \x01(\bR\x13attachmentAvailable\"_\n" +
+	"\x14attachment_available\x18\a \x01(\bR\x13attachmentAvailable\x12#\n" +
+	"\rimage_enabled\x18\b \x01(\bR\fimageEnabled\x12#\n" +
+	"\rimage_sources\x18\t \x03(\tR\fimageSources\x12'\n" +
+	"\x0fimage_available\x18\n" +
+	" \x01(\bR\x0eimageAvailable\x12\x1f\n" +
+	"\vtts_enabled\x18\v \x01(\bR\n" +
+	"ttsEnabled\x12\x1f\n" +
+	"\vtts_sources\x18\f \x03(\tR\n" +
+	"ttsSources\x12#\n" +
+	"\rtts_available\x18\r \x01(\bR\fttsAvailable\"\x8a\x01\n" +
 	"(AiTenantServiceGetMySpeechReceiptRequest\x123\n" +
-	"\x06req_id\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,64}$R\x05reqId\"\xae\x03\n" +
+	"\x06req_id\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,64}$R\x05reqId\x12)\n" +
+	"\apurpose\x18\x02 \x01(\tB\x0f\xbaH\fr\n" +
+	"R\x03asrR\x03ttsR\apurpose\"\xc8\x03\n" +
 	")AiTenantServiceGetMySpeechReceiptResponse\x12\x15\n" +
 	"\x06req_id\x18\x01 \x01(\tR\x05reqId\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1a\n" +
@@ -23583,16 +23939,19 @@ const file_shared_ai_v1_message_command_auto_proto_rawDesc = "" +
 	"created_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAtB\x11\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x18\n" +
+	"\apurpose\x18\v \x01(\tR\apurposeB\x11\n" +
 	"\x0f_charged_micros\"l\n" +
 	"*AiTenantServiceListMySpeechReceiptsRequest\x12\x1d\n" +
 	"\x05after\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x05after\x12\x1f\n" +
 	"\x05limit\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"t\n" +
 	"+AiTenantServiceListMySpeechReceiptsResponse\x121\n" +
 	"\x04data\x18\x01 \x03(\v2\x1d.shared.ai.v1.MySpeechReceiptR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"[\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\x86\x01\n" +
 	"$AiTenantServiceCancelMySpeechRequest\x123\n" +
-	"\x06req_id\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,64}$R\x05reqId\"\xaa\x03\n" +
+	"\x06req_id\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,64}$R\x05reqId\x12)\n" +
+	"\apurpose\x18\x02 \x01(\tB\x0f\xbaH\fr\n" +
+	"R\x03asrR\x03ttsR\apurpose\"\xc4\x03\n" +
 	"%AiTenantServiceCancelMySpeechResponse\x12\x15\n" +
 	"\x06req_id\x18\x01 \x01(\tR\x05reqId\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1a\n" +
@@ -23609,8 +23968,9 @@ const file_shared_ai_v1_message_command_auto_proto_rawDesc = "" +
 	"created_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAtB\x11\n" +
-	"\x0f_charged_micros\"\x9e\x04\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x18\n" +
+	"\apurpose\x18\v \x01(\tR\apurposeB\x11\n" +
+	"\x0f_charged_micros\"\x9f\x04\n" +
 	")AiTenantServicePrepareMyAttachmentRequest\x12<\n" +
 	"\n" +
 	"request_id\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[A-Za-z0-9._-]{1,96}$R\trequestId\x123\n" +
@@ -23621,9 +23981,9 @@ const file_shared_ai_v1_message_command_auto_proto_rawDesc = "" +
 	"\x11personal_revision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10personalRevision\x120\n" +
 	"\x0fpolicy_revision\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x0epolicyRevision\x12\x1e\n" +
 	"\x04name\x18\a \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01(\xff\x01R\x04name\x12*\n" +
+	"\xbaH\ar\x05\x10\x01(\xff\x01R\x04name\x12+\n" +
 	"\n" +
-	"size_bytes\x18\b \x01(\x03B\v\xbaH\b\"\x06\x18\x80\x80\x02 \x00R\tsizeBytes\x12-\n" +
+	"size_bytes\x18\b \x01(\x03B\f\xbaH\t\"\a\x18\x80\x80\x80\x01 \x00R\tsizeBytes\x12-\n" +
 	"\x06sha256\x18\t \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x06sha256\x12A\n" +
 	"\x11expected_offer_id\x18\n" +
 	" \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x0fexpectedOfferId\"\xb0\x02\n" +
@@ -25792,22 +26152,40 @@ const file_shared_ai_v1_message_command_auto_proto_rawDesc = "" +
 	"voiceTones\x12P\n" +
 	"\x0edigital_humans\x18\t \x03(\v2).shared.ai.v1.AgentSpeechDigitalHumanItemR\rdigitalHumans\x12-\n" +
 	"\x03asr\x18\n" +
-	" \x01(\v2\x1b.shared.ai.v1.MySpeechOfferR\x03asr\"\xb1\x04\n" +
-	"(AiTenantServiceSynthesizeMySpeechRequest\x123\n" +
-	"\x06req_id\x18\n" +
-	" \x01(\tB\x1c\xbaH\x19r\x172\x15^[a-zA-Z0-9_-]{1,64}$R\x05reqId\x12.\n" +
-	"\x0epublication_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\rpublicationId\x123\n" +
-	"\x11personal_agent_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\x0fpersonalAgentId\x12+\n" +
-	"\rvoice_tone_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\vvoiceToneId\x12\"\n" +
-	"\x04text\x18\x04 \x01(\tB\x0e\xbaH\vr\t\x10\x01\x18\xa0\x1f(\x80\x80\x01R\x04text\x12<\n" +
-	"\bencoding\x18\x05 \x01(\tB \xbaH\x1dr\x1bR\x00R\x03mp3R\x03wavR\x03pcmR\bogg_opusR\bencoding\x12,\n" +
-	"\vsample_rate\x18\x06 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\xf7\x02(\x00R\n" +
-	"sampleRate\x128\n" +
-	"\vspeed_ratio\x18\a \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\x10@)\x00\x00\x00\x00\x00\x00\x00\x00R\n" +
-	"speedRatio\x12:\n" +
-	"\fvolume_ratio\x18\b \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\b@)\x00\x00\x00\x00\x00\x00\x00\x00R\vvolumeRatio\x128\n" +
-	"\vpitch_ratio\x18\t \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00\b@)\x00\x00\x00\x00\x00\x00\x00\x00R\n" +
-	"pitchRatio\"\xf7\x01\n" +
+	" \x01(\v2\x1b.shared.ai.v1.MySpeechOfferR\x03asr\"\xeb\x01\n" +
+	",AiTenantServiceGetMyAnswerSpeechOfferRequest\x120\n" +
+	"\x0epublication_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\rpublicationId\x122\n" +
+	"\x0fconversation_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x0econversationId\x12(\n" +
+	"\n" +
+	"message_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\tmessageId\x12+\n" +
+	"\rvoice_tone_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\vvoiceToneId\"\xed\x03\n" +
+	"-AiTenantServiceGetMyAnswerSpeechOfferResponse\x12\x19\n" +
+	"\bquote_id\x18\x01 \x01(\tR\aquoteId\x12\"\n" +
+	"\rvoice_tone_id\x18\x02 \x01(\tR\vvoiceToneId\x12(\n" +
+	"\x10voice_tone_title\x18\x03 \x01(\tR\x0evoiceToneTitle\x12\x16\n" +
+	"\x06source\x18\x04 \x01(\tR\x06source\x12'\n" +
+	"\x0frecipient_label\x18\x05 \x01(\tR\x0erecipientLabel\x12\x1f\n" +
+	"\vcharge_mode\x18\x06 \x01(\tR\n" +
+	"chargeMode\x12*\n" +
+	"\x11max_charge_micros\x18\a \x01(\x03R\x0fmaxChargeMicros\x12\x1e\n" +
+	"\n" +
+	"characters\x18\b \x01(\x05R\n" +
+	"characters\x12\x1d\n" +
+	"\n" +
+	"text_bytes\x18\t \x01(\x05R\ttextBytes\x12%\n" +
+	"\x0emax_characters\x18\n" +
+	" \x01(\x05R\rmaxCharacters\x12$\n" +
+	"\x0emax_text_bytes\x18\v \x01(\x05R\fmaxTextBytes\x129\n" +
+	"\n" +
+	"expires_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xe1\x02\n" +
+	"(AiTenantServiceSynthesizeMySpeechRequest\x120\n" +
+	"\x0epublication_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\rpublicationId\x122\n" +
+	"\x0fconversation_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x0econversationId\x12(\n" +
+	"\n" +
+	"message_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\tmessageId\x12-\n" +
+	"\rvoice_tone_id\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\vvoiceToneId\x123\n" +
+	"\x06req_id\x18\x05 \x01(\tB\x1c\xbaH\x19r\x172\x15^[a-zA-Z0-9_-]{1,64}$R\x05reqId\x12A\n" +
+	"\x11expected_quote_id\x18\x06 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x0fexpectedQuoteId\"\xf7\x01\n" +
 	")AiTenantServiceSynthesizeMySpeechResponse\x12\x15\n" +
 	"\x06req_id\x18\x01 \x01(\tR\x05reqId\x12\"\n" +
 	"\rvoice_tone_id\x18\x02 \x01(\tR\vvoiceToneId\x12\x1a\n" +
@@ -25817,12 +26195,11 @@ const file_shared_ai_v1_message_command_auto_proto_rawDesc = "" +
 	"sampleRate\x12\x14\n" +
 	"\x05audio\x18\x06 \x01(\fR\x05audio\x12\x1f\n" +
 	"\vduration_ms\x18\a \x01(\x03R\n" +
-	"durationMs\"\xd6\x02\n" +
+	"durationMs\"\xca\x02\n" +
 	"+AiTenantServiceCreateMySpeechSessionRequest\x12.\n" +
 	"\x0epublication_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\rpublicationId\x123\n" +
-	"\x11personal_agent_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\x0fpersonalAgentId\x12@\n" +
-	"\x06scopes\x18\x03 \x03(\tB(\xbaH%\x92\x01\"\b\x01\x10\x01\x18\x01\"\x1ar\x18R\n" +
-	"speech:ttsR\n" +
+	"\x11personal_agent_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\x0fpersonalAgentId\x124\n" +
+	"\x06scopes\x18\x03 \x03(\tB\x1c\xbaH\x19\x92\x01\x16\b\x01\x10\x01\x18\x01\"\x0er\fR\n" +
 	"speech:asrR\x06scopes\x12+\n" +
 	"\vttl_seconds\x18\x04 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xac\x02(\x00R\n" +
@@ -25978,7 +26355,7 @@ func file_shared_ai_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_shared_ai_v1_message_command_auto_proto_rawDescData
 }
 
-var file_shared_ai_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 288)
+var file_shared_ai_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 290)
 var file_shared_ai_v1_message_command_auto_proto_goTypes = []any{
 	(*AiTenantServiceGetMediaPolicyRequest)(nil),                   // 0: shared.ai.v1.AiTenantServiceGetMediaPolicyRequest
 	(*AiTenantServiceGetMediaPolicyResponse)(nil),                  // 1: shared.ai.v1.AiTenantServiceGetMediaPolicyResponse
@@ -26244,284 +26621,287 @@ var file_shared_ai_v1_message_command_auto_proto_goTypes = []any{
 	(*AiTenantServiceStreamSpeechRealtimeResponse)(nil),            // 261: shared.ai.v1.AiTenantServiceStreamSpeechRealtimeResponse
 	(*AiTenantServiceGetMySpeechProfileRequest)(nil),               // 262: shared.ai.v1.AiTenantServiceGetMySpeechProfileRequest
 	(*AiTenantServiceGetMySpeechProfileResponse)(nil),              // 263: shared.ai.v1.AiTenantServiceGetMySpeechProfileResponse
-	(*AiTenantServiceSynthesizeMySpeechRequest)(nil),               // 264: shared.ai.v1.AiTenantServiceSynthesizeMySpeechRequest
-	(*AiTenantServiceSynthesizeMySpeechResponse)(nil),              // 265: shared.ai.v1.AiTenantServiceSynthesizeMySpeechResponse
-	(*AiTenantServiceCreateMySpeechSessionRequest)(nil),            // 266: shared.ai.v1.AiTenantServiceCreateMySpeechSessionRequest
-	(*AiTenantServiceCreateMySpeechSessionResponse)(nil),           // 267: shared.ai.v1.AiTenantServiceCreateMySpeechSessionResponse
-	(*AiMemberServiceGetMyTaskRequest)(nil),                        // 268: shared.ai.v1.AiMemberServiceGetMyTaskRequest
-	(*AiMemberServiceGetMyTaskResponse)(nil),                       // 269: shared.ai.v1.AiMemberServiceGetMyTaskResponse
-	(*AiMemberServiceListMyTasksRequest)(nil),                      // 270: shared.ai.v1.AiMemberServiceListMyTasksRequest
-	(*AiMemberServiceListMyTasksResponse)(nil),                     // 271: shared.ai.v1.AiMemberServiceListMyTasksResponse
-	(*AiMemberServiceGetMyInteractionRequest)(nil),                 // 272: shared.ai.v1.AiMemberServiceGetMyInteractionRequest
-	(*AiMemberServiceGetMyInteractionResponse)(nil),                // 273: shared.ai.v1.AiMemberServiceGetMyInteractionResponse
-	(*AiMemberServiceListMyConversationsRequest)(nil),              // 274: shared.ai.v1.AiMemberServiceListMyConversationsRequest
-	(*AiMemberServiceListMyConversationsResponse)(nil),             // 275: shared.ai.v1.AiMemberServiceListMyConversationsResponse
-	(*AiMemberServiceGetMyConversationRequest)(nil),                // 276: shared.ai.v1.AiMemberServiceGetMyConversationRequest
-	(*AiMemberServiceGetMyConversationResponse)(nil),               // 277: shared.ai.v1.AiMemberServiceGetMyConversationResponse
-	(*AiMemberServiceListMyMessagesRequest)(nil),                   // 278: shared.ai.v1.AiMemberServiceListMyMessagesRequest
-	(*AiMemberServiceListMyMessagesResponse)(nil),                  // 279: shared.ai.v1.AiMemberServiceListMyMessagesResponse
-	(*AiMemberServiceListPlazaAgentsRequest)(nil),                  // 280: shared.ai.v1.AiMemberServiceListPlazaAgentsRequest
-	(*AiMemberServiceListPlazaAgentsResponse)(nil),                 // 281: shared.ai.v1.AiMemberServiceListPlazaAgentsResponse
-	(*AiMemberServiceGetPlazaAgentRequest)(nil),                    // 282: shared.ai.v1.AiMemberServiceGetPlazaAgentRequest
-	(*AiMemberServiceGetPlazaAgentResponse)(nil),                   // 283: shared.ai.v1.AiMemberServiceGetPlazaAgentResponse
-	(*AiMemberServiceRunPlazaAgentRequest)(nil),                    // 284: shared.ai.v1.AiMemberServiceRunPlazaAgentRequest
-	(*AiMemberServiceRunPlazaAgentResponse)(nil),                   // 285: shared.ai.v1.AiMemberServiceRunPlazaAgentResponse
-	nil,                                   // 286: shared.ai.v1.AiTenantServiceTranslateTextRequest.TextsEntry
-	nil,                                   // 287: shared.ai.v1.AiTenantServiceTranslateTextResponse.TranslationsEntry
-	(*fieldmaskpb.FieldMask)(nil),         // 288: google.protobuf.FieldMask
-	(*timestamppb.Timestamp)(nil),         // 289: google.protobuf.Timestamp
-	(*MySpeechReceipt)(nil),               // 290: shared.ai.v1.MySpeechReceipt
-	(*AgentOperation)(nil),                // 291: shared.ai.v1.AgentOperation
-	(*BindingRecord)(nil),                 // 292: shared.ai.v1.BindingRecord
-	(*BindingRelease)(nil),                // 293: shared.ai.v1.BindingRelease
-	(*BindingAsset)(nil),                  // 294: shared.ai.v1.BindingAsset
-	(*BindingImpact)(nil),                 // 295: shared.ai.v1.BindingImpact
-	(*BindingCommand)(nil),                // 296: shared.ai.v1.BindingCommand
-	(*BindingTarget)(nil),                 // 297: shared.ai.v1.BindingTarget
-	(*ProjectTrialTarget)(nil),            // 298: shared.ai.v1.ProjectTrialTarget
-	(*AgentTrialTarget)(nil),              // 299: shared.ai.v1.AgentTrialTarget
-	(*EvalTarget)(nil),                    // 300: shared.ai.v1.EvalTarget
-	(*AgentTrialReport)(nil),              // 301: shared.ai.v1.AgentTrialReport
-	(*ReviewFact)(nil),                    // 302: shared.ai.v1.ReviewFact
-	(*ScoreRow)(nil),                      // 303: shared.ai.v1.ScoreRow
-	(*EvalChoice)(nil),                    // 304: shared.ai.v1.EvalChoice
-	(*StepTrialSpec)(nil),                 // 305: shared.ai.v1.StepTrialSpec
-	(*LiveStepSpec)(nil),                  // 306: shared.ai.v1.LiveStepSpec
-	(*LiveStepPlan)(nil),                  // 307: shared.ai.v1.LiveStepPlan
-	(*StepTrialCancel)(nil),               // 308: shared.ai.v1.StepTrialCancel
-	(*LiveStepRun)(nil),                   // 309: shared.ai.v1.LiveStepRun
-	(*StepTrialFixture)(nil),              // 310: shared.ai.v1.StepTrialFixture
-	(*StepTrialPlan)(nil),                 // 311: shared.ai.v1.StepTrialPlan
-	(*StepObservation)(nil),               // 312: shared.ai.v1.StepObservation
-	(*StepTrialRun)(nil),                  // 313: shared.ai.v1.StepTrialRun
-	(*TrialStep)(nil),                     // 314: shared.ai.v1.TrialStep
-	(*KnowledgeTrialTarget)(nil),          // 315: shared.ai.v1.KnowledgeTrialTarget
-	(*KnowledgeTrialResult)(nil),          // 316: shared.ai.v1.KnowledgeTrialResult
-	(*KnowledgeTrialPlan)(nil),            // 317: shared.ai.v1.KnowledgeTrialPlan
-	(*GroundedTrialReport)(nil),           // 318: shared.ai.v1.GroundedTrialReport
-	(*GroundedTrialClaim)(nil),            // 319: shared.ai.v1.GroundedTrialClaim
-	(*TrialRun)(nil),                      // 320: shared.ai.v1.TrialRun
-	(*MyTaskProgress)(nil),                // 321: shared.ai.v1.MyTaskProgress
-	(*RunSummary)(nil),                    // 322: shared.ai.v1.RunSummary
-	(*RunStep)(nil),                       // 323: shared.ai.v1.RunStep
-	(*RunEvidenceItem)(nil),               // 324: shared.ai.v1.RunEvidenceItem
-	(*MyConversationInfo)(nil),            // 325: shared.ai.v1.MyConversationInfo
-	(*MyMessageInfo)(nil),                 // 326: shared.ai.v1.MyMessageInfo
-	(*AgentGrantItem)(nil),                // 327: shared.ai.v1.AgentGrantItem
-	(*ResourceSummary)(nil),               // 328: shared.ai.v1.ResourceSummary
-	(*ConfigShareSummary)(nil),            // 329: shared.ai.v1.ConfigShareSummary
-	(*RemoteApplication)(nil),             // 330: shared.ai.v1.RemoteApplication
-	(*ConfigOption)(nil),                  // 331: shared.ai.v1.ConfigOption
-	(*UsageBreakdownItem)(nil),            // 332: shared.ai.v1.UsageBreakdownItem
-	(*AgentDebugTurnReport)(nil),          // 333: shared.ai.v1.AgentDebugTurnReport
-	(*AgentPublicationSummary)(nil),       // 334: shared.ai.v1.AgentPublicationSummary
-	(*PlazaAgentItem)(nil),                // 335: shared.ai.v1.PlazaAgentItem
-	(*MyArtifactSummary)(nil),             // 336: shared.ai.v1.MyArtifactSummary
-	(*AccessibleLibrarySummary)(nil),      // 337: shared.ai.v1.AccessibleLibrarySummary
-	(*AgentLibrarySummary)(nil),           // 338: shared.ai.v1.AgentLibrarySummary
-	(*KnowledgeTagSetFilter)(nil),         // 339: shared.ai.v1.KnowledgeTagSetFilter
-	(*RetrievedKnowledgeChunkItem)(nil),   // 340: shared.ai.v1.RetrievedKnowledgeChunkItem
-	(*AccessibleSkillSummary)(nil),        // 341: shared.ai.v1.AccessibleSkillSummary
-	(*AgentSkillSummary)(nil),             // 342: shared.ai.v1.AgentSkillSummary
-	(*OntologyAgentBindingSummary)(nil),   // 343: shared.ai.v1.OntologyAgentBindingSummary
-	(*MyAgentSummary)(nil),                // 344: shared.ai.v1.MyAgentSummary
-	(*MyAgentChangeReceipt)(nil),          // 345: shared.ai.v1.MyAgentChangeReceipt
-	(*SpeechDeployment)(nil),              // 346: shared.ai.v1.SpeechDeployment
-	(*AccessibleVoiceToneSummary)(nil),    // 347: shared.ai.v1.AccessibleVoiceToneSummary
-	(*AgentVoiceToneSummary)(nil),         // 348: shared.ai.v1.AgentVoiceToneSummary
-	(*AccessibleDigitalHumanSummary)(nil), // 349: shared.ai.v1.AccessibleDigitalHumanSummary
-	(*AgentDigitalHumanSummary)(nil),      // 350: shared.ai.v1.AgentDigitalHumanSummary
-	(*AgentSpeechVoiceToneItem)(nil),      // 351: shared.ai.v1.AgentSpeechVoiceToneItem
-	(*AgentSpeechDigitalHumanItem)(nil),   // 352: shared.ai.v1.AgentSpeechDigitalHumanItem
-	(*MySpeechOffer)(nil),                 // 353: shared.ai.v1.MySpeechOffer
-	(*MemberMyTaskProgress)(nil),          // 354: shared.ai.v1.MemberMyTaskProgress
-	(*MemberMyConversationInfo)(nil),      // 355: shared.ai.v1.MemberMyConversationInfo
+	(*AiTenantServiceGetMyAnswerSpeechOfferRequest)(nil),           // 264: shared.ai.v1.AiTenantServiceGetMyAnswerSpeechOfferRequest
+	(*AiTenantServiceGetMyAnswerSpeechOfferResponse)(nil),          // 265: shared.ai.v1.AiTenantServiceGetMyAnswerSpeechOfferResponse
+	(*AiTenantServiceSynthesizeMySpeechRequest)(nil),               // 266: shared.ai.v1.AiTenantServiceSynthesizeMySpeechRequest
+	(*AiTenantServiceSynthesizeMySpeechResponse)(nil),              // 267: shared.ai.v1.AiTenantServiceSynthesizeMySpeechResponse
+	(*AiTenantServiceCreateMySpeechSessionRequest)(nil),            // 268: shared.ai.v1.AiTenantServiceCreateMySpeechSessionRequest
+	(*AiTenantServiceCreateMySpeechSessionResponse)(nil),           // 269: shared.ai.v1.AiTenantServiceCreateMySpeechSessionResponse
+	(*AiMemberServiceGetMyTaskRequest)(nil),                        // 270: shared.ai.v1.AiMemberServiceGetMyTaskRequest
+	(*AiMemberServiceGetMyTaskResponse)(nil),                       // 271: shared.ai.v1.AiMemberServiceGetMyTaskResponse
+	(*AiMemberServiceListMyTasksRequest)(nil),                      // 272: shared.ai.v1.AiMemberServiceListMyTasksRequest
+	(*AiMemberServiceListMyTasksResponse)(nil),                     // 273: shared.ai.v1.AiMemberServiceListMyTasksResponse
+	(*AiMemberServiceGetMyInteractionRequest)(nil),                 // 274: shared.ai.v1.AiMemberServiceGetMyInteractionRequest
+	(*AiMemberServiceGetMyInteractionResponse)(nil),                // 275: shared.ai.v1.AiMemberServiceGetMyInteractionResponse
+	(*AiMemberServiceListMyConversationsRequest)(nil),              // 276: shared.ai.v1.AiMemberServiceListMyConversationsRequest
+	(*AiMemberServiceListMyConversationsResponse)(nil),             // 277: shared.ai.v1.AiMemberServiceListMyConversationsResponse
+	(*AiMemberServiceGetMyConversationRequest)(nil),                // 278: shared.ai.v1.AiMemberServiceGetMyConversationRequest
+	(*AiMemberServiceGetMyConversationResponse)(nil),               // 279: shared.ai.v1.AiMemberServiceGetMyConversationResponse
+	(*AiMemberServiceListMyMessagesRequest)(nil),                   // 280: shared.ai.v1.AiMemberServiceListMyMessagesRequest
+	(*AiMemberServiceListMyMessagesResponse)(nil),                  // 281: shared.ai.v1.AiMemberServiceListMyMessagesResponse
+	(*AiMemberServiceListPlazaAgentsRequest)(nil),                  // 282: shared.ai.v1.AiMemberServiceListPlazaAgentsRequest
+	(*AiMemberServiceListPlazaAgentsResponse)(nil),                 // 283: shared.ai.v1.AiMemberServiceListPlazaAgentsResponse
+	(*AiMemberServiceGetPlazaAgentRequest)(nil),                    // 284: shared.ai.v1.AiMemberServiceGetPlazaAgentRequest
+	(*AiMemberServiceGetPlazaAgentResponse)(nil),                   // 285: shared.ai.v1.AiMemberServiceGetPlazaAgentResponse
+	(*AiMemberServiceRunPlazaAgentRequest)(nil),                    // 286: shared.ai.v1.AiMemberServiceRunPlazaAgentRequest
+	(*AiMemberServiceRunPlazaAgentResponse)(nil),                   // 287: shared.ai.v1.AiMemberServiceRunPlazaAgentResponse
+	nil,                                   // 288: shared.ai.v1.AiTenantServiceTranslateTextRequest.TextsEntry
+	nil,                                   // 289: shared.ai.v1.AiTenantServiceTranslateTextResponse.TranslationsEntry
+	(*fieldmaskpb.FieldMask)(nil),         // 290: google.protobuf.FieldMask
+	(*timestamppb.Timestamp)(nil),         // 291: google.protobuf.Timestamp
+	(*MySpeechReceipt)(nil),               // 292: shared.ai.v1.MySpeechReceipt
+	(*AgentOperation)(nil),                // 293: shared.ai.v1.AgentOperation
+	(*BindingRecord)(nil),                 // 294: shared.ai.v1.BindingRecord
+	(*BindingRelease)(nil),                // 295: shared.ai.v1.BindingRelease
+	(*BindingAsset)(nil),                  // 296: shared.ai.v1.BindingAsset
+	(*BindingImpact)(nil),                 // 297: shared.ai.v1.BindingImpact
+	(*BindingCommand)(nil),                // 298: shared.ai.v1.BindingCommand
+	(*BindingTarget)(nil),                 // 299: shared.ai.v1.BindingTarget
+	(*ProjectTrialTarget)(nil),            // 300: shared.ai.v1.ProjectTrialTarget
+	(*AgentTrialTarget)(nil),              // 301: shared.ai.v1.AgentTrialTarget
+	(*EvalTarget)(nil),                    // 302: shared.ai.v1.EvalTarget
+	(*AgentTrialReport)(nil),              // 303: shared.ai.v1.AgentTrialReport
+	(*ReviewFact)(nil),                    // 304: shared.ai.v1.ReviewFact
+	(*ScoreRow)(nil),                      // 305: shared.ai.v1.ScoreRow
+	(*EvalChoice)(nil),                    // 306: shared.ai.v1.EvalChoice
+	(*StepTrialSpec)(nil),                 // 307: shared.ai.v1.StepTrialSpec
+	(*LiveStepSpec)(nil),                  // 308: shared.ai.v1.LiveStepSpec
+	(*LiveStepPlan)(nil),                  // 309: shared.ai.v1.LiveStepPlan
+	(*StepTrialCancel)(nil),               // 310: shared.ai.v1.StepTrialCancel
+	(*LiveStepRun)(nil),                   // 311: shared.ai.v1.LiveStepRun
+	(*StepTrialFixture)(nil),              // 312: shared.ai.v1.StepTrialFixture
+	(*StepTrialPlan)(nil),                 // 313: shared.ai.v1.StepTrialPlan
+	(*StepObservation)(nil),               // 314: shared.ai.v1.StepObservation
+	(*StepTrialRun)(nil),                  // 315: shared.ai.v1.StepTrialRun
+	(*TrialStep)(nil),                     // 316: shared.ai.v1.TrialStep
+	(*KnowledgeTrialTarget)(nil),          // 317: shared.ai.v1.KnowledgeTrialTarget
+	(*KnowledgeTrialResult)(nil),          // 318: shared.ai.v1.KnowledgeTrialResult
+	(*KnowledgeTrialPlan)(nil),            // 319: shared.ai.v1.KnowledgeTrialPlan
+	(*GroundedTrialReport)(nil),           // 320: shared.ai.v1.GroundedTrialReport
+	(*GroundedTrialClaim)(nil),            // 321: shared.ai.v1.GroundedTrialClaim
+	(*TrialRun)(nil),                      // 322: shared.ai.v1.TrialRun
+	(*MyTaskProgress)(nil),                // 323: shared.ai.v1.MyTaskProgress
+	(*RunSummary)(nil),                    // 324: shared.ai.v1.RunSummary
+	(*RunStep)(nil),                       // 325: shared.ai.v1.RunStep
+	(*RunEvidenceItem)(nil),               // 326: shared.ai.v1.RunEvidenceItem
+	(*MyConversationInfo)(nil),            // 327: shared.ai.v1.MyConversationInfo
+	(*MyMessageInfo)(nil),                 // 328: shared.ai.v1.MyMessageInfo
+	(*AgentGrantItem)(nil),                // 329: shared.ai.v1.AgentGrantItem
+	(*ResourceSummary)(nil),               // 330: shared.ai.v1.ResourceSummary
+	(*ConfigShareSummary)(nil),            // 331: shared.ai.v1.ConfigShareSummary
+	(*RemoteApplication)(nil),             // 332: shared.ai.v1.RemoteApplication
+	(*ConfigOption)(nil),                  // 333: shared.ai.v1.ConfigOption
+	(*UsageBreakdownItem)(nil),            // 334: shared.ai.v1.UsageBreakdownItem
+	(*AgentDebugTurnReport)(nil),          // 335: shared.ai.v1.AgentDebugTurnReport
+	(*AgentPublicationSummary)(nil),       // 336: shared.ai.v1.AgentPublicationSummary
+	(*PlazaAgentItem)(nil),                // 337: shared.ai.v1.PlazaAgentItem
+	(*MyArtifactSummary)(nil),             // 338: shared.ai.v1.MyArtifactSummary
+	(*AccessibleLibrarySummary)(nil),      // 339: shared.ai.v1.AccessibleLibrarySummary
+	(*AgentLibrarySummary)(nil),           // 340: shared.ai.v1.AgentLibrarySummary
+	(*KnowledgeTagSetFilter)(nil),         // 341: shared.ai.v1.KnowledgeTagSetFilter
+	(*RetrievedKnowledgeChunkItem)(nil),   // 342: shared.ai.v1.RetrievedKnowledgeChunkItem
+	(*AccessibleSkillSummary)(nil),        // 343: shared.ai.v1.AccessibleSkillSummary
+	(*AgentSkillSummary)(nil),             // 344: shared.ai.v1.AgentSkillSummary
+	(*OntologyAgentBindingSummary)(nil),   // 345: shared.ai.v1.OntologyAgentBindingSummary
+	(*MyAgentSummary)(nil),                // 346: shared.ai.v1.MyAgentSummary
+	(*MyAgentChangeReceipt)(nil),          // 347: shared.ai.v1.MyAgentChangeReceipt
+	(*SpeechDeployment)(nil),              // 348: shared.ai.v1.SpeechDeployment
+	(*AccessibleVoiceToneSummary)(nil),    // 349: shared.ai.v1.AccessibleVoiceToneSummary
+	(*AgentVoiceToneSummary)(nil),         // 350: shared.ai.v1.AgentVoiceToneSummary
+	(*AccessibleDigitalHumanSummary)(nil), // 351: shared.ai.v1.AccessibleDigitalHumanSummary
+	(*AgentDigitalHumanSummary)(nil),      // 352: shared.ai.v1.AgentDigitalHumanSummary
+	(*AgentSpeechVoiceToneItem)(nil),      // 353: shared.ai.v1.AgentSpeechVoiceToneItem
+	(*AgentSpeechDigitalHumanItem)(nil),   // 354: shared.ai.v1.AgentSpeechDigitalHumanItem
+	(*MySpeechOffer)(nil),                 // 355: shared.ai.v1.MySpeechOffer
+	(*MemberMyTaskProgress)(nil),          // 356: shared.ai.v1.MemberMyTaskProgress
+	(*MemberMyConversationInfo)(nil),      // 357: shared.ai.v1.MemberMyConversationInfo
 }
 var file_shared_ai_v1_message_command_auto_proto_depIdxs = []int32{
-	288, // 0: shared.ai.v1.AiTenantServiceUpdateMediaPolicyRequest.update_mask:type_name -> google.protobuf.FieldMask
-	289, // 1: shared.ai.v1.AiTenantServiceGetMySpeechReceiptResponse.created_at:type_name -> google.protobuf.Timestamp
-	289, // 2: shared.ai.v1.AiTenantServiceGetMySpeechReceiptResponse.updated_at:type_name -> google.protobuf.Timestamp
-	290, // 3: shared.ai.v1.AiTenantServiceListMySpeechReceiptsResponse.data:type_name -> shared.ai.v1.MySpeechReceipt
-	289, // 4: shared.ai.v1.AiTenantServiceCancelMySpeechResponse.created_at:type_name -> google.protobuf.Timestamp
-	289, // 5: shared.ai.v1.AiTenantServiceCancelMySpeechResponse.updated_at:type_name -> google.protobuf.Timestamp
-	289, // 6: shared.ai.v1.AiTenantServicePrepareMyAttachmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	289, // 7: shared.ai.v1.AiTenantServiceConfirmMyAttachmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	289, // 8: shared.ai.v1.AiTenantServiceGetMyAttachmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	289, // 9: shared.ai.v1.AiTenantServiceRemoveMyAttachmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	291, // 10: shared.ai.v1.AiTenantServiceListAgentOperationsResponse.data:type_name -> shared.ai.v1.AgentOperation
-	292, // 11: shared.ai.v1.AiTenantServiceListManagedAgentBindingsResponse.data:type_name -> shared.ai.v1.BindingRecord
-	293, // 12: shared.ai.v1.AiTenantServiceListAgentBindingVersionsResponse.data:type_name -> shared.ai.v1.BindingRelease
-	292, // 13: shared.ai.v1.AiTenantServiceListAgentBindingVersionsResponse.binding:type_name -> shared.ai.v1.BindingRecord
-	294, // 14: shared.ai.v1.AiTenantServiceListAgentBindingAssetsResponse.data:type_name -> shared.ai.v1.BindingAsset
-	295, // 15: shared.ai.v1.AiTenantServiceSaveAgentBindingDraftResponse.impact:type_name -> shared.ai.v1.BindingImpact
-	293, // 16: shared.ai.v1.AiTenantServiceSaveAgentBindingDraftResponse.draft:type_name -> shared.ai.v1.BindingRelease
-	293, // 17: shared.ai.v1.AiTenantServiceSaveAgentBindingDraftResponse.current:type_name -> shared.ai.v1.BindingRelease
-	296, // 18: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse.command:type_name -> shared.ai.v1.BindingCommand
-	297, // 19: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse.target:type_name -> shared.ai.v1.BindingTarget
-	297, // 20: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse.previous:type_name -> shared.ai.v1.BindingTarget
-	289, // 21: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse.valid_until:type_name -> google.protobuf.Timestamp
-	289, // 22: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse.accepted_until:type_name -> google.protobuf.Timestamp
-	295, // 23: shared.ai.v1.AiTenantServicePublishAgentBindingResponse.impact:type_name -> shared.ai.v1.BindingImpact
-	293, // 24: shared.ai.v1.AiTenantServicePublishAgentBindingResponse.draft:type_name -> shared.ai.v1.BindingRelease
-	293, // 25: shared.ai.v1.AiTenantServicePublishAgentBindingResponse.current:type_name -> shared.ai.v1.BindingRelease
-	295, // 26: shared.ai.v1.AiTenantServiceManageAgentBindingResponse.impact:type_name -> shared.ai.v1.BindingImpact
-	293, // 27: shared.ai.v1.AiTenantServiceManageAgentBindingResponse.draft:type_name -> shared.ai.v1.BindingRelease
-	293, // 28: shared.ai.v1.AiTenantServiceManageAgentBindingResponse.current:type_name -> shared.ai.v1.BindingRelease
-	289, // 29: shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityResponse.expires_at:type_name -> google.protobuf.Timestamp
-	298, // 30: shared.ai.v1.AiTenantServicePrepareAgentTrialRequest.project:type_name -> shared.ai.v1.ProjectTrialTarget
-	299, // 31: shared.ai.v1.AiTenantServicePrepareAgentTrialResponse.targets:type_name -> shared.ai.v1.AgentTrialTarget
-	289, // 32: shared.ai.v1.AiTenantServicePrepareAgentTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
-	300, // 33: shared.ai.v1.AiTenantServicePrepareAgentTrialResponse.target:type_name -> shared.ai.v1.EvalTarget
-	301, // 34: shared.ai.v1.AiTenantServiceStartAgentTrialResponse.report:type_name -> shared.ai.v1.AgentTrialReport
-	301, // 35: shared.ai.v1.AiTenantServiceStartAgentTrialResponse.compared:type_name -> shared.ai.v1.AgentTrialReport
-	301, // 36: shared.ai.v1.AiTenantServiceGetAgentTrialResponse.report:type_name -> shared.ai.v1.AgentTrialReport
-	301, // 37: shared.ai.v1.AiTenantServiceGetAgentTrialResponse.compared:type_name -> shared.ai.v1.AgentTrialReport
-	302, // 38: shared.ai.v1.AiTenantServiceOpenReviewMaterialResponse.facts:type_name -> shared.ai.v1.ReviewFact
-	303, // 39: shared.ai.v1.AiTenantServiceOpenReviewMaterialResponse.score_rows:type_name -> shared.ai.v1.ScoreRow
-	304, // 40: shared.ai.v1.AiTenantServicePrepareEvalBatchRequest.targets:type_name -> shared.ai.v1.EvalChoice
-	300, // 41: shared.ai.v1.AiTenantServicePrepareEvalBatchResponse.targets:type_name -> shared.ai.v1.EvalTarget
-	289, // 42: shared.ai.v1.AiTenantServicePrepareEvalBatchResponse.expires_at:type_name -> google.protobuf.Timestamp
-	289, // 43: shared.ai.v1.AiTenantServicePrepareEvalBatchResponse.deadline:type_name -> google.protobuf.Timestamp
-	289, // 44: shared.ai.v1.AiTenantServicePrepareEvalBatchResponse.review_until:type_name -> google.protobuf.Timestamp
-	289, // 45: shared.ai.v1.AiTenantServiceStartEvalBatchResponse.deadline:type_name -> google.protobuf.Timestamp
-	289, // 46: shared.ai.v1.AiTenantServiceGetEvalBatchResponse.deadline:type_name -> google.protobuf.Timestamp
-	289, // 47: shared.ai.v1.AiTenantServiceStopEvalBatchResponse.deadline:type_name -> google.protobuf.Timestamp
-	305, // 48: shared.ai.v1.AiTenantServicePrepareLiveStepRequest.step:type_name -> shared.ai.v1.StepTrialSpec
-	306, // 49: shared.ai.v1.AiTenantServicePrepareLiveStepResponse.spec:type_name -> shared.ai.v1.LiveStepSpec
-	289, // 50: shared.ai.v1.AiTenantServicePrepareLiveStepResponse.until:type_name -> google.protobuf.Timestamp
-	307, // 51: shared.ai.v1.AiTenantServiceStartLiveStepResponse.definition:type_name -> shared.ai.v1.LiveStepPlan
-	289, // 52: shared.ai.v1.AiTenantServiceStartLiveStepResponse.expires_at:type_name -> google.protobuf.Timestamp
-	307, // 53: shared.ai.v1.AiTenantServiceGetLiveStepResponse.definition:type_name -> shared.ai.v1.LiveStepPlan
-	289, // 54: shared.ai.v1.AiTenantServiceGetLiveStepResponse.expires_at:type_name -> google.protobuf.Timestamp
-	307, // 55: shared.ai.v1.AiTenantServiceCancelLiveStepResponse.definition:type_name -> shared.ai.v1.LiveStepPlan
-	289, // 56: shared.ai.v1.AiTenantServiceCancelLiveStepResponse.expires_at:type_name -> google.protobuf.Timestamp
-	308, // 57: shared.ai.v1.AiTenantServiceCompareLiveStepsRequest.left:type_name -> shared.ai.v1.StepTrialCancel
-	308, // 58: shared.ai.v1.AiTenantServiceCompareLiveStepsRequest.right:type_name -> shared.ai.v1.StepTrialCancel
-	309, // 59: shared.ai.v1.AiTenantServiceCompareLiveStepsResponse.left:type_name -> shared.ai.v1.LiveStepRun
-	309, // 60: shared.ai.v1.AiTenantServiceCompareLiveStepsResponse.right:type_name -> shared.ai.v1.LiveStepRun
-	305, // 61: shared.ai.v1.AiTenantServicePrepareStepTrialResponse.spec:type_name -> shared.ai.v1.StepTrialSpec
-	289, // 62: shared.ai.v1.AiTenantServicePrepareStepTrialResponse.until:type_name -> google.protobuf.Timestamp
-	310, // 63: shared.ai.v1.AiTenantServicePrepareStepTrialResponse.fixture:type_name -> shared.ai.v1.StepTrialFixture
-	305, // 64: shared.ai.v1.AiTenantServiceStartStepTrialRequest.spec:type_name -> shared.ai.v1.StepTrialSpec
-	289, // 65: shared.ai.v1.AiTenantServiceStartStepTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
-	311, // 66: shared.ai.v1.AiTenantServiceStartStepTrialResponse.definition:type_name -> shared.ai.v1.StepTrialPlan
-	312, // 67: shared.ai.v1.AiTenantServiceStartStepTrialResponse.observation:type_name -> shared.ai.v1.StepObservation
-	289, // 68: shared.ai.v1.AiTenantServiceGetStepTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
-	311, // 69: shared.ai.v1.AiTenantServiceGetStepTrialResponse.definition:type_name -> shared.ai.v1.StepTrialPlan
-	312, // 70: shared.ai.v1.AiTenantServiceGetStepTrialResponse.observation:type_name -> shared.ai.v1.StepObservation
-	289, // 71: shared.ai.v1.AiTenantServiceCancelStepTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
-	311, // 72: shared.ai.v1.AiTenantServiceCancelStepTrialResponse.definition:type_name -> shared.ai.v1.StepTrialPlan
-	312, // 73: shared.ai.v1.AiTenantServiceCancelStepTrialResponse.observation:type_name -> shared.ai.v1.StepObservation
-	313, // 74: shared.ai.v1.AiTenantServiceCompareStepTrialsResponse.left:type_name -> shared.ai.v1.StepTrialRun
-	313, // 75: shared.ai.v1.AiTenantServiceCompareStepTrialsResponse.right:type_name -> shared.ai.v1.StepTrialRun
-	289, // 76: shared.ai.v1.AiTenantServicePrepareTrialResponse.until:type_name -> google.protobuf.Timestamp
-	314, // 77: shared.ai.v1.AiTenantServiceStartTrialResponse.steps:type_name -> shared.ai.v1.TrialStep
-	289, // 78: shared.ai.v1.AiTenantServiceStartTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
-	314, // 79: shared.ai.v1.AiTenantServiceGetTrialResponse.steps:type_name -> shared.ai.v1.TrialStep
-	289, // 80: shared.ai.v1.AiTenantServiceGetTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
-	289, // 81: shared.ai.v1.AiTenantServicePrepareReadonlyTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
-	315, // 82: shared.ai.v1.AiTenantServicePrepareKnowledgeTrialResponse.targets:type_name -> shared.ai.v1.KnowledgeTrialTarget
-	289, // 83: shared.ai.v1.AiTenantServicePrepareKnowledgeTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
-	315, // 84: shared.ai.v1.AiTenantServicePrepareKnowledgeTrialResponse.target:type_name -> shared.ai.v1.KnowledgeTrialTarget
-	316, // 85: shared.ai.v1.AiTenantServiceStartKnowledgeTrialResponse.report:type_name -> shared.ai.v1.KnowledgeTrialResult
-	316, // 86: shared.ai.v1.AiTenantServiceStartKnowledgeTrialResponse.compared:type_name -> shared.ai.v1.KnowledgeTrialResult
-	316, // 87: shared.ai.v1.AiTenantServiceGetKnowledgeTrialResponse.report:type_name -> shared.ai.v1.KnowledgeTrialResult
-	316, // 88: shared.ai.v1.AiTenantServiceGetKnowledgeTrialResponse.compared:type_name -> shared.ai.v1.KnowledgeTrialResult
-	317, // 89: shared.ai.v1.AiTenantServicePrepareGroundedTrialResponse.search:type_name -> shared.ai.v1.KnowledgeTrialPlan
-	318, // 90: shared.ai.v1.AiTenantServiceStartGroundedTrialResponse.report:type_name -> shared.ai.v1.GroundedTrialReport
-	319, // 91: shared.ai.v1.AiTenantServiceStartGroundedTrialResponse.claims:type_name -> shared.ai.v1.GroundedTrialClaim
-	318, // 92: shared.ai.v1.AiTenantServiceStartGroundedTrialResponse.compared:type_name -> shared.ai.v1.GroundedTrialReport
-	318, // 93: shared.ai.v1.AiTenantServiceGetGroundedTrialResponse.report:type_name -> shared.ai.v1.GroundedTrialReport
-	319, // 94: shared.ai.v1.AiTenantServiceGetGroundedTrialResponse.claims:type_name -> shared.ai.v1.GroundedTrialClaim
-	318, // 95: shared.ai.v1.AiTenantServiceGetGroundedTrialResponse.compared:type_name -> shared.ai.v1.GroundedTrialReport
-	314, // 96: shared.ai.v1.AiTenantServiceCancelRunResponse.steps:type_name -> shared.ai.v1.TrialStep
-	289, // 97: shared.ai.v1.AiTenantServiceCancelRunResponse.expires_at:type_name -> google.protobuf.Timestamp
-	320, // 98: shared.ai.v1.AiTenantServiceCompareRunsResponse.left:type_name -> shared.ai.v1.TrialRun
-	320, // 99: shared.ai.v1.AiTenantServiceCompareRunsResponse.right:type_name -> shared.ai.v1.TrialRun
-	321, // 100: shared.ai.v1.AiTenantServiceListMyTasksResponse.data:type_name -> shared.ai.v1.MyTaskProgress
-	289, // 101: shared.ai.v1.AiTenantServiceListRunsRequest.from_at:type_name -> google.protobuf.Timestamp
-	289, // 102: shared.ai.v1.AiTenantServiceListRunsRequest.until_at:type_name -> google.protobuf.Timestamp
-	322, // 103: shared.ai.v1.AiTenantServiceListRunsResponse.data:type_name -> shared.ai.v1.RunSummary
-	289, // 104: shared.ai.v1.AiTenantServiceGetRunResponse.started_at:type_name -> google.protobuf.Timestamp
-	289, // 105: shared.ai.v1.AiTenantServiceGetRunResponse.ended_at:type_name -> google.protobuf.Timestamp
-	323, // 106: shared.ai.v1.AiTenantServiceListStepsResponse.data:type_name -> shared.ai.v1.RunStep
-	324, // 107: shared.ai.v1.AiTenantServiceGetEvidenceResponse.data:type_name -> shared.ai.v1.RunEvidenceItem
-	325, // 108: shared.ai.v1.AiTenantServiceListMyConversationsResponse.data:type_name -> shared.ai.v1.MyConversationInfo
-	289, // 109: shared.ai.v1.AiTenantServiceGetMyConversationResponse.updated_at:type_name -> google.protobuf.Timestamp
-	326, // 110: shared.ai.v1.AiTenantServiceListMyMessagesResponse.data:type_name -> shared.ai.v1.MyMessageInfo
-	327, // 111: shared.ai.v1.AiTenantServiceListAgentGrantsResponse.data:type_name -> shared.ai.v1.AgentGrantItem
-	289, // 112: shared.ai.v1.AiTenantServiceUpsertAgentGrantRequest.expires_at:type_name -> google.protobuf.Timestamp
-	289, // 113: shared.ai.v1.AiTenantServiceUpsertAgentGrantResponse.expires_at:type_name -> google.protobuf.Timestamp
-	328, // 114: shared.ai.v1.AiTenantServiceListProvidersResponse.data:type_name -> shared.ai.v1.ResourceSummary
-	328, // 115: shared.ai.v1.AiTenantServiceListAgentsResponse.data:type_name -> shared.ai.v1.ResourceSummary
-	329, // 116: shared.ai.v1.AiTenantServiceListConfigSharesResponse.data:type_name -> shared.ai.v1.ConfigShareSummary
-	330, // 117: shared.ai.v1.AiTenantServiceDiscoverApplicationsResponse.data:type_name -> shared.ai.v1.RemoteApplication
-	331, // 118: shared.ai.v1.AiTenantServiceListAvailableConfigsResponse.data:type_name -> shared.ai.v1.ConfigOption
-	289, // 119: shared.ai.v1.AiTenantServiceCreateAccessTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
-	286, // 120: shared.ai.v1.AiTenantServiceTranslateTextRequest.texts:type_name -> shared.ai.v1.AiTenantServiceTranslateTextRequest.TextsEntry
-	287, // 121: shared.ai.v1.AiTenantServiceTranslateTextResponse.translations:type_name -> shared.ai.v1.AiTenantServiceTranslateTextResponse.TranslationsEntry
-	289, // 122: shared.ai.v1.AiTenantServiceGetUsageSummaryRequest.start_time:type_name -> google.protobuf.Timestamp
-	289, // 123: shared.ai.v1.AiTenantServiceGetUsageSummaryRequest.end_time:type_name -> google.protobuf.Timestamp
-	332, // 124: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse.by_scene:type_name -> shared.ai.v1.UsageBreakdownItem
-	332, // 125: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse.by_source:type_name -> shared.ai.v1.UsageBreakdownItem
-	332, // 126: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse.by_agent:type_name -> shared.ai.v1.UsageBreakdownItem
-	332, // 127: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse.by_share:type_name -> shared.ai.v1.UsageBreakdownItem
-	332, // 128: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse.by_consumer_tenant:type_name -> shared.ai.v1.UsageBreakdownItem
-	333, // 129: shared.ai.v1.AiTenantServiceGetAgentDebugReportResponse.data:type_name -> shared.ai.v1.AgentDebugTurnReport
-	289, // 130: shared.ai.v1.AiTenantServicePublishAgentPublicationResponse.updated_at:type_name -> google.protobuf.Timestamp
-	289, // 131: shared.ai.v1.AiTenantServiceUnpublishAgentPublicationResponse.updated_at:type_name -> google.protobuf.Timestamp
-	334, // 132: shared.ai.v1.AiTenantServiceListAgentPublicationsResponse.data:type_name -> shared.ai.v1.AgentPublicationSummary
-	335, // 133: shared.ai.v1.AiTenantServiceListPlazaAgentsResponse.data:type_name -> shared.ai.v1.PlazaAgentItem
-	289, // 134: shared.ai.v1.AiTenantServiceGetPlazaAgentResponse.updated_at:type_name -> google.protobuf.Timestamp
-	289, // 135: shared.ai.v1.AiTenantServicePublishMyMessageArtifactResponse.created_at:type_name -> google.protobuf.Timestamp
-	289, // 136: shared.ai.v1.AiTenantServicePublishMyMessageArtifactResponse.updated_at:type_name -> google.protobuf.Timestamp
-	336, // 137: shared.ai.v1.AiTenantServiceListMyArtifactsResponse.data:type_name -> shared.ai.v1.MyArtifactSummary
-	289, // 138: shared.ai.v1.AiTenantServiceGetMyArtifactResponse.created_at:type_name -> google.protobuf.Timestamp
-	289, // 139: shared.ai.v1.AiTenantServiceGetMyArtifactResponse.updated_at:type_name -> google.protobuf.Timestamp
-	289, // 140: shared.ai.v1.AiTenantServiceSaveMyArtifactResponse.created_at:type_name -> google.protobuf.Timestamp
-	289, // 141: shared.ai.v1.AiTenantServiceSaveMyArtifactResponse.updated_at:type_name -> google.protobuf.Timestamp
-	337, // 142: shared.ai.v1.AiTenantServiceListAccessibleLibrariesResponse.data:type_name -> shared.ai.v1.AccessibleLibrarySummary
-	289, // 143: shared.ai.v1.AiTenantServiceBindAgentLibraryResponse.updated_at:type_name -> google.protobuf.Timestamp
-	338, // 144: shared.ai.v1.AiTenantServiceListAgentLibrariesResponse.data:type_name -> shared.ai.v1.AgentLibrarySummary
-	339, // 145: shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksRequest.tag_filter:type_name -> shared.ai.v1.KnowledgeTagSetFilter
-	340, // 146: shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksResponse.data:type_name -> shared.ai.v1.RetrievedKnowledgeChunkItem
-	341, // 147: shared.ai.v1.AiTenantServiceListAccessibleSkillsResponse.data:type_name -> shared.ai.v1.AccessibleSkillSummary
-	289, // 148: shared.ai.v1.AiTenantServiceBindAgentSkillResponse.updated_at:type_name -> google.protobuf.Timestamp
-	342, // 149: shared.ai.v1.AiTenantServiceListAgentSkillsResponse.data:type_name -> shared.ai.v1.AgentSkillSummary
-	289, // 150: shared.ai.v1.AiTenantServiceUpsertOntologyAgentBindingResponse.updated_at:type_name -> google.protobuf.Timestamp
-	343, // 151: shared.ai.v1.AiTenantServiceListOntologyAgentBindingsResponse.data:type_name -> shared.ai.v1.OntologyAgentBindingSummary
-	331, // 152: shared.ai.v1.AiTenantServiceListMyAgentCatalogResponse.models:type_name -> shared.ai.v1.ConfigOption
-	337, // 153: shared.ai.v1.AiTenantServiceListMyAgentCatalogResponse.libraries:type_name -> shared.ai.v1.AccessibleLibrarySummary
-	341, // 154: shared.ai.v1.AiTenantServiceListMyAgentCatalogResponse.skills:type_name -> shared.ai.v1.AccessibleSkillSummary
-	344, // 155: shared.ai.v1.AiTenantServiceListMyAgentsResponse.data:type_name -> shared.ai.v1.MyAgentSummary
-	289, // 156: shared.ai.v1.AiTenantServiceGetMyAgentResponse.updated_at:type_name -> google.protobuf.Timestamp
-	345, // 157: shared.ai.v1.AiTenantServiceGetMyAgentResponse.change:type_name -> shared.ai.v1.MyAgentChangeReceipt
-	331, // 158: shared.ai.v1.AiTenantServiceGetMyAgentResponse.model:type_name -> shared.ai.v1.ConfigOption
-	337, // 159: shared.ai.v1.AiTenantServiceGetMyAgentResponse.libraries:type_name -> shared.ai.v1.AccessibleLibrarySummary
-	341, // 160: shared.ai.v1.AiTenantServiceGetMyAgentResponse.skills:type_name -> shared.ai.v1.AccessibleSkillSummary
-	346, // 161: shared.ai.v1.AiTenantServiceListSpeechDeploymentsResponse.data:type_name -> shared.ai.v1.SpeechDeployment
-	347, // 162: shared.ai.v1.AiTenantServiceListAccessibleVoiceTonesResponse.data:type_name -> shared.ai.v1.AccessibleVoiceToneSummary
-	289, // 163: shared.ai.v1.AiTenantServiceBindAgentVoiceToneResponse.updated_at:type_name -> google.protobuf.Timestamp
-	348, // 164: shared.ai.v1.AiTenantServiceListAgentVoiceTonesResponse.data:type_name -> shared.ai.v1.AgentVoiceToneSummary
-	349, // 165: shared.ai.v1.AiTenantServiceListAccessibleDigitalHumansResponse.data:type_name -> shared.ai.v1.AccessibleDigitalHumanSummary
-	289, // 166: shared.ai.v1.AiTenantServiceBindAgentDigitalHumanResponse.updated_at:type_name -> google.protobuf.Timestamp
-	350, // 167: shared.ai.v1.AiTenantServiceListAgentDigitalHumansResponse.data:type_name -> shared.ai.v1.AgentDigitalHumanSummary
-	351, // 168: shared.ai.v1.AiTenantServiceGetMySpeechProfileResponse.voice_tones:type_name -> shared.ai.v1.AgentSpeechVoiceToneItem
-	352, // 169: shared.ai.v1.AiTenantServiceGetMySpeechProfileResponse.digital_humans:type_name -> shared.ai.v1.AgentSpeechDigitalHumanItem
-	353, // 170: shared.ai.v1.AiTenantServiceGetMySpeechProfileResponse.asr:type_name -> shared.ai.v1.MySpeechOffer
-	289, // 171: shared.ai.v1.AiTenantServiceCreateMySpeechSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
-	353, // 172: shared.ai.v1.AiTenantServiceCreateMySpeechSessionResponse.asr:type_name -> shared.ai.v1.MySpeechOffer
-	354, // 173: shared.ai.v1.AiMemberServiceListMyTasksResponse.data:type_name -> shared.ai.v1.MemberMyTaskProgress
-	355, // 174: shared.ai.v1.AiMemberServiceListMyConversationsResponse.data:type_name -> shared.ai.v1.MemberMyConversationInfo
-	289, // 175: shared.ai.v1.AiMemberServiceGetMyConversationResponse.updated_at:type_name -> google.protobuf.Timestamp
-	326, // 176: shared.ai.v1.AiMemberServiceListMyMessagesResponse.data:type_name -> shared.ai.v1.MyMessageInfo
-	335, // 177: shared.ai.v1.AiMemberServiceListPlazaAgentsResponse.data:type_name -> shared.ai.v1.PlazaAgentItem
-	289, // 178: shared.ai.v1.AiMemberServiceGetPlazaAgentResponse.updated_at:type_name -> google.protobuf.Timestamp
-	179, // [179:179] is the sub-list for method output_type
-	179, // [179:179] is the sub-list for method input_type
-	179, // [179:179] is the sub-list for extension type_name
-	179, // [179:179] is the sub-list for extension extendee
-	0,   // [0:179] is the sub-list for field type_name
+	290, // 0: shared.ai.v1.AiTenantServiceUpdateMediaPolicyRequest.update_mask:type_name -> google.protobuf.FieldMask
+	291, // 1: shared.ai.v1.AiTenantServiceGetMySpeechReceiptResponse.created_at:type_name -> google.protobuf.Timestamp
+	291, // 2: shared.ai.v1.AiTenantServiceGetMySpeechReceiptResponse.updated_at:type_name -> google.protobuf.Timestamp
+	292, // 3: shared.ai.v1.AiTenantServiceListMySpeechReceiptsResponse.data:type_name -> shared.ai.v1.MySpeechReceipt
+	291, // 4: shared.ai.v1.AiTenantServiceCancelMySpeechResponse.created_at:type_name -> google.protobuf.Timestamp
+	291, // 5: shared.ai.v1.AiTenantServiceCancelMySpeechResponse.updated_at:type_name -> google.protobuf.Timestamp
+	291, // 6: shared.ai.v1.AiTenantServicePrepareMyAttachmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	291, // 7: shared.ai.v1.AiTenantServiceConfirmMyAttachmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	291, // 8: shared.ai.v1.AiTenantServiceGetMyAttachmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	291, // 9: shared.ai.v1.AiTenantServiceRemoveMyAttachmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	293, // 10: shared.ai.v1.AiTenantServiceListAgentOperationsResponse.data:type_name -> shared.ai.v1.AgentOperation
+	294, // 11: shared.ai.v1.AiTenantServiceListManagedAgentBindingsResponse.data:type_name -> shared.ai.v1.BindingRecord
+	295, // 12: shared.ai.v1.AiTenantServiceListAgentBindingVersionsResponse.data:type_name -> shared.ai.v1.BindingRelease
+	294, // 13: shared.ai.v1.AiTenantServiceListAgentBindingVersionsResponse.binding:type_name -> shared.ai.v1.BindingRecord
+	296, // 14: shared.ai.v1.AiTenantServiceListAgentBindingAssetsResponse.data:type_name -> shared.ai.v1.BindingAsset
+	297, // 15: shared.ai.v1.AiTenantServiceSaveAgentBindingDraftResponse.impact:type_name -> shared.ai.v1.BindingImpact
+	295, // 16: shared.ai.v1.AiTenantServiceSaveAgentBindingDraftResponse.draft:type_name -> shared.ai.v1.BindingRelease
+	295, // 17: shared.ai.v1.AiTenantServiceSaveAgentBindingDraftResponse.current:type_name -> shared.ai.v1.BindingRelease
+	298, // 18: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse.command:type_name -> shared.ai.v1.BindingCommand
+	299, // 19: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse.target:type_name -> shared.ai.v1.BindingTarget
+	299, // 20: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse.previous:type_name -> shared.ai.v1.BindingTarget
+	291, // 21: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse.valid_until:type_name -> google.protobuf.Timestamp
+	291, // 22: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse.accepted_until:type_name -> google.protobuf.Timestamp
+	297, // 23: shared.ai.v1.AiTenantServicePublishAgentBindingResponse.impact:type_name -> shared.ai.v1.BindingImpact
+	295, // 24: shared.ai.v1.AiTenantServicePublishAgentBindingResponse.draft:type_name -> shared.ai.v1.BindingRelease
+	295, // 25: shared.ai.v1.AiTenantServicePublishAgentBindingResponse.current:type_name -> shared.ai.v1.BindingRelease
+	297, // 26: shared.ai.v1.AiTenantServiceManageAgentBindingResponse.impact:type_name -> shared.ai.v1.BindingImpact
+	295, // 27: shared.ai.v1.AiTenantServiceManageAgentBindingResponse.draft:type_name -> shared.ai.v1.BindingRelease
+	295, // 28: shared.ai.v1.AiTenantServiceManageAgentBindingResponse.current:type_name -> shared.ai.v1.BindingRelease
+	291, // 29: shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityResponse.expires_at:type_name -> google.protobuf.Timestamp
+	300, // 30: shared.ai.v1.AiTenantServicePrepareAgentTrialRequest.project:type_name -> shared.ai.v1.ProjectTrialTarget
+	301, // 31: shared.ai.v1.AiTenantServicePrepareAgentTrialResponse.targets:type_name -> shared.ai.v1.AgentTrialTarget
+	291, // 32: shared.ai.v1.AiTenantServicePrepareAgentTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
+	302, // 33: shared.ai.v1.AiTenantServicePrepareAgentTrialResponse.target:type_name -> shared.ai.v1.EvalTarget
+	303, // 34: shared.ai.v1.AiTenantServiceStartAgentTrialResponse.report:type_name -> shared.ai.v1.AgentTrialReport
+	303, // 35: shared.ai.v1.AiTenantServiceStartAgentTrialResponse.compared:type_name -> shared.ai.v1.AgentTrialReport
+	303, // 36: shared.ai.v1.AiTenantServiceGetAgentTrialResponse.report:type_name -> shared.ai.v1.AgentTrialReport
+	303, // 37: shared.ai.v1.AiTenantServiceGetAgentTrialResponse.compared:type_name -> shared.ai.v1.AgentTrialReport
+	304, // 38: shared.ai.v1.AiTenantServiceOpenReviewMaterialResponse.facts:type_name -> shared.ai.v1.ReviewFact
+	305, // 39: shared.ai.v1.AiTenantServiceOpenReviewMaterialResponse.score_rows:type_name -> shared.ai.v1.ScoreRow
+	306, // 40: shared.ai.v1.AiTenantServicePrepareEvalBatchRequest.targets:type_name -> shared.ai.v1.EvalChoice
+	302, // 41: shared.ai.v1.AiTenantServicePrepareEvalBatchResponse.targets:type_name -> shared.ai.v1.EvalTarget
+	291, // 42: shared.ai.v1.AiTenantServicePrepareEvalBatchResponse.expires_at:type_name -> google.protobuf.Timestamp
+	291, // 43: shared.ai.v1.AiTenantServicePrepareEvalBatchResponse.deadline:type_name -> google.protobuf.Timestamp
+	291, // 44: shared.ai.v1.AiTenantServicePrepareEvalBatchResponse.review_until:type_name -> google.protobuf.Timestamp
+	291, // 45: shared.ai.v1.AiTenantServiceStartEvalBatchResponse.deadline:type_name -> google.protobuf.Timestamp
+	291, // 46: shared.ai.v1.AiTenantServiceGetEvalBatchResponse.deadline:type_name -> google.protobuf.Timestamp
+	291, // 47: shared.ai.v1.AiTenantServiceStopEvalBatchResponse.deadline:type_name -> google.protobuf.Timestamp
+	307, // 48: shared.ai.v1.AiTenantServicePrepareLiveStepRequest.step:type_name -> shared.ai.v1.StepTrialSpec
+	308, // 49: shared.ai.v1.AiTenantServicePrepareLiveStepResponse.spec:type_name -> shared.ai.v1.LiveStepSpec
+	291, // 50: shared.ai.v1.AiTenantServicePrepareLiveStepResponse.until:type_name -> google.protobuf.Timestamp
+	309, // 51: shared.ai.v1.AiTenantServiceStartLiveStepResponse.definition:type_name -> shared.ai.v1.LiveStepPlan
+	291, // 52: shared.ai.v1.AiTenantServiceStartLiveStepResponse.expires_at:type_name -> google.protobuf.Timestamp
+	309, // 53: shared.ai.v1.AiTenantServiceGetLiveStepResponse.definition:type_name -> shared.ai.v1.LiveStepPlan
+	291, // 54: shared.ai.v1.AiTenantServiceGetLiveStepResponse.expires_at:type_name -> google.protobuf.Timestamp
+	309, // 55: shared.ai.v1.AiTenantServiceCancelLiveStepResponse.definition:type_name -> shared.ai.v1.LiveStepPlan
+	291, // 56: shared.ai.v1.AiTenantServiceCancelLiveStepResponse.expires_at:type_name -> google.protobuf.Timestamp
+	310, // 57: shared.ai.v1.AiTenantServiceCompareLiveStepsRequest.left:type_name -> shared.ai.v1.StepTrialCancel
+	310, // 58: shared.ai.v1.AiTenantServiceCompareLiveStepsRequest.right:type_name -> shared.ai.v1.StepTrialCancel
+	311, // 59: shared.ai.v1.AiTenantServiceCompareLiveStepsResponse.left:type_name -> shared.ai.v1.LiveStepRun
+	311, // 60: shared.ai.v1.AiTenantServiceCompareLiveStepsResponse.right:type_name -> shared.ai.v1.LiveStepRun
+	307, // 61: shared.ai.v1.AiTenantServicePrepareStepTrialResponse.spec:type_name -> shared.ai.v1.StepTrialSpec
+	291, // 62: shared.ai.v1.AiTenantServicePrepareStepTrialResponse.until:type_name -> google.protobuf.Timestamp
+	312, // 63: shared.ai.v1.AiTenantServicePrepareStepTrialResponse.fixture:type_name -> shared.ai.v1.StepTrialFixture
+	307, // 64: shared.ai.v1.AiTenantServiceStartStepTrialRequest.spec:type_name -> shared.ai.v1.StepTrialSpec
+	291, // 65: shared.ai.v1.AiTenantServiceStartStepTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
+	313, // 66: shared.ai.v1.AiTenantServiceStartStepTrialResponse.definition:type_name -> shared.ai.v1.StepTrialPlan
+	314, // 67: shared.ai.v1.AiTenantServiceStartStepTrialResponse.observation:type_name -> shared.ai.v1.StepObservation
+	291, // 68: shared.ai.v1.AiTenantServiceGetStepTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
+	313, // 69: shared.ai.v1.AiTenantServiceGetStepTrialResponse.definition:type_name -> shared.ai.v1.StepTrialPlan
+	314, // 70: shared.ai.v1.AiTenantServiceGetStepTrialResponse.observation:type_name -> shared.ai.v1.StepObservation
+	291, // 71: shared.ai.v1.AiTenantServiceCancelStepTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
+	313, // 72: shared.ai.v1.AiTenantServiceCancelStepTrialResponse.definition:type_name -> shared.ai.v1.StepTrialPlan
+	314, // 73: shared.ai.v1.AiTenantServiceCancelStepTrialResponse.observation:type_name -> shared.ai.v1.StepObservation
+	315, // 74: shared.ai.v1.AiTenantServiceCompareStepTrialsResponse.left:type_name -> shared.ai.v1.StepTrialRun
+	315, // 75: shared.ai.v1.AiTenantServiceCompareStepTrialsResponse.right:type_name -> shared.ai.v1.StepTrialRun
+	291, // 76: shared.ai.v1.AiTenantServicePrepareTrialResponse.until:type_name -> google.protobuf.Timestamp
+	316, // 77: shared.ai.v1.AiTenantServiceStartTrialResponse.steps:type_name -> shared.ai.v1.TrialStep
+	291, // 78: shared.ai.v1.AiTenantServiceStartTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
+	316, // 79: shared.ai.v1.AiTenantServiceGetTrialResponse.steps:type_name -> shared.ai.v1.TrialStep
+	291, // 80: shared.ai.v1.AiTenantServiceGetTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
+	291, // 81: shared.ai.v1.AiTenantServicePrepareReadonlyTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
+	317, // 82: shared.ai.v1.AiTenantServicePrepareKnowledgeTrialResponse.targets:type_name -> shared.ai.v1.KnowledgeTrialTarget
+	291, // 83: shared.ai.v1.AiTenantServicePrepareKnowledgeTrialResponse.expires_at:type_name -> google.protobuf.Timestamp
+	317, // 84: shared.ai.v1.AiTenantServicePrepareKnowledgeTrialResponse.target:type_name -> shared.ai.v1.KnowledgeTrialTarget
+	318, // 85: shared.ai.v1.AiTenantServiceStartKnowledgeTrialResponse.report:type_name -> shared.ai.v1.KnowledgeTrialResult
+	318, // 86: shared.ai.v1.AiTenantServiceStartKnowledgeTrialResponse.compared:type_name -> shared.ai.v1.KnowledgeTrialResult
+	318, // 87: shared.ai.v1.AiTenantServiceGetKnowledgeTrialResponse.report:type_name -> shared.ai.v1.KnowledgeTrialResult
+	318, // 88: shared.ai.v1.AiTenantServiceGetKnowledgeTrialResponse.compared:type_name -> shared.ai.v1.KnowledgeTrialResult
+	319, // 89: shared.ai.v1.AiTenantServicePrepareGroundedTrialResponse.search:type_name -> shared.ai.v1.KnowledgeTrialPlan
+	320, // 90: shared.ai.v1.AiTenantServiceStartGroundedTrialResponse.report:type_name -> shared.ai.v1.GroundedTrialReport
+	321, // 91: shared.ai.v1.AiTenantServiceStartGroundedTrialResponse.claims:type_name -> shared.ai.v1.GroundedTrialClaim
+	320, // 92: shared.ai.v1.AiTenantServiceStartGroundedTrialResponse.compared:type_name -> shared.ai.v1.GroundedTrialReport
+	320, // 93: shared.ai.v1.AiTenantServiceGetGroundedTrialResponse.report:type_name -> shared.ai.v1.GroundedTrialReport
+	321, // 94: shared.ai.v1.AiTenantServiceGetGroundedTrialResponse.claims:type_name -> shared.ai.v1.GroundedTrialClaim
+	320, // 95: shared.ai.v1.AiTenantServiceGetGroundedTrialResponse.compared:type_name -> shared.ai.v1.GroundedTrialReport
+	316, // 96: shared.ai.v1.AiTenantServiceCancelRunResponse.steps:type_name -> shared.ai.v1.TrialStep
+	291, // 97: shared.ai.v1.AiTenantServiceCancelRunResponse.expires_at:type_name -> google.protobuf.Timestamp
+	322, // 98: shared.ai.v1.AiTenantServiceCompareRunsResponse.left:type_name -> shared.ai.v1.TrialRun
+	322, // 99: shared.ai.v1.AiTenantServiceCompareRunsResponse.right:type_name -> shared.ai.v1.TrialRun
+	323, // 100: shared.ai.v1.AiTenantServiceListMyTasksResponse.data:type_name -> shared.ai.v1.MyTaskProgress
+	291, // 101: shared.ai.v1.AiTenantServiceListRunsRequest.from_at:type_name -> google.protobuf.Timestamp
+	291, // 102: shared.ai.v1.AiTenantServiceListRunsRequest.until_at:type_name -> google.protobuf.Timestamp
+	324, // 103: shared.ai.v1.AiTenantServiceListRunsResponse.data:type_name -> shared.ai.v1.RunSummary
+	291, // 104: shared.ai.v1.AiTenantServiceGetRunResponse.started_at:type_name -> google.protobuf.Timestamp
+	291, // 105: shared.ai.v1.AiTenantServiceGetRunResponse.ended_at:type_name -> google.protobuf.Timestamp
+	325, // 106: shared.ai.v1.AiTenantServiceListStepsResponse.data:type_name -> shared.ai.v1.RunStep
+	326, // 107: shared.ai.v1.AiTenantServiceGetEvidenceResponse.data:type_name -> shared.ai.v1.RunEvidenceItem
+	327, // 108: shared.ai.v1.AiTenantServiceListMyConversationsResponse.data:type_name -> shared.ai.v1.MyConversationInfo
+	291, // 109: shared.ai.v1.AiTenantServiceGetMyConversationResponse.updated_at:type_name -> google.protobuf.Timestamp
+	328, // 110: shared.ai.v1.AiTenantServiceListMyMessagesResponse.data:type_name -> shared.ai.v1.MyMessageInfo
+	329, // 111: shared.ai.v1.AiTenantServiceListAgentGrantsResponse.data:type_name -> shared.ai.v1.AgentGrantItem
+	291, // 112: shared.ai.v1.AiTenantServiceUpsertAgentGrantRequest.expires_at:type_name -> google.protobuf.Timestamp
+	291, // 113: shared.ai.v1.AiTenantServiceUpsertAgentGrantResponse.expires_at:type_name -> google.protobuf.Timestamp
+	330, // 114: shared.ai.v1.AiTenantServiceListProvidersResponse.data:type_name -> shared.ai.v1.ResourceSummary
+	330, // 115: shared.ai.v1.AiTenantServiceListAgentsResponse.data:type_name -> shared.ai.v1.ResourceSummary
+	331, // 116: shared.ai.v1.AiTenantServiceListConfigSharesResponse.data:type_name -> shared.ai.v1.ConfigShareSummary
+	332, // 117: shared.ai.v1.AiTenantServiceDiscoverApplicationsResponse.data:type_name -> shared.ai.v1.RemoteApplication
+	333, // 118: shared.ai.v1.AiTenantServiceListAvailableConfigsResponse.data:type_name -> shared.ai.v1.ConfigOption
+	291, // 119: shared.ai.v1.AiTenantServiceCreateAccessTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
+	288, // 120: shared.ai.v1.AiTenantServiceTranslateTextRequest.texts:type_name -> shared.ai.v1.AiTenantServiceTranslateTextRequest.TextsEntry
+	289, // 121: shared.ai.v1.AiTenantServiceTranslateTextResponse.translations:type_name -> shared.ai.v1.AiTenantServiceTranslateTextResponse.TranslationsEntry
+	291, // 122: shared.ai.v1.AiTenantServiceGetUsageSummaryRequest.start_time:type_name -> google.protobuf.Timestamp
+	291, // 123: shared.ai.v1.AiTenantServiceGetUsageSummaryRequest.end_time:type_name -> google.protobuf.Timestamp
+	334, // 124: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse.by_scene:type_name -> shared.ai.v1.UsageBreakdownItem
+	334, // 125: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse.by_source:type_name -> shared.ai.v1.UsageBreakdownItem
+	334, // 126: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse.by_agent:type_name -> shared.ai.v1.UsageBreakdownItem
+	334, // 127: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse.by_share:type_name -> shared.ai.v1.UsageBreakdownItem
+	334, // 128: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse.by_consumer_tenant:type_name -> shared.ai.v1.UsageBreakdownItem
+	335, // 129: shared.ai.v1.AiTenantServiceGetAgentDebugReportResponse.data:type_name -> shared.ai.v1.AgentDebugTurnReport
+	291, // 130: shared.ai.v1.AiTenantServicePublishAgentPublicationResponse.updated_at:type_name -> google.protobuf.Timestamp
+	291, // 131: shared.ai.v1.AiTenantServiceUnpublishAgentPublicationResponse.updated_at:type_name -> google.protobuf.Timestamp
+	336, // 132: shared.ai.v1.AiTenantServiceListAgentPublicationsResponse.data:type_name -> shared.ai.v1.AgentPublicationSummary
+	337, // 133: shared.ai.v1.AiTenantServiceListPlazaAgentsResponse.data:type_name -> shared.ai.v1.PlazaAgentItem
+	291, // 134: shared.ai.v1.AiTenantServiceGetPlazaAgentResponse.updated_at:type_name -> google.protobuf.Timestamp
+	291, // 135: shared.ai.v1.AiTenantServicePublishMyMessageArtifactResponse.created_at:type_name -> google.protobuf.Timestamp
+	291, // 136: shared.ai.v1.AiTenantServicePublishMyMessageArtifactResponse.updated_at:type_name -> google.protobuf.Timestamp
+	338, // 137: shared.ai.v1.AiTenantServiceListMyArtifactsResponse.data:type_name -> shared.ai.v1.MyArtifactSummary
+	291, // 138: shared.ai.v1.AiTenantServiceGetMyArtifactResponse.created_at:type_name -> google.protobuf.Timestamp
+	291, // 139: shared.ai.v1.AiTenantServiceGetMyArtifactResponse.updated_at:type_name -> google.protobuf.Timestamp
+	291, // 140: shared.ai.v1.AiTenantServiceSaveMyArtifactResponse.created_at:type_name -> google.protobuf.Timestamp
+	291, // 141: shared.ai.v1.AiTenantServiceSaveMyArtifactResponse.updated_at:type_name -> google.protobuf.Timestamp
+	339, // 142: shared.ai.v1.AiTenantServiceListAccessibleLibrariesResponse.data:type_name -> shared.ai.v1.AccessibleLibrarySummary
+	291, // 143: shared.ai.v1.AiTenantServiceBindAgentLibraryResponse.updated_at:type_name -> google.protobuf.Timestamp
+	340, // 144: shared.ai.v1.AiTenantServiceListAgentLibrariesResponse.data:type_name -> shared.ai.v1.AgentLibrarySummary
+	341, // 145: shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksRequest.tag_filter:type_name -> shared.ai.v1.KnowledgeTagSetFilter
+	342, // 146: shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksResponse.data:type_name -> shared.ai.v1.RetrievedKnowledgeChunkItem
+	343, // 147: shared.ai.v1.AiTenantServiceListAccessibleSkillsResponse.data:type_name -> shared.ai.v1.AccessibleSkillSummary
+	291, // 148: shared.ai.v1.AiTenantServiceBindAgentSkillResponse.updated_at:type_name -> google.protobuf.Timestamp
+	344, // 149: shared.ai.v1.AiTenantServiceListAgentSkillsResponse.data:type_name -> shared.ai.v1.AgentSkillSummary
+	291, // 150: shared.ai.v1.AiTenantServiceUpsertOntologyAgentBindingResponse.updated_at:type_name -> google.protobuf.Timestamp
+	345, // 151: shared.ai.v1.AiTenantServiceListOntologyAgentBindingsResponse.data:type_name -> shared.ai.v1.OntologyAgentBindingSummary
+	333, // 152: shared.ai.v1.AiTenantServiceListMyAgentCatalogResponse.models:type_name -> shared.ai.v1.ConfigOption
+	339, // 153: shared.ai.v1.AiTenantServiceListMyAgentCatalogResponse.libraries:type_name -> shared.ai.v1.AccessibleLibrarySummary
+	343, // 154: shared.ai.v1.AiTenantServiceListMyAgentCatalogResponse.skills:type_name -> shared.ai.v1.AccessibleSkillSummary
+	346, // 155: shared.ai.v1.AiTenantServiceListMyAgentsResponse.data:type_name -> shared.ai.v1.MyAgentSummary
+	291, // 156: shared.ai.v1.AiTenantServiceGetMyAgentResponse.updated_at:type_name -> google.protobuf.Timestamp
+	347, // 157: shared.ai.v1.AiTenantServiceGetMyAgentResponse.change:type_name -> shared.ai.v1.MyAgentChangeReceipt
+	333, // 158: shared.ai.v1.AiTenantServiceGetMyAgentResponse.model:type_name -> shared.ai.v1.ConfigOption
+	339, // 159: shared.ai.v1.AiTenantServiceGetMyAgentResponse.libraries:type_name -> shared.ai.v1.AccessibleLibrarySummary
+	343, // 160: shared.ai.v1.AiTenantServiceGetMyAgentResponse.skills:type_name -> shared.ai.v1.AccessibleSkillSummary
+	348, // 161: shared.ai.v1.AiTenantServiceListSpeechDeploymentsResponse.data:type_name -> shared.ai.v1.SpeechDeployment
+	349, // 162: shared.ai.v1.AiTenantServiceListAccessibleVoiceTonesResponse.data:type_name -> shared.ai.v1.AccessibleVoiceToneSummary
+	291, // 163: shared.ai.v1.AiTenantServiceBindAgentVoiceToneResponse.updated_at:type_name -> google.protobuf.Timestamp
+	350, // 164: shared.ai.v1.AiTenantServiceListAgentVoiceTonesResponse.data:type_name -> shared.ai.v1.AgentVoiceToneSummary
+	351, // 165: shared.ai.v1.AiTenantServiceListAccessibleDigitalHumansResponse.data:type_name -> shared.ai.v1.AccessibleDigitalHumanSummary
+	291, // 166: shared.ai.v1.AiTenantServiceBindAgentDigitalHumanResponse.updated_at:type_name -> google.protobuf.Timestamp
+	352, // 167: shared.ai.v1.AiTenantServiceListAgentDigitalHumansResponse.data:type_name -> shared.ai.v1.AgentDigitalHumanSummary
+	353, // 168: shared.ai.v1.AiTenantServiceGetMySpeechProfileResponse.voice_tones:type_name -> shared.ai.v1.AgentSpeechVoiceToneItem
+	354, // 169: shared.ai.v1.AiTenantServiceGetMySpeechProfileResponse.digital_humans:type_name -> shared.ai.v1.AgentSpeechDigitalHumanItem
+	355, // 170: shared.ai.v1.AiTenantServiceGetMySpeechProfileResponse.asr:type_name -> shared.ai.v1.MySpeechOffer
+	291, // 171: shared.ai.v1.AiTenantServiceGetMyAnswerSpeechOfferResponse.expires_at:type_name -> google.protobuf.Timestamp
+	291, // 172: shared.ai.v1.AiTenantServiceCreateMySpeechSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
+	355, // 173: shared.ai.v1.AiTenantServiceCreateMySpeechSessionResponse.asr:type_name -> shared.ai.v1.MySpeechOffer
+	356, // 174: shared.ai.v1.AiMemberServiceListMyTasksResponse.data:type_name -> shared.ai.v1.MemberMyTaskProgress
+	357, // 175: shared.ai.v1.AiMemberServiceListMyConversationsResponse.data:type_name -> shared.ai.v1.MemberMyConversationInfo
+	291, // 176: shared.ai.v1.AiMemberServiceGetMyConversationResponse.updated_at:type_name -> google.protobuf.Timestamp
+	328, // 177: shared.ai.v1.AiMemberServiceListMyMessagesResponse.data:type_name -> shared.ai.v1.MyMessageInfo
+	337, // 178: shared.ai.v1.AiMemberServiceListPlazaAgentsResponse.data:type_name -> shared.ai.v1.PlazaAgentItem
+	291, // 179: shared.ai.v1.AiMemberServiceGetPlazaAgentResponse.updated_at:type_name -> google.protobuf.Timestamp
+	180, // [180:180] is the sub-list for method output_type
+	180, // [180:180] is the sub-list for method input_type
+	180, // [180:180] is the sub-list for extension type_name
+	180, // [180:180] is the sub-list for extension extendee
+	0,   // [0:180] is the sub-list for field type_name
 }
 
 func init() { file_shared_ai_v1_message_command_auto_proto_init() }
@@ -26547,14 +26927,14 @@ func file_shared_ai_v1_message_command_auto_proto_init() {
 	file_shared_ai_v1_message_command_auto_proto_msgTypes[154].OneofWrappers = []any{}
 	file_shared_ai_v1_message_command_auto_proto_msgTypes[192].OneofWrappers = []any{}
 	file_shared_ai_v1_message_command_auto_proto_msgTypes[214].OneofWrappers = []any{}
-	file_shared_ai_v1_message_command_auto_proto_msgTypes[269].OneofWrappers = []any{}
+	file_shared_ai_v1_message_command_auto_proto_msgTypes[271].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_ai_v1_message_command_auto_proto_rawDesc), len(file_shared_ai_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   288,
+			NumMessages:   290,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

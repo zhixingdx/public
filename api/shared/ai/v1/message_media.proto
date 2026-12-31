@@ -16,6 +16,12 @@ message MediaPolicyReply {
   repeated string attachment_sources = 5;
   bool speech_available = 6;
   bool attachment_available = 7;
+  bool image_enabled = 8;
+  repeated string image_sources = 9;
+  bool image_available = 10;
+  bool tts_enabled = 11;
+  repeated string tts_sources = 12;
+  bool tts_available = 13;
 }
 
 // 首次更新使用修订 0。仅允许更新掩码指定的设置，允许显式关闭。
@@ -26,4 +32,8 @@ message UpdateMediaPolicyRequest {
   bool attachment_enabled = 4;
   repeated string speech_sources = 5;
   repeated string attachment_sources = 6;
+  bool image_enabled = 7;
+  repeated string image_sources = 8;
+  bool tts_enabled = 9;
+  repeated string tts_sources = 10;
 }

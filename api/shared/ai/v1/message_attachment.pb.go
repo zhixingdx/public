@@ -26,7 +26,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// 员工一次文本附件，来源二选一。申请号只用于幂等，不能当作读取授权。
+// 员工单次文本或图片附件，来源二选一。申请号只用于幂等，不能当作读取授权。
 type PrepareMyAttachmentRequest struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	RequestId        string                 `protobuf:"bytes,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
@@ -295,7 +295,7 @@ var File_shared_ai_v1_message_attachment_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_message_attachment_proto_rawDesc = "" +
 	"\n" +
-	"%shared/ai/v1/message_attachment.proto\x12\fshared.ai.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x8f\x04\n" +
+	"%shared/ai/v1/message_attachment.proto\x12\fshared.ai.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x90\x04\n" +
 	"\x1aPrepareMyAttachmentRequest\x12<\n" +
 	"\n" +
 	"request_id\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[A-Za-z0-9._-]{1,96}$R\trequestId\x123\n" +
@@ -306,9 +306,9 @@ const file_shared_ai_v1_message_attachment_proto_rawDesc = "" +
 	"\x11personal_revision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10personalRevision\x120\n" +
 	"\x0fpolicy_revision\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x0epolicyRevision\x12\x1e\n" +
 	"\x04name\x18\a \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01(\xff\x01R\x04name\x12*\n" +
+	"\xbaH\ar\x05\x10\x01(\xff\x01R\x04name\x12+\n" +
 	"\n" +
-	"size_bytes\x18\b \x01(\x03B\v\xbaH\b\"\x06\x18\x80\x80\x02 \x00R\tsizeBytes\x12-\n" +
+	"size_bytes\x18\b \x01(\x03B\f\xbaH\t\"\a\x18\x80\x80\x80\x01 \x00R\tsizeBytes\x12-\n" +
 	"\x06sha256\x18\t \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x06sha256\x12A\n" +
 	"\x11expected_offer_id\x18\n" +
 	" \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x0fexpectedOfferId\"E\n" +

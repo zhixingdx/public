@@ -122,6 +122,7 @@ func (x *MySpeechOffer) GetExpiresAt() *timestamppb.Timestamp {
 type MySpeechRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ReqId         string                 `protobuf:"bytes,1,opt,name=req_id,json=reqId,proto3" json:"req_id,omitempty"`
+	Purpose       string                 `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -159,6 +160,13 @@ func (*MySpeechRequest) Descriptor() ([]byte, []int) {
 func (x *MySpeechRequest) GetReqId() string {
 	if x != nil {
 		return x.ReqId
+	}
+	return ""
+}
+
+func (x *MySpeechRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
 	}
 	return ""
 }
@@ -228,8 +236,10 @@ type MySpeechReceipt struct {
 	ChargedMicros   *int64                 `protobuf:"varint,8,opt,name=charged_micros,json=chargedMicros,proto3,oneof" json:"charged_micros,omitempty"`
 	CreatedAt       *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt       *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// asr 听写或 tts 回答朗读。交付只表明服务端进度。
+	Purpose       string `protobuf:"bytes,11,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MySpeechReceipt) Reset() {
@@ -332,6 +342,13 @@ func (x *MySpeechReceipt) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *MySpeechReceipt) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
 type ListMySpeechReceiptsReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*MySpeechReceipt     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -384,6 +401,208 @@ func (x *ListMySpeechReceiptsReply) GetNext() string {
 	return ""
 }
 
+// 按本人广场会话的消息编号询价，未选音色时按现行绑定确定默认音色。
+type MyAnswerSpeechRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	PublicationId  string                 `protobuf:"bytes,1,opt,name=publication_id,json=publicationId,proto3" json:"publication_id,omitempty"`
+	ConversationId string                 `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	MessageId      string                 `protobuf:"bytes,3,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	VoiceToneId    string                 `protobuf:"bytes,4,opt,name=voice_tone_id,json=voiceToneId,proto3" json:"voice_tone_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *MyAnswerSpeechRequest) Reset() {
+	*x = MyAnswerSpeechRequest{}
+	mi := &file_shared_ai_v1_message_speech_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MyAnswerSpeechRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MyAnswerSpeechRequest) ProtoMessage() {}
+
+func (x *MyAnswerSpeechRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_message_speech_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MyAnswerSpeechRequest.ProtoReflect.Descriptor instead.
+func (*MyAnswerSpeechRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_message_speech_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *MyAnswerSpeechRequest) GetPublicationId() string {
+	if x != nil {
+		return x.PublicationId
+	}
+	return ""
+}
+
+func (x *MyAnswerSpeechRequest) GetConversationId() string {
+	if x != nil {
+		return x.ConversationId
+	}
+	return ""
+}
+
+func (x *MyAnswerSpeechRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *MyAnswerSpeechRequest) GetVoiceToneId() string {
+	if x != nil {
+		return x.VoiceToneId
+	}
+	return ""
+}
+
+// 仅展示已获准的单段朗读边界，报价不返回原始正文或上游凭据。
+type MyAnswerSpeechOffer struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	QuoteId         string                 `protobuf:"bytes,1,opt,name=quote_id,json=quoteId,proto3" json:"quote_id,omitempty"`
+	VoiceToneId     string                 `protobuf:"bytes,2,opt,name=voice_tone_id,json=voiceToneId,proto3" json:"voice_tone_id,omitempty"`
+	VoiceToneTitle  string                 `protobuf:"bytes,3,opt,name=voice_tone_title,json=voiceToneTitle,proto3" json:"voice_tone_title,omitempty"`
+	Source          string                 `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
+	RecipientLabel  string                 `protobuf:"bytes,5,opt,name=recipient_label,json=recipientLabel,proto3" json:"recipient_label,omitempty"`
+	ChargeMode      string                 `protobuf:"bytes,6,opt,name=charge_mode,json=chargeMode,proto3" json:"charge_mode,omitempty"`
+	MaxChargeMicros int64                  `protobuf:"varint,7,opt,name=max_charge_micros,json=maxChargeMicros,proto3" json:"max_charge_micros,omitempty"`
+	Characters      int32                  `protobuf:"varint,8,opt,name=characters,proto3" json:"characters,omitempty"`
+	TextBytes       int32                  `protobuf:"varint,9,opt,name=text_bytes,json=textBytes,proto3" json:"text_bytes,omitempty"`
+	MaxCharacters   int32                  `protobuf:"varint,10,opt,name=max_characters,json=maxCharacters,proto3" json:"max_characters,omitempty"`
+	MaxTextBytes    int32                  `protobuf:"varint,11,opt,name=max_text_bytes,json=maxTextBytes,proto3" json:"max_text_bytes,omitempty"`
+	ExpiresAt       *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *MyAnswerSpeechOffer) Reset() {
+	*x = MyAnswerSpeechOffer{}
+	mi := &file_shared_ai_v1_message_speech_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MyAnswerSpeechOffer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MyAnswerSpeechOffer) ProtoMessage() {}
+
+func (x *MyAnswerSpeechOffer) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_message_speech_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MyAnswerSpeechOffer.ProtoReflect.Descriptor instead.
+func (*MyAnswerSpeechOffer) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_message_speech_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *MyAnswerSpeechOffer) GetQuoteId() string {
+	if x != nil {
+		return x.QuoteId
+	}
+	return ""
+}
+
+func (x *MyAnswerSpeechOffer) GetVoiceToneId() string {
+	if x != nil {
+		return x.VoiceToneId
+	}
+	return ""
+}
+
+func (x *MyAnswerSpeechOffer) GetVoiceToneTitle() string {
+	if x != nil {
+		return x.VoiceToneTitle
+	}
+	return ""
+}
+
+func (x *MyAnswerSpeechOffer) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *MyAnswerSpeechOffer) GetRecipientLabel() string {
+	if x != nil {
+		return x.RecipientLabel
+	}
+	return ""
+}
+
+func (x *MyAnswerSpeechOffer) GetChargeMode() string {
+	if x != nil {
+		return x.ChargeMode
+	}
+	return ""
+}
+
+func (x *MyAnswerSpeechOffer) GetMaxChargeMicros() int64 {
+	if x != nil {
+		return x.MaxChargeMicros
+	}
+	return 0
+}
+
+func (x *MyAnswerSpeechOffer) GetCharacters() int32 {
+	if x != nil {
+		return x.Characters
+	}
+	return 0
+}
+
+func (x *MyAnswerSpeechOffer) GetTextBytes() int32 {
+	if x != nil {
+		return x.TextBytes
+	}
+	return 0
+}
+
+func (x *MyAnswerSpeechOffer) GetMaxCharacters() int32 {
+	if x != nil {
+		return x.MaxCharacters
+	}
+	return 0
+}
+
+func (x *MyAnswerSpeechOffer) GetMaxTextBytes() int32 {
+	if x != nil {
+		return x.MaxTextBytes
+	}
+	return 0
+}
+
+func (x *MyAnswerSpeechOffer) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
 var File_shared_ai_v1_message_speech_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_message_speech_proto_rawDesc = "" +
@@ -398,12 +617,14 @@ const file_shared_ai_v1_message_speech_proto_rawDesc = "" +
 	"\x11max_charge_micros\x18\x05 \x01(\x03R\x0fmaxChargeMicros\x12&\n" +
 	"\x0fmax_duration_ms\x18\x06 \x01(\x05R\rmaxDurationMs\x129\n" +
 	"\n" +
-	"expires_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"F\n" +
+	"expires_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"q\n" +
 	"\x0fMySpeechRequest\x123\n" +
-	"\x06req_id\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,64}$R\x05reqId\"]\n" +
+	"\x06req_id\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,64}$R\x05reqId\x12)\n" +
+	"\apurpose\x18\x02 \x01(\tB\x0f\xbaH\fr\n" +
+	"R\x03asrR\x03ttsR\apurpose\"]\n" +
 	"\x1bListMySpeechReceiptsRequest\x12\x1d\n" +
 	"\x05after\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x05after\x12\x1f\n" +
-	"\x05limit\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"\x94\x03\n" +
+	"\x05limit\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"\xae\x03\n" +
 	"\x0fMySpeechReceipt\x12\x15\n" +
 	"\x06req_id\x18\x01 \x01(\tR\x05reqId\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1a\n" +
@@ -420,11 +641,37 @@ const file_shared_ai_v1_message_speech_proto_rawDesc = "" +
 	"created_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAtB\x11\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x18\n" +
+	"\apurpose\x18\v \x01(\tR\apurposeB\x11\n" +
 	"\x0f_charged_micros\"b\n" +
 	"\x19ListMySpeechReceiptsReply\x121\n" +
 	"\x04data\x18\x01 \x03(\v2\x1d.shared.ai.v1.MySpeechReceiptR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04nextB3Z1github.com/zhixingdx/public/api/shared/ai/v1;aiv1b\x06proto3"
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xd4\x01\n" +
+	"\x15MyAnswerSpeechRequest\x120\n" +
+	"\x0epublication_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\rpublicationId\x122\n" +
+	"\x0fconversation_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x0econversationId\x12(\n" +
+	"\n" +
+	"message_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\tmessageId\x12+\n" +
+	"\rvoice_tone_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\vvoiceToneId\"\xd3\x03\n" +
+	"\x13MyAnswerSpeechOffer\x12\x19\n" +
+	"\bquote_id\x18\x01 \x01(\tR\aquoteId\x12\"\n" +
+	"\rvoice_tone_id\x18\x02 \x01(\tR\vvoiceToneId\x12(\n" +
+	"\x10voice_tone_title\x18\x03 \x01(\tR\x0evoiceToneTitle\x12\x16\n" +
+	"\x06source\x18\x04 \x01(\tR\x06source\x12'\n" +
+	"\x0frecipient_label\x18\x05 \x01(\tR\x0erecipientLabel\x12\x1f\n" +
+	"\vcharge_mode\x18\x06 \x01(\tR\n" +
+	"chargeMode\x12*\n" +
+	"\x11max_charge_micros\x18\a \x01(\x03R\x0fmaxChargeMicros\x12\x1e\n" +
+	"\n" +
+	"characters\x18\b \x01(\x05R\n" +
+	"characters\x12\x1d\n" +
+	"\n" +
+	"text_bytes\x18\t \x01(\x05R\ttextBytes\x12%\n" +
+	"\x0emax_characters\x18\n" +
+	" \x01(\x05R\rmaxCharacters\x12$\n" +
+	"\x0emax_text_bytes\x18\v \x01(\x05R\fmaxTextBytes\x129\n" +
+	"\n" +
+	"expires_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAtB3Z1github.com/zhixingdx/public/api/shared/ai/v1;aiv1b\x06proto3"
 
 var (
 	file_shared_ai_v1_message_speech_proto_rawDescOnce sync.Once
@@ -438,25 +685,28 @@ func file_shared_ai_v1_message_speech_proto_rawDescGZIP() []byte {
 	return file_shared_ai_v1_message_speech_proto_rawDescData
 }
 
-var file_shared_ai_v1_message_speech_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_shared_ai_v1_message_speech_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_shared_ai_v1_message_speech_proto_goTypes = []any{
 	(*MySpeechOffer)(nil),               // 0: shared.ai.v1.MySpeechOffer
 	(*MySpeechRequest)(nil),             // 1: shared.ai.v1.MySpeechRequest
 	(*ListMySpeechReceiptsRequest)(nil), // 2: shared.ai.v1.ListMySpeechReceiptsRequest
 	(*MySpeechReceipt)(nil),             // 3: shared.ai.v1.MySpeechReceipt
 	(*ListMySpeechReceiptsReply)(nil),   // 4: shared.ai.v1.ListMySpeechReceiptsReply
-	(*timestamppb.Timestamp)(nil),       // 5: google.protobuf.Timestamp
+	(*MyAnswerSpeechRequest)(nil),       // 5: shared.ai.v1.MyAnswerSpeechRequest
+	(*MyAnswerSpeechOffer)(nil),         // 6: shared.ai.v1.MyAnswerSpeechOffer
+	(*timestamppb.Timestamp)(nil),       // 7: google.protobuf.Timestamp
 }
 var file_shared_ai_v1_message_speech_proto_depIdxs = []int32{
-	5, // 0: shared.ai.v1.MySpeechOffer.expires_at:type_name -> google.protobuf.Timestamp
-	5, // 1: shared.ai.v1.MySpeechReceipt.created_at:type_name -> google.protobuf.Timestamp
-	5, // 2: shared.ai.v1.MySpeechReceipt.updated_at:type_name -> google.protobuf.Timestamp
+	7, // 0: shared.ai.v1.MySpeechOffer.expires_at:type_name -> google.protobuf.Timestamp
+	7, // 1: shared.ai.v1.MySpeechReceipt.created_at:type_name -> google.protobuf.Timestamp
+	7, // 2: shared.ai.v1.MySpeechReceipt.updated_at:type_name -> google.protobuf.Timestamp
 	3, // 3: shared.ai.v1.ListMySpeechReceiptsReply.data:type_name -> shared.ai.v1.MySpeechReceipt
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	7, // 4: shared.ai.v1.MyAnswerSpeechOffer.expires_at:type_name -> google.protobuf.Timestamp
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_shared_ai_v1_message_speech_proto_init() }
@@ -471,7 +721,7 @@ func file_shared_ai_v1_message_speech_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_ai_v1_message_speech_proto_rawDesc), len(file_shared_ai_v1_message_speech_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

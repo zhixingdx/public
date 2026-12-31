@@ -19,6 +19,12 @@ message AiTenantServiceGetMediaPolicyResponse {
   repeated string attachment_sources = 5;
   bool speech_available = 6;
   bool attachment_available = 7;
+  bool image_enabled = 8;
+  repeated string image_sources = 9;
+  bool image_available = 10;
+  bool tts_enabled = 11;
+  repeated string tts_sources = 12;
+  bool tts_available = 13;
 }
 message AiTenantServiceUpdateMediaPolicyRequest {
   int64 expected_revision = 1;
@@ -27,6 +33,10 @@ message AiTenantServiceUpdateMediaPolicyRequest {
   bool attachment_enabled = 4;
   repeated string speech_sources = 5;
   repeated string attachment_sources = 6;
+  bool image_enabled = 7;
+  repeated string image_sources = 8;
+  bool tts_enabled = 9;
+  repeated string tts_sources = 10;
 }
 message AiTenantServiceUpdateMediaPolicyResponse {
   int64 revision = 1;
@@ -36,9 +46,21 @@ message AiTenantServiceUpdateMediaPolicyResponse {
   repeated string attachment_sources = 5;
   bool speech_available = 6;
   bool attachment_available = 7;
+  bool image_enabled = 8;
+  repeated string image_sources = 9;
+  bool image_available = 10;
+  bool tts_enabled = 11;
+  repeated string tts_sources = 12;
+  bool tts_available = 13;
 }
 message AiTenantServiceGetMySpeechReceiptRequest {
   string req_id = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,64}$"}];
+  string purpose = 2 [(buf.validate.field).string = {
+    in: [
+      "asr",
+      "tts"
+    ]
+  }];
 }
 message AiTenantServiceGetMySpeechReceiptResponse {
   string req_id = 1;
@@ -51,6 +73,8 @@ message AiTenantServiceGetMySpeechReceiptResponse {
   optional int64 charged_micros = 8;
   google.protobuf.Timestamp created_at = 9;
   google.protobuf.Timestamp updated_at = 10;
+  // asr 听写或 tts 回答朗读。交付只表明服务端进度。
+  string purpose = 11;
 }
 message AiTenantServiceListMySpeechReceiptsRequest {
   string after = 1 [(buf.validate.field).string = {max_len: 15}];
@@ -65,6 +89,12 @@ message AiTenantServiceListMySpeechReceiptsResponse {
 }
 message AiTenantServiceCancelMySpeechRequest {
   string req_id = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,64}$"}];
+  string purpose = 2 [(buf.validate.field).string = {
+    in: [
+      "asr",
+      "tts"
+    ]
+  }];
 }
 message AiTenantServiceCancelMySpeechResponse {
   string req_id = 1;
@@ -77,6 +107,8 @@ message AiTenantServiceCancelMySpeechResponse {
   optional int64 charged_micros = 8;
   google.protobuf.Timestamp created_at = 9;
   google.protobuf.Timestamp updated_at = 10;
+  // asr 听写或 tts 回答朗读。交付只表明服务端进度。
+  string purpose = 11;
 }
 message AiTenantServicePrepareMyAttachmentRequest {
   string request_id = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9._-]{1,96}$"}];
@@ -94,7 +126,7 @@ message AiTenantServicePrepareMyAttachmentRequest {
   }];
   int64 size_bytes = 8 [(buf.validate.field).int64 = {
     gt: 0
-    lte: 32768
+    lte: 2097152
   }];
   string sha256 = 9 [(buf.validate.field).string = {pattern: "^[a-f0-9]{64}$"}];
   // 来自当前员工卡片，绑定接收方、报价和输入边界。
@@ -2962,42 +2994,54 @@ message AiTenantServiceGetMySpeechProfileResponse {
   repeated AgentSpeechDigitalHumanItem digital_humans = 9;
   MySpeechOffer asr = 10;
 }
-message AiTenantServiceSynthesizeMySpeechRequest {
-  // 同一业务请求重试必须沿用原调用号。
-  string req_id = 10 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{1,64}$"];
-  string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
-  string personal_agent_id = 2 [(buf.validate.field).string = {max_bytes: 63}];
-  string voice_tone_id = 3 [(buf.validate.field).string = {max_bytes: 63}];
-  string text = 4 [(buf.validate.field).string = {
+message AiTenantServiceGetMyAnswerSpeechOfferRequest {
+  string publication_id = 1 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 4000
-    max_bytes: 16384
+    max_len: 15
   }];
-  string encoding = 5 [(buf.validate.field).string = {
-    in: [
-      "",
-      "mp3",
-      "wav",
-      "pcm",
-      "ogg_opus"
-    ]
+  string conversation_id = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
   }];
-  int32 sample_rate = 6 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 48000
+  string message_id = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
   }];
-  double speed_ratio = 7 [(buf.validate.field).double = {
-    gte: 0
-    lte: 4
+  string voice_tone_id = 4 [(buf.validate.field).string.max_len = 15];
+}
+message AiTenantServiceGetMyAnswerSpeechOfferResponse {
+  string quote_id = 1;
+  string voice_tone_id = 2;
+  string voice_tone_title = 3;
+  string source = 4;
+  string recipient_label = 5;
+  string charge_mode = 6;
+  int64 max_charge_micros = 7;
+  int32 characters = 8;
+  int32 text_bytes = 9;
+  int32 max_characters = 10;
+  int32 max_text_bytes = 11;
+  google.protobuf.Timestamp expires_at = 12;
+}
+message AiTenantServiceSynthesizeMySpeechRequest {
+  string publication_id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
   }];
-  double volume_ratio = 8 [(buf.validate.field).double = {
-    gte: 0
-    lte: 3
+  string conversation_id = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
   }];
-  double pitch_ratio = 9 [(buf.validate.field).double = {
-    gte: 0
-    lte: 3
+  string message_id = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
   }];
+  string voice_tone_id = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  string req_id = 5 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{1,64}$"];
+  string expected_quote_id = 6 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
 }
 message AiTenantServiceSynthesizeMySpeechResponse {
   string req_id = 1;
@@ -3017,10 +3061,7 @@ message AiTenantServiceCreateMySpeechSessionRequest {
     unique: true
     items: {
       string: {
-        in: [
-          "speech:tts",
-          "speech:asr"
-        ]
+        in: ["speech:asr"]
       }
     }
   }];
