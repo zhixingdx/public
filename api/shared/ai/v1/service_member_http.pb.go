@@ -19,11 +19,13 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationAiMemberServiceGetMyConversation = "/shared.ai.v1.AiMemberService/GetMyConversation"
-const OperationAiMemberServiceGetMyRun = "/shared.ai.v1.AiMemberService/GetMyRun"
+const OperationAiMemberServiceGetMyInteraction = "/shared.ai.v1.AiMemberService/GetMyInteraction"
+const OperationAiMemberServiceGetMyTask = "/shared.ai.v1.AiMemberService/GetMyTask"
 const OperationAiMemberServiceGetPlazaAgent = "/shared.ai.v1.AiMemberService/GetPlazaAgent"
 const OperationAiMemberServiceHealth = "/shared.ai.v1.AiMemberService/Health"
 const OperationAiMemberServiceListMyConversations = "/shared.ai.v1.AiMemberService/ListMyConversations"
 const OperationAiMemberServiceListMyMessages = "/shared.ai.v1.AiMemberService/ListMyMessages"
+const OperationAiMemberServiceListMyTasks = "/shared.ai.v1.AiMemberService/ListMyTasks"
 const OperationAiMemberServiceListPlazaAgents = "/shared.ai.v1.AiMemberService/ListPlazaAgents"
 const OperationAiMemberServiceRunPlazaAgent = "/shared.ai.v1.AiMemberService/RunPlazaAgent"
 
@@ -31,9 +33,12 @@ type AiMemberServiceHTTPServer interface {
 	// GetMyConversation 获取本人会话详情
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyConversation(context.Context, *AiMemberServiceGetMyConversationRequest) (*AiMemberServiceGetMyConversationResponse, error)
-	// GetMyRun 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+	// GetMyInteraction 恢复本人尚可提交的补参界面
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
-	GetMyRun(context.Context, *AiMemberServiceGetMyRunRequest) (*AiMemberServiceGetMyRunResponse, error)
+	GetMyInteraction(context.Context, *AiMemberServiceGetMyInteractionRequest) (*AiMemberServiceGetMyInteractionResponse, error)
+	// GetMyTask 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyTask(context.Context, *AiMemberServiceGetMyTaskRequest) (*AiMemberServiceGetMyTaskResponse, error)
 	// GetPlazaAgent 获取成员可见智能体广场详情
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetPlazaAgent(context.Context, *AiMemberServiceGetPlazaAgentRequest) (*AiMemberServiceGetPlazaAgentResponse, error)
@@ -46,6 +51,9 @@ type AiMemberServiceHTTPServer interface {
 	// ListMyMessages 分页查询本人会话消息
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListMyMessages(context.Context, *AiMemberServiceListMyMessagesRequest) (*AiMemberServiceListMyMessagesResponse, error)
+	// ListMyTasks 列出本人跨助手任务
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyTasks(context.Context, *AiMemberServiceListMyTasksRequest) (*AiMemberServiceListMyTasksResponse, error)
 	// ListPlazaAgents 分页查询成员可见智能体广场列表
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListPlazaAgents(context.Context, *AiMemberServiceListPlazaAgentsRequest) (*AiMemberServiceListPlazaAgentsResponse, error)
@@ -58,7 +66,9 @@ func RegisterAiMemberServiceHTTPServer(s *http.Server, srv AiMemberServiceHTTPSe
 	r := s.Route("/")
 	r.Handle("HEAD", "/api/member/v1/shared/ai/health", _AiMemberService_Health0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/member/v1/shared/ai/health", _AiMemberService_Health1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/member/v1/shared/ai/me/runs:lookup", _AiMemberService_GetMyRun0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/member/v1/shared/ai/me/tasks:lookup", _AiMemberService_GetMyTask0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/member/v1/shared/ai/me/tasks:list", _AiMemberService_ListMyTasks0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/member/v1/shared/ai/me/interactions:lookup", _AiMemberService_GetMyInteraction0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/member/v1/shared/ai/me/conversations:list", _AiMemberService_ListMyConversations0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/member/v1/shared/ai/me/conversations/{id}", _AiMemberService_GetMyConversation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/member/v1/shared/ai/me/messages:list", _AiMemberService_ListMyMessages0_HTTP_Handler(srv))
@@ -105,21 +115,59 @@ func _AiMemberService_Health1_HTTP_Handler(srv AiMemberServiceHTTPServer) func(c
 	}
 }
 
-func _AiMemberService_GetMyRun0_HTTP_Handler(srv AiMemberServiceHTTPServer) func(ctx http.Context) error {
+func _AiMemberService_GetMyTask0_HTTP_Handler(srv AiMemberServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AiMemberServiceGetMyRunRequest
+		var in AiMemberServiceGetMyTaskRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationAiMemberServiceGetMyRun)
+		http.SetOperation(ctx, OperationAiMemberServiceGetMyTask)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMyRun(ctx, req.(*AiMemberServiceGetMyRunRequest))
+			return srv.GetMyTask(ctx, req.(*AiMemberServiceGetMyTaskRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AiMemberServiceGetMyRunResponse)
+		reply := out.(*AiMemberServiceGetMyTaskResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiMemberService_ListMyTasks0_HTTP_Handler(srv AiMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiMemberServiceListMyTasksRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiMemberServiceListMyTasks)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyTasks(ctx, req.(*AiMemberServiceListMyTasksRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiMemberServiceListMyTasksResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiMemberService_GetMyInteraction0_HTTP_Handler(srv AiMemberServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiMemberServiceGetMyInteractionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiMemberServiceGetMyInteraction)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyInteraction(ctx, req.(*AiMemberServiceGetMyInteractionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiMemberServiceGetMyInteractionResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -248,9 +296,12 @@ type AiMemberServiceHTTPClient interface {
 	// GetMyConversation 获取本人会话详情
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetMyConversation(ctx context.Context, req *AiMemberServiceGetMyConversationRequest, opts ...http.CallOption) (rsp *AiMemberServiceGetMyConversationResponse, err error)
-	// GetMyRun 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+	// GetMyInteraction 恢复本人尚可提交的补参界面
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
-	GetMyRun(ctx context.Context, req *AiMemberServiceGetMyRunRequest, opts ...http.CallOption) (rsp *AiMemberServiceGetMyRunResponse, err error)
+	GetMyInteraction(ctx context.Context, req *AiMemberServiceGetMyInteractionRequest, opts ...http.CallOption) (rsp *AiMemberServiceGetMyInteractionResponse, err error)
+	// GetMyTask 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyTask(ctx context.Context, req *AiMemberServiceGetMyTaskRequest, opts ...http.CallOption) (rsp *AiMemberServiceGetMyTaskResponse, err error)
 	// GetPlazaAgent 获取成员可见智能体广场详情
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	GetPlazaAgent(ctx context.Context, req *AiMemberServiceGetPlazaAgentRequest, opts ...http.CallOption) (rsp *AiMemberServiceGetPlazaAgentResponse, err error)
@@ -263,6 +314,9 @@ type AiMemberServiceHTTPClient interface {
 	// ListMyMessages 分页查询本人会话消息
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListMyMessages(ctx context.Context, req *AiMemberServiceListMyMessagesRequest, opts ...http.CallOption) (rsp *AiMemberServiceListMyMessagesResponse, err error)
+	// ListMyTasks 列出本人跨助手任务
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyTasks(ctx context.Context, req *AiMemberServiceListMyTasksRequest, opts ...http.CallOption) (rsp *AiMemberServiceListMyTasksResponse, err error)
 	// ListPlazaAgents 分页查询成员可见智能体广场列表
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListPlazaAgents(ctx context.Context, req *AiMemberServiceListPlazaAgentsRequest, opts ...http.CallOption) (rsp *AiMemberServiceListPlazaAgentsResponse, err error)
@@ -297,15 +351,33 @@ func (c *AiMemberServiceHTTPClientImpl) GetMyConversation(ctx context.Context, i
 	return &out, nil
 }
 
-// GetMyRun 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+// GetMyInteraction 恢复本人尚可提交的补参界面
 // [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
-func (c *AiMemberServiceHTTPClientImpl) GetMyRun(ctx context.Context, in *AiMemberServiceGetMyRunRequest, opts ...http.CallOption) (*AiMemberServiceGetMyRunResponse, error) {
-	var out AiMemberServiceGetMyRunResponse
-	pattern := "/api/member/v1/shared/ai/me/runs:lookup"
+func (c *AiMemberServiceHTTPClientImpl) GetMyInteraction(ctx context.Context, in *AiMemberServiceGetMyInteractionRequest, opts ...http.CallOption) (*AiMemberServiceGetMyInteractionResponse, error) {
+	var out AiMemberServiceGetMyInteractionResponse
+	pattern := "/api/member/v1/shared/ai/me/interactions:lookup"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationAiMemberServiceGetMyRun),
+		http.Operation(OperationAiMemberServiceGetMyInteraction),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMyTask 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *AiMemberServiceHTTPClientImpl) GetMyTask(ctx context.Context, in *AiMemberServiceGetMyTaskRequest, opts ...http.CallOption) (*AiMemberServiceGetMyTaskResponse, error) {
+	var out AiMemberServiceGetMyTaskResponse
+	pattern := "/api/member/v1/shared/ai/me/tasks:lookup"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAiMemberServiceGetMyTask),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -380,6 +452,25 @@ func (c *AiMemberServiceHTTPClientImpl) ListMyMessages(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiMemberServiceListMyMessages),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMyTasks 列出本人跨助手任务
+// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+func (c *AiMemberServiceHTTPClientImpl) ListMyTasks(ctx context.Context, in *AiMemberServiceListMyTasksRequest, opts ...http.CallOption) (*AiMemberServiceListMyTasksResponse, error) {
+	var out AiMemberServiceListMyTasksResponse
+	pattern := "/api/member/v1/shared/ai/me/tasks:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiMemberServiceListMyTasks),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -1043,24 +1043,74 @@ message AiTenantServiceApplyCandidateResponse {
   string agent_id = 1;
   string version_id = 2;
 }
-message AiTenantServiceGetMyRunRequest {
-  string publication_id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
+message AiTenantServiceGetMyTaskRequest {
+  string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string client_message_id = 2 [(buf.validate.field).string = {max_bytes: 191}];
   string message_id = 3 [(buf.validate.field).string = {max_bytes: 191}];
+  string task_id = 4 [(buf.validate.field).string = {max_bytes: 191}];
+  string submission_id = 5 [(buf.validate.field).string = {max_bytes: 64}];
+  string personal_agent_id = 6 [(buf.validate.field).string = {max_bytes: 63}];
 }
-message AiTenantServiceGetMyRunResponse {
+message AiTenantServiceGetMyTaskResponse {
   string state = 1;
   string result = 2;
   string delivery = 3;
   string reason = 4;
-  string next_action = 5; // refresh、history、new_request、none。新请求必须由本人明确发起。
+  string next_action = 5; // refresh、subscribe、input、history、new_request、cancel、none。新请求必须由本人明确发起。
   string conversation_id = 6;
   string message_id = 7;
   int64 view_rev = 8; // 同一可见投影的单调修订，非内部计数。
   bool can_cancel = 9; // 仅本人且原 A2A 任务允许取消。无 task_id 时不发取消。
+  string task_id = 10;
+  string context_id = 11;
+  string client_message_id = 12;
+  string publication_id = 13;
+  string submission_id = 14;
+  string interaction_id = 15;
+  int64 expires_at = 16;
+  string settlement = 17; // pending、unresolved、settled。未核定时不推断金额。
+  optional int64 used_micros = 18; // 本轮已结算用量，单位为百万分之一点。
+  string task_state = 19; // A2A 任务状态，与执行、交付和结算解耦。
+  string latest_submission_id = 20; // 最新一轮受理，用于识别旧轮响应。
+  string personal_agent_id = 21;
+  string activation_revision = 22;
+}
+message AiTenantServiceListMyTasksRequest {
+  string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string after = 2 [(buf.validate.field).string = {max_bytes: 64}];
+  int32 limit = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+  string personal_agent_id = 4 [(buf.validate.field).string = {max_bytes: 63}];
+  string source_kind = 5 [(buf.validate.field).string = {
+    in: [
+      "",
+      "personal",
+      "publication"
+    ]
+  }];
+}
+message AiTenantServiceListMyTasksResponse {
+  repeated MyTaskProgress data = 1;
+  string next = 2;
+}
+message AiTenantServiceGetMyInteractionRequest {
+  string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string task_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  string interaction_id = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  string personal_agent_id = 4 [(buf.validate.field).string = {max_bytes: 63}];
+}
+message AiTenantServiceGetMyInteractionResponse {
+  string interaction_id = 1;
+  int64 expires_at = 2;
+  string messages_json = 3;
 }
 message AiTenantServiceListRunsRequest {
   string after = 1 [(buf.validate.field).string = {max_bytes: 512}];
@@ -1253,11 +1303,18 @@ message AiTenantServiceListMyConversationsRequest {
     in: [
       "",
       "normal",
-      "plaza",
-      "debug"
+      "plaza"
     ]
   }];
   string publication_id = 6 [(buf.validate.field).string = {max_bytes: 63}];
+  string personal_agent_id = 7 [(buf.validate.field).string = {max_bytes: 63}];
+  string source_kind = 8 [(buf.validate.field).string = {
+    in: [
+      "",
+      "personal",
+      "publication"
+    ]
+  }];
 }
 message AiTenantServiceListMyConversationsResponse {
   repeated MyConversationInfo data = 1;
@@ -1278,6 +1335,10 @@ message AiTenantServiceGetMyConversationResponse {
   bool favorite = 6;
   string scene = 7;
   string publication_id = 8;
+  string active_task_id = 9; // 正在执行的任务，待补参通过本人任务查询定位。
+  string personal_agent_id = 10;
+  string activation_revision = 11;
+  bool read_only = 12;
 }
 message AiTenantServiceListMyMessagesRequest {
   string conversation_id = 1 [(buf.validate.field).string = {
@@ -1896,6 +1957,8 @@ message AiTenantServiceSetMyAgentFavoriteRequest {
   bool favorite = 2;
 }
 message AiTenantServiceSetMyAgentFavoriteResponse {}
+message AiTenantServiceRunMyAgentRequest {}
+message AiTenantServiceRunMyAgentResponse {}
 message AiTenantServiceRunPlazaAgentRequest {}
 message AiTenantServiceRunPlazaAgentResponse {}
 message AiTenantServicePublishMyMessageArtifactRequest {
@@ -2235,6 +2298,15 @@ message AiTenantServiceListOntologyAgentBindingsResponse {
   string next = 2;
 }
 message AiTenantServiceListMyAgentCatalogRequest {
+  string kind = 2 [(buf.validate.field).string = {
+    in: [
+      "model",
+      "library",
+      "skill"
+    ]
+  }];
+  string keyword = 3 [(buf.validate.field).string = {max_len: 128}];
+  string after = 4 [(buf.validate.field).string = {max_len: 191}];
   int32 limit = 1 [(buf.validate.field).int32 = {
     gte: 0
     lte: 100
@@ -2244,8 +2316,7 @@ message AiTenantServiceListMyAgentCatalogResponse {
   repeated ConfigOption models = 1;
   repeated AccessibleLibrarySummary libraries = 2;
   repeated AccessibleSkillSummary skills = 3;
-  repeated AccessibleVoiceToneSummary voice_tones = 4;
-  repeated AccessibleDigitalHumanSummary digital_humans = 5;
+  string next = 6;
 }
 message AiTenantServiceListMyAgentsRequest {
   string keyword = 1 [(buf.validate.field).string = {max_len: 128}];
@@ -2315,14 +2386,17 @@ message AiTenantServiceGetMyAgentResponse {
   google.protobuf.Timestamp updated_at = 21;
   repeated string voice_tone_ids = 22;
   repeated string digital_human_ids = 23;
+  int64 revision = 27;
+  MyAgentChangeReceipt change = 28;
+  ConfigOption model = 29;
+  repeated AccessibleLibrarySummary libraries = 30;
+  repeated AccessibleSkillSummary skills = 31;
+  repeated string changed_skill_ids = 32;
 }
 message AiTenantServiceSaveMyAgentRequest {
   string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string code = 2 [(buf.validate.field).string = {max_len: 127}];
-  string title = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
-  }];
+  string title = 3 [(buf.validate.field).string = {max_len: 255}];
   string description = 4 [(buf.validate.field).string = {max_len: 500}];
   string avatar = 5 [(buf.validate.field).string = {max_len: 512}];
   string category = 6 [(buf.validate.field).string = {max_len: 64}];
@@ -2334,42 +2408,7 @@ message AiTenantServiceSaveMyAgentRequest {
       string: {max_len: 200}
     }
   }];
-  string execution_mode = 10 [(buf.validate.field).string = {
-    in: [
-      "",
-      "model_direct",
-      "agent"
-    ]
-  }];
-  reserved 11;
-  reserved "modelID";
   string deployment_version_id = 24 [(buf.validate.field).string.max_bytes = 15];
-  repeated string allowed_sources = 25 [(buf.validate.field).repeated = {
-    max_items: 2
-    unique: true
-    items: {
-      string: {
-        in: [
-          "TENANT",
-          "PLATFORM"
-        ]
-      }
-    }
-  }];
-  repeated string required_features = 26 [(buf.validate.field).repeated = {
-    max_items: 16
-    unique: true
-    items: {
-      string: {
-        min_bytes: 1
-        max_bytes: 63
-      }
-    }
-  }];
-  reserved 12;
-  reserved "shareID";
-  reserved 13;
-  reserved "configVersionID";
   string instruction = 14 [(buf.validate.field).string = {
     max_len: 65536
     max_bytes: 262144
@@ -2379,7 +2418,6 @@ message AiTenantServiceSaveMyAgentRequest {
     max_bytes: 262144
   }];
   bool enable_a2_ui = 16;
-  optional bool enabled = 17;
   repeated string library_ids = 18 [(buf.validate.field).repeated = {
     max_items: 20
     items: {
@@ -2398,52 +2436,12 @@ message AiTenantServiceSaveMyAgentRequest {
       }
     }
   }];
-  repeated string voice_tone_ids = 20 [(buf.validate.field).repeated = {
-    max_items: 20
-    items: {
-      string: {
-        min_len: 1
-        max_len: 63
-      }
-    }
+  string command_id = 27 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
   }];
-  repeated string digital_human_ids = 21 [(buf.validate.field).repeated = {
-    max_items: 20
-    items: {
-      string: {
-        min_len: 1
-        max_len: 63
-      }
-    }
-  }];
-}
-message AiTenantServiceSaveMyAgentResponse {
-  string id = 1;
-  string code = 2;
-  string title = 3;
-  string description = 4;
-  string avatar = 5;
-  string category = 6;
-  string opening_message = 7;
-  string placeholder = 8;
-  repeated string suggested_questions = 9;
-  string execution_mode = 10;
-  reserved 11;
-  reserved "modelID";
-  string deployment_version_id = 24 [(buf.validate.field).string.max_bytes = 15];
-  repeated string allowed_sources = 25 [(buf.validate.field).repeated = {
-    max_items: 2
-    unique: true
-    items: {
-      string: {
-        in: [
-          "TENANT",
-          "PLATFORM"
-        ]
-      }
-    }
-  }];
-  repeated string required_features = 26 [(buf.validate.field).repeated = {
+  int64 expected_revision = 28 [(buf.validate.field).int64.gte = 0];
+  repeated string update_mask = 29 [(buf.validate.field).repeated = {
     max_items: 16
     unique: true
     items: {
@@ -2453,28 +2451,86 @@ message AiTenantServiceSaveMyAgentResponse {
       }
     }
   }];
-  reserved 12;
-  reserved "shareID";
-  reserved 13;
-  reserved "configVersionID";
-  string instruction = 14;
-  string agents_md = 15;
-  bool enable_a2_ui = 16;
-  bool enabled = 17;
-  string published_version_id = 18;
-  repeated string library_ids = 19;
-  repeated string skill_ids = 20;
-  google.protobuf.Timestamp updated_at = 21;
-  repeated string voice_tone_ids = 22;
-  repeated string digital_human_ids = 23;
+  // 创建和覆盖技能列表时，逐项提供选择时看到的版本。上游换版后必须重新确认。
+  repeated string expected_skill_version_ids = 30 [(buf.validate.field).repeated = {
+    max_items: 20
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 15
+      }
+    }
+  }];
+}
+message AiTenantServiceSaveMyAgentResponse {
+  string command_id = 1;
+  string agent_id = 2;
+  string action = 3;
+  string state = 4;
+  int64 revision = 5;
+  string published_version_id = 6;
+  bool retryable = 7;
+  string reason = 8;
+}
+message AiTenantServiceGetMyAgentChangeRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+  }];
+}
+message AiTenantServiceGetMyAgentChangeResponse {
+  string command_id = 1;
+  string agent_id = 2;
+  string action = 3;
+  string state = 4;
+  int64 revision = 5;
+  string published_version_id = 6;
+  bool retryable = 7;
+  string reason = 8;
+}
+message AiTenantServiceSetMyAgentEnabledRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string command_id = 2 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+  }];
+  int64 expected_revision = 3 [(buf.validate.field).int64.gte = 0];
+  bool enabled = 4;
+}
+message AiTenantServiceSetMyAgentEnabledResponse {
+  string command_id = 1;
+  string agent_id = 2;
+  string action = 3;
+  string state = 4;
+  int64 revision = 5;
+  string published_version_id = 6;
+  bool retryable = 7;
+  string reason = 8;
 }
 message AiTenantServiceDeleteMyAgentRequest {
   string id = 1 [(buf.validate.field).string = {
     min_bytes: 1
-    max_bytes: 63
+    max_bytes: 15
   }];
+  string command_id = 2 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+  }];
+  int64 expected_revision = 3 [(buf.validate.field).int64.gte = 0];
 }
-message AiTenantServiceDeleteMyAgentResponse {}
+message AiTenantServiceDeleteMyAgentResponse {
+  string command_id = 1;
+  string agent_id = 2;
+  string action = 3;
+  string state = 4;
+  int64 revision = 5;
+  string published_version_id = 6;
+  bool retryable = 7;
+  string reason = 8;
+}
 message AiTenantServiceListSpeechDeploymentsRequest {}
 message AiTenantServiceListSpeechDeploymentsResponse {
   repeated SpeechDeployment data = 1;
@@ -2826,24 +2882,68 @@ message AiTenantServiceCreateMySpeechSessionResponse {
   int32 ttl_seconds = 4;
   repeated string scopes = 5;
 }
-message AiMemberServiceGetMyRunRequest {
+message AiMemberServiceGetMyTaskRequest {
   string publication_id = 1 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 63
   }];
   string client_message_id = 2 [(buf.validate.field).string = {max_bytes: 191}];
   string message_id = 3 [(buf.validate.field).string = {max_bytes: 191}];
+  string task_id = 4 [(buf.validate.field).string = {max_bytes: 191}];
+  string submission_id = 5 [(buf.validate.field).string = {max_bytes: 64}];
 }
-message AiMemberServiceGetMyRunResponse {
+message AiMemberServiceGetMyTaskResponse {
   string state = 1;
   string result = 2;
   string delivery = 3;
   string reason = 4;
-  string next_action = 5; // refresh、history、new_request、none。新请求必须由本人明确发起。
+  string next_action = 5; // refresh、subscribe、input、history、new_request、cancel、none。新请求必须由本人明确发起。
   string conversation_id = 6;
   string message_id = 7;
   int64 view_rev = 8; // 同一可见投影的单调修订，非内部计数。
   bool can_cancel = 9; // 仅本人且原 A2A 任务允许取消。无 task_id 时不发取消。
+  string task_id = 10;
+  string context_id = 11;
+  string client_message_id = 12;
+  string publication_id = 13;
+  string submission_id = 14;
+  string interaction_id = 15;
+  int64 expires_at = 16;
+  string settlement = 17; // pending、unresolved、settled。未核定时不推断金额。
+  optional int64 used_micros = 18; // 本轮已结算用量，单位为百万分之一点。
+  string task_state = 19; // A2A 任务状态，与执行、交付和结算解耦。
+  string latest_submission_id = 20; // 最新一轮受理，用于识别旧轮响应。
+}
+message AiMemberServiceListMyTasksRequest {
+  string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string after = 2 [(buf.validate.field).string = {max_bytes: 64}];
+  int32 limit = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+}
+message AiMemberServiceListMyTasksResponse {
+  repeated MemberMyTaskProgress data = 1;
+  string next = 2;
+}
+message AiMemberServiceGetMyInteractionRequest {
+  string publication_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string task_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  string interaction_id = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+}
+message AiMemberServiceGetMyInteractionResponse {
+  string interaction_id = 1;
+  int64 expires_at = 2;
+  string messages_json = 3;
 }
 message AiMemberServiceListMyConversationsRequest {
   string agent_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
@@ -2859,15 +2959,13 @@ message AiMemberServiceListMyConversationsRequest {
   string scene = 5 [(buf.validate.field).string = {
     in: [
       "",
-      "normal",
-      "plaza",
-      "debug"
+      "plaza"
     ]
   }];
   string publication_id = 6 [(buf.validate.field).string = {max_bytes: 63}];
 }
 message AiMemberServiceListMyConversationsResponse {
-  repeated MyConversationInfo data = 1;
+  repeated MemberMyConversationInfo data = 1;
   bool has_more = 2;
 }
 message AiMemberServiceGetMyConversationRequest {
@@ -2885,6 +2983,7 @@ message AiMemberServiceGetMyConversationResponse {
   bool favorite = 6;
   string scene = 7;
   string publication_id = 8;
+  string active_task_id = 9; // 正在执行的任务，待补参通过本人任务查询定位。
 }
 message AiMemberServiceListMyMessagesRequest {
   string conversation_id = 1 [(buf.validate.field).string = {

@@ -22,7 +22,9 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	AiMemberService_Health_FullMethodName              = "/shared.ai.v1.AiMemberService/Health"
-	AiMemberService_GetMyRun_FullMethodName            = "/shared.ai.v1.AiMemberService/GetMyRun"
+	AiMemberService_GetMyTask_FullMethodName           = "/shared.ai.v1.AiMemberService/GetMyTask"
+	AiMemberService_ListMyTasks_FullMethodName         = "/shared.ai.v1.AiMemberService/ListMyTasks"
+	AiMemberService_GetMyInteraction_FullMethodName    = "/shared.ai.v1.AiMemberService/GetMyInteraction"
 	AiMemberService_ListMyConversations_FullMethodName = "/shared.ai.v1.AiMemberService/ListMyConversations"
 	AiMemberService_GetMyConversation_FullMethodName   = "/shared.ai.v1.AiMemberService/GetMyConversation"
 	AiMemberService_ListMyMessages_FullMethodName      = "/shared.ai.v1.AiMemberService/ListMyMessages"
@@ -42,7 +44,13 @@ type AiMemberServiceClient interface {
 	Health(ctx context.Context, in *AiMemberServiceHealthRequest, opts ...grpc.CallOption) (*AiMemberServiceHealthResponse, error)
 	// 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
-	GetMyRun(ctx context.Context, in *AiMemberServiceGetMyRunRequest, opts ...grpc.CallOption) (*AiMemberServiceGetMyRunResponse, error)
+	GetMyTask(ctx context.Context, in *AiMemberServiceGetMyTaskRequest, opts ...grpc.CallOption) (*AiMemberServiceGetMyTaskResponse, error)
+	// 列出本人跨助手任务
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyTasks(ctx context.Context, in *AiMemberServiceListMyTasksRequest, opts ...grpc.CallOption) (*AiMemberServiceListMyTasksResponse, error)
+	// 恢复本人尚可提交的补参界面
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyInteraction(ctx context.Context, in *AiMemberServiceGetMyInteractionRequest, opts ...grpc.CallOption) (*AiMemberServiceGetMyInteractionResponse, error)
 	// 分页查询本人会话列表
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListMyConversations(ctx context.Context, in *AiMemberServiceListMyConversationsRequest, opts ...grpc.CallOption) (*AiMemberServiceListMyConversationsResponse, error)
@@ -81,10 +89,30 @@ func (c *aiMemberServiceClient) Health(ctx context.Context, in *AiMemberServiceH
 	return out, nil
 }
 
-func (c *aiMemberServiceClient) GetMyRun(ctx context.Context, in *AiMemberServiceGetMyRunRequest, opts ...grpc.CallOption) (*AiMemberServiceGetMyRunResponse, error) {
+func (c *aiMemberServiceClient) GetMyTask(ctx context.Context, in *AiMemberServiceGetMyTaskRequest, opts ...grpc.CallOption) (*AiMemberServiceGetMyTaskResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AiMemberServiceGetMyRunResponse)
-	err := c.cc.Invoke(ctx, AiMemberService_GetMyRun_FullMethodName, in, out, cOpts...)
+	out := new(AiMemberServiceGetMyTaskResponse)
+	err := c.cc.Invoke(ctx, AiMemberService_GetMyTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiMemberServiceClient) ListMyTasks(ctx context.Context, in *AiMemberServiceListMyTasksRequest, opts ...grpc.CallOption) (*AiMemberServiceListMyTasksResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiMemberServiceListMyTasksResponse)
+	err := c.cc.Invoke(ctx, AiMemberService_ListMyTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiMemberServiceClient) GetMyInteraction(ctx context.Context, in *AiMemberServiceGetMyInteractionRequest, opts ...grpc.CallOption) (*AiMemberServiceGetMyInteractionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiMemberServiceGetMyInteractionResponse)
+	err := c.cc.Invoke(ctx, AiMemberService_GetMyInteraction_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -162,7 +190,13 @@ type AiMemberServiceServer interface {
 	Health(context.Context, *AiMemberServiceHealthRequest) (*AiMemberServiceHealthResponse, error)
 	// 查询本人广场问答进度。仍须有效成员会话、本人归属和当前身份授权。
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
-	GetMyRun(context.Context, *AiMemberServiceGetMyRunRequest) (*AiMemberServiceGetMyRunResponse, error)
+	GetMyTask(context.Context, *AiMemberServiceGetMyTaskRequest) (*AiMemberServiceGetMyTaskResponse, error)
+	// 列出本人跨助手任务
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	ListMyTasks(context.Context, *AiMemberServiceListMyTasksRequest) (*AiMemberServiceListMyTasksResponse, error)
+	// 恢复本人尚可提交的补参界面
+	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
+	GetMyInteraction(context.Context, *AiMemberServiceGetMyInteractionRequest) (*AiMemberServiceGetMyInteractionResponse, error)
 	// 分页查询本人会话列表
 	// [自定义] 仅需登录，免 IAM 权限校验。按站点核验租户和渠道。
 	ListMyConversations(context.Context, *AiMemberServiceListMyConversationsRequest) (*AiMemberServiceListMyConversationsResponse, error)
@@ -194,8 +228,14 @@ type UnimplementedAiMemberServiceServer struct{}
 func (UnimplementedAiMemberServiceServer) Health(context.Context, *AiMemberServiceHealthRequest) (*AiMemberServiceHealthResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
 }
-func (UnimplementedAiMemberServiceServer) GetMyRun(context.Context, *AiMemberServiceGetMyRunRequest) (*AiMemberServiceGetMyRunResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetMyRun not implemented")
+func (UnimplementedAiMemberServiceServer) GetMyTask(context.Context, *AiMemberServiceGetMyTaskRequest) (*AiMemberServiceGetMyTaskResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyTask not implemented")
+}
+func (UnimplementedAiMemberServiceServer) ListMyTasks(context.Context, *AiMemberServiceListMyTasksRequest) (*AiMemberServiceListMyTasksResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyTasks not implemented")
+}
+func (UnimplementedAiMemberServiceServer) GetMyInteraction(context.Context, *AiMemberServiceGetMyInteractionRequest) (*AiMemberServiceGetMyInteractionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyInteraction not implemented")
 }
 func (UnimplementedAiMemberServiceServer) ListMyConversations(context.Context, *AiMemberServiceListMyConversationsRequest) (*AiMemberServiceListMyConversationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyConversations not implemented")
@@ -254,20 +294,56 @@ func _AiMemberService_Health_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
-func _AiMemberService_GetMyRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AiMemberServiceGetMyRunRequest)
+func _AiMemberService_GetMyTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiMemberServiceGetMyTaskRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(AiMemberServiceServer).GetMyRun(ctx, in)
+		return srv.(AiMemberServiceServer).GetMyTask(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: AiMemberService_GetMyRun_FullMethodName,
+		FullMethod: AiMemberService_GetMyTask_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AiMemberServiceServer).GetMyRun(ctx, req.(*AiMemberServiceGetMyRunRequest))
+		return srv.(AiMemberServiceServer).GetMyTask(ctx, req.(*AiMemberServiceGetMyTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiMemberService_ListMyTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiMemberServiceListMyTasksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiMemberServiceServer).ListMyTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiMemberService_ListMyTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiMemberServiceServer).ListMyTasks(ctx, req.(*AiMemberServiceListMyTasksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiMemberService_GetMyInteraction_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiMemberServiceGetMyInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiMemberServiceServer).GetMyInteraction(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiMemberService_GetMyInteraction_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiMemberServiceServer).GetMyInteraction(ctx, req.(*AiMemberServiceGetMyInteractionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -392,8 +468,16 @@ var AiMemberService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AiMemberService_Health_Handler,
 		},
 		{
-			MethodName: "GetMyRun",
-			Handler:    _AiMemberService_GetMyRun_Handler,
+			MethodName: "GetMyTask",
+			Handler:    _AiMemberService_GetMyTask_Handler,
+		},
+		{
+			MethodName: "ListMyTasks",
+			Handler:    _AiMemberService_ListMyTasks_Handler,
+		},
+		{
+			MethodName: "GetMyInteraction",
+			Handler:    _AiMemberService_GetMyInteraction_Handler,
 		},
 		{
 			MethodName: "ListMyConversations",

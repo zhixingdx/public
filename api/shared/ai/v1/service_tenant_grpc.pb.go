@@ -141,7 +141,9 @@ const (
 	AiTenantService_CompareRuns_FullMethodName                     = "/shared.ai.v1.AiTenantService/CompareRuns"
 	AiTenantService_NominateSample_FullMethodName                  = "/shared.ai.v1.AiTenantService/NominateSample"
 	AiTenantService_ApplyCandidate_FullMethodName                  = "/shared.ai.v1.AiTenantService/ApplyCandidate"
-	AiTenantService_GetMyRun_FullMethodName                        = "/shared.ai.v1.AiTenantService/GetMyRun"
+	AiTenantService_GetMyTask_FullMethodName                       = "/shared.ai.v1.AiTenantService/GetMyTask"
+	AiTenantService_ListMyTasks_FullMethodName                     = "/shared.ai.v1.AiTenantService/ListMyTasks"
+	AiTenantService_GetMyInteraction_FullMethodName                = "/shared.ai.v1.AiTenantService/GetMyInteraction"
 	AiTenantService_ListRuns_FullMethodName                        = "/shared.ai.v1.AiTenantService/ListRuns"
 	AiTenantService_GetRun_FullMethodName                          = "/shared.ai.v1.AiTenantService/GetRun"
 	AiTenantService_ListSteps_FullMethodName                       = "/shared.ai.v1.AiTenantService/ListSteps"
@@ -178,6 +180,7 @@ const (
 	AiTenantService_ListPlazaAgents_FullMethodName                 = "/shared.ai.v1.AiTenantService/ListPlazaAgents"
 	AiTenantService_GetPlazaAgent_FullMethodName                   = "/shared.ai.v1.AiTenantService/GetPlazaAgent"
 	AiTenantService_SetMyAgentFavorite_FullMethodName              = "/shared.ai.v1.AiTenantService/SetMyAgentFavorite"
+	AiTenantService_RunMyAgent_FullMethodName                      = "/shared.ai.v1.AiTenantService/RunMyAgent"
 	AiTenantService_RunPlazaAgent_FullMethodName                   = "/shared.ai.v1.AiTenantService/RunPlazaAgent"
 	AiTenantService_PublishMyMessageArtifact_FullMethodName        = "/shared.ai.v1.AiTenantService/PublishMyMessageArtifact"
 	AiTenantService_ListMyArtifacts_FullMethodName                 = "/shared.ai.v1.AiTenantService/ListMyArtifacts"
@@ -199,6 +202,8 @@ const (
 	AiTenantService_ListMyAgents_FullMethodName                    = "/shared.ai.v1.AiTenantService/ListMyAgents"
 	AiTenantService_GetMyAgent_FullMethodName                      = "/shared.ai.v1.AiTenantService/GetMyAgent"
 	AiTenantService_SaveMyAgent_FullMethodName                     = "/shared.ai.v1.AiTenantService/SaveMyAgent"
+	AiTenantService_GetMyAgentChange_FullMethodName                = "/shared.ai.v1.AiTenantService/GetMyAgentChange"
+	AiTenantService_SetMyAgentEnabled_FullMethodName               = "/shared.ai.v1.AiTenantService/SetMyAgentEnabled"
 	AiTenantService_DeleteMyAgent_FullMethodName                   = "/shared.ai.v1.AiTenantService/DeleteMyAgent"
 	AiTenantService_ListSpeechDeployments_FullMethodName           = "/shared.ai.v1.AiTenantService/ListSpeechDeployments"
 	AiTenantService_SetVoiceToneVisibility_FullMethodName          = "/shared.ai.v1.AiTenantService/SetVoiceToneVisibility"
@@ -588,7 +593,13 @@ type AiTenantServiceClient interface {
 	ApplyCandidate(ctx context.Context, in *AiTenantServiceApplyCandidateRequest, opts ...grpc.CallOption) (*AiTenantServiceApplyCandidateResponse, error)
 	// 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	GetMyRun(ctx context.Context, in *AiTenantServiceGetMyRunRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyRunResponse, error)
+	GetMyTask(ctx context.Context, in *AiTenantServiceGetMyTaskRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyTaskResponse, error)
+	// 列出本人跨助手任务
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyTasks(ctx context.Context, in *AiTenantServiceListMyTasksRequest, opts ...grpc.CallOption) (*AiTenantServiceListMyTasksResponse, error)
+	// 恢复本人尚可提交的补参界面
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyInteraction(ctx context.Context, in *AiTenantServiceGetMyInteractionRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyInteractionResponse, error)
 	// 分页查询有权排查的运行摘要
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListRuns(ctx context.Context, in *AiTenantServiceListRunsRequest, opts ...grpc.CallOption) (*AiTenantServiceListRunsResponse, error)
@@ -697,6 +708,9 @@ type AiTenantServiceClient interface {
 	// 收藏或取消收藏广场智能体
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SetMyAgentFavorite(ctx context.Context, in *AiTenantServiceSetMyAgentFavoriteRequest, opts ...grpc.CallOption) (*AiTenantServiceSetMyAgentFavoriteResponse, error)
+	// 运行本人个人助手。消息经专属 A2A 入口收发。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	RunMyAgent(ctx context.Context, in *AiTenantServiceRunMyAgentRequest, opts ...grpc.CallOption) (*AiTenantServiceRunMyAgentResponse, error)
 	// 调用智能体广场已上架智能体对话
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	RunPlazaAgent(ctx context.Context, in *AiTenantServiceRunPlazaAgentRequest, opts ...grpc.CallOption) (*AiTenantServiceRunPlazaAgentResponse, error)
@@ -760,6 +774,12 @@ type AiTenantServiceClient interface {
 	// 创建或更新并发布本人自建智能体
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyAgent(ctx context.Context, in *AiTenantServiceSaveMyAgentRequest, opts ...grpc.CallOption) (*AiTenantServiceSaveMyAgentResponse, error)
+	// 按本人命令号读取生效回执
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAgentChange(ctx context.Context, in *AiTenantServiceGetMyAgentChangeRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyAgentChangeResponse, error)
+	// 独立启停本人自建智能体
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SetMyAgentEnabled(ctx context.Context, in *AiTenantServiceSetMyAgentEnabledRequest, opts ...grpc.CallOption) (*AiTenantServiceSetMyAgentEnabledResponse, error)
 	// 归档删除本人自建智能体
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	DeleteMyAgent(ctx context.Context, in *AiTenantServiceDeleteMyAgentRequest, opts ...grpc.CallOption) (*AiTenantServiceDeleteMyAgentResponse, error)
@@ -2027,10 +2047,30 @@ func (c *aiTenantServiceClient) ApplyCandidate(ctx context.Context, in *AiTenant
 	return out, nil
 }
 
-func (c *aiTenantServiceClient) GetMyRun(ctx context.Context, in *AiTenantServiceGetMyRunRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyRunResponse, error) {
+func (c *aiTenantServiceClient) GetMyTask(ctx context.Context, in *AiTenantServiceGetMyTaskRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyTaskResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AiTenantServiceGetMyRunResponse)
-	err := c.cc.Invoke(ctx, AiTenantService_GetMyRun_FullMethodName, in, out, cOpts...)
+	out := new(AiTenantServiceGetMyTaskResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_GetMyTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) ListMyTasks(ctx context.Context, in *AiTenantServiceListMyTasksRequest, opts ...grpc.CallOption) (*AiTenantServiceListMyTasksResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceListMyTasksResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_ListMyTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) GetMyInteraction(ctx context.Context, in *AiTenantServiceGetMyInteractionRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyInteractionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceGetMyInteractionResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_GetMyInteraction_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2397,6 +2437,16 @@ func (c *aiTenantServiceClient) SetMyAgentFavorite(ctx context.Context, in *AiTe
 	return out, nil
 }
 
+func (c *aiTenantServiceClient) RunMyAgent(ctx context.Context, in *AiTenantServiceRunMyAgentRequest, opts ...grpc.CallOption) (*AiTenantServiceRunMyAgentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceRunMyAgentResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_RunMyAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *aiTenantServiceClient) RunPlazaAgent(ctx context.Context, in *AiTenantServiceRunPlazaAgentRequest, opts ...grpc.CallOption) (*AiTenantServiceRunPlazaAgentResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AiTenantServiceRunPlazaAgentResponse)
@@ -2601,6 +2651,26 @@ func (c *aiTenantServiceClient) SaveMyAgent(ctx context.Context, in *AiTenantSer
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AiTenantServiceSaveMyAgentResponse)
 	err := c.cc.Invoke(ctx, AiTenantService_SaveMyAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) GetMyAgentChange(ctx context.Context, in *AiTenantServiceGetMyAgentChangeRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyAgentChangeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceGetMyAgentChangeResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_GetMyAgentChange_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) SetMyAgentEnabled(ctx context.Context, in *AiTenantServiceSetMyAgentEnabledRequest, opts ...grpc.CallOption) (*AiTenantServiceSetMyAgentEnabledResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceSetMyAgentEnabledResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_SetMyAgentEnabled_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3165,7 +3235,13 @@ type AiTenantServiceServer interface {
 	ApplyCandidate(context.Context, *AiTenantServiceApplyCandidateRequest) (*AiTenantServiceApplyCandidateResponse, error)
 	// 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	GetMyRun(context.Context, *AiTenantServiceGetMyRunRequest) (*AiTenantServiceGetMyRunResponse, error)
+	GetMyTask(context.Context, *AiTenantServiceGetMyTaskRequest) (*AiTenantServiceGetMyTaskResponse, error)
+	// 列出本人跨助手任务
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyTasks(context.Context, *AiTenantServiceListMyTasksRequest) (*AiTenantServiceListMyTasksResponse, error)
+	// 恢复本人尚可提交的补参界面
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyInteraction(context.Context, *AiTenantServiceGetMyInteractionRequest) (*AiTenantServiceGetMyInteractionResponse, error)
 	// 分页查询有权排查的运行摘要
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListRuns(context.Context, *AiTenantServiceListRunsRequest) (*AiTenantServiceListRunsResponse, error)
@@ -3274,6 +3350,9 @@ type AiTenantServiceServer interface {
 	// 收藏或取消收藏广场智能体
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SetMyAgentFavorite(context.Context, *AiTenantServiceSetMyAgentFavoriteRequest) (*AiTenantServiceSetMyAgentFavoriteResponse, error)
+	// 运行本人个人助手。消息经专属 A2A 入口收发。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	RunMyAgent(context.Context, *AiTenantServiceRunMyAgentRequest) (*AiTenantServiceRunMyAgentResponse, error)
 	// 调用智能体广场已上架智能体对话
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	RunPlazaAgent(context.Context, *AiTenantServiceRunPlazaAgentRequest) (*AiTenantServiceRunPlazaAgentResponse, error)
@@ -3337,6 +3416,12 @@ type AiTenantServiceServer interface {
 	// 创建或更新并发布本人自建智能体
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyAgent(context.Context, *AiTenantServiceSaveMyAgentRequest) (*AiTenantServiceSaveMyAgentResponse, error)
+	// 按本人命令号读取生效回执
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAgentChange(context.Context, *AiTenantServiceGetMyAgentChangeRequest) (*AiTenantServiceGetMyAgentChangeResponse, error)
+	// 独立启停本人自建智能体
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SetMyAgentEnabled(context.Context, *AiTenantServiceSetMyAgentEnabledRequest) (*AiTenantServiceSetMyAgentEnabledResponse, error)
 	// 归档删除本人自建智能体
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	DeleteMyAgent(context.Context, *AiTenantServiceDeleteMyAgentRequest) (*AiTenantServiceDeleteMyAgentResponse, error)
@@ -3764,8 +3849,14 @@ func (UnimplementedAiTenantServiceServer) NominateSample(context.Context, *AiTen
 func (UnimplementedAiTenantServiceServer) ApplyCandidate(context.Context, *AiTenantServiceApplyCandidateRequest) (*AiTenantServiceApplyCandidateResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ApplyCandidate not implemented")
 }
-func (UnimplementedAiTenantServiceServer) GetMyRun(context.Context, *AiTenantServiceGetMyRunRequest) (*AiTenantServiceGetMyRunResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetMyRun not implemented")
+func (UnimplementedAiTenantServiceServer) GetMyTask(context.Context, *AiTenantServiceGetMyTaskRequest) (*AiTenantServiceGetMyTaskResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyTask not implemented")
+}
+func (UnimplementedAiTenantServiceServer) ListMyTasks(context.Context, *AiTenantServiceListMyTasksRequest) (*AiTenantServiceListMyTasksResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyTasks not implemented")
+}
+func (UnimplementedAiTenantServiceServer) GetMyInteraction(context.Context, *AiTenantServiceGetMyInteractionRequest) (*AiTenantServiceGetMyInteractionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyInteraction not implemented")
 }
 func (UnimplementedAiTenantServiceServer) ListRuns(context.Context, *AiTenantServiceListRunsRequest) (*AiTenantServiceListRunsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListRuns not implemented")
@@ -3875,6 +3966,9 @@ func (UnimplementedAiTenantServiceServer) GetPlazaAgent(context.Context, *AiTena
 func (UnimplementedAiTenantServiceServer) SetMyAgentFavorite(context.Context, *AiTenantServiceSetMyAgentFavoriteRequest) (*AiTenantServiceSetMyAgentFavoriteResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetMyAgentFavorite not implemented")
 }
+func (UnimplementedAiTenantServiceServer) RunMyAgent(context.Context, *AiTenantServiceRunMyAgentRequest) (*AiTenantServiceRunMyAgentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RunMyAgent not implemented")
+}
 func (UnimplementedAiTenantServiceServer) RunPlazaAgent(context.Context, *AiTenantServiceRunPlazaAgentRequest) (*AiTenantServiceRunPlazaAgentResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RunPlazaAgent not implemented")
 }
@@ -3937,6 +4031,12 @@ func (UnimplementedAiTenantServiceServer) GetMyAgent(context.Context, *AiTenantS
 }
 func (UnimplementedAiTenantServiceServer) SaveMyAgent(context.Context, *AiTenantServiceSaveMyAgentRequest) (*AiTenantServiceSaveMyAgentResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SaveMyAgent not implemented")
+}
+func (UnimplementedAiTenantServiceServer) GetMyAgentChange(context.Context, *AiTenantServiceGetMyAgentChangeRequest) (*AiTenantServiceGetMyAgentChangeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyAgentChange not implemented")
+}
+func (UnimplementedAiTenantServiceServer) SetMyAgentEnabled(context.Context, *AiTenantServiceSetMyAgentEnabledRequest) (*AiTenantServiceSetMyAgentEnabledResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetMyAgentEnabled not implemented")
 }
 func (UnimplementedAiTenantServiceServer) DeleteMyAgent(context.Context, *AiTenantServiceDeleteMyAgentRequest) (*AiTenantServiceDeleteMyAgentResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteMyAgent not implemented")
@@ -6176,20 +6276,56 @@ func _AiTenantService_ApplyCandidate_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
-func _AiTenantService_GetMyRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AiTenantServiceGetMyRunRequest)
+func _AiTenantService_GetMyTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceGetMyTaskRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(AiTenantServiceServer).GetMyRun(ctx, in)
+		return srv.(AiTenantServiceServer).GetMyTask(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: AiTenantService_GetMyRun_FullMethodName,
+		FullMethod: AiTenantService_GetMyTask_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AiTenantServiceServer).GetMyRun(ctx, req.(*AiTenantServiceGetMyRunRequest))
+		return srv.(AiTenantServiceServer).GetMyTask(ctx, req.(*AiTenantServiceGetMyTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_ListMyTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceListMyTasksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).ListMyTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_ListMyTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).ListMyTasks(ctx, req.(*AiTenantServiceListMyTasksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_GetMyInteraction_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceGetMyInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).GetMyInteraction(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_GetMyInteraction_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).GetMyInteraction(ctx, req.(*AiTenantServiceGetMyInteractionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -6842,6 +6978,24 @@ func _AiTenantService_SetMyAgentFavorite_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AiTenantService_RunMyAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceRunMyAgentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).RunMyAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_RunMyAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).RunMyAgent(ctx, req.(*AiTenantServiceRunMyAgentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AiTenantService_RunPlazaAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AiTenantServiceRunPlazaAgentRequest)
 	if err := dec(in); err != nil {
@@ -7216,6 +7370,42 @@ func _AiTenantService_SaveMyAgent_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AiTenantServiceServer).SaveMyAgent(ctx, req.(*AiTenantServiceSaveMyAgentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_GetMyAgentChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceGetMyAgentChangeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).GetMyAgentChange(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_GetMyAgentChange_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).GetMyAgentChange(ctx, req.(*AiTenantServiceGetMyAgentChangeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_SetMyAgentEnabled_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceSetMyAgentEnabledRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).SetMyAgentEnabled(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_SetMyAgentEnabled_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).SetMyAgentEnabled(ctx, req.(*AiTenantServiceSetMyAgentEnabledRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -8050,8 +8240,16 @@ var AiTenantService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AiTenantService_ApplyCandidate_Handler,
 		},
 		{
-			MethodName: "GetMyRun",
-			Handler:    _AiTenantService_GetMyRun_Handler,
+			MethodName: "GetMyTask",
+			Handler:    _AiTenantService_GetMyTask_Handler,
+		},
+		{
+			MethodName: "ListMyTasks",
+			Handler:    _AiTenantService_ListMyTasks_Handler,
+		},
+		{
+			MethodName: "GetMyInteraction",
+			Handler:    _AiTenantService_GetMyInteraction_Handler,
 		},
 		{
 			MethodName: "ListRuns",
@@ -8198,6 +8396,10 @@ var AiTenantService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AiTenantService_SetMyAgentFavorite_Handler,
 		},
 		{
+			MethodName: "RunMyAgent",
+			Handler:    _AiTenantService_RunMyAgent_Handler,
+		},
+		{
 			MethodName: "RunPlazaAgent",
 			Handler:    _AiTenantService_RunPlazaAgent_Handler,
 		},
@@ -8280,6 +8482,14 @@ var AiTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SaveMyAgent",
 			Handler:    _AiTenantService_SaveMyAgent_Handler,
+		},
+		{
+			MethodName: "GetMyAgentChange",
+			Handler:    _AiTenantService_GetMyAgentChange_Handler,
+		},
+		{
+			MethodName: "SetMyAgentEnabled",
+			Handler:    _AiTenantService_SetMyAgentEnabled_Handler,
 		},
 		{
 			MethodName: "DeleteMyAgent",

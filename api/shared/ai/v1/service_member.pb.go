@@ -28,11 +28,13 @@ var File_shared_ai_v1_service_member_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_service_member_proto_rawDesc = "" +
 	"\n" +
-	"!shared/ai/v1/service_member.proto\x12\fshared.ai.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fshared/ai/v1/message_auto.proto\x1a'shared/ai/v1/message_command_auto.proto2\x89\f\n" +
+	"!shared/ai/v1/service_member.proto\x12\fshared.ai.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fshared/ai/v1/message_auto.proto\x1a'shared/ai/v1/message_command_auto.proto2\x84\x0f\n" +
 	"\x0fAiMemberService\x12\xc0\x01\n" +
 	"\x06Health\x12*.shared.ai.v1.AiMemberServiceHealthRequest\x1a+.shared.ai.v1.AiMemberServiceHealthResponse\"]\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02LZ)B'\n" +
-	"\x04HEAD\x12\x1f/api/member/v1/shared/ai/health\x12\x1f/api/member/v1/shared/ai/health\x12\xa3\x01\n" +
-	"\bGetMyRun\x12,.shared.ai.v1.AiMemberServiceGetMyRunRequest\x1a-.shared.ai.v1.AiMemberServiceGetMyRunResponse\":\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x02)\x12'/api/member/v1/shared/ai/me/runs:lookup\x12\xce\x01\n" +
+	"\x04HEAD\x12\x1f/api/member/v1/shared/ai/health\x12\x1f/api/member/v1/shared/ai/health\x12\xa7\x01\n" +
+	"\tGetMyTask\x12-.shared.ai.v1.AiMemberServiceGetMyTaskRequest\x1a..shared.ai.v1.AiMemberServiceGetMyTaskResponse\";\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x02*\x12(/api/member/v1/shared/ai/me/tasks:lookup\x12\xae\x01\n" +
+	"\vListMyTasks\x12/.shared.ai.v1.AiMemberServiceListMyTasksRequest\x1a0.shared.ai.v1.AiMemberServiceListMyTasksResponse\"<\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x02+:\x01*\"&/api/member/v1/shared/ai/me/tasks:list\x12\xc3\x01\n" +
+	"\x10GetMyInteraction\x124.shared.ai.v1.AiMemberServiceGetMyInteractionRequest\x1a5.shared.ai.v1.AiMemberServiceGetMyInteractionResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x021\x12//api/member/v1/shared/ai/me/interactions:lookup\x12\xce\x01\n" +
 	"\x13ListMyConversations\x127.shared.ai.v1.AiMemberServiceListMyConversationsRequest\x1a8.shared.ai.v1.AiMemberServiceListMyConversationsResponse\"D\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x023:\x01*\"./api/member/v1/shared/ai/me/conversations:list\x12\xc5\x01\n" +
 	"\x11GetMyConversation\x125.shared.ai.v1.AiMemberServiceGetMyConversationRequest\x1a6.shared.ai.v1.AiMemberServiceGetMyConversationResponse\"A\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x020\x12./api/member/v1/shared/ai/me/conversations/{id}\x12\xba\x01\n" +
 	"\x0eListMyMessages\x122.shared.ai.v1.AiMemberServiceListMyMessagesRequest\x1a3.shared.ai.v1.AiMemberServiceListMyMessagesResponse\"?\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x05\x82\xd3\xe4\x93\x02.:\x01*\")/api/member/v1/shared/ai/me/messages:list\x12\xbd\x01\n" +
@@ -42,41 +44,49 @@ const file_shared_ai_v1_service_member_proto_rawDesc = "" +
 
 var file_shared_ai_v1_service_member_proto_goTypes = []any{
 	(*AiMemberServiceHealthRequest)(nil),               // 0: shared.ai.v1.AiMemberServiceHealthRequest
-	(*AiMemberServiceGetMyRunRequest)(nil),             // 1: shared.ai.v1.AiMemberServiceGetMyRunRequest
-	(*AiMemberServiceListMyConversationsRequest)(nil),  // 2: shared.ai.v1.AiMemberServiceListMyConversationsRequest
-	(*AiMemberServiceGetMyConversationRequest)(nil),    // 3: shared.ai.v1.AiMemberServiceGetMyConversationRequest
-	(*AiMemberServiceListMyMessagesRequest)(nil),       // 4: shared.ai.v1.AiMemberServiceListMyMessagesRequest
-	(*AiMemberServiceListPlazaAgentsRequest)(nil),      // 5: shared.ai.v1.AiMemberServiceListPlazaAgentsRequest
-	(*AiMemberServiceGetPlazaAgentRequest)(nil),        // 6: shared.ai.v1.AiMemberServiceGetPlazaAgentRequest
-	(*AiMemberServiceRunPlazaAgentRequest)(nil),        // 7: shared.ai.v1.AiMemberServiceRunPlazaAgentRequest
-	(*AiMemberServiceHealthResponse)(nil),              // 8: shared.ai.v1.AiMemberServiceHealthResponse
-	(*AiMemberServiceGetMyRunResponse)(nil),            // 9: shared.ai.v1.AiMemberServiceGetMyRunResponse
-	(*AiMemberServiceListMyConversationsResponse)(nil), // 10: shared.ai.v1.AiMemberServiceListMyConversationsResponse
-	(*AiMemberServiceGetMyConversationResponse)(nil),   // 11: shared.ai.v1.AiMemberServiceGetMyConversationResponse
-	(*AiMemberServiceListMyMessagesResponse)(nil),      // 12: shared.ai.v1.AiMemberServiceListMyMessagesResponse
-	(*AiMemberServiceListPlazaAgentsResponse)(nil),     // 13: shared.ai.v1.AiMemberServiceListPlazaAgentsResponse
-	(*AiMemberServiceGetPlazaAgentResponse)(nil),       // 14: shared.ai.v1.AiMemberServiceGetPlazaAgentResponse
-	(*AiMemberServiceRunPlazaAgentResponse)(nil),       // 15: shared.ai.v1.AiMemberServiceRunPlazaAgentResponse
+	(*AiMemberServiceGetMyTaskRequest)(nil),            // 1: shared.ai.v1.AiMemberServiceGetMyTaskRequest
+	(*AiMemberServiceListMyTasksRequest)(nil),          // 2: shared.ai.v1.AiMemberServiceListMyTasksRequest
+	(*AiMemberServiceGetMyInteractionRequest)(nil),     // 3: shared.ai.v1.AiMemberServiceGetMyInteractionRequest
+	(*AiMemberServiceListMyConversationsRequest)(nil),  // 4: shared.ai.v1.AiMemberServiceListMyConversationsRequest
+	(*AiMemberServiceGetMyConversationRequest)(nil),    // 5: shared.ai.v1.AiMemberServiceGetMyConversationRequest
+	(*AiMemberServiceListMyMessagesRequest)(nil),       // 6: shared.ai.v1.AiMemberServiceListMyMessagesRequest
+	(*AiMemberServiceListPlazaAgentsRequest)(nil),      // 7: shared.ai.v1.AiMemberServiceListPlazaAgentsRequest
+	(*AiMemberServiceGetPlazaAgentRequest)(nil),        // 8: shared.ai.v1.AiMemberServiceGetPlazaAgentRequest
+	(*AiMemberServiceRunPlazaAgentRequest)(nil),        // 9: shared.ai.v1.AiMemberServiceRunPlazaAgentRequest
+	(*AiMemberServiceHealthResponse)(nil),              // 10: shared.ai.v1.AiMemberServiceHealthResponse
+	(*AiMemberServiceGetMyTaskResponse)(nil),           // 11: shared.ai.v1.AiMemberServiceGetMyTaskResponse
+	(*AiMemberServiceListMyTasksResponse)(nil),         // 12: shared.ai.v1.AiMemberServiceListMyTasksResponse
+	(*AiMemberServiceGetMyInteractionResponse)(nil),    // 13: shared.ai.v1.AiMemberServiceGetMyInteractionResponse
+	(*AiMemberServiceListMyConversationsResponse)(nil), // 14: shared.ai.v1.AiMemberServiceListMyConversationsResponse
+	(*AiMemberServiceGetMyConversationResponse)(nil),   // 15: shared.ai.v1.AiMemberServiceGetMyConversationResponse
+	(*AiMemberServiceListMyMessagesResponse)(nil),      // 16: shared.ai.v1.AiMemberServiceListMyMessagesResponse
+	(*AiMemberServiceListPlazaAgentsResponse)(nil),     // 17: shared.ai.v1.AiMemberServiceListPlazaAgentsResponse
+	(*AiMemberServiceGetPlazaAgentResponse)(nil),       // 18: shared.ai.v1.AiMemberServiceGetPlazaAgentResponse
+	(*AiMemberServiceRunPlazaAgentResponse)(nil),       // 19: shared.ai.v1.AiMemberServiceRunPlazaAgentResponse
 }
 var file_shared_ai_v1_service_member_proto_depIdxs = []int32{
 	0,  // 0: shared.ai.v1.AiMemberService.Health:input_type -> shared.ai.v1.AiMemberServiceHealthRequest
-	1,  // 1: shared.ai.v1.AiMemberService.GetMyRun:input_type -> shared.ai.v1.AiMemberServiceGetMyRunRequest
-	2,  // 2: shared.ai.v1.AiMemberService.ListMyConversations:input_type -> shared.ai.v1.AiMemberServiceListMyConversationsRequest
-	3,  // 3: shared.ai.v1.AiMemberService.GetMyConversation:input_type -> shared.ai.v1.AiMemberServiceGetMyConversationRequest
-	4,  // 4: shared.ai.v1.AiMemberService.ListMyMessages:input_type -> shared.ai.v1.AiMemberServiceListMyMessagesRequest
-	5,  // 5: shared.ai.v1.AiMemberService.ListPlazaAgents:input_type -> shared.ai.v1.AiMemberServiceListPlazaAgentsRequest
-	6,  // 6: shared.ai.v1.AiMemberService.GetPlazaAgent:input_type -> shared.ai.v1.AiMemberServiceGetPlazaAgentRequest
-	7,  // 7: shared.ai.v1.AiMemberService.RunPlazaAgent:input_type -> shared.ai.v1.AiMemberServiceRunPlazaAgentRequest
-	8,  // 8: shared.ai.v1.AiMemberService.Health:output_type -> shared.ai.v1.AiMemberServiceHealthResponse
-	9,  // 9: shared.ai.v1.AiMemberService.GetMyRun:output_type -> shared.ai.v1.AiMemberServiceGetMyRunResponse
-	10, // 10: shared.ai.v1.AiMemberService.ListMyConversations:output_type -> shared.ai.v1.AiMemberServiceListMyConversationsResponse
-	11, // 11: shared.ai.v1.AiMemberService.GetMyConversation:output_type -> shared.ai.v1.AiMemberServiceGetMyConversationResponse
-	12, // 12: shared.ai.v1.AiMemberService.ListMyMessages:output_type -> shared.ai.v1.AiMemberServiceListMyMessagesResponse
-	13, // 13: shared.ai.v1.AiMemberService.ListPlazaAgents:output_type -> shared.ai.v1.AiMemberServiceListPlazaAgentsResponse
-	14, // 14: shared.ai.v1.AiMemberService.GetPlazaAgent:output_type -> shared.ai.v1.AiMemberServiceGetPlazaAgentResponse
-	15, // 15: shared.ai.v1.AiMemberService.RunPlazaAgent:output_type -> shared.ai.v1.AiMemberServiceRunPlazaAgentResponse
-	8,  // [8:16] is the sub-list for method output_type
-	0,  // [0:8] is the sub-list for method input_type
+	1,  // 1: shared.ai.v1.AiMemberService.GetMyTask:input_type -> shared.ai.v1.AiMemberServiceGetMyTaskRequest
+	2,  // 2: shared.ai.v1.AiMemberService.ListMyTasks:input_type -> shared.ai.v1.AiMemberServiceListMyTasksRequest
+	3,  // 3: shared.ai.v1.AiMemberService.GetMyInteraction:input_type -> shared.ai.v1.AiMemberServiceGetMyInteractionRequest
+	4,  // 4: shared.ai.v1.AiMemberService.ListMyConversations:input_type -> shared.ai.v1.AiMemberServiceListMyConversationsRequest
+	5,  // 5: shared.ai.v1.AiMemberService.GetMyConversation:input_type -> shared.ai.v1.AiMemberServiceGetMyConversationRequest
+	6,  // 6: shared.ai.v1.AiMemberService.ListMyMessages:input_type -> shared.ai.v1.AiMemberServiceListMyMessagesRequest
+	7,  // 7: shared.ai.v1.AiMemberService.ListPlazaAgents:input_type -> shared.ai.v1.AiMemberServiceListPlazaAgentsRequest
+	8,  // 8: shared.ai.v1.AiMemberService.GetPlazaAgent:input_type -> shared.ai.v1.AiMemberServiceGetPlazaAgentRequest
+	9,  // 9: shared.ai.v1.AiMemberService.RunPlazaAgent:input_type -> shared.ai.v1.AiMemberServiceRunPlazaAgentRequest
+	10, // 10: shared.ai.v1.AiMemberService.Health:output_type -> shared.ai.v1.AiMemberServiceHealthResponse
+	11, // 11: shared.ai.v1.AiMemberService.GetMyTask:output_type -> shared.ai.v1.AiMemberServiceGetMyTaskResponse
+	12, // 12: shared.ai.v1.AiMemberService.ListMyTasks:output_type -> shared.ai.v1.AiMemberServiceListMyTasksResponse
+	13, // 13: shared.ai.v1.AiMemberService.GetMyInteraction:output_type -> shared.ai.v1.AiMemberServiceGetMyInteractionResponse
+	14, // 14: shared.ai.v1.AiMemberService.ListMyConversations:output_type -> shared.ai.v1.AiMemberServiceListMyConversationsResponse
+	15, // 15: shared.ai.v1.AiMemberService.GetMyConversation:output_type -> shared.ai.v1.AiMemberServiceGetMyConversationResponse
+	16, // 16: shared.ai.v1.AiMemberService.ListMyMessages:output_type -> shared.ai.v1.AiMemberServiceListMyMessagesResponse
+	17, // 17: shared.ai.v1.AiMemberService.ListPlazaAgents:output_type -> shared.ai.v1.AiMemberServiceListPlazaAgentsResponse
+	18, // 18: shared.ai.v1.AiMemberService.GetPlazaAgent:output_type -> shared.ai.v1.AiMemberServiceGetPlazaAgentResponse
+	19, // 19: shared.ai.v1.AiMemberService.RunPlazaAgent:output_type -> shared.ai.v1.AiMemberServiceRunPlazaAgentResponse
+	10, // [10:20] is the sub-list for method output_type
+	0,  // [0:10] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

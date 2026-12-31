@@ -232,11 +232,12 @@ message MyConversationListRequest {
     in: [
       "",
       "normal",
-      "plaza",
-      "debug"
+      "plaza"
     ]
   }];
   string publication_id = 6 [(buf.validate.field).string = {max_bytes: 63}];
+  string personal_agent_id = 7 [(buf.validate.field).string = {max_bytes: 63}];
+  string source_kind = 8 [(buf.validate.field).string = {in: ["", "personal", "publication"]}];
 }
 
 message MyConversationRequest {
@@ -255,6 +256,10 @@ message MyConversationInfo {
   bool favorite = 6;
   string scene = 7;
   string publication_id = 8;
+  string active_task_id = 9; // 正在执行的任务，待补参通过本人任务查询定位。
+  string personal_agent_id = 10;
+  string activation_revision = 11;
+  bool read_only = 12;
 }
 
 message MyConversationList {
@@ -343,6 +348,8 @@ message MyMessageInfo {
   repeated MyKnowledgeReference knowledge_references = 7;
   repeated MyArtifactSummary artifacts = 8;
   repeated MyOntologyReference ontology_references = 9;
+  string task_id = 10;
+  string client_message_id = 11;
 }
 
 message MyMessageList {
@@ -1175,6 +1182,9 @@ message ListOntologyAgentBindingsReply {
 }
 
 message ListMyAgentCatalogRequest {
+  string kind = 2 [(buf.validate.field).string = {in:["model","library","skill"]}];
+  string keyword = 3 [(buf.validate.field).string = {max_len: 128}];
+  string after = 4 [(buf.validate.field).string = {max_len: 191}];
   int32 limit = 1 [(buf.validate.field).int32 = {
     gte: 0
     lte: 100
@@ -1185,8 +1195,7 @@ message ListMyAgentCatalogReply {
   repeated ConfigOption models = 1;
   repeated AccessibleLibrarySummary libraries = 2;
   repeated AccessibleSkillSummary skills = 3;
-  repeated AccessibleVoiceToneSummary voice_tones = 4;
-  repeated AccessibleDigitalHumanSummary digital_humans = 5;
+  string next = 6;
 }
 
 message MyAgentIDRequest {
@@ -1217,6 +1226,8 @@ message MyAgentSummary {
   bool enabled = 9;
   string published_version_id = 10;
   google.protobuf.Timestamp updated_at = 11;
+  int64 revision = 12;
+  MyAgentChangeReceipt change = 13;
 }
 
 message ListMyAgentsReply {
@@ -1254,13 +1265,18 @@ message MyAgentDetail {
   google.protobuf.Timestamp updated_at = 21;
   repeated string voice_tone_ids = 22;
   repeated string digital_human_ids = 23;
+  int64 revision = 27;
+  MyAgentChangeReceipt change = 28;
+  ConfigOption model = 29;
+  repeated AccessibleLibrarySummary libraries = 30;
+  repeated AccessibleSkillSummary skills = 31;
+  repeated string changed_skill_ids = 32;
 }
 
 message SaveMyAgentRequest {
   string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string code = 2 [(buf.validate.field).string = {max_len: 127}];
   string title = 3 [(buf.validate.field).string = {
-    min_len: 1
     max_len: 255
   }];
   string description = 4 [(buf.validate.field).string = {max_len: 500}];
@@ -1274,22 +1290,7 @@ message SaveMyAgentRequest {
       string: {max_len: 200}
     }
   }];
-  string execution_mode = 10 [(buf.validate.field).string = {
-    in: [
-      "",
-      "model_direct",
-      "agent"
-    ]
-  }];
-  reserved 11;
-  reserved "modelID";
   string deployment_version_id = 24 [(buf.validate.field).string.max_bytes = 15];
-  repeated string allowed_sources = 25 [(buf.validate.field).repeated = {max_items:2,unique:true,items:{string:{in:["TENANT","PLATFORM"]}}}];
-  repeated string required_features = 26 [(buf.validate.field).repeated = {max_items:16,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
-  reserved 12;
-  reserved "shareID";
-  reserved 13;
-  reserved "configVersionID";
   string instruction = 14 [(buf.validate.field).string = {
     max_len: 65536
     max_bytes: 262144
@@ -1299,7 +1300,6 @@ message SaveMyAgentRequest {
     max_bytes: 262144
   }];
   bool enable_a2_ui = 16;
-  optional bool enabled = 17;
   repeated string library_ids = 18 [(buf.validate.field).repeated = {
     max_items: 20
     items: {
@@ -1318,24 +1318,43 @@ message SaveMyAgentRequest {
       }
     }
   }];
-  repeated string voice_tone_ids = 20 [(buf.validate.field).repeated = {
+  string command_id = 27 [(buf.validate.field).string = {min_bytes:16,max_bytes:64}];
+  int64 expected_revision = 28 [(buf.validate.field).int64.gte = 0];
+  repeated string update_mask = 29 [(buf.validate.field).repeated = {max_items:16,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
+  // 创建和覆盖技能列表时，逐项提供选择时看到的版本。上游换版后必须重新确认。
+  repeated string expected_skill_version_ids = 30 [(buf.validate.field).repeated = {
     max_items: 20
-    items: {
-      string: {
-        min_len: 1
-        max_len: 63
-      }
-    }
+    items: {string: {min_bytes: 1, max_bytes: 15}}
   }];
-  repeated string digital_human_ids = 21 [(buf.validate.field).repeated = {
-    max_items: 20
-    items: {
-      string: {
-        min_len: 1
-        max_len: 63
-      }
-    }
-  }];
+}
+
+// 本人命令号可找回创建时尚未收到助手编号的结果。回执不代表最新配置。
+message GetMyAgentChangeRequest {
+  string command_id = 1 [(buf.validate.field).string = {min_bytes:16,max_bytes:64}];
+}
+
+message SetMyAgentEnabledRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string command_id = 2 [(buf.validate.field).string = {min_bytes:16,max_bytes:64}];
+  int64 expected_revision = 3 [(buf.validate.field).int64.gte = 0];
+  bool enabled = 4;
+}
+
+message DeleteMyAgentRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string command_id = 2 [(buf.validate.field).string = {min_bytes:16,max_bytes:64}];
+  int64 expected_revision = 3 [(buf.validate.field).int64.gte = 0];
+}
+
+message MyAgentChangeReceipt {
+  string command_id = 1;
+  string agent_id = 2;
+  string action = 3;
+  string state = 4;
+  int64 revision = 5;
+  string published_version_id = 6;
+  bool retryable = 7;
+  string reason = 8;
 }
 
 message ListSpeechDeploymentsRequest {}
@@ -2516,30 +2535,70 @@ message AppliedCandidate {
   string version_id = 2;
 }
 
-// publication_id 必填。后两个参数必须且只能选一个。客户端发送前固定 client_message_id，
+// publication_id 与 personal_agent_id 必须且只能选一个。四个定位参数必须且只能选一个。客户端发送前固定 client_message_id，
 // 即使连 Task ID 都没收到也能查原操作。历史记录按 ListMyMessages 已授权返回的 id。
 // 不接受任意运行号、项目号、其他人的消息号、受限令牌或伪造身份。
-message GetMyRunRequest {
-  string publication_id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
+message GetMyTaskRequest {
+  string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string client_message_id = 2 [(buf.validate.field).string = {max_bytes: 191}];
   string message_id = 3 [(buf.validate.field).string = {max_bytes: 191}];
+  string task_id = 4 [(buf.validate.field).string = {max_bytes: 191}];
+  string submission_id = 5 [(buf.validate.field).string = {max_bytes: 64}];
+  string personal_agent_id = 6 [(buf.validate.field).string = {max_bytes: 63}];
+}
+
+// 本人工作台任务按最近受理顺序展示，游标只在相同主体和筛选范围有效。
+message ListMyTasksRequest {
+  string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string after = 2 [(buf.validate.field).string = {max_bytes: 64}];
+  int32 limit = 3 [(buf.validate.field).int32 = {gte: 0 lte: 50}];
+  string personal_agent_id = 4 [(buf.validate.field).string = {max_bytes: 63}];
+  string source_kind = 5 [(buf.validate.field).string = {in: ["", "personal", "publication"]}];
+}
+message MyTaskList {
+  repeated MyTaskProgress data = 1;
+  string next = 2;
+}
+
+message GetMyInteractionRequest {
+  string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string task_id = 2 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 191}];
+  string interaction_id = 3 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 191}];
+  string personal_agent_id = 4 [(buf.validate.field).string = {max_bytes: 63}];
+}
+
+// 仅返回仍可领取的短期界面，绝不返回 ADK 断点、执行步骤或用户凭据。
+message MyInteraction {
+  string interaction_id = 1;
+  int64 expires_at = 2;
+  string messages_json = 3;
 }
 
 // 恢复正文只用已有本人消息读取契约。正式回答、引用与诊断的授权分开核验。
 // 没有消息时不返回定位信息。状态未知不推断为失败，不自动重发，不以费用证明正文可恢复。
-message MyRunProgress {
+message MyTaskProgress {
   string state = 1;
   string result = 2;
   string delivery = 3;
   string reason = 4;
-  string next_action = 5; // refresh、history、new_request、none。新请求必须由本人明确发起。
+  string next_action = 5; // refresh、subscribe、input、history、new_request、cancel、none。新请求必须由本人明确发起。
   string conversation_id = 6;
   string message_id = 7;
   int64 view_rev = 8; // 同一可见投影的单调修订，非内部计数。
   bool can_cancel = 9; // 仅本人且原 A2A 任务允许取消。无 task_id 时不发取消。
+  string task_id = 10;
+  string context_id = 11;
+  string client_message_id = 12;
+  string publication_id = 13;
+  string submission_id = 14;
+  string interaction_id = 15;
+  int64 expires_at = 16;
+  string settlement = 17; // pending、unresolved、settled。未核定时不推断金额。
+  optional int64 used_micros = 18; // 本轮已结算用量，单位为百万分之一点。
+  string task_state = 19; // A2A 任务状态，与执行、交付和结算解耦。
+  string latest_submission_id = 20; // 最新一轮受理，用于识别旧轮响应。
+  string personal_agent_id = 21;
+  string activation_revision = 22;
 }
 
 // 正式和调试分开。mode 缺省仅正式。时间范围精确至秒 [from_at, until_at)，无原文搜索。
@@ -2981,6 +3040,92 @@ message LiveStepDiff {
   LiveStepRun right = 2;
   bool comparable = 3;
   repeated string differences = 4;
+}
+
+// 成员站仅投影广场来源。员工专属字段不得通过成员协议接受或返回。
+message MemberGetMyTaskRequest {
+  string publication_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string client_message_id = 2 [(buf.validate.field).string = {max_bytes: 191}];
+  string message_id = 3 [(buf.validate.field).string = {max_bytes: 191}];
+  string task_id = 4 [(buf.validate.field).string = {max_bytes: 191}];
+  string submission_id = 5 [(buf.validate.field).string = {max_bytes: 64}];
+}
+
+message MemberListMyTasksRequest {
+  string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string after = 2 [(buf.validate.field).string = {max_bytes: 64}];
+  int32 limit = 3 [(buf.validate.field).int32 = {gte: 0 lte: 50}];
+}
+
+message MemberMyTaskList {
+  repeated MemberMyTaskProgress data = 1;
+  string next = 2;
+}
+
+message MemberGetMyInteractionRequest {
+  string publication_id = 1 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+  string task_id = 2 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 191}];
+  string interaction_id = 3 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 191}];
+}
+
+message MemberMyTaskProgress {
+  string state = 1;
+  string result = 2;
+  string delivery = 3;
+  string reason = 4;
+  string next_action = 5; // refresh、subscribe、input、history、new_request、cancel、none。新请求必须由本人明确发起。
+  string conversation_id = 6;
+  string message_id = 7;
+  int64 view_rev = 8; // 同一可见投影的单调修订，非内部计数。
+  bool can_cancel = 9; // 仅本人且原 A2A 任务允许取消。无 task_id 时不发取消。
+  string task_id = 10;
+  string context_id = 11;
+  string client_message_id = 12;
+  string publication_id = 13;
+  string submission_id = 14;
+  string interaction_id = 15;
+  int64 expires_at = 16;
+  string settlement = 17; // pending、unresolved、settled。未核定时不推断金额。
+  optional int64 used_micros = 18; // 本轮已结算用量，单位为百万分之一点。
+  string task_state = 19; // A2A 任务状态，与执行、交付和结算解耦。
+  string latest_submission_id = 20; // 最新一轮受理，用于识别旧轮响应。
+}
+
+message MemberMyConversationListRequest {
+  string agent_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100000
+  }];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string context_id = 4 [(buf.validate.field).string = {max_bytes: 191}];
+  string scene = 5 [(buf.validate.field).string = {
+    in: ["", "plaza"]
+  }];
+  string publication_id = 6 [(buf.validate.field).string = {max_bytes: 63}];
+}
+
+message MemberMyConversationInfo {
+  string id = 1;
+  string agent_id = 2;
+  string context_id = 3;
+  google.protobuf.Timestamp updated_at = 4;
+  string name = 5;
+  bool favorite = 6;
+  string scene = 7;
+  string publication_id = 8;
+  string active_task_id = 9; // 正在执行的任务，待补参通过本人任务查询定位。
+}
+
+message MemberMyConversationList {
+  repeated MemberMyConversationInfo data = 1;
+  bool has_more = 2;
 }
 
 // 由 BoundAgentState 派生，供 CheckBoundAgent 使用。

@@ -232,6 +232,8 @@ message AgentDraftInput {
   optional string opening_message = 13 [(buf.validate.field).string = {max_len: 2000}];
   // 按服务、动作和契约声明支持的业务用途
   repeated string operations = 25;
+  // 服务端固定的个人助手资源清单
+  optional string personal_manifest = 28 [(buf.validate.field).string = {const: ""}];
   // 输入框占位提示
   optional string placeholder = 14 [(buf.validate.field).string = {max_len: 255}];
   // 自有供应商 ID
@@ -2357,6 +2359,37 @@ message OneMessageArtifactRequest {
 message MultiMessageArtifactRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
+message MyAgentChangeDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message MyAgentChangeMultiReply {
+  repeated MyAgentChangeDetailReply data = 1;
+}
+message MyAgentChangeListReply {
+  // 数据
+  repeated MyAgentChangeDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OneMyAgentChangeRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiMyAgentChangeRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
 message OntologyAgentBindingDetailReply {
   // ID
   string id = 1;
@@ -3489,6 +3522,37 @@ message OneStepRequest {
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
 }
 message MultiStepRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+message SubmissionDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message SubmissionMultiReply {
+  repeated SubmissionDetailReply data = 1;
+}
+message SubmissionListReply {
+  // 数据
+  repeated SubmissionDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OneSubmissionRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiSubmissionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 message UsageRecordDetailReply {
@@ -5084,6 +5148,8 @@ message DigitalHumanPortalListReply {
 // 查询字段相同 使用 ListMessageRequest
 // 查询字段相同 使用 MessageArtifactQueryRequest
 // 查询字段相同 使用 ListMessageArtifactRequest
+// 查询字段相同 使用 MyAgentChangeQueryRequest
+// 查询字段相同 使用 ListMyAgentChangeRequest
 message OntologyAgentBindingPortalDetailReply {
   // ID
   string id = 1;
@@ -5639,6 +5705,8 @@ message SkillVersionPortalListReply {
 // 查询字段相同 使用 ListSnapshotRequest
 // 查询字段相同 使用 StepQueryRequest
 // 查询字段相同 使用 ListStepRequest
+// 查询字段相同 使用 SubmissionQueryRequest
+// 查询字段相同 使用 ListSubmissionRequest
 // 查询字段相同 使用 UsageRecordQueryRequest
 // 查询字段相同 使用 ListUsageRecordRequest
 message AddVoiceTonePortalRequest {

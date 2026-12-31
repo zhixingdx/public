@@ -91,10 +91,12 @@ const OperationAiTenantServiceGetGroundedTrial = "/shared.ai.v1.AiTenantService/
 const OperationAiTenantServiceGetKnowledgeTrial = "/shared.ai.v1.AiTenantService/GetKnowledgeTrial"
 const OperationAiTenantServiceGetLiveStep = "/shared.ai.v1.AiTenantService/GetLiveStep"
 const OperationAiTenantServiceGetMyAgent = "/shared.ai.v1.AiTenantService/GetMyAgent"
+const OperationAiTenantServiceGetMyAgentChange = "/shared.ai.v1.AiTenantService/GetMyAgentChange"
 const OperationAiTenantServiceGetMyArtifact = "/shared.ai.v1.AiTenantService/GetMyArtifact"
 const OperationAiTenantServiceGetMyConversation = "/shared.ai.v1.AiTenantService/GetMyConversation"
-const OperationAiTenantServiceGetMyRun = "/shared.ai.v1.AiTenantService/GetMyRun"
+const OperationAiTenantServiceGetMyInteraction = "/shared.ai.v1.AiTenantService/GetMyInteraction"
 const OperationAiTenantServiceGetMySpeechProfile = "/shared.ai.v1.AiTenantService/GetMySpeechProfile"
+const OperationAiTenantServiceGetMyTask = "/shared.ai.v1.AiTenantService/GetMyTask"
 const OperationAiTenantServiceGetOntologyAgentBinding = "/shared.ai.v1.AiTenantService/GetOntologyAgentBinding"
 const OperationAiTenantServiceGetPlazaAgent = "/shared.ai.v1.AiTenantService/GetPlazaAgent"
 const OperationAiTenantServiceGetProvider = "/shared.ai.v1.AiTenantService/GetProvider"
@@ -134,6 +136,7 @@ const OperationAiTenantServiceListMyAgents = "/shared.ai.v1.AiTenantService/List
 const OperationAiTenantServiceListMyArtifacts = "/shared.ai.v1.AiTenantService/ListMyArtifacts"
 const OperationAiTenantServiceListMyConversations = "/shared.ai.v1.AiTenantService/ListMyConversations"
 const OperationAiTenantServiceListMyMessages = "/shared.ai.v1.AiTenantService/ListMyMessages"
+const OperationAiTenantServiceListMyTasks = "/shared.ai.v1.AiTenantService/ListMyTasks"
 const OperationAiTenantServiceListOntologyAgentBindings = "/shared.ai.v1.AiTenantService/ListOntologyAgentBindings"
 const OperationAiTenantServiceListPlazaAgents = "/shared.ai.v1.AiTenantService/ListPlazaAgents"
 const OperationAiTenantServiceListProviderVersions = "/shared.ai.v1.AiTenantService/ListProviderVersions"
@@ -178,6 +181,7 @@ const OperationAiTenantServiceRetrieveAccessibleLibraryChunks = "/shared.ai.v1.A
 const OperationAiTenantServiceReviseAgentDraft = "/shared.ai.v1.AiTenantService/ReviseAgentDraft"
 const OperationAiTenantServiceRevokeConfigShare = "/shared.ai.v1.AiTenantService/RevokeConfigShare"
 const OperationAiTenantServiceRunAgent = "/shared.ai.v1.AiTenantService/RunAgent"
+const OperationAiTenantServiceRunMyAgent = "/shared.ai.v1.AiTenantService/RunMyAgent"
 const OperationAiTenantServiceRunPlazaAgent = "/shared.ai.v1.AiTenantService/RunPlazaAgent"
 const OperationAiTenantServiceSaveAgentBindingDraft = "/shared.ai.v1.AiTenantService/SaveAgentBindingDraft"
 const OperationAiTenantServiceSaveMyAgent = "/shared.ai.v1.AiTenantService/SaveMyAgent"
@@ -185,6 +189,7 @@ const OperationAiTenantServiceSaveMyArtifact = "/shared.ai.v1.AiTenantService/Sa
 const OperationAiTenantServiceSetAgentBusinessEligibility = "/shared.ai.v1.AiTenantService/SetAgentBusinessEligibility"
 const OperationAiTenantServiceSetConfigShareQuota = "/shared.ai.v1.AiTenantService/SetConfigShareQuota"
 const OperationAiTenantServiceSetDigitalHumanVisibility = "/shared.ai.v1.AiTenantService/SetDigitalHumanVisibility"
+const OperationAiTenantServiceSetMyAgentEnabled = "/shared.ai.v1.AiTenantService/SetMyAgentEnabled"
 const OperationAiTenantServiceSetMyAgentFavorite = "/shared.ai.v1.AiTenantService/SetMyAgentFavorite"
 const OperationAiTenantServiceSetMyConversationFavorite = "/shared.ai.v1.AiTenantService/SetMyConversationFavorite"
 const OperationAiTenantServiceSetSkillVisibility = "/shared.ai.v1.AiTenantService/SetSkillVisibility"
@@ -436,18 +441,24 @@ type AiTenantServiceHTTPServer interface {
 	// GetMyAgent 获取本人自建智能体详情
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyAgent(context.Context, *AiTenantServiceGetMyAgentRequest) (*AiTenantServiceGetMyAgentResponse, error)
+	// GetMyAgentChange 按本人命令号读取生效回执
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAgentChange(context.Context, *AiTenantServiceGetMyAgentChangeRequest) (*AiTenantServiceGetMyAgentChangeResponse, error)
 	// GetMyArtifact 获取本人 AI 生成产物详情与正文
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyArtifact(context.Context, *AiTenantServiceGetMyArtifactRequest) (*AiTenantServiceGetMyArtifactResponse, error)
 	// GetMyConversation 获取本人会话详情
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyConversation(context.Context, *AiTenantServiceGetMyConversationRequest) (*AiTenantServiceGetMyConversationResponse, error)
-	// GetMyRun 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
+	// GetMyInteraction 恢复本人尚可提交的补参界面
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	GetMyRun(context.Context, *AiTenantServiceGetMyRunRequest) (*AiTenantServiceGetMyRunResponse, error)
+	GetMyInteraction(context.Context, *AiTenantServiceGetMyInteractionRequest) (*AiTenantServiceGetMyInteractionResponse, error)
 	// GetMySpeechProfile 获取广场上架或本人自建智能体的语音与数字人配置
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechProfile(context.Context, *AiTenantServiceGetMySpeechProfileRequest) (*AiTenantServiceGetMySpeechProfileResponse, error)
+	// GetMyTask 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyTask(context.Context, *AiTenantServiceGetMyTaskRequest) (*AiTenantServiceGetMyTaskResponse, error)
 	// GetOntologyAgentBinding 获取本体智能体绑定详情
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetOntologyAgentBinding(context.Context, *AiTenantServiceGetOntologyAgentBindingRequest) (*AiTenantServiceGetOntologyAgentBindingResponse, error)
@@ -565,6 +576,9 @@ type AiTenantServiceHTTPServer interface {
 	// ListMyMessages 分页查询本人会话消息
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyMessages(context.Context, *AiTenantServiceListMyMessagesRequest) (*AiTenantServiceListMyMessagesResponse, error)
+	// ListMyTasks 列出本人跨助手任务
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyTasks(context.Context, *AiTenantServiceListMyTasksRequest) (*AiTenantServiceListMyTasksResponse, error)
 	// ListOntologyAgentBindings 分页查询本租户本体作用域与委派智能体绑定列表
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListOntologyAgentBindings(context.Context, *AiTenantServiceListOntologyAgentBindingsRequest) (*AiTenantServiceListOntologyAgentBindingsResponse, error)
@@ -697,6 +711,9 @@ type AiTenantServiceHTTPServer interface {
 	// RunAgent 调用已发布智能体对话
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RunAgent(context.Context, *AiTenantServiceRunAgentRequest) (*AiTenantServiceRunAgentResponse, error)
+	// RunMyAgent 运行本人个人助手。消息经专属 A2A 入口收发。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	RunMyAgent(context.Context, *AiTenantServiceRunMyAgentRequest) (*AiTenantServiceRunMyAgentResponse, error)
 	// RunPlazaAgent 调用智能体广场已上架智能体对话
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	RunPlazaAgent(context.Context, *AiTenantServiceRunPlazaAgentRequest) (*AiTenantServiceRunPlazaAgentResponse, error)
@@ -718,6 +735,9 @@ type AiTenantServiceHTTPServer interface {
 	// SetDigitalHumanVisibility 设置数字人形象跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SetDigitalHumanVisibility(context.Context, *AiTenantServiceSetDigitalHumanVisibilityRequest) (*AiTenantServiceSetDigitalHumanVisibilityResponse, error)
+	// SetMyAgentEnabled 独立启停本人自建智能体
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SetMyAgentEnabled(context.Context, *AiTenantServiceSetMyAgentEnabledRequest) (*AiTenantServiceSetMyAgentEnabledResponse, error)
 	// SetMyAgentFavorite 收藏或取消收藏广场智能体
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SetMyAgentFavorite(context.Context, *AiTenantServiceSetMyAgentFavoriteRequest) (*AiTenantServiceSetMyAgentFavoriteResponse, error)
@@ -933,7 +953,9 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs:compare", _AiTenantService_CompareRuns0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs/{run_id}:nominateSample", _AiTenantService_NominateSample0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs/{run_id}:applyCandidate", _AiTenantService_ApplyCandidate0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/ai/me/runs:lookup", _AiTenantService_GetMyRun1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/ai/me/tasks:lookup", _AiTenantService_GetMyTask1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/tasks:list", _AiTenantService_ListMyTasks1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/ai/me/interactions:lookup", _AiTenantService_GetMyInteraction1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs:list", _AiTenantService_ListRuns0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/ai/runs/{run_id}", _AiTenantService_GetRun0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs/{run_id}/steps:list", _AiTenantService_ListSteps0_HTTP_Handler(srv))
@@ -970,6 +992,7 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/plazaAgents:list", _AiTenantService_ListPlazaAgents1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/ai/plazaAgents/{publication_id}", _AiTenantService_GetPlazaAgent1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/agentFavorites/{publication_id}:set", _AiTenantService_SetMyAgentFavorite0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/agents:run", _AiTenantService_RunMyAgent0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/plazaAgents:run", _AiTenantService_RunPlazaAgent1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/artifacts:publishFromMessage", _AiTenantService_PublishMyMessageArtifact0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/artifacts:list", _AiTenantService_ListMyArtifacts0_HTTP_Handler(srv))
@@ -991,7 +1014,9 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/agents:list", _AiTenantService_ListMyAgents0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/ai/me/agents/{id}", _AiTenantService_GetMyAgent0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/agents:save", _AiTenantService_SaveMyAgent0_HTTP_Handler(srv))
-	r.Handle("DELETE", "/api/tenant/v1/shared/ai/me/agents/{id}", _AiTenantService_DeleteMyAgent0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/ai/me/agentChanges/{command_id}", _AiTenantService_GetMyAgentChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/agents/{id}:setEnabled", _AiTenantService_SetMyAgentEnabled0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/agents/{id}:archive", _AiTenantService_DeleteMyAgent0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/speechDeployments:list", _AiTenantService_ListSpeechDeployments0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/voiceTones/{id}:setVisibility", _AiTenantService_SetVoiceToneVisibility0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/accessibleVoiceTones:list", _AiTenantService_ListAccessibleVoiceTones0_HTTP_Handler(srv))
@@ -3449,21 +3474,59 @@ func _AiTenantService_ApplyCandidate0_HTTP_Handler(srv AiTenantServiceHTTPServer
 	}
 }
 
-func _AiTenantService_GetMyRun1_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+func _AiTenantService_GetMyTask1_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AiTenantServiceGetMyRunRequest
+		var in AiTenantServiceGetMyTaskRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationAiTenantServiceGetMyRun)
+		http.SetOperation(ctx, OperationAiTenantServiceGetMyTask)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMyRun(ctx, req.(*AiTenantServiceGetMyRunRequest))
+			return srv.GetMyTask(ctx, req.(*AiTenantServiceGetMyTaskRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AiTenantServiceGetMyRunResponse)
+		reply := out.(*AiTenantServiceGetMyTaskResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_ListMyTasks1_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceListMyTasksRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceListMyTasks)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyTasks(ctx, req.(*AiTenantServiceListMyTasksRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceListMyTasksResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_GetMyInteraction1_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceGetMyInteractionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceGetMyInteraction)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyInteraction(ctx, req.(*AiTenantServiceGetMyInteractionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceGetMyInteractionResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -4197,6 +4260,25 @@ func _AiTenantService_SetMyAgentFavorite0_HTTP_Handler(srv AiTenantServiceHTTPSe
 	}
 }
 
+func _AiTenantService_RunMyAgent0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceRunMyAgentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceRunMyAgent)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RunMyAgent(ctx, req.(*AiTenantServiceRunMyAgentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceRunMyAgentResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _AiTenantService_RunPlazaAgent1_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceRunPlazaAgentRequest
@@ -4626,10 +4708,54 @@ func _AiTenantService_SaveMyAgent0_HTTP_Handler(srv AiTenantServiceHTTPServer) f
 	}
 }
 
+func _AiTenantService_GetMyAgentChange0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceGetMyAgentChangeRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceGetMyAgentChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyAgentChange(ctx, req.(*AiTenantServiceGetMyAgentChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceGetMyAgentChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_SetMyAgentEnabled0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceSetMyAgentEnabledRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceSetMyAgentEnabled)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetMyAgentEnabled(ctx, req.(*AiTenantServiceSetMyAgentEnabledRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceSetMyAgentEnabledResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _AiTenantService_DeleteMyAgent0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceDeleteMyAgentRequest
-		if err := ctx.BindQuery(&in); err != nil {
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		if err := ctx.BindVars(&in); err != nil {
@@ -5234,18 +5360,24 @@ type AiTenantServiceHTTPClient interface {
 	// GetMyAgent 获取本人自建智能体详情
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyAgent(ctx context.Context, req *AiTenantServiceGetMyAgentRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyAgentResponse, err error)
+	// GetMyAgentChange 按本人命令号读取生效回执
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAgentChange(ctx context.Context, req *AiTenantServiceGetMyAgentChangeRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyAgentChangeResponse, err error)
 	// GetMyArtifact 获取本人 AI 生成产物详情与正文
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyArtifact(ctx context.Context, req *AiTenantServiceGetMyArtifactRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyArtifactResponse, err error)
 	// GetMyConversation 获取本人会话详情
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyConversation(ctx context.Context, req *AiTenantServiceGetMyConversationRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyConversationResponse, err error)
-	// GetMyRun 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
+	// GetMyInteraction 恢复本人尚可提交的补参界面
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-	GetMyRun(ctx context.Context, req *AiTenantServiceGetMyRunRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyRunResponse, err error)
+	GetMyInteraction(ctx context.Context, req *AiTenantServiceGetMyInteractionRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyInteractionResponse, err error)
 	// GetMySpeechProfile 获取广场上架或本人自建智能体的语音与数字人配置
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechProfile(ctx context.Context, req *AiTenantServiceGetMySpeechProfileRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMySpeechProfileResponse, err error)
+	// GetMyTask 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyTask(ctx context.Context, req *AiTenantServiceGetMyTaskRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyTaskResponse, err error)
 	// GetOntologyAgentBinding 获取本体智能体绑定详情
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetOntologyAgentBinding(ctx context.Context, req *AiTenantServiceGetOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetOntologyAgentBindingResponse, err error)
@@ -5363,6 +5495,9 @@ type AiTenantServiceHTTPClient interface {
 	// ListMyMessages 分页查询本人会话消息
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyMessages(ctx context.Context, req *AiTenantServiceListMyMessagesRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMyMessagesResponse, err error)
+	// ListMyTasks 列出本人跨助手任务
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMyTasks(ctx context.Context, req *AiTenantServiceListMyTasksRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMyTasksResponse, err error)
 	// ListOntologyAgentBindings 分页查询本租户本体作用域与委派智能体绑定列表
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListOntologyAgentBindings(ctx context.Context, req *AiTenantServiceListOntologyAgentBindingsRequest, opts ...http.CallOption) (rsp *AiTenantServiceListOntologyAgentBindingsResponse, err error)
@@ -5495,6 +5630,9 @@ type AiTenantServiceHTTPClient interface {
 	// RunAgent 调用已发布智能体对话
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RunAgent(ctx context.Context, req *AiTenantServiceRunAgentRequest, opts ...http.CallOption) (rsp *AiTenantServiceRunAgentResponse, err error)
+	// RunMyAgent 运行本人个人助手。消息经专属 A2A 入口收发。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	RunMyAgent(ctx context.Context, req *AiTenantServiceRunMyAgentRequest, opts ...http.CallOption) (rsp *AiTenantServiceRunMyAgentResponse, err error)
 	// RunPlazaAgent 调用智能体广场已上架智能体对话
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	RunPlazaAgent(ctx context.Context, req *AiTenantServiceRunPlazaAgentRequest, opts ...http.CallOption) (rsp *AiTenantServiceRunPlazaAgentResponse, err error)
@@ -5516,6 +5654,9 @@ type AiTenantServiceHTTPClient interface {
 	// SetDigitalHumanVisibility 设置数字人形象跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SetDigitalHumanVisibility(ctx context.Context, req *AiTenantServiceSetDigitalHumanVisibilityRequest, opts ...http.CallOption) (rsp *AiTenantServiceSetDigitalHumanVisibilityResponse, err error)
+	// SetMyAgentEnabled 独立启停本人自建智能体
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	SetMyAgentEnabled(ctx context.Context, req *AiTenantServiceSetMyAgentEnabledRequest, opts ...http.CallOption) (rsp *AiTenantServiceSetMyAgentEnabledResponse, err error)
 	// SetMyAgentFavorite 收藏或取消收藏广场智能体
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SetMyAgentFavorite(ctx context.Context, req *AiTenantServiceSetMyAgentFavoriteRequest, opts ...http.CallOption) (rsp *AiTenantServiceSetMyAgentFavoriteResponse, err error)
@@ -6247,14 +6388,15 @@ func (c *AiTenantServiceHTTPClientImpl) DeleteDigitalHumans(ctx context.Context,
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) DeleteMyAgent(ctx context.Context, in *AiTenantServiceDeleteMyAgentRequest, opts ...http.CallOption) (*AiTenantServiceDeleteMyAgentResponse, error) {
 	var out AiTenantServiceDeleteMyAgentResponse
-	pattern := "/api/tenant/v1/shared/ai/me/agents/{id}"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	pattern := "/api/tenant/v1/shared/ai/me/agents/{id}:archive"
+	path := "/api/tenant/v1/shared/ai/me/agents/" + url.PathEscape(in.GetId()) + ":archive"
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceDeleteMyAgent),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6988,6 +7130,24 @@ func (c *AiTenantServiceHTTPClientImpl) GetMyAgent(ctx context.Context, in *AiTe
 	return &out, nil
 }
 
+// GetMyAgentChange 按本人命令号读取生效回执
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) GetMyAgentChange(ctx context.Context, in *AiTenantServiceGetMyAgentChangeRequest, opts ...http.CallOption) (*AiTenantServiceGetMyAgentChangeResponse, error) {
+	var out AiTenantServiceGetMyAgentChangeResponse
+	pattern := "/api/tenant/v1/shared/ai/me/agentChanges/{command_id}"
+	path := http.BuildPath("/api/tenant/v1/shared/ai/me/agentChanges/"+url.PathEscape(in.GetCommandId()), in, http.WithQueryParams(), http.WithOmitFields("commandId"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAiTenantServiceGetMyAgentChange),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetMyArtifact 获取本人 AI 生成产物详情与正文
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) GetMyArtifact(ctx context.Context, in *AiTenantServiceGetMyArtifactRequest, opts ...http.CallOption) (*AiTenantServiceGetMyArtifactResponse, error) {
@@ -7024,15 +7184,15 @@ func (c *AiTenantServiceHTTPClientImpl) GetMyConversation(ctx context.Context, i
 	return &out, nil
 }
 
-// GetMyRun 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
+// GetMyInteraction 恢复本人尚可提交的补参界面
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
-func (c *AiTenantServiceHTTPClientImpl) GetMyRun(ctx context.Context, in *AiTenantServiceGetMyRunRequest, opts ...http.CallOption) (*AiTenantServiceGetMyRunResponse, error) {
-	var out AiTenantServiceGetMyRunResponse
-	pattern := "/api/tenant/v1/shared/ai/me/runs:lookup"
+func (c *AiTenantServiceHTTPClientImpl) GetMyInteraction(ctx context.Context, in *AiTenantServiceGetMyInteractionRequest, opts ...http.CallOption) (*AiTenantServiceGetMyInteractionResponse, error) {
+	var out AiTenantServiceGetMyInteractionResponse
+	pattern := "/api/tenant/v1/shared/ai/me/interactions:lookup"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationAiTenantServiceGetMyRun),
+		http.Operation(OperationAiTenantServiceGetMyInteraction),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -7051,6 +7211,24 @@ func (c *AiTenantServiceHTTPClientImpl) GetMySpeechProfile(ctx context.Context, 
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationAiTenantServiceGetMySpeechProfile),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMyTask 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) GetMyTask(ctx context.Context, in *AiTenantServiceGetMyTaskRequest, opts ...http.CallOption) (*AiTenantServiceGetMyTaskResponse, error) {
+	var out AiTenantServiceGetMyTaskResponse
+	pattern := "/api/tenant/v1/shared/ai/me/tasks:lookup"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAiTenantServiceGetMyTask),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -7779,6 +7957,25 @@ func (c *AiTenantServiceHTTPClientImpl) ListMyMessages(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceListMyMessages),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMyTasks 列出本人跨助手任务
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) ListMyTasks(ctx context.Context, in *AiTenantServiceListMyTasksRequest, opts ...http.CallOption) (*AiTenantServiceListMyTasksResponse, error) {
+	var out AiTenantServiceListMyTasksResponse
+	pattern := "/api/tenant/v1/shared/ai/me/tasks:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceListMyTasks),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -8624,6 +8821,25 @@ func (c *AiTenantServiceHTTPClientImpl) RunAgent(ctx context.Context, in *AiTena
 	return &out, nil
 }
 
+// RunMyAgent 运行本人个人助手。消息经专属 A2A 入口收发。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) RunMyAgent(ctx context.Context, in *AiTenantServiceRunMyAgentRequest, opts ...http.CallOption) (*AiTenantServiceRunMyAgentResponse, error) {
+	var out AiTenantServiceRunMyAgentResponse
+	pattern := "/api/tenant/v1/shared/ai/me/agents:run"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceRunMyAgent),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // RunPlazaAgent 调用智能体广场已上架智能体对话
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) RunPlazaAgent(ctx context.Context, in *AiTenantServiceRunPlazaAgentRequest, opts ...http.CallOption) (*AiTenantServiceRunPlazaAgentResponse, error) {
@@ -8748,6 +8964,25 @@ func (c *AiTenantServiceHTTPClientImpl) SetDigitalHumanVisibility(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceSetDigitalHumanVisibility),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SetMyAgentEnabled 独立启停本人自建智能体
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) SetMyAgentEnabled(ctx context.Context, in *AiTenantServiceSetMyAgentEnabledRequest, opts ...http.CallOption) (*AiTenantServiceSetMyAgentEnabledResponse, error) {
+	var out AiTenantServiceSetMyAgentEnabledResponse
+	pattern := "/api/tenant/v1/shared/ai/me/agents/{id}:setEnabled"
+	path := "/api/tenant/v1/shared/ai/me/agents/" + url.PathEscape(in.GetId()) + ":setEnabled"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceSetMyAgentEnabled),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
