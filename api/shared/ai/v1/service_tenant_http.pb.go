@@ -28,11 +28,13 @@ const OperationAiTenantServiceBindAgentLibrary = "/shared.ai.v1.AiTenantService/
 const OperationAiTenantServiceBindAgentSkill = "/shared.ai.v1.AiTenantService/BindAgentSkill"
 const OperationAiTenantServiceBindAgentVoiceTone = "/shared.ai.v1.AiTenantService/BindAgentVoiceTone"
 const OperationAiTenantServiceCancelLiveStep = "/shared.ai.v1.AiTenantService/CancelLiveStep"
+const OperationAiTenantServiceCancelMySpeech = "/shared.ai.v1.AiTenantService/CancelMySpeech"
 const OperationAiTenantServiceCancelRun = "/shared.ai.v1.AiTenantService/CancelRun"
 const OperationAiTenantServiceCancelStepTrial = "/shared.ai.v1.AiTenantService/CancelStepTrial"
 const OperationAiTenantServiceCompareLiveSteps = "/shared.ai.v1.AiTenantService/CompareLiveSteps"
 const OperationAiTenantServiceCompareRuns = "/shared.ai.v1.AiTenantService/CompareRuns"
 const OperationAiTenantServiceCompareStepTrials = "/shared.ai.v1.AiTenantService/CompareStepTrials"
+const OperationAiTenantServiceConfirmMyAttachment = "/shared.ai.v1.AiTenantService/ConfirmMyAttachment"
 const OperationAiTenantServiceControlConfig = "/shared.ai.v1.AiTenantService/ControlConfig"
 const OperationAiTenantServiceCreateAccessToken = "/shared.ai.v1.AiTenantService/CreateAccessToken"
 const OperationAiTenantServiceCreateAgent = "/shared.ai.v1.AiTenantService/CreateAgent"
@@ -90,12 +92,15 @@ const OperationAiTenantServiceGetEvidence = "/shared.ai.v1.AiTenantService/GetEv
 const OperationAiTenantServiceGetGroundedTrial = "/shared.ai.v1.AiTenantService/GetGroundedTrial"
 const OperationAiTenantServiceGetKnowledgeTrial = "/shared.ai.v1.AiTenantService/GetKnowledgeTrial"
 const OperationAiTenantServiceGetLiveStep = "/shared.ai.v1.AiTenantService/GetLiveStep"
+const OperationAiTenantServiceGetMediaPolicy = "/shared.ai.v1.AiTenantService/GetMediaPolicy"
 const OperationAiTenantServiceGetMyAgent = "/shared.ai.v1.AiTenantService/GetMyAgent"
 const OperationAiTenantServiceGetMyAgentChange = "/shared.ai.v1.AiTenantService/GetMyAgentChange"
 const OperationAiTenantServiceGetMyArtifact = "/shared.ai.v1.AiTenantService/GetMyArtifact"
+const OperationAiTenantServiceGetMyAttachment = "/shared.ai.v1.AiTenantService/GetMyAttachment"
 const OperationAiTenantServiceGetMyConversation = "/shared.ai.v1.AiTenantService/GetMyConversation"
 const OperationAiTenantServiceGetMyInteraction = "/shared.ai.v1.AiTenantService/GetMyInteraction"
 const OperationAiTenantServiceGetMySpeechProfile = "/shared.ai.v1.AiTenantService/GetMySpeechProfile"
+const OperationAiTenantServiceGetMySpeechReceipt = "/shared.ai.v1.AiTenantService/GetMySpeechReceipt"
 const OperationAiTenantServiceGetMyTask = "/shared.ai.v1.AiTenantService/GetMyTask"
 const OperationAiTenantServiceGetOntologyAgentBinding = "/shared.ai.v1.AiTenantService/GetOntologyAgentBinding"
 const OperationAiTenantServiceGetPlazaAgent = "/shared.ai.v1.AiTenantService/GetPlazaAgent"
@@ -136,6 +141,7 @@ const OperationAiTenantServiceListMyAgents = "/shared.ai.v1.AiTenantService/List
 const OperationAiTenantServiceListMyArtifacts = "/shared.ai.v1.AiTenantService/ListMyArtifacts"
 const OperationAiTenantServiceListMyConversations = "/shared.ai.v1.AiTenantService/ListMyConversations"
 const OperationAiTenantServiceListMyMessages = "/shared.ai.v1.AiTenantService/ListMyMessages"
+const OperationAiTenantServiceListMySpeechReceipts = "/shared.ai.v1.AiTenantService/ListMySpeechReceipts"
 const OperationAiTenantServiceListMyTasks = "/shared.ai.v1.AiTenantService/ListMyTasks"
 const OperationAiTenantServiceListOntologyAgentBindings = "/shared.ai.v1.AiTenantService/ListOntologyAgentBindings"
 const OperationAiTenantServiceListPlazaAgents = "/shared.ai.v1.AiTenantService/ListPlazaAgents"
@@ -155,6 +161,7 @@ const OperationAiTenantServicePrepareEvalBatch = "/shared.ai.v1.AiTenantService/
 const OperationAiTenantServicePrepareGroundedTrial = "/shared.ai.v1.AiTenantService/PrepareGroundedTrial"
 const OperationAiTenantServicePrepareKnowledgeTrial = "/shared.ai.v1.AiTenantService/PrepareKnowledgeTrial"
 const OperationAiTenantServicePrepareLiveStep = "/shared.ai.v1.AiTenantService/PrepareLiveStep"
+const OperationAiTenantServicePrepareMyAttachment = "/shared.ai.v1.AiTenantService/PrepareMyAttachment"
 const OperationAiTenantServicePrepareReadonlyTrial = "/shared.ai.v1.AiTenantService/PrepareReadonlyTrial"
 const OperationAiTenantServicePrepareStepTrial = "/shared.ai.v1.AiTenantService/PrepareStepTrial"
 const OperationAiTenantServicePrepareTrial = "/shared.ai.v1.AiTenantService/PrepareTrial"
@@ -167,6 +174,7 @@ const OperationAiTenantServicePublishConfigShare = "/shared.ai.v1.AiTenantServic
 const OperationAiTenantServicePublishMyMessageArtifact = "/shared.ai.v1.AiTenantService/PublishMyMessageArtifact"
 const OperationAiTenantServicePublishProviderDraft = "/shared.ai.v1.AiTenantService/PublishProviderDraft"
 const OperationAiTenantServicePublishSkillDraft = "/shared.ai.v1.AiTenantService/PublishSkillDraft"
+const OperationAiTenantServiceRemoveMyAttachment = "/shared.ai.v1.AiTenantService/RemoveMyAttachment"
 const OperationAiTenantServiceRenameMyConversation = "/shared.ai.v1.AiTenantService/RenameMyConversation"
 const OperationAiTenantServiceReplaceAiWorkflowDraftContent = "/shared.ai.v1.AiTenantService/ReplaceAiWorkflowDraftContent"
 const OperationAiTenantServiceReplaceProviderDraftContent = "/shared.ai.v1.AiTenantService/ReplaceProviderDraftContent"
@@ -217,6 +225,7 @@ const OperationAiTenantServiceUnbindAgentSkill = "/shared.ai.v1.AiTenantService/
 const OperationAiTenantServiceUnbindAgentVoiceTone = "/shared.ai.v1.AiTenantService/UnbindAgentVoiceTone"
 const OperationAiTenantServiceUnpublishAgentPublication = "/shared.ai.v1.AiTenantService/UnpublishAgentPublication"
 const OperationAiTenantServiceUpdateDigitalHuman = "/shared.ai.v1.AiTenantService/UpdateDigitalHuman"
+const OperationAiTenantServiceUpdateMediaPolicy = "/shared.ai.v1.AiTenantService/UpdateMediaPolicy"
 const OperationAiTenantServiceUpdateVoiceTone = "/shared.ai.v1.AiTenantService/UpdateVoiceTone"
 const OperationAiTenantServiceUpsertAgentGrant = "/shared.ai.v1.AiTenantService/UpsertAgentGrant"
 const OperationAiTenantServiceUpsertOntologyAgentBinding = "/shared.ai.v1.AiTenantService/UpsertOntologyAgentBinding"
@@ -252,6 +261,9 @@ type AiTenantServiceHTTPServer interface {
 	// CancelLiveStep 取消本人真实单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CancelLiveStep(context.Context, *AiTenantServiceCancelLiveStepRequest) (*AiTenantServiceCancelLiveStepResponse, error)
+	// CancelMySpeech 员工撤回未使用的票据，或停止已提交的本人听写。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	CancelMySpeech(context.Context, *AiTenantServiceCancelMySpeechRequest) (*AiTenantServiceCancelMySpeechResponse, error)
 	// CancelRun 按预期修订取消本人隔离试验或已授权的真实试跑。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CancelRun(context.Context, *AiTenantServiceCancelRunRequest) (*AiTenantServiceCancelRunResponse, error)
@@ -267,6 +279,9 @@ type AiTenantServiceHTTPServer interface {
 	// CompareStepTrials 比较本人隔离单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CompareStepTrials(context.Context, *AiTenantServiceCompareStepTrialsRequest) (*AiTenantServiceCompareStepTrialsResponse, error)
+	// ConfirmMyAttachment 确认本人上传。仅在原件校验通过后允许发送。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ConfirmMyAttachment(context.Context, *AiTenantServiceConfirmMyAttachmentRequest) (*AiTenantServiceConfirmMyAttachmentResponse, error)
 	// ControlConfig 启停资源或轮换运行凭据
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ControlConfig(context.Context, *AiTenantServiceControlConfigRequest) (*AiTenantServiceControlConfigResponse, error)
@@ -438,6 +453,9 @@ type AiTenantServiceHTTPServer interface {
 	// GetLiveStep 查询本人真实单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetLiveStep(context.Context, *AiTenantServiceGetLiveStepRequest) (*AiTenantServiceGetLiveStepResponse, error)
+	// GetMediaPolicy 查询本单位本渠道员工工作台媒体设置。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetMediaPolicy(context.Context, *AiTenantServiceGetMediaPolicyRequest) (*AiTenantServiceGetMediaPolicyResponse, error)
 	// GetMyAgent 获取本人自建智能体详情
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyAgent(context.Context, *AiTenantServiceGetMyAgentRequest) (*AiTenantServiceGetMyAgentResponse, error)
@@ -447,6 +465,9 @@ type AiTenantServiceHTTPServer interface {
 	// GetMyArtifact 获取本人 AI 生成产物详情与正文
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyArtifact(context.Context, *AiTenantServiceGetMyArtifactRequest) (*AiTenantServiceGetMyArtifactResponse, error)
+	// GetMyAttachment 按附件号查本人状态，确认失联不重签。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAttachment(context.Context, *AiTenantServiceGetMyAttachmentRequest) (*AiTenantServiceGetMyAttachmentResponse, error)
 	// GetMyConversation 获取本人会话详情
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyConversation(context.Context, *AiTenantServiceGetMyConversationRequest) (*AiTenantServiceGetMyConversationResponse, error)
@@ -456,6 +477,9 @@ type AiTenantServiceHTTPServer interface {
 	// GetMySpeechProfile 获取广场上架或本人自建智能体的语音与数字人配置
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechProfile(context.Context, *AiTenantServiceGetMySpeechProfileRequest) (*AiTenantServiceGetMySpeechProfileResponse, error)
+	// GetMySpeechReceipt 员工按请求号核对本人的听写回执。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMySpeechReceipt(context.Context, *AiTenantServiceGetMySpeechReceiptRequest) (*AiTenantServiceGetMySpeechReceiptResponse, error)
 	// GetMyTask 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyTask(context.Context, *AiTenantServiceGetMyTaskRequest) (*AiTenantServiceGetMyTaskResponse, error)
@@ -576,6 +600,9 @@ type AiTenantServiceHTTPServer interface {
 	// ListMyMessages 分页查询本人会话消息
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyMessages(context.Context, *AiTenantServiceListMyMessagesRequest) (*AiTenantServiceListMyMessagesResponse, error)
+	// ListMySpeechReceipts 员工按本渠道查询本人近期听写及待核记录。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMySpeechReceipts(context.Context, *AiTenantServiceListMySpeechReceiptsRequest) (*AiTenantServiceListMySpeechReceiptsResponse, error)
 	// ListMyTasks 列出本人跨助手任务
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyTasks(context.Context, *AiTenantServiceListMyTasksRequest) (*AiTenantServiceListMyTasksResponse, error)
@@ -633,6 +660,9 @@ type AiTenantServiceHTTPServer interface {
 	// PrepareLiveStep 预览真实节点单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PrepareLiveStep(context.Context, *AiTenantServicePrepareLiveStepRequest) (*AiTenantServicePrepareLiveStepResponse, error)
+	// PrepareMyAttachment 申请一次员工文本附件上传，仅限当前生效来源。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	PrepareMyAttachment(context.Context, *AiTenantServicePrepareMyAttachmentRequest) (*AiTenantServicePrepareMyAttachmentResponse, error)
 	// PrepareReadonlyTrial 准备本人一次有界文本试跑，不产生真实调用。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PrepareReadonlyTrial(context.Context, *AiTenantServicePrepareReadonlyTrialRequest) (*AiTenantServicePrepareReadonlyTrialResponse, error)
@@ -669,6 +699,9 @@ type AiTenantServiceHTTPServer interface {
 	// PublishSkillDraft 发布AI技能草稿
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PublishSkillDraft(context.Context, *AiTenantServicePublishSkillDraftRequest) (*AiTenantServicePublishSkillDraftResponse, error)
+	// RemoveMyAttachment 作废未被受理的附件，原件由后台收尾。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	RemoveMyAttachment(context.Context, *AiTenantServiceRemoveMyAttachmentRequest) (*AiTenantServiceRemoveMyAttachmentResponse, error)
 	// RenameMyConversation 修改本人会话名称
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	RenameMyConversation(context.Context, *AiTenantServiceRenameMyConversationRequest) (*AiTenantServiceRenameMyConversationResponse, error)
@@ -819,6 +852,9 @@ type AiTenantServiceHTTPServer interface {
 	// UpdateDigitalHuman 更新数字人形象
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateDigitalHuman(context.Context, *AiTenantServiceUpdateDigitalHumanRequest) (*AiTenantServiceUpdateDigitalHumanResponse, error)
+	// UpdateMediaPolicy 按预期修订和掩码更新，两个能力独立失效。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	UpdateMediaPolicy(context.Context, *AiTenantServiceUpdateMediaPolicyRequest) (*AiTenantServiceUpdateMediaPolicyResponse, error)
 	// UpdateVoiceTone 更新语音音色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateVoiceTone(context.Context, *AiTenantServiceUpdateVoiceToneRequest) (*AiTenantServiceUpdateVoiceToneResponse, error)
@@ -910,6 +946,15 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/voiceTones:list", _AiTenantService_ListVoiceTones0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/voiceTones:enable", _AiTenantService_EnableVoiceTones0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/voiceTones:disable", _AiTenantService_DisableVoiceTones0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/ai/mediaPolicy", _AiTenantService_GetMediaPolicy0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/mediaPolicy:update", _AiTenantService_UpdateMediaPolicy0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/ai/me/speechReceipts/{req_id}", _AiTenantService_GetMySpeechReceipt0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/speechReceipts:list", _AiTenantService_ListMySpeechReceipts0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/speechReceipts/{req_id}:cancel", _AiTenantService_CancelMySpeech0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/attachments:prepare", _AiTenantService_PrepareMyAttachment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/attachments:confirm", _AiTenantService_ConfirmMyAttachment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/attachments:get", _AiTenantService_GetMyAttachment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/attachments:remove", _AiTenantService_RemoveMyAttachment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agentOperations:list", _AiTenantService_ListAgentOperations0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agentBindings:list", _AiTenantService_ListManagedAgentBindings0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agentBindingVersions:list", _AiTenantService_ListAgentBindingVersions0_HTTP_Handler(srv))
@@ -2626,6 +2671,183 @@ func _AiTenantService_DisableVoiceTones0_HTTP_Handler(srv AiTenantServiceHTTPSer
 			return err
 		}
 		reply := out.(*AiTenantServiceDisableVoiceTonesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_GetMediaPolicy0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceGetMediaPolicyRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceGetMediaPolicy)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMediaPolicy(ctx, req.(*AiTenantServiceGetMediaPolicyRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceGetMediaPolicyResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_UpdateMediaPolicy0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceUpdateMediaPolicyRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceUpdateMediaPolicy)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UpdateMediaPolicy(ctx, req.(*AiTenantServiceUpdateMediaPolicyRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceUpdateMediaPolicyResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_GetMySpeechReceipt0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceGetMySpeechReceiptRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceGetMySpeechReceipt)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMySpeechReceipt(ctx, req.(*AiTenantServiceGetMySpeechReceiptRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceGetMySpeechReceiptResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_ListMySpeechReceipts0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceListMySpeechReceiptsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceListMySpeechReceipts)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMySpeechReceipts(ctx, req.(*AiTenantServiceListMySpeechReceiptsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceListMySpeechReceiptsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_CancelMySpeech0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceCancelMySpeechRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceCancelMySpeech)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelMySpeech(ctx, req.(*AiTenantServiceCancelMySpeechRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceCancelMySpeechResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_PrepareMyAttachment0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServicePrepareMyAttachmentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServicePrepareMyAttachment)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PrepareMyAttachment(ctx, req.(*AiTenantServicePrepareMyAttachmentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServicePrepareMyAttachmentResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_ConfirmMyAttachment0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceConfirmMyAttachmentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceConfirmMyAttachment)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ConfirmMyAttachment(ctx, req.(*AiTenantServiceConfirmMyAttachmentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceConfirmMyAttachmentResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_GetMyAttachment0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceGetMyAttachmentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceGetMyAttachment)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyAttachment(ctx, req.(*AiTenantServiceGetMyAttachmentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceGetMyAttachmentResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_RemoveMyAttachment0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceRemoveMyAttachmentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceRemoveMyAttachment)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RemoveMyAttachment(ctx, req.(*AiTenantServiceRemoveMyAttachmentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceRemoveMyAttachmentResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -5171,6 +5393,9 @@ type AiTenantServiceHTTPClient interface {
 	// CancelLiveStep 取消本人真实单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CancelLiveStep(ctx context.Context, req *AiTenantServiceCancelLiveStepRequest, opts ...http.CallOption) (rsp *AiTenantServiceCancelLiveStepResponse, err error)
+	// CancelMySpeech 员工撤回未使用的票据，或停止已提交的本人听写。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	CancelMySpeech(ctx context.Context, req *AiTenantServiceCancelMySpeechRequest, opts ...http.CallOption) (rsp *AiTenantServiceCancelMySpeechResponse, err error)
 	// CancelRun 按预期修订取消本人隔离试验或已授权的真实试跑。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CancelRun(ctx context.Context, req *AiTenantServiceCancelRunRequest, opts ...http.CallOption) (rsp *AiTenantServiceCancelRunResponse, err error)
@@ -5186,6 +5411,9 @@ type AiTenantServiceHTTPClient interface {
 	// CompareStepTrials 比较本人隔离单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CompareStepTrials(ctx context.Context, req *AiTenantServiceCompareStepTrialsRequest, opts ...http.CallOption) (rsp *AiTenantServiceCompareStepTrialsResponse, err error)
+	// ConfirmMyAttachment 确认本人上传。仅在原件校验通过后允许发送。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ConfirmMyAttachment(ctx context.Context, req *AiTenantServiceConfirmMyAttachmentRequest, opts ...http.CallOption) (rsp *AiTenantServiceConfirmMyAttachmentResponse, err error)
 	// ControlConfig 启停资源或轮换运行凭据
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ControlConfig(ctx context.Context, req *AiTenantServiceControlConfigRequest, opts ...http.CallOption) (rsp *AiTenantServiceControlConfigResponse, err error)
@@ -5357,6 +5585,9 @@ type AiTenantServiceHTTPClient interface {
 	// GetLiveStep 查询本人真实单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetLiveStep(ctx context.Context, req *AiTenantServiceGetLiveStepRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetLiveStepResponse, err error)
+	// GetMediaPolicy 查询本单位本渠道员工工作台媒体设置。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetMediaPolicy(ctx context.Context, req *AiTenantServiceGetMediaPolicyRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMediaPolicyResponse, err error)
 	// GetMyAgent 获取本人自建智能体详情
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyAgent(ctx context.Context, req *AiTenantServiceGetMyAgentRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyAgentResponse, err error)
@@ -5366,6 +5597,9 @@ type AiTenantServiceHTTPClient interface {
 	// GetMyArtifact 获取本人 AI 生成产物详情与正文
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyArtifact(ctx context.Context, req *AiTenantServiceGetMyArtifactRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyArtifactResponse, err error)
+	// GetMyAttachment 按附件号查本人状态，确认失联不重签。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAttachment(ctx context.Context, req *AiTenantServiceGetMyAttachmentRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyAttachmentResponse, err error)
 	// GetMyConversation 获取本人会话详情
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyConversation(ctx context.Context, req *AiTenantServiceGetMyConversationRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyConversationResponse, err error)
@@ -5375,6 +5609,9 @@ type AiTenantServiceHTTPClient interface {
 	// GetMySpeechProfile 获取广场上架或本人自建智能体的语音与数字人配置
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMySpeechProfile(ctx context.Context, req *AiTenantServiceGetMySpeechProfileRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMySpeechProfileResponse, err error)
+	// GetMySpeechReceipt 员工按请求号核对本人的听写回执。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMySpeechReceipt(ctx context.Context, req *AiTenantServiceGetMySpeechReceiptRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMySpeechReceiptResponse, err error)
 	// GetMyTask 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyTask(ctx context.Context, req *AiTenantServiceGetMyTaskRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyTaskResponse, err error)
@@ -5495,6 +5732,9 @@ type AiTenantServiceHTTPClient interface {
 	// ListMyMessages 分页查询本人会话消息
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyMessages(ctx context.Context, req *AiTenantServiceListMyMessagesRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMyMessagesResponse, err error)
+	// ListMySpeechReceipts 员工按本渠道查询本人近期听写及待核记录。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMySpeechReceipts(ctx context.Context, req *AiTenantServiceListMySpeechReceiptsRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMySpeechReceiptsResponse, err error)
 	// ListMyTasks 列出本人跨助手任务
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyTasks(ctx context.Context, req *AiTenantServiceListMyTasksRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMyTasksResponse, err error)
@@ -5552,6 +5792,9 @@ type AiTenantServiceHTTPClient interface {
 	// PrepareLiveStep 预览真实节点单步。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PrepareLiveStep(ctx context.Context, req *AiTenantServicePrepareLiveStepRequest, opts ...http.CallOption) (rsp *AiTenantServicePrepareLiveStepResponse, err error)
+	// PrepareMyAttachment 申请一次员工文本附件上传，仅限当前生效来源。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	PrepareMyAttachment(ctx context.Context, req *AiTenantServicePrepareMyAttachmentRequest, opts ...http.CallOption) (rsp *AiTenantServicePrepareMyAttachmentResponse, err error)
 	// PrepareReadonlyTrial 准备本人一次有界文本试跑，不产生真实调用。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PrepareReadonlyTrial(ctx context.Context, req *AiTenantServicePrepareReadonlyTrialRequest, opts ...http.CallOption) (rsp *AiTenantServicePrepareReadonlyTrialResponse, err error)
@@ -5588,6 +5831,9 @@ type AiTenantServiceHTTPClient interface {
 	// PublishSkillDraft 发布AI技能草稿
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PublishSkillDraft(ctx context.Context, req *AiTenantServicePublishSkillDraftRequest, opts ...http.CallOption) (rsp *AiTenantServicePublishSkillDraftResponse, err error)
+	// RemoveMyAttachment 作废未被受理的附件，原件由后台收尾。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	RemoveMyAttachment(ctx context.Context, req *AiTenantServiceRemoveMyAttachmentRequest, opts ...http.CallOption) (rsp *AiTenantServiceRemoveMyAttachmentResponse, err error)
 	// RenameMyConversation 修改本人会话名称
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	RenameMyConversation(ctx context.Context, req *AiTenantServiceRenameMyConversationRequest, opts ...http.CallOption) (rsp *AiTenantServiceRenameMyConversationResponse, err error)
@@ -5738,6 +5984,9 @@ type AiTenantServiceHTTPClient interface {
 	// UpdateDigitalHuman 更新数字人形象
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateDigitalHuman(ctx context.Context, req *AiTenantServiceUpdateDigitalHumanRequest, opts ...http.CallOption) (rsp *AiTenantServiceUpdateDigitalHumanResponse, err error)
+	// UpdateMediaPolicy 按预期修订和掩码更新，两个能力独立失效。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	UpdateMediaPolicy(ctx context.Context, req *AiTenantServiceUpdateMediaPolicyRequest, opts ...http.CallOption) (rsp *AiTenantServiceUpdateMediaPolicyResponse, err error)
 	// UpdateVoiceTone 更新语音音色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	UpdateVoiceTone(ctx context.Context, req *AiTenantServiceUpdateVoiceToneRequest, opts ...http.CallOption) (rsp *AiTenantServiceUpdateVoiceToneResponse, err error)
@@ -5947,6 +6196,25 @@ func (c *AiTenantServiceHTTPClientImpl) CancelLiveStep(ctx context.Context, in *
 	return &out, nil
 }
 
+// CancelMySpeech 员工撤回未使用的票据，或停止已提交的本人听写。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) CancelMySpeech(ctx context.Context, in *AiTenantServiceCancelMySpeechRequest, opts ...http.CallOption) (*AiTenantServiceCancelMySpeechResponse, error) {
+	var out AiTenantServiceCancelMySpeechResponse
+	pattern := "/api/tenant/v1/shared/ai/me/speechReceipts/{req_id}:cancel"
+	path := "/api/tenant/v1/shared/ai/me/speechReceipts/" + url.PathEscape(in.GetReqId()) + ":cancel"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceCancelMySpeech),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // CancelRun 按预期修订取消本人隔离试验或已授权的真实试跑。
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) CancelRun(ctx context.Context, in *AiTenantServiceCancelRunRequest, opts ...http.CallOption) (*AiTenantServiceCancelRunResponse, error) {
@@ -6033,6 +6301,25 @@ func (c *AiTenantServiceHTTPClientImpl) CompareStepTrials(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceCompareStepTrials),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ConfirmMyAttachment 确认本人上传。仅在原件校验通过后允许发送。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) ConfirmMyAttachment(ctx context.Context, in *AiTenantServiceConfirmMyAttachmentRequest, opts ...http.CallOption) (*AiTenantServiceConfirmMyAttachmentResponse, error) {
+	var out AiTenantServiceConfirmMyAttachmentResponse
+	pattern := "/api/tenant/v1/shared/ai/me/attachments:confirm"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceConfirmMyAttachment),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7112,6 +7399,24 @@ func (c *AiTenantServiceHTTPClientImpl) GetLiveStep(ctx context.Context, in *AiT
 	return &out, nil
 }
 
+// GetMediaPolicy 查询本单位本渠道员工工作台媒体设置。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) GetMediaPolicy(ctx context.Context, in *AiTenantServiceGetMediaPolicyRequest, opts ...http.CallOption) (*AiTenantServiceGetMediaPolicyResponse, error) {
+	var out AiTenantServiceGetMediaPolicyResponse
+	pattern := "/api/tenant/v1/shared/ai/mediaPolicy"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAiTenantServiceGetMediaPolicy),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetMyAgent 获取本人自建智能体详情
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) GetMyAgent(ctx context.Context, in *AiTenantServiceGetMyAgentRequest, opts ...http.CallOption) (*AiTenantServiceGetMyAgentResponse, error) {
@@ -7166,6 +7471,25 @@ func (c *AiTenantServiceHTTPClientImpl) GetMyArtifact(ctx context.Context, in *A
 	return &out, nil
 }
 
+// GetMyAttachment 按附件号查本人状态，确认失联不重签。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) GetMyAttachment(ctx context.Context, in *AiTenantServiceGetMyAttachmentRequest, opts ...http.CallOption) (*AiTenantServiceGetMyAttachmentResponse, error) {
+	var out AiTenantServiceGetMyAttachmentResponse
+	pattern := "/api/tenant/v1/shared/ai/me/attachments:get"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceGetMyAttachment),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetMyConversation 获取本人会话详情
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) GetMyConversation(ctx context.Context, in *AiTenantServiceGetMyConversationRequest, opts ...http.CallOption) (*AiTenantServiceGetMyConversationResponse, error) {
@@ -7211,6 +7535,24 @@ func (c *AiTenantServiceHTTPClientImpl) GetMySpeechProfile(ctx context.Context, 
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationAiTenantServiceGetMySpeechProfile),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMySpeechReceipt 员工按请求号核对本人的听写回执。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) GetMySpeechReceipt(ctx context.Context, in *AiTenantServiceGetMySpeechReceiptRequest, opts ...http.CallOption) (*AiTenantServiceGetMySpeechReceiptResponse, error) {
+	var out AiTenantServiceGetMySpeechReceiptResponse
+	pattern := "/api/tenant/v1/shared/ai/me/speechReceipts/{req_id}"
+	path := http.BuildPath("/api/tenant/v1/shared/ai/me/speechReceipts/"+url.PathEscape(in.GetReqId()), in, http.WithQueryParams(), http.WithOmitFields("reqId"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationAiTenantServiceGetMySpeechReceipt),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -7966,6 +8308,25 @@ func (c *AiTenantServiceHTTPClientImpl) ListMyMessages(ctx context.Context, in *
 	return &out, nil
 }
 
+// ListMySpeechReceipts 员工按本渠道查询本人近期听写及待核记录。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) ListMySpeechReceipts(ctx context.Context, in *AiTenantServiceListMySpeechReceiptsRequest, opts ...http.CallOption) (*AiTenantServiceListMySpeechReceiptsResponse, error) {
+	var out AiTenantServiceListMySpeechReceiptsResponse
+	pattern := "/api/tenant/v1/shared/ai/me/speechReceipts:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceListMySpeechReceipts),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListMyTasks 列出本人跨助手任务
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) ListMyTasks(ctx context.Context, in *AiTenantServiceListMyTasksRequest, opts ...http.CallOption) (*AiTenantServiceListMyTasksResponse, error) {
@@ -8327,6 +8688,25 @@ func (c *AiTenantServiceHTTPClientImpl) PrepareLiveStep(ctx context.Context, in 
 	return &out, nil
 }
 
+// PrepareMyAttachment 申请一次员工文本附件上传，仅限当前生效来源。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) PrepareMyAttachment(ctx context.Context, in *AiTenantServicePrepareMyAttachmentRequest, opts ...http.CallOption) (*AiTenantServicePrepareMyAttachmentResponse, error) {
+	var out AiTenantServicePrepareMyAttachmentResponse
+	pattern := "/api/tenant/v1/shared/ai/me/attachments:prepare"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServicePrepareMyAttachment),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // PrepareReadonlyTrial 准备本人一次有界文本试跑，不产生真实调用。
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) PrepareReadonlyTrial(ctx context.Context, in *AiTenantServicePrepareReadonlyTrialRequest, opts ...http.CallOption) (*AiTenantServicePrepareReadonlyTrialResponse, error) {
@@ -8546,6 +8926,25 @@ func (c *AiTenantServiceHTTPClientImpl) PublishSkillDraft(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServicePublishSkillDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RemoveMyAttachment 作废未被受理的附件，原件由后台收尾。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) RemoveMyAttachment(ctx context.Context, in *AiTenantServiceRemoveMyAttachmentRequest, opts ...http.CallOption) (*AiTenantServiceRemoveMyAttachmentResponse, error) {
+	var out AiTenantServiceRemoveMyAttachmentResponse
+	pattern := "/api/tenant/v1/shared/ai/me/attachments:remove"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceRemoveMyAttachment),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -9499,6 +9898,25 @@ func (c *AiTenantServiceHTTPClientImpl) UpdateDigitalHuman(ctx context.Context, 
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "PATCH", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateMediaPolicy 按预期修订和掩码更新，两个能力独立失效。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) UpdateMediaPolicy(ctx context.Context, in *AiTenantServiceUpdateMediaPolicyRequest, opts ...http.CallOption) (*AiTenantServiceUpdateMediaPolicyResponse, error) {
+	var out AiTenantServiceUpdateMediaPolicyResponse
+	pattern := "/api/tenant/v1/shared/ai/mediaPolicy:update"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceUpdateMediaPolicy),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

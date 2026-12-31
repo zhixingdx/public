@@ -98,6 +98,15 @@ const (
 	AiTenantService_ListVoiceTones_FullMethodName                  = "/shared.ai.v1.AiTenantService/ListVoiceTones"
 	AiTenantService_EnableVoiceTones_FullMethodName                = "/shared.ai.v1.AiTenantService/EnableVoiceTones"
 	AiTenantService_DisableVoiceTones_FullMethodName               = "/shared.ai.v1.AiTenantService/DisableVoiceTones"
+	AiTenantService_GetMediaPolicy_FullMethodName                  = "/shared.ai.v1.AiTenantService/GetMediaPolicy"
+	AiTenantService_UpdateMediaPolicy_FullMethodName               = "/shared.ai.v1.AiTenantService/UpdateMediaPolicy"
+	AiTenantService_GetMySpeechReceipt_FullMethodName              = "/shared.ai.v1.AiTenantService/GetMySpeechReceipt"
+	AiTenantService_ListMySpeechReceipts_FullMethodName            = "/shared.ai.v1.AiTenantService/ListMySpeechReceipts"
+	AiTenantService_CancelMySpeech_FullMethodName                  = "/shared.ai.v1.AiTenantService/CancelMySpeech"
+	AiTenantService_PrepareMyAttachment_FullMethodName             = "/shared.ai.v1.AiTenantService/PrepareMyAttachment"
+	AiTenantService_ConfirmMyAttachment_FullMethodName             = "/shared.ai.v1.AiTenantService/ConfirmMyAttachment"
+	AiTenantService_GetMyAttachment_FullMethodName                 = "/shared.ai.v1.AiTenantService/GetMyAttachment"
+	AiTenantService_RemoveMyAttachment_FullMethodName              = "/shared.ai.v1.AiTenantService/RemoveMyAttachment"
 	AiTenantService_ListAgentOperations_FullMethodName             = "/shared.ai.v1.AiTenantService/ListAgentOperations"
 	AiTenantService_ListManagedAgentBindings_FullMethodName        = "/shared.ai.v1.AiTenantService/ListManagedAgentBindings"
 	AiTenantService_ListAgentBindingVersions_FullMethodName        = "/shared.ai.v1.AiTenantService/ListAgentBindingVersions"
@@ -462,6 +471,33 @@ type AiTenantServiceClient interface {
 	// 批量禁用语音音色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableVoiceTones(ctx context.Context, in *AiTenantServiceDisableVoiceTonesRequest, opts ...grpc.CallOption) (*AiTenantServiceDisableVoiceTonesResponse, error)
+	// 查询本单位本渠道员工工作台媒体设置。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetMediaPolicy(ctx context.Context, in *AiTenantServiceGetMediaPolicyRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMediaPolicyResponse, error)
+	// 按预期修订和掩码更新，两个能力独立失效。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	UpdateMediaPolicy(ctx context.Context, in *AiTenantServiceUpdateMediaPolicyRequest, opts ...grpc.CallOption) (*AiTenantServiceUpdateMediaPolicyResponse, error)
+	// 员工按请求号核对本人的听写回执。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMySpeechReceipt(ctx context.Context, in *AiTenantServiceGetMySpeechReceiptRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMySpeechReceiptResponse, error)
+	// 员工按本渠道查询本人近期听写及待核记录。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMySpeechReceipts(ctx context.Context, in *AiTenantServiceListMySpeechReceiptsRequest, opts ...grpc.CallOption) (*AiTenantServiceListMySpeechReceiptsResponse, error)
+	// 员工撤回未使用的票据，或停止已提交的本人听写。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	CancelMySpeech(ctx context.Context, in *AiTenantServiceCancelMySpeechRequest, opts ...grpc.CallOption) (*AiTenantServiceCancelMySpeechResponse, error)
+	// 申请一次员工文本附件上传，仅限当前生效来源。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	PrepareMyAttachment(ctx context.Context, in *AiTenantServicePrepareMyAttachmentRequest, opts ...grpc.CallOption) (*AiTenantServicePrepareMyAttachmentResponse, error)
+	// 确认本人上传。仅在原件校验通过后允许发送。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ConfirmMyAttachment(ctx context.Context, in *AiTenantServiceConfirmMyAttachmentRequest, opts ...grpc.CallOption) (*AiTenantServiceConfirmMyAttachmentResponse, error)
+	// 按附件号查本人状态，确认失联不重签。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAttachment(ctx context.Context, in *AiTenantServiceGetMyAttachmentRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyAttachmentResponse, error)
+	// 作废未被受理的附件，原件由后台收尾。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	RemoveMyAttachment(ctx context.Context, in *AiTenantServiceRemoveMyAttachmentRequest, opts ...grpc.CallOption) (*AiTenantServiceRemoveMyAttachmentResponse, error)
 	// 查看当前部署允许管理的受托操作
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListAgentOperations(ctx context.Context, in *AiTenantServiceListAgentOperationsRequest, opts ...grpc.CallOption) (*AiTenantServiceListAgentOperationsResponse, error)
@@ -1611,6 +1647,96 @@ func (c *aiTenantServiceClient) DisableVoiceTones(ctx context.Context, in *AiTen
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AiTenantServiceDisableVoiceTonesResponse)
 	err := c.cc.Invoke(ctx, AiTenantService_DisableVoiceTones_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) GetMediaPolicy(ctx context.Context, in *AiTenantServiceGetMediaPolicyRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMediaPolicyResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceGetMediaPolicyResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_GetMediaPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) UpdateMediaPolicy(ctx context.Context, in *AiTenantServiceUpdateMediaPolicyRequest, opts ...grpc.CallOption) (*AiTenantServiceUpdateMediaPolicyResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceUpdateMediaPolicyResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_UpdateMediaPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) GetMySpeechReceipt(ctx context.Context, in *AiTenantServiceGetMySpeechReceiptRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMySpeechReceiptResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceGetMySpeechReceiptResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_GetMySpeechReceipt_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) ListMySpeechReceipts(ctx context.Context, in *AiTenantServiceListMySpeechReceiptsRequest, opts ...grpc.CallOption) (*AiTenantServiceListMySpeechReceiptsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceListMySpeechReceiptsResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_ListMySpeechReceipts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) CancelMySpeech(ctx context.Context, in *AiTenantServiceCancelMySpeechRequest, opts ...grpc.CallOption) (*AiTenantServiceCancelMySpeechResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceCancelMySpeechResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_CancelMySpeech_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) PrepareMyAttachment(ctx context.Context, in *AiTenantServicePrepareMyAttachmentRequest, opts ...grpc.CallOption) (*AiTenantServicePrepareMyAttachmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServicePrepareMyAttachmentResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_PrepareMyAttachment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) ConfirmMyAttachment(ctx context.Context, in *AiTenantServiceConfirmMyAttachmentRequest, opts ...grpc.CallOption) (*AiTenantServiceConfirmMyAttachmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceConfirmMyAttachmentResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_ConfirmMyAttachment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) GetMyAttachment(ctx context.Context, in *AiTenantServiceGetMyAttachmentRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyAttachmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceGetMyAttachmentResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_GetMyAttachment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) RemoveMyAttachment(ctx context.Context, in *AiTenantServiceRemoveMyAttachmentRequest, opts ...grpc.CallOption) (*AiTenantServiceRemoveMyAttachmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceRemoveMyAttachmentResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_RemoveMyAttachment_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3104,6 +3230,33 @@ type AiTenantServiceServer interface {
 	// 批量禁用语音音色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableVoiceTones(context.Context, *AiTenantServiceDisableVoiceTonesRequest) (*AiTenantServiceDisableVoiceTonesResponse, error)
+	// 查询本单位本渠道员工工作台媒体设置。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetMediaPolicy(context.Context, *AiTenantServiceGetMediaPolicyRequest) (*AiTenantServiceGetMediaPolicyResponse, error)
+	// 按预期修订和掩码更新，两个能力独立失效。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	UpdateMediaPolicy(context.Context, *AiTenantServiceUpdateMediaPolicyRequest) (*AiTenantServiceUpdateMediaPolicyResponse, error)
+	// 员工按请求号核对本人的听写回执。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMySpeechReceipt(context.Context, *AiTenantServiceGetMySpeechReceiptRequest) (*AiTenantServiceGetMySpeechReceiptResponse, error)
+	// 员工按本渠道查询本人近期听写及待核记录。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ListMySpeechReceipts(context.Context, *AiTenantServiceListMySpeechReceiptsRequest) (*AiTenantServiceListMySpeechReceiptsResponse, error)
+	// 员工撤回未使用的票据，或停止已提交的本人听写。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	CancelMySpeech(context.Context, *AiTenantServiceCancelMySpeechRequest) (*AiTenantServiceCancelMySpeechResponse, error)
+	// 申请一次员工文本附件上传，仅限当前生效来源。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	PrepareMyAttachment(context.Context, *AiTenantServicePrepareMyAttachmentRequest) (*AiTenantServicePrepareMyAttachmentResponse, error)
+	// 确认本人上传。仅在原件校验通过后允许发送。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ConfirmMyAttachment(context.Context, *AiTenantServiceConfirmMyAttachmentRequest) (*AiTenantServiceConfirmMyAttachmentResponse, error)
+	// 按附件号查本人状态，确认失联不重签。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyAttachment(context.Context, *AiTenantServiceGetMyAttachmentRequest) (*AiTenantServiceGetMyAttachmentResponse, error)
+	// 作废未被受理的附件，原件由后台收尾。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	RemoveMyAttachment(context.Context, *AiTenantServiceRemoveMyAttachmentRequest) (*AiTenantServiceRemoveMyAttachmentResponse, error)
 	// 查看当前部署允许管理的受托操作
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListAgentOperations(context.Context, *AiTenantServiceListAgentOperationsRequest) (*AiTenantServiceListAgentOperationsResponse, error)
@@ -3719,6 +3872,33 @@ func (UnimplementedAiTenantServiceServer) EnableVoiceTones(context.Context, *AiT
 }
 func (UnimplementedAiTenantServiceServer) DisableVoiceTones(context.Context, *AiTenantServiceDisableVoiceTonesRequest) (*AiTenantServiceDisableVoiceTonesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableVoiceTones not implemented")
+}
+func (UnimplementedAiTenantServiceServer) GetMediaPolicy(context.Context, *AiTenantServiceGetMediaPolicyRequest) (*AiTenantServiceGetMediaPolicyResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMediaPolicy not implemented")
+}
+func (UnimplementedAiTenantServiceServer) UpdateMediaPolicy(context.Context, *AiTenantServiceUpdateMediaPolicyRequest) (*AiTenantServiceUpdateMediaPolicyResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateMediaPolicy not implemented")
+}
+func (UnimplementedAiTenantServiceServer) GetMySpeechReceipt(context.Context, *AiTenantServiceGetMySpeechReceiptRequest) (*AiTenantServiceGetMySpeechReceiptResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMySpeechReceipt not implemented")
+}
+func (UnimplementedAiTenantServiceServer) ListMySpeechReceipts(context.Context, *AiTenantServiceListMySpeechReceiptsRequest) (*AiTenantServiceListMySpeechReceiptsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMySpeechReceipts not implemented")
+}
+func (UnimplementedAiTenantServiceServer) CancelMySpeech(context.Context, *AiTenantServiceCancelMySpeechRequest) (*AiTenantServiceCancelMySpeechResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelMySpeech not implemented")
+}
+func (UnimplementedAiTenantServiceServer) PrepareMyAttachment(context.Context, *AiTenantServicePrepareMyAttachmentRequest) (*AiTenantServicePrepareMyAttachmentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareMyAttachment not implemented")
+}
+func (UnimplementedAiTenantServiceServer) ConfirmMyAttachment(context.Context, *AiTenantServiceConfirmMyAttachmentRequest) (*AiTenantServiceConfirmMyAttachmentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmMyAttachment not implemented")
+}
+func (UnimplementedAiTenantServiceServer) GetMyAttachment(context.Context, *AiTenantServiceGetMyAttachmentRequest) (*AiTenantServiceGetMyAttachmentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyAttachment not implemented")
+}
+func (UnimplementedAiTenantServiceServer) RemoveMyAttachment(context.Context, *AiTenantServiceRemoveMyAttachmentRequest) (*AiTenantServiceRemoveMyAttachmentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemoveMyAttachment not implemented")
 }
 func (UnimplementedAiTenantServiceServer) ListAgentOperations(context.Context, *AiTenantServiceListAgentOperationsRequest) (*AiTenantServiceListAgentOperationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAgentOperations not implemented")
@@ -5498,6 +5678,168 @@ func _AiTenantService_DisableVoiceTones_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AiTenantServiceServer).DisableVoiceTones(ctx, req.(*AiTenantServiceDisableVoiceTonesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_GetMediaPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceGetMediaPolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).GetMediaPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_GetMediaPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).GetMediaPolicy(ctx, req.(*AiTenantServiceGetMediaPolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_UpdateMediaPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceUpdateMediaPolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).UpdateMediaPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_UpdateMediaPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).UpdateMediaPolicy(ctx, req.(*AiTenantServiceUpdateMediaPolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_GetMySpeechReceipt_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceGetMySpeechReceiptRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).GetMySpeechReceipt(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_GetMySpeechReceipt_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).GetMySpeechReceipt(ctx, req.(*AiTenantServiceGetMySpeechReceiptRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_ListMySpeechReceipts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceListMySpeechReceiptsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).ListMySpeechReceipts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_ListMySpeechReceipts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).ListMySpeechReceipts(ctx, req.(*AiTenantServiceListMySpeechReceiptsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_CancelMySpeech_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceCancelMySpeechRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).CancelMySpeech(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_CancelMySpeech_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).CancelMySpeech(ctx, req.(*AiTenantServiceCancelMySpeechRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_PrepareMyAttachment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServicePrepareMyAttachmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).PrepareMyAttachment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_PrepareMyAttachment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).PrepareMyAttachment(ctx, req.(*AiTenantServicePrepareMyAttachmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_ConfirmMyAttachment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceConfirmMyAttachmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).ConfirmMyAttachment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_ConfirmMyAttachment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).ConfirmMyAttachment(ctx, req.(*AiTenantServiceConfirmMyAttachmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_GetMyAttachment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceGetMyAttachmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).GetMyAttachment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_GetMyAttachment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).GetMyAttachment(ctx, req.(*AiTenantServiceGetMyAttachmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_RemoveMyAttachment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceRemoveMyAttachmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).RemoveMyAttachment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_RemoveMyAttachment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).RemoveMyAttachment(ctx, req.(*AiTenantServiceRemoveMyAttachmentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -8066,6 +8408,42 @@ var AiTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DisableVoiceTones",
 			Handler:    _AiTenantService_DisableVoiceTones_Handler,
+		},
+		{
+			MethodName: "GetMediaPolicy",
+			Handler:    _AiTenantService_GetMediaPolicy_Handler,
+		},
+		{
+			MethodName: "UpdateMediaPolicy",
+			Handler:    _AiTenantService_UpdateMediaPolicy_Handler,
+		},
+		{
+			MethodName: "GetMySpeechReceipt",
+			Handler:    _AiTenantService_GetMySpeechReceipt_Handler,
+		},
+		{
+			MethodName: "ListMySpeechReceipts",
+			Handler:    _AiTenantService_ListMySpeechReceipts_Handler,
+		},
+		{
+			MethodName: "CancelMySpeech",
+			Handler:    _AiTenantService_CancelMySpeech_Handler,
+		},
+		{
+			MethodName: "PrepareMyAttachment",
+			Handler:    _AiTenantService_PrepareMyAttachment_Handler,
+		},
+		{
+			MethodName: "ConfirmMyAttachment",
+			Handler:    _AiTenantService_ConfirmMyAttachment_Handler,
+		},
+		{
+			MethodName: "GetMyAttachment",
+			Handler:    _AiTenantService_GetMyAttachment_Handler,
+		},
+		{
+			MethodName: "RemoveMyAttachment",
+			Handler:    _AiTenantService_RemoveMyAttachment_Handler,
 		},
 		{
 			MethodName: "ListAgentOperations",

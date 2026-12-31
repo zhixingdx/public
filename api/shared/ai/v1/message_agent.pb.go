@@ -1599,11 +1599,13 @@ func (x *MyMessageListRequest) GetPageSize() int32 {
 }
 
 type MyMessageAttachment struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	MimeType      string                 `protobuf:"bytes,2,opt,name=mime_type,json=mimeType,proto3" json:"mime_type,omitempty"`
-	Url           string                 `protobuf:"bytes,3,opt,name=url,proto3" json:"url,omitempty"`
-	SizeBytes     int64                  `protobuf:"varint,4,opt,name=size_bytes,json=sizeBytes,proto3" json:"size_bytes,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 私有附件仅保留摘要，状态为 bound、revoked 或 cleaned，不返回可用地址。
+	State         string `protobuf:"bytes,5,opt,name=state,proto3" json:"state,omitempty"`
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	MimeType      string `protobuf:"bytes,2,opt,name=mime_type,json=mimeType,proto3" json:"mime_type,omitempty"`
+	Url           string `protobuf:"bytes,3,opt,name=url,proto3" json:"url,omitempty"`
+	SizeBytes     int64  `protobuf:"varint,4,opt,name=size_bytes,json=sizeBytes,proto3" json:"size_bytes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1636,6 +1638,13 @@ func (x *MyMessageAttachment) ProtoReflect() protoreflect.Message {
 // Deprecated: Use MyMessageAttachment.ProtoReflect.Descriptor instead.
 func (*MyMessageAttachment) Descriptor() ([]byte, []int) {
 	return file_shared_ai_v1_message_agent_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *MyMessageAttachment) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
 }
 
 func (x *MyMessageAttachment) GetName() string {
@@ -9776,6 +9785,7 @@ type AgentSpeechProfileReply struct {
 	RealtimeAvailable     bool                           `protobuf:"varint,7,opt,name=realtime_available,json=realtimeAvailable,proto3" json:"realtime_available,omitempty"`
 	VoiceTones            []*AgentSpeechVoiceToneItem    `protobuf:"bytes,8,rep,name=voice_tones,json=voiceTones,proto3" json:"voice_tones,omitempty"`
 	DigitalHumans         []*AgentSpeechDigitalHumanItem `protobuf:"bytes,9,rep,name=digital_humans,json=digitalHumans,proto3" json:"digital_humans,omitempty"`
+	Asr                   *MySpeechOffer                 `protobuf:"bytes,10,opt,name=asr,proto3" json:"asr,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
@@ -9869,6 +9879,13 @@ func (x *AgentSpeechProfileReply) GetVoiceTones() []*AgentSpeechVoiceToneItem {
 func (x *AgentSpeechProfileReply) GetDigitalHumans() []*AgentSpeechDigitalHumanItem {
 	if x != nil {
 		return x.DigitalHumans
+	}
+	return nil
+}
+
+func (x *AgentSpeechProfileReply) GetAsr() *MySpeechOffer {
+	if x != nil {
+		return x.Asr
 	}
 	return nil
 }
@@ -10197,6 +10214,8 @@ type CreateMySpeechSessionRequest struct {
 	PersonalAgentId string                 `protobuf:"bytes,2,opt,name=personal_agent_id,json=personalAgentId,proto3" json:"personal_agent_id,omitempty"`
 	Scopes          []string               `protobuf:"bytes,3,rep,name=scopes,proto3" json:"scopes,omitempty"`
 	TtlSeconds      int32                  `protobuf:"varint,4,opt,name=ttl_seconds,json=ttlSeconds,proto3" json:"ttl_seconds,omitempty"`
+	ReqId           string                 `protobuf:"bytes,5,opt,name=req_id,json=reqId,proto3" json:"req_id,omitempty"`
+	ExpectedQuoteId string                 `protobuf:"bytes,6,opt,name=expected_quote_id,json=expectedQuoteId,proto3" json:"expected_quote_id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -10259,6 +10278,20 @@ func (x *CreateMySpeechSessionRequest) GetTtlSeconds() int32 {
 	return 0
 }
 
+func (x *CreateMySpeechSessionRequest) GetReqId() string {
+	if x != nil {
+		return x.ReqId
+	}
+	return ""
+}
+
+func (x *CreateMySpeechSessionRequest) GetExpectedQuoteId() string {
+	if x != nil {
+		return x.ExpectedQuoteId
+	}
+	return ""
+}
+
 type CreateMySpeechSessionReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AccessToken   string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
@@ -10266,6 +10299,8 @@ type CreateMySpeechSessionReply struct {
 	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
 	TtlSeconds    int32                  `protobuf:"varint,4,opt,name=ttl_seconds,json=ttlSeconds,proto3" json:"ttl_seconds,omitempty"`
 	Scopes        []string               `protobuf:"bytes,5,rep,name=scopes,proto3" json:"scopes,omitempty"`
+	ReqId         string                 `protobuf:"bytes,6,opt,name=req_id,json=reqId,proto3" json:"req_id,omitempty"`
+	Asr           *MySpeechOffer         `protobuf:"bytes,7,opt,name=asr,proto3" json:"asr,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -10331,6 +10366,20 @@ func (x *CreateMySpeechSessionReply) GetTtlSeconds() int32 {
 func (x *CreateMySpeechSessionReply) GetScopes() []string {
 	if x != nil {
 		return x.Scopes
+	}
+	return nil
+}
+
+func (x *CreateMySpeechSessionReply) GetReqId() string {
+	if x != nil {
+		return x.ReqId
+	}
+	return ""
+}
+
+func (x *CreateMySpeechSessionReply) GetAsr() *MySpeechOffer {
+	if x != nil {
+		return x.Asr
 	}
 	return nil
 }
@@ -23941,7 +23990,7 @@ var File_shared_ai_v1_message_agent_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"\n" +
-	" shared/ai/v1/message_agent.proto\x12\fshared.ai.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bbuf/validate/validate.proto\x1a\"shared/ai/v1/message_binding.proto\"\xc6\x01\n" +
+	" shared/ai/v1/message_agent.proto\x12\fshared.ai.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bbuf/validate/validate.proto\x1a\"shared/ai/v1/message_binding.proto\x1a!shared/ai/v1/message_speech.proto\"\xc6\x01\n" +
 	"\x14ConfigCatalogRequest\x12Q\n" +
 	"\x0eexecution_mode\x18\x01 \x01(\tB*\xbaH'r%R\fmodel_directR\x0eexternal_agentR\x05agentR\rexecutionMode\x12\x1b\n" +
 	"\x04kind\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18@R\x04kind\x12\x1d\n" +
@@ -24111,8 +24160,9 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"\x0fconversation_id\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05 \x01(\xbf\x01R\x0econversationId\x12\x1f\n" +
 	"\x04page\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\x04page\x12&\n" +
-	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"w\n" +
-	"\x13MyMessageAttachment\x12\x12\n" +
+	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\x8d\x01\n" +
+	"\x13MyMessageAttachment\x12\x14\n" +
+	"\x05state\x18\x05 \x01(\tR\x05state\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1b\n" +
 	"\tmime_type\x18\x02 \x01(\tR\bmimeType\x12\x10\n" +
 	"\x03url\x18\x03 \x01(\tR\x03url\x12\x1d\n" +
@@ -24932,7 +24982,7 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"is_default\x18\f \x01(\bR\tisDefault\"\x80\x01\n" +
 	"\x19GetMySpeechProfileRequest\x12.\n" +
 	"\x0epublication_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\rpublicationId\x123\n" +
-	"\x11personal_agent_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\x0fpersonalAgentId\"\xdb\x03\n" +
+	"\x11personal_agent_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\x0fpersonalAgentId\"\x8a\x04\n" +
 	"\x17AgentSpeechProfileReply\x12\x19\n" +
 	"\bagent_id\x18\x01 \x01(\tR\aagentId\x12%\n" +
 	"\x0epublication_id\x18\x02 \x01(\tR\rpublicationId\x121\n" +
@@ -24943,7 +24993,9 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"\x12realtime_available\x18\a \x01(\bR\x11realtimeAvailable\x12G\n" +
 	"\vvoice_tones\x18\b \x03(\v2&.shared.ai.v1.AgentSpeechVoiceToneItemR\n" +
 	"voiceTones\x12P\n" +
-	"\x0edigital_humans\x18\t \x03(\v2).shared.ai.v1.AgentSpeechDigitalHumanItemR\rdigitalHumans\"\xdd\x03\n" +
+	"\x0edigital_humans\x18\t \x03(\v2).shared.ai.v1.AgentSpeechDigitalHumanItemR\rdigitalHumans\x12-\n" +
+	"\x03asr\x18\n" +
+	" \x01(\v2\x1b.shared.ai.v1.MySpeechOfferR\x03asr\"\xdd\x03\n" +
 	"\x13TextToSpeechRequest\x123\n" +
 	"\x06req_id\x18\t \x01(\tB\x1c\xbaH\x19r\x172\x15^[a-zA-Z0-9_-]{1,64}$R\x05reqId\x12$\n" +
 	"\bagent_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aagentId\x12+\n" +
@@ -24981,16 +25033,18 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"sampleRate\x12\x14\n" +
 	"\x05audio\x18\x06 \x01(\fR\x05audio\x12\x1f\n" +
 	"\vduration_ms\x18\a \x01(\x03R\n" +
-	"durationMs\"\x83\x02\n" +
+	"durationMs\"\xc7\x02\n" +
 	"\x1cCreateMySpeechSessionRequest\x12.\n" +
 	"\x0epublication_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\rpublicationId\x123\n" +
-	"\x11personal_agent_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\x0fpersonalAgentId\x12Q\n" +
-	"\x06scopes\x18\x03 \x03(\tB9\xbaH6\x92\x013\b\x01\x10\x03\x18\x01\"+r)R\n" +
+	"\x11personal_agent_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\x0fpersonalAgentId\x12@\n" +
+	"\x06scopes\x18\x03 \x03(\tB(\xbaH%\x92\x01\"\b\x01\x10\x01\x18\x01\"\x1ar\x18R\n" +
 	"speech:ttsR\n" +
-	"speech:asrR\x0fspeech:realtimeR\x06scopes\x12+\n" +
+	"speech:asrR\x06scopes\x12+\n" +
 	"\vttl_seconds\x18\x04 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xac\x02(\x00R\n" +
-	"ttlSeconds\"\xc5\x01\n" +
+	"ttlSeconds\x12\x1e\n" +
+	"\x06req_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(@R\x05reqId\x123\n" +
+	"\x11expected_quote_id\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\x0fexpectedQuoteId\"\x8b\x02\n" +
 	"\x1aCreateMySpeechSessionReply\x12!\n" +
 	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\x12\x10\n" +
 	"\x03jti\x18\x02 \x01(\tR\x03jti\x129\n" +
@@ -24998,7 +25052,9 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x1f\n" +
 	"\vttl_seconds\x18\x04 \x01(\x05R\n" +
 	"ttlSeconds\x12\x16\n" +
-	"\x06scopes\x18\x05 \x03(\tR\x06scopes\"\x88\x04\n" +
+	"\x06scopes\x18\x05 \x03(\tR\x06scopes\x12\x15\n" +
+	"\x06req_id\x18\x06 \x01(\tR\x05reqId\x12-\n" +
+	"\x03asr\x18\a \x01(\v2\x1b.shared.ai.v1.MySpeechOfferR\x03asr\"\x88\x04\n" +
 	"\rBoundAgentKey\x12&\n" +
 	"\x0fasset_tenant_id\x18\x01 \x01(\tR\rassetTenantId\x12\x19\n" +
 	"\bagent_id\x18\x02 \x01(\tR\aagentId\x12%\n" +
@@ -26752,7 +26808,8 @@ var file_shared_ai_v1_message_agent_proto_goTypes = []any{
 	nil,                                            // 272: shared.ai.v1.TranslateTextRequest.TextsEntry
 	nil,                                            // 273: shared.ai.v1.TranslateTextReply.TranslationsEntry
 	(*timestamppb.Timestamp)(nil),                  // 274: google.protobuf.Timestamp
-	(*AgentBindingRef)(nil),                        // 275: shared.ai.v1.AgentBindingRef
+	(*MySpeechOffer)(nil),                          // 275: shared.ai.v1.MySpeechOffer
+	(*AgentBindingRef)(nil),                        // 276: shared.ai.v1.AgentBindingRef
 }
 var file_shared_ai_v1_message_agent_proto_depIdxs = []int32{
 	1,   // 0: shared.ai.v1.ConfigCatalogReply.data:type_name -> shared.ai.v1.ConfigOption
@@ -26820,162 +26877,164 @@ var file_shared_ai_v1_message_agent_proto_depIdxs = []int32{
 	117, // 62: shared.ai.v1.ListAgentDigitalHumansReply.data:type_name -> shared.ai.v1.AgentDigitalHumanSummary
 	119, // 63: shared.ai.v1.AgentSpeechProfileReply.voice_tones:type_name -> shared.ai.v1.AgentSpeechVoiceToneItem
 	120, // 64: shared.ai.v1.AgentSpeechProfileReply.digital_humans:type_name -> shared.ai.v1.AgentSpeechDigitalHumanItem
-	274, // 65: shared.ai.v1.CreateMySpeechSessionReply.expires_at:type_name -> google.protobuf.Timestamp
-	275, // 66: shared.ai.v1.BoundAgentKey.binding:type_name -> shared.ai.v1.AgentBindingRef
-	131, // 67: shared.ai.v1.BoundMaterial.facts:type_name -> shared.ai.v1.BoundFact
-	274, // 68: shared.ai.v1.BoundFact.due_at:type_name -> google.protobuf.Timestamp
-	128, // 69: shared.ai.v1.BoundTurn.agent:type_name -> shared.ai.v1.BoundAgentKey
-	132, // 70: shared.ai.v1.BoundTurn.passages:type_name -> shared.ai.v1.BoundPassage
-	130, // 71: shared.ai.v1.BoundTurn.material:type_name -> shared.ai.v1.BoundMaterial
-	226, // 72: shared.ai.v1.BoundFlowInput.ticket:type_name -> shared.ai.v1.EvaluationTicket
-	133, // 73: shared.ai.v1.BoundFlowInput.turn:type_name -> shared.ai.v1.BoundTurn
-	135, // 74: shared.ai.v1.BoundFlowInput.permit:type_name -> shared.ai.v1.BoundFlowPermit
-	274, // 75: shared.ai.v1.BoundFlowPermit.issued_at:type_name -> google.protobuf.Timestamp
-	135, // 76: shared.ai.v1.BoundFlowOutput.challenge:type_name -> shared.ai.v1.BoundFlowPermit
-	137, // 77: shared.ai.v1.BoundFlowOutput.answer:type_name -> shared.ai.v1.BoundAnswer
-	129, // 78: shared.ai.v1.BoundAnswer.agent:type_name -> shared.ai.v1.BoundAgentState
-	274, // 79: shared.ai.v1.AgentGrantItem.expires_at:type_name -> google.protobuf.Timestamp
-	140, // 80: shared.ai.v1.ListAgentGrantsReply.data:type_name -> shared.ai.v1.AgentGrantItem
-	274, // 81: shared.ai.v1.TrialPlan.until:type_name -> google.protobuf.Timestamp
-	274, // 82: shared.ai.v1.ReadonlyTrialPlan.expires_at:type_name -> google.protobuf.Timestamp
-	150, // 83: shared.ai.v1.AgentTrialSpec.project:type_name -> shared.ai.v1.ProjectTrialTarget
-	162, // 84: shared.ai.v1.AgentTrialTarget.target:type_name -> shared.ai.v1.EvalTarget
-	173, // 85: shared.ai.v1.AgentTrialTarget.samples:type_name -> shared.ai.v1.KnowledgeTrialSample
-	153, // 86: shared.ai.v1.AgentTrialPlan.targets:type_name -> shared.ai.v1.AgentTrialTarget
-	274, // 87: shared.ai.v1.AgentTrialPlan.expires_at:type_name -> google.protobuf.Timestamp
-	162, // 88: shared.ai.v1.AgentTrialPlan.target:type_name -> shared.ai.v1.EvalTarget
-	162, // 89: shared.ai.v1.AgentTrialReport.target:type_name -> shared.ai.v1.EvalTarget
-	157, // 90: shared.ai.v1.AgentTrialReport.steps:type_name -> shared.ai.v1.AgentTrialStep
-	158, // 91: shared.ai.v1.AgentTrialRun.report:type_name -> shared.ai.v1.AgentTrialReport
-	158, // 92: shared.ai.v1.AgentTrialRun.compared:type_name -> shared.ai.v1.AgentTrialReport
-	160, // 93: shared.ai.v1.EvalSpec.targets:type_name -> shared.ai.v1.EvalChoice
-	152, // 94: shared.ai.v1.EvalTarget.definition:type_name -> shared.ai.v1.AgentTrialDefinition
-	162, // 95: shared.ai.v1.EvalPlan.targets:type_name -> shared.ai.v1.EvalTarget
-	274, // 96: shared.ai.v1.EvalPlan.expires_at:type_name -> google.protobuf.Timestamp
-	274, // 97: shared.ai.v1.EvalPlan.deadline:type_name -> google.protobuf.Timestamp
-	274, // 98: shared.ai.v1.EvalPlan.review_until:type_name -> google.protobuf.Timestamp
-	274, // 99: shared.ai.v1.ReviewFact.due_at:type_name -> google.protobuf.Timestamp
-	165, // 100: shared.ai.v1.ReviewMaterialView.facts:type_name -> shared.ai.v1.ReviewFact
-	166, // 101: shared.ai.v1.ReviewMaterialView.score_rows:type_name -> shared.ai.v1.ScoreRow
-	274, // 102: shared.ai.v1.EvalProgress.deadline:type_name -> google.protobuf.Timestamp
-	173, // 103: shared.ai.v1.KnowledgeTrialTarget.samples:type_name -> shared.ai.v1.KnowledgeTrialSample
-	172, // 104: shared.ai.v1.KnowledgeTrialPlan.targets:type_name -> shared.ai.v1.KnowledgeTrialTarget
-	274, // 105: shared.ai.v1.KnowledgeTrialPlan.expires_at:type_name -> google.protobuf.Timestamp
-	172, // 106: shared.ai.v1.KnowledgeTrialPlan.target:type_name -> shared.ai.v1.KnowledgeTrialTarget
-	177, // 107: shared.ai.v1.KnowledgeTrialHit.lanes:type_name -> shared.ai.v1.KnowledgeTrialRank
-	178, // 108: shared.ai.v1.KnowledgeTrialResult.hits:type_name -> shared.ai.v1.KnowledgeTrialHit
-	180, // 109: shared.ai.v1.KnowledgeTrialResult.cuts:type_name -> shared.ai.v1.KnowledgeTrialCut
-	179, // 110: shared.ai.v1.KnowledgeTrialResult.intents:type_name -> shared.ai.v1.KnowledgeTrialIntent
-	181, // 111: shared.ai.v1.KnowledgeTrialRun.report:type_name -> shared.ai.v1.KnowledgeTrialResult
-	181, // 112: shared.ai.v1.KnowledgeTrialRun.compared:type_name -> shared.ai.v1.KnowledgeTrialResult
-	174, // 113: shared.ai.v1.GroundedTrialPlan.search:type_name -> shared.ai.v1.KnowledgeTrialPlan
-	181, // 114: shared.ai.v1.GroundedTrialReport.search:type_name -> shared.ai.v1.KnowledgeTrialResult
-	188, // 115: shared.ai.v1.GroundedTrialReport.parts:type_name -> shared.ai.v1.GroundedTrialPart
-	189, // 116: shared.ai.v1.GroundedTrialRun.report:type_name -> shared.ai.v1.GroundedTrialReport
-	187, // 117: shared.ai.v1.GroundedTrialRun.claims:type_name -> shared.ai.v1.GroundedTrialClaim
-	189, // 118: shared.ai.v1.GroundedTrialRun.compared:type_name -> shared.ai.v1.GroundedTrialReport
-	193, // 119: shared.ai.v1.TrialRun.steps:type_name -> shared.ai.v1.TrialStep
-	274, // 120: shared.ai.v1.TrialRun.expires_at:type_name -> google.protobuf.Timestamp
-	194, // 121: shared.ai.v1.TrialComparison.left:type_name -> shared.ai.v1.TrialRun
-	194, // 122: shared.ai.v1.TrialComparison.right:type_name -> shared.ai.v1.TrialRun
-	204, // 123: shared.ai.v1.MyTaskList.data:type_name -> shared.ai.v1.MyTaskProgress
-	274, // 124: shared.ai.v1.ListRunsRequest.from_at:type_name -> google.protobuf.Timestamp
-	274, // 125: shared.ai.v1.ListRunsRequest.until_at:type_name -> google.protobuf.Timestamp
-	208, // 126: shared.ai.v1.ListRunsReply.data:type_name -> shared.ai.v1.RunSummary
-	274, // 127: shared.ai.v1.RunSummary.started_at:type_name -> google.protobuf.Timestamp
-	274, // 128: shared.ai.v1.RunSummary.ended_at:type_name -> google.protobuf.Timestamp
-	138, // 129: shared.ai.v1.BoundDiagnosticsRequest.origin:type_name -> shared.ai.v1.LookupRunByCommandRequest
-	212, // 130: shared.ai.v1.ListStepsReply.data:type_name -> shared.ai.v1.RunStep
-	274, // 131: shared.ai.v1.RunStep.started_at:type_name -> google.protobuf.Timestamp
-	215, // 132: shared.ai.v1.GetEvidenceReply.data:type_name -> shared.ai.v1.RunEvidenceItem
-	138, // 133: shared.ai.v1.RunChargeRef.origin:type_name -> shared.ai.v1.LookupRunByCommandRequest
-	128, // 134: shared.ai.v1.RunChargeRef.target:type_name -> shared.ai.v1.BoundAgentKey
-	216, // 135: shared.ai.v1.RunChargesRequest.data:type_name -> shared.ai.v1.RunChargeRef
-	219, // 136: shared.ai.v1.RunChargesReply.data:type_name -> shared.ai.v1.RunCharge
-	220, // 137: shared.ai.v1.RunCharge.steps:type_name -> shared.ai.v1.RunChargeStep
-	274, // 138: shared.ai.v1.RunChargeStep.observed_at:type_name -> google.protobuf.Timestamp
-	222, // 139: shared.ai.v1.SourceTrialFrame.open:type_name -> shared.ai.v1.SourceTrialOpen
-	225, // 140: shared.ai.v1.SourceTrialFrame.result:type_name -> shared.ai.v1.SourceTrialResult
-	151, // 141: shared.ai.v1.SourceTrialOpen.prepare:type_name -> shared.ai.v1.AgentTrialSpec
-	155, // 142: shared.ai.v1.SourceTrialOpen.start:type_name -> shared.ai.v1.StartAgentTrialRequest
-	156, // 143: shared.ai.v1.SourceTrialOpen.get:type_name -> shared.ai.v1.AgentTrialKey
-	192, // 144: shared.ai.v1.SourceTrialOpen.cancel:type_name -> shared.ai.v1.TrialKey
-	224, // 145: shared.ai.v1.SourceTrialEvent.challenge:type_name -> shared.ai.v1.SourceTrialChallenge
-	154, // 146: shared.ai.v1.SourceTrialEvent.plan:type_name -> shared.ai.v1.AgentTrialPlan
-	159, // 147: shared.ai.v1.SourceTrialEvent.run:type_name -> shared.ai.v1.AgentTrialRun
-	274, // 148: shared.ai.v1.SourceTrialChallenge.deadline:type_name -> google.protobuf.Timestamp
-	224, // 149: shared.ai.v1.SourceTrialResult.challenge:type_name -> shared.ai.v1.SourceTrialChallenge
-	274, // 150: shared.ai.v1.SourceTrialResult.expires_at:type_name -> google.protobuf.Timestamp
-	227, // 151: shared.ai.v1.StepTrialPlan.spec:type_name -> shared.ai.v1.StepTrialSpec
-	274, // 152: shared.ai.v1.StepTrialPlan.until:type_name -> google.protobuf.Timestamp
-	228, // 153: shared.ai.v1.StepTrialPlan.fixture:type_name -> shared.ai.v1.StepTrialFixture
-	227, // 154: shared.ai.v1.StartStepTrialRequest.spec:type_name -> shared.ai.v1.StepTrialSpec
-	274, // 155: shared.ai.v1.StepTrialRun.expires_at:type_name -> google.protobuf.Timestamp
-	229, // 156: shared.ai.v1.StepTrialRun.definition:type_name -> shared.ai.v1.StepTrialPlan
-	233, // 157: shared.ai.v1.StepTrialRun.observation:type_name -> shared.ai.v1.StepObservation
-	234, // 158: shared.ai.v1.StepTrialDiff.left:type_name -> shared.ai.v1.StepTrialRun
-	234, // 159: shared.ai.v1.StepTrialDiff.right:type_name -> shared.ai.v1.StepTrialRun
-	227, // 160: shared.ai.v1.StepTrialExchange.prepare:type_name -> shared.ai.v1.StepTrialSpec
-	230, // 161: shared.ai.v1.StepTrialExchange.start:type_name -> shared.ai.v1.StartStepTrialRequest
-	231, // 162: shared.ai.v1.StepTrialExchange.get:type_name -> shared.ai.v1.StepTrialKey
-	232, // 163: shared.ai.v1.StepTrialExchange.cancel:type_name -> shared.ai.v1.StepTrialCancel
-	235, // 164: shared.ai.v1.StepTrialExchange.compare:type_name -> shared.ai.v1.StepTrialPair
-	228, // 165: shared.ai.v1.StepTrialExchange.fixture:type_name -> shared.ai.v1.StepTrialFixture
-	233, // 166: shared.ai.v1.StepTrialExchange.observation:type_name -> shared.ai.v1.StepObservation
-	229, // 167: shared.ai.v1.StepTrialReply.plan:type_name -> shared.ai.v1.StepTrialPlan
-	234, // 168: shared.ai.v1.StepTrialReply.run:type_name -> shared.ai.v1.StepTrialRun
-	236, // 169: shared.ai.v1.StepTrialReply.diff:type_name -> shared.ai.v1.StepTrialDiff
-	274, // 170: shared.ai.v1.StepTrialReply.deadline_at:type_name -> google.protobuf.Timestamp
-	227, // 171: shared.ai.v1.LiveStepSpec.step:type_name -> shared.ai.v1.StepTrialSpec
-	239, // 172: shared.ai.v1.LiveStepPlan.spec:type_name -> shared.ai.v1.LiveStepSpec
-	274, // 173: shared.ai.v1.LiveStepPlan.until:type_name -> google.protobuf.Timestamp
-	240, // 174: shared.ai.v1.LiveStepRun.definition:type_name -> shared.ai.v1.LiveStepPlan
-	274, // 175: shared.ai.v1.LiveStepRun.expires_at:type_name -> google.protobuf.Timestamp
-	232, // 176: shared.ai.v1.LiveStepPair.left:type_name -> shared.ai.v1.StepTrialCancel
-	232, // 177: shared.ai.v1.LiveStepPair.right:type_name -> shared.ai.v1.StepTrialCancel
-	242, // 178: shared.ai.v1.LiveStepDiff.left:type_name -> shared.ai.v1.LiveStepRun
-	242, // 179: shared.ai.v1.LiveStepDiff.right:type_name -> shared.ai.v1.LiveStepRun
-	249, // 180: shared.ai.v1.MemberMyTaskList.data:type_name -> shared.ai.v1.MemberMyTaskProgress
-	274, // 181: shared.ai.v1.MemberMyConversationInfo.updated_at:type_name -> google.protobuf.Timestamp
-	251, // 182: shared.ai.v1.MemberMyConversationList.data:type_name -> shared.ai.v1.MemberMyConversationInfo
-	275, // 183: shared.ai.v1.CheckBoundAgentRequest.binding:type_name -> shared.ai.v1.AgentBindingRef
-	129, // 184: shared.ai.v1.RunBoundAgentResponse.agent:type_name -> shared.ai.v1.BoundAgentState
-	128, // 185: shared.ai.v1.RunBoundAgentRequest.agent:type_name -> shared.ai.v1.BoundAgentKey
-	132, // 186: shared.ai.v1.RunBoundAgentRequest.passages:type_name -> shared.ai.v1.BoundPassage
-	130, // 187: shared.ai.v1.RunBoundAgentRequest.material:type_name -> shared.ai.v1.BoundMaterial
-	135, // 188: shared.ai.v1.StreamBoundFlowResponse.challenge:type_name -> shared.ai.v1.BoundFlowPermit
-	137, // 189: shared.ai.v1.StreamBoundFlowResponse.answer:type_name -> shared.ai.v1.BoundAnswer
-	226, // 190: shared.ai.v1.StreamBoundFlowRequest.ticket:type_name -> shared.ai.v1.EvaluationTicket
-	133, // 191: shared.ai.v1.StreamBoundFlowRequest.turn:type_name -> shared.ai.v1.BoundTurn
-	135, // 192: shared.ai.v1.StreamBoundFlowRequest.permit:type_name -> shared.ai.v1.BoundFlowPermit
-	212, // 193: shared.ai.v1.ListBoundStepsResponse.data:type_name -> shared.ai.v1.RunStep
-	138, // 194: shared.ai.v1.ListBoundStepsRequest.origin:type_name -> shared.ai.v1.LookupRunByCommandRequest
-	215, // 195: shared.ai.v1.GetBoundEvidenceResponse.data:type_name -> shared.ai.v1.RunEvidenceItem
-	138, // 196: shared.ai.v1.GetBoundEvidenceRequest.origin:type_name -> shared.ai.v1.LookupRunByCommandRequest
-	219, // 197: shared.ai.v1.BatchRunChargesResponse.data:type_name -> shared.ai.v1.RunCharge
-	216, // 198: shared.ai.v1.BatchRunChargesRequest.data:type_name -> shared.ai.v1.RunChargeRef
-	274, // 199: shared.ai.v1.IssueAccessTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
-	224, // 200: shared.ai.v1.ExchangeSourceTrialResponse.challenge:type_name -> shared.ai.v1.SourceTrialChallenge
-	154, // 201: shared.ai.v1.ExchangeSourceTrialResponse.plan:type_name -> shared.ai.v1.AgentTrialPlan
-	159, // 202: shared.ai.v1.ExchangeSourceTrialResponse.run:type_name -> shared.ai.v1.AgentTrialRun
-	222, // 203: shared.ai.v1.ExchangeSourceTrialRequest.open:type_name -> shared.ai.v1.SourceTrialOpen
-	225, // 204: shared.ai.v1.ExchangeSourceTrialRequest.result:type_name -> shared.ai.v1.SourceTrialResult
-	229, // 205: shared.ai.v1.ExchangeStepTrialResponse.plan:type_name -> shared.ai.v1.StepTrialPlan
-	234, // 206: shared.ai.v1.ExchangeStepTrialResponse.run:type_name -> shared.ai.v1.StepTrialRun
-	236, // 207: shared.ai.v1.ExchangeStepTrialResponse.diff:type_name -> shared.ai.v1.StepTrialDiff
-	274, // 208: shared.ai.v1.ExchangeStepTrialResponse.deadline_at:type_name -> google.protobuf.Timestamp
-	227, // 209: shared.ai.v1.ExchangeStepTrialRequest.prepare:type_name -> shared.ai.v1.StepTrialSpec
-	230, // 210: shared.ai.v1.ExchangeStepTrialRequest.start:type_name -> shared.ai.v1.StartStepTrialRequest
-	231, // 211: shared.ai.v1.ExchangeStepTrialRequest.get:type_name -> shared.ai.v1.StepTrialKey
-	232, // 212: shared.ai.v1.ExchangeStepTrialRequest.cancel:type_name -> shared.ai.v1.StepTrialCancel
-	235, // 213: shared.ai.v1.ExchangeStepTrialRequest.compare:type_name -> shared.ai.v1.StepTrialPair
-	228, // 214: shared.ai.v1.ExchangeStepTrialRequest.fixture:type_name -> shared.ai.v1.StepTrialFixture
-	233, // 215: shared.ai.v1.ExchangeStepTrialRequest.observation:type_name -> shared.ai.v1.StepObservation
-	216, // [216:216] is the sub-list for method output_type
-	216, // [216:216] is the sub-list for method input_type
-	216, // [216:216] is the sub-list for extension type_name
-	216, // [216:216] is the sub-list for extension extendee
-	0,   // [0:216] is the sub-list for field type_name
+	275, // 65: shared.ai.v1.AgentSpeechProfileReply.asr:type_name -> shared.ai.v1.MySpeechOffer
+	274, // 66: shared.ai.v1.CreateMySpeechSessionReply.expires_at:type_name -> google.protobuf.Timestamp
+	275, // 67: shared.ai.v1.CreateMySpeechSessionReply.asr:type_name -> shared.ai.v1.MySpeechOffer
+	276, // 68: shared.ai.v1.BoundAgentKey.binding:type_name -> shared.ai.v1.AgentBindingRef
+	131, // 69: shared.ai.v1.BoundMaterial.facts:type_name -> shared.ai.v1.BoundFact
+	274, // 70: shared.ai.v1.BoundFact.due_at:type_name -> google.protobuf.Timestamp
+	128, // 71: shared.ai.v1.BoundTurn.agent:type_name -> shared.ai.v1.BoundAgentKey
+	132, // 72: shared.ai.v1.BoundTurn.passages:type_name -> shared.ai.v1.BoundPassage
+	130, // 73: shared.ai.v1.BoundTurn.material:type_name -> shared.ai.v1.BoundMaterial
+	226, // 74: shared.ai.v1.BoundFlowInput.ticket:type_name -> shared.ai.v1.EvaluationTicket
+	133, // 75: shared.ai.v1.BoundFlowInput.turn:type_name -> shared.ai.v1.BoundTurn
+	135, // 76: shared.ai.v1.BoundFlowInput.permit:type_name -> shared.ai.v1.BoundFlowPermit
+	274, // 77: shared.ai.v1.BoundFlowPermit.issued_at:type_name -> google.protobuf.Timestamp
+	135, // 78: shared.ai.v1.BoundFlowOutput.challenge:type_name -> shared.ai.v1.BoundFlowPermit
+	137, // 79: shared.ai.v1.BoundFlowOutput.answer:type_name -> shared.ai.v1.BoundAnswer
+	129, // 80: shared.ai.v1.BoundAnswer.agent:type_name -> shared.ai.v1.BoundAgentState
+	274, // 81: shared.ai.v1.AgentGrantItem.expires_at:type_name -> google.protobuf.Timestamp
+	140, // 82: shared.ai.v1.ListAgentGrantsReply.data:type_name -> shared.ai.v1.AgentGrantItem
+	274, // 83: shared.ai.v1.TrialPlan.until:type_name -> google.protobuf.Timestamp
+	274, // 84: shared.ai.v1.ReadonlyTrialPlan.expires_at:type_name -> google.protobuf.Timestamp
+	150, // 85: shared.ai.v1.AgentTrialSpec.project:type_name -> shared.ai.v1.ProjectTrialTarget
+	162, // 86: shared.ai.v1.AgentTrialTarget.target:type_name -> shared.ai.v1.EvalTarget
+	173, // 87: shared.ai.v1.AgentTrialTarget.samples:type_name -> shared.ai.v1.KnowledgeTrialSample
+	153, // 88: shared.ai.v1.AgentTrialPlan.targets:type_name -> shared.ai.v1.AgentTrialTarget
+	274, // 89: shared.ai.v1.AgentTrialPlan.expires_at:type_name -> google.protobuf.Timestamp
+	162, // 90: shared.ai.v1.AgentTrialPlan.target:type_name -> shared.ai.v1.EvalTarget
+	162, // 91: shared.ai.v1.AgentTrialReport.target:type_name -> shared.ai.v1.EvalTarget
+	157, // 92: shared.ai.v1.AgentTrialReport.steps:type_name -> shared.ai.v1.AgentTrialStep
+	158, // 93: shared.ai.v1.AgentTrialRun.report:type_name -> shared.ai.v1.AgentTrialReport
+	158, // 94: shared.ai.v1.AgentTrialRun.compared:type_name -> shared.ai.v1.AgentTrialReport
+	160, // 95: shared.ai.v1.EvalSpec.targets:type_name -> shared.ai.v1.EvalChoice
+	152, // 96: shared.ai.v1.EvalTarget.definition:type_name -> shared.ai.v1.AgentTrialDefinition
+	162, // 97: shared.ai.v1.EvalPlan.targets:type_name -> shared.ai.v1.EvalTarget
+	274, // 98: shared.ai.v1.EvalPlan.expires_at:type_name -> google.protobuf.Timestamp
+	274, // 99: shared.ai.v1.EvalPlan.deadline:type_name -> google.protobuf.Timestamp
+	274, // 100: shared.ai.v1.EvalPlan.review_until:type_name -> google.protobuf.Timestamp
+	274, // 101: shared.ai.v1.ReviewFact.due_at:type_name -> google.protobuf.Timestamp
+	165, // 102: shared.ai.v1.ReviewMaterialView.facts:type_name -> shared.ai.v1.ReviewFact
+	166, // 103: shared.ai.v1.ReviewMaterialView.score_rows:type_name -> shared.ai.v1.ScoreRow
+	274, // 104: shared.ai.v1.EvalProgress.deadline:type_name -> google.protobuf.Timestamp
+	173, // 105: shared.ai.v1.KnowledgeTrialTarget.samples:type_name -> shared.ai.v1.KnowledgeTrialSample
+	172, // 106: shared.ai.v1.KnowledgeTrialPlan.targets:type_name -> shared.ai.v1.KnowledgeTrialTarget
+	274, // 107: shared.ai.v1.KnowledgeTrialPlan.expires_at:type_name -> google.protobuf.Timestamp
+	172, // 108: shared.ai.v1.KnowledgeTrialPlan.target:type_name -> shared.ai.v1.KnowledgeTrialTarget
+	177, // 109: shared.ai.v1.KnowledgeTrialHit.lanes:type_name -> shared.ai.v1.KnowledgeTrialRank
+	178, // 110: shared.ai.v1.KnowledgeTrialResult.hits:type_name -> shared.ai.v1.KnowledgeTrialHit
+	180, // 111: shared.ai.v1.KnowledgeTrialResult.cuts:type_name -> shared.ai.v1.KnowledgeTrialCut
+	179, // 112: shared.ai.v1.KnowledgeTrialResult.intents:type_name -> shared.ai.v1.KnowledgeTrialIntent
+	181, // 113: shared.ai.v1.KnowledgeTrialRun.report:type_name -> shared.ai.v1.KnowledgeTrialResult
+	181, // 114: shared.ai.v1.KnowledgeTrialRun.compared:type_name -> shared.ai.v1.KnowledgeTrialResult
+	174, // 115: shared.ai.v1.GroundedTrialPlan.search:type_name -> shared.ai.v1.KnowledgeTrialPlan
+	181, // 116: shared.ai.v1.GroundedTrialReport.search:type_name -> shared.ai.v1.KnowledgeTrialResult
+	188, // 117: shared.ai.v1.GroundedTrialReport.parts:type_name -> shared.ai.v1.GroundedTrialPart
+	189, // 118: shared.ai.v1.GroundedTrialRun.report:type_name -> shared.ai.v1.GroundedTrialReport
+	187, // 119: shared.ai.v1.GroundedTrialRun.claims:type_name -> shared.ai.v1.GroundedTrialClaim
+	189, // 120: shared.ai.v1.GroundedTrialRun.compared:type_name -> shared.ai.v1.GroundedTrialReport
+	193, // 121: shared.ai.v1.TrialRun.steps:type_name -> shared.ai.v1.TrialStep
+	274, // 122: shared.ai.v1.TrialRun.expires_at:type_name -> google.protobuf.Timestamp
+	194, // 123: shared.ai.v1.TrialComparison.left:type_name -> shared.ai.v1.TrialRun
+	194, // 124: shared.ai.v1.TrialComparison.right:type_name -> shared.ai.v1.TrialRun
+	204, // 125: shared.ai.v1.MyTaskList.data:type_name -> shared.ai.v1.MyTaskProgress
+	274, // 126: shared.ai.v1.ListRunsRequest.from_at:type_name -> google.protobuf.Timestamp
+	274, // 127: shared.ai.v1.ListRunsRequest.until_at:type_name -> google.protobuf.Timestamp
+	208, // 128: shared.ai.v1.ListRunsReply.data:type_name -> shared.ai.v1.RunSummary
+	274, // 129: shared.ai.v1.RunSummary.started_at:type_name -> google.protobuf.Timestamp
+	274, // 130: shared.ai.v1.RunSummary.ended_at:type_name -> google.protobuf.Timestamp
+	138, // 131: shared.ai.v1.BoundDiagnosticsRequest.origin:type_name -> shared.ai.v1.LookupRunByCommandRequest
+	212, // 132: shared.ai.v1.ListStepsReply.data:type_name -> shared.ai.v1.RunStep
+	274, // 133: shared.ai.v1.RunStep.started_at:type_name -> google.protobuf.Timestamp
+	215, // 134: shared.ai.v1.GetEvidenceReply.data:type_name -> shared.ai.v1.RunEvidenceItem
+	138, // 135: shared.ai.v1.RunChargeRef.origin:type_name -> shared.ai.v1.LookupRunByCommandRequest
+	128, // 136: shared.ai.v1.RunChargeRef.target:type_name -> shared.ai.v1.BoundAgentKey
+	216, // 137: shared.ai.v1.RunChargesRequest.data:type_name -> shared.ai.v1.RunChargeRef
+	219, // 138: shared.ai.v1.RunChargesReply.data:type_name -> shared.ai.v1.RunCharge
+	220, // 139: shared.ai.v1.RunCharge.steps:type_name -> shared.ai.v1.RunChargeStep
+	274, // 140: shared.ai.v1.RunChargeStep.observed_at:type_name -> google.protobuf.Timestamp
+	222, // 141: shared.ai.v1.SourceTrialFrame.open:type_name -> shared.ai.v1.SourceTrialOpen
+	225, // 142: shared.ai.v1.SourceTrialFrame.result:type_name -> shared.ai.v1.SourceTrialResult
+	151, // 143: shared.ai.v1.SourceTrialOpen.prepare:type_name -> shared.ai.v1.AgentTrialSpec
+	155, // 144: shared.ai.v1.SourceTrialOpen.start:type_name -> shared.ai.v1.StartAgentTrialRequest
+	156, // 145: shared.ai.v1.SourceTrialOpen.get:type_name -> shared.ai.v1.AgentTrialKey
+	192, // 146: shared.ai.v1.SourceTrialOpen.cancel:type_name -> shared.ai.v1.TrialKey
+	224, // 147: shared.ai.v1.SourceTrialEvent.challenge:type_name -> shared.ai.v1.SourceTrialChallenge
+	154, // 148: shared.ai.v1.SourceTrialEvent.plan:type_name -> shared.ai.v1.AgentTrialPlan
+	159, // 149: shared.ai.v1.SourceTrialEvent.run:type_name -> shared.ai.v1.AgentTrialRun
+	274, // 150: shared.ai.v1.SourceTrialChallenge.deadline:type_name -> google.protobuf.Timestamp
+	224, // 151: shared.ai.v1.SourceTrialResult.challenge:type_name -> shared.ai.v1.SourceTrialChallenge
+	274, // 152: shared.ai.v1.SourceTrialResult.expires_at:type_name -> google.protobuf.Timestamp
+	227, // 153: shared.ai.v1.StepTrialPlan.spec:type_name -> shared.ai.v1.StepTrialSpec
+	274, // 154: shared.ai.v1.StepTrialPlan.until:type_name -> google.protobuf.Timestamp
+	228, // 155: shared.ai.v1.StepTrialPlan.fixture:type_name -> shared.ai.v1.StepTrialFixture
+	227, // 156: shared.ai.v1.StartStepTrialRequest.spec:type_name -> shared.ai.v1.StepTrialSpec
+	274, // 157: shared.ai.v1.StepTrialRun.expires_at:type_name -> google.protobuf.Timestamp
+	229, // 158: shared.ai.v1.StepTrialRun.definition:type_name -> shared.ai.v1.StepTrialPlan
+	233, // 159: shared.ai.v1.StepTrialRun.observation:type_name -> shared.ai.v1.StepObservation
+	234, // 160: shared.ai.v1.StepTrialDiff.left:type_name -> shared.ai.v1.StepTrialRun
+	234, // 161: shared.ai.v1.StepTrialDiff.right:type_name -> shared.ai.v1.StepTrialRun
+	227, // 162: shared.ai.v1.StepTrialExchange.prepare:type_name -> shared.ai.v1.StepTrialSpec
+	230, // 163: shared.ai.v1.StepTrialExchange.start:type_name -> shared.ai.v1.StartStepTrialRequest
+	231, // 164: shared.ai.v1.StepTrialExchange.get:type_name -> shared.ai.v1.StepTrialKey
+	232, // 165: shared.ai.v1.StepTrialExchange.cancel:type_name -> shared.ai.v1.StepTrialCancel
+	235, // 166: shared.ai.v1.StepTrialExchange.compare:type_name -> shared.ai.v1.StepTrialPair
+	228, // 167: shared.ai.v1.StepTrialExchange.fixture:type_name -> shared.ai.v1.StepTrialFixture
+	233, // 168: shared.ai.v1.StepTrialExchange.observation:type_name -> shared.ai.v1.StepObservation
+	229, // 169: shared.ai.v1.StepTrialReply.plan:type_name -> shared.ai.v1.StepTrialPlan
+	234, // 170: shared.ai.v1.StepTrialReply.run:type_name -> shared.ai.v1.StepTrialRun
+	236, // 171: shared.ai.v1.StepTrialReply.diff:type_name -> shared.ai.v1.StepTrialDiff
+	274, // 172: shared.ai.v1.StepTrialReply.deadline_at:type_name -> google.protobuf.Timestamp
+	227, // 173: shared.ai.v1.LiveStepSpec.step:type_name -> shared.ai.v1.StepTrialSpec
+	239, // 174: shared.ai.v1.LiveStepPlan.spec:type_name -> shared.ai.v1.LiveStepSpec
+	274, // 175: shared.ai.v1.LiveStepPlan.until:type_name -> google.protobuf.Timestamp
+	240, // 176: shared.ai.v1.LiveStepRun.definition:type_name -> shared.ai.v1.LiveStepPlan
+	274, // 177: shared.ai.v1.LiveStepRun.expires_at:type_name -> google.protobuf.Timestamp
+	232, // 178: shared.ai.v1.LiveStepPair.left:type_name -> shared.ai.v1.StepTrialCancel
+	232, // 179: shared.ai.v1.LiveStepPair.right:type_name -> shared.ai.v1.StepTrialCancel
+	242, // 180: shared.ai.v1.LiveStepDiff.left:type_name -> shared.ai.v1.LiveStepRun
+	242, // 181: shared.ai.v1.LiveStepDiff.right:type_name -> shared.ai.v1.LiveStepRun
+	249, // 182: shared.ai.v1.MemberMyTaskList.data:type_name -> shared.ai.v1.MemberMyTaskProgress
+	274, // 183: shared.ai.v1.MemberMyConversationInfo.updated_at:type_name -> google.protobuf.Timestamp
+	251, // 184: shared.ai.v1.MemberMyConversationList.data:type_name -> shared.ai.v1.MemberMyConversationInfo
+	276, // 185: shared.ai.v1.CheckBoundAgentRequest.binding:type_name -> shared.ai.v1.AgentBindingRef
+	129, // 186: shared.ai.v1.RunBoundAgentResponse.agent:type_name -> shared.ai.v1.BoundAgentState
+	128, // 187: shared.ai.v1.RunBoundAgentRequest.agent:type_name -> shared.ai.v1.BoundAgentKey
+	132, // 188: shared.ai.v1.RunBoundAgentRequest.passages:type_name -> shared.ai.v1.BoundPassage
+	130, // 189: shared.ai.v1.RunBoundAgentRequest.material:type_name -> shared.ai.v1.BoundMaterial
+	135, // 190: shared.ai.v1.StreamBoundFlowResponse.challenge:type_name -> shared.ai.v1.BoundFlowPermit
+	137, // 191: shared.ai.v1.StreamBoundFlowResponse.answer:type_name -> shared.ai.v1.BoundAnswer
+	226, // 192: shared.ai.v1.StreamBoundFlowRequest.ticket:type_name -> shared.ai.v1.EvaluationTicket
+	133, // 193: shared.ai.v1.StreamBoundFlowRequest.turn:type_name -> shared.ai.v1.BoundTurn
+	135, // 194: shared.ai.v1.StreamBoundFlowRequest.permit:type_name -> shared.ai.v1.BoundFlowPermit
+	212, // 195: shared.ai.v1.ListBoundStepsResponse.data:type_name -> shared.ai.v1.RunStep
+	138, // 196: shared.ai.v1.ListBoundStepsRequest.origin:type_name -> shared.ai.v1.LookupRunByCommandRequest
+	215, // 197: shared.ai.v1.GetBoundEvidenceResponse.data:type_name -> shared.ai.v1.RunEvidenceItem
+	138, // 198: shared.ai.v1.GetBoundEvidenceRequest.origin:type_name -> shared.ai.v1.LookupRunByCommandRequest
+	219, // 199: shared.ai.v1.BatchRunChargesResponse.data:type_name -> shared.ai.v1.RunCharge
+	216, // 200: shared.ai.v1.BatchRunChargesRequest.data:type_name -> shared.ai.v1.RunChargeRef
+	274, // 201: shared.ai.v1.IssueAccessTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
+	224, // 202: shared.ai.v1.ExchangeSourceTrialResponse.challenge:type_name -> shared.ai.v1.SourceTrialChallenge
+	154, // 203: shared.ai.v1.ExchangeSourceTrialResponse.plan:type_name -> shared.ai.v1.AgentTrialPlan
+	159, // 204: shared.ai.v1.ExchangeSourceTrialResponse.run:type_name -> shared.ai.v1.AgentTrialRun
+	222, // 205: shared.ai.v1.ExchangeSourceTrialRequest.open:type_name -> shared.ai.v1.SourceTrialOpen
+	225, // 206: shared.ai.v1.ExchangeSourceTrialRequest.result:type_name -> shared.ai.v1.SourceTrialResult
+	229, // 207: shared.ai.v1.ExchangeStepTrialResponse.plan:type_name -> shared.ai.v1.StepTrialPlan
+	234, // 208: shared.ai.v1.ExchangeStepTrialResponse.run:type_name -> shared.ai.v1.StepTrialRun
+	236, // 209: shared.ai.v1.ExchangeStepTrialResponse.diff:type_name -> shared.ai.v1.StepTrialDiff
+	274, // 210: shared.ai.v1.ExchangeStepTrialResponse.deadline_at:type_name -> google.protobuf.Timestamp
+	227, // 211: shared.ai.v1.ExchangeStepTrialRequest.prepare:type_name -> shared.ai.v1.StepTrialSpec
+	230, // 212: shared.ai.v1.ExchangeStepTrialRequest.start:type_name -> shared.ai.v1.StartStepTrialRequest
+	231, // 213: shared.ai.v1.ExchangeStepTrialRequest.get:type_name -> shared.ai.v1.StepTrialKey
+	232, // 214: shared.ai.v1.ExchangeStepTrialRequest.cancel:type_name -> shared.ai.v1.StepTrialCancel
+	235, // 215: shared.ai.v1.ExchangeStepTrialRequest.compare:type_name -> shared.ai.v1.StepTrialPair
+	228, // 216: shared.ai.v1.ExchangeStepTrialRequest.fixture:type_name -> shared.ai.v1.StepTrialFixture
+	233, // 217: shared.ai.v1.ExchangeStepTrialRequest.observation:type_name -> shared.ai.v1.StepObservation
+	218, // [218:218] is the sub-list for method output_type
+	218, // [218:218] is the sub-list for method input_type
+	218, // [218:218] is the sub-list for extension type_name
+	218, // [218:218] is the sub-list for extension extendee
+	0,   // [0:218] is the sub-list for field type_name
 }
 
 func init() { file_shared_ai_v1_message_agent_proto_init() }
@@ -26984,6 +27043,7 @@ func file_shared_ai_v1_message_agent_proto_init() {
 		return
 	}
 	file_shared_ai_v1_message_binding_proto_init()
+	file_shared_ai_v1_message_speech_proto_init()
 	file_shared_ai_v1_message_agent_proto_msgTypes[5].OneofWrappers = []any{}
 	file_shared_ai_v1_message_agent_proto_msgTypes[9].OneofWrappers = []any{}
 	file_shared_ai_v1_message_agent_proto_msgTypes[29].OneofWrappers = []any{}

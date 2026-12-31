@@ -8,6 +8,22 @@ import "base/static/v1/message_storage.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/static/v1;staticv1";
 service StaticInternalService {
+  // 以调用方、租户、用途和确认号固定私有上传的首次源版本及正式目标。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc ConfirmPrivateUpload(ConfirmPrivateUploadRequest) returns (ConfirmPrivateUploadResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
+  // 仅释放同一确认号锁定的对象，不接受删除地址。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc ReleasePrivateUpload(ReleasePrivateUploadRequest) returns (ReleasePrivateUploadResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
   // 在调用方资源租户内查询上传任务。
   // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
   rpc GetUploadTask(GetUploadTaskRequest) returns (GetUploadTaskResponse) {

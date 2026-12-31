@@ -2251,6 +2251,37 @@ message OneInteractionRequest {
 message MultiInteractionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
+message MediaPolicyDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message MediaPolicyMultiReply {
+  repeated MediaPolicyDetailReply data = 1;
+}
+message MediaPolicyListReply {
+  // 数据
+  repeated MediaPolicyDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OneMediaPolicyRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiMediaPolicyRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
 message MessageDetailReply {
   // ID
   string id = 1;
@@ -3493,6 +3524,37 @@ message OneSnapshotRequest {
 message MultiSnapshotRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
+message SpeechReceiptDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message SpeechReceiptMultiReply {
+  repeated SpeechReceiptDetailReply data = 1;
+}
+message SpeechReceiptListReply {
+  // 数据
+  repeated SpeechReceiptDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OneSpeechReceiptRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiSpeechReceiptRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
 message StepDetailReply {
   // ID
   string id = 1;
@@ -3553,6 +3615,37 @@ message OneSubmissionRequest {
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
 }
 message MultiSubmissionRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+message TurnAttachmentDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message TurnAttachmentMultiReply {
+  repeated TurnAttachmentDetailReply data = 1;
+}
+message TurnAttachmentListReply {
+  // 数据
+  repeated TurnAttachmentDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OneTurnAttachmentRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiTurnAttachmentRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 message UsageRecordDetailReply {
@@ -5144,6 +5237,8 @@ message DigitalHumanPortalListReply {
 // 查询字段相同 使用 ListEvalBatchRequest
 // 查询字段相同 使用 InteractionQueryRequest
 // 查询字段相同 使用 ListInteractionRequest
+// 查询字段相同 使用 MediaPolicyQueryRequest
+// 查询字段相同 使用 ListMediaPolicyRequest
 // 查询字段相同 使用 MessageQueryRequest
 // 查询字段相同 使用 ListMessageRequest
 // 查询字段相同 使用 MessageArtifactQueryRequest
@@ -5703,10 +5798,14 @@ message SkillVersionPortalListReply {
 }
 // 查询字段相同 使用 SnapshotQueryRequest
 // 查询字段相同 使用 ListSnapshotRequest
+// 查询字段相同 使用 SpeechReceiptQueryRequest
+// 查询字段相同 使用 ListSpeechReceiptRequest
 // 查询字段相同 使用 StepQueryRequest
 // 查询字段相同 使用 ListStepRequest
 // 查询字段相同 使用 SubmissionQueryRequest
 // 查询字段相同 使用 ListSubmissionRequest
+// 查询字段相同 使用 TurnAttachmentQueryRequest
+// 查询字段相同 使用 ListTurnAttachmentRequest
 // 查询字段相同 使用 UsageRecordQueryRequest
 // 查询字段相同 使用 ListUsageRecordRequest
 message AddVoiceTonePortalRequest {

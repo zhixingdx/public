@@ -2059,6 +2059,41 @@ message AllImageCategoryRequest {
   // 排序
   repeated apicommon.v1.SortOrder sort_order = 105;
 }
+message PrivateUploadDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 租户 ID
+  string tenant_id = 205;
+  // 边
+}
+message PrivateUploadMultiReply {
+  repeated PrivateUploadDetailReply data = 1;
+}
+message PrivateUploadListReply {
+  // 数据
+  repeated PrivateUploadDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OnePrivateUploadRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiPrivateUploadRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
 message QuotaRuleDetailReply {
   // ID
   string id = 1;
@@ -5081,6 +5116,32 @@ message ImageCategoryPortalMultiReply {
 }
 message ImageCategoryPortalListReply {
   repeated ImageCategoryPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
+}
+message OnePrivateUploadPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiPrivateUploadPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+message PrivateUploadPortalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message PrivateUploadPortalMultiReply {
+  repeated PrivateUploadPortalDetailReply data = 1;
+}
+message PrivateUploadPortalListReply {
+  repeated PrivateUploadPortalDetailReply data = 1;
   int32 page = 2;
   int32 page_size = 3;
   int64 count = 4;

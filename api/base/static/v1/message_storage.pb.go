@@ -1847,6 +1847,396 @@ func (x *CancelTaskResult) GetValue() bool {
 	return false
 }
 
+// 持久确认使用唯一业务号，重查仍须携带原始范围和去签名临时地址。
+type PrivateUploadRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Service        string                 `protobuf:"bytes,1,opt,name=service,proto3" json:"service,omitempty"`
+	ConfirmationId string                 `protobuf:"bytes,2,opt,name=confirmation_id,json=confirmationId,proto3" json:"confirmation_id,omitempty"`
+	Scope          *UploadScope           `protobuf:"bytes,3,opt,name=scope,proto3" json:"scope,omitempty"`
+	TemporaryUrl   string                 `protobuf:"bytes,4,opt,name=temporary_url,json=temporaryUrl,proto3" json:"temporary_url,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PrivateUploadRequest) Reset() {
+	*x = PrivateUploadRequest{}
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrivateUploadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrivateUploadRequest) ProtoMessage() {}
+
+func (x *PrivateUploadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrivateUploadRequest.ProtoReflect.Descriptor instead.
+func (*PrivateUploadRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *PrivateUploadRequest) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+func (x *PrivateUploadRequest) GetConfirmationId() string {
+	if x != nil {
+		return x.ConfirmationId
+	}
+	return ""
+}
+
+func (x *PrivateUploadRequest) GetScope() *UploadScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *PrivateUploadRequest) GetTemporaryUrl() string {
+	if x != nil {
+		return x.TemporaryUrl
+	}
+	return ""
+}
+
+// 已释放时只返回状态，禁止从确认记录重新创建对象。
+type PrivateUploadReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	State         string                 `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
+	ObjectUrl     string                 `protobuf:"bytes,2,opt,name=object_url,json=objectUrl,proto3" json:"object_url,omitempty"`
+	ObjectVersion string                 `protobuf:"bytes,3,opt,name=object_version,json=objectVersion,proto3" json:"object_version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PrivateUploadReply) Reset() {
+	*x = PrivateUploadReply{}
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrivateUploadReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrivateUploadReply) ProtoMessage() {}
+
+func (x *PrivateUploadReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrivateUploadReply.ProtoReflect.Descriptor instead.
+func (*PrivateUploadReply) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *PrivateUploadReply) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *PrivateUploadReply) GetObjectUrl() string {
+	if x != nil {
+		return x.ObjectUrl
+	}
+	return ""
+}
+
+func (x *PrivateUploadReply) GetObjectVersion() string {
+	if x != nil {
+		return x.ObjectVersion
+	}
+	return ""
+}
+
+// 由 PrivateUploadReply 派生，供 ConfirmPrivateUpload 使用。
+type ConfirmPrivateUploadResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	State         string                 `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
+	ObjectUrl     string                 `protobuf:"bytes,2,opt,name=object_url,json=objectUrl,proto3" json:"object_url,omitempty"`
+	ObjectVersion string                 `protobuf:"bytes,3,opt,name=object_version,json=objectVersion,proto3" json:"object_version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConfirmPrivateUploadResponse) Reset() {
+	*x = ConfirmPrivateUploadResponse{}
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConfirmPrivateUploadResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConfirmPrivateUploadResponse) ProtoMessage() {}
+
+func (x *ConfirmPrivateUploadResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConfirmPrivateUploadResponse.ProtoReflect.Descriptor instead.
+func (*ConfirmPrivateUploadResponse) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ConfirmPrivateUploadResponse) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ConfirmPrivateUploadResponse) GetObjectUrl() string {
+	if x != nil {
+		return x.ObjectUrl
+	}
+	return ""
+}
+
+func (x *ConfirmPrivateUploadResponse) GetObjectVersion() string {
+	if x != nil {
+		return x.ObjectVersion
+	}
+	return ""
+}
+
+// 由 PrivateUploadRequest 派生，供 ConfirmPrivateUpload 使用。
+type ConfirmPrivateUploadRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Service        string                 `protobuf:"bytes,1,opt,name=service,proto3" json:"service,omitempty"`
+	ConfirmationId string                 `protobuf:"bytes,2,opt,name=confirmation_id,json=confirmationId,proto3" json:"confirmation_id,omitempty"`
+	Scope          *UploadScope           `protobuf:"bytes,3,opt,name=scope,proto3" json:"scope,omitempty"`
+	TemporaryUrl   string                 `protobuf:"bytes,4,opt,name=temporary_url,json=temporaryUrl,proto3" json:"temporary_url,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ConfirmPrivateUploadRequest) Reset() {
+	*x = ConfirmPrivateUploadRequest{}
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConfirmPrivateUploadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConfirmPrivateUploadRequest) ProtoMessage() {}
+
+func (x *ConfirmPrivateUploadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConfirmPrivateUploadRequest.ProtoReflect.Descriptor instead.
+func (*ConfirmPrivateUploadRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ConfirmPrivateUploadRequest) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+func (x *ConfirmPrivateUploadRequest) GetConfirmationId() string {
+	if x != nil {
+		return x.ConfirmationId
+	}
+	return ""
+}
+
+func (x *ConfirmPrivateUploadRequest) GetScope() *UploadScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *ConfirmPrivateUploadRequest) GetTemporaryUrl() string {
+	if x != nil {
+		return x.TemporaryUrl
+	}
+	return ""
+}
+
+// 由 PrivateUploadReply 派生，供 ReleasePrivateUpload 使用。
+type ReleasePrivateUploadResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	State         string                 `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
+	ObjectUrl     string                 `protobuf:"bytes,2,opt,name=object_url,json=objectUrl,proto3" json:"object_url,omitempty"`
+	ObjectVersion string                 `protobuf:"bytes,3,opt,name=object_version,json=objectVersion,proto3" json:"object_version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReleasePrivateUploadResponse) Reset() {
+	*x = ReleasePrivateUploadResponse{}
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReleasePrivateUploadResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReleasePrivateUploadResponse) ProtoMessage() {}
+
+func (x *ReleasePrivateUploadResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReleasePrivateUploadResponse.ProtoReflect.Descriptor instead.
+func (*ReleasePrivateUploadResponse) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ReleasePrivateUploadResponse) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ReleasePrivateUploadResponse) GetObjectUrl() string {
+	if x != nil {
+		return x.ObjectUrl
+	}
+	return ""
+}
+
+func (x *ReleasePrivateUploadResponse) GetObjectVersion() string {
+	if x != nil {
+		return x.ObjectVersion
+	}
+	return ""
+}
+
+// 由 PrivateUploadRequest 派生，供 ReleasePrivateUpload 使用。
+type ReleasePrivateUploadRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Service        string                 `protobuf:"bytes,1,opt,name=service,proto3" json:"service,omitempty"`
+	ConfirmationId string                 `protobuf:"bytes,2,opt,name=confirmation_id,json=confirmationId,proto3" json:"confirmation_id,omitempty"`
+	Scope          *UploadScope           `protobuf:"bytes,3,opt,name=scope,proto3" json:"scope,omitempty"`
+	TemporaryUrl   string                 `protobuf:"bytes,4,opt,name=temporary_url,json=temporaryUrl,proto3" json:"temporary_url,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ReleasePrivateUploadRequest) Reset() {
+	*x = ReleasePrivateUploadRequest{}
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReleasePrivateUploadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReleasePrivateUploadRequest) ProtoMessage() {}
+
+func (x *ReleasePrivateUploadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReleasePrivateUploadRequest.ProtoReflect.Descriptor instead.
+func (*ReleasePrivateUploadRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ReleasePrivateUploadRequest) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+func (x *ReleasePrivateUploadRequest) GetConfirmationId() string {
+	if x != nil {
+		return x.ConfirmationId
+	}
+	return ""
+}
+
+func (x *ReleasePrivateUploadRequest) GetScope() *UploadScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *ReleasePrivateUploadRequest) GetTemporaryUrl() string {
+	if x != nil {
+		return x.TemporaryUrl
+	}
+	return ""
+}
+
 // 由 CancelTaskResult 派生，供 CancelUploadTask 使用。
 type CancelUploadTaskResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1857,7 +2247,7 @@ type CancelUploadTaskResponse struct {
 
 func (x *CancelUploadTaskResponse) Reset() {
 	*x = CancelUploadTaskResponse{}
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[25]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1869,7 +2259,7 @@ func (x *CancelUploadTaskResponse) String() string {
 func (*CancelUploadTaskResponse) ProtoMessage() {}
 
 func (x *CancelUploadTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[25]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1882,7 +2272,7 @@ func (x *CancelUploadTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelUploadTaskResponse.ProtoReflect.Descriptor instead.
 func (*CancelUploadTaskResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{25}
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *CancelUploadTaskResponse) GetValue() bool {
@@ -1902,7 +2292,7 @@ type CancelPlatformUploadTaskResponse struct {
 
 func (x *CancelPlatformUploadTaskResponse) Reset() {
 	*x = CancelPlatformUploadTaskResponse{}
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[26]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1914,7 +2304,7 @@ func (x *CancelPlatformUploadTaskResponse) String() string {
 func (*CancelPlatformUploadTaskResponse) ProtoMessage() {}
 
 func (x *CancelPlatformUploadTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[26]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1927,7 +2317,7 @@ func (x *CancelPlatformUploadTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelPlatformUploadTaskResponse.ProtoReflect.Descriptor instead.
 func (*CancelPlatformUploadTaskResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{26}
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *CancelPlatformUploadTaskResponse) GetValue() bool {
@@ -1949,7 +2339,7 @@ type GetPlatformUploadCredentialResponse struct {
 
 func (x *GetPlatformUploadCredentialResponse) Reset() {
 	*x = GetPlatformUploadCredentialResponse{}
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[27]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1961,7 +2351,7 @@ func (x *GetPlatformUploadCredentialResponse) String() string {
 func (*GetPlatformUploadCredentialResponse) ProtoMessage() {}
 
 func (x *GetPlatformUploadCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[27]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1974,7 +2364,7 @@ func (x *GetPlatformUploadCredentialResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetPlatformUploadCredentialResponse.ProtoReflect.Descriptor instead.
 func (*GetPlatformUploadCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{27}
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *GetPlatformUploadCredentialResponse) GetUploadUrl() string {
@@ -2002,7 +2392,7 @@ type ConfirmPlatformTemporaryUploadsResponse struct {
 
 func (x *ConfirmPlatformTemporaryUploadsResponse) Reset() {
 	*x = ConfirmPlatformTemporaryUploadsResponse{}
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[28]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2014,7 +2404,7 @@ func (x *ConfirmPlatformTemporaryUploadsResponse) String() string {
 func (*ConfirmPlatformTemporaryUploadsResponse) ProtoMessage() {}
 
 func (x *ConfirmPlatformTemporaryUploadsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[28]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2027,7 +2417,7 @@ func (x *ConfirmPlatformTemporaryUploadsResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ConfirmPlatformTemporaryUploadsResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmPlatformTemporaryUploadsResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{28}
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ConfirmPlatformTemporaryUploadsResponse) GetUrls() map[string]string {
@@ -2059,7 +2449,7 @@ type GetPlatformPrivateFileAccessResponse struct {
 
 func (x *GetPlatformPrivateFileAccessResponse) Reset() {
 	*x = GetPlatformPrivateFileAccessResponse{}
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[29]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2071,7 +2461,7 @@ func (x *GetPlatformPrivateFileAccessResponse) String() string {
 func (*GetPlatformPrivateFileAccessResponse) ProtoMessage() {}
 
 func (x *GetPlatformPrivateFileAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[29]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2084,7 +2474,7 @@ func (x *GetPlatformPrivateFileAccessResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetPlatformPrivateFileAccessResponse.ProtoReflect.Descriptor instead.
 func (*GetPlatformPrivateFileAccessResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{29}
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GetPlatformPrivateFileAccessResponse) GetUrls() map[string]string {
@@ -2156,7 +2546,7 @@ type GetPlatformFileMetadataResponse struct {
 
 func (x *GetPlatformFileMetadataResponse) Reset() {
 	*x = GetPlatformFileMetadataResponse{}
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[30]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2168,7 +2558,7 @@ func (x *GetPlatformFileMetadataResponse) String() string {
 func (*GetPlatformFileMetadataResponse) ProtoMessage() {}
 
 func (x *GetPlatformFileMetadataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[30]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2181,7 +2571,7 @@ func (x *GetPlatformFileMetadataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPlatformFileMetadataResponse.ProtoReflect.Descriptor instead.
 func (*GetPlatformFileMetadataResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{30}
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetPlatformFileMetadataResponse) GetHash() string {
@@ -2256,7 +2646,7 @@ type DeletePlatformObjectsResponse struct {
 
 func (x *DeletePlatformObjectsResponse) Reset() {
 	*x = DeletePlatformObjectsResponse{}
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[31]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2268,7 +2658,7 @@ func (x *DeletePlatformObjectsResponse) String() string {
 func (*DeletePlatformObjectsResponse) ProtoMessage() {}
 
 func (x *DeletePlatformObjectsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_message_storage_proto_msgTypes[31]
+	mi := &file_base_static_v1_message_storage_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2281,7 +2671,7 @@ func (x *DeletePlatformObjectsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePlatformObjectsResponse.ProtoReflect.Descriptor instead.
 func (*DeletePlatformObjectsResponse) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{31}
+	return file_base_static_v1_message_storage_proto_rawDescGZIP(), []int{37}
 }
 
 var File_base_static_v1_message_storage_proto protoreflect.FileDescriptor
@@ -2485,7 +2875,40 @@ const file_base_static_v1_message_storage_proto_rawDesc = "" +
 	"\x04kind\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18@R\x04kind\x12)\n" +
 	"\x06action\x18\a \x01(\tB\x11\xbaH\x0er\fR\x00R\baddDraftR\x06action\"(\n" +
 	"\x10CancelTaskResult\x12\x14\n" +
-	"\x05value\x18\x01 \x01(\bR\x05value\"0\n" +
+	"\x05value\x18\x01 \x01(\bR\x05value\"\xef\x01\n" +
+	"\x14PrivateUploadRequest\x12#\n" +
+	"\aservice\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\aservice\x12F\n" +
+	"\x0fconfirmation_id\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[A-Za-z0-9._-]{1,96}$R\x0econfirmationId\x129\n" +
+	"\x05scope\x18\x03 \x01(\v2\x1b.base.static.v1.UploadScopeB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12/\n" +
+	"\rtemporary_url\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80 R\ftemporaryUrl\"p\n" +
+	"\x12PrivateUploadReply\x12\x14\n" +
+	"\x05state\x18\x01 \x01(\tR\x05state\x12\x1d\n" +
+	"\n" +
+	"object_url\x18\x02 \x01(\tR\tobjectUrl\x12%\n" +
+	"\x0eobject_version\x18\x03 \x01(\tR\robjectVersion\"z\n" +
+	"\x1cConfirmPrivateUploadResponse\x12\x14\n" +
+	"\x05state\x18\x01 \x01(\tR\x05state\x12\x1d\n" +
+	"\n" +
+	"object_url\x18\x02 \x01(\tR\tobjectUrl\x12%\n" +
+	"\x0eobject_version\x18\x03 \x01(\tR\robjectVersion\"\xf6\x01\n" +
+	"\x1bConfirmPrivateUploadRequest\x12#\n" +
+	"\aservice\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\aservice\x12F\n" +
+	"\x0fconfirmation_id\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[A-Za-z0-9._-]{1,96}$R\x0econfirmationId\x129\n" +
+	"\x05scope\x18\x03 \x01(\v2\x1b.base.static.v1.UploadScopeB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12/\n" +
+	"\rtemporary_url\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80 R\ftemporaryUrl\"z\n" +
+	"\x1cReleasePrivateUploadResponse\x12\x14\n" +
+	"\x05state\x18\x01 \x01(\tR\x05state\x12\x1d\n" +
+	"\n" +
+	"object_url\x18\x02 \x01(\tR\tobjectUrl\x12%\n" +
+	"\x0eobject_version\x18\x03 \x01(\tR\robjectVersion\"\xf6\x01\n" +
+	"\x1bReleasePrivateUploadRequest\x12#\n" +
+	"\aservice\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\aservice\x12F\n" +
+	"\x0fconfirmation_id\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[A-Za-z0-9._-]{1,96}$R\x0econfirmationId\x129\n" +
+	"\x05scope\x18\x03 \x01(\v2\x1b.base.static.v1.UploadScopeB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12/\n" +
+	"\rtemporary_url\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80 R\ftemporaryUrl\"0\n" +
 	"\x18CancelUploadTaskResponse\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\bR\x05value\"8\n" +
 	" CancelPlatformUploadTaskResponse\x12\x14\n" +
@@ -2540,7 +2963,7 @@ func file_base_static_v1_message_storage_proto_rawDescGZIP() []byte {
 	return file_base_static_v1_message_storage_proto_rawDescData
 }
 
-var file_base_static_v1_message_storage_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
+var file_base_static_v1_message_storage_proto_msgTypes = make([]protoimpl.MessageInfo, 48)
 var file_base_static_v1_message_storage_proto_goTypes = []any{
 	(*CDNAuthConfig)(nil),                           // 0: base.static.v1.CDNAuthConfig
 	(*BucketConfig)(nil),                            // 1: base.static.v1.BucketConfig
@@ -2567,53 +2990,62 @@ var file_base_static_v1_message_storage_proto_goTypes = []any{
 	(*DeletePlatformObjectsRequest)(nil),            // 22: base.static.v1.DeletePlatformObjectsRequest
 	(*ScopedUploadCredentialRequest)(nil),           // 23: base.static.v1.ScopedUploadCredentialRequest
 	(*CancelTaskResult)(nil),                        // 24: base.static.v1.CancelTaskResult
-	(*CancelUploadTaskResponse)(nil),                // 25: base.static.v1.CancelUploadTaskResponse
-	(*CancelPlatformUploadTaskResponse)(nil),        // 26: base.static.v1.CancelPlatformUploadTaskResponse
-	(*GetPlatformUploadCredentialResponse)(nil),     // 27: base.static.v1.GetPlatformUploadCredentialResponse
-	(*ConfirmPlatformTemporaryUploadsResponse)(nil), // 28: base.static.v1.ConfirmPlatformTemporaryUploadsResponse
-	(*GetPlatformPrivateFileAccessResponse)(nil),    // 29: base.static.v1.GetPlatformPrivateFileAccessResponse
-	(*GetPlatformFileMetadataResponse)(nil),         // 30: base.static.v1.GetPlatformFileMetadataResponse
-	(*DeletePlatformObjectsResponse)(nil),           // 31: base.static.v1.DeletePlatformObjectsResponse
-	nil,                                             // 32: base.static.v1.ConfirmTemporaryUploadsResponse.UrlsEntry
-	nil,                                             // 33: base.static.v1.GetFileMetadataResponse.MetadataEntry
-	nil,                                             // 34: base.static.v1.GetPrivateFileAccessResponse.UrlsEntry
-	nil,                                             // 35: base.static.v1.GetPrivateFileAccessResponse.ErrorsEntry
-	nil,                                             // 36: base.static.v1.GetPublicFileAccessReply.UrlsEntry
-	nil,                                             // 37: base.static.v1.GetPublicFileAccessReply.ErrorsEntry
-	nil,                                             // 38: base.static.v1.ConfirmPlatformTemporaryUploadsResponse.UrlsEntry
-	nil,                                             // 39: base.static.v1.GetPlatformPrivateFileAccessResponse.UrlsEntry
-	nil,                                             // 40: base.static.v1.GetPlatformPrivateFileAccessResponse.ErrorsEntry
-	nil,                                             // 41: base.static.v1.GetPlatformFileMetadataResponse.MetadataEntry
-	(*timestamppb.Timestamp)(nil),                   // 42: google.protobuf.Timestamp
-	(*v1.StartWorkflowExecutionRequest)(nil),        // 43: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	(*PrivateUploadRequest)(nil),                    // 25: base.static.v1.PrivateUploadRequest
+	(*PrivateUploadReply)(nil),                      // 26: base.static.v1.PrivateUploadReply
+	(*ConfirmPrivateUploadResponse)(nil),            // 27: base.static.v1.ConfirmPrivateUploadResponse
+	(*ConfirmPrivateUploadRequest)(nil),             // 28: base.static.v1.ConfirmPrivateUploadRequest
+	(*ReleasePrivateUploadResponse)(nil),            // 29: base.static.v1.ReleasePrivateUploadResponse
+	(*ReleasePrivateUploadRequest)(nil),             // 30: base.static.v1.ReleasePrivateUploadRequest
+	(*CancelUploadTaskResponse)(nil),                // 31: base.static.v1.CancelUploadTaskResponse
+	(*CancelPlatformUploadTaskResponse)(nil),        // 32: base.static.v1.CancelPlatformUploadTaskResponse
+	(*GetPlatformUploadCredentialResponse)(nil),     // 33: base.static.v1.GetPlatformUploadCredentialResponse
+	(*ConfirmPlatformTemporaryUploadsResponse)(nil), // 34: base.static.v1.ConfirmPlatformTemporaryUploadsResponse
+	(*GetPlatformPrivateFileAccessResponse)(nil),    // 35: base.static.v1.GetPlatformPrivateFileAccessResponse
+	(*GetPlatformFileMetadataResponse)(nil),         // 36: base.static.v1.GetPlatformFileMetadataResponse
+	(*DeletePlatformObjectsResponse)(nil),           // 37: base.static.v1.DeletePlatformObjectsResponse
+	nil,                                             // 38: base.static.v1.ConfirmTemporaryUploadsResponse.UrlsEntry
+	nil,                                             // 39: base.static.v1.GetFileMetadataResponse.MetadataEntry
+	nil,                                             // 40: base.static.v1.GetPrivateFileAccessResponse.UrlsEntry
+	nil,                                             // 41: base.static.v1.GetPrivateFileAccessResponse.ErrorsEntry
+	nil,                                             // 42: base.static.v1.GetPublicFileAccessReply.UrlsEntry
+	nil,                                             // 43: base.static.v1.GetPublicFileAccessReply.ErrorsEntry
+	nil,                                             // 44: base.static.v1.ConfirmPlatformTemporaryUploadsResponse.UrlsEntry
+	nil,                                             // 45: base.static.v1.GetPlatformPrivateFileAccessResponse.UrlsEntry
+	nil,                                             // 46: base.static.v1.GetPlatformPrivateFileAccessResponse.ErrorsEntry
+	nil,                                             // 47: base.static.v1.GetPlatformFileMetadataResponse.MetadataEntry
+	(*timestamppb.Timestamp)(nil),                   // 48: google.protobuf.Timestamp
+	(*v1.StartWorkflowExecutionRequest)(nil),        // 49: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 }
 var file_base_static_v1_message_storage_proto_depIdxs = []int32{
 	0,  // 0: base.static.v1.BucketConfig.cdn_auth:type_name -> base.static.v1.CDNAuthConfig
 	2,  // 1: base.static.v1.GetUploadCredentialRequest.scope:type_name -> base.static.v1.UploadScope
 	2,  // 2: base.static.v1.ConfirmTemporaryUploadsRequest.scope:type_name -> base.static.v1.UploadScope
-	32, // 3: base.static.v1.ConfirmTemporaryUploadsResponse.urls:type_name -> base.static.v1.ConfirmTemporaryUploadsResponse.UrlsEntry
-	42, // 4: base.static.v1.GetFileMetadataResponse.last_modified:type_name -> google.protobuf.Timestamp
-	33, // 5: base.static.v1.GetFileMetadataResponse.metadata:type_name -> base.static.v1.GetFileMetadataResponse.MetadataEntry
-	34, // 6: base.static.v1.GetPrivateFileAccessResponse.urls:type_name -> base.static.v1.GetPrivateFileAccessResponse.UrlsEntry
-	35, // 7: base.static.v1.GetPrivateFileAccessResponse.errors:type_name -> base.static.v1.GetPrivateFileAccessResponse.ErrorsEntry
-	36, // 8: base.static.v1.GetPublicFileAccessReply.urls:type_name -> base.static.v1.GetPublicFileAccessReply.UrlsEntry
-	37, // 9: base.static.v1.GetPublicFileAccessReply.errors:type_name -> base.static.v1.GetPublicFileAccessReply.ErrorsEntry
-	43, // 10: base.static.v1.UploadFromURLRequest.workflow_options:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	38, // 3: base.static.v1.ConfirmTemporaryUploadsResponse.urls:type_name -> base.static.v1.ConfirmTemporaryUploadsResponse.UrlsEntry
+	48, // 4: base.static.v1.GetFileMetadataResponse.last_modified:type_name -> google.protobuf.Timestamp
+	39, // 5: base.static.v1.GetFileMetadataResponse.metadata:type_name -> base.static.v1.GetFileMetadataResponse.MetadataEntry
+	40, // 6: base.static.v1.GetPrivateFileAccessResponse.urls:type_name -> base.static.v1.GetPrivateFileAccessResponse.UrlsEntry
+	41, // 7: base.static.v1.GetPrivateFileAccessResponse.errors:type_name -> base.static.v1.GetPrivateFileAccessResponse.ErrorsEntry
+	42, // 8: base.static.v1.GetPublicFileAccessReply.urls:type_name -> base.static.v1.GetPublicFileAccessReply.UrlsEntry
+	43, // 9: base.static.v1.GetPublicFileAccessReply.errors:type_name -> base.static.v1.GetPublicFileAccessReply.ErrorsEntry
+	49, // 10: base.static.v1.UploadFromURLRequest.workflow_options:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 	3,  // 11: base.static.v1.GetPlatformUploadCredentialRequest.request:type_name -> base.static.v1.GetUploadCredentialRequest
 	6,  // 12: base.static.v1.ConfirmPlatformTemporaryUploadsRequest.request:type_name -> base.static.v1.ConfirmTemporaryUploadsRequest
 	12, // 13: base.static.v1.GetPlatformPrivateFileAccessRequest.request:type_name -> base.static.v1.GetPrivateFileAccessRequest
 	10, // 14: base.static.v1.GetPlatformFileMetadataRequest.request:type_name -> base.static.v1.GetFileMetadataRequest
 	8,  // 15: base.static.v1.DeletePlatformObjectsRequest.request:type_name -> base.static.v1.DeleteObjectsRequest
-	38, // 16: base.static.v1.ConfirmPlatformTemporaryUploadsResponse.urls:type_name -> base.static.v1.ConfirmPlatformTemporaryUploadsResponse.UrlsEntry
-	39, // 17: base.static.v1.GetPlatformPrivateFileAccessResponse.urls:type_name -> base.static.v1.GetPlatformPrivateFileAccessResponse.UrlsEntry
-	40, // 18: base.static.v1.GetPlatformPrivateFileAccessResponse.errors:type_name -> base.static.v1.GetPlatformPrivateFileAccessResponse.ErrorsEntry
-	42, // 19: base.static.v1.GetPlatformFileMetadataResponse.last_modified:type_name -> google.protobuf.Timestamp
-	41, // 20: base.static.v1.GetPlatformFileMetadataResponse.metadata:type_name -> base.static.v1.GetPlatformFileMetadataResponse.MetadataEntry
-	21, // [21:21] is the sub-list for method output_type
-	21, // [21:21] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	2,  // 16: base.static.v1.PrivateUploadRequest.scope:type_name -> base.static.v1.UploadScope
+	2,  // 17: base.static.v1.ConfirmPrivateUploadRequest.scope:type_name -> base.static.v1.UploadScope
+	2,  // 18: base.static.v1.ReleasePrivateUploadRequest.scope:type_name -> base.static.v1.UploadScope
+	44, // 19: base.static.v1.ConfirmPlatformTemporaryUploadsResponse.urls:type_name -> base.static.v1.ConfirmPlatformTemporaryUploadsResponse.UrlsEntry
+	45, // 20: base.static.v1.GetPlatformPrivateFileAccessResponse.urls:type_name -> base.static.v1.GetPlatformPrivateFileAccessResponse.UrlsEntry
+	46, // 21: base.static.v1.GetPlatformPrivateFileAccessResponse.errors:type_name -> base.static.v1.GetPlatformPrivateFileAccessResponse.ErrorsEntry
+	48, // 22: base.static.v1.GetPlatformFileMetadataResponse.last_modified:type_name -> google.protobuf.Timestamp
+	47, // 23: base.static.v1.GetPlatformFileMetadataResponse.metadata:type_name -> base.static.v1.GetPlatformFileMetadataResponse.MetadataEntry
+	24, // [24:24] is the sub-list for method output_type
+	24, // [24:24] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_base_static_v1_message_storage_proto_init() }
@@ -2635,7 +3067,7 @@ func file_base_static_v1_message_storage_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_static_v1_message_storage_proto_rawDesc), len(file_base_static_v1_message_storage_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   42,
+			NumMessages:   48,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

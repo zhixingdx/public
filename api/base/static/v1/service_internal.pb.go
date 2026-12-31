@@ -27,8 +27,10 @@ var File_base_static_v1_service_internal_proto protoreflect.FileDescriptor
 
 const file_base_static_v1_service_internal_proto_rawDesc = "" +
 	"\n" +
-	"%base/static/v1/service_internal.proto\x12\x0ebase.static.v1\x1a\x19apicommon/v1/access.proto\x1a(base/static/v1/message_domain_auto.proto\x1a$base/static/v1/message_storage.proto2\x85\x0f\n" +
-	"\x15StaticInternalService\x12f\n" +
+	"%base/static/v1/service_internal.proto\x12\x0ebase.static.v1\x1a\x19apicommon/v1/access.proto\x1a(base/static/v1/message_domain_auto.proto\x1a$base/static/v1/message_storage.proto2\xff\x10\n" +
+	"\x15StaticInternalService\x12{\n" +
+	"\x14ConfirmPrivateUpload\x12+.base.static.v1.ConfirmPrivateUploadRequest\x1a,.base.static.v1.ConfirmPrivateUploadResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12{\n" +
+	"\x14ReleasePrivateUpload\x12+.base.static.v1.ReleasePrivateUploadRequest\x1a,.base.static.v1.ReleasePrivateUploadResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12f\n" +
 	"\rGetUploadTask\x12$.base.static.v1.GetUploadTaskRequest\x1a%.base.static.v1.GetUploadTaskResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12x\n" +
 	"\x13GetUploadCredential\x12*.base.static.v1.GetUploadCredentialRequest\x1a+.base.static.v1.GetUploadCredentialResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12l\n" +
 	"\x0fGetFileMetadata\x12&.base.static.v1.GetFileMetadataRequest\x1a'.base.static.v1.GetFileMetadataResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x84\x01\n" +
@@ -46,70 +48,78 @@ const file_base_static_v1_service_internal_proto_rawDesc = "" +
 	"\x15DeletePlatformObjects\x12,.base.static.v1.DeletePlatformObjectsRequest\x1a-.base.static.v1.DeletePlatformObjectsResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x04B9Z7github.com/zhixingdx/public/api/base/static/v1;staticv1b\x06proto3"
 
 var file_base_static_v1_service_internal_proto_goTypes = []any{
-	(*GetUploadTaskRequest)(nil),                    // 0: base.static.v1.GetUploadTaskRequest
-	(*GetUploadCredentialRequest)(nil),              // 1: base.static.v1.GetUploadCredentialRequest
-	(*GetFileMetadataRequest)(nil),                  // 2: base.static.v1.GetFileMetadataRequest
-	(*ConfirmTemporaryUploadsRequest)(nil),          // 3: base.static.v1.ConfirmTemporaryUploadsRequest
-	(*DeleteObjectsRequest)(nil),                    // 4: base.static.v1.DeleteObjectsRequest
-	(*GetPrivateFileAccessRequest)(nil),             // 5: base.static.v1.GetPrivateFileAccessRequest
-	(*UploadFromURLRequest)(nil),                    // 6: base.static.v1.UploadFromURLRequest
-	(*CancelUploadTaskRequest)(nil),                 // 7: base.static.v1.CancelUploadTaskRequest
-	(*GetPlatformUploadTaskRequest)(nil),            // 8: base.static.v1.GetPlatformUploadTaskRequest
-	(*CancelPlatformUploadTaskRequest)(nil),         // 9: base.static.v1.CancelPlatformUploadTaskRequest
-	(*GetPlatformUploadCredentialRequest)(nil),      // 10: base.static.v1.GetPlatformUploadCredentialRequest
-	(*ConfirmPlatformTemporaryUploadsRequest)(nil),  // 11: base.static.v1.ConfirmPlatformTemporaryUploadsRequest
-	(*GetPlatformPrivateFileAccessRequest)(nil),     // 12: base.static.v1.GetPlatformPrivateFileAccessRequest
-	(*GetPlatformFileMetadataRequest)(nil),          // 13: base.static.v1.GetPlatformFileMetadataRequest
-	(*DeletePlatformObjectsRequest)(nil),            // 14: base.static.v1.DeletePlatformObjectsRequest
-	(*GetUploadTaskResponse)(nil),                   // 15: base.static.v1.GetUploadTaskResponse
-	(*GetUploadCredentialResponse)(nil),             // 16: base.static.v1.GetUploadCredentialResponse
-	(*GetFileMetadataResponse)(nil),                 // 17: base.static.v1.GetFileMetadataResponse
-	(*ConfirmTemporaryUploadsResponse)(nil),         // 18: base.static.v1.ConfirmTemporaryUploadsResponse
-	(*DeleteObjectsResponse)(nil),                   // 19: base.static.v1.DeleteObjectsResponse
-	(*GetPrivateFileAccessResponse)(nil),            // 20: base.static.v1.GetPrivateFileAccessResponse
-	(*UploadFromURLResponse)(nil),                   // 21: base.static.v1.UploadFromURLResponse
-	(*CancelUploadTaskResponse)(nil),                // 22: base.static.v1.CancelUploadTaskResponse
-	(*GetPlatformUploadTaskResponse)(nil),           // 23: base.static.v1.GetPlatformUploadTaskResponse
-	(*CancelPlatformUploadTaskResponse)(nil),        // 24: base.static.v1.CancelPlatformUploadTaskResponse
-	(*GetPlatformUploadCredentialResponse)(nil),     // 25: base.static.v1.GetPlatformUploadCredentialResponse
-	(*ConfirmPlatformTemporaryUploadsResponse)(nil), // 26: base.static.v1.ConfirmPlatformTemporaryUploadsResponse
-	(*GetPlatformPrivateFileAccessResponse)(nil),    // 27: base.static.v1.GetPlatformPrivateFileAccessResponse
-	(*GetPlatformFileMetadataResponse)(nil),         // 28: base.static.v1.GetPlatformFileMetadataResponse
-	(*DeletePlatformObjectsResponse)(nil),           // 29: base.static.v1.DeletePlatformObjectsResponse
+	(*ConfirmPrivateUploadRequest)(nil),             // 0: base.static.v1.ConfirmPrivateUploadRequest
+	(*ReleasePrivateUploadRequest)(nil),             // 1: base.static.v1.ReleasePrivateUploadRequest
+	(*GetUploadTaskRequest)(nil),                    // 2: base.static.v1.GetUploadTaskRequest
+	(*GetUploadCredentialRequest)(nil),              // 3: base.static.v1.GetUploadCredentialRequest
+	(*GetFileMetadataRequest)(nil),                  // 4: base.static.v1.GetFileMetadataRequest
+	(*ConfirmTemporaryUploadsRequest)(nil),          // 5: base.static.v1.ConfirmTemporaryUploadsRequest
+	(*DeleteObjectsRequest)(nil),                    // 6: base.static.v1.DeleteObjectsRequest
+	(*GetPrivateFileAccessRequest)(nil),             // 7: base.static.v1.GetPrivateFileAccessRequest
+	(*UploadFromURLRequest)(nil),                    // 8: base.static.v1.UploadFromURLRequest
+	(*CancelUploadTaskRequest)(nil),                 // 9: base.static.v1.CancelUploadTaskRequest
+	(*GetPlatformUploadTaskRequest)(nil),            // 10: base.static.v1.GetPlatformUploadTaskRequest
+	(*CancelPlatformUploadTaskRequest)(nil),         // 11: base.static.v1.CancelPlatformUploadTaskRequest
+	(*GetPlatformUploadCredentialRequest)(nil),      // 12: base.static.v1.GetPlatformUploadCredentialRequest
+	(*ConfirmPlatformTemporaryUploadsRequest)(nil),  // 13: base.static.v1.ConfirmPlatformTemporaryUploadsRequest
+	(*GetPlatformPrivateFileAccessRequest)(nil),     // 14: base.static.v1.GetPlatformPrivateFileAccessRequest
+	(*GetPlatformFileMetadataRequest)(nil),          // 15: base.static.v1.GetPlatformFileMetadataRequest
+	(*DeletePlatformObjectsRequest)(nil),            // 16: base.static.v1.DeletePlatformObjectsRequest
+	(*ConfirmPrivateUploadResponse)(nil),            // 17: base.static.v1.ConfirmPrivateUploadResponse
+	(*ReleasePrivateUploadResponse)(nil),            // 18: base.static.v1.ReleasePrivateUploadResponse
+	(*GetUploadTaskResponse)(nil),                   // 19: base.static.v1.GetUploadTaskResponse
+	(*GetUploadCredentialResponse)(nil),             // 20: base.static.v1.GetUploadCredentialResponse
+	(*GetFileMetadataResponse)(nil),                 // 21: base.static.v1.GetFileMetadataResponse
+	(*ConfirmTemporaryUploadsResponse)(nil),         // 22: base.static.v1.ConfirmTemporaryUploadsResponse
+	(*DeleteObjectsResponse)(nil),                   // 23: base.static.v1.DeleteObjectsResponse
+	(*GetPrivateFileAccessResponse)(nil),            // 24: base.static.v1.GetPrivateFileAccessResponse
+	(*UploadFromURLResponse)(nil),                   // 25: base.static.v1.UploadFromURLResponse
+	(*CancelUploadTaskResponse)(nil),                // 26: base.static.v1.CancelUploadTaskResponse
+	(*GetPlatformUploadTaskResponse)(nil),           // 27: base.static.v1.GetPlatformUploadTaskResponse
+	(*CancelPlatformUploadTaskResponse)(nil),        // 28: base.static.v1.CancelPlatformUploadTaskResponse
+	(*GetPlatformUploadCredentialResponse)(nil),     // 29: base.static.v1.GetPlatformUploadCredentialResponse
+	(*ConfirmPlatformTemporaryUploadsResponse)(nil), // 30: base.static.v1.ConfirmPlatformTemporaryUploadsResponse
+	(*GetPlatformPrivateFileAccessResponse)(nil),    // 31: base.static.v1.GetPlatformPrivateFileAccessResponse
+	(*GetPlatformFileMetadataResponse)(nil),         // 32: base.static.v1.GetPlatformFileMetadataResponse
+	(*DeletePlatformObjectsResponse)(nil),           // 33: base.static.v1.DeletePlatformObjectsResponse
 }
 var file_base_static_v1_service_internal_proto_depIdxs = []int32{
-	0,  // 0: base.static.v1.StaticInternalService.GetUploadTask:input_type -> base.static.v1.GetUploadTaskRequest
-	1,  // 1: base.static.v1.StaticInternalService.GetUploadCredential:input_type -> base.static.v1.GetUploadCredentialRequest
-	2,  // 2: base.static.v1.StaticInternalService.GetFileMetadata:input_type -> base.static.v1.GetFileMetadataRequest
-	3,  // 3: base.static.v1.StaticInternalService.ConfirmTemporaryUploads:input_type -> base.static.v1.ConfirmTemporaryUploadsRequest
-	4,  // 4: base.static.v1.StaticInternalService.DeleteObjects:input_type -> base.static.v1.DeleteObjectsRequest
-	5,  // 5: base.static.v1.StaticInternalService.GetPrivateFileAccess:input_type -> base.static.v1.GetPrivateFileAccessRequest
-	6,  // 6: base.static.v1.StaticInternalService.UploadFromURL:input_type -> base.static.v1.UploadFromURLRequest
-	7,  // 7: base.static.v1.StaticInternalService.CancelUploadTask:input_type -> base.static.v1.CancelUploadTaskRequest
-	8,  // 8: base.static.v1.StaticInternalService.GetPlatformUploadTask:input_type -> base.static.v1.GetPlatformUploadTaskRequest
-	9,  // 9: base.static.v1.StaticInternalService.CancelPlatformUploadTask:input_type -> base.static.v1.CancelPlatformUploadTaskRequest
-	10, // 10: base.static.v1.StaticInternalService.GetPlatformUploadCredential:input_type -> base.static.v1.GetPlatformUploadCredentialRequest
-	11, // 11: base.static.v1.StaticInternalService.ConfirmPlatformTemporaryUploads:input_type -> base.static.v1.ConfirmPlatformTemporaryUploadsRequest
-	12, // 12: base.static.v1.StaticInternalService.GetPlatformPrivateFileAccess:input_type -> base.static.v1.GetPlatformPrivateFileAccessRequest
-	13, // 13: base.static.v1.StaticInternalService.GetPlatformFileMetadata:input_type -> base.static.v1.GetPlatformFileMetadataRequest
-	14, // 14: base.static.v1.StaticInternalService.DeletePlatformObjects:input_type -> base.static.v1.DeletePlatformObjectsRequest
-	15, // 15: base.static.v1.StaticInternalService.GetUploadTask:output_type -> base.static.v1.GetUploadTaskResponse
-	16, // 16: base.static.v1.StaticInternalService.GetUploadCredential:output_type -> base.static.v1.GetUploadCredentialResponse
-	17, // 17: base.static.v1.StaticInternalService.GetFileMetadata:output_type -> base.static.v1.GetFileMetadataResponse
-	18, // 18: base.static.v1.StaticInternalService.ConfirmTemporaryUploads:output_type -> base.static.v1.ConfirmTemporaryUploadsResponse
-	19, // 19: base.static.v1.StaticInternalService.DeleteObjects:output_type -> base.static.v1.DeleteObjectsResponse
-	20, // 20: base.static.v1.StaticInternalService.GetPrivateFileAccess:output_type -> base.static.v1.GetPrivateFileAccessResponse
-	21, // 21: base.static.v1.StaticInternalService.UploadFromURL:output_type -> base.static.v1.UploadFromURLResponse
-	22, // 22: base.static.v1.StaticInternalService.CancelUploadTask:output_type -> base.static.v1.CancelUploadTaskResponse
-	23, // 23: base.static.v1.StaticInternalService.GetPlatformUploadTask:output_type -> base.static.v1.GetPlatformUploadTaskResponse
-	24, // 24: base.static.v1.StaticInternalService.CancelPlatformUploadTask:output_type -> base.static.v1.CancelPlatformUploadTaskResponse
-	25, // 25: base.static.v1.StaticInternalService.GetPlatformUploadCredential:output_type -> base.static.v1.GetPlatformUploadCredentialResponse
-	26, // 26: base.static.v1.StaticInternalService.ConfirmPlatformTemporaryUploads:output_type -> base.static.v1.ConfirmPlatformTemporaryUploadsResponse
-	27, // 27: base.static.v1.StaticInternalService.GetPlatformPrivateFileAccess:output_type -> base.static.v1.GetPlatformPrivateFileAccessResponse
-	28, // 28: base.static.v1.StaticInternalService.GetPlatformFileMetadata:output_type -> base.static.v1.GetPlatformFileMetadataResponse
-	29, // 29: base.static.v1.StaticInternalService.DeletePlatformObjects:output_type -> base.static.v1.DeletePlatformObjectsResponse
-	15, // [15:30] is the sub-list for method output_type
-	0,  // [0:15] is the sub-list for method input_type
+	0,  // 0: base.static.v1.StaticInternalService.ConfirmPrivateUpload:input_type -> base.static.v1.ConfirmPrivateUploadRequest
+	1,  // 1: base.static.v1.StaticInternalService.ReleasePrivateUpload:input_type -> base.static.v1.ReleasePrivateUploadRequest
+	2,  // 2: base.static.v1.StaticInternalService.GetUploadTask:input_type -> base.static.v1.GetUploadTaskRequest
+	3,  // 3: base.static.v1.StaticInternalService.GetUploadCredential:input_type -> base.static.v1.GetUploadCredentialRequest
+	4,  // 4: base.static.v1.StaticInternalService.GetFileMetadata:input_type -> base.static.v1.GetFileMetadataRequest
+	5,  // 5: base.static.v1.StaticInternalService.ConfirmTemporaryUploads:input_type -> base.static.v1.ConfirmTemporaryUploadsRequest
+	6,  // 6: base.static.v1.StaticInternalService.DeleteObjects:input_type -> base.static.v1.DeleteObjectsRequest
+	7,  // 7: base.static.v1.StaticInternalService.GetPrivateFileAccess:input_type -> base.static.v1.GetPrivateFileAccessRequest
+	8,  // 8: base.static.v1.StaticInternalService.UploadFromURL:input_type -> base.static.v1.UploadFromURLRequest
+	9,  // 9: base.static.v1.StaticInternalService.CancelUploadTask:input_type -> base.static.v1.CancelUploadTaskRequest
+	10, // 10: base.static.v1.StaticInternalService.GetPlatformUploadTask:input_type -> base.static.v1.GetPlatformUploadTaskRequest
+	11, // 11: base.static.v1.StaticInternalService.CancelPlatformUploadTask:input_type -> base.static.v1.CancelPlatformUploadTaskRequest
+	12, // 12: base.static.v1.StaticInternalService.GetPlatformUploadCredential:input_type -> base.static.v1.GetPlatformUploadCredentialRequest
+	13, // 13: base.static.v1.StaticInternalService.ConfirmPlatformTemporaryUploads:input_type -> base.static.v1.ConfirmPlatformTemporaryUploadsRequest
+	14, // 14: base.static.v1.StaticInternalService.GetPlatformPrivateFileAccess:input_type -> base.static.v1.GetPlatformPrivateFileAccessRequest
+	15, // 15: base.static.v1.StaticInternalService.GetPlatformFileMetadata:input_type -> base.static.v1.GetPlatformFileMetadataRequest
+	16, // 16: base.static.v1.StaticInternalService.DeletePlatformObjects:input_type -> base.static.v1.DeletePlatformObjectsRequest
+	17, // 17: base.static.v1.StaticInternalService.ConfirmPrivateUpload:output_type -> base.static.v1.ConfirmPrivateUploadResponse
+	18, // 18: base.static.v1.StaticInternalService.ReleasePrivateUpload:output_type -> base.static.v1.ReleasePrivateUploadResponse
+	19, // 19: base.static.v1.StaticInternalService.GetUploadTask:output_type -> base.static.v1.GetUploadTaskResponse
+	20, // 20: base.static.v1.StaticInternalService.GetUploadCredential:output_type -> base.static.v1.GetUploadCredentialResponse
+	21, // 21: base.static.v1.StaticInternalService.GetFileMetadata:output_type -> base.static.v1.GetFileMetadataResponse
+	22, // 22: base.static.v1.StaticInternalService.ConfirmTemporaryUploads:output_type -> base.static.v1.ConfirmTemporaryUploadsResponse
+	23, // 23: base.static.v1.StaticInternalService.DeleteObjects:output_type -> base.static.v1.DeleteObjectsResponse
+	24, // 24: base.static.v1.StaticInternalService.GetPrivateFileAccess:output_type -> base.static.v1.GetPrivateFileAccessResponse
+	25, // 25: base.static.v1.StaticInternalService.UploadFromURL:output_type -> base.static.v1.UploadFromURLResponse
+	26, // 26: base.static.v1.StaticInternalService.CancelUploadTask:output_type -> base.static.v1.CancelUploadTaskResponse
+	27, // 27: base.static.v1.StaticInternalService.GetPlatformUploadTask:output_type -> base.static.v1.GetPlatformUploadTaskResponse
+	28, // 28: base.static.v1.StaticInternalService.CancelPlatformUploadTask:output_type -> base.static.v1.CancelPlatformUploadTaskResponse
+	29, // 29: base.static.v1.StaticInternalService.GetPlatformUploadCredential:output_type -> base.static.v1.GetPlatformUploadCredentialResponse
+	30, // 30: base.static.v1.StaticInternalService.ConfirmPlatformTemporaryUploads:output_type -> base.static.v1.ConfirmPlatformTemporaryUploadsResponse
+	31, // 31: base.static.v1.StaticInternalService.GetPlatformPrivateFileAccess:output_type -> base.static.v1.GetPlatformPrivateFileAccessResponse
+	32, // 32: base.static.v1.StaticInternalService.GetPlatformFileMetadata:output_type -> base.static.v1.GetPlatformFileMetadataResponse
+	33, // 33: base.static.v1.StaticInternalService.DeletePlatformObjects:output_type -> base.static.v1.DeletePlatformObjectsResponse
+	17, // [17:34] is the sub-list for method output_type
+	0,  // [0:17] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

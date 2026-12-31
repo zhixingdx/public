@@ -3,11 +3,165 @@ syntax = "proto3";
 package shared.ai.v1;
 
 import "buf/validate/validate.proto";
+import "google/protobuf/field_mask.proto";
 import "google/protobuf/timestamp.proto";
 import "shared/ai/v1/message_agent.proto";
 import "shared/ai/v1/message_binding.proto";
+import "shared/ai/v1/message_speech.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;aiv1";
+message AiTenantServiceGetMediaPolicyRequest {}
+message AiTenantServiceGetMediaPolicyResponse {
+  int64 revision = 1;
+  bool speech_enabled = 2;
+  bool attachment_enabled = 3;
+  repeated string speech_sources = 4;
+  repeated string attachment_sources = 5;
+  bool speech_available = 6;
+  bool attachment_available = 7;
+}
+message AiTenantServiceUpdateMediaPolicyRequest {
+  int64 expected_revision = 1;
+  google.protobuf.FieldMask update_mask = 2;
+  bool speech_enabled = 3;
+  bool attachment_enabled = 4;
+  repeated string speech_sources = 5;
+  repeated string attachment_sources = 6;
+}
+message AiTenantServiceUpdateMediaPolicyResponse {
+  int64 revision = 1;
+  bool speech_enabled = 2;
+  bool attachment_enabled = 3;
+  repeated string speech_sources = 4;
+  repeated string attachment_sources = 5;
+  bool speech_available = 6;
+  bool attachment_available = 7;
+}
+message AiTenantServiceGetMySpeechReceiptRequest {
+  string req_id = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,64}$"}];
+}
+message AiTenantServiceGetMySpeechReceiptResponse {
+  string req_id = 1;
+  string state = 2;
+  string delivery = 3;
+  string settlement = 4;
+  string charge_mode = 5;
+  string source = 6;
+  int64 max_charge_micros = 7;
+  optional int64 charged_micros = 8;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
+}
+message AiTenantServiceListMySpeechReceiptsRequest {
+  string after = 1 [(buf.validate.field).string = {max_len: 15}];
+  int32 limit = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message AiTenantServiceListMySpeechReceiptsResponse {
+  repeated MySpeechReceipt data = 1;
+  string next = 2;
+}
+message AiTenantServiceCancelMySpeechRequest {
+  string req_id = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,64}$"}];
+}
+message AiTenantServiceCancelMySpeechResponse {
+  string req_id = 1;
+  string state = 2;
+  string delivery = 3;
+  string settlement = 4;
+  string charge_mode = 5;
+  string source = 6;
+  int64 max_charge_micros = 7;
+  optional int64 charged_micros = 8;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
+}
+message AiTenantServicePrepareMyAttachmentRequest {
+  string request_id = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9._-]{1,96}$"}];
+  string personal_agent_id = 2 [(buf.validate.field).string.max_len = 15];
+  string publication_id = 3 [(buf.validate.field).string.max_len = 15];
+  string version_id = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  int64 personal_revision = 5 [(buf.validate.field).int64.gte = 0];
+  int64 policy_revision = 6 [(buf.validate.field).int64.gt = 0];
+  string name = 7 [(buf.validate.field).string = {
+    min_len: 1
+    max_bytes: 255
+  }];
+  int64 size_bytes = 8 [(buf.validate.field).int64 = {
+    gt: 0
+    lte: 32768
+  }];
+  string sha256 = 9 [(buf.validate.field).string = {pattern: "^[a-f0-9]{64}$"}];
+  // 来自当前员工卡片，绑定接收方、报价和输入边界。
+  string expected_offer_id = 10 [(buf.validate.field).string = {pattern: "^[a-f0-9]{64}$"}];
+}
+message AiTenantServicePrepareMyAttachmentResponse {
+  string attachment_id = 1;
+  // uploading、confirming、ready、bound、revoked、cleaned。
+  string state = 2;
+  string name = 3;
+  int64 size_bytes = 4;
+  string mime_type = 5;
+  string upload_url = 6;
+  string access_url = 7;
+  google.protobuf.Timestamp expires_at = 8;
+}
+message AiTenantServiceConfirmMyAttachmentRequest {
+  string attachment_id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+}
+message AiTenantServiceConfirmMyAttachmentResponse {
+  string attachment_id = 1;
+  // uploading、confirming、ready、bound、revoked、cleaned。
+  string state = 2;
+  string name = 3;
+  int64 size_bytes = 4;
+  string mime_type = 5;
+  string upload_url = 6;
+  string access_url = 7;
+  google.protobuf.Timestamp expires_at = 8;
+}
+message AiTenantServiceGetMyAttachmentRequest {
+  string attachment_id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+}
+message AiTenantServiceGetMyAttachmentResponse {
+  string attachment_id = 1;
+  // uploading、confirming、ready、bound、revoked、cleaned。
+  string state = 2;
+  string name = 3;
+  int64 size_bytes = 4;
+  string mime_type = 5;
+  string upload_url = 6;
+  string access_url = 7;
+  google.protobuf.Timestamp expires_at = 8;
+}
+message AiTenantServiceRemoveMyAttachmentRequest {
+  string attachment_id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+}
+message AiTenantServiceRemoveMyAttachmentResponse {
+  string attachment_id = 1;
+  // uploading、confirming、ready、bound、revoked、cleaned。
+  string state = 2;
+  string name = 3;
+  int64 size_bytes = 4;
+  string mime_type = 5;
+  string upload_url = 6;
+  string access_url = 7;
+  google.protobuf.Timestamp expires_at = 8;
+}
 message AiTenantServiceListAgentOperationsRequest {}
 message AiTenantServiceListAgentOperationsResponse {
   repeated AgentOperation data = 1;
@@ -2806,6 +2960,7 @@ message AiTenantServiceGetMySpeechProfileResponse {
   bool realtime_available = 7;
   repeated AgentSpeechVoiceToneItem voice_tones = 8;
   repeated AgentSpeechDigitalHumanItem digital_humans = 9;
+  MySpeechOffer asr = 10;
 }
 message AiTenantServiceSynthesizeMySpeechRequest {
   // 同一业务请求重试必须沿用原调用号。
@@ -2858,14 +3013,13 @@ message AiTenantServiceCreateMySpeechSessionRequest {
   string personal_agent_id = 2 [(buf.validate.field).string = {max_len: 63}];
   repeated string scopes = 3 [(buf.validate.field).repeated = {
     min_items: 1
-    max_items: 3
+    max_items: 1
     unique: true
     items: {
       string: {
         in: [
           "speech:tts",
-          "speech:asr",
-          "speech:realtime"
+          "speech:asr"
         ]
       }
     }
@@ -2874,6 +3028,8 @@ message AiTenantServiceCreateMySpeechSessionRequest {
     gte: 0
     lte: 300
   }];
+  string req_id = 5 [(buf.validate.field).string = {max_bytes: 64}];
+  string expected_quote_id = 6 [(buf.validate.field).string = {max_bytes: 64}];
 }
 message AiTenantServiceCreateMySpeechSessionResponse {
   string access_token = 1;
@@ -2881,6 +3037,8 @@ message AiTenantServiceCreateMySpeechSessionResponse {
   google.protobuf.Timestamp expires_at = 3;
   int32 ttl_seconds = 4;
   repeated string scopes = 5;
+  string req_id = 6;
+  MySpeechOffer asr = 7;
 }
 message AiMemberServiceGetMyTaskRequest {
   string publication_id = 1 [(buf.validate.field).string = {

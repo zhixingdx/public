@@ -871,9 +871,11 @@ type Plan struct {
 	// 受控制品的字节上限，独立于文本或图像生成的报文上限。
 	MaxMediaBytes int64 `protobuf:"varint,29,opt,name=max_media_bytes,json=maxMediaBytes,proto3" json:"max_media_bytes,omitempty"`
 	// 仅合成部署返回本版本允许的音色标识。不得用自由文本指定任意上游音色。
-	SpeechVoices  []string `protobuf:"bytes,30,rep,name=speech_voices,json=speechVoices,proto3" json:"speech_voices,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	SpeechVoices []string `protobuf:"bytes,30,rep,name=speech_voices,json=speechVoices,proto3" json:"speech_voices,omitempty"`
+	// ASR 的有效执行时限，调用方据此预留收尾时间。
+	TimeoutSeconds int32 `protobuf:"varint,31,opt,name=timeout_seconds,json=timeoutSeconds,proto3" json:"timeout_seconds,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *Plan) Reset() {
@@ -1114,6 +1116,13 @@ func (x *Plan) GetSpeechVoices() []string {
 		return x.SpeechVoices
 	}
 	return nil
+}
+
+func (x *Plan) GetTimeoutSeconds() int32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
 }
 
 type AvailableReply struct {
@@ -4933,9 +4942,11 @@ type ResolvePlanResponse struct {
 	// 受控制品的字节上限，独立于文本或图像生成的报文上限。
 	MaxMediaBytes int64 `protobuf:"varint,29,opt,name=max_media_bytes,json=maxMediaBytes,proto3" json:"max_media_bytes,omitempty"`
 	// 仅合成部署返回本版本允许的音色标识。不得用自由文本指定任意上游音色。
-	SpeechVoices  []string `protobuf:"bytes,30,rep,name=speech_voices,json=speechVoices,proto3" json:"speech_voices,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	SpeechVoices []string `protobuf:"bytes,30,rep,name=speech_voices,json=speechVoices,proto3" json:"speech_voices,omitempty"`
+	// ASR 的有效执行时限，调用方据此预留收尾时间。
+	TimeoutSeconds int32 `protobuf:"varint,31,opt,name=timeout_seconds,json=timeoutSeconds,proto3" json:"timeout_seconds,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ResolvePlanResponse) Reset() {
@@ -5178,6 +5189,13 @@ func (x *ResolvePlanResponse) GetSpeechVoices() []string {
 	return nil
 }
 
+func (x *ResolvePlanResponse) GetTimeoutSeconds() int32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
+}
+
 // 由 ResolveRequest 派生，供 ResolvePlan 使用。
 type ResolvePlanRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
@@ -5282,9 +5300,11 @@ type CheckPlanResponse struct {
 	// 受控制品的字节上限，独立于文本或图像生成的报文上限。
 	MaxMediaBytes int64 `protobuf:"varint,29,opt,name=max_media_bytes,json=maxMediaBytes,proto3" json:"max_media_bytes,omitempty"`
 	// 仅合成部署返回本版本允许的音色标识。不得用自由文本指定任意上游音色。
-	SpeechVoices  []string `protobuf:"bytes,30,rep,name=speech_voices,json=speechVoices,proto3" json:"speech_voices,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	SpeechVoices []string `protobuf:"bytes,30,rep,name=speech_voices,json=speechVoices,proto3" json:"speech_voices,omitempty"`
+	// ASR 的有效执行时限，调用方据此预留收尾时间。
+	TimeoutSeconds int32 `protobuf:"varint,31,opt,name=timeout_seconds,json=timeoutSeconds,proto3" json:"timeout_seconds,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *CheckPlanResponse) Reset() {
@@ -5525,6 +5545,13 @@ func (x *CheckPlanResponse) GetSpeechVoices() []string {
 		return x.SpeechVoices
 	}
 	return nil
+}
+
+func (x *CheckPlanResponse) GetTimeoutSeconds() int32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
 }
 
 // 由 CheckRequest 派生，供 CheckPlan 使用。
@@ -6556,7 +6583,7 @@ const file_base_model_v1_message_model_proto_rawDesc = "" +
 	"\acontext\x18\x01 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12>\n" +
 	"\tselection\x18\x02 \x01(\v2\x18.base.model.v1.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x129\n" +
 	"\x14expected_plan_digest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x12expectedPlanDigest\x127\n" +
-	"\x11max_output_tokens\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\xaa\t\n" +
+	"\x11max_output_tokens\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\xd3\t\n" +
 	"\x04Plan\x12\x1f\n" +
 	"\vplan_digest\x18\x01 \x01(\tR\n" +
 	"planDigest\x12\x16\n" +
@@ -6593,7 +6620,8 @@ const file_base_model_v1_message_model_proto_rawDesc = "" +
 	"\aprofile\x18\x1b \x01(\v2\x1f.base.model.v1.OperationProfileR\aprofile\x12!\n" +
 	"\fspace_digest\x18\x1c \x01(\tR\vspaceDigest\x12&\n" +
 	"\x0fmax_media_bytes\x18\x1d \x01(\x03R\rmaxMediaBytes\x12#\n" +
-	"\rspeech_voices\x18\x1e \x03(\tR\fspeechVoicesB\x14\n" +
+	"\rspeech_voices\x18\x1e \x03(\tR\fspeechVoices\x12'\n" +
+	"\x0ftimeout_seconds\x18\x1f \x01(\x05R\x0etimeoutSecondsB\x14\n" +
 	"\x12_max_charge_micros\"9\n" +
 	"\x0eAvailableReply\x12'\n" +
 	"\x04data\x18\x01 \x03(\v2\x13.base.model.v1.PlanR\x04data\"b\n" +
@@ -6979,7 +7007,7 @@ const file_base_model_v1_message_model_proto_rawDesc = "" +
 	"\x1fListAvailableDeploymentsRequest\x12B\n" +
 	"\acontext\x18\x01 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12>\n" +
 	"\tselection\x18\x02 \x01(\v2\x18.base.model.v1.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x127\n" +
-	"\x11max_output_tokens\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\xb9\t\n" +
+	"\x11max_output_tokens\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\xe2\t\n" +
 	"\x13ResolvePlanResponse\x12\x1f\n" +
 	"\vplan_digest\x18\x01 \x01(\tR\n" +
 	"planDigest\x12\x16\n" +
@@ -7016,12 +7044,13 @@ const file_base_model_v1_message_model_proto_rawDesc = "" +
 	"\aprofile\x18\x1b \x01(\v2\x1f.base.model.v1.OperationProfileR\aprofile\x12!\n" +
 	"\fspace_digest\x18\x1c \x01(\tR\vspaceDigest\x12&\n" +
 	"\x0fmax_media_bytes\x18\x1d \x01(\x03R\rmaxMediaBytes\x12#\n" +
-	"\rspeech_voices\x18\x1e \x03(\tR\fspeechVoicesB\x14\n" +
+	"\rspeech_voices\x18\x1e \x03(\tR\fspeechVoices\x12'\n" +
+	"\x0ftimeout_seconds\x18\x1f \x01(\x05R\x0etimeoutSecondsB\x14\n" +
 	"\x12_max_charge_micros\"\xd1\x01\n" +
 	"\x12ResolvePlanRequest\x12B\n" +
 	"\acontext\x18\x01 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12>\n" +
 	"\tselection\x18\x02 \x01(\v2\x18.base.model.v1.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x127\n" +
-	"\x11max_output_tokens\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\xb7\t\n" +
+	"\x11max_output_tokens\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\xe0\t\n" +
 	"\x11CheckPlanResponse\x12\x1f\n" +
 	"\vplan_digest\x18\x01 \x01(\tR\n" +
 	"planDigest\x12\x16\n" +
@@ -7058,7 +7087,8 @@ const file_base_model_v1_message_model_proto_rawDesc = "" +
 	"\aprofile\x18\x1b \x01(\v2\x1f.base.model.v1.OperationProfileR\aprofile\x12!\n" +
 	"\fspace_digest\x18\x1c \x01(\tR\vspaceDigest\x12&\n" +
 	"\x0fmax_media_bytes\x18\x1d \x01(\x03R\rmaxMediaBytes\x12#\n" +
-	"\rspeech_voices\x18\x1e \x03(\tR\fspeechVoicesB\x14\n" +
+	"\rspeech_voices\x18\x1e \x03(\tR\fspeechVoices\x12'\n" +
+	"\x0ftimeout_seconds\x18\x1f \x01(\x05R\x0etimeoutSecondsB\x14\n" +
 	"\x12_max_charge_micros\"\x8a\x02\n" +
 	"\x10CheckPlanRequest\x12B\n" +
 	"\acontext\x18\x01 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12>\n" +

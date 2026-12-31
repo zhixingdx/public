@@ -21,6 +21,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	StaticInternalService_ConfirmPrivateUpload_FullMethodName            = "/base.static.v1.StaticInternalService/ConfirmPrivateUpload"
+	StaticInternalService_ReleasePrivateUpload_FullMethodName            = "/base.static.v1.StaticInternalService/ReleasePrivateUpload"
 	StaticInternalService_GetUploadTask_FullMethodName                   = "/base.static.v1.StaticInternalService/GetUploadTask"
 	StaticInternalService_GetUploadCredential_FullMethodName             = "/base.static.v1.StaticInternalService/GetUploadCredential"
 	StaticInternalService_GetFileMetadata_FullMethodName                 = "/base.static.v1.StaticInternalService/GetFileMetadata"
@@ -42,6 +44,12 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type StaticInternalServiceClient interface {
+	// 以调用方、租户、用途和确认号固定私有上传的首次源版本及正式目标。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ConfirmPrivateUpload(ctx context.Context, in *ConfirmPrivateUploadRequest, opts ...grpc.CallOption) (*ConfirmPrivateUploadResponse, error)
+	// 仅释放同一确认号锁定的对象，不接受删除地址。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ReleasePrivateUpload(ctx context.Context, in *ReleasePrivateUploadRequest, opts ...grpc.CallOption) (*ReleasePrivateUploadResponse, error)
 	// 在调用方资源租户内查询上传任务。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	GetUploadTask(ctx context.Context, in *GetUploadTaskRequest, opts ...grpc.CallOption) (*GetUploadTaskResponse, error)
@@ -95,6 +103,26 @@ type staticInternalServiceClient struct {
 
 func NewStaticInternalServiceClient(cc grpc.ClientConnInterface) StaticInternalServiceClient {
 	return &staticInternalServiceClient{cc}
+}
+
+func (c *staticInternalServiceClient) ConfirmPrivateUpload(ctx context.Context, in *ConfirmPrivateUploadRequest, opts ...grpc.CallOption) (*ConfirmPrivateUploadResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ConfirmPrivateUploadResponse)
+	err := c.cc.Invoke(ctx, StaticInternalService_ConfirmPrivateUpload_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *staticInternalServiceClient) ReleasePrivateUpload(ctx context.Context, in *ReleasePrivateUploadRequest, opts ...grpc.CallOption) (*ReleasePrivateUploadResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReleasePrivateUploadResponse)
+	err := c.cc.Invoke(ctx, StaticInternalService_ReleasePrivateUpload_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *staticInternalServiceClient) GetUploadTask(ctx context.Context, in *GetUploadTaskRequest, opts ...grpc.CallOption) (*GetUploadTaskResponse, error) {
@@ -251,6 +279,12 @@ func (c *staticInternalServiceClient) DeletePlatformObjects(ctx context.Context,
 // All implementations must embed UnimplementedStaticInternalServiceServer
 // for forward compatibility.
 type StaticInternalServiceServer interface {
+	// 以调用方、租户、用途和确认号固定私有上传的首次源版本及正式目标。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ConfirmPrivateUpload(context.Context, *ConfirmPrivateUploadRequest) (*ConfirmPrivateUploadResponse, error)
+	// 仅释放同一确认号锁定的对象，不接受删除地址。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ReleasePrivateUpload(context.Context, *ReleasePrivateUploadRequest) (*ReleasePrivateUploadResponse, error)
 	// 在调用方资源租户内查询上传任务。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	GetUploadTask(context.Context, *GetUploadTaskRequest) (*GetUploadTaskResponse, error)
@@ -306,6 +340,12 @@ type StaticInternalServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedStaticInternalServiceServer struct{}
 
+func (UnimplementedStaticInternalServiceServer) ConfirmPrivateUpload(context.Context, *ConfirmPrivateUploadRequest) (*ConfirmPrivateUploadResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmPrivateUpload not implemented")
+}
+func (UnimplementedStaticInternalServiceServer) ReleasePrivateUpload(context.Context, *ReleasePrivateUploadRequest) (*ReleasePrivateUploadResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReleasePrivateUpload not implemented")
+}
 func (UnimplementedStaticInternalServiceServer) GetUploadTask(context.Context, *GetUploadTaskRequest) (*GetUploadTaskResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetUploadTask not implemented")
 }
@@ -370,6 +410,42 @@ func RegisterStaticInternalServiceServer(s grpc.ServiceRegistrar, srv StaticInte
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&StaticInternalService_ServiceDesc, srv)
+}
+
+func _StaticInternalService_ConfirmPrivateUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfirmPrivateUploadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StaticInternalServiceServer).ConfirmPrivateUpload(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StaticInternalService_ConfirmPrivateUpload_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StaticInternalServiceServer).ConfirmPrivateUpload(ctx, req.(*ConfirmPrivateUploadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StaticInternalService_ReleasePrivateUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReleasePrivateUploadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StaticInternalServiceServer).ReleasePrivateUpload(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StaticInternalService_ReleasePrivateUpload_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StaticInternalServiceServer).ReleasePrivateUpload(ctx, req.(*ReleasePrivateUploadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _StaticInternalService_GetUploadTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -649,6 +725,14 @@ var StaticInternalService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "base.static.v1.StaticInternalService",
 	HandlerType: (*StaticInternalServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ConfirmPrivateUpload",
+			Handler:    _StaticInternalService_ConfirmPrivateUpload_Handler,
+		},
+		{
+			MethodName: "ReleasePrivateUpload",
+			Handler:    _StaticInternalService_ReleasePrivateUpload_Handler,
+		},
 		{
 			MethodName: "GetUploadTask",
 			Handler:    _StaticInternalService_GetUploadTask_Handler,

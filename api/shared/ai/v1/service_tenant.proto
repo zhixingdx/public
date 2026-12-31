@@ -926,6 +926,112 @@ service AiTenantService {
       body: "*"
     };
   }
+  // 查询本单位本渠道员工工作台媒体设置。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc GetMediaPolicy(AiTenantServiceGetMediaPolicyRequest) returns (AiTenantServiceGetMediaPolicyResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {get: "/api/tenant/v1/shared/ai/mediaPolicy"};
+  }
+  // 按预期修订和掩码更新，两个能力独立失效。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc UpdateMediaPolicy(AiTenantServiceUpdateMediaPolicyRequest) returns (AiTenantServiceUpdateMediaPolicyResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/mediaPolicy:update"
+      body: "*"
+    };
+  }
+  // 员工按请求号核对本人的听写回执。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc GetMySpeechReceipt(AiTenantServiceGetMySpeechReceiptRequest) returns (AiTenantServiceGetMySpeechReceiptResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {get: "/api/tenant/v1/shared/ai/me/speechReceipts/{req_id}"};
+  }
+  // 员工按本渠道查询本人近期听写及待核记录。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc ListMySpeechReceipts(AiTenantServiceListMySpeechReceiptsRequest) returns (AiTenantServiceListMySpeechReceiptsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/speechReceipts:list"
+      body: "*"
+    };
+  }
+  // 员工撤回未使用的票据，或停止已提交的本人听写。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc CancelMySpeech(AiTenantServiceCancelMySpeechRequest) returns (AiTenantServiceCancelMySpeechResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/speechReceipts/{req_id}:cancel"
+      body: "*"
+    };
+  }
+  // 申请一次员工文本附件上传，仅限当前生效来源。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc PrepareMyAttachment(AiTenantServicePrepareMyAttachmentRequest) returns (AiTenantServicePrepareMyAttachmentResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/attachments:prepare"
+      body: "*"
+    };
+  }
+  // 确认本人上传。仅在原件校验通过后允许发送。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc ConfirmMyAttachment(AiTenantServiceConfirmMyAttachmentRequest) returns (AiTenantServiceConfirmMyAttachmentResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/attachments:confirm"
+      body: "*"
+    };
+  }
+  // 按附件号查本人状态，确认失联不重签。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc GetMyAttachment(AiTenantServiceGetMyAttachmentRequest) returns (AiTenantServiceGetMyAttachmentResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/attachments:get"
+      body: "*"
+    };
+  }
+  // 作废未被受理的附件，原件由后台收尾。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc RemoveMyAttachment(AiTenantServiceRemoveMyAttachmentRequest) returns (AiTenantServiceRemoveMyAttachmentResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/attachments:remove"
+      body: "*"
+    };
+  }
   // 查看当前部署允许管理的受托操作
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc ListAgentOperations(AiTenantServiceListAgentOperationsRequest) returns (AiTenantServiceListAgentOperationsResponse) {

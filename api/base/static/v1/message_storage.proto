@@ -323,6 +323,51 @@ message CancelTaskResult {
   bool value = 1;
 }
 
+// 持久确认使用唯一业务号，重查仍须携带原始范围和去签名临时地址。
+message PrivateUploadRequest {
+  string service = 1 [(buf.validate.field).string = {min_len: 1 max_len: 127}];
+  string confirmation_id = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9._-]{1,96}$"}];
+  UploadScope scope = 3 [(buf.validate.field).required = true];
+  string temporary_url = 4 [(buf.validate.field).string = {min_len: 1 max_len: 4096}];
+}
+
+// 已释放时只返回状态，禁止从确认记录重新创建对象。
+message PrivateUploadReply {
+  string state = 1;
+  string object_url = 2;
+  string object_version = 3;
+}
+
+// 由 PrivateUploadReply 派生，供 ConfirmPrivateUpload 使用。
+message ConfirmPrivateUploadResponse {
+  string state = 1;
+  string object_url = 2;
+  string object_version = 3;
+}
+
+// 由 PrivateUploadRequest 派生，供 ConfirmPrivateUpload 使用。
+message ConfirmPrivateUploadRequest {
+  string service = 1 [(buf.validate.field).string = {min_len: 1 max_len: 127}];
+  string confirmation_id = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9._-]{1,96}$"}];
+  UploadScope scope = 3 [(buf.validate.field).required = true];
+  string temporary_url = 4 [(buf.validate.field).string = {min_len: 1 max_len: 4096}];
+}
+
+// 由 PrivateUploadReply 派生，供 ReleasePrivateUpload 使用。
+message ReleasePrivateUploadResponse {
+  string state = 1;
+  string object_url = 2;
+  string object_version = 3;
+}
+
+// 由 PrivateUploadRequest 派生，供 ReleasePrivateUpload 使用。
+message ReleasePrivateUploadRequest {
+  string service = 1 [(buf.validate.field).string = {min_len: 1 max_len: 127}];
+  string confirmation_id = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9._-]{1,96}$"}];
+  UploadScope scope = 3 [(buf.validate.field).required = true];
+  string temporary_url = 4 [(buf.validate.field).string = {min_len: 1 max_len: 4096}];
+}
+
 // 由 CancelTaskResult 派生，供 CancelUploadTask 使用。
 message CancelUploadTaskResponse {
   bool value = 1;

@@ -6,6 +6,7 @@ package shared.ai.v1;
 import "google/protobuf/timestamp.proto";
 import "buf/validate/validate.proto";
 import "shared/ai/v1/message_binding.proto";
+import "shared/ai/v1/message_speech.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;aiv1";
 
@@ -283,6 +284,8 @@ message MyMessageListRequest {
 }
 
 message MyMessageAttachment {
+  // 私有附件仅保留摘要，状态为 bound、revoked 或 cleaned，不返回可用地址。
+  string state = 5;
   string name = 1;
   string mime_type = 2;
   string url = 3;
@@ -1672,6 +1675,7 @@ message AgentSpeechProfileReply {
   bool realtime_available = 7;
   repeated AgentSpeechVoiceToneItem voice_tones = 8;
   repeated AgentSpeechDigitalHumanItem digital_humans = 9;
+  MySpeechOffer asr = 10;
 }
 
 message TextToSpeechRequest {
@@ -1767,14 +1771,13 @@ message CreateMySpeechSessionRequest {
   string personal_agent_id = 2 [(buf.validate.field).string = {max_len: 63}];
   repeated string scopes = 3 [(buf.validate.field).repeated = {
     min_items: 1
-    max_items: 3
+    max_items: 1
     unique: true
     items: {
       string: {
         in: [
           "speech:tts",
-          "speech:asr",
-          "speech:realtime"
+          "speech:asr"
         ]
       }
     }
@@ -1783,6 +1786,8 @@ message CreateMySpeechSessionRequest {
     gte: 0
     lte: 300
   }];
+  string req_id = 5 [(buf.validate.field).string = {max_bytes: 64}];
+  string expected_quote_id = 6 [(buf.validate.field).string = {max_bytes: 64}];
 }
 
 message CreateMySpeechSessionReply {
@@ -1791,6 +1796,8 @@ message CreateMySpeechSessionReply {
   google.protobuf.Timestamp expires_at = 3;
   int32 ttl_seconds = 4;
   repeated string scopes = 5;
+  string req_id = 6;
+  MySpeechOffer asr = 7;
 }
 
 // 受信业务按资产租户校验已发布单位智能体，不授予普通运行凭证。
