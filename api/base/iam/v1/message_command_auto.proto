@@ -368,6 +368,8 @@ message IamPlatformServiceReplaceTenantModulesRequest {
       }
     }
   }];
+  // 基于读取结果编辑时携带原始集合。授权事务内校验，不匹配返回冲突。
+  TenantModuleSnapshot expected = 3;
 }
 message IamPlatformServiceReplaceTenantModulesResponse {
   bool value = 1;

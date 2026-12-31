@@ -2170,9 +2170,11 @@ func (x *IamPlatformServiceGetTenantModulesResponse) GetValue() []string {
 }
 
 type IamPlatformServiceReplaceTenantModulesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
-	Modules       []string               `protobuf:"bytes,2,rep,name=modules,proto3" json:"modules,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	TenantId string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Modules  []string               `protobuf:"bytes,2,rep,name=modules,proto3" json:"modules,omitempty"`
+	// 基于读取结果编辑时携带原始集合。授权事务内校验，不匹配返回冲突。
+	Expected      *TenantModuleSnapshot `protobuf:"bytes,3,opt,name=expected,proto3" json:"expected,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2217,6 +2219,13 @@ func (x *IamPlatformServiceReplaceTenantModulesRequest) GetTenantId() string {
 func (x *IamPlatformServiceReplaceTenantModulesRequest) GetModules() []string {
 	if x != nil {
 		return x.Modules
+	}
+	return nil
+}
+
+func (x *IamPlatformServiceReplaceTenantModulesRequest) GetExpected() *TenantModuleSnapshot {
+	if x != nil {
+		return x.Expected
 	}
 	return nil
 }
@@ -12211,10 +12220,11 @@ const file_base_iam_v1_message_command_auto_proto_rawDesc = "" +
 	")IamPlatformServiceGetTenantModulesRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"B\n" +
 	"*IamPlatformServiceGetTenantModulesResponse\x12\x14\n" +
-	"\x05value\x18\x01 \x03(\tR\x05value\"\x84\x01\n" +
+	"\x05value\x18\x01 \x03(\tR\x05value\"\xc3\x01\n" +
 	"-IamPlatformServiceReplaceTenantModulesRequest\x12&\n" +
 	"\ttenant_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantId\x12+\n" +
-	"\amodules\x18\x02 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\x80\x02\"\x06r\x04\x10\x01\x18?R\amodules\"F\n" +
+	"\amodules\x18\x02 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\x80\x02\"\x06r\x04\x10\x01\x18?R\amodules\x12=\n" +
+	"\bexpected\x18\x03 \x01(\v2!.base.iam.v1.TenantModuleSnapshotR\bexpected\"F\n" +
 	".IamPlatformServiceReplaceTenantModulesResponse\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\bR\x05value\"\x7f\n" +
 	"4IamPlatformServiceBatchUpsertOperationsByNameRequest\x12G\n" +
@@ -13332,145 +13342,147 @@ var file_base_iam_v1_message_command_auto_proto_goTypes = []any{
 	(*RolePortalTreeItem)(nil),           // 203: base.iam.v1.RolePortalTreeItem
 	(*StaffPortalDetailReply)(nil),       // 204: base.iam.v1.StaffPortalDetailReply
 	(*RoleDetailReply)(nil),              // 205: base.iam.v1.RoleDetailReply
-	(*UpsertOperationByNameItem)(nil),    // 206: base.iam.v1.UpsertOperationByNameItem
-	(*OperationDetailReply)(nil),         // 207: base.iam.v1.OperationDetailReply
-	(*SyncEntityStats)(nil),              // 208: base.iam.v1.SyncEntityStats
-	(*timestamppb.Timestamp)(nil),        // 209: google.protobuf.Timestamp
-	(*MyPreferenceQuery)(nil),            // 210: base.iam.v1.MyPreferenceQuery
-	(*MyPreferenceSnapshot)(nil),         // 211: base.iam.v1.MyPreferenceSnapshot
-	(*structpb.Struct)(nil),              // 212: google.protobuf.Struct
-	(*StaffRowsItem)(nil),                // 213: base.iam.v1.StaffRowsItem
-	(*StaffDetailReply)(nil),             // 214: base.iam.v1.StaffDetailReply
-	(*StaffLoginPolicy)(nil),             // 215: base.iam.v1.StaffLoginPolicy
-	(*ThirdOAuthProviderItem)(nil),       // 216: base.iam.v1.ThirdOAuthProviderItem
-	(*v1.PasskeyRegistration)(nil),       // 217: base.auth.v1.PasskeyRegistration
-	(*v1.TrustedDeviceRegistration)(nil), // 218: base.auth.v1.TrustedDeviceRegistration
-	(*MenuItem)(nil),                     // 219: base.iam.v1.MenuItem
-	(*PoliciesDetailReply)(nil),          // 220: base.iam.v1.PoliciesDetailReply
-	(*PoliciesTreeItem)(nil),             // 221: base.iam.v1.PoliciesTreeItem
-	(*StaffPortalRowsItem)(nil),          // 222: base.iam.v1.StaffPortalRowsItem
-	(*ListStaffPortalRequest)(nil),       // 223: base.iam.v1.ListStaffPortalRequest
-	(*v11.SortOrder)(nil),                // 224: apicommon.v1.SortOrder
-	(*DepartmentPublicDetailReply)(nil),  // 225: base.iam.v1.DepartmentPublicDetailReply
-	(*StaffPublicDetailReply)(nil),       // 226: base.iam.v1.StaffPublicDetailReply
-	(*ListStaffRecordsItem)(nil),         // 227: base.iam.v1.ListStaffRecordsItem
-	(*OAuthGetUserTenant)(nil),           // 228: base.iam.v1.OAuthGetUserTenant
-	(*ThirdAuthProviderOptions)(nil),     // 229: base.iam.v1.ThirdAuthProviderOptions
+	(*TenantModuleSnapshot)(nil),         // 206: base.iam.v1.TenantModuleSnapshot
+	(*UpsertOperationByNameItem)(nil),    // 207: base.iam.v1.UpsertOperationByNameItem
+	(*OperationDetailReply)(nil),         // 208: base.iam.v1.OperationDetailReply
+	(*SyncEntityStats)(nil),              // 209: base.iam.v1.SyncEntityStats
+	(*timestamppb.Timestamp)(nil),        // 210: google.protobuf.Timestamp
+	(*MyPreferenceQuery)(nil),            // 211: base.iam.v1.MyPreferenceQuery
+	(*MyPreferenceSnapshot)(nil),         // 212: base.iam.v1.MyPreferenceSnapshot
+	(*structpb.Struct)(nil),              // 213: google.protobuf.Struct
+	(*StaffRowsItem)(nil),                // 214: base.iam.v1.StaffRowsItem
+	(*StaffDetailReply)(nil),             // 215: base.iam.v1.StaffDetailReply
+	(*StaffLoginPolicy)(nil),             // 216: base.iam.v1.StaffLoginPolicy
+	(*ThirdOAuthProviderItem)(nil),       // 217: base.iam.v1.ThirdOAuthProviderItem
+	(*v1.PasskeyRegistration)(nil),       // 218: base.auth.v1.PasskeyRegistration
+	(*v1.TrustedDeviceRegistration)(nil), // 219: base.auth.v1.TrustedDeviceRegistration
+	(*MenuItem)(nil),                     // 220: base.iam.v1.MenuItem
+	(*PoliciesDetailReply)(nil),          // 221: base.iam.v1.PoliciesDetailReply
+	(*PoliciesTreeItem)(nil),             // 222: base.iam.v1.PoliciesTreeItem
+	(*StaffPortalRowsItem)(nil),          // 223: base.iam.v1.StaffPortalRowsItem
+	(*ListStaffPortalRequest)(nil),       // 224: base.iam.v1.ListStaffPortalRequest
+	(*v11.SortOrder)(nil),                // 225: apicommon.v1.SortOrder
+	(*DepartmentPublicDetailReply)(nil),  // 226: base.iam.v1.DepartmentPublicDetailReply
+	(*StaffPublicDetailReply)(nil),       // 227: base.iam.v1.StaffPublicDetailReply
+	(*ListStaffRecordsItem)(nil),         // 228: base.iam.v1.ListStaffRecordsItem
+	(*OAuthGetUserTenant)(nil),           // 229: base.iam.v1.OAuthGetUserTenant
+	(*ThirdAuthProviderOptions)(nil),     // 230: base.iam.v1.ThirdAuthProviderOptions
 }
 var file_base_iam_v1_message_command_auto_proto_depIdxs = []int32{
 	202, // 0: base.iam.v1.IamPlatformServiceQueryRecycledStaffMembersResponse.items:type_name -> base.iam.v1.RecycledStaff
 	203, // 1: base.iam.v1.IamPlatformServiceGetTenantRoleTreeResponse.data:type_name -> base.iam.v1.RolePortalTreeItem
 	204, // 2: base.iam.v1.IamPlatformServiceGetTenantRoleMembersResponse.data:type_name -> base.iam.v1.StaffPortalDetailReply
 	205, // 3: base.iam.v1.IamPlatformServiceListModulesResponse.data:type_name -> base.iam.v1.RoleDetailReply
-	206, // 4: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameRequest.data:type_name -> base.iam.v1.UpsertOperationByNameItem
-	207, // 5: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameResponse.data:type_name -> base.iam.v1.OperationDetailReply
-	208, // 6: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.operations:type_name -> base.iam.v1.SyncEntityStats
-	208, // 7: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.policies:type_name -> base.iam.v1.SyncEntityStats
-	208, // 8: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.casbin_policies:type_name -> base.iam.v1.SyncEntityStats
-	209, // 9: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
-	209, // 10: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
-	200, // 11: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.problem_reasons:type_name -> base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.ProblemReasonsEntry
-	209, // 12: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
-	209, // 13: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
-	201, // 14: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.problem_reasons:type_name -> base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.ProblemReasonsEntry
-	202, // 15: base.iam.v1.IamTenantServiceQueryRecycledStaffMembersResponse.items:type_name -> base.iam.v1.RecycledStaff
-	210, // 16: base.iam.v1.IamTenantServiceBatchGetMyPreferencesRequest.items:type_name -> base.iam.v1.MyPreferenceQuery
-	211, // 17: base.iam.v1.IamTenantServiceBatchGetMyPreferencesResponse.items:type_name -> base.iam.v1.MyPreferenceSnapshot
-	212, // 18: base.iam.v1.IamTenantServiceSaveMyPreferenceRequest.payload:type_name -> google.protobuf.Struct
-	212, // 19: base.iam.v1.IamTenantServiceSaveMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
-	212, // 20: base.iam.v1.IamTenantServiceResetMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
-	213, // 21: base.iam.v1.IamTenantServiceResolveMyStaffBindingsResponse.data:type_name -> base.iam.v1.StaffRowsItem
-	213, // 22: base.iam.v1.IamTenantServiceProvisionMyStaffResponse.data:type_name -> base.iam.v1.StaffRowsItem
-	214, // 23: base.iam.v1.IamTenantServiceLoginByUserResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	209, // 24: base.iam.v1.IamTenantServiceLoginByUserResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	209, // 25: base.iam.v1.IamTenantServiceLoginByUserResponse.expires_at:type_name -> google.protobuf.Timestamp
-	215, // 26: base.iam.v1.IamTenantServiceGetAuthConfigResponse.login:type_name -> base.iam.v1.StaffLoginPolicy
-	216, // 27: base.iam.v1.IamTenantServiceGetAuthConfigResponse.oauth2:type_name -> base.iam.v1.ThirdOAuthProviderItem
-	215, // 28: base.iam.v1.IamTenantServiceGetLoginSettingsResponse.login:type_name -> base.iam.v1.StaffLoginPolicy
-	215, // 29: base.iam.v1.IamTenantServiceUpdateLoginSettingsRequest.login:type_name -> base.iam.v1.StaffLoginPolicy
-	215, // 30: base.iam.v1.IamTenantServiceUpdateLoginSettingsResponse.login:type_name -> base.iam.v1.StaffLoginPolicy
-	209, // 31: base.iam.v1.IamTenantServiceSendPhoneCaptchaResponse.expires_at:type_name -> google.protobuf.Timestamp
-	209, // 32: base.iam.v1.IamTenantServiceSendMailCaptchaResponse.expires_at:type_name -> google.protobuf.Timestamp
-	214, // 33: base.iam.v1.IamTenantServiceLoginByPhoneResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	209, // 34: base.iam.v1.IamTenantServiceLoginByPhoneResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	209, // 35: base.iam.v1.IamTenantServiceLoginByPhoneResponse.expires_at:type_name -> google.protobuf.Timestamp
-	214, // 36: base.iam.v1.IamTenantServiceLoginByMailResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	209, // 37: base.iam.v1.IamTenantServiceLoginByMailResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	209, // 38: base.iam.v1.IamTenantServiceLoginByMailResponse.expires_at:type_name -> google.protobuf.Timestamp
-	214, // 39: base.iam.v1.IamTenantServiceLoginResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	209, // 40: base.iam.v1.IamTenantServiceLoginResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	209, // 41: base.iam.v1.IamTenantServiceLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
-	214, // 42: base.iam.v1.IamTenantServiceRefreshSessionResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	209, // 43: base.iam.v1.IamTenantServiceRefreshSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	209, // 44: base.iam.v1.IamTenantServiceRefreshSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
-	209, // 45: base.iam.v1.IamTenantServiceDescribeAuthorizationResponse.expires_at:type_name -> google.protobuf.Timestamp
-	217, // 46: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse.passkeys:type_name -> base.auth.v1.PasskeyRegistration
-	218, // 47: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse.devices:type_name -> base.auth.v1.TrustedDeviceRegistration
-	209, // 48: base.iam.v1.IamTenantServiceBeginTotpEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	209, // 49: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	209, // 50: base.iam.v1.IamTenantServiceBeginPasskeyLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
-	214, // 51: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	209, // 52: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	209, // 53: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.expires_at:type_name -> google.protobuf.Timestamp
-	214, // 54: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	209, // 55: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	209, // 56: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.expires_at:type_name -> google.protobuf.Timestamp
-	209, // 57: base.iam.v1.IamTenantServiceGetTimestampResponse.value:type_name -> google.protobuf.Timestamp
-	219, // 58: base.iam.v1.IamTenantServiceGetMyMenuResponse.data:type_name -> base.iam.v1.MenuItem
-	220, // 59: base.iam.v1.IamTenantServiceGetTenantPoliciesResponse.data:type_name -> base.iam.v1.PoliciesDetailReply
-	221, // 60: base.iam.v1.IamTenantServiceGetTenantPolicyTreeResponse.data:type_name -> base.iam.v1.PoliciesTreeItem
-	203, // 61: base.iam.v1.IamTenantServiceGetMergedRoleTreeResponse.data:type_name -> base.iam.v1.RolePortalTreeItem
-	204, // 62: base.iam.v1.IamTenantServiceGetRoleMembersResponse.data:type_name -> base.iam.v1.StaffPortalDetailReply
-	222, // 63: base.iam.v1.IamTenantServiceGetDepartmentMembersResponse.data:type_name -> base.iam.v1.StaffPortalRowsItem
-	223, // 64: base.iam.v1.IamTenantServiceListGroupStaffMembersRequest.staffs:type_name -> base.iam.v1.ListStaffPortalRequest
-	222, // 65: base.iam.v1.IamTenantServiceListGroupStaffMembersResponse.data:type_name -> base.iam.v1.StaffPortalRowsItem
-	209, // 66: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time:type_name -> google.protobuf.Timestamp
-	209, // 67: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time:type_name -> google.protobuf.Timestamp
-	209, // 68: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	209, // 69: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	209, // 70: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	209, // 71: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	209, // 72: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	209, // 73: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	209, // 74: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	209, // 75: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	224, // 76: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	225, // 77: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsResponse.data:type_name -> base.iam.v1.DepartmentPublicDetailReply
-	209, // 78: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time:type_name -> google.protobuf.Timestamp
-	209, // 79: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time:type_name -> google.protobuf.Timestamp
-	209, // 80: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	209, // 81: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	209, // 82: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	209, // 83: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	209, // 84: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	209, // 85: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	209, // 86: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	209, // 87: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	224, // 88: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	226, // 89: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersResponse.data:type_name -> base.iam.v1.StaffPublicDetailReply
-	209, // 90: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time:type_name -> google.protobuf.Timestamp
-	209, // 91: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time:type_name -> google.protobuf.Timestamp
-	209, // 92: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	209, // 93: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	209, // 94: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	209, // 95: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	209, // 96: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	209, // 97: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	209, // 98: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	209, // 99: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	224, // 100: base.iam.v1.IamTenantServiceListStaffRecordsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	227, // 101: base.iam.v1.IamTenantServiceListStaffRecordsResponse.data:type_name -> base.iam.v1.ListStaffRecordsItem
-	228, // 102: base.iam.v1.IamTenantServiceListMyOAuthTenantsResponse.data:type_name -> base.iam.v1.OAuthGetUserTenant
-	229, // 103: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsRequest.options:type_name -> base.iam.v1.ThirdAuthProviderOptions
-	216, // 104: base.iam.v1.IamTenantServiceListThirdOAuthProvidersResponse.data:type_name -> base.iam.v1.ThirdOAuthProviderItem
-	214, // 105: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.staff:type_name -> base.iam.v1.StaffDetailReply
-	209, // 106: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	209, // 107: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.expires_at:type_name -> google.protobuf.Timestamp
-	108, // [108:108] is the sub-list for method output_type
-	108, // [108:108] is the sub-list for method input_type
-	108, // [108:108] is the sub-list for extension type_name
-	108, // [108:108] is the sub-list for extension extendee
-	0,   // [0:108] is the sub-list for field type_name
+	206, // 4: base.iam.v1.IamPlatformServiceReplaceTenantModulesRequest.expected:type_name -> base.iam.v1.TenantModuleSnapshot
+	207, // 5: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameRequest.data:type_name -> base.iam.v1.UpsertOperationByNameItem
+	208, // 6: base.iam.v1.IamPlatformServiceBatchUpsertOperationsByNameResponse.data:type_name -> base.iam.v1.OperationDetailReply
+	209, // 7: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.operations:type_name -> base.iam.v1.SyncEntityStats
+	209, // 8: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.policies:type_name -> base.iam.v1.SyncEntityStats
+	209, // 9: base.iam.v1.IamPlatformServiceSyncRBACFromCloudResponse.casbin_policies:type_name -> base.iam.v1.SyncEntityStats
+	210, // 10: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
+	210, // 11: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
+	200, // 12: base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.problem_reasons:type_name -> base.iam.v1.IamPlatformServiceStartStaffProfileBackfillResponse.ProblemReasonsEntry
+	210, // 13: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.started_at:type_name -> google.protobuf.Timestamp
+	210, // 14: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.updated_at:type_name -> google.protobuf.Timestamp
+	201, // 15: base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.problem_reasons:type_name -> base.iam.v1.IamPlatformServiceGetStaffProfileBackfillResponse.ProblemReasonsEntry
+	202, // 16: base.iam.v1.IamTenantServiceQueryRecycledStaffMembersResponse.items:type_name -> base.iam.v1.RecycledStaff
+	211, // 17: base.iam.v1.IamTenantServiceBatchGetMyPreferencesRequest.items:type_name -> base.iam.v1.MyPreferenceQuery
+	212, // 18: base.iam.v1.IamTenantServiceBatchGetMyPreferencesResponse.items:type_name -> base.iam.v1.MyPreferenceSnapshot
+	213, // 19: base.iam.v1.IamTenantServiceSaveMyPreferenceRequest.payload:type_name -> google.protobuf.Struct
+	213, // 20: base.iam.v1.IamTenantServiceSaveMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
+	213, // 21: base.iam.v1.IamTenantServiceResetMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
+	214, // 22: base.iam.v1.IamTenantServiceResolveMyStaffBindingsResponse.data:type_name -> base.iam.v1.StaffRowsItem
+	214, // 23: base.iam.v1.IamTenantServiceProvisionMyStaffResponse.data:type_name -> base.iam.v1.StaffRowsItem
+	215, // 24: base.iam.v1.IamTenantServiceLoginByUserResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	210, // 25: base.iam.v1.IamTenantServiceLoginByUserResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	210, // 26: base.iam.v1.IamTenantServiceLoginByUserResponse.expires_at:type_name -> google.protobuf.Timestamp
+	216, // 27: base.iam.v1.IamTenantServiceGetAuthConfigResponse.login:type_name -> base.iam.v1.StaffLoginPolicy
+	217, // 28: base.iam.v1.IamTenantServiceGetAuthConfigResponse.oauth2:type_name -> base.iam.v1.ThirdOAuthProviderItem
+	216, // 29: base.iam.v1.IamTenantServiceGetLoginSettingsResponse.login:type_name -> base.iam.v1.StaffLoginPolicy
+	216, // 30: base.iam.v1.IamTenantServiceUpdateLoginSettingsRequest.login:type_name -> base.iam.v1.StaffLoginPolicy
+	216, // 31: base.iam.v1.IamTenantServiceUpdateLoginSettingsResponse.login:type_name -> base.iam.v1.StaffLoginPolicy
+	210, // 32: base.iam.v1.IamTenantServiceSendPhoneCaptchaResponse.expires_at:type_name -> google.protobuf.Timestamp
+	210, // 33: base.iam.v1.IamTenantServiceSendMailCaptchaResponse.expires_at:type_name -> google.protobuf.Timestamp
+	215, // 34: base.iam.v1.IamTenantServiceLoginByPhoneResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	210, // 35: base.iam.v1.IamTenantServiceLoginByPhoneResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	210, // 36: base.iam.v1.IamTenantServiceLoginByPhoneResponse.expires_at:type_name -> google.protobuf.Timestamp
+	215, // 37: base.iam.v1.IamTenantServiceLoginByMailResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	210, // 38: base.iam.v1.IamTenantServiceLoginByMailResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	210, // 39: base.iam.v1.IamTenantServiceLoginByMailResponse.expires_at:type_name -> google.protobuf.Timestamp
+	215, // 40: base.iam.v1.IamTenantServiceLoginResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	210, // 41: base.iam.v1.IamTenantServiceLoginResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	210, // 42: base.iam.v1.IamTenantServiceLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
+	215, // 43: base.iam.v1.IamTenantServiceRefreshSessionResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	210, // 44: base.iam.v1.IamTenantServiceRefreshSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	210, // 45: base.iam.v1.IamTenantServiceRefreshSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
+	210, // 46: base.iam.v1.IamTenantServiceDescribeAuthorizationResponse.expires_at:type_name -> google.protobuf.Timestamp
+	218, // 47: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse.passkeys:type_name -> base.auth.v1.PasskeyRegistration
+	219, // 48: base.iam.v1.IamTenantServiceGetSecuritySummaryResponse.devices:type_name -> base.auth.v1.TrustedDeviceRegistration
+	210, // 49: base.iam.v1.IamTenantServiceBeginTotpEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	210, // 50: base.iam.v1.IamTenantServiceBeginPasskeyEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	210, // 51: base.iam.v1.IamTenantServiceBeginPasskeyLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
+	215, // 52: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	210, // 53: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	210, // 54: base.iam.v1.IamTenantServiceLoginByPasskeyResponse.expires_at:type_name -> google.protobuf.Timestamp
+	215, // 55: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	210, // 56: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	210, // 57: base.iam.v1.IamTenantServiceGetMyStaffInfoResponse.expires_at:type_name -> google.protobuf.Timestamp
+	210, // 58: base.iam.v1.IamTenantServiceGetTimestampResponse.value:type_name -> google.protobuf.Timestamp
+	220, // 59: base.iam.v1.IamTenantServiceGetMyMenuResponse.data:type_name -> base.iam.v1.MenuItem
+	221, // 60: base.iam.v1.IamTenantServiceGetTenantPoliciesResponse.data:type_name -> base.iam.v1.PoliciesDetailReply
+	222, // 61: base.iam.v1.IamTenantServiceGetTenantPolicyTreeResponse.data:type_name -> base.iam.v1.PoliciesTreeItem
+	203, // 62: base.iam.v1.IamTenantServiceGetMergedRoleTreeResponse.data:type_name -> base.iam.v1.RolePortalTreeItem
+	204, // 63: base.iam.v1.IamTenantServiceGetRoleMembersResponse.data:type_name -> base.iam.v1.StaffPortalDetailReply
+	223, // 64: base.iam.v1.IamTenantServiceGetDepartmentMembersResponse.data:type_name -> base.iam.v1.StaffPortalRowsItem
+	224, // 65: base.iam.v1.IamTenantServiceListGroupStaffMembersRequest.staffs:type_name -> base.iam.v1.ListStaffPortalRequest
+	223, // 66: base.iam.v1.IamTenantServiceListGroupStaffMembersResponse.data:type_name -> base.iam.v1.StaffPortalRowsItem
+	210, // 67: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time:type_name -> google.protobuf.Timestamp
+	210, // 68: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time:type_name -> google.protobuf.Timestamp
+	210, // 69: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	210, // 70: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	210, // 71: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	210, // 72: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	210, // 73: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	210, // 74: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	210, // 75: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	210, // 76: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	225, // 77: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	226, // 78: base.iam.v1.IamTenantServiceQueryAccessibleDepartmentsResponse.data:type_name -> base.iam.v1.DepartmentPublicDetailReply
+	210, // 79: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time:type_name -> google.protobuf.Timestamp
+	210, // 80: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time:type_name -> google.protobuf.Timestamp
+	210, // 81: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	210, // 82: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	210, // 83: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	210, // 84: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	210, // 85: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	210, // 86: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	210, // 87: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	210, // 88: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	225, // 89: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	227, // 90: base.iam.v1.IamTenantServiceQueryAccessibleStaffMembersResponse.data:type_name -> base.iam.v1.StaffPublicDetailReply
+	210, // 91: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time:type_name -> google.protobuf.Timestamp
+	210, // 92: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time:type_name -> google.protobuf.Timestamp
+	210, // 93: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	210, // 94: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	210, // 95: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	210, // 96: base.iam.v1.IamTenantServiceListStaffRecordsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	210, // 97: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	210, // 98: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	210, // 99: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	210, // 100: base.iam.v1.IamTenantServiceListStaffRecordsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	225, // 101: base.iam.v1.IamTenantServiceListStaffRecordsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	228, // 102: base.iam.v1.IamTenantServiceListStaffRecordsResponse.data:type_name -> base.iam.v1.ListStaffRecordsItem
+	229, // 103: base.iam.v1.IamTenantServiceListMyOAuthTenantsResponse.data:type_name -> base.iam.v1.OAuthGetUserTenant
+	230, // 104: base.iam.v1.IamTenantServiceUpdateThirdAuthProviderSettingsRequest.options:type_name -> base.iam.v1.ThirdAuthProviderOptions
+	217, // 105: base.iam.v1.IamTenantServiceListThirdOAuthProvidersResponse.data:type_name -> base.iam.v1.ThirdOAuthProviderItem
+	215, // 106: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.staff:type_name -> base.iam.v1.StaffDetailReply
+	210, // 107: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	210, // 108: base.iam.v1.IamTenantServiceLoginByThirdOAuthCodeResponse.expires_at:type_name -> google.protobuf.Timestamp
+	109, // [109:109] is the sub-list for method output_type
+	109, // [109:109] is the sub-list for method input_type
+	109, // [109:109] is the sub-list for extension type_name
+	109, // [109:109] is the sub-list for extension extendee
+	0,   // [0:109] is the sub-list for field type_name
 }
 
 func init() { file_base_iam_v1_message_command_auto_proto_init() }

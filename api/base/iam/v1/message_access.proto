@@ -32,6 +32,15 @@ message TenantRequest {
       [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
 }
 
+// 单位已开通模块的完整快照。显式空消息表示确认当前未开通任何模块。
+message TenantModuleSnapshot {
+  repeated string modules = 1 [ (buf.validate.field).repeated = {
+    max_items : 256,
+    unique : true,
+    items : {string : {min_len : 1, max_len : 63}}
+  } ];
+}
+
 message UpdateTenantModuleRequest {
   string tenant_id = 1
       [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
@@ -39,6 +48,8 @@ message UpdateTenantModuleRequest {
     max_items : 256,
     items : {string : {min_len : 1, max_len : 63}}
   } ];
+  // 基于读取结果编辑时携带原始集合。授权事务内校验，不匹配返回冲突。
+  TenantModuleSnapshot expected = 3;
 }
 
 message LoginRequest {
