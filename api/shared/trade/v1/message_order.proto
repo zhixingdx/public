@@ -784,6 +784,13 @@ message SubscriptionPlan {
   string benefit_digest = 8;
 }
 
+// 只返回当前交易入口已装配的业务，不包含经营主体、配置细节或操作权限。
+message TradeCapabilitiesRequest {}
+
+message TradeCapabilities {
+  bool subscription_purchase = 1;
+}
+
 message ListSubscriptionOffersRequest {
   string cursor = 1 [(buf.validate.field).string.max_bytes = 512];
   int32 page_size = 2 [(buf.validate.field).int32 = {gte: 0, lte: 50}];

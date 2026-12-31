@@ -32,6 +32,7 @@ const OperationElearningTenantServiceGetMyCourse = "/shared.elearning.v1.Elearni
 const OperationElearningTenantServiceGetMyCourseDraft = "/shared.elearning.v1.ElearningTenantService/GetMyCourseDraft"
 const OperationElearningTenantServiceGetMyCourseFavoriteStatus = "/shared.elearning.v1.ElearningTenantService/GetMyCourseFavoriteStatus"
 const OperationElearningTenantServiceHealth = "/shared.elearning.v1.ElearningTenantService/Health"
+const OperationElearningTenantServiceListCourseDraftLocks = "/shared.elearning.v1.ElearningTenantService/ListCourseDraftLocks"
 const OperationElearningTenantServiceListCourseVersions = "/shared.elearning.v1.ElearningTenantService/ListCourseVersions"
 const OperationElearningTenantServiceListCourses = "/shared.elearning.v1.ElearningTenantService/ListCourses"
 const OperationElearningTenantServiceListDescendantCourses = "/shared.elearning.v1.ElearningTenantService/ListDescendantCourses"
@@ -106,6 +107,9 @@ type ElearningTenantServiceHTTPServer interface {
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(context.Context, *ElearningTenantServiceHealthRequest) (*ElearningTenantServiceHealthResponse, error)
+	// ListCourseDraftLocks 查询本单位未送审草稿占用，不返回草稿内容
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListCourseDraftLocks(context.Context, *ElearningTenantServiceListCourseDraftLocksRequest) (*ElearningTenantServiceListCourseDraftLocksResponse, error)
 	// ListCourseVersions 已发布历史版本
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListCourseVersions(context.Context, *ElearningTenantServiceListCourseVersionsRequest) (*ElearningTenantServiceListCourseVersionsResponse, error)
@@ -232,6 +236,7 @@ func RegisterElearningTenantServiceHTTPServer(s *http.Server, srv ElearningTenan
 	r.Handle("POST", "/api/tenant/v1/shared/elearning/me/lessonSummaries:query", _ElearningTenantService_QueryMyLessonSummary0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/elearning/courseDrafts:save", _ElearningTenantService_SaveCourseDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/elearning/courses:restrict", _ElearningTenantService_RestrictCourse0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/elearning/courseDraftLocks:list", _ElearningTenantService_ListCourseDraftLocks0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/elearning/courseDrafts:clean", _ElearningTenantService_CleanCourseDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/elearning/courses:list", _ElearningTenantService_ListCourses0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/elearning/courses/{id}", _ElearningTenantService_GetCourse0_HTTP_Handler(srv))
@@ -879,6 +884,25 @@ func _ElearningTenantService_RestrictCourse0_HTTP_Handler(srv ElearningTenantSer
 	}
 }
 
+func _ElearningTenantService_ListCourseDraftLocks0_HTTP_Handler(srv ElearningTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ElearningTenantServiceListCourseDraftLocksRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationElearningTenantServiceListCourseDraftLocks)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListCourseDraftLocks(ctx, req.(*ElearningTenantServiceListCourseDraftLocksRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ElearningTenantServiceListCourseDraftLocksResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _ElearningTenantService_CleanCourseDraft0_HTTP_Handler(srv ElearningTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ElearningTenantServiceCleanCourseDraftRequest
@@ -1181,6 +1205,9 @@ type ElearningTenantServiceHTTPClient interface {
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(ctx context.Context, req *ElearningTenantServiceHealthRequest, opts ...http.CallOption) (rsp *ElearningTenantServiceHealthResponse, err error)
+	// ListCourseDraftLocks 查询本单位未送审草稿占用，不返回草稿内容
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListCourseDraftLocks(ctx context.Context, req *ElearningTenantServiceListCourseDraftLocksRequest, opts ...http.CallOption) (rsp *ElearningTenantServiceListCourseDraftLocksResponse, err error)
 	// ListCourseVersions 已发布历史版本
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListCourseVersions(ctx context.Context, req *ElearningTenantServiceListCourseVersionsRequest, opts ...http.CallOption) (rsp *ElearningTenantServiceListCourseVersionsResponse, err error)
@@ -1535,6 +1562,25 @@ func (c *ElearningTenantServiceHTTPClientImpl) Health(ctx context.Context, in *E
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListCourseDraftLocks 查询本单位未送审草稿占用，不返回草稿内容
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *ElearningTenantServiceHTTPClientImpl) ListCourseDraftLocks(ctx context.Context, in *ElearningTenantServiceListCourseDraftLocksRequest, opts ...http.CallOption) (*ElearningTenantServiceListCourseDraftLocksResponse, error) {
+	var out ElearningTenantServiceListCourseDraftLocksResponse
+	pattern := "/api/tenant/v1/shared/elearning/courseDraftLocks:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationElearningTenantServiceListCourseDraftLocks),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

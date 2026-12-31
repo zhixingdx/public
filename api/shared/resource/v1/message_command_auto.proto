@@ -411,6 +411,7 @@ message ResourceTenantServiceListManagedLibraryFilesRequest {
     gte: 0
     lte: 10000
   }];
+  string id = 3 [(buf.validate.field).string.max_bytes = 15];
 }
 message ResourceTenantServiceListManagedLibraryFilesResponse {
   repeated LibraryItem items = 1;

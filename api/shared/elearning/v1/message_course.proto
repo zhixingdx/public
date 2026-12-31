@@ -169,6 +169,21 @@ message PublicationReceipt {
   // 本轮送审时传入的原始命令，撤回时原样提交。
   string command_id = 11;
 }
+// 草稿未发布时也可能占用课程。仅返回清理命令必需的定位信息和占用人，禁止复用正文视图。
+message DraftLockFilter {
+  string course_id = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  int32 page = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100000}];
+  int32 page_size = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+message DraftLock {
+  CourseKey key = 1;
+  string editor_id = 2;
+  string digest = 3;
+}
+message DraftLockPage {
+  repeated DraftLock data = 1;
+  int64 total = 2;
+}
 message DraftCommand {
   CourseKey key = 1 [(buf.validate.field).required = true];
   string digest = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];

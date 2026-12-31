@@ -1739,8 +1739,10 @@ type CalendarTenantServicePublishAllEventDraftsRequest struct {
 	BizCallService string                 `protobuf:"bytes,2,opt,name=biz_call_service,json=bizCallService,proto3" json:"biz_call_service,omitempty"`
 	BizCallAction  string                 `protobuf:"bytes,3,opt,name=biz_call_action,json=bizCallAction,proto3" json:"biz_call_action,omitempty"`
 	BizIdPrefix    string                 `protobuf:"bytes,4,opt,name=biz_id_prefix,json=bizIdPrefix,proto3" json:"biz_id_prefix,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 员工端需提供确认时看到的完整草稿集合。工作负载可按当前全部草稿发布。
+	Expected      []*EventDraftPublishItem `protobuf:"bytes,5,rep,name=expected,proto3" json:"expected,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CalendarTenantServicePublishAllEventDraftsRequest) Reset() {
@@ -1799,6 +1801,13 @@ func (x *CalendarTenantServicePublishAllEventDraftsRequest) GetBizIdPrefix() str
 		return x.BizIdPrefix
 	}
 	return ""
+}
+
+func (x *CalendarTenantServicePublishAllEventDraftsRequest) GetExpected() []*EventDraftPublishItem {
+	if x != nil {
+		return x.Expected
+	}
+	return nil
 }
 
 type CalendarTenantServicePublishAllEventDraftsResponse struct {
@@ -8727,13 +8736,14 @@ const file_shared_calendar_v1_message_command_auto_proto_rawDesc = "" +
 	"\asubject\x18\x05 \x01(\v2\x1b.shared.calendar.v1.SubjectR\asubject\"\xa7\x01\n" +
 	"8CalendarTenantServiceListManagedDraftOccurrencesResponse\x127\n" +
 	"\x04data\x18\x01 \x03(\v2#.shared.calendar.v1.DraftOccurrenceR\x04data\x122\n" +
-	"\x04page\x18\x02 \x01(\v2\x1e.shared.calendar.v1.PageResultR\x04page\"\xab\x02\n" +
+	"\x04page\x18\x02 \x01(\v2\x1e.shared.calendar.v1.PageResultR\x04page\"\xfd\x02\n" +
 	"1CalendarTenantServicePublishAllEventDraftsRequest\x12*\n" +
 	"\vcalendar_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarId\x12N\n" +
 	"\x10biz_call_service\x18\x02 \x01(\tB$\xbaH!\xd8\x01\x01r\x1c\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\x0ebizCallService\x12L\n" +
 	"\x0fbiz_call_action\x18\x03 \x01(\tB$\xbaH!\xd8\x01\x01r\x1c\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\rbizCallAction\x12,\n" +
-	"\rbiz_id_prefix\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\vbizIdPrefix\"z\n" +
+	"\rbiz_id_prefix\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\vbizIdPrefix\x12P\n" +
+	"\bexpected\x18\x05 \x03(\v2).shared.calendar.v1.EventDraftPublishItemB\t\xbaH\x06\x92\x01\x03\x10\xd0\x0fR\bexpected\"z\n" +
 	"2CalendarTenantServicePublishAllEventDraftsResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\aversion\x18\x02 \x01(\x03R\aversion\x12\x1a\n" +
@@ -9405,12 +9415,13 @@ var file_shared_calendar_v1_message_command_auto_proto_goTypes = []any{
 	(*v1.ResourceMetadataExpression)(nil), // 161: apicommon.v1.ResourceMetadataExpression
 	(*Subject)(nil),                       // 162: shared.calendar.v1.Subject
 	(*DraftOccurrence)(nil),               // 163: shared.calendar.v1.DraftOccurrence
-	(*Occurrence)(nil),                    // 164: shared.calendar.v1.Occurrence
-	(*MyEventInfo)(nil),                   // 165: shared.calendar.v1.MyEventInfo
-	(*FreeBusyExpression)(nil),            // 166: shared.calendar.v1.FreeBusyExpression
-	(*BusyInterval)(nil),                  // 167: shared.calendar.v1.BusyInterval
-	(*Attachment)(nil),                    // 168: shared.calendar.v1.Attachment
-	(*NonStructuralSchedule)(nil),         // 169: shared.calendar.v1.NonStructuralSchedule
+	(*EventDraftPublishItem)(nil),         // 164: shared.calendar.v1.EventDraftPublishItem
+	(*Occurrence)(nil),                    // 165: shared.calendar.v1.Occurrence
+	(*MyEventInfo)(nil),                   // 166: shared.calendar.v1.MyEventInfo
+	(*FreeBusyExpression)(nil),            // 167: shared.calendar.v1.FreeBusyExpression
+	(*BusyInterval)(nil),                  // 168: shared.calendar.v1.BusyInterval
+	(*Attachment)(nil),                    // 169: shared.calendar.v1.Attachment
+	(*NonStructuralSchedule)(nil),         // 170: shared.calendar.v1.NonStructuralSchedule
 }
 var file_shared_calendar_v1_message_command_auto_proto_depIdxs = []int32{
 	146, // 0: shared.calendar.v1.CalendarTenantServiceCreateCalendarRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
@@ -9449,79 +9460,80 @@ var file_shared_calendar_v1_message_command_auto_proto_depIdxs = []int32{
 	162, // 33: shared.calendar.v1.CalendarTenantServiceListManagedDraftOccurrencesRequest.subject:type_name -> shared.calendar.v1.Subject
 	163, // 34: shared.calendar.v1.CalendarTenantServiceListManagedDraftOccurrencesResponse.data:type_name -> shared.calendar.v1.DraftOccurrence
 	150, // 35: shared.calendar.v1.CalendarTenantServiceListManagedDraftOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
-	152, // 36: shared.calendar.v1.CalendarTenantServiceDiscardEventDraftRequest.biz_call:type_name -> shared.calendar.v1.BizCall
-	160, // 37: shared.calendar.v1.CalendarTenantServiceListManagedOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
-	148, // 38: shared.calendar.v1.CalendarTenantServiceListManagedOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
-	161, // 39: shared.calendar.v1.CalendarTenantServiceListManagedOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	164, // 40: shared.calendar.v1.CalendarTenantServiceListManagedOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
-	150, // 41: shared.calendar.v1.CalendarTenantServiceListManagedOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
-	164, // 42: shared.calendar.v1.CalendarTenantServiceGetManagedOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
-	165, // 43: shared.calendar.v1.CalendarTenantServiceGetManagedOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
-	160, // 44: shared.calendar.v1.CalendarTenantServiceCheckManagedConflictsRequest.window:type_name -> shared.calendar.v1.Window
-	166, // 45: shared.calendar.v1.CalendarTenantServiceCheckManagedConflictsRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
-	167, // 46: shared.calendar.v1.CalendarTenantServiceCheckManagedConflictsResponse.overlaps:type_name -> shared.calendar.v1.BusyInterval
-	160, // 47: shared.calendar.v1.CalendarTenantServiceEvaluateManagedFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
-	166, // 48: shared.calendar.v1.CalendarTenantServiceEvaluateManagedFreeBusyRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
-	167, // 49: shared.calendar.v1.CalendarTenantServiceEvaluateManagedFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
-	160, // 50: shared.calendar.v1.CalendarTenantServiceFindManagedFreeSlotsRequest.window:type_name -> shared.calendar.v1.Window
-	166, // 51: shared.calendar.v1.CalendarTenantServiceFindManagedFreeSlotsRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
-	167, // 52: shared.calendar.v1.CalendarTenantServiceFindManagedFreeSlotsResponse.slots:type_name -> shared.calendar.v1.BusyInterval
-	146, // 53: shared.calendar.v1.CalendarTenantServiceCreateMyCalendarRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
-	148, // 54: shared.calendar.v1.CalendarTenantServiceListMyCalendarsRequest.page:type_name -> shared.calendar.v1.Page
-	149, // 55: shared.calendar.v1.CalendarTenantServiceListMyCalendarsResponse.calendars:type_name -> shared.calendar.v1.Calendar
-	150, // 56: shared.calendar.v1.CalendarTenantServiceListMyCalendarsResponse.page:type_name -> shared.calendar.v1.PageResult
-	149, // 57: shared.calendar.v1.CalendarTenantServiceGetMyCalendarResponse.calendar:type_name -> shared.calendar.v1.Calendar
-	146, // 58: shared.calendar.v1.CalendarTenantServiceUpdateMyCalendarRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
-	147, // 59: shared.calendar.v1.CalendarTenantServiceUpdateMyCalendarRequest.update_mask:type_name -> google.protobuf.FieldMask
-	160, // 60: shared.calendar.v1.CalendarTenantServiceListMyOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
-	148, // 61: shared.calendar.v1.CalendarTenantServiceListMyOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
-	161, // 62: shared.calendar.v1.CalendarTenantServiceListMyOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	164, // 63: shared.calendar.v1.CalendarTenantServiceListMyOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
-	150, // 64: shared.calendar.v1.CalendarTenantServiceListMyOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
-	164, // 65: shared.calendar.v1.CalendarTenantServiceGetMyOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
-	165, // 66: shared.calendar.v1.CalendarTenantServiceGetMyOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
-	160, // 67: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
-	148, // 68: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
-	161, // 69: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	164, // 70: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
-	150, // 71: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
-	164, // 72: shared.calendar.v1.CalendarTenantServiceGetVisibleOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
-	165, // 73: shared.calendar.v1.CalendarTenantServiceGetVisibleOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
-	160, // 74: shared.calendar.v1.CalendarTenantServiceQueryMyFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
-	162, // 75: shared.calendar.v1.CalendarTenantServiceQueryMyFreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
-	167, // 76: shared.calendar.v1.CalendarTenantServiceQueryMyFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
-	168, // 77: shared.calendar.v1.CalendarTenantServiceListMyEventAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
-	168, // 78: shared.calendar.v1.CalendarTenantServiceListMyOccurrenceAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
-	168, // 79: shared.calendar.v1.CalendarTenantServiceListVisibleEventAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
-	168, // 80: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrenceAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
-	154, // 81: shared.calendar.v1.CalendarTenantServiceCreateMyEventRequest.event:type_name -> shared.calendar.v1.EventWrite
-	156, // 82: shared.calendar.v1.CalendarTenantServiceRescheduleMyOccurrenceRequest.time:type_name -> shared.calendar.v1.EventTime
-	169, // 83: shared.calendar.v1.CalendarTenantServiceReplaceMyEventScheduleRequest.schedule:type_name -> shared.calendar.v1.NonStructuralSchedule
-	146, // 84: shared.calendar.v1.CalendarMemberServiceCreateMyCalendarRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
-	148, // 85: shared.calendar.v1.CalendarMemberServiceListMyCalendarsRequest.page:type_name -> shared.calendar.v1.Page
-	149, // 86: shared.calendar.v1.CalendarMemberServiceListMyCalendarsResponse.calendars:type_name -> shared.calendar.v1.Calendar
-	150, // 87: shared.calendar.v1.CalendarMemberServiceListMyCalendarsResponse.page:type_name -> shared.calendar.v1.PageResult
-	149, // 88: shared.calendar.v1.CalendarMemberServiceGetMyCalendarResponse.calendar:type_name -> shared.calendar.v1.Calendar
-	146, // 89: shared.calendar.v1.CalendarMemberServiceUpdateMyCalendarRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
-	147, // 90: shared.calendar.v1.CalendarMemberServiceUpdateMyCalendarRequest.update_mask:type_name -> google.protobuf.FieldMask
-	160, // 91: shared.calendar.v1.CalendarMemberServiceListMyOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
-	148, // 92: shared.calendar.v1.CalendarMemberServiceListMyOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
-	161, // 93: shared.calendar.v1.CalendarMemberServiceListMyOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	164, // 94: shared.calendar.v1.CalendarMemberServiceListMyOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
-	150, // 95: shared.calendar.v1.CalendarMemberServiceListMyOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
-	164, // 96: shared.calendar.v1.CalendarMemberServiceGetMyOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
-	165, // 97: shared.calendar.v1.CalendarMemberServiceGetMyOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
-	160, // 98: shared.calendar.v1.CalendarMemberServiceQueryMyFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
-	162, // 99: shared.calendar.v1.CalendarMemberServiceQueryMyFreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
-	167, // 100: shared.calendar.v1.CalendarMemberServiceQueryMyFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
-	154, // 101: shared.calendar.v1.CalendarMemberServiceCreateMyEventRequest.event:type_name -> shared.calendar.v1.EventWrite
-	156, // 102: shared.calendar.v1.CalendarMemberServiceRescheduleMyOccurrenceRequest.time:type_name -> shared.calendar.v1.EventTime
-	169, // 103: shared.calendar.v1.CalendarMemberServiceReplaceMyEventScheduleRequest.schedule:type_name -> shared.calendar.v1.NonStructuralSchedule
-	104, // [104:104] is the sub-list for method output_type
-	104, // [104:104] is the sub-list for method input_type
-	104, // [104:104] is the sub-list for extension type_name
-	104, // [104:104] is the sub-list for extension extendee
-	0,   // [0:104] is the sub-list for field type_name
+	164, // 36: shared.calendar.v1.CalendarTenantServicePublishAllEventDraftsRequest.expected:type_name -> shared.calendar.v1.EventDraftPublishItem
+	152, // 37: shared.calendar.v1.CalendarTenantServiceDiscardEventDraftRequest.biz_call:type_name -> shared.calendar.v1.BizCall
+	160, // 38: shared.calendar.v1.CalendarTenantServiceListManagedOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
+	148, // 39: shared.calendar.v1.CalendarTenantServiceListManagedOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
+	161, // 40: shared.calendar.v1.CalendarTenantServiceListManagedOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	165, // 41: shared.calendar.v1.CalendarTenantServiceListManagedOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
+	150, // 42: shared.calendar.v1.CalendarTenantServiceListManagedOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
+	165, // 43: shared.calendar.v1.CalendarTenantServiceGetManagedOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
+	166, // 44: shared.calendar.v1.CalendarTenantServiceGetManagedOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
+	160, // 45: shared.calendar.v1.CalendarTenantServiceCheckManagedConflictsRequest.window:type_name -> shared.calendar.v1.Window
+	167, // 46: shared.calendar.v1.CalendarTenantServiceCheckManagedConflictsRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
+	168, // 47: shared.calendar.v1.CalendarTenantServiceCheckManagedConflictsResponse.overlaps:type_name -> shared.calendar.v1.BusyInterval
+	160, // 48: shared.calendar.v1.CalendarTenantServiceEvaluateManagedFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
+	167, // 49: shared.calendar.v1.CalendarTenantServiceEvaluateManagedFreeBusyRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
+	168, // 50: shared.calendar.v1.CalendarTenantServiceEvaluateManagedFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
+	160, // 51: shared.calendar.v1.CalendarTenantServiceFindManagedFreeSlotsRequest.window:type_name -> shared.calendar.v1.Window
+	167, // 52: shared.calendar.v1.CalendarTenantServiceFindManagedFreeSlotsRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
+	168, // 53: shared.calendar.v1.CalendarTenantServiceFindManagedFreeSlotsResponse.slots:type_name -> shared.calendar.v1.BusyInterval
+	146, // 54: shared.calendar.v1.CalendarTenantServiceCreateMyCalendarRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
+	148, // 55: shared.calendar.v1.CalendarTenantServiceListMyCalendarsRequest.page:type_name -> shared.calendar.v1.Page
+	149, // 56: shared.calendar.v1.CalendarTenantServiceListMyCalendarsResponse.calendars:type_name -> shared.calendar.v1.Calendar
+	150, // 57: shared.calendar.v1.CalendarTenantServiceListMyCalendarsResponse.page:type_name -> shared.calendar.v1.PageResult
+	149, // 58: shared.calendar.v1.CalendarTenantServiceGetMyCalendarResponse.calendar:type_name -> shared.calendar.v1.Calendar
+	146, // 59: shared.calendar.v1.CalendarTenantServiceUpdateMyCalendarRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
+	147, // 60: shared.calendar.v1.CalendarTenantServiceUpdateMyCalendarRequest.update_mask:type_name -> google.protobuf.FieldMask
+	160, // 61: shared.calendar.v1.CalendarTenantServiceListMyOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
+	148, // 62: shared.calendar.v1.CalendarTenantServiceListMyOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
+	161, // 63: shared.calendar.v1.CalendarTenantServiceListMyOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	165, // 64: shared.calendar.v1.CalendarTenantServiceListMyOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
+	150, // 65: shared.calendar.v1.CalendarTenantServiceListMyOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
+	165, // 66: shared.calendar.v1.CalendarTenantServiceGetMyOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
+	166, // 67: shared.calendar.v1.CalendarTenantServiceGetMyOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
+	160, // 68: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
+	148, // 69: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
+	161, // 70: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	165, // 71: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
+	150, // 72: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
+	165, // 73: shared.calendar.v1.CalendarTenantServiceGetVisibleOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
+	166, // 74: shared.calendar.v1.CalendarTenantServiceGetVisibleOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
+	160, // 75: shared.calendar.v1.CalendarTenantServiceQueryMyFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
+	162, // 76: shared.calendar.v1.CalendarTenantServiceQueryMyFreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
+	168, // 77: shared.calendar.v1.CalendarTenantServiceQueryMyFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
+	169, // 78: shared.calendar.v1.CalendarTenantServiceListMyEventAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
+	169, // 79: shared.calendar.v1.CalendarTenantServiceListMyOccurrenceAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
+	169, // 80: shared.calendar.v1.CalendarTenantServiceListVisibleEventAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
+	169, // 81: shared.calendar.v1.CalendarTenantServiceListVisibleOccurrenceAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
+	154, // 82: shared.calendar.v1.CalendarTenantServiceCreateMyEventRequest.event:type_name -> shared.calendar.v1.EventWrite
+	156, // 83: shared.calendar.v1.CalendarTenantServiceRescheduleMyOccurrenceRequest.time:type_name -> shared.calendar.v1.EventTime
+	170, // 84: shared.calendar.v1.CalendarTenantServiceReplaceMyEventScheduleRequest.schedule:type_name -> shared.calendar.v1.NonStructuralSchedule
+	146, // 85: shared.calendar.v1.CalendarMemberServiceCreateMyCalendarRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
+	148, // 86: shared.calendar.v1.CalendarMemberServiceListMyCalendarsRequest.page:type_name -> shared.calendar.v1.Page
+	149, // 87: shared.calendar.v1.CalendarMemberServiceListMyCalendarsResponse.calendars:type_name -> shared.calendar.v1.Calendar
+	150, // 88: shared.calendar.v1.CalendarMemberServiceListMyCalendarsResponse.page:type_name -> shared.calendar.v1.PageResult
+	149, // 89: shared.calendar.v1.CalendarMemberServiceGetMyCalendarResponse.calendar:type_name -> shared.calendar.v1.Calendar
+	146, // 90: shared.calendar.v1.CalendarMemberServiceUpdateMyCalendarRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
+	147, // 91: shared.calendar.v1.CalendarMemberServiceUpdateMyCalendarRequest.update_mask:type_name -> google.protobuf.FieldMask
+	160, // 92: shared.calendar.v1.CalendarMemberServiceListMyOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
+	148, // 93: shared.calendar.v1.CalendarMemberServiceListMyOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
+	161, // 94: shared.calendar.v1.CalendarMemberServiceListMyOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	165, // 95: shared.calendar.v1.CalendarMemberServiceListMyOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
+	150, // 96: shared.calendar.v1.CalendarMemberServiceListMyOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
+	165, // 97: shared.calendar.v1.CalendarMemberServiceGetMyOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
+	166, // 98: shared.calendar.v1.CalendarMemberServiceGetMyOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
+	160, // 99: shared.calendar.v1.CalendarMemberServiceQueryMyFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
+	162, // 100: shared.calendar.v1.CalendarMemberServiceQueryMyFreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
+	168, // 101: shared.calendar.v1.CalendarMemberServiceQueryMyFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
+	154, // 102: shared.calendar.v1.CalendarMemberServiceCreateMyEventRequest.event:type_name -> shared.calendar.v1.EventWrite
+	156, // 103: shared.calendar.v1.CalendarMemberServiceRescheduleMyOccurrenceRequest.time:type_name -> shared.calendar.v1.EventTime
+	170, // 104: shared.calendar.v1.CalendarMemberServiceReplaceMyEventScheduleRequest.schedule:type_name -> shared.calendar.v1.NonStructuralSchedule
+	105, // [105:105] is the sub-list for method output_type
+	105, // [105:105] is the sub-list for method input_type
+	105, // [105:105] is the sub-list for extension type_name
+	105, // [105:105] is the sub-list for extension extendee
+	0,   // [0:105] is the sub-list for field type_name
 }
 
 func init() { file_shared_calendar_v1_message_command_auto_proto_init() }

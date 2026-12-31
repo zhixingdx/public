@@ -1320,6 +1320,179 @@ func (x *PublicationReceipt) GetCommandId() string {
 	return ""
 }
 
+// 草稿未发布时也可能占用课程。仅返回清理命令必需的定位信息和占用人，禁止复用正文视图。
+type DraftLockFilter struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CourseId      string                 `protobuf:"bytes,1,opt,name=course_id,json=courseId,proto3" json:"course_id,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DraftLockFilter) Reset() {
+	*x = DraftLockFilter{}
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DraftLockFilter) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DraftLockFilter) ProtoMessage() {}
+
+func (x *DraftLockFilter) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DraftLockFilter.ProtoReflect.Descriptor instead.
+func (*DraftLockFilter) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *DraftLockFilter) GetCourseId() string {
+	if x != nil {
+		return x.CourseId
+	}
+	return ""
+}
+
+func (x *DraftLockFilter) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *DraftLockFilter) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type DraftLock struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *CourseKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	EditorId      string                 `protobuf:"bytes,2,opt,name=editor_id,json=editorId,proto3" json:"editor_id,omitempty"`
+	Digest        string                 `protobuf:"bytes,3,opt,name=digest,proto3" json:"digest,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DraftLock) Reset() {
+	*x = DraftLock{}
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DraftLock) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DraftLock) ProtoMessage() {}
+
+func (x *DraftLock) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DraftLock.ProtoReflect.Descriptor instead.
+func (*DraftLock) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *DraftLock) GetKey() *CourseKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *DraftLock) GetEditorId() string {
+	if x != nil {
+		return x.EditorId
+	}
+	return ""
+}
+
+func (x *DraftLock) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+type DraftLockPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*DraftLock           `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DraftLockPage) Reset() {
+	*x = DraftLockPage{}
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DraftLockPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DraftLockPage) ProtoMessage() {}
+
+func (x *DraftLockPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DraftLockPage.ProtoReflect.Descriptor instead.
+func (*DraftLockPage) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *DraftLockPage) GetData() []*DraftLock {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *DraftLockPage) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
 type DraftCommand struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Key           *CourseKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -1331,7 +1504,7 @@ type DraftCommand struct {
 
 func (x *DraftCommand) Reset() {
 	*x = DraftCommand{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[14]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1343,7 +1516,7 @@ func (x *DraftCommand) String() string {
 func (*DraftCommand) ProtoMessage() {}
 
 func (x *DraftCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[14]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1356,7 +1529,7 @@ func (x *DraftCommand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DraftCommand.ProtoReflect.Descriptor instead.
 func (*DraftCommand) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{14}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *DraftCommand) GetKey() *CourseKey {
@@ -1392,7 +1565,7 @@ type PublicationKey struct {
 
 func (x *PublicationKey) Reset() {
 	*x = PublicationKey{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[15]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1404,7 +1577,7 @@ func (x *PublicationKey) String() string {
 func (*PublicationKey) ProtoMessage() {}
 
 func (x *PublicationKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[15]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1417,7 +1590,7 @@ func (x *PublicationKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicationKey.ProtoReflect.Descriptor instead.
 func (*PublicationKey) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{15}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *PublicationKey) GetCourse() *CourseKey {
@@ -1453,7 +1626,7 @@ type RestrictCourseRequest struct {
 
 func (x *RestrictCourseRequest) Reset() {
 	*x = RestrictCourseRequest{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[16]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1465,7 +1638,7 @@ func (x *RestrictCourseRequest) String() string {
 func (*RestrictCourseRequest) ProtoMessage() {}
 
 func (x *RestrictCourseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[16]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1478,7 +1651,7 @@ func (x *RestrictCourseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestrictCourseRequest.ProtoReflect.Descriptor instead.
 func (*RestrictCourseRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{16}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *RestrictCourseRequest) GetKey() *CourseKey {
@@ -1518,7 +1691,7 @@ type CourseResult struct {
 
 func (x *CourseResult) Reset() {
 	*x = CourseResult{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[17]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1530,7 +1703,7 @@ func (x *CourseResult) String() string {
 func (*CourseResult) ProtoMessage() {}
 
 func (x *CourseResult) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[17]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1543,7 +1716,7 @@ func (x *CourseResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CourseResult.ProtoReflect.Descriptor instead.
 func (*CourseResult) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{17}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *CourseResult) GetSuccess() bool {
@@ -1565,7 +1738,7 @@ type CommentQuery struct {
 
 func (x *CommentQuery) Reset() {
 	*x = CommentQuery{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[18]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1577,7 +1750,7 @@ func (x *CommentQuery) String() string {
 func (*CommentQuery) ProtoMessage() {}
 
 func (x *CommentQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[18]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1590,7 +1763,7 @@ func (x *CommentQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommentQuery.ProtoReflect.Descriptor instead.
 func (*CommentQuery) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{18}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *CommentQuery) GetKey() *LessonKey {
@@ -1632,7 +1805,7 @@ type CommentInput struct {
 
 func (x *CommentInput) Reset() {
 	*x = CommentInput{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[19]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1644,7 +1817,7 @@ func (x *CommentInput) String() string {
 func (*CommentInput) ProtoMessage() {}
 
 func (x *CommentInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[19]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1657,7 +1830,7 @@ func (x *CommentInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommentInput.ProtoReflect.Descriptor instead.
 func (*CommentInput) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{19}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *CommentInput) GetKey() *LessonKey {
@@ -1696,7 +1869,7 @@ type CommentModeration struct {
 
 func (x *CommentModeration) Reset() {
 	*x = CommentModeration{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[20]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1708,7 +1881,7 @@ func (x *CommentModeration) String() string {
 func (*CommentModeration) ProtoMessage() {}
 
 func (x *CommentModeration) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[20]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1721,7 +1894,7 @@ func (x *CommentModeration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommentModeration.ProtoReflect.Descriptor instead.
 func (*CommentModeration) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{20}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *CommentModeration) GetKey() *LessonKey {
@@ -1787,7 +1960,7 @@ type LessonCommentView struct {
 
 func (x *LessonCommentView) Reset() {
 	*x = LessonCommentView{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[21]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1799,7 +1972,7 @@ func (x *LessonCommentView) String() string {
 func (*LessonCommentView) ProtoMessage() {}
 
 func (x *LessonCommentView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[21]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1812,7 +1985,7 @@ func (x *LessonCommentView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LessonCommentView.ProtoReflect.Descriptor instead.
 func (*LessonCommentView) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{21}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *LessonCommentView) GetId() string {
@@ -1867,7 +2040,7 @@ type LessonCommentPage struct {
 
 func (x *LessonCommentPage) Reset() {
 	*x = LessonCommentPage{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[22]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1879,7 +2052,7 @@ func (x *LessonCommentPage) String() string {
 func (*LessonCommentPage) ProtoMessage() {}
 
 func (x *LessonCommentPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[22]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1892,7 +2065,7 @@ func (x *LessonCommentPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LessonCommentPage.ProtoReflect.Descriptor instead.
 func (*LessonCommentPage) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{22}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *LessonCommentPage) GetData() []*LessonCommentView {
@@ -1919,7 +2092,7 @@ type PlaybackRequest struct {
 
 func (x *PlaybackRequest) Reset() {
 	*x = PlaybackRequest{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[23]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1931,7 +2104,7 @@ func (x *PlaybackRequest) String() string {
 func (*PlaybackRequest) ProtoMessage() {}
 
 func (x *PlaybackRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[23]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1944,7 +2117,7 @@ func (x *PlaybackRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlaybackRequest.ProtoReflect.Descriptor instead.
 func (*PlaybackRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{23}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *PlaybackRequest) GetKey() *LessonKey {
@@ -1973,7 +2146,7 @@ type Playback struct {
 
 func (x *Playback) Reset() {
 	*x = Playback{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[24]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1985,7 +2158,7 @@ func (x *Playback) String() string {
 func (*Playback) ProtoMessage() {}
 
 func (x *Playback) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[24]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1998,7 +2171,7 @@ func (x *Playback) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Playback.ProtoReflect.Descriptor instead.
 func (*Playback) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{24}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *Playback) GetUrl() string {
@@ -2041,7 +2214,7 @@ type WatchEvent struct {
 
 func (x *WatchEvent) Reset() {
 	*x = WatchEvent{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[25]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2053,7 +2226,7 @@ func (x *WatchEvent) String() string {
 func (*WatchEvent) ProtoMessage() {}
 
 func (x *WatchEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[25]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2066,7 +2239,7 @@ func (x *WatchEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchEvent.ProtoReflect.Descriptor instead.
 func (*WatchEvent) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{25}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *WatchEvent) GetKey() *LessonKey {
@@ -2110,7 +2283,7 @@ type WatchState struct {
 
 func (x *WatchState) Reset() {
 	*x = WatchState{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[26]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2122,7 +2295,7 @@ func (x *WatchState) String() string {
 func (*WatchState) ProtoMessage() {}
 
 func (x *WatchState) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[26]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2135,7 +2308,7 @@ func (x *WatchState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchState.ProtoReflect.Descriptor instead.
 func (*WatchState) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{26}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *WatchState) GetTicket() string {
@@ -2184,7 +2357,7 @@ type WatchQuery struct {
 
 func (x *WatchQuery) Reset() {
 	*x = WatchQuery{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[27]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2196,7 +2369,7 @@ func (x *WatchQuery) String() string {
 func (*WatchQuery) ProtoMessage() {}
 
 func (x *WatchQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[27]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2209,7 +2382,7 @@ func (x *WatchQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchQuery.ProtoReflect.Descriptor instead.
 func (*WatchQuery) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{27}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *WatchQuery) GetKey() *LessonKey {
@@ -2248,7 +2421,7 @@ type WatchRecord struct {
 
 func (x *WatchRecord) Reset() {
 	*x = WatchRecord{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[28]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2260,7 +2433,7 @@ func (x *WatchRecord) String() string {
 func (*WatchRecord) ProtoMessage() {}
 
 func (x *WatchRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[28]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2273,7 +2446,7 @@ func (x *WatchRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchRecord.ProtoReflect.Descriptor instead.
 func (*WatchRecord) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{28}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *WatchRecord) GetKey() *LessonKey {
@@ -2335,7 +2508,7 @@ type WatchPage struct {
 
 func (x *WatchPage) Reset() {
 	*x = WatchPage{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[29]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2347,7 +2520,7 @@ func (x *WatchPage) String() string {
 func (*WatchPage) ProtoMessage() {}
 
 func (x *WatchPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[29]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2360,7 +2533,7 @@ func (x *WatchPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchPage.ProtoReflect.Descriptor instead.
 func (*WatchPage) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{29}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *WatchPage) GetData() []*WatchRecord {
@@ -2389,7 +2562,7 @@ type WatchSummary struct {
 
 func (x *WatchSummary) Reset() {
 	*x = WatchSummary{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[30]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2401,7 +2574,7 @@ func (x *WatchSummary) String() string {
 func (*WatchSummary) ProtoMessage() {}
 
 func (x *WatchSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[30]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2414,7 +2587,7 @@ func (x *WatchSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchSummary.ProtoReflect.Descriptor instead.
 func (*WatchSummary) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{30}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *WatchSummary) GetViewers() int64 {
@@ -2457,7 +2630,7 @@ type WatchExport struct {
 
 func (x *WatchExport) Reset() {
 	*x = WatchExport{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[31]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2469,7 +2642,7 @@ func (x *WatchExport) String() string {
 func (*WatchExport) ProtoMessage() {}
 
 func (x *WatchExport) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[31]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2482,7 +2655,7 @@ func (x *WatchExport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchExport.ProtoReflect.Descriptor instead.
 func (*WatchExport) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{31}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *WatchExport) GetOperationId() string {
@@ -2526,7 +2699,7 @@ type MediaAccessRequest struct {
 
 func (x *MediaAccessRequest) Reset() {
 	*x = MediaAccessRequest{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[32]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2538,7 +2711,7 @@ func (x *MediaAccessRequest) String() string {
 func (*MediaAccessRequest) ProtoMessage() {}
 
 func (x *MediaAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[32]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2551,7 +2724,7 @@ func (x *MediaAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaAccessRequest.ProtoReflect.Descriptor instead.
 func (*MediaAccessRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{32}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *MediaAccessRequest) GetKey() *LessonKey {
@@ -2593,7 +2766,7 @@ type MediaAccessReply struct {
 
 func (x *MediaAccessReply) Reset() {
 	*x = MediaAccessReply{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[33]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2605,7 +2778,7 @@ func (x *MediaAccessReply) String() string {
 func (*MediaAccessReply) ProtoMessage() {}
 
 func (x *MediaAccessReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[33]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2618,7 +2791,7 @@ func (x *MediaAccessReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaAccessReply.ProtoReflect.Descriptor instead.
 func (*MediaAccessReply) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{33}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *MediaAccessReply) GetAllowed() bool {
@@ -2654,7 +2827,7 @@ type CheckLicenseResponse struct {
 
 func (x *CheckLicenseResponse) Reset() {
 	*x = CheckLicenseResponse{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[34]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2666,7 +2839,7 @@ func (x *CheckLicenseResponse) String() string {
 func (*CheckLicenseResponse) ProtoMessage() {}
 
 func (x *CheckLicenseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[34]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2679,7 +2852,7 @@ func (x *CheckLicenseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckLicenseResponse.ProtoReflect.Descriptor instead.
 func (*CheckLicenseResponse) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{34}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *CheckLicenseResponse) GetAllowed() bool {
@@ -2716,7 +2889,7 @@ type CheckLicenseRequest struct {
 
 func (x *CheckLicenseRequest) Reset() {
 	*x = CheckLicenseRequest{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[35]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2728,7 +2901,7 @@ func (x *CheckLicenseRequest) String() string {
 func (*CheckLicenseRequest) ProtoMessage() {}
 
 func (x *CheckLicenseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[35]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2741,7 +2914,7 @@ func (x *CheckLicenseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckLicenseRequest.ProtoReflect.Descriptor instead.
 func (*CheckLicenseRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{35}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *CheckLicenseRequest) GetKey() *LessonKey {
@@ -2784,7 +2957,7 @@ type SignPlaybackResponse struct {
 
 func (x *SignPlaybackResponse) Reset() {
 	*x = SignPlaybackResponse{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[36]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2796,7 +2969,7 @@ func (x *SignPlaybackResponse) String() string {
 func (*SignPlaybackResponse) ProtoMessage() {}
 
 func (x *SignPlaybackResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[36]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2809,7 +2982,7 @@ func (x *SignPlaybackResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignPlaybackResponse.ProtoReflect.Descriptor instead.
 func (*SignPlaybackResponse) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{36}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *SignPlaybackResponse) GetAllowed() bool {
@@ -2846,7 +3019,7 @@ type SignPlaybackRequest struct {
 
 func (x *SignPlaybackRequest) Reset() {
 	*x = SignPlaybackRequest{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[37]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2858,7 +3031,7 @@ func (x *SignPlaybackRequest) String() string {
 func (*SignPlaybackRequest) ProtoMessage() {}
 
 func (x *SignPlaybackRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[37]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2871,7 +3044,7 @@ func (x *SignPlaybackRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignPlaybackRequest.ProtoReflect.Descriptor instead.
 func (*SignPlaybackRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{37}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *SignPlaybackRequest) GetKey() *LessonKey {
@@ -2912,7 +3085,7 @@ type CoursePublishedResponse struct {
 
 func (x *CoursePublishedResponse) Reset() {
 	*x = CoursePublishedResponse{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[38]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2924,7 +3097,7 @@ func (x *CoursePublishedResponse) String() string {
 func (*CoursePublishedResponse) ProtoMessage() {}
 
 func (x *CoursePublishedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[38]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2937,7 +3110,7 @@ func (x *CoursePublishedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CoursePublishedResponse.ProtoReflect.Descriptor instead.
 func (*CoursePublishedResponse) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{38}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *CoursePublishedResponse) GetSuccess() bool {
@@ -2980,7 +3153,7 @@ type CoursePublishedRequest struct {
 
 func (x *CoursePublishedRequest) Reset() {
 	*x = CoursePublishedRequest{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[39]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2992,7 +3165,7 @@ func (x *CoursePublishedRequest) String() string {
 func (*CoursePublishedRequest) ProtoMessage() {}
 
 func (x *CoursePublishedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[39]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3005,7 +3178,7 @@ func (x *CoursePublishedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CoursePublishedRequest.ProtoReflect.Descriptor instead.
 func (*CoursePublishedRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{39}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *CoursePublishedRequest) GetKey() *CourseKey {
@@ -3209,7 +3382,7 @@ type RefreshVisibleCourseResponse struct {
 
 func (x *RefreshVisibleCourseResponse) Reset() {
 	*x = RefreshVisibleCourseResponse{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[40]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3221,7 +3394,7 @@ func (x *RefreshVisibleCourseResponse) String() string {
 func (*RefreshVisibleCourseResponse) ProtoMessage() {}
 
 func (x *RefreshVisibleCourseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[40]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3234,7 +3407,7 @@ func (x *RefreshVisibleCourseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshVisibleCourseResponse.ProtoReflect.Descriptor instead.
 func (*RefreshVisibleCourseResponse) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{40}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *RefreshVisibleCourseResponse) GetKey() *CourseKey {
@@ -3417,7 +3590,7 @@ type RefreshVisibleCourseRequest struct {
 
 func (x *RefreshVisibleCourseRequest) Reset() {
 	*x = RefreshVisibleCourseRequest{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[41]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3429,7 +3602,7 @@ func (x *RefreshVisibleCourseRequest) String() string {
 func (*RefreshVisibleCourseRequest) ProtoMessage() {}
 
 func (x *RefreshVisibleCourseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[41]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3442,7 +3615,7 @@ func (x *RefreshVisibleCourseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshVisibleCourseRequest.ProtoReflect.Descriptor instead.
 func (*RefreshVisibleCourseRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{41}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *RefreshVisibleCourseRequest) GetTenantId() string {
@@ -3499,7 +3672,7 @@ type SaveMyCourseDraftResponse struct {
 
 func (x *SaveMyCourseDraftResponse) Reset() {
 	*x = SaveMyCourseDraftResponse{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[42]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3511,7 +3684,7 @@ func (x *SaveMyCourseDraftResponse) String() string {
 func (*SaveMyCourseDraftResponse) ProtoMessage() {}
 
 func (x *SaveMyCourseDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[42]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3524,7 +3697,7 @@ func (x *SaveMyCourseDraftResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveMyCourseDraftResponse.ProtoReflect.Descriptor instead.
 func (*SaveMyCourseDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{42}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *SaveMyCourseDraftResponse) GetKey() *CourseKey {
@@ -3716,7 +3889,7 @@ type SaveMyCourseDraftRequest struct {
 
 func (x *SaveMyCourseDraftRequest) Reset() {
 	*x = SaveMyCourseDraftRequest{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[43]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3728,7 +3901,7 @@ func (x *SaveMyCourseDraftRequest) String() string {
 func (*SaveMyCourseDraftRequest) ProtoMessage() {}
 
 func (x *SaveMyCourseDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[43]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3741,7 +3914,7 @@ func (x *SaveMyCourseDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveMyCourseDraftRequest.ProtoReflect.Descriptor instead.
 func (*SaveMyCourseDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{43}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *SaveMyCourseDraftRequest) GetKey() *CourseKey {
@@ -3838,7 +4011,7 @@ type DiscardMyCourseDraftResponse struct {
 
 func (x *DiscardMyCourseDraftResponse) Reset() {
 	*x = DiscardMyCourseDraftResponse{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[44]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3850,7 +4023,7 @@ func (x *DiscardMyCourseDraftResponse) String() string {
 func (*DiscardMyCourseDraftResponse) ProtoMessage() {}
 
 func (x *DiscardMyCourseDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[44]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3863,7 +4036,7 @@ func (x *DiscardMyCourseDraftResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiscardMyCourseDraftResponse.ProtoReflect.Descriptor instead.
 func (*DiscardMyCourseDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{44}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *DiscardMyCourseDraftResponse) GetSuccess() bool {
@@ -3885,7 +4058,7 @@ type DiscardMyCourseDraftRequest struct {
 
 func (x *DiscardMyCourseDraftRequest) Reset() {
 	*x = DiscardMyCourseDraftRequest{}
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[45]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3897,7 +4070,7 @@ func (x *DiscardMyCourseDraftRequest) String() string {
 func (*DiscardMyCourseDraftRequest) ProtoMessage() {}
 
 func (x *DiscardMyCourseDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[45]
+	mi := &file_shared_elearning_v1_message_course_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3910,7 +4083,7 @@ func (x *DiscardMyCourseDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiscardMyCourseDraftRequest.ProtoReflect.Descriptor instead.
 func (*DiscardMyCourseDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{45}
+	return file_shared_elearning_v1_message_course_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *DiscardMyCourseDraftRequest) GetKey() *CourseKey {
@@ -4094,7 +4267,18 @@ const file_shared_elearning_v1_message_course_proto_rawDesc = "" +
 	" \x01(\tR\n" +
 	"decisionId\x12\x1d\n" +
 	"\n" +
-	"command_id\x18\v \x01(\tR\tcommandId\"\x8d\x01\n" +
+	"command_id\x18\v \x01(\tR\tcommandId\"\x80\x01\n" +
+	"\x0fDraftLockFilter\x12$\n" +
+	"\tcourse_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bcourseId\x12\x1f\n" +
+	"\x04page\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\x04page\x12&\n" +
+	"\tpage_size\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"r\n" +
+	"\tDraftLock\x120\n" +
+	"\x03key\x18\x01 \x01(\v2\x1e.shared.elearning.v1.CourseKeyR\x03key\x12\x1b\n" +
+	"\teditor_id\x18\x02 \x01(\tR\beditorId\x12\x16\n" +
+	"\x06digest\x18\x03 \x01(\tR\x06digest\"Y\n" +
+	"\rDraftLockPage\x122\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.shared.elearning.v1.DraftLockR\x04data\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"\x8d\x01\n" +
 	"\fDraftCommand\x128\n" +
 	"\x03key\x18\x01 \x01(\v2\x1e.shared.elearning.v1.CourseKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12!\n" +
 	"\x06digest\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\x06digest\x12 \n" +
@@ -4378,7 +4562,7 @@ func file_shared_elearning_v1_message_course_proto_rawDescGZIP() []byte {
 	return file_shared_elearning_v1_message_course_proto_rawDescData
 }
 
-var file_shared_elearning_v1_message_course_proto_msgTypes = make([]protoimpl.MessageInfo, 52)
+var file_shared_elearning_v1_message_course_proto_msgTypes = make([]protoimpl.MessageInfo, 55)
 var file_shared_elearning_v1_message_course_proto_goTypes = []any{
 	(*CourseKey)(nil),                     // 0: shared.elearning.v1.CourseKey
 	(*LessonKey)(nil),                     // 1: shared.elearning.v1.LessonKey
@@ -4394,142 +4578,147 @@ var file_shared_elearning_v1_message_course_proto_goTypes = []any{
 	(*Translations)(nil),                  // 11: shared.elearning.v1.Translations
 	(*PublicationRequest)(nil),            // 12: shared.elearning.v1.PublicationRequest
 	(*PublicationReceipt)(nil),            // 13: shared.elearning.v1.PublicationReceipt
-	(*DraftCommand)(nil),                  // 14: shared.elearning.v1.DraftCommand
-	(*PublicationKey)(nil),                // 15: shared.elearning.v1.PublicationKey
-	(*RestrictCourseRequest)(nil),         // 16: shared.elearning.v1.RestrictCourseRequest
-	(*CourseResult)(nil),                  // 17: shared.elearning.v1.CourseResult
-	(*CommentQuery)(nil),                  // 18: shared.elearning.v1.CommentQuery
-	(*CommentInput)(nil),                  // 19: shared.elearning.v1.CommentInput
-	(*CommentModeration)(nil),             // 20: shared.elearning.v1.CommentModeration
-	(*LessonCommentView)(nil),             // 21: shared.elearning.v1.LessonCommentView
-	(*LessonCommentPage)(nil),             // 22: shared.elearning.v1.LessonCommentPage
-	(*PlaybackRequest)(nil),               // 23: shared.elearning.v1.PlaybackRequest
-	(*Playback)(nil),                      // 24: shared.elearning.v1.Playback
-	(*WatchEvent)(nil),                    // 25: shared.elearning.v1.WatchEvent
-	(*WatchState)(nil),                    // 26: shared.elearning.v1.WatchState
-	(*WatchQuery)(nil),                    // 27: shared.elearning.v1.WatchQuery
-	(*WatchRecord)(nil),                   // 28: shared.elearning.v1.WatchRecord
-	(*WatchPage)(nil),                     // 29: shared.elearning.v1.WatchPage
-	(*WatchSummary)(nil),                  // 30: shared.elearning.v1.WatchSummary
-	(*WatchExport)(nil),                   // 31: shared.elearning.v1.WatchExport
-	(*MediaAccessRequest)(nil),            // 32: shared.elearning.v1.MediaAccessRequest
-	(*MediaAccessReply)(nil),              // 33: shared.elearning.v1.MediaAccessReply
-	(*CheckLicenseResponse)(nil),          // 34: shared.elearning.v1.CheckLicenseResponse
-	(*CheckLicenseRequest)(nil),           // 35: shared.elearning.v1.CheckLicenseRequest
-	(*SignPlaybackResponse)(nil),          // 36: shared.elearning.v1.SignPlaybackResponse
-	(*SignPlaybackRequest)(nil),           // 37: shared.elearning.v1.SignPlaybackRequest
-	(*CoursePublishedResponse)(nil),       // 38: shared.elearning.v1.CoursePublishedResponse
-	(*CoursePublishedRequest)(nil),        // 39: shared.elearning.v1.CoursePublishedRequest
-	(*RefreshVisibleCourseResponse)(nil),  // 40: shared.elearning.v1.RefreshVisibleCourseResponse
-	(*RefreshVisibleCourseRequest)(nil),   // 41: shared.elearning.v1.RefreshVisibleCourseRequest
-	(*SaveMyCourseDraftResponse)(nil),     // 42: shared.elearning.v1.SaveMyCourseDraftResponse
-	(*SaveMyCourseDraftRequest)(nil),      // 43: shared.elearning.v1.SaveMyCourseDraftRequest
-	(*DiscardMyCourseDraftResponse)(nil),  // 44: shared.elearning.v1.DiscardMyCourseDraftResponse
-	(*DiscardMyCourseDraftRequest)(nil),   // 45: shared.elearning.v1.DiscardMyCourseDraftRequest
-	nil,                                   // 46: shared.elearning.v1.LessonView.TranslationsEntry
-	nil,                                   // 47: shared.elearning.v1.CourseView.TranslationsEntry
-	nil,                                   // 48: shared.elearning.v1.Translations.DataEntry
-	nil,                                   // 49: shared.elearning.v1.CoursePublishedRequest.TranslationsEntry
-	nil,                                   // 50: shared.elearning.v1.RefreshVisibleCourseResponse.TranslationsEntry
-	nil,                                   // 51: shared.elearning.v1.SaveMyCourseDraftResponse.TranslationsEntry
-	(*timestamppb.Timestamp)(nil),         // 52: google.protobuf.Timestamp
-	(*v1.ResourceMetadata)(nil),           // 53: apicommon.v1.ResourceMetadata
-	(*v1.ResourceMetadataExpression)(nil), // 54: apicommon.v1.ResourceMetadataExpression
+	(*DraftLockFilter)(nil),               // 14: shared.elearning.v1.DraftLockFilter
+	(*DraftLock)(nil),                     // 15: shared.elearning.v1.DraftLock
+	(*DraftLockPage)(nil),                 // 16: shared.elearning.v1.DraftLockPage
+	(*DraftCommand)(nil),                  // 17: shared.elearning.v1.DraftCommand
+	(*PublicationKey)(nil),                // 18: shared.elearning.v1.PublicationKey
+	(*RestrictCourseRequest)(nil),         // 19: shared.elearning.v1.RestrictCourseRequest
+	(*CourseResult)(nil),                  // 20: shared.elearning.v1.CourseResult
+	(*CommentQuery)(nil),                  // 21: shared.elearning.v1.CommentQuery
+	(*CommentInput)(nil),                  // 22: shared.elearning.v1.CommentInput
+	(*CommentModeration)(nil),             // 23: shared.elearning.v1.CommentModeration
+	(*LessonCommentView)(nil),             // 24: shared.elearning.v1.LessonCommentView
+	(*LessonCommentPage)(nil),             // 25: shared.elearning.v1.LessonCommentPage
+	(*PlaybackRequest)(nil),               // 26: shared.elearning.v1.PlaybackRequest
+	(*Playback)(nil),                      // 27: shared.elearning.v1.Playback
+	(*WatchEvent)(nil),                    // 28: shared.elearning.v1.WatchEvent
+	(*WatchState)(nil),                    // 29: shared.elearning.v1.WatchState
+	(*WatchQuery)(nil),                    // 30: shared.elearning.v1.WatchQuery
+	(*WatchRecord)(nil),                   // 31: shared.elearning.v1.WatchRecord
+	(*WatchPage)(nil),                     // 32: shared.elearning.v1.WatchPage
+	(*WatchSummary)(nil),                  // 33: shared.elearning.v1.WatchSummary
+	(*WatchExport)(nil),                   // 34: shared.elearning.v1.WatchExport
+	(*MediaAccessRequest)(nil),            // 35: shared.elearning.v1.MediaAccessRequest
+	(*MediaAccessReply)(nil),              // 36: shared.elearning.v1.MediaAccessReply
+	(*CheckLicenseResponse)(nil),          // 37: shared.elearning.v1.CheckLicenseResponse
+	(*CheckLicenseRequest)(nil),           // 38: shared.elearning.v1.CheckLicenseRequest
+	(*SignPlaybackResponse)(nil),          // 39: shared.elearning.v1.SignPlaybackResponse
+	(*SignPlaybackRequest)(nil),           // 40: shared.elearning.v1.SignPlaybackRequest
+	(*CoursePublishedResponse)(nil),       // 41: shared.elearning.v1.CoursePublishedResponse
+	(*CoursePublishedRequest)(nil),        // 42: shared.elearning.v1.CoursePublishedRequest
+	(*RefreshVisibleCourseResponse)(nil),  // 43: shared.elearning.v1.RefreshVisibleCourseResponse
+	(*RefreshVisibleCourseRequest)(nil),   // 44: shared.elearning.v1.RefreshVisibleCourseRequest
+	(*SaveMyCourseDraftResponse)(nil),     // 45: shared.elearning.v1.SaveMyCourseDraftResponse
+	(*SaveMyCourseDraftRequest)(nil),      // 46: shared.elearning.v1.SaveMyCourseDraftRequest
+	(*DiscardMyCourseDraftResponse)(nil),  // 47: shared.elearning.v1.DiscardMyCourseDraftResponse
+	(*DiscardMyCourseDraftRequest)(nil),   // 48: shared.elearning.v1.DiscardMyCourseDraftRequest
+	nil,                                   // 49: shared.elearning.v1.LessonView.TranslationsEntry
+	nil,                                   // 50: shared.elearning.v1.CourseView.TranslationsEntry
+	nil,                                   // 51: shared.elearning.v1.Translations.DataEntry
+	nil,                                   // 52: shared.elearning.v1.CoursePublishedRequest.TranslationsEntry
+	nil,                                   // 53: shared.elearning.v1.RefreshVisibleCourseResponse.TranslationsEntry
+	nil,                                   // 54: shared.elearning.v1.SaveMyCourseDraftResponse.TranslationsEntry
+	(*timestamppb.Timestamp)(nil),         // 55: google.protobuf.Timestamp
+	(*v1.ResourceMetadata)(nil),           // 56: apicommon.v1.ResourceMetadata
+	(*v1.ResourceMetadataExpression)(nil), // 57: apicommon.v1.ResourceMetadataExpression
 }
 var file_shared_elearning_v1_message_course_proto_depIdxs = []int32{
 	0,  // 0: shared.elearning.v1.LessonKey.course:type_name -> shared.elearning.v1.CourseKey
-	52, // 1: shared.elearning.v1.LessonView.start_at:type_name -> google.protobuf.Timestamp
-	52, // 2: shared.elearning.v1.LessonView.end_at:type_name -> google.protobuf.Timestamp
+	55, // 1: shared.elearning.v1.LessonView.start_at:type_name -> google.protobuf.Timestamp
+	55, // 2: shared.elearning.v1.LessonView.end_at:type_name -> google.protobuf.Timestamp
 	3,  // 3: shared.elearning.v1.LessonView.media:type_name -> shared.elearning.v1.MediaLicense
-	53, // 4: shared.elearning.v1.LessonView.metadata:type_name -> apicommon.v1.ResourceMetadata
-	46, // 5: shared.elearning.v1.LessonView.translations:type_name -> shared.elearning.v1.LessonView.TranslationsEntry
+	56, // 4: shared.elearning.v1.LessonView.metadata:type_name -> apicommon.v1.ResourceMetadata
+	49, // 5: shared.elearning.v1.LessonView.translations:type_name -> shared.elearning.v1.LessonView.TranslationsEntry
 	4,  // 6: shared.elearning.v1.LessonSet.data:type_name -> shared.elearning.v1.LessonView
 	0,  // 7: shared.elearning.v1.CourseView.key:type_name -> shared.elearning.v1.CourseKey
-	47, // 8: shared.elearning.v1.CourseView.translations:type_name -> shared.elearning.v1.CourseView.TranslationsEntry
+	50, // 8: shared.elearning.v1.CourseView.translations:type_name -> shared.elearning.v1.CourseView.TranslationsEntry
 	5,  // 9: shared.elearning.v1.CourseView.lessons:type_name -> shared.elearning.v1.LessonSet
-	53, // 10: shared.elearning.v1.CourseView.metadata:type_name -> apicommon.v1.ResourceMetadata
+	56, // 10: shared.elearning.v1.CourseView.metadata:type_name -> apicommon.v1.ResourceMetadata
 	2,  // 11: shared.elearning.v1.CourseView.audience:type_name -> shared.elearning.v1.CourseAudience
 	13, // 12: shared.elearning.v1.CourseView.publication:type_name -> shared.elearning.v1.PublicationReceipt
-	52, // 13: shared.elearning.v1.CourseView.next_live_at:type_name -> google.protobuf.Timestamp
-	52, // 14: shared.elearning.v1.CourseFilter.from:type_name -> google.protobuf.Timestamp
-	52, // 15: shared.elearning.v1.CourseFilter.until:type_name -> google.protobuf.Timestamp
-	54, // 16: shared.elearning.v1.CourseFilter.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	54, // 17: shared.elearning.v1.CourseFilter.lesson_metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	55, // 13: shared.elearning.v1.CourseView.next_live_at:type_name -> google.protobuf.Timestamp
+	55, // 14: shared.elearning.v1.CourseFilter.from:type_name -> google.protobuf.Timestamp
+	55, // 15: shared.elearning.v1.CourseFilter.until:type_name -> google.protobuf.Timestamp
+	57, // 16: shared.elearning.v1.CourseFilter.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	57, // 17: shared.elearning.v1.CourseFilter.lesson_metadata:type_name -> apicommon.v1.ResourceMetadataExpression
 	6,  // 18: shared.elearning.v1.CoursePage.data:type_name -> shared.elearning.v1.CourseView
 	0,  // 19: shared.elearning.v1.SaveCourseDraftRequest.key:type_name -> shared.elearning.v1.CourseKey
 	10, // 20: shared.elearning.v1.SaveCourseDraftRequest.attachments:type_name -> shared.elearning.v1.FileReferences
 	11, // 21: shared.elearning.v1.SaveCourseDraftRequest.translations:type_name -> shared.elearning.v1.Translations
 	5,  // 22: shared.elearning.v1.SaveCourseDraftRequest.lessons:type_name -> shared.elearning.v1.LessonSet
-	53, // 23: shared.elearning.v1.SaveCourseDraftRequest.metadata:type_name -> apicommon.v1.ResourceMetadata
-	48, // 24: shared.elearning.v1.Translations.data:type_name -> shared.elearning.v1.Translations.DataEntry
+	56, // 23: shared.elearning.v1.SaveCourseDraftRequest.metadata:type_name -> apicommon.v1.ResourceMetadata
+	51, // 24: shared.elearning.v1.Translations.data:type_name -> shared.elearning.v1.Translations.DataEntry
 	0,  // 25: shared.elearning.v1.PublicationRequest.key:type_name -> shared.elearning.v1.CourseKey
 	2,  // 26: shared.elearning.v1.PublicationRequest.audience:type_name -> shared.elearning.v1.CourseAudience
 	0,  // 27: shared.elearning.v1.PublicationReceipt.key:type_name -> shared.elearning.v1.CourseKey
-	0,  // 28: shared.elearning.v1.DraftCommand.key:type_name -> shared.elearning.v1.CourseKey
-	0,  // 29: shared.elearning.v1.PublicationKey.course:type_name -> shared.elearning.v1.CourseKey
-	0,  // 30: shared.elearning.v1.RestrictCourseRequest.key:type_name -> shared.elearning.v1.CourseKey
-	2,  // 31: shared.elearning.v1.RestrictCourseRequest.audience:type_name -> shared.elearning.v1.CourseAudience
-	1,  // 32: shared.elearning.v1.CommentQuery.key:type_name -> shared.elearning.v1.LessonKey
-	1,  // 33: shared.elearning.v1.CommentInput.key:type_name -> shared.elearning.v1.LessonKey
-	1,  // 34: shared.elearning.v1.CommentModeration.key:type_name -> shared.elearning.v1.LessonKey
-	52, // 35: shared.elearning.v1.LessonCommentView.created_at:type_name -> google.protobuf.Timestamp
-	21, // 36: shared.elearning.v1.LessonCommentPage.data:type_name -> shared.elearning.v1.LessonCommentView
-	1,  // 37: shared.elearning.v1.PlaybackRequest.key:type_name -> shared.elearning.v1.LessonKey
-	52, // 38: shared.elearning.v1.Playback.expires_at:type_name -> google.protobuf.Timestamp
-	26, // 39: shared.elearning.v1.Playback.watch:type_name -> shared.elearning.v1.WatchState
-	1,  // 40: shared.elearning.v1.WatchEvent.key:type_name -> shared.elearning.v1.LessonKey
-	52, // 41: shared.elearning.v1.WatchState.refresh_at:type_name -> google.protobuf.Timestamp
-	1,  // 42: shared.elearning.v1.WatchQuery.key:type_name -> shared.elearning.v1.LessonKey
-	1,  // 43: shared.elearning.v1.WatchRecord.key:type_name -> shared.elearning.v1.LessonKey
-	52, // 44: shared.elearning.v1.WatchRecord.as_of:type_name -> google.protobuf.Timestamp
-	28, // 45: shared.elearning.v1.WatchPage.data:type_name -> shared.elearning.v1.WatchRecord
-	28, // 46: shared.elearning.v1.WatchExport.staff:type_name -> shared.elearning.v1.WatchRecord
-	30, // 47: shared.elearning.v1.WatchExport.summary:type_name -> shared.elearning.v1.WatchSummary
-	21, // 48: shared.elearning.v1.WatchExport.comments:type_name -> shared.elearning.v1.LessonCommentView
-	1,  // 49: shared.elearning.v1.MediaAccessRequest.key:type_name -> shared.elearning.v1.LessonKey
-	3,  // 50: shared.elearning.v1.MediaAccessRequest.license:type_name -> shared.elearning.v1.MediaLicense
-	52, // 51: shared.elearning.v1.MediaAccessRequest.not_after:type_name -> google.protobuf.Timestamp
-	52, // 52: shared.elearning.v1.MediaAccessReply.expires_at:type_name -> google.protobuf.Timestamp
-	52, // 53: shared.elearning.v1.CheckLicenseResponse.expires_at:type_name -> google.protobuf.Timestamp
-	1,  // 54: shared.elearning.v1.CheckLicenseRequest.key:type_name -> shared.elearning.v1.LessonKey
-	3,  // 55: shared.elearning.v1.CheckLicenseRequest.license:type_name -> shared.elearning.v1.MediaLicense
-	52, // 56: shared.elearning.v1.CheckLicenseRequest.not_after:type_name -> google.protobuf.Timestamp
-	52, // 57: shared.elearning.v1.SignPlaybackResponse.expires_at:type_name -> google.protobuf.Timestamp
-	1,  // 58: shared.elearning.v1.SignPlaybackRequest.key:type_name -> shared.elearning.v1.LessonKey
-	3,  // 59: shared.elearning.v1.SignPlaybackRequest.license:type_name -> shared.elearning.v1.MediaLicense
-	52, // 60: shared.elearning.v1.SignPlaybackRequest.not_after:type_name -> google.protobuf.Timestamp
-	0,  // 61: shared.elearning.v1.CoursePublishedRequest.key:type_name -> shared.elearning.v1.CourseKey
-	49, // 62: shared.elearning.v1.CoursePublishedRequest.translations:type_name -> shared.elearning.v1.CoursePublishedRequest.TranslationsEntry
-	5,  // 63: shared.elearning.v1.CoursePublishedRequest.lessons:type_name -> shared.elearning.v1.LessonSet
-	53, // 64: shared.elearning.v1.CoursePublishedRequest.metadata:type_name -> apicommon.v1.ResourceMetadata
-	2,  // 65: shared.elearning.v1.CoursePublishedRequest.audience:type_name -> shared.elearning.v1.CourseAudience
-	13, // 66: shared.elearning.v1.CoursePublishedRequest.publication:type_name -> shared.elearning.v1.PublicationReceipt
-	52, // 67: shared.elearning.v1.CoursePublishedRequest.next_live_at:type_name -> google.protobuf.Timestamp
-	0,  // 68: shared.elearning.v1.RefreshVisibleCourseResponse.key:type_name -> shared.elearning.v1.CourseKey
-	50, // 69: shared.elearning.v1.RefreshVisibleCourseResponse.translations:type_name -> shared.elearning.v1.RefreshVisibleCourseResponse.TranslationsEntry
-	5,  // 70: shared.elearning.v1.RefreshVisibleCourseResponse.lessons:type_name -> shared.elearning.v1.LessonSet
-	53, // 71: shared.elearning.v1.RefreshVisibleCourseResponse.metadata:type_name -> apicommon.v1.ResourceMetadata
-	2,  // 72: shared.elearning.v1.RefreshVisibleCourseResponse.audience:type_name -> shared.elearning.v1.CourseAudience
-	13, // 73: shared.elearning.v1.RefreshVisibleCourseResponse.publication:type_name -> shared.elearning.v1.PublicationReceipt
-	52, // 74: shared.elearning.v1.RefreshVisibleCourseResponse.next_live_at:type_name -> google.protobuf.Timestamp
-	0,  // 75: shared.elearning.v1.SaveMyCourseDraftResponse.key:type_name -> shared.elearning.v1.CourseKey
-	51, // 76: shared.elearning.v1.SaveMyCourseDraftResponse.translations:type_name -> shared.elearning.v1.SaveMyCourseDraftResponse.TranslationsEntry
-	5,  // 77: shared.elearning.v1.SaveMyCourseDraftResponse.lessons:type_name -> shared.elearning.v1.LessonSet
-	53, // 78: shared.elearning.v1.SaveMyCourseDraftResponse.metadata:type_name -> apicommon.v1.ResourceMetadata
-	2,  // 79: shared.elearning.v1.SaveMyCourseDraftResponse.audience:type_name -> shared.elearning.v1.CourseAudience
-	13, // 80: shared.elearning.v1.SaveMyCourseDraftResponse.publication:type_name -> shared.elearning.v1.PublicationReceipt
-	52, // 81: shared.elearning.v1.SaveMyCourseDraftResponse.next_live_at:type_name -> google.protobuf.Timestamp
-	0,  // 82: shared.elearning.v1.SaveMyCourseDraftRequest.key:type_name -> shared.elearning.v1.CourseKey
-	10, // 83: shared.elearning.v1.SaveMyCourseDraftRequest.attachments:type_name -> shared.elearning.v1.FileReferences
-	11, // 84: shared.elearning.v1.SaveMyCourseDraftRequest.translations:type_name -> shared.elearning.v1.Translations
-	5,  // 85: shared.elearning.v1.SaveMyCourseDraftRequest.lessons:type_name -> shared.elearning.v1.LessonSet
-	53, // 86: shared.elearning.v1.SaveMyCourseDraftRequest.metadata:type_name -> apicommon.v1.ResourceMetadata
-	0,  // 87: shared.elearning.v1.DiscardMyCourseDraftRequest.key:type_name -> shared.elearning.v1.CourseKey
-	88, // [88:88] is the sub-list for method output_type
-	88, // [88:88] is the sub-list for method input_type
-	88, // [88:88] is the sub-list for extension type_name
-	88, // [88:88] is the sub-list for extension extendee
-	0,  // [0:88] is the sub-list for field type_name
+	0,  // 28: shared.elearning.v1.DraftLock.key:type_name -> shared.elearning.v1.CourseKey
+	15, // 29: shared.elearning.v1.DraftLockPage.data:type_name -> shared.elearning.v1.DraftLock
+	0,  // 30: shared.elearning.v1.DraftCommand.key:type_name -> shared.elearning.v1.CourseKey
+	0,  // 31: shared.elearning.v1.PublicationKey.course:type_name -> shared.elearning.v1.CourseKey
+	0,  // 32: shared.elearning.v1.RestrictCourseRequest.key:type_name -> shared.elearning.v1.CourseKey
+	2,  // 33: shared.elearning.v1.RestrictCourseRequest.audience:type_name -> shared.elearning.v1.CourseAudience
+	1,  // 34: shared.elearning.v1.CommentQuery.key:type_name -> shared.elearning.v1.LessonKey
+	1,  // 35: shared.elearning.v1.CommentInput.key:type_name -> shared.elearning.v1.LessonKey
+	1,  // 36: shared.elearning.v1.CommentModeration.key:type_name -> shared.elearning.v1.LessonKey
+	55, // 37: shared.elearning.v1.LessonCommentView.created_at:type_name -> google.protobuf.Timestamp
+	24, // 38: shared.elearning.v1.LessonCommentPage.data:type_name -> shared.elearning.v1.LessonCommentView
+	1,  // 39: shared.elearning.v1.PlaybackRequest.key:type_name -> shared.elearning.v1.LessonKey
+	55, // 40: shared.elearning.v1.Playback.expires_at:type_name -> google.protobuf.Timestamp
+	29, // 41: shared.elearning.v1.Playback.watch:type_name -> shared.elearning.v1.WatchState
+	1,  // 42: shared.elearning.v1.WatchEvent.key:type_name -> shared.elearning.v1.LessonKey
+	55, // 43: shared.elearning.v1.WatchState.refresh_at:type_name -> google.protobuf.Timestamp
+	1,  // 44: shared.elearning.v1.WatchQuery.key:type_name -> shared.elearning.v1.LessonKey
+	1,  // 45: shared.elearning.v1.WatchRecord.key:type_name -> shared.elearning.v1.LessonKey
+	55, // 46: shared.elearning.v1.WatchRecord.as_of:type_name -> google.protobuf.Timestamp
+	31, // 47: shared.elearning.v1.WatchPage.data:type_name -> shared.elearning.v1.WatchRecord
+	31, // 48: shared.elearning.v1.WatchExport.staff:type_name -> shared.elearning.v1.WatchRecord
+	33, // 49: shared.elearning.v1.WatchExport.summary:type_name -> shared.elearning.v1.WatchSummary
+	24, // 50: shared.elearning.v1.WatchExport.comments:type_name -> shared.elearning.v1.LessonCommentView
+	1,  // 51: shared.elearning.v1.MediaAccessRequest.key:type_name -> shared.elearning.v1.LessonKey
+	3,  // 52: shared.elearning.v1.MediaAccessRequest.license:type_name -> shared.elearning.v1.MediaLicense
+	55, // 53: shared.elearning.v1.MediaAccessRequest.not_after:type_name -> google.protobuf.Timestamp
+	55, // 54: shared.elearning.v1.MediaAccessReply.expires_at:type_name -> google.protobuf.Timestamp
+	55, // 55: shared.elearning.v1.CheckLicenseResponse.expires_at:type_name -> google.protobuf.Timestamp
+	1,  // 56: shared.elearning.v1.CheckLicenseRequest.key:type_name -> shared.elearning.v1.LessonKey
+	3,  // 57: shared.elearning.v1.CheckLicenseRequest.license:type_name -> shared.elearning.v1.MediaLicense
+	55, // 58: shared.elearning.v1.CheckLicenseRequest.not_after:type_name -> google.protobuf.Timestamp
+	55, // 59: shared.elearning.v1.SignPlaybackResponse.expires_at:type_name -> google.protobuf.Timestamp
+	1,  // 60: shared.elearning.v1.SignPlaybackRequest.key:type_name -> shared.elearning.v1.LessonKey
+	3,  // 61: shared.elearning.v1.SignPlaybackRequest.license:type_name -> shared.elearning.v1.MediaLicense
+	55, // 62: shared.elearning.v1.SignPlaybackRequest.not_after:type_name -> google.protobuf.Timestamp
+	0,  // 63: shared.elearning.v1.CoursePublishedRequest.key:type_name -> shared.elearning.v1.CourseKey
+	52, // 64: shared.elearning.v1.CoursePublishedRequest.translations:type_name -> shared.elearning.v1.CoursePublishedRequest.TranslationsEntry
+	5,  // 65: shared.elearning.v1.CoursePublishedRequest.lessons:type_name -> shared.elearning.v1.LessonSet
+	56, // 66: shared.elearning.v1.CoursePublishedRequest.metadata:type_name -> apicommon.v1.ResourceMetadata
+	2,  // 67: shared.elearning.v1.CoursePublishedRequest.audience:type_name -> shared.elearning.v1.CourseAudience
+	13, // 68: shared.elearning.v1.CoursePublishedRequest.publication:type_name -> shared.elearning.v1.PublicationReceipt
+	55, // 69: shared.elearning.v1.CoursePublishedRequest.next_live_at:type_name -> google.protobuf.Timestamp
+	0,  // 70: shared.elearning.v1.RefreshVisibleCourseResponse.key:type_name -> shared.elearning.v1.CourseKey
+	53, // 71: shared.elearning.v1.RefreshVisibleCourseResponse.translations:type_name -> shared.elearning.v1.RefreshVisibleCourseResponse.TranslationsEntry
+	5,  // 72: shared.elearning.v1.RefreshVisibleCourseResponse.lessons:type_name -> shared.elearning.v1.LessonSet
+	56, // 73: shared.elearning.v1.RefreshVisibleCourseResponse.metadata:type_name -> apicommon.v1.ResourceMetadata
+	2,  // 74: shared.elearning.v1.RefreshVisibleCourseResponse.audience:type_name -> shared.elearning.v1.CourseAudience
+	13, // 75: shared.elearning.v1.RefreshVisibleCourseResponse.publication:type_name -> shared.elearning.v1.PublicationReceipt
+	55, // 76: shared.elearning.v1.RefreshVisibleCourseResponse.next_live_at:type_name -> google.protobuf.Timestamp
+	0,  // 77: shared.elearning.v1.SaveMyCourseDraftResponse.key:type_name -> shared.elearning.v1.CourseKey
+	54, // 78: shared.elearning.v1.SaveMyCourseDraftResponse.translations:type_name -> shared.elearning.v1.SaveMyCourseDraftResponse.TranslationsEntry
+	5,  // 79: shared.elearning.v1.SaveMyCourseDraftResponse.lessons:type_name -> shared.elearning.v1.LessonSet
+	56, // 80: shared.elearning.v1.SaveMyCourseDraftResponse.metadata:type_name -> apicommon.v1.ResourceMetadata
+	2,  // 81: shared.elearning.v1.SaveMyCourseDraftResponse.audience:type_name -> shared.elearning.v1.CourseAudience
+	13, // 82: shared.elearning.v1.SaveMyCourseDraftResponse.publication:type_name -> shared.elearning.v1.PublicationReceipt
+	55, // 83: shared.elearning.v1.SaveMyCourseDraftResponse.next_live_at:type_name -> google.protobuf.Timestamp
+	0,  // 84: shared.elearning.v1.SaveMyCourseDraftRequest.key:type_name -> shared.elearning.v1.CourseKey
+	10, // 85: shared.elearning.v1.SaveMyCourseDraftRequest.attachments:type_name -> shared.elearning.v1.FileReferences
+	11, // 86: shared.elearning.v1.SaveMyCourseDraftRequest.translations:type_name -> shared.elearning.v1.Translations
+	5,  // 87: shared.elearning.v1.SaveMyCourseDraftRequest.lessons:type_name -> shared.elearning.v1.LessonSet
+	56, // 88: shared.elearning.v1.SaveMyCourseDraftRequest.metadata:type_name -> apicommon.v1.ResourceMetadata
+	0,  // 89: shared.elearning.v1.DiscardMyCourseDraftRequest.key:type_name -> shared.elearning.v1.CourseKey
+	90, // [90:90] is the sub-list for method output_type
+	90, // [90:90] is the sub-list for method input_type
+	90, // [90:90] is the sub-list for extension type_name
+	90, // [90:90] is the sub-list for extension extendee
+	0,  // [0:90] is the sub-list for field type_name
 }
 
 func init() { file_shared_elearning_v1_message_course_proto_init() }
@@ -4539,14 +4728,14 @@ func file_shared_elearning_v1_message_course_proto_init() {
 	}
 	file_shared_elearning_v1_message_course_proto_msgTypes[4].OneofWrappers = []any{}
 	file_shared_elearning_v1_message_course_proto_msgTypes[9].OneofWrappers = []any{}
-	file_shared_elearning_v1_message_course_proto_msgTypes[43].OneofWrappers = []any{}
+	file_shared_elearning_v1_message_course_proto_msgTypes[46].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_elearning_v1_message_course_proto_rawDesc), len(file_shared_elearning_v1_message_course_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   52,
+			NumMessages:   55,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

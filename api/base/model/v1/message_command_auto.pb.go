@@ -2310,14 +2310,16 @@ func (x *ModelPlatformServiceListOptionsRequest) GetCapability() string {
 }
 
 type ModelPlatformServiceListOptionsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*Plan                `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Endpoints     []*EndpointOption      `protobuf:"bytes,2,rep,name=endpoints,proto3" json:"endpoints,omitempty"`
-	Actions       []string               `protobuf:"bytes,3,rep,name=actions,proto3" json:"actions,omitempty"`
-	Models        []*ResourceView        `protobuf:"bytes,4,rep,name=models,proto3" json:"models,omitempty"`
-	Purposes      []*Purpose             `protobuf:"bytes,5,rep,name=purposes,proto3" json:"purposes,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Data      []*Plan                `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Endpoints []*EndpointOption      `protobuf:"bytes,2,rep,name=endpoints,proto3" json:"endpoints,omitempty"`
+	Actions   []string               `protobuf:"bytes,3,rep,name=actions,proto3" json:"actions,omitempty"`
+	Models    []*ResourceView        `protobuf:"bytes,4,rep,name=models,proto3" json:"models,omitempty"`
+	Purposes  []*Purpose             `protobuf:"bytes,5,rep,name=purposes,proto3" json:"purposes,omitempty"`
+	// 资源所有者配置允许自管，实际动作另需员工权限。
+	CanManageSupply bool `protobuf:"varint,6,opt,name=can_manage_supply,json=canManageSupply,proto3" json:"can_manage_supply,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceListOptionsResponse) Reset() {
@@ -2383,6 +2385,13 @@ func (x *ModelPlatformServiceListOptionsResponse) GetPurposes() []*Purpose {
 		return x.Purposes
 	}
 	return nil
+}
+
+func (x *ModelPlatformServiceListOptionsResponse) GetCanManageSupply() bool {
+	if x != nil {
+		return x.CanManageSupply
+	}
+	return false
 }
 
 type ModelPlatformServicePreviewRouteRequest struct {
@@ -6878,14 +6887,16 @@ func (x *ModelTenantServiceListOptionsRequest) GetCapability() string {
 }
 
 type ModelTenantServiceListOptionsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*Plan                `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Endpoints     []*EndpointOption      `protobuf:"bytes,2,rep,name=endpoints,proto3" json:"endpoints,omitempty"`
-	Actions       []string               `protobuf:"bytes,3,rep,name=actions,proto3" json:"actions,omitempty"`
-	Models        []*ResourceView        `protobuf:"bytes,4,rep,name=models,proto3" json:"models,omitempty"`
-	Purposes      []*Purpose             `protobuf:"bytes,5,rep,name=purposes,proto3" json:"purposes,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Data      []*Plan                `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Endpoints []*EndpointOption      `protobuf:"bytes,2,rep,name=endpoints,proto3" json:"endpoints,omitempty"`
+	Actions   []string               `protobuf:"bytes,3,rep,name=actions,proto3" json:"actions,omitempty"`
+	Models    []*ResourceView        `protobuf:"bytes,4,rep,name=models,proto3" json:"models,omitempty"`
+	Purposes  []*Purpose             `protobuf:"bytes,5,rep,name=purposes,proto3" json:"purposes,omitempty"`
+	// 资源所有者配置允许自管，实际动作另需员工权限。
+	CanManageSupply bool `protobuf:"varint,6,opt,name=can_manage_supply,json=canManageSupply,proto3" json:"can_manage_supply,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceListOptionsResponse) Reset() {
@@ -6951,6 +6962,13 @@ func (x *ModelTenantServiceListOptionsResponse) GetPurposes() []*Purpose {
 		return x.Purposes
 	}
 	return nil
+}
+
+func (x *ModelTenantServiceListOptionsResponse) GetCanManageSupply() bool {
+	if x != nil {
+		return x.CanManageSupply
+	}
+	return false
 }
 
 type ModelTenantServicePreviewRouteRequest struct {
@@ -8293,13 +8311,14 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\x06action\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\x06action\x12'\n" +
 	"\n" +
 	"capability\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
-	"capability\"\x92\x02\n" +
+	"capability\"\xbe\x02\n" +
 	"'ModelPlatformServiceListOptionsResponse\x12'\n" +
 	"\x04data\x18\x01 \x03(\v2\x13.base.model.v1.PlanR\x04data\x12;\n" +
 	"\tendpoints\x18\x02 \x03(\v2\x1d.base.model.v1.EndpointOptionR\tendpoints\x12\x18\n" +
 	"\aactions\x18\x03 \x03(\tR\aactions\x123\n" +
 	"\x06models\x18\x04 \x03(\v2\x1b.base.model.v1.ResourceViewR\x06models\x122\n" +
-	"\bpurposes\x18\x05 \x03(\v2\x16.base.model.v1.PurposeR\bpurposes\"\xdc\x02\n" +
+	"\bpurposes\x18\x05 \x03(\v2\x16.base.model.v1.PurposeR\bpurposes\x12*\n" +
+	"\x11can_manage_supply\x18\x06 \x01(\bR\x0fcanManageSupply\"\xdc\x02\n" +
 	"'ModelPlatformServicePreviewRouteRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8821,13 +8840,14 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\x06action\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\x06action\x12'\n" +
 	"\n" +
 	"capability\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
-	"capability\"\x90\x02\n" +
+	"capability\"\xbc\x02\n" +
 	"%ModelTenantServiceListOptionsResponse\x12'\n" +
 	"\x04data\x18\x01 \x03(\v2\x13.base.model.v1.PlanR\x04data\x12;\n" +
 	"\tendpoints\x18\x02 \x03(\v2\x1d.base.model.v1.EndpointOptionR\tendpoints\x12\x18\n" +
 	"\aactions\x18\x03 \x03(\tR\aactions\x123\n" +
 	"\x06models\x18\x04 \x03(\v2\x1b.base.model.v1.ResourceViewR\x06models\x122\n" +
-	"\bpurposes\x18\x05 \x03(\v2\x16.base.model.v1.PurposeR\bpurposes\"\xda\x02\n" +
+	"\bpurposes\x18\x05 \x03(\v2\x16.base.model.v1.PurposeR\bpurposes\x12*\n" +
+	"\x11can_manage_supply\x18\x06 \x01(\bR\x0fcanManageSupply\"\xda\x02\n" +
 	"%ModelTenantServicePreviewRouteRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +

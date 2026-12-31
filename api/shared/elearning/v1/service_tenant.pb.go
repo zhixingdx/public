@@ -28,7 +28,7 @@ var File_shared_elearning_v1_service_tenant_proto protoreflect.FileDescriptor
 
 const file_shared_elearning_v1_service_tenant_proto_rawDesc = "" +
 	"\n" +
-	"(shared/elearning/v1/service_tenant.proto\x12\x13shared.elearning.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a&shared/elearning/v1/message_auto.proto\x1a.shared/elearning/v1/message_command_auto.proto2\xabS\n" +
+	"(shared/elearning/v1/service_tenant.proto\x12\x13shared.elearning.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a&shared/elearning/v1/message_auto.proto\x1a.shared/elearning/v1/message_command_auto.proto2\xa2U\n" +
 	"\x16ElearningTenantService\x12\xea\x01\n" +
 	"\x06Health\x128.shared.elearning.v1.ElearningTenantServiceHealthRequest\x1a9.shared.elearning.v1.ElearningTenantServiceHealthResponse\"k\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02ZZ0B.\n" +
 	"\x04HEAD\x12&/api/tenant/v1/shared/elearning/health\x12&/api/tenant/v1/shared/elearning/health\x12\xed\x01\n" +
@@ -61,7 +61,8 @@ const file_shared_elearning_v1_service_tenant_proto_rawDesc = "" +
 	"\x13ListMyLessonViewers\x12E.shared.elearning.v1.ElearningTenantServiceListMyLessonViewersRequest\x1aF.shared.elearning.v1.ElearningTenantServiceListMyLessonViewersResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/elearning/me/lessonViewers:list\x12\xf7\x01\n" +
 	"\x14QueryMyLessonSummary\x12F.shared.elearning.v1.ElearningTenantServiceQueryMyLessonSummaryRequest\x1aG.shared.elearning.v1.ElearningTenantServiceQueryMyLessonSummaryResponse\"N\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02=:\x01*\"8/api/tenant/v1/shared/elearning/me/lessonSummaries:query\x12\xde\x01\n" +
 	"\x0fSaveCourseDraft\x12A.shared.elearning.v1.ElearningTenantServiceSaveCourseDraftRequest\x1aB.shared.elearning.v1.ElearningTenantServiceSaveCourseDraftResponse\"D\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x026:\x01*\"1/api/tenant/v1/shared/elearning/courseDrafts:save\x12\xda\x01\n" +
-	"\x0eRestrictCourse\x12@.shared.elearning.v1.ElearningTenantServiceRestrictCourseRequest\x1aA.shared.elearning.v1.ElearningTenantServiceRestrictCourseResponse\"C\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x025:\x01*\"0/api/tenant/v1/shared/elearning/courses:restrict\x12\xe2\x01\n" +
+	"\x0eRestrictCourse\x12@.shared.elearning.v1.ElearningTenantServiceRestrictCourseRequest\x1aA.shared.elearning.v1.ElearningTenantServiceRestrictCourseResponse\"C\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x025:\x01*\"0/api/tenant/v1/shared/elearning/courses:restrict\x12\xf4\x01\n" +
+	"\x14ListCourseDraftLocks\x12F.shared.elearning.v1.ElearningTenantServiceListCourseDraftLocksRequest\x1aG.shared.elearning.v1.ElearningTenantServiceListCourseDraftLocksResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/elearning/courseDraftLocks:list\x12\xe2\x01\n" +
 	"\x10CleanCourseDraft\x12B.shared.elearning.v1.ElearningTenantServiceCleanCourseDraftRequest\x1aC.shared.elearning.v1.ElearningTenantServiceCleanCourseDraftResponse\"E\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x027:\x01*\"2/api/tenant/v1/shared/elearning/courseDrafts:clean\x12\xd0\x01\n" +
 	"\vListCourses\x12=.shared.elearning.v1.ElearningTenantServiceListCoursesRequest\x1a>.shared.elearning.v1.ElearningTenantServiceListCoursesResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021:\x01*\",/api/tenant/v1/shared/elearning/courses:list\x12\xc7\x01\n" +
 	"\tGetCourse\x12;.shared.elearning.v1.ElearningTenantServiceGetCourseRequest\x1a<.shared.elearning.v1.ElearningTenantServiceGetCourseResponse\"?\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.\x12,/api/tenant/v1/shared/elearning/courses/{id}\x12\xf3\x01\n" +
@@ -108,63 +109,65 @@ var file_shared_elearning_v1_service_tenant_proto_goTypes = []any{
 	(*ElearningTenantServiceQueryMyLessonSummaryRequest)(nil),              // 28: shared.elearning.v1.ElearningTenantServiceQueryMyLessonSummaryRequest
 	(*ElearningTenantServiceSaveCourseDraftRequest)(nil),                   // 29: shared.elearning.v1.ElearningTenantServiceSaveCourseDraftRequest
 	(*ElearningTenantServiceRestrictCourseRequest)(nil),                    // 30: shared.elearning.v1.ElearningTenantServiceRestrictCourseRequest
-	(*ElearningTenantServiceCleanCourseDraftRequest)(nil),                  // 31: shared.elearning.v1.ElearningTenantServiceCleanCourseDraftRequest
-	(*ElearningTenantServiceListCoursesRequest)(nil),                       // 32: shared.elearning.v1.ElearningTenantServiceListCoursesRequest
-	(*ElearningTenantServiceGetCourseRequest)(nil),                         // 33: shared.elearning.v1.ElearningTenantServiceGetCourseRequest
-	(*ElearningTenantServiceListCourseVersionsRequest)(nil),                // 34: shared.elearning.v1.ElearningTenantServiceListCourseVersionsRequest
-	(*ElearningTenantServiceListDescendantCoursesRequest)(nil),             // 35: shared.elearning.v1.ElearningTenantServiceListDescendantCoursesRequest
-	(*ElearningTenantServiceGetDescendantCourseRequest)(nil),               // 36: shared.elearning.v1.ElearningTenantServiceGetDescendantCourseRequest
-	(*ElearningTenantServiceQueryDescendantLessonSummaryRequest)(nil),      // 37: shared.elearning.v1.ElearningTenantServiceQueryDescendantLessonSummaryRequest
-	(*ElearningTenantServiceListLessonCommentsRequest)(nil),                // 38: shared.elearning.v1.ElearningTenantServiceListLessonCommentsRequest
-	(*ElearningTenantServiceModerateLessonCommentRequest)(nil),             // 39: shared.elearning.v1.ElearningTenantServiceModerateLessonCommentRequest
-	(*ElearningTenantServiceListLessonViewersRequest)(nil),                 // 40: shared.elearning.v1.ElearningTenantServiceListLessonViewersRequest
-	(*ElearningTenantServiceQueryLessonSummaryRequest)(nil),                // 41: shared.elearning.v1.ElearningTenantServiceQueryLessonSummaryRequest
-	(*ElearningTenantServiceExportLessonWatchRequest)(nil),                 // 42: shared.elearning.v1.ElearningTenantServiceExportLessonWatchRequest
-	(*ElearningTenantServiceExportLessonWatchWithCommentsRequest)(nil),     // 43: shared.elearning.v1.ElearningTenantServiceExportLessonWatchWithCommentsRequest
-	(*ElearningTenantServiceHealthResponse)(nil),                           // 44: shared.elearning.v1.ElearningTenantServiceHealthResponse
-	(*ElearningTenantServiceListVisibleCoursesResponse)(nil),               // 45: shared.elearning.v1.ElearningTenantServiceListVisibleCoursesResponse
-	(*ElearningTenantServiceListMyCoursesResponse)(nil),                    // 46: shared.elearning.v1.ElearningTenantServiceListMyCoursesResponse
-	(*ElearningTenantServiceGetMyCourseResponse)(nil),                      // 47: shared.elearning.v1.ElearningTenantServiceGetMyCourseResponse
-	(*ElearningTenantServiceListMyCourseDraftsResponse)(nil),               // 48: shared.elearning.v1.ElearningTenantServiceListMyCourseDraftsResponse
-	(*ElearningTenantServiceGetMyCourseDraftResponse)(nil),                 // 49: shared.elearning.v1.ElearningTenantServiceGetMyCourseDraftResponse
-	(*ElearningTenantServiceFavoriteCourseResponse)(nil),                   // 50: shared.elearning.v1.ElearningTenantServiceFavoriteCourseResponse
-	(*ElearningTenantServiceUnfavoriteCourseResponse)(nil),                 // 51: shared.elearning.v1.ElearningTenantServiceUnfavoriteCourseResponse
-	(*ElearningTenantServiceGetMyCourseFavoriteStatusResponse)(nil),        // 52: shared.elearning.v1.ElearningTenantServiceGetMyCourseFavoriteStatusResponse
-	(*ElearningTenantServiceBatchGetMyCourseFavoriteStatusesResponse)(nil), // 53: shared.elearning.v1.ElearningTenantServiceBatchGetMyCourseFavoriteStatusesResponse
-	(*ElearningTenantServiceListMyFavoriteCoursesResponse)(nil),            // 54: shared.elearning.v1.ElearningTenantServiceListMyFavoriteCoursesResponse
-	(*ElearningTenantServicePublishMyCourseDraftResponse)(nil),             // 55: shared.elearning.v1.ElearningTenantServicePublishMyCourseDraftResponse
-	(*ElearningTenantServiceWithdrawMyPublicationResponse)(nil),            // 56: shared.elearning.v1.ElearningTenantServiceWithdrawMyPublicationResponse
-	(*ElearningTenantServiceQueryMyPublicationResponse)(nil),               // 57: shared.elearning.v1.ElearningTenantServiceQueryMyPublicationResponse
-	(*ElearningTenantServiceSubmitCourseResponse)(nil),                     // 58: shared.elearning.v1.ElearningTenantServiceSubmitCourseResponse
-	(*ElearningTenantServiceViewVisibleCourseResponse)(nil),                // 59: shared.elearning.v1.ElearningTenantServiceViewVisibleCourseResponse
-	(*ElearningTenantServiceRefreshVisibleCourseResponse)(nil),             // 60: shared.elearning.v1.ElearningTenantServiceRefreshVisibleCourseResponse
-	(*ElearningTenantServicePlayVisibleLessonResponse)(nil),                // 61: shared.elearning.v1.ElearningTenantServicePlayVisibleLessonResponse
-	(*ElearningTenantServiceReportMyLessonWatchResponse)(nil),              // 62: shared.elearning.v1.ElearningTenantServiceReportMyLessonWatchResponse
-	(*ElearningTenantServiceRefreshMyLessonWatchResponse)(nil),             // 63: shared.elearning.v1.ElearningTenantServiceRefreshMyLessonWatchResponse
-	(*ElearningTenantServiceCloseMyLessonWatchResponse)(nil),               // 64: shared.elearning.v1.ElearningTenantServiceCloseMyLessonWatchResponse
-	(*ElearningTenantServiceQueryMyLessonProgressResponse)(nil),            // 65: shared.elearning.v1.ElearningTenantServiceQueryMyLessonProgressResponse
-	(*ElearningTenantServiceListMyLessonHistoryResponse)(nil),              // 66: shared.elearning.v1.ElearningTenantServiceListMyLessonHistoryResponse
-	(*ElearningTenantServiceListVisibleLessonCommentsResponse)(nil),        // 67: shared.elearning.v1.ElearningTenantServiceListVisibleLessonCommentsResponse
-	(*ElearningTenantServiceCreateMyLessonCommentResponse)(nil),            // 68: shared.elearning.v1.ElearningTenantServiceCreateMyLessonCommentResponse
-	(*ElearningTenantServiceSaveMyCourseDraftResponse)(nil),                // 69: shared.elearning.v1.ElearningTenantServiceSaveMyCourseDraftResponse
-	(*ElearningTenantServiceDiscardMyCourseDraftResponse)(nil),             // 70: shared.elearning.v1.ElearningTenantServiceDiscardMyCourseDraftResponse
-	(*ElearningTenantServiceListMyLessonViewersResponse)(nil),              // 71: shared.elearning.v1.ElearningTenantServiceListMyLessonViewersResponse
-	(*ElearningTenantServiceQueryMyLessonSummaryResponse)(nil),             // 72: shared.elearning.v1.ElearningTenantServiceQueryMyLessonSummaryResponse
-	(*ElearningTenantServiceSaveCourseDraftResponse)(nil),                  // 73: shared.elearning.v1.ElearningTenantServiceSaveCourseDraftResponse
-	(*ElearningTenantServiceRestrictCourseResponse)(nil),                   // 74: shared.elearning.v1.ElearningTenantServiceRestrictCourseResponse
-	(*ElearningTenantServiceCleanCourseDraftResponse)(nil),                 // 75: shared.elearning.v1.ElearningTenantServiceCleanCourseDraftResponse
-	(*ElearningTenantServiceListCoursesResponse)(nil),                      // 76: shared.elearning.v1.ElearningTenantServiceListCoursesResponse
-	(*ElearningTenantServiceGetCourseResponse)(nil),                        // 77: shared.elearning.v1.ElearningTenantServiceGetCourseResponse
-	(*ElearningTenantServiceListCourseVersionsResponse)(nil),               // 78: shared.elearning.v1.ElearningTenantServiceListCourseVersionsResponse
-	(*ElearningTenantServiceListDescendantCoursesResponse)(nil),            // 79: shared.elearning.v1.ElearningTenantServiceListDescendantCoursesResponse
-	(*ElearningTenantServiceGetDescendantCourseResponse)(nil),              // 80: shared.elearning.v1.ElearningTenantServiceGetDescendantCourseResponse
-	(*ElearningTenantServiceQueryDescendantLessonSummaryResponse)(nil),     // 81: shared.elearning.v1.ElearningTenantServiceQueryDescendantLessonSummaryResponse
-	(*ElearningTenantServiceListLessonCommentsResponse)(nil),               // 82: shared.elearning.v1.ElearningTenantServiceListLessonCommentsResponse
-	(*ElearningTenantServiceModerateLessonCommentResponse)(nil),            // 83: shared.elearning.v1.ElearningTenantServiceModerateLessonCommentResponse
-	(*ElearningTenantServiceListLessonViewersResponse)(nil),                // 84: shared.elearning.v1.ElearningTenantServiceListLessonViewersResponse
-	(*ElearningTenantServiceQueryLessonSummaryResponse)(nil),               // 85: shared.elearning.v1.ElearningTenantServiceQueryLessonSummaryResponse
-	(*ElearningTenantServiceExportLessonWatchResponse)(nil),                // 86: shared.elearning.v1.ElearningTenantServiceExportLessonWatchResponse
-	(*ElearningTenantServiceExportLessonWatchWithCommentsResponse)(nil),    // 87: shared.elearning.v1.ElearningTenantServiceExportLessonWatchWithCommentsResponse
+	(*ElearningTenantServiceListCourseDraftLocksRequest)(nil),              // 31: shared.elearning.v1.ElearningTenantServiceListCourseDraftLocksRequest
+	(*ElearningTenantServiceCleanCourseDraftRequest)(nil),                  // 32: shared.elearning.v1.ElearningTenantServiceCleanCourseDraftRequest
+	(*ElearningTenantServiceListCoursesRequest)(nil),                       // 33: shared.elearning.v1.ElearningTenantServiceListCoursesRequest
+	(*ElearningTenantServiceGetCourseRequest)(nil),                         // 34: shared.elearning.v1.ElearningTenantServiceGetCourseRequest
+	(*ElearningTenantServiceListCourseVersionsRequest)(nil),                // 35: shared.elearning.v1.ElearningTenantServiceListCourseVersionsRequest
+	(*ElearningTenantServiceListDescendantCoursesRequest)(nil),             // 36: shared.elearning.v1.ElearningTenantServiceListDescendantCoursesRequest
+	(*ElearningTenantServiceGetDescendantCourseRequest)(nil),               // 37: shared.elearning.v1.ElearningTenantServiceGetDescendantCourseRequest
+	(*ElearningTenantServiceQueryDescendantLessonSummaryRequest)(nil),      // 38: shared.elearning.v1.ElearningTenantServiceQueryDescendantLessonSummaryRequest
+	(*ElearningTenantServiceListLessonCommentsRequest)(nil),                // 39: shared.elearning.v1.ElearningTenantServiceListLessonCommentsRequest
+	(*ElearningTenantServiceModerateLessonCommentRequest)(nil),             // 40: shared.elearning.v1.ElearningTenantServiceModerateLessonCommentRequest
+	(*ElearningTenantServiceListLessonViewersRequest)(nil),                 // 41: shared.elearning.v1.ElearningTenantServiceListLessonViewersRequest
+	(*ElearningTenantServiceQueryLessonSummaryRequest)(nil),                // 42: shared.elearning.v1.ElearningTenantServiceQueryLessonSummaryRequest
+	(*ElearningTenantServiceExportLessonWatchRequest)(nil),                 // 43: shared.elearning.v1.ElearningTenantServiceExportLessonWatchRequest
+	(*ElearningTenantServiceExportLessonWatchWithCommentsRequest)(nil),     // 44: shared.elearning.v1.ElearningTenantServiceExportLessonWatchWithCommentsRequest
+	(*ElearningTenantServiceHealthResponse)(nil),                           // 45: shared.elearning.v1.ElearningTenantServiceHealthResponse
+	(*ElearningTenantServiceListVisibleCoursesResponse)(nil),               // 46: shared.elearning.v1.ElearningTenantServiceListVisibleCoursesResponse
+	(*ElearningTenantServiceListMyCoursesResponse)(nil),                    // 47: shared.elearning.v1.ElearningTenantServiceListMyCoursesResponse
+	(*ElearningTenantServiceGetMyCourseResponse)(nil),                      // 48: shared.elearning.v1.ElearningTenantServiceGetMyCourseResponse
+	(*ElearningTenantServiceListMyCourseDraftsResponse)(nil),               // 49: shared.elearning.v1.ElearningTenantServiceListMyCourseDraftsResponse
+	(*ElearningTenantServiceGetMyCourseDraftResponse)(nil),                 // 50: shared.elearning.v1.ElearningTenantServiceGetMyCourseDraftResponse
+	(*ElearningTenantServiceFavoriteCourseResponse)(nil),                   // 51: shared.elearning.v1.ElearningTenantServiceFavoriteCourseResponse
+	(*ElearningTenantServiceUnfavoriteCourseResponse)(nil),                 // 52: shared.elearning.v1.ElearningTenantServiceUnfavoriteCourseResponse
+	(*ElearningTenantServiceGetMyCourseFavoriteStatusResponse)(nil),        // 53: shared.elearning.v1.ElearningTenantServiceGetMyCourseFavoriteStatusResponse
+	(*ElearningTenantServiceBatchGetMyCourseFavoriteStatusesResponse)(nil), // 54: shared.elearning.v1.ElearningTenantServiceBatchGetMyCourseFavoriteStatusesResponse
+	(*ElearningTenantServiceListMyFavoriteCoursesResponse)(nil),            // 55: shared.elearning.v1.ElearningTenantServiceListMyFavoriteCoursesResponse
+	(*ElearningTenantServicePublishMyCourseDraftResponse)(nil),             // 56: shared.elearning.v1.ElearningTenantServicePublishMyCourseDraftResponse
+	(*ElearningTenantServiceWithdrawMyPublicationResponse)(nil),            // 57: shared.elearning.v1.ElearningTenantServiceWithdrawMyPublicationResponse
+	(*ElearningTenantServiceQueryMyPublicationResponse)(nil),               // 58: shared.elearning.v1.ElearningTenantServiceQueryMyPublicationResponse
+	(*ElearningTenantServiceSubmitCourseResponse)(nil),                     // 59: shared.elearning.v1.ElearningTenantServiceSubmitCourseResponse
+	(*ElearningTenantServiceViewVisibleCourseResponse)(nil),                // 60: shared.elearning.v1.ElearningTenantServiceViewVisibleCourseResponse
+	(*ElearningTenantServiceRefreshVisibleCourseResponse)(nil),             // 61: shared.elearning.v1.ElearningTenantServiceRefreshVisibleCourseResponse
+	(*ElearningTenantServicePlayVisibleLessonResponse)(nil),                // 62: shared.elearning.v1.ElearningTenantServicePlayVisibleLessonResponse
+	(*ElearningTenantServiceReportMyLessonWatchResponse)(nil),              // 63: shared.elearning.v1.ElearningTenantServiceReportMyLessonWatchResponse
+	(*ElearningTenantServiceRefreshMyLessonWatchResponse)(nil),             // 64: shared.elearning.v1.ElearningTenantServiceRefreshMyLessonWatchResponse
+	(*ElearningTenantServiceCloseMyLessonWatchResponse)(nil),               // 65: shared.elearning.v1.ElearningTenantServiceCloseMyLessonWatchResponse
+	(*ElearningTenantServiceQueryMyLessonProgressResponse)(nil),            // 66: shared.elearning.v1.ElearningTenantServiceQueryMyLessonProgressResponse
+	(*ElearningTenantServiceListMyLessonHistoryResponse)(nil),              // 67: shared.elearning.v1.ElearningTenantServiceListMyLessonHistoryResponse
+	(*ElearningTenantServiceListVisibleLessonCommentsResponse)(nil),        // 68: shared.elearning.v1.ElearningTenantServiceListVisibleLessonCommentsResponse
+	(*ElearningTenantServiceCreateMyLessonCommentResponse)(nil),            // 69: shared.elearning.v1.ElearningTenantServiceCreateMyLessonCommentResponse
+	(*ElearningTenantServiceSaveMyCourseDraftResponse)(nil),                // 70: shared.elearning.v1.ElearningTenantServiceSaveMyCourseDraftResponse
+	(*ElearningTenantServiceDiscardMyCourseDraftResponse)(nil),             // 71: shared.elearning.v1.ElearningTenantServiceDiscardMyCourseDraftResponse
+	(*ElearningTenantServiceListMyLessonViewersResponse)(nil),              // 72: shared.elearning.v1.ElearningTenantServiceListMyLessonViewersResponse
+	(*ElearningTenantServiceQueryMyLessonSummaryResponse)(nil),             // 73: shared.elearning.v1.ElearningTenantServiceQueryMyLessonSummaryResponse
+	(*ElearningTenantServiceSaveCourseDraftResponse)(nil),                  // 74: shared.elearning.v1.ElearningTenantServiceSaveCourseDraftResponse
+	(*ElearningTenantServiceRestrictCourseResponse)(nil),                   // 75: shared.elearning.v1.ElearningTenantServiceRestrictCourseResponse
+	(*ElearningTenantServiceListCourseDraftLocksResponse)(nil),             // 76: shared.elearning.v1.ElearningTenantServiceListCourseDraftLocksResponse
+	(*ElearningTenantServiceCleanCourseDraftResponse)(nil),                 // 77: shared.elearning.v1.ElearningTenantServiceCleanCourseDraftResponse
+	(*ElearningTenantServiceListCoursesResponse)(nil),                      // 78: shared.elearning.v1.ElearningTenantServiceListCoursesResponse
+	(*ElearningTenantServiceGetCourseResponse)(nil),                        // 79: shared.elearning.v1.ElearningTenantServiceGetCourseResponse
+	(*ElearningTenantServiceListCourseVersionsResponse)(nil),               // 80: shared.elearning.v1.ElearningTenantServiceListCourseVersionsResponse
+	(*ElearningTenantServiceListDescendantCoursesResponse)(nil),            // 81: shared.elearning.v1.ElearningTenantServiceListDescendantCoursesResponse
+	(*ElearningTenantServiceGetDescendantCourseResponse)(nil),              // 82: shared.elearning.v1.ElearningTenantServiceGetDescendantCourseResponse
+	(*ElearningTenantServiceQueryDescendantLessonSummaryResponse)(nil),     // 83: shared.elearning.v1.ElearningTenantServiceQueryDescendantLessonSummaryResponse
+	(*ElearningTenantServiceListLessonCommentsResponse)(nil),               // 84: shared.elearning.v1.ElearningTenantServiceListLessonCommentsResponse
+	(*ElearningTenantServiceModerateLessonCommentResponse)(nil),            // 85: shared.elearning.v1.ElearningTenantServiceModerateLessonCommentResponse
+	(*ElearningTenantServiceListLessonViewersResponse)(nil),                // 86: shared.elearning.v1.ElearningTenantServiceListLessonViewersResponse
+	(*ElearningTenantServiceQueryLessonSummaryResponse)(nil),               // 87: shared.elearning.v1.ElearningTenantServiceQueryLessonSummaryResponse
+	(*ElearningTenantServiceExportLessonWatchResponse)(nil),                // 88: shared.elearning.v1.ElearningTenantServiceExportLessonWatchResponse
+	(*ElearningTenantServiceExportLessonWatchWithCommentsResponse)(nil),    // 89: shared.elearning.v1.ElearningTenantServiceExportLessonWatchWithCommentsResponse
 }
 var file_shared_elearning_v1_service_tenant_proto_depIdxs = []int32{
 	0,  // 0: shared.elearning.v1.ElearningTenantService.Health:input_type -> shared.elearning.v1.ElearningTenantServiceHealthRequest
@@ -198,65 +201,67 @@ var file_shared_elearning_v1_service_tenant_proto_depIdxs = []int32{
 	28, // 28: shared.elearning.v1.ElearningTenantService.QueryMyLessonSummary:input_type -> shared.elearning.v1.ElearningTenantServiceQueryMyLessonSummaryRequest
 	29, // 29: shared.elearning.v1.ElearningTenantService.SaveCourseDraft:input_type -> shared.elearning.v1.ElearningTenantServiceSaveCourseDraftRequest
 	30, // 30: shared.elearning.v1.ElearningTenantService.RestrictCourse:input_type -> shared.elearning.v1.ElearningTenantServiceRestrictCourseRequest
-	31, // 31: shared.elearning.v1.ElearningTenantService.CleanCourseDraft:input_type -> shared.elearning.v1.ElearningTenantServiceCleanCourseDraftRequest
-	32, // 32: shared.elearning.v1.ElearningTenantService.ListCourses:input_type -> shared.elearning.v1.ElearningTenantServiceListCoursesRequest
-	33, // 33: shared.elearning.v1.ElearningTenantService.GetCourse:input_type -> shared.elearning.v1.ElearningTenantServiceGetCourseRequest
-	34, // 34: shared.elearning.v1.ElearningTenantService.ListCourseVersions:input_type -> shared.elearning.v1.ElearningTenantServiceListCourseVersionsRequest
-	35, // 35: shared.elearning.v1.ElearningTenantService.ListDescendantCourses:input_type -> shared.elearning.v1.ElearningTenantServiceListDescendantCoursesRequest
-	36, // 36: shared.elearning.v1.ElearningTenantService.GetDescendantCourse:input_type -> shared.elearning.v1.ElearningTenantServiceGetDescendantCourseRequest
-	37, // 37: shared.elearning.v1.ElearningTenantService.QueryDescendantLessonSummary:input_type -> shared.elearning.v1.ElearningTenantServiceQueryDescendantLessonSummaryRequest
-	38, // 38: shared.elearning.v1.ElearningTenantService.ListLessonComments:input_type -> shared.elearning.v1.ElearningTenantServiceListLessonCommentsRequest
-	39, // 39: shared.elearning.v1.ElearningTenantService.ModerateLessonComment:input_type -> shared.elearning.v1.ElearningTenantServiceModerateLessonCommentRequest
-	40, // 40: shared.elearning.v1.ElearningTenantService.ListLessonViewers:input_type -> shared.elearning.v1.ElearningTenantServiceListLessonViewersRequest
-	41, // 41: shared.elearning.v1.ElearningTenantService.QueryLessonSummary:input_type -> shared.elearning.v1.ElearningTenantServiceQueryLessonSummaryRequest
-	42, // 42: shared.elearning.v1.ElearningTenantService.ExportLessonWatch:input_type -> shared.elearning.v1.ElearningTenantServiceExportLessonWatchRequest
-	43, // 43: shared.elearning.v1.ElearningTenantService.ExportLessonWatchWithComments:input_type -> shared.elearning.v1.ElearningTenantServiceExportLessonWatchWithCommentsRequest
-	44, // 44: shared.elearning.v1.ElearningTenantService.Health:output_type -> shared.elearning.v1.ElearningTenantServiceHealthResponse
-	45, // 45: shared.elearning.v1.ElearningTenantService.ListVisibleCourses:output_type -> shared.elearning.v1.ElearningTenantServiceListVisibleCoursesResponse
-	46, // 46: shared.elearning.v1.ElearningTenantService.ListMyCourses:output_type -> shared.elearning.v1.ElearningTenantServiceListMyCoursesResponse
-	47, // 47: shared.elearning.v1.ElearningTenantService.GetMyCourse:output_type -> shared.elearning.v1.ElearningTenantServiceGetMyCourseResponse
-	48, // 48: shared.elearning.v1.ElearningTenantService.ListMyCourseDrafts:output_type -> shared.elearning.v1.ElearningTenantServiceListMyCourseDraftsResponse
-	49, // 49: shared.elearning.v1.ElearningTenantService.GetMyCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServiceGetMyCourseDraftResponse
-	50, // 50: shared.elearning.v1.ElearningTenantService.FavoriteCourse:output_type -> shared.elearning.v1.ElearningTenantServiceFavoriteCourseResponse
-	51, // 51: shared.elearning.v1.ElearningTenantService.UnfavoriteCourse:output_type -> shared.elearning.v1.ElearningTenantServiceUnfavoriteCourseResponse
-	52, // 52: shared.elearning.v1.ElearningTenantService.GetMyCourseFavoriteStatus:output_type -> shared.elearning.v1.ElearningTenantServiceGetMyCourseFavoriteStatusResponse
-	53, // 53: shared.elearning.v1.ElearningTenantService.BatchGetMyCourseFavoriteStatuses:output_type -> shared.elearning.v1.ElearningTenantServiceBatchGetMyCourseFavoriteStatusesResponse
-	54, // 54: shared.elearning.v1.ElearningTenantService.ListMyFavoriteCourses:output_type -> shared.elearning.v1.ElearningTenantServiceListMyFavoriteCoursesResponse
-	55, // 55: shared.elearning.v1.ElearningTenantService.PublishMyCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServicePublishMyCourseDraftResponse
-	56, // 56: shared.elearning.v1.ElearningTenantService.WithdrawMyPublication:output_type -> shared.elearning.v1.ElearningTenantServiceWithdrawMyPublicationResponse
-	57, // 57: shared.elearning.v1.ElearningTenantService.QueryMyPublication:output_type -> shared.elearning.v1.ElearningTenantServiceQueryMyPublicationResponse
-	58, // 58: shared.elearning.v1.ElearningTenantService.SubmitCourse:output_type -> shared.elearning.v1.ElearningTenantServiceSubmitCourseResponse
-	59, // 59: shared.elearning.v1.ElearningTenantService.ViewVisibleCourse:output_type -> shared.elearning.v1.ElearningTenantServiceViewVisibleCourseResponse
-	60, // 60: shared.elearning.v1.ElearningTenantService.RefreshVisibleCourse:output_type -> shared.elearning.v1.ElearningTenantServiceRefreshVisibleCourseResponse
-	61, // 61: shared.elearning.v1.ElearningTenantService.PlayVisibleLesson:output_type -> shared.elearning.v1.ElearningTenantServicePlayVisibleLessonResponse
-	62, // 62: shared.elearning.v1.ElearningTenantService.ReportMyLessonWatch:output_type -> shared.elearning.v1.ElearningTenantServiceReportMyLessonWatchResponse
-	63, // 63: shared.elearning.v1.ElearningTenantService.RefreshMyLessonWatch:output_type -> shared.elearning.v1.ElearningTenantServiceRefreshMyLessonWatchResponse
-	64, // 64: shared.elearning.v1.ElearningTenantService.CloseMyLessonWatch:output_type -> shared.elearning.v1.ElearningTenantServiceCloseMyLessonWatchResponse
-	65, // 65: shared.elearning.v1.ElearningTenantService.QueryMyLessonProgress:output_type -> shared.elearning.v1.ElearningTenantServiceQueryMyLessonProgressResponse
-	66, // 66: shared.elearning.v1.ElearningTenantService.ListMyLessonHistory:output_type -> shared.elearning.v1.ElearningTenantServiceListMyLessonHistoryResponse
-	67, // 67: shared.elearning.v1.ElearningTenantService.ListVisibleLessonComments:output_type -> shared.elearning.v1.ElearningTenantServiceListVisibleLessonCommentsResponse
-	68, // 68: shared.elearning.v1.ElearningTenantService.CreateMyLessonComment:output_type -> shared.elearning.v1.ElearningTenantServiceCreateMyLessonCommentResponse
-	69, // 69: shared.elearning.v1.ElearningTenantService.SaveMyCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServiceSaveMyCourseDraftResponse
-	70, // 70: shared.elearning.v1.ElearningTenantService.DiscardMyCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServiceDiscardMyCourseDraftResponse
-	71, // 71: shared.elearning.v1.ElearningTenantService.ListMyLessonViewers:output_type -> shared.elearning.v1.ElearningTenantServiceListMyLessonViewersResponse
-	72, // 72: shared.elearning.v1.ElearningTenantService.QueryMyLessonSummary:output_type -> shared.elearning.v1.ElearningTenantServiceQueryMyLessonSummaryResponse
-	73, // 73: shared.elearning.v1.ElearningTenantService.SaveCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServiceSaveCourseDraftResponse
-	74, // 74: shared.elearning.v1.ElearningTenantService.RestrictCourse:output_type -> shared.elearning.v1.ElearningTenantServiceRestrictCourseResponse
-	75, // 75: shared.elearning.v1.ElearningTenantService.CleanCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServiceCleanCourseDraftResponse
-	76, // 76: shared.elearning.v1.ElearningTenantService.ListCourses:output_type -> shared.elearning.v1.ElearningTenantServiceListCoursesResponse
-	77, // 77: shared.elearning.v1.ElearningTenantService.GetCourse:output_type -> shared.elearning.v1.ElearningTenantServiceGetCourseResponse
-	78, // 78: shared.elearning.v1.ElearningTenantService.ListCourseVersions:output_type -> shared.elearning.v1.ElearningTenantServiceListCourseVersionsResponse
-	79, // 79: shared.elearning.v1.ElearningTenantService.ListDescendantCourses:output_type -> shared.elearning.v1.ElearningTenantServiceListDescendantCoursesResponse
-	80, // 80: shared.elearning.v1.ElearningTenantService.GetDescendantCourse:output_type -> shared.elearning.v1.ElearningTenantServiceGetDescendantCourseResponse
-	81, // 81: shared.elearning.v1.ElearningTenantService.QueryDescendantLessonSummary:output_type -> shared.elearning.v1.ElearningTenantServiceQueryDescendantLessonSummaryResponse
-	82, // 82: shared.elearning.v1.ElearningTenantService.ListLessonComments:output_type -> shared.elearning.v1.ElearningTenantServiceListLessonCommentsResponse
-	83, // 83: shared.elearning.v1.ElearningTenantService.ModerateLessonComment:output_type -> shared.elearning.v1.ElearningTenantServiceModerateLessonCommentResponse
-	84, // 84: shared.elearning.v1.ElearningTenantService.ListLessonViewers:output_type -> shared.elearning.v1.ElearningTenantServiceListLessonViewersResponse
-	85, // 85: shared.elearning.v1.ElearningTenantService.QueryLessonSummary:output_type -> shared.elearning.v1.ElearningTenantServiceQueryLessonSummaryResponse
-	86, // 86: shared.elearning.v1.ElearningTenantService.ExportLessonWatch:output_type -> shared.elearning.v1.ElearningTenantServiceExportLessonWatchResponse
-	87, // 87: shared.elearning.v1.ElearningTenantService.ExportLessonWatchWithComments:output_type -> shared.elearning.v1.ElearningTenantServiceExportLessonWatchWithCommentsResponse
-	44, // [44:88] is the sub-list for method output_type
-	0,  // [0:44] is the sub-list for method input_type
+	31, // 31: shared.elearning.v1.ElearningTenantService.ListCourseDraftLocks:input_type -> shared.elearning.v1.ElearningTenantServiceListCourseDraftLocksRequest
+	32, // 32: shared.elearning.v1.ElearningTenantService.CleanCourseDraft:input_type -> shared.elearning.v1.ElearningTenantServiceCleanCourseDraftRequest
+	33, // 33: shared.elearning.v1.ElearningTenantService.ListCourses:input_type -> shared.elearning.v1.ElearningTenantServiceListCoursesRequest
+	34, // 34: shared.elearning.v1.ElearningTenantService.GetCourse:input_type -> shared.elearning.v1.ElearningTenantServiceGetCourseRequest
+	35, // 35: shared.elearning.v1.ElearningTenantService.ListCourseVersions:input_type -> shared.elearning.v1.ElearningTenantServiceListCourseVersionsRequest
+	36, // 36: shared.elearning.v1.ElearningTenantService.ListDescendantCourses:input_type -> shared.elearning.v1.ElearningTenantServiceListDescendantCoursesRequest
+	37, // 37: shared.elearning.v1.ElearningTenantService.GetDescendantCourse:input_type -> shared.elearning.v1.ElearningTenantServiceGetDescendantCourseRequest
+	38, // 38: shared.elearning.v1.ElearningTenantService.QueryDescendantLessonSummary:input_type -> shared.elearning.v1.ElearningTenantServiceQueryDescendantLessonSummaryRequest
+	39, // 39: shared.elearning.v1.ElearningTenantService.ListLessonComments:input_type -> shared.elearning.v1.ElearningTenantServiceListLessonCommentsRequest
+	40, // 40: shared.elearning.v1.ElearningTenantService.ModerateLessonComment:input_type -> shared.elearning.v1.ElearningTenantServiceModerateLessonCommentRequest
+	41, // 41: shared.elearning.v1.ElearningTenantService.ListLessonViewers:input_type -> shared.elearning.v1.ElearningTenantServiceListLessonViewersRequest
+	42, // 42: shared.elearning.v1.ElearningTenantService.QueryLessonSummary:input_type -> shared.elearning.v1.ElearningTenantServiceQueryLessonSummaryRequest
+	43, // 43: shared.elearning.v1.ElearningTenantService.ExportLessonWatch:input_type -> shared.elearning.v1.ElearningTenantServiceExportLessonWatchRequest
+	44, // 44: shared.elearning.v1.ElearningTenantService.ExportLessonWatchWithComments:input_type -> shared.elearning.v1.ElearningTenantServiceExportLessonWatchWithCommentsRequest
+	45, // 45: shared.elearning.v1.ElearningTenantService.Health:output_type -> shared.elearning.v1.ElearningTenantServiceHealthResponse
+	46, // 46: shared.elearning.v1.ElearningTenantService.ListVisibleCourses:output_type -> shared.elearning.v1.ElearningTenantServiceListVisibleCoursesResponse
+	47, // 47: shared.elearning.v1.ElearningTenantService.ListMyCourses:output_type -> shared.elearning.v1.ElearningTenantServiceListMyCoursesResponse
+	48, // 48: shared.elearning.v1.ElearningTenantService.GetMyCourse:output_type -> shared.elearning.v1.ElearningTenantServiceGetMyCourseResponse
+	49, // 49: shared.elearning.v1.ElearningTenantService.ListMyCourseDrafts:output_type -> shared.elearning.v1.ElearningTenantServiceListMyCourseDraftsResponse
+	50, // 50: shared.elearning.v1.ElearningTenantService.GetMyCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServiceGetMyCourseDraftResponse
+	51, // 51: shared.elearning.v1.ElearningTenantService.FavoriteCourse:output_type -> shared.elearning.v1.ElearningTenantServiceFavoriteCourseResponse
+	52, // 52: shared.elearning.v1.ElearningTenantService.UnfavoriteCourse:output_type -> shared.elearning.v1.ElearningTenantServiceUnfavoriteCourseResponse
+	53, // 53: shared.elearning.v1.ElearningTenantService.GetMyCourseFavoriteStatus:output_type -> shared.elearning.v1.ElearningTenantServiceGetMyCourseFavoriteStatusResponse
+	54, // 54: shared.elearning.v1.ElearningTenantService.BatchGetMyCourseFavoriteStatuses:output_type -> shared.elearning.v1.ElearningTenantServiceBatchGetMyCourseFavoriteStatusesResponse
+	55, // 55: shared.elearning.v1.ElearningTenantService.ListMyFavoriteCourses:output_type -> shared.elearning.v1.ElearningTenantServiceListMyFavoriteCoursesResponse
+	56, // 56: shared.elearning.v1.ElearningTenantService.PublishMyCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServicePublishMyCourseDraftResponse
+	57, // 57: shared.elearning.v1.ElearningTenantService.WithdrawMyPublication:output_type -> shared.elearning.v1.ElearningTenantServiceWithdrawMyPublicationResponse
+	58, // 58: shared.elearning.v1.ElearningTenantService.QueryMyPublication:output_type -> shared.elearning.v1.ElearningTenantServiceQueryMyPublicationResponse
+	59, // 59: shared.elearning.v1.ElearningTenantService.SubmitCourse:output_type -> shared.elearning.v1.ElearningTenantServiceSubmitCourseResponse
+	60, // 60: shared.elearning.v1.ElearningTenantService.ViewVisibleCourse:output_type -> shared.elearning.v1.ElearningTenantServiceViewVisibleCourseResponse
+	61, // 61: shared.elearning.v1.ElearningTenantService.RefreshVisibleCourse:output_type -> shared.elearning.v1.ElearningTenantServiceRefreshVisibleCourseResponse
+	62, // 62: shared.elearning.v1.ElearningTenantService.PlayVisibleLesson:output_type -> shared.elearning.v1.ElearningTenantServicePlayVisibleLessonResponse
+	63, // 63: shared.elearning.v1.ElearningTenantService.ReportMyLessonWatch:output_type -> shared.elearning.v1.ElearningTenantServiceReportMyLessonWatchResponse
+	64, // 64: shared.elearning.v1.ElearningTenantService.RefreshMyLessonWatch:output_type -> shared.elearning.v1.ElearningTenantServiceRefreshMyLessonWatchResponse
+	65, // 65: shared.elearning.v1.ElearningTenantService.CloseMyLessonWatch:output_type -> shared.elearning.v1.ElearningTenantServiceCloseMyLessonWatchResponse
+	66, // 66: shared.elearning.v1.ElearningTenantService.QueryMyLessonProgress:output_type -> shared.elearning.v1.ElearningTenantServiceQueryMyLessonProgressResponse
+	67, // 67: shared.elearning.v1.ElearningTenantService.ListMyLessonHistory:output_type -> shared.elearning.v1.ElearningTenantServiceListMyLessonHistoryResponse
+	68, // 68: shared.elearning.v1.ElearningTenantService.ListVisibleLessonComments:output_type -> shared.elearning.v1.ElearningTenantServiceListVisibleLessonCommentsResponse
+	69, // 69: shared.elearning.v1.ElearningTenantService.CreateMyLessonComment:output_type -> shared.elearning.v1.ElearningTenantServiceCreateMyLessonCommentResponse
+	70, // 70: shared.elearning.v1.ElearningTenantService.SaveMyCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServiceSaveMyCourseDraftResponse
+	71, // 71: shared.elearning.v1.ElearningTenantService.DiscardMyCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServiceDiscardMyCourseDraftResponse
+	72, // 72: shared.elearning.v1.ElearningTenantService.ListMyLessonViewers:output_type -> shared.elearning.v1.ElearningTenantServiceListMyLessonViewersResponse
+	73, // 73: shared.elearning.v1.ElearningTenantService.QueryMyLessonSummary:output_type -> shared.elearning.v1.ElearningTenantServiceQueryMyLessonSummaryResponse
+	74, // 74: shared.elearning.v1.ElearningTenantService.SaveCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServiceSaveCourseDraftResponse
+	75, // 75: shared.elearning.v1.ElearningTenantService.RestrictCourse:output_type -> shared.elearning.v1.ElearningTenantServiceRestrictCourseResponse
+	76, // 76: shared.elearning.v1.ElearningTenantService.ListCourseDraftLocks:output_type -> shared.elearning.v1.ElearningTenantServiceListCourseDraftLocksResponse
+	77, // 77: shared.elearning.v1.ElearningTenantService.CleanCourseDraft:output_type -> shared.elearning.v1.ElearningTenantServiceCleanCourseDraftResponse
+	78, // 78: shared.elearning.v1.ElearningTenantService.ListCourses:output_type -> shared.elearning.v1.ElearningTenantServiceListCoursesResponse
+	79, // 79: shared.elearning.v1.ElearningTenantService.GetCourse:output_type -> shared.elearning.v1.ElearningTenantServiceGetCourseResponse
+	80, // 80: shared.elearning.v1.ElearningTenantService.ListCourseVersions:output_type -> shared.elearning.v1.ElearningTenantServiceListCourseVersionsResponse
+	81, // 81: shared.elearning.v1.ElearningTenantService.ListDescendantCourses:output_type -> shared.elearning.v1.ElearningTenantServiceListDescendantCoursesResponse
+	82, // 82: shared.elearning.v1.ElearningTenantService.GetDescendantCourse:output_type -> shared.elearning.v1.ElearningTenantServiceGetDescendantCourseResponse
+	83, // 83: shared.elearning.v1.ElearningTenantService.QueryDescendantLessonSummary:output_type -> shared.elearning.v1.ElearningTenantServiceQueryDescendantLessonSummaryResponse
+	84, // 84: shared.elearning.v1.ElearningTenantService.ListLessonComments:output_type -> shared.elearning.v1.ElearningTenantServiceListLessonCommentsResponse
+	85, // 85: shared.elearning.v1.ElearningTenantService.ModerateLessonComment:output_type -> shared.elearning.v1.ElearningTenantServiceModerateLessonCommentResponse
+	86, // 86: shared.elearning.v1.ElearningTenantService.ListLessonViewers:output_type -> shared.elearning.v1.ElearningTenantServiceListLessonViewersResponse
+	87, // 87: shared.elearning.v1.ElearningTenantService.QueryLessonSummary:output_type -> shared.elearning.v1.ElearningTenantServiceQueryLessonSummaryResponse
+	88, // 88: shared.elearning.v1.ElearningTenantService.ExportLessonWatch:output_type -> shared.elearning.v1.ElearningTenantServiceExportLessonWatchResponse
+	89, // 89: shared.elearning.v1.ElearningTenantService.ExportLessonWatchWithComments:output_type -> shared.elearning.v1.ElearningTenantServiceExportLessonWatchWithCommentsResponse
+	45, // [45:90] is the sub-list for method output_type
+	0,  // [0:45] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

@@ -10936,6 +10936,86 @@ func (x *TradeTenantServiceRecheckDayResponse) GetSellerBindingId() string {
 	return ""
 }
 
+type TradeTenantServiceGetTradeCapabilitiesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TradeTenantServiceGetTradeCapabilitiesRequest) Reset() {
+	*x = TradeTenantServiceGetTradeCapabilitiesRequest{}
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[108]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TradeTenantServiceGetTradeCapabilitiesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TradeTenantServiceGetTradeCapabilitiesRequest) ProtoMessage() {}
+
+func (x *TradeTenantServiceGetTradeCapabilitiesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[108]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TradeTenantServiceGetTradeCapabilitiesRequest.ProtoReflect.Descriptor instead.
+func (*TradeTenantServiceGetTradeCapabilitiesRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{108}
+}
+
+type TradeTenantServiceGetTradeCapabilitiesResponse struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	SubscriptionPurchase bool                   `protobuf:"varint,1,opt,name=subscription_purchase,json=subscriptionPurchase,proto3" json:"subscription_purchase,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *TradeTenantServiceGetTradeCapabilitiesResponse) Reset() {
+	*x = TradeTenantServiceGetTradeCapabilitiesResponse{}
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[109]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TradeTenantServiceGetTradeCapabilitiesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TradeTenantServiceGetTradeCapabilitiesResponse) ProtoMessage() {}
+
+func (x *TradeTenantServiceGetTradeCapabilitiesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[109]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TradeTenantServiceGetTradeCapabilitiesResponse.ProtoReflect.Descriptor instead.
+func (*TradeTenantServiceGetTradeCapabilitiesResponse) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{109}
+}
+
+func (x *TradeTenantServiceGetTradeCapabilitiesResponse) GetSubscriptionPurchase() bool {
+	if x != nil {
+		return x.SubscriptionPurchase
+	}
+	return false
+}
+
 type TradeTenantServiceListSubscriptionOffersRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Cursor        string                 `protobuf:"bytes,1,opt,name=cursor,proto3" json:"cursor,omitempty"`
@@ -10946,7 +11026,7 @@ type TradeTenantServiceListSubscriptionOffersRequest struct {
 
 func (x *TradeTenantServiceListSubscriptionOffersRequest) Reset() {
 	*x = TradeTenantServiceListSubscriptionOffersRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[108]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10958,7 +11038,7 @@ func (x *TradeTenantServiceListSubscriptionOffersRequest) String() string {
 func (*TradeTenantServiceListSubscriptionOffersRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceListSubscriptionOffersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[108]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10971,7 +11051,7 @@ func (x *TradeTenantServiceListSubscriptionOffersRequest) ProtoReflect() protore
 
 // Deprecated: Use TradeTenantServiceListSubscriptionOffersRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceListSubscriptionOffersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{108}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *TradeTenantServiceListSubscriptionOffersRequest) GetCursor() string {
@@ -10998,7 +11078,7 @@ type TradeTenantServiceListSubscriptionOffersResponse struct {
 
 func (x *TradeTenantServiceListSubscriptionOffersResponse) Reset() {
 	*x = TradeTenantServiceListSubscriptionOffersResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[109]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11010,7 +11090,7 @@ func (x *TradeTenantServiceListSubscriptionOffersResponse) String() string {
 func (*TradeTenantServiceListSubscriptionOffersResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceListSubscriptionOffersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[109]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11023,7 +11103,7 @@ func (x *TradeTenantServiceListSubscriptionOffersResponse) ProtoReflect() protor
 
 // Deprecated: Use TradeTenantServiceListSubscriptionOffersResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceListSubscriptionOffersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{109}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *TradeTenantServiceListSubscriptionOffersResponse) GetData() []*SubscriptionOffer {
@@ -11052,7 +11132,7 @@ type TradeTenantServiceCreateSubscriptionQuoteRequest struct {
 
 func (x *TradeTenantServiceCreateSubscriptionQuoteRequest) Reset() {
 	*x = TradeTenantServiceCreateSubscriptionQuoteRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[110]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11064,7 +11144,7 @@ func (x *TradeTenantServiceCreateSubscriptionQuoteRequest) String() string {
 func (*TradeTenantServiceCreateSubscriptionQuoteRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceCreateSubscriptionQuoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[110]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11077,7 +11157,7 @@ func (x *TradeTenantServiceCreateSubscriptionQuoteRequest) ProtoReflect() protor
 
 // Deprecated: Use TradeTenantServiceCreateSubscriptionQuoteRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceCreateSubscriptionQuoteRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{110}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *TradeTenantServiceCreateSubscriptionQuoteRequest) GetCommandId() string {
@@ -11137,7 +11217,7 @@ type TradeTenantServiceCreateSubscriptionQuoteResponse struct {
 
 func (x *TradeTenantServiceCreateSubscriptionQuoteResponse) Reset() {
 	*x = TradeTenantServiceCreateSubscriptionQuoteResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[111]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11149,7 +11229,7 @@ func (x *TradeTenantServiceCreateSubscriptionQuoteResponse) String() string {
 func (*TradeTenantServiceCreateSubscriptionQuoteResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceCreateSubscriptionQuoteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[111]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11162,7 +11242,7 @@ func (x *TradeTenantServiceCreateSubscriptionQuoteResponse) ProtoReflect() proto
 
 // Deprecated: Use TradeTenantServiceCreateSubscriptionQuoteResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceCreateSubscriptionQuoteResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{111}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *TradeTenantServiceCreateSubscriptionQuoteResponse) GetQuoteId() string {
@@ -11321,7 +11401,7 @@ type TradeTenantServiceGetSubscriptionQuoteRequest struct {
 
 func (x *TradeTenantServiceGetSubscriptionQuoteRequest) Reset() {
 	*x = TradeTenantServiceGetSubscriptionQuoteRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[112]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11333,7 +11413,7 @@ func (x *TradeTenantServiceGetSubscriptionQuoteRequest) String() string {
 func (*TradeTenantServiceGetSubscriptionQuoteRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceGetSubscriptionQuoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[112]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11346,7 +11426,7 @@ func (x *TradeTenantServiceGetSubscriptionQuoteRequest) ProtoReflect() protorefl
 
 // Deprecated: Use TradeTenantServiceGetSubscriptionQuoteRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceGetSubscriptionQuoteRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{112}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *TradeTenantServiceGetSubscriptionQuoteRequest) GetQuoteId() string {
@@ -11385,7 +11465,7 @@ type TradeTenantServiceGetSubscriptionQuoteResponse struct {
 
 func (x *TradeTenantServiceGetSubscriptionQuoteResponse) Reset() {
 	*x = TradeTenantServiceGetSubscriptionQuoteResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[113]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11397,7 +11477,7 @@ func (x *TradeTenantServiceGetSubscriptionQuoteResponse) String() string {
 func (*TradeTenantServiceGetSubscriptionQuoteResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceGetSubscriptionQuoteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[113]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11410,7 +11490,7 @@ func (x *TradeTenantServiceGetSubscriptionQuoteResponse) ProtoReflect() protoref
 
 // Deprecated: Use TradeTenantServiceGetSubscriptionQuoteResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceGetSubscriptionQuoteResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{113}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *TradeTenantServiceGetSubscriptionQuoteResponse) GetQuoteId() string {
@@ -11574,7 +11654,7 @@ type TradeTenantServiceConfirmSubscriptionRequest struct {
 
 func (x *TradeTenantServiceConfirmSubscriptionRequest) Reset() {
 	*x = TradeTenantServiceConfirmSubscriptionRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[114]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11586,7 +11666,7 @@ func (x *TradeTenantServiceConfirmSubscriptionRequest) String() string {
 func (*TradeTenantServiceConfirmSubscriptionRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceConfirmSubscriptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[114]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11599,7 +11679,7 @@ func (x *TradeTenantServiceConfirmSubscriptionRequest) ProtoReflect() protorefle
 
 // Deprecated: Use TradeTenantServiceConfirmSubscriptionRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceConfirmSubscriptionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{114}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *TradeTenantServiceConfirmSubscriptionRequest) GetCommandId() string {
@@ -11661,7 +11741,7 @@ type TradeTenantServiceConfirmSubscriptionResponse struct {
 
 func (x *TradeTenantServiceConfirmSubscriptionResponse) Reset() {
 	*x = TradeTenantServiceConfirmSubscriptionResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[115]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11673,7 +11753,7 @@ func (x *TradeTenantServiceConfirmSubscriptionResponse) String() string {
 func (*TradeTenantServiceConfirmSubscriptionResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceConfirmSubscriptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[115]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11686,7 +11766,7 @@ func (x *TradeTenantServiceConfirmSubscriptionResponse) ProtoReflect() protorefl
 
 // Deprecated: Use TradeTenantServiceConfirmSubscriptionResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceConfirmSubscriptionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{115}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *TradeTenantServiceConfirmSubscriptionResponse) GetSummary() *OrderSummary {
@@ -11808,7 +11888,7 @@ type TradeTenantServiceListSubscriptionOrdersRequest struct {
 
 func (x *TradeTenantServiceListSubscriptionOrdersRequest) Reset() {
 	*x = TradeTenantServiceListSubscriptionOrdersRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[116]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11820,7 +11900,7 @@ func (x *TradeTenantServiceListSubscriptionOrdersRequest) String() string {
 func (*TradeTenantServiceListSubscriptionOrdersRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceListSubscriptionOrdersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[116]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11833,7 +11913,7 @@ func (x *TradeTenantServiceListSubscriptionOrdersRequest) ProtoReflect() protore
 
 // Deprecated: Use TradeTenantServiceListSubscriptionOrdersRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceListSubscriptionOrdersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{116}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *TradeTenantServiceListSubscriptionOrdersRequest) GetCursor() string {
@@ -11888,7 +11968,7 @@ type TradeTenantServiceListSubscriptionOrdersResponse struct {
 
 func (x *TradeTenantServiceListSubscriptionOrdersResponse) Reset() {
 	*x = TradeTenantServiceListSubscriptionOrdersResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[117]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11900,7 +11980,7 @@ func (x *TradeTenantServiceListSubscriptionOrdersResponse) String() string {
 func (*TradeTenantServiceListSubscriptionOrdersResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceListSubscriptionOrdersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[117]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11913,7 +11993,7 @@ func (x *TradeTenantServiceListSubscriptionOrdersResponse) ProtoReflect() protor
 
 // Deprecated: Use TradeTenantServiceListSubscriptionOrdersResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceListSubscriptionOrdersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{117}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *TradeTenantServiceListSubscriptionOrdersResponse) GetData() []*OrderSummary {
@@ -11939,7 +12019,7 @@ type TradeTenantServiceGetSubscriptionOrderRequest struct {
 
 func (x *TradeTenantServiceGetSubscriptionOrderRequest) Reset() {
 	*x = TradeTenantServiceGetSubscriptionOrderRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[118]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11951,7 +12031,7 @@ func (x *TradeTenantServiceGetSubscriptionOrderRequest) String() string {
 func (*TradeTenantServiceGetSubscriptionOrderRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceGetSubscriptionOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[118]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11964,7 +12044,7 @@ func (x *TradeTenantServiceGetSubscriptionOrderRequest) ProtoReflect() protorefl
 
 // Deprecated: Use TradeTenantServiceGetSubscriptionOrderRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceGetSubscriptionOrderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{118}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *TradeTenantServiceGetSubscriptionOrderRequest) GetOrderId() string {
@@ -11998,7 +12078,7 @@ type TradeTenantServiceGetSubscriptionOrderResponse struct {
 
 func (x *TradeTenantServiceGetSubscriptionOrderResponse) Reset() {
 	*x = TradeTenantServiceGetSubscriptionOrderResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[119]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12010,7 +12090,7 @@ func (x *TradeTenantServiceGetSubscriptionOrderResponse) String() string {
 func (*TradeTenantServiceGetSubscriptionOrderResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceGetSubscriptionOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[119]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12023,7 +12103,7 @@ func (x *TradeTenantServiceGetSubscriptionOrderResponse) ProtoReflect() protoref
 
 // Deprecated: Use TradeTenantServiceGetSubscriptionOrderResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceGetSubscriptionOrderResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{119}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *TradeTenantServiceGetSubscriptionOrderResponse) GetSummary() *OrderSummary {
@@ -12148,7 +12228,7 @@ type TradeTenantServiceStartSubscriptionPaymentRequest struct {
 
 func (x *TradeTenantServiceStartSubscriptionPaymentRequest) Reset() {
 	*x = TradeTenantServiceStartSubscriptionPaymentRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[120]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12160,7 +12240,7 @@ func (x *TradeTenantServiceStartSubscriptionPaymentRequest) String() string {
 func (*TradeTenantServiceStartSubscriptionPaymentRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceStartSubscriptionPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[120]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12173,7 +12253,7 @@ func (x *TradeTenantServiceStartSubscriptionPaymentRequest) ProtoReflect() proto
 
 // Deprecated: Use TradeTenantServiceStartSubscriptionPaymentRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceStartSubscriptionPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{120}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *TradeTenantServiceStartSubscriptionPaymentRequest) GetCommandId() string {
@@ -12230,7 +12310,7 @@ type TradeTenantServiceStartSubscriptionPaymentResponse struct {
 
 func (x *TradeTenantServiceStartSubscriptionPaymentResponse) Reset() {
 	*x = TradeTenantServiceStartSubscriptionPaymentResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[121]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12242,7 +12322,7 @@ func (x *TradeTenantServiceStartSubscriptionPaymentResponse) String() string {
 func (*TradeTenantServiceStartSubscriptionPaymentResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceStartSubscriptionPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[121]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12255,7 +12335,7 @@ func (x *TradeTenantServiceStartSubscriptionPaymentResponse) ProtoReflect() prot
 
 // Deprecated: Use TradeTenantServiceStartSubscriptionPaymentResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceStartSubscriptionPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{121}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *TradeTenantServiceStartSubscriptionPaymentResponse) GetPayment() *PaymentView {
@@ -12291,7 +12371,7 @@ type TradeTenantServiceResumeSubscriptionPaymentRequest struct {
 
 func (x *TradeTenantServiceResumeSubscriptionPaymentRequest) Reset() {
 	*x = TradeTenantServiceResumeSubscriptionPaymentRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[122]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12303,7 +12383,7 @@ func (x *TradeTenantServiceResumeSubscriptionPaymentRequest) String() string {
 func (*TradeTenantServiceResumeSubscriptionPaymentRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceResumeSubscriptionPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[122]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12316,7 +12396,7 @@ func (x *TradeTenantServiceResumeSubscriptionPaymentRequest) ProtoReflect() prot
 
 // Deprecated: Use TradeTenantServiceResumeSubscriptionPaymentRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceResumeSubscriptionPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{122}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *TradeTenantServiceResumeSubscriptionPaymentRequest) GetCommandId() string {
@@ -12359,7 +12439,7 @@ type TradeTenantServiceResumeSubscriptionPaymentResponse struct {
 
 func (x *TradeTenantServiceResumeSubscriptionPaymentResponse) Reset() {
 	*x = TradeTenantServiceResumeSubscriptionPaymentResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[123]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12371,7 +12451,7 @@ func (x *TradeTenantServiceResumeSubscriptionPaymentResponse) String() string {
 func (*TradeTenantServiceResumeSubscriptionPaymentResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceResumeSubscriptionPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[123]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12384,7 +12464,7 @@ func (x *TradeTenantServiceResumeSubscriptionPaymentResponse) ProtoReflect() pro
 
 // Deprecated: Use TradeTenantServiceResumeSubscriptionPaymentResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceResumeSubscriptionPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{123}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *TradeTenantServiceResumeSubscriptionPaymentResponse) GetPayment() *PaymentView {
@@ -12420,7 +12500,7 @@ type TradeTenantServiceCloseSubscriptionPaymentAttemptRequest struct {
 
 func (x *TradeTenantServiceCloseSubscriptionPaymentAttemptRequest) Reset() {
 	*x = TradeTenantServiceCloseSubscriptionPaymentAttemptRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[124]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12432,7 +12512,7 @@ func (x *TradeTenantServiceCloseSubscriptionPaymentAttemptRequest) String() stri
 func (*TradeTenantServiceCloseSubscriptionPaymentAttemptRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceCloseSubscriptionPaymentAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[124]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12445,7 +12525,7 @@ func (x *TradeTenantServiceCloseSubscriptionPaymentAttemptRequest) ProtoReflect(
 
 // Deprecated: Use TradeTenantServiceCloseSubscriptionPaymentAttemptRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceCloseSubscriptionPaymentAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{124}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *TradeTenantServiceCloseSubscriptionPaymentAttemptRequest) GetCommandId() string {
@@ -12500,7 +12580,7 @@ type TradeTenantServiceCloseSubscriptionPaymentAttemptResponse struct {
 
 func (x *TradeTenantServiceCloseSubscriptionPaymentAttemptResponse) Reset() {
 	*x = TradeTenantServiceCloseSubscriptionPaymentAttemptResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[125]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12512,7 +12592,7 @@ func (x *TradeTenantServiceCloseSubscriptionPaymentAttemptResponse) String() str
 func (*TradeTenantServiceCloseSubscriptionPaymentAttemptResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceCloseSubscriptionPaymentAttemptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[125]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12525,7 +12605,7 @@ func (x *TradeTenantServiceCloseSubscriptionPaymentAttemptResponse) ProtoReflect
 
 // Deprecated: Use TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceCloseSubscriptionPaymentAttemptResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{125}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *TradeTenantServiceCloseSubscriptionPaymentAttemptResponse) GetSummary() *OrderSummary {
@@ -12643,7 +12723,7 @@ type TradeTenantServiceRefreshSubscriptionPaymentRequest struct {
 
 func (x *TradeTenantServiceRefreshSubscriptionPaymentRequest) Reset() {
 	*x = TradeTenantServiceRefreshSubscriptionPaymentRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[126]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12655,7 +12735,7 @@ func (x *TradeTenantServiceRefreshSubscriptionPaymentRequest) String() string {
 func (*TradeTenantServiceRefreshSubscriptionPaymentRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceRefreshSubscriptionPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[126]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12668,7 +12748,7 @@ func (x *TradeTenantServiceRefreshSubscriptionPaymentRequest) ProtoReflect() pro
 
 // Deprecated: Use TradeTenantServiceRefreshSubscriptionPaymentRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceRefreshSubscriptionPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{126}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *TradeTenantServiceRefreshSubscriptionPaymentRequest) GetOrderId() string {
@@ -12705,7 +12785,7 @@ type TradeTenantServiceRefreshSubscriptionPaymentResponse struct {
 
 func (x *TradeTenantServiceRefreshSubscriptionPaymentResponse) Reset() {
 	*x = TradeTenantServiceRefreshSubscriptionPaymentResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[127]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12717,7 +12797,7 @@ func (x *TradeTenantServiceRefreshSubscriptionPaymentResponse) String() string {
 func (*TradeTenantServiceRefreshSubscriptionPaymentResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceRefreshSubscriptionPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[127]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12730,7 +12810,7 @@ func (x *TradeTenantServiceRefreshSubscriptionPaymentResponse) ProtoReflect() pr
 
 // Deprecated: Use TradeTenantServiceRefreshSubscriptionPaymentResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceRefreshSubscriptionPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{127}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *TradeTenantServiceRefreshSubscriptionPaymentResponse) GetOrderId() string {
@@ -12828,7 +12908,7 @@ type TradeTenantServiceCancelSubscriptionOrderRequest struct {
 
 func (x *TradeTenantServiceCancelSubscriptionOrderRequest) Reset() {
 	*x = TradeTenantServiceCancelSubscriptionOrderRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[128]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12840,7 +12920,7 @@ func (x *TradeTenantServiceCancelSubscriptionOrderRequest) String() string {
 func (*TradeTenantServiceCancelSubscriptionOrderRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceCancelSubscriptionOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[128]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12853,7 +12933,7 @@ func (x *TradeTenantServiceCancelSubscriptionOrderRequest) ProtoReflect() protor
 
 // Deprecated: Use TradeTenantServiceCancelSubscriptionOrderRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceCancelSubscriptionOrderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{128}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *TradeTenantServiceCancelSubscriptionOrderRequest) GetCommandId() string {
@@ -12901,7 +12981,7 @@ type TradeTenantServiceCancelSubscriptionOrderResponse struct {
 
 func (x *TradeTenantServiceCancelSubscriptionOrderResponse) Reset() {
 	*x = TradeTenantServiceCancelSubscriptionOrderResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[129]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12913,7 +12993,7 @@ func (x *TradeTenantServiceCancelSubscriptionOrderResponse) String() string {
 func (*TradeTenantServiceCancelSubscriptionOrderResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceCancelSubscriptionOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[129]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12926,7 +13006,7 @@ func (x *TradeTenantServiceCancelSubscriptionOrderResponse) ProtoReflect() proto
 
 // Deprecated: Use TradeTenantServiceCancelSubscriptionOrderResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceCancelSubscriptionOrderResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{129}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *TradeTenantServiceCancelSubscriptionOrderResponse) GetSummary() *OrderSummary {
@@ -13046,7 +13126,7 @@ type TradeTenantServicePreviewSubscriptionRefundRequest struct {
 
 func (x *TradeTenantServicePreviewSubscriptionRefundRequest) Reset() {
 	*x = TradeTenantServicePreviewSubscriptionRefundRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[130]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13058,7 +13138,7 @@ func (x *TradeTenantServicePreviewSubscriptionRefundRequest) String() string {
 func (*TradeTenantServicePreviewSubscriptionRefundRequest) ProtoMessage() {}
 
 func (x *TradeTenantServicePreviewSubscriptionRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[130]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13071,7 +13151,7 @@ func (x *TradeTenantServicePreviewSubscriptionRefundRequest) ProtoReflect() prot
 
 // Deprecated: Use TradeTenantServicePreviewSubscriptionRefundRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServicePreviewSubscriptionRefundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{130}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *TradeTenantServicePreviewSubscriptionRefundRequest) GetOrderId() string {
@@ -13124,7 +13204,7 @@ type TradeTenantServicePreviewSubscriptionRefundResponse struct {
 
 func (x *TradeTenantServicePreviewSubscriptionRefundResponse) Reset() {
 	*x = TradeTenantServicePreviewSubscriptionRefundResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[131]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13136,7 +13216,7 @@ func (x *TradeTenantServicePreviewSubscriptionRefundResponse) String() string {
 func (*TradeTenantServicePreviewSubscriptionRefundResponse) ProtoMessage() {}
 
 func (x *TradeTenantServicePreviewSubscriptionRefundResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[131]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13149,7 +13229,7 @@ func (x *TradeTenantServicePreviewSubscriptionRefundResponse) ProtoReflect() pro
 
 // Deprecated: Use TradeTenantServicePreviewSubscriptionRefundResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServicePreviewSubscriptionRefundResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{131}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *TradeTenantServicePreviewSubscriptionRefundResponse) GetStandardAmount() int64 {
@@ -13260,7 +13340,7 @@ type TradeTenantServiceRequestSubscriptionRefundRequest struct {
 
 func (x *TradeTenantServiceRequestSubscriptionRefundRequest) Reset() {
 	*x = TradeTenantServiceRequestSubscriptionRefundRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[132]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13272,7 +13352,7 @@ func (x *TradeTenantServiceRequestSubscriptionRefundRequest) String() string {
 func (*TradeTenantServiceRequestSubscriptionRefundRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceRequestSubscriptionRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[132]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13285,7 +13365,7 @@ func (x *TradeTenantServiceRequestSubscriptionRefundRequest) ProtoReflect() prot
 
 // Deprecated: Use TradeTenantServiceRequestSubscriptionRefundRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceRequestSubscriptionRefundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{132}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *TradeTenantServiceRequestSubscriptionRefundRequest) GetCommandId() string {
@@ -13393,7 +13473,7 @@ type TradeTenantServiceRequestSubscriptionRefundResponse struct {
 
 func (x *TradeTenantServiceRequestSubscriptionRefundResponse) Reset() {
 	*x = TradeTenantServiceRequestSubscriptionRefundResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[133]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13405,7 +13485,7 @@ func (x *TradeTenantServiceRequestSubscriptionRefundResponse) String() string {
 func (*TradeTenantServiceRequestSubscriptionRefundResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceRequestSubscriptionRefundResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[133]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13418,7 +13498,7 @@ func (x *TradeTenantServiceRequestSubscriptionRefundResponse) ProtoReflect() pro
 
 // Deprecated: Use TradeTenantServiceRequestSubscriptionRefundResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceRequestSubscriptionRefundResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{133}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *TradeTenantServiceRequestSubscriptionRefundResponse) GetAfterSaleId() string {
@@ -13652,7 +13732,7 @@ type TradeTenantServiceConfirmSubscriptionAdjustmentRequest struct {
 
 func (x *TradeTenantServiceConfirmSubscriptionAdjustmentRequest) Reset() {
 	*x = TradeTenantServiceConfirmSubscriptionAdjustmentRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[134]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13664,7 +13744,7 @@ func (x *TradeTenantServiceConfirmSubscriptionAdjustmentRequest) String() string
 func (*TradeTenantServiceConfirmSubscriptionAdjustmentRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceConfirmSubscriptionAdjustmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[134]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13677,7 +13757,7 @@ func (x *TradeTenantServiceConfirmSubscriptionAdjustmentRequest) ProtoReflect() 
 
 // Deprecated: Use TradeTenantServiceConfirmSubscriptionAdjustmentRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceConfirmSubscriptionAdjustmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{134}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *TradeTenantServiceConfirmSubscriptionAdjustmentRequest) GetCommandId() string {
@@ -13764,7 +13844,7 @@ type TradeTenantServiceConfirmSubscriptionAdjustmentResponse struct {
 
 func (x *TradeTenantServiceConfirmSubscriptionAdjustmentResponse) Reset() {
 	*x = TradeTenantServiceConfirmSubscriptionAdjustmentResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[135]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13776,7 +13856,7 @@ func (x *TradeTenantServiceConfirmSubscriptionAdjustmentResponse) String() strin
 func (*TradeTenantServiceConfirmSubscriptionAdjustmentResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceConfirmSubscriptionAdjustmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[135]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13789,7 +13869,7 @@ func (x *TradeTenantServiceConfirmSubscriptionAdjustmentResponse) ProtoReflect()
 
 // Deprecated: Use TradeTenantServiceConfirmSubscriptionAdjustmentResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceConfirmSubscriptionAdjustmentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{135}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *TradeTenantServiceConfirmSubscriptionAdjustmentResponse) GetAfterSaleId() string {
@@ -14018,7 +14098,7 @@ type TradeTenantServiceGetSubscriptionAfterSaleRequest struct {
 
 func (x *TradeTenantServiceGetSubscriptionAfterSaleRequest) Reset() {
 	*x = TradeTenantServiceGetSubscriptionAfterSaleRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[136]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14030,7 +14110,7 @@ func (x *TradeTenantServiceGetSubscriptionAfterSaleRequest) String() string {
 func (*TradeTenantServiceGetSubscriptionAfterSaleRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceGetSubscriptionAfterSaleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[136]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14043,7 +14123,7 @@ func (x *TradeTenantServiceGetSubscriptionAfterSaleRequest) ProtoReflect() proto
 
 // Deprecated: Use TradeTenantServiceGetSubscriptionAfterSaleRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceGetSubscriptionAfterSaleRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{136}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *TradeTenantServiceGetSubscriptionAfterSaleRequest) GetAfterSaleId() string {
@@ -14095,7 +14175,7 @@ type TradeTenantServiceGetSubscriptionAfterSaleResponse struct {
 
 func (x *TradeTenantServiceGetSubscriptionAfterSaleResponse) Reset() {
 	*x = TradeTenantServiceGetSubscriptionAfterSaleResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[137]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14107,7 +14187,7 @@ func (x *TradeTenantServiceGetSubscriptionAfterSaleResponse) String() string {
 func (*TradeTenantServiceGetSubscriptionAfterSaleResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceGetSubscriptionAfterSaleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[137]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14120,7 +14200,7 @@ func (x *TradeTenantServiceGetSubscriptionAfterSaleResponse) ProtoReflect() prot
 
 // Deprecated: Use TradeTenantServiceGetSubscriptionAfterSaleResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceGetSubscriptionAfterSaleResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{137}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *TradeTenantServiceGetSubscriptionAfterSaleResponse) GetAfterSaleId() string {
@@ -14351,7 +14431,7 @@ type TradeTenantServiceWithdrawSubscriptionAfterSaleRequest struct {
 
 func (x *TradeTenantServiceWithdrawSubscriptionAfterSaleRequest) Reset() {
 	*x = TradeTenantServiceWithdrawSubscriptionAfterSaleRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[138]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14363,7 +14443,7 @@ func (x *TradeTenantServiceWithdrawSubscriptionAfterSaleRequest) String() string
 func (*TradeTenantServiceWithdrawSubscriptionAfterSaleRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceWithdrawSubscriptionAfterSaleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[138]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14376,7 +14456,7 @@ func (x *TradeTenantServiceWithdrawSubscriptionAfterSaleRequest) ProtoReflect() 
 
 // Deprecated: Use TradeTenantServiceWithdrawSubscriptionAfterSaleRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceWithdrawSubscriptionAfterSaleRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{138}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *TradeTenantServiceWithdrawSubscriptionAfterSaleRequest) GetCommandId() string {
@@ -14442,7 +14522,7 @@ type TradeTenantServiceWithdrawSubscriptionAfterSaleResponse struct {
 
 func (x *TradeTenantServiceWithdrawSubscriptionAfterSaleResponse) Reset() {
 	*x = TradeTenantServiceWithdrawSubscriptionAfterSaleResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[139]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14454,7 +14534,7 @@ func (x *TradeTenantServiceWithdrawSubscriptionAfterSaleResponse) String() strin
 func (*TradeTenantServiceWithdrawSubscriptionAfterSaleResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceWithdrawSubscriptionAfterSaleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[139]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14467,7 +14547,7 @@ func (x *TradeTenantServiceWithdrawSubscriptionAfterSaleResponse) ProtoReflect()
 
 // Deprecated: Use TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceWithdrawSubscriptionAfterSaleResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{139}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *TradeTenantServiceWithdrawSubscriptionAfterSaleResponse) GetAfterSaleId() string {
@@ -14699,7 +14779,7 @@ type TradeTenantServicePreviewSalesSubscriptionRefundRequest struct {
 
 func (x *TradeTenantServicePreviewSalesSubscriptionRefundRequest) Reset() {
 	*x = TradeTenantServicePreviewSalesSubscriptionRefundRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[140]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14711,7 +14791,7 @@ func (x *TradeTenantServicePreviewSalesSubscriptionRefundRequest) String() strin
 func (*TradeTenantServicePreviewSalesSubscriptionRefundRequest) ProtoMessage() {}
 
 func (x *TradeTenantServicePreviewSalesSubscriptionRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[140]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14724,7 +14804,7 @@ func (x *TradeTenantServicePreviewSalesSubscriptionRefundRequest) ProtoReflect()
 
 // Deprecated: Use TradeTenantServicePreviewSalesSubscriptionRefundRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServicePreviewSalesSubscriptionRefundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{140}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *TradeTenantServicePreviewSalesSubscriptionRefundRequest) GetOrderId() string {
@@ -14777,7 +14857,7 @@ type TradeTenantServicePreviewSalesSubscriptionRefundResponse struct {
 
 func (x *TradeTenantServicePreviewSalesSubscriptionRefundResponse) Reset() {
 	*x = TradeTenantServicePreviewSalesSubscriptionRefundResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[141]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14789,7 +14869,7 @@ func (x *TradeTenantServicePreviewSalesSubscriptionRefundResponse) String() stri
 func (*TradeTenantServicePreviewSalesSubscriptionRefundResponse) ProtoMessage() {}
 
 func (x *TradeTenantServicePreviewSalesSubscriptionRefundResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[141]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14802,7 +14882,7 @@ func (x *TradeTenantServicePreviewSalesSubscriptionRefundResponse) ProtoReflect(
 
 // Deprecated: Use TradeTenantServicePreviewSalesSubscriptionRefundResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServicePreviewSalesSubscriptionRefundResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{141}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *TradeTenantServicePreviewSalesSubscriptionRefundResponse) GetStandardAmount() int64 {
@@ -14913,7 +14993,7 @@ type TradeTenantServiceRecordSubscriptionRefundRequest struct {
 
 func (x *TradeTenantServiceRecordSubscriptionRefundRequest) Reset() {
 	*x = TradeTenantServiceRecordSubscriptionRefundRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[142]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14925,7 +15005,7 @@ func (x *TradeTenantServiceRecordSubscriptionRefundRequest) String() string {
 func (*TradeTenantServiceRecordSubscriptionRefundRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceRecordSubscriptionRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[142]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14938,7 +15018,7 @@ func (x *TradeTenantServiceRecordSubscriptionRefundRequest) ProtoReflect() proto
 
 // Deprecated: Use TradeTenantServiceRecordSubscriptionRefundRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceRecordSubscriptionRefundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{142}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *TradeTenantServiceRecordSubscriptionRefundRequest) GetCommandId() string {
@@ -15046,7 +15126,7 @@ type TradeTenantServiceRecordSubscriptionRefundResponse struct {
 
 func (x *TradeTenantServiceRecordSubscriptionRefundResponse) Reset() {
 	*x = TradeTenantServiceRecordSubscriptionRefundResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[143]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15058,7 +15138,7 @@ func (x *TradeTenantServiceRecordSubscriptionRefundResponse) String() string {
 func (*TradeTenantServiceRecordSubscriptionRefundResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceRecordSubscriptionRefundResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[143]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15071,7 +15151,7 @@ func (x *TradeTenantServiceRecordSubscriptionRefundResponse) ProtoReflect() prot
 
 // Deprecated: Use TradeTenantServiceRecordSubscriptionRefundResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceRecordSubscriptionRefundResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{143}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *TradeTenantServiceRecordSubscriptionRefundResponse) GetAfterSaleId() string {
@@ -15305,7 +15385,7 @@ type TradeTenantServiceReviewSubscriptionRefundRequest struct {
 
 func (x *TradeTenantServiceReviewSubscriptionRefundRequest) Reset() {
 	*x = TradeTenantServiceReviewSubscriptionRefundRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[144]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15317,7 +15397,7 @@ func (x *TradeTenantServiceReviewSubscriptionRefundRequest) String() string {
 func (*TradeTenantServiceReviewSubscriptionRefundRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceReviewSubscriptionRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[144]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15330,7 +15410,7 @@ func (x *TradeTenantServiceReviewSubscriptionRefundRequest) ProtoReflect() proto
 
 // Deprecated: Use TradeTenantServiceReviewSubscriptionRefundRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceReviewSubscriptionRefundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{144}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *TradeTenantServiceReviewSubscriptionRefundRequest) GetCommandId() string {
@@ -15417,7 +15497,7 @@ type TradeTenantServiceReviewSubscriptionRefundResponse struct {
 
 func (x *TradeTenantServiceReviewSubscriptionRefundResponse) Reset() {
 	*x = TradeTenantServiceReviewSubscriptionRefundResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[145]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15429,7 +15509,7 @@ func (x *TradeTenantServiceReviewSubscriptionRefundResponse) String() string {
 func (*TradeTenantServiceReviewSubscriptionRefundResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceReviewSubscriptionRefundResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[145]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15442,7 +15522,7 @@ func (x *TradeTenantServiceReviewSubscriptionRefundResponse) ProtoReflect() prot
 
 // Deprecated: Use TradeTenantServiceReviewSubscriptionRefundResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceReviewSubscriptionRefundResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{145}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *TradeTenantServiceReviewSubscriptionRefundResponse) GetAfterSaleId() string {
@@ -15676,7 +15756,7 @@ type TradeTenantServiceApproveSubscriptionExceptionRequest struct {
 
 func (x *TradeTenantServiceApproveSubscriptionExceptionRequest) Reset() {
 	*x = TradeTenantServiceApproveSubscriptionExceptionRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[146]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15688,7 +15768,7 @@ func (x *TradeTenantServiceApproveSubscriptionExceptionRequest) String() string 
 func (*TradeTenantServiceApproveSubscriptionExceptionRequest) ProtoMessage() {}
 
 func (x *TradeTenantServiceApproveSubscriptionExceptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[146]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15701,7 +15781,7 @@ func (x *TradeTenantServiceApproveSubscriptionExceptionRequest) ProtoReflect() p
 
 // Deprecated: Use TradeTenantServiceApproveSubscriptionExceptionRequest.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceApproveSubscriptionExceptionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{146}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *TradeTenantServiceApproveSubscriptionExceptionRequest) GetCommandId() string {
@@ -15788,7 +15868,7 @@ type TradeTenantServiceApproveSubscriptionExceptionResponse struct {
 
 func (x *TradeTenantServiceApproveSubscriptionExceptionResponse) Reset() {
 	*x = TradeTenantServiceApproveSubscriptionExceptionResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[147]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15800,7 +15880,7 @@ func (x *TradeTenantServiceApproveSubscriptionExceptionResponse) String() string
 func (*TradeTenantServiceApproveSubscriptionExceptionResponse) ProtoMessage() {}
 
 func (x *TradeTenantServiceApproveSubscriptionExceptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[147]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15813,7 +15893,7 @@ func (x *TradeTenantServiceApproveSubscriptionExceptionResponse) ProtoReflect() 
 
 // Deprecated: Use TradeTenantServiceApproveSubscriptionExceptionResponse.ProtoReflect.Descriptor instead.
 func (*TradeTenantServiceApproveSubscriptionExceptionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{147}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *TradeTenantServiceApproveSubscriptionExceptionResponse) GetAfterSaleId() string {
@@ -16047,7 +16127,7 @@ type TradeMemberServiceCreateQuoteRequest struct {
 
 func (x *TradeMemberServiceCreateQuoteRequest) Reset() {
 	*x = TradeMemberServiceCreateQuoteRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[148]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16059,7 +16139,7 @@ func (x *TradeMemberServiceCreateQuoteRequest) String() string {
 func (*TradeMemberServiceCreateQuoteRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceCreateQuoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[148]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16072,7 +16152,7 @@ func (x *TradeMemberServiceCreateQuoteRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use TradeMemberServiceCreateQuoteRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceCreateQuoteRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{148}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *TradeMemberServiceCreateQuoteRequest) GetCommandId() string {
@@ -16146,7 +16226,7 @@ type TradeMemberServiceCreateQuoteResponse struct {
 
 func (x *TradeMemberServiceCreateQuoteResponse) Reset() {
 	*x = TradeMemberServiceCreateQuoteResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[149]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16158,7 +16238,7 @@ func (x *TradeMemberServiceCreateQuoteResponse) String() string {
 func (*TradeMemberServiceCreateQuoteResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceCreateQuoteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[149]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16171,7 +16251,7 @@ func (x *TradeMemberServiceCreateQuoteResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use TradeMemberServiceCreateQuoteResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceCreateQuoteResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{149}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *TradeMemberServiceCreateQuoteResponse) GetQuoteId() string {
@@ -16330,7 +16410,7 @@ type TradeMemberServiceGetQuoteRequest struct {
 
 func (x *TradeMemberServiceGetQuoteRequest) Reset() {
 	*x = TradeMemberServiceGetQuoteRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[150]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16342,7 +16422,7 @@ func (x *TradeMemberServiceGetQuoteRequest) String() string {
 func (*TradeMemberServiceGetQuoteRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceGetQuoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[150]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16355,7 +16435,7 @@ func (x *TradeMemberServiceGetQuoteRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use TradeMemberServiceGetQuoteRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceGetQuoteRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{150}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *TradeMemberServiceGetQuoteRequest) GetQuoteId() string {
@@ -16394,7 +16474,7 @@ type TradeMemberServiceGetQuoteResponse struct {
 
 func (x *TradeMemberServiceGetQuoteResponse) Reset() {
 	*x = TradeMemberServiceGetQuoteResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[151]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16406,7 +16486,7 @@ func (x *TradeMemberServiceGetQuoteResponse) String() string {
 func (*TradeMemberServiceGetQuoteResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceGetQuoteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[151]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16419,7 +16499,7 @@ func (x *TradeMemberServiceGetQuoteResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use TradeMemberServiceGetQuoteResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceGetQuoteResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{151}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *TradeMemberServiceGetQuoteResponse) GetQuoteId() string {
@@ -16584,7 +16664,7 @@ type TradeMemberServiceConfirmQuoteRequest struct {
 
 func (x *TradeMemberServiceConfirmQuoteRequest) Reset() {
 	*x = TradeMemberServiceConfirmQuoteRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[152]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16596,7 +16676,7 @@ func (x *TradeMemberServiceConfirmQuoteRequest) String() string {
 func (*TradeMemberServiceConfirmQuoteRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceConfirmQuoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[152]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16609,7 +16689,7 @@ func (x *TradeMemberServiceConfirmQuoteRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use TradeMemberServiceConfirmQuoteRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceConfirmQuoteRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{152}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *TradeMemberServiceConfirmQuoteRequest) GetCommandId() string {
@@ -16671,7 +16751,7 @@ type TradeMemberServiceConfirmQuoteResponse struct {
 
 func (x *TradeMemberServiceConfirmQuoteResponse) Reset() {
 	*x = TradeMemberServiceConfirmQuoteResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[153]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16683,7 +16763,7 @@ func (x *TradeMemberServiceConfirmQuoteResponse) String() string {
 func (*TradeMemberServiceConfirmQuoteResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceConfirmQuoteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[153]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16696,7 +16776,7 @@ func (x *TradeMemberServiceConfirmQuoteResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use TradeMemberServiceConfirmQuoteResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceConfirmQuoteResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{153}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *TradeMemberServiceConfirmQuoteResponse) GetSummary() *OrderSummary {
@@ -16818,7 +16898,7 @@ type TradeMemberServiceListMyOrdersRequest struct {
 
 func (x *TradeMemberServiceListMyOrdersRequest) Reset() {
 	*x = TradeMemberServiceListMyOrdersRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[154]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16830,7 +16910,7 @@ func (x *TradeMemberServiceListMyOrdersRequest) String() string {
 func (*TradeMemberServiceListMyOrdersRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceListMyOrdersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[154]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16843,7 +16923,7 @@ func (x *TradeMemberServiceListMyOrdersRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use TradeMemberServiceListMyOrdersRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceListMyOrdersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{154}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *TradeMemberServiceListMyOrdersRequest) GetCursor() string {
@@ -16898,7 +16978,7 @@ type TradeMemberServiceListMyOrdersResponse struct {
 
 func (x *TradeMemberServiceListMyOrdersResponse) Reset() {
 	*x = TradeMemberServiceListMyOrdersResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[155]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16910,7 +16990,7 @@ func (x *TradeMemberServiceListMyOrdersResponse) String() string {
 func (*TradeMemberServiceListMyOrdersResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceListMyOrdersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[155]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16923,7 +17003,7 @@ func (x *TradeMemberServiceListMyOrdersResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use TradeMemberServiceListMyOrdersResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceListMyOrdersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{155}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *TradeMemberServiceListMyOrdersResponse) GetData() []*OrderSummary {
@@ -16949,7 +17029,7 @@ type TradeMemberServiceGetMyOrderRequest struct {
 
 func (x *TradeMemberServiceGetMyOrderRequest) Reset() {
 	*x = TradeMemberServiceGetMyOrderRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[156]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16961,7 +17041,7 @@ func (x *TradeMemberServiceGetMyOrderRequest) String() string {
 func (*TradeMemberServiceGetMyOrderRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceGetMyOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[156]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16974,7 +17054,7 @@ func (x *TradeMemberServiceGetMyOrderRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use TradeMemberServiceGetMyOrderRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceGetMyOrderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{156}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *TradeMemberServiceGetMyOrderRequest) GetOrderId() string {
@@ -17008,7 +17088,7 @@ type TradeMemberServiceGetMyOrderResponse struct {
 
 func (x *TradeMemberServiceGetMyOrderResponse) Reset() {
 	*x = TradeMemberServiceGetMyOrderResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[157]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17020,7 +17100,7 @@ func (x *TradeMemberServiceGetMyOrderResponse) String() string {
 func (*TradeMemberServiceGetMyOrderResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceGetMyOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[157]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17033,7 +17113,7 @@ func (x *TradeMemberServiceGetMyOrderResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use TradeMemberServiceGetMyOrderResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceGetMyOrderResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{157}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *TradeMemberServiceGetMyOrderResponse) GetSummary() *OrderSummary {
@@ -17158,7 +17238,7 @@ type TradeMemberServiceStartPaymentRequest struct {
 
 func (x *TradeMemberServiceStartPaymentRequest) Reset() {
 	*x = TradeMemberServiceStartPaymentRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[158]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17170,7 +17250,7 @@ func (x *TradeMemberServiceStartPaymentRequest) String() string {
 func (*TradeMemberServiceStartPaymentRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceStartPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[158]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17183,7 +17263,7 @@ func (x *TradeMemberServiceStartPaymentRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use TradeMemberServiceStartPaymentRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceStartPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{158}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *TradeMemberServiceStartPaymentRequest) GetCommandId() string {
@@ -17240,7 +17320,7 @@ type TradeMemberServiceStartPaymentResponse struct {
 
 func (x *TradeMemberServiceStartPaymentResponse) Reset() {
 	*x = TradeMemberServiceStartPaymentResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[159]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17252,7 +17332,7 @@ func (x *TradeMemberServiceStartPaymentResponse) String() string {
 func (*TradeMemberServiceStartPaymentResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceStartPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[159]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17265,7 +17345,7 @@ func (x *TradeMemberServiceStartPaymentResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use TradeMemberServiceStartPaymentResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceStartPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{159}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *TradeMemberServiceStartPaymentResponse) GetPayment() *PaymentView {
@@ -17299,7 +17379,7 @@ type TradeMemberServiceRefreshPaymentRequest struct {
 
 func (x *TradeMemberServiceRefreshPaymentRequest) Reset() {
 	*x = TradeMemberServiceRefreshPaymentRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[160]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17311,7 +17391,7 @@ func (x *TradeMemberServiceRefreshPaymentRequest) String() string {
 func (*TradeMemberServiceRefreshPaymentRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceRefreshPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[160]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17324,7 +17404,7 @@ func (x *TradeMemberServiceRefreshPaymentRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use TradeMemberServiceRefreshPaymentRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceRefreshPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{160}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *TradeMemberServiceRefreshPaymentRequest) GetOrderId() string {
@@ -17361,7 +17441,7 @@ type TradeMemberServiceRefreshPaymentResponse struct {
 
 func (x *TradeMemberServiceRefreshPaymentResponse) Reset() {
 	*x = TradeMemberServiceRefreshPaymentResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[161]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17373,7 +17453,7 @@ func (x *TradeMemberServiceRefreshPaymentResponse) String() string {
 func (*TradeMemberServiceRefreshPaymentResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceRefreshPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[161]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17386,7 +17466,7 @@ func (x *TradeMemberServiceRefreshPaymentResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use TradeMemberServiceRefreshPaymentResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceRefreshPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{161}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *TradeMemberServiceRefreshPaymentResponse) GetOrderId() string {
@@ -17485,7 +17565,7 @@ type TradeMemberServiceResumePaymentRequest struct {
 
 func (x *TradeMemberServiceResumePaymentRequest) Reset() {
 	*x = TradeMemberServiceResumePaymentRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[162]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17497,7 +17577,7 @@ func (x *TradeMemberServiceResumePaymentRequest) String() string {
 func (*TradeMemberServiceResumePaymentRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceResumePaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[162]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17510,7 +17590,7 @@ func (x *TradeMemberServiceResumePaymentRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use TradeMemberServiceResumePaymentRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceResumePaymentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{162}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *TradeMemberServiceResumePaymentRequest) GetCommandId() string {
@@ -17553,7 +17633,7 @@ type TradeMemberServiceResumePaymentResponse struct {
 
 func (x *TradeMemberServiceResumePaymentResponse) Reset() {
 	*x = TradeMemberServiceResumePaymentResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[163]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17565,7 +17645,7 @@ func (x *TradeMemberServiceResumePaymentResponse) String() string {
 func (*TradeMemberServiceResumePaymentResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceResumePaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[163]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17578,7 +17658,7 @@ func (x *TradeMemberServiceResumePaymentResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use TradeMemberServiceResumePaymentResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceResumePaymentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{163}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *TradeMemberServiceResumePaymentResponse) GetPayment() *PaymentView {
@@ -17614,7 +17694,7 @@ type TradeMemberServiceClosePaymentAttemptRequest struct {
 
 func (x *TradeMemberServiceClosePaymentAttemptRequest) Reset() {
 	*x = TradeMemberServiceClosePaymentAttemptRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[164]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17626,7 +17706,7 @@ func (x *TradeMemberServiceClosePaymentAttemptRequest) String() string {
 func (*TradeMemberServiceClosePaymentAttemptRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceClosePaymentAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[164]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17639,7 +17719,7 @@ func (x *TradeMemberServiceClosePaymentAttemptRequest) ProtoReflect() protorefle
 
 // Deprecated: Use TradeMemberServiceClosePaymentAttemptRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceClosePaymentAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{164}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *TradeMemberServiceClosePaymentAttemptRequest) GetCommandId() string {
@@ -17694,7 +17774,7 @@ type TradeMemberServiceClosePaymentAttemptResponse struct {
 
 func (x *TradeMemberServiceClosePaymentAttemptResponse) Reset() {
 	*x = TradeMemberServiceClosePaymentAttemptResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[165]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17706,7 +17786,7 @@ func (x *TradeMemberServiceClosePaymentAttemptResponse) String() string {
 func (*TradeMemberServiceClosePaymentAttemptResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceClosePaymentAttemptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[165]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17719,7 +17799,7 @@ func (x *TradeMemberServiceClosePaymentAttemptResponse) ProtoReflect() protorefl
 
 // Deprecated: Use TradeMemberServiceClosePaymentAttemptResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceClosePaymentAttemptResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{165}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *TradeMemberServiceClosePaymentAttemptResponse) GetSummary() *OrderSummary {
@@ -17838,7 +17918,7 @@ type TradeMemberServiceCancelMyOrderRequest struct {
 
 func (x *TradeMemberServiceCancelMyOrderRequest) Reset() {
 	*x = TradeMemberServiceCancelMyOrderRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[166]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17850,7 +17930,7 @@ func (x *TradeMemberServiceCancelMyOrderRequest) String() string {
 func (*TradeMemberServiceCancelMyOrderRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceCancelMyOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[166]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17863,7 +17943,7 @@ func (x *TradeMemberServiceCancelMyOrderRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use TradeMemberServiceCancelMyOrderRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceCancelMyOrderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{166}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *TradeMemberServiceCancelMyOrderRequest) GetCommandId() string {
@@ -17911,7 +17991,7 @@ type TradeMemberServiceCancelMyOrderResponse struct {
 
 func (x *TradeMemberServiceCancelMyOrderResponse) Reset() {
 	*x = TradeMemberServiceCancelMyOrderResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[167]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17923,7 +18003,7 @@ func (x *TradeMemberServiceCancelMyOrderResponse) String() string {
 func (*TradeMemberServiceCancelMyOrderResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceCancelMyOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[167]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17936,7 +18016,7 @@ func (x *TradeMemberServiceCancelMyOrderResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use TradeMemberServiceCancelMyOrderResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceCancelMyOrderResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{167}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *TradeMemberServiceCancelMyOrderResponse) GetSummary() *OrderSummary {
@@ -18061,7 +18141,7 @@ type TradeMemberServiceAcceptDeliveryRequest struct {
 
 func (x *TradeMemberServiceAcceptDeliveryRequest) Reset() {
 	*x = TradeMemberServiceAcceptDeliveryRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[168]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18073,7 +18153,7 @@ func (x *TradeMemberServiceAcceptDeliveryRequest) String() string {
 func (*TradeMemberServiceAcceptDeliveryRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceAcceptDeliveryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[168]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18086,7 +18166,7 @@ func (x *TradeMemberServiceAcceptDeliveryRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use TradeMemberServiceAcceptDeliveryRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceAcceptDeliveryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{168}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *TradeMemberServiceAcceptDeliveryRequest) GetCommandId() string {
@@ -18176,7 +18256,7 @@ type TradeMemberServiceAcceptDeliveryResponse struct {
 
 func (x *TradeMemberServiceAcceptDeliveryResponse) Reset() {
 	*x = TradeMemberServiceAcceptDeliveryResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[169]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18188,7 +18268,7 @@ func (x *TradeMemberServiceAcceptDeliveryResponse) String() string {
 func (*TradeMemberServiceAcceptDeliveryResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceAcceptDeliveryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[169]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18201,7 +18281,7 @@ func (x *TradeMemberServiceAcceptDeliveryResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use TradeMemberServiceAcceptDeliveryResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceAcceptDeliveryResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{169}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *TradeMemberServiceAcceptDeliveryResponse) GetSummary() *OrderSummary {
@@ -18321,7 +18401,7 @@ type TradeMemberServiceListDeliveryBatchesRequest struct {
 
 func (x *TradeMemberServiceListDeliveryBatchesRequest) Reset() {
 	*x = TradeMemberServiceListDeliveryBatchesRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[170]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18333,7 +18413,7 @@ func (x *TradeMemberServiceListDeliveryBatchesRequest) String() string {
 func (*TradeMemberServiceListDeliveryBatchesRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceListDeliveryBatchesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[170]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18346,7 +18426,7 @@ func (x *TradeMemberServiceListDeliveryBatchesRequest) ProtoReflect() protorefle
 
 // Deprecated: Use TradeMemberServiceListDeliveryBatchesRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceListDeliveryBatchesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{170}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *TradeMemberServiceListDeliveryBatchesRequest) GetOrderId() string {
@@ -18397,7 +18477,7 @@ type TradeMemberServiceListDeliveryBatchesResponse struct {
 
 func (x *TradeMemberServiceListDeliveryBatchesResponse) Reset() {
 	*x = TradeMemberServiceListDeliveryBatchesResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[171]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18409,7 +18489,7 @@ func (x *TradeMemberServiceListDeliveryBatchesResponse) String() string {
 func (*TradeMemberServiceListDeliveryBatchesResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceListDeliveryBatchesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[171]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18422,7 +18502,7 @@ func (x *TradeMemberServiceListDeliveryBatchesResponse) ProtoReflect() protorefl
 
 // Deprecated: Use TradeMemberServiceListDeliveryBatchesResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceListDeliveryBatchesResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{171}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *TradeMemberServiceListDeliveryBatchesResponse) GetWorkId() string {
@@ -18524,7 +18604,7 @@ type TradeMemberServiceIssuePickupPassRequest struct {
 
 func (x *TradeMemberServiceIssuePickupPassRequest) Reset() {
 	*x = TradeMemberServiceIssuePickupPassRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[172]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18536,7 +18616,7 @@ func (x *TradeMemberServiceIssuePickupPassRequest) String() string {
 func (*TradeMemberServiceIssuePickupPassRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceIssuePickupPassRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[172]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18549,7 +18629,7 @@ func (x *TradeMemberServiceIssuePickupPassRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use TradeMemberServiceIssuePickupPassRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceIssuePickupPassRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{172}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *TradeMemberServiceIssuePickupPassRequest) GetCommandId() string {
@@ -18614,7 +18694,7 @@ type TradeMemberServiceIssuePickupPassResponse struct {
 
 func (x *TradeMemberServiceIssuePickupPassResponse) Reset() {
 	*x = TradeMemberServiceIssuePickupPassResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[173]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18626,7 +18706,7 @@ func (x *TradeMemberServiceIssuePickupPassResponse) String() string {
 func (*TradeMemberServiceIssuePickupPassResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceIssuePickupPassResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[173]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18639,7 +18719,7 @@ func (x *TradeMemberServiceIssuePickupPassResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use TradeMemberServiceIssuePickupPassResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceIssuePickupPassResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{173}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *TradeMemberServiceIssuePickupPassResponse) GetBatchId() string {
@@ -18692,7 +18772,7 @@ type TradeMemberServiceRevokePickupPassRequest struct {
 
 func (x *TradeMemberServiceRevokePickupPassRequest) Reset() {
 	*x = TradeMemberServiceRevokePickupPassRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[174]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18704,7 +18784,7 @@ func (x *TradeMemberServiceRevokePickupPassRequest) String() string {
 func (*TradeMemberServiceRevokePickupPassRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceRevokePickupPassRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[174]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18717,7 +18797,7 @@ func (x *TradeMemberServiceRevokePickupPassRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use TradeMemberServiceRevokePickupPassRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceRevokePickupPassRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{174}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *TradeMemberServiceRevokePickupPassRequest) GetCommandId() string {
@@ -18782,7 +18862,7 @@ type TradeMemberServiceRevokePickupPassResponse struct {
 
 func (x *TradeMemberServiceRevokePickupPassResponse) Reset() {
 	*x = TradeMemberServiceRevokePickupPassResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[175]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18794,7 +18874,7 @@ func (x *TradeMemberServiceRevokePickupPassResponse) String() string {
 func (*TradeMemberServiceRevokePickupPassResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceRevokePickupPassResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[175]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18807,7 +18887,7 @@ func (x *TradeMemberServiceRevokePickupPassResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use TradeMemberServiceRevokePickupPassResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceRevokePickupPassResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{175}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *TradeMemberServiceRevokePickupPassResponse) GetBatchId() string {
@@ -18858,7 +18938,7 @@ type TradeMemberServiceDecideExtensionRequest struct {
 
 func (x *TradeMemberServiceDecideExtensionRequest) Reset() {
 	*x = TradeMemberServiceDecideExtensionRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[176]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18870,7 +18950,7 @@ func (x *TradeMemberServiceDecideExtensionRequest) String() string {
 func (*TradeMemberServiceDecideExtensionRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceDecideExtensionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[176]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18883,7 +18963,7 @@ func (x *TradeMemberServiceDecideExtensionRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use TradeMemberServiceDecideExtensionRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceDecideExtensionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{176}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *TradeMemberServiceDecideExtensionRequest) GetCommandId() string {
@@ -18945,7 +19025,7 @@ type TradeMemberServiceDecideExtensionResponse struct {
 
 func (x *TradeMemberServiceDecideExtensionResponse) Reset() {
 	*x = TradeMemberServiceDecideExtensionResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[177]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18957,7 +19037,7 @@ func (x *TradeMemberServiceDecideExtensionResponse) String() string {
 func (*TradeMemberServiceDecideExtensionResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceDecideExtensionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[177]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18970,7 +19050,7 @@ func (x *TradeMemberServiceDecideExtensionResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use TradeMemberServiceDecideExtensionResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceDecideExtensionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{177}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *TradeMemberServiceDecideExtensionResponse) GetSummary() *OrderSummary {
@@ -19087,7 +19167,7 @@ type TradeMemberServiceGetPurchaseAfterSaleRequest struct {
 
 func (x *TradeMemberServiceGetPurchaseAfterSaleRequest) Reset() {
 	*x = TradeMemberServiceGetPurchaseAfterSaleRequest{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[178]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19099,7 +19179,7 @@ func (x *TradeMemberServiceGetPurchaseAfterSaleRequest) String() string {
 func (*TradeMemberServiceGetPurchaseAfterSaleRequest) ProtoMessage() {}
 
 func (x *TradeMemberServiceGetPurchaseAfterSaleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[178]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19112,7 +19192,7 @@ func (x *TradeMemberServiceGetPurchaseAfterSaleRequest) ProtoReflect() protorefl
 
 // Deprecated: Use TradeMemberServiceGetPurchaseAfterSaleRequest.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceGetPurchaseAfterSaleRequest) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{178}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *TradeMemberServiceGetPurchaseAfterSaleRequest) GetAfterSaleId() string {
@@ -19164,7 +19244,7 @@ type TradeMemberServiceGetPurchaseAfterSaleResponse struct {
 
 func (x *TradeMemberServiceGetPurchaseAfterSaleResponse) Reset() {
 	*x = TradeMemberServiceGetPurchaseAfterSaleResponse{}
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[179]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19176,7 +19256,7 @@ func (x *TradeMemberServiceGetPurchaseAfterSaleResponse) String() string {
 func (*TradeMemberServiceGetPurchaseAfterSaleResponse) ProtoMessage() {}
 
 func (x *TradeMemberServiceGetPurchaseAfterSaleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[179]
+	mi := &file_shared_trade_v1_message_command_auto_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19189,7 +19269,7 @@ func (x *TradeMemberServiceGetPurchaseAfterSaleResponse) ProtoReflect() protoref
 
 // Deprecated: Use TradeMemberServiceGetPurchaseAfterSaleResponse.ProtoReflect.Descriptor instead.
 func (*TradeMemberServiceGetPurchaseAfterSaleResponse) Descriptor() ([]byte, []int) {
-	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{179}
+	return file_shared_trade_v1_message_command_auto_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *TradeMemberServiceGetPurchaseAfterSaleResponse) GetAfterSaleId() string {
@@ -20676,7 +20756,10 @@ const file_shared_trade_v1_message_command_auto_proto_rawDesc = "" +
 	"finishedAt\x12!\n" +
 	"\fday_revision\x18\v \x01(\x03R\vdayRevision\x12&\n" +
 	"\x0fseller_party_id\x18\f \x01(\tR\rsellerPartyId\x12*\n" +
-	"\x11seller_binding_id\x18\r \x01(\tR\x0fsellerBindingId\"{\n" +
+	"\x11seller_binding_id\x18\r \x01(\tR\x0fsellerBindingId\"/\n" +
+	"-TradeTenantServiceGetTradeCapabilitiesRequest\"e\n" +
+	".TradeTenantServiceGetTradeCapabilitiesResponse\x123\n" +
+	"\x15subscription_purchase\x18\x01 \x01(\bR\x14subscriptionPurchase\"{\n" +
 	"/TradeTenantServiceListSubscriptionOffersRequest\x12 \n" +
 	"\x06cursor\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06cursor\x12&\n" +
 	"\tpage_size\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\bpageSize\"\x8b\x01\n" +
@@ -21776,7 +21859,7 @@ func file_shared_trade_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_message_command_auto_proto_rawDescData
 }
 
-var file_shared_trade_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 180)
+var file_shared_trade_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 182)
 var file_shared_trade_v1_message_command_auto_proto_goTypes = []any{
 	(*TradeTenantServiceGetShopRefundOwnerRequest)(nil),               // 0: shared.trade.v1.TradeTenantServiceGetShopRefundOwnerRequest
 	(*TradeTenantServiceGetShopRefundOwnerResponse)(nil),              // 1: shared.trade.v1.TradeTenantServiceGetShopRefundOwnerResponse
@@ -21886,611 +21969,613 @@ var file_shared_trade_v1_message_command_auto_proto_goTypes = []any{
 	(*TradeTenantServiceListChecksResponse)(nil),                      // 105: shared.trade.v1.TradeTenantServiceListChecksResponse
 	(*TradeTenantServiceRecheckDayRequest)(nil),                       // 106: shared.trade.v1.TradeTenantServiceRecheckDayRequest
 	(*TradeTenantServiceRecheckDayResponse)(nil),                      // 107: shared.trade.v1.TradeTenantServiceRecheckDayResponse
-	(*TradeTenantServiceListSubscriptionOffersRequest)(nil),           // 108: shared.trade.v1.TradeTenantServiceListSubscriptionOffersRequest
-	(*TradeTenantServiceListSubscriptionOffersResponse)(nil),          // 109: shared.trade.v1.TradeTenantServiceListSubscriptionOffersResponse
-	(*TradeTenantServiceCreateSubscriptionQuoteRequest)(nil),          // 110: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteRequest
-	(*TradeTenantServiceCreateSubscriptionQuoteResponse)(nil),         // 111: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse
-	(*TradeTenantServiceGetSubscriptionQuoteRequest)(nil),             // 112: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteRequest
-	(*TradeTenantServiceGetSubscriptionQuoteResponse)(nil),            // 113: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse
-	(*TradeTenantServiceConfirmSubscriptionRequest)(nil),              // 114: shared.trade.v1.TradeTenantServiceConfirmSubscriptionRequest
-	(*TradeTenantServiceConfirmSubscriptionResponse)(nil),             // 115: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse
-	(*TradeTenantServiceListSubscriptionOrdersRequest)(nil),           // 116: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersRequest
-	(*TradeTenantServiceListSubscriptionOrdersResponse)(nil),          // 117: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersResponse
-	(*TradeTenantServiceGetSubscriptionOrderRequest)(nil),             // 118: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderRequest
-	(*TradeTenantServiceGetSubscriptionOrderResponse)(nil),            // 119: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse
-	(*TradeTenantServiceStartSubscriptionPaymentRequest)(nil),         // 120: shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentRequest
-	(*TradeTenantServiceStartSubscriptionPaymentResponse)(nil),        // 121: shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentResponse
-	(*TradeTenantServiceResumeSubscriptionPaymentRequest)(nil),        // 122: shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentRequest
-	(*TradeTenantServiceResumeSubscriptionPaymentResponse)(nil),       // 123: shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentResponse
-	(*TradeTenantServiceCloseSubscriptionPaymentAttemptRequest)(nil),  // 124: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptRequest
-	(*TradeTenantServiceCloseSubscriptionPaymentAttemptResponse)(nil), // 125: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse
-	(*TradeTenantServiceRefreshSubscriptionPaymentRequest)(nil),       // 126: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentRequest
-	(*TradeTenantServiceRefreshSubscriptionPaymentResponse)(nil),      // 127: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse
-	(*TradeTenantServiceCancelSubscriptionOrderRequest)(nil),          // 128: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderRequest
-	(*TradeTenantServiceCancelSubscriptionOrderResponse)(nil),         // 129: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse
-	(*TradeTenantServicePreviewSubscriptionRefundRequest)(nil),        // 130: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundRequest
-	(*TradeTenantServicePreviewSubscriptionRefundResponse)(nil),       // 131: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse
-	(*TradeTenantServiceRequestSubscriptionRefundRequest)(nil),        // 132: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundRequest
-	(*TradeTenantServiceRequestSubscriptionRefundResponse)(nil),       // 133: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse
-	(*TradeTenantServiceConfirmSubscriptionAdjustmentRequest)(nil),    // 134: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentRequest
-	(*TradeTenantServiceConfirmSubscriptionAdjustmentResponse)(nil),   // 135: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse
-	(*TradeTenantServiceGetSubscriptionAfterSaleRequest)(nil),         // 136: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleRequest
-	(*TradeTenantServiceGetSubscriptionAfterSaleResponse)(nil),        // 137: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse
-	(*TradeTenantServiceWithdrawSubscriptionAfterSaleRequest)(nil),    // 138: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleRequest
-	(*TradeTenantServiceWithdrawSubscriptionAfterSaleResponse)(nil),   // 139: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse
-	(*TradeTenantServicePreviewSalesSubscriptionRefundRequest)(nil),   // 140: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundRequest
-	(*TradeTenantServicePreviewSalesSubscriptionRefundResponse)(nil),  // 141: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse
-	(*TradeTenantServiceRecordSubscriptionRefundRequest)(nil),         // 142: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundRequest
-	(*TradeTenantServiceRecordSubscriptionRefundResponse)(nil),        // 143: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse
-	(*TradeTenantServiceReviewSubscriptionRefundRequest)(nil),         // 144: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundRequest
-	(*TradeTenantServiceReviewSubscriptionRefundResponse)(nil),        // 145: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse
-	(*TradeTenantServiceApproveSubscriptionExceptionRequest)(nil),     // 146: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionRequest
-	(*TradeTenantServiceApproveSubscriptionExceptionResponse)(nil),    // 147: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse
-	(*TradeMemberServiceCreateQuoteRequest)(nil),                      // 148: shared.trade.v1.TradeMemberServiceCreateQuoteRequest
-	(*TradeMemberServiceCreateQuoteResponse)(nil),                     // 149: shared.trade.v1.TradeMemberServiceCreateQuoteResponse
-	(*TradeMemberServiceGetQuoteRequest)(nil),                         // 150: shared.trade.v1.TradeMemberServiceGetQuoteRequest
-	(*TradeMemberServiceGetQuoteResponse)(nil),                        // 151: shared.trade.v1.TradeMemberServiceGetQuoteResponse
-	(*TradeMemberServiceConfirmQuoteRequest)(nil),                     // 152: shared.trade.v1.TradeMemberServiceConfirmQuoteRequest
-	(*TradeMemberServiceConfirmQuoteResponse)(nil),                    // 153: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse
-	(*TradeMemberServiceListMyOrdersRequest)(nil),                     // 154: shared.trade.v1.TradeMemberServiceListMyOrdersRequest
-	(*TradeMemberServiceListMyOrdersResponse)(nil),                    // 155: shared.trade.v1.TradeMemberServiceListMyOrdersResponse
-	(*TradeMemberServiceGetMyOrderRequest)(nil),                       // 156: shared.trade.v1.TradeMemberServiceGetMyOrderRequest
-	(*TradeMemberServiceGetMyOrderResponse)(nil),                      // 157: shared.trade.v1.TradeMemberServiceGetMyOrderResponse
-	(*TradeMemberServiceStartPaymentRequest)(nil),                     // 158: shared.trade.v1.TradeMemberServiceStartPaymentRequest
-	(*TradeMemberServiceStartPaymentResponse)(nil),                    // 159: shared.trade.v1.TradeMemberServiceStartPaymentResponse
-	(*TradeMemberServiceRefreshPaymentRequest)(nil),                   // 160: shared.trade.v1.TradeMemberServiceRefreshPaymentRequest
-	(*TradeMemberServiceRefreshPaymentResponse)(nil),                  // 161: shared.trade.v1.TradeMemberServiceRefreshPaymentResponse
-	(*TradeMemberServiceResumePaymentRequest)(nil),                    // 162: shared.trade.v1.TradeMemberServiceResumePaymentRequest
-	(*TradeMemberServiceResumePaymentResponse)(nil),                   // 163: shared.trade.v1.TradeMemberServiceResumePaymentResponse
-	(*TradeMemberServiceClosePaymentAttemptRequest)(nil),              // 164: shared.trade.v1.TradeMemberServiceClosePaymentAttemptRequest
-	(*TradeMemberServiceClosePaymentAttemptResponse)(nil),             // 165: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse
-	(*TradeMemberServiceCancelMyOrderRequest)(nil),                    // 166: shared.trade.v1.TradeMemberServiceCancelMyOrderRequest
-	(*TradeMemberServiceCancelMyOrderResponse)(nil),                   // 167: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse
-	(*TradeMemberServiceAcceptDeliveryRequest)(nil),                   // 168: shared.trade.v1.TradeMemberServiceAcceptDeliveryRequest
-	(*TradeMemberServiceAcceptDeliveryResponse)(nil),                  // 169: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse
-	(*TradeMemberServiceListDeliveryBatchesRequest)(nil),              // 170: shared.trade.v1.TradeMemberServiceListDeliveryBatchesRequest
-	(*TradeMemberServiceListDeliveryBatchesResponse)(nil),             // 171: shared.trade.v1.TradeMemberServiceListDeliveryBatchesResponse
-	(*TradeMemberServiceIssuePickupPassRequest)(nil),                  // 172: shared.trade.v1.TradeMemberServiceIssuePickupPassRequest
-	(*TradeMemberServiceIssuePickupPassResponse)(nil),                 // 173: shared.trade.v1.TradeMemberServiceIssuePickupPassResponse
-	(*TradeMemberServiceRevokePickupPassRequest)(nil),                 // 174: shared.trade.v1.TradeMemberServiceRevokePickupPassRequest
-	(*TradeMemberServiceRevokePickupPassResponse)(nil),                // 175: shared.trade.v1.TradeMemberServiceRevokePickupPassResponse
-	(*TradeMemberServiceDecideExtensionRequest)(nil),                  // 176: shared.trade.v1.TradeMemberServiceDecideExtensionRequest
-	(*TradeMemberServiceDecideExtensionResponse)(nil),                 // 177: shared.trade.v1.TradeMemberServiceDecideExtensionResponse
-	(*TradeMemberServiceGetPurchaseAfterSaleRequest)(nil),             // 178: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleRequest
-	(*TradeMemberServiceGetPurchaseAfterSaleResponse)(nil),            // 179: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse
-	(*ShopRefundOwnerKey)(nil),                                        // 180: shared.trade.v1.ShopRefundOwnerKey
-	(*timestamppb.Timestamp)(nil),                                     // 181: google.protobuf.Timestamp
-	(*v1.TradePaymentDetail)(nil),                                     // 182: base.payment.v1.TradePaymentDetail
-	(*v1.TradeRefundDetail)(nil),                                      // 183: base.payment.v1.TradeRefundDetail
-	(*v1.ShopFinanceIntent)(nil),                                      // 184: base.payment.v1.ShopFinanceIntent
-	(*v1.TradeDifferenceView)(nil),                                    // 185: base.payment.v1.TradeDifferenceView
-	(*v1.TradeStatementSummary)(nil),                                  // 186: base.payment.v1.TradeStatementSummary
-	(*v1.ExternalPayoutReview)(nil),                                   // 187: base.payment.v1.ExternalPayoutReview
-	(*v1.PayoutAllocationView)(nil),                                   // 188: base.payment.v1.PayoutAllocationView
-	(*v1.ExternalPayoutRef)(nil),                                      // 189: base.payment.v1.ExternalPayoutRef
-	(*v1.PayoutFile)(nil),                                             // 190: base.payment.v1.PayoutFile
-	(*QuoteItem)(nil),                                                 // 191: shared.trade.v1.QuoteItem
-	(*CartChoice)(nil),                                                // 192: shared.trade.v1.CartChoice
-	(*CouponChoice)(nil),                                              // 193: shared.trade.v1.CouponChoice
-	(*QuoteLineView)(nil),                                             // 194: shared.trade.v1.QuoteLineView
-	(*SubscriptionPreview)(nil),                                       // 195: shared.trade.v1.SubscriptionPreview
-	(*SellerSnapshot)(nil),                                            // 196: shared.trade.v1.SellerSnapshot
-	(*PaymentOption)(nil),                                             // 197: shared.trade.v1.PaymentOption
-	(*ServicePolicy)(nil),                                             // 198: shared.trade.v1.ServicePolicy
-	(*QuoteDiscounts)(nil),                                            // 199: shared.trade.v1.QuoteDiscounts
-	(*PickupPoint)(nil),                                               // 200: shared.trade.v1.PickupPoint
-	(*OrderSummary)(nil),                                              // 201: shared.trade.v1.OrderSummary
-	(*PaymentView)(nil),                                               // 202: shared.trade.v1.PaymentView
-	(*OrderLineView)(nil),                                             // 203: shared.trade.v1.OrderLineView
-	(*Activity)(nil),                                                  // 204: shared.trade.v1.Activity
-	(*ServiceWork)(nil),                                               // 205: shared.trade.v1.ServiceWork
-	(*ServiceExtension)(nil),                                          // 206: shared.trade.v1.ServiceExtension
-	(*AppliedDiscount)(nil),                                           // 207: shared.trade.v1.AppliedDiscount
-	(*ServiceRange)(nil),                                              // 208: shared.trade.v1.ServiceRange
-	(*ServiceBatch)(nil),                                              // 209: shared.trade.v1.ServiceBatch
-	(*CollectionMerchant)(nil),                                        // 210: shared.trade.v1.CollectionMerchant
-	(*MerchantUseView)(nil),                                           // 211: shared.trade.v1.MerchantUseView
-	(*MerchantApplication)(nil),                                       // 212: shared.trade.v1.MerchantApplication
-	(*CaseLine)(nil),                                                  // 213: shared.trade.v1.CaseLine
-	(*CaseView)(nil),                                                  // 214: shared.trade.v1.CaseView
-	(*IssueView)(nil),                                                 // 215: shared.trade.v1.IssueView
-	(*IssueEvidence)(nil),                                             // 216: shared.trade.v1.IssueEvidence
-	(*CheckView)(nil),                                                 // 217: shared.trade.v1.CheckView
-	(*SubscriptionOffer)(nil),                                         // 218: shared.trade.v1.SubscriptionOffer
-	(*SubscriptionRefundTerms)(nil),                                   // 219: shared.trade.v1.SubscriptionRefundTerms
+	(*TradeTenantServiceGetTradeCapabilitiesRequest)(nil),             // 108: shared.trade.v1.TradeTenantServiceGetTradeCapabilitiesRequest
+	(*TradeTenantServiceGetTradeCapabilitiesResponse)(nil),            // 109: shared.trade.v1.TradeTenantServiceGetTradeCapabilitiesResponse
+	(*TradeTenantServiceListSubscriptionOffersRequest)(nil),           // 110: shared.trade.v1.TradeTenantServiceListSubscriptionOffersRequest
+	(*TradeTenantServiceListSubscriptionOffersResponse)(nil),          // 111: shared.trade.v1.TradeTenantServiceListSubscriptionOffersResponse
+	(*TradeTenantServiceCreateSubscriptionQuoteRequest)(nil),          // 112: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteRequest
+	(*TradeTenantServiceCreateSubscriptionQuoteResponse)(nil),         // 113: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse
+	(*TradeTenantServiceGetSubscriptionQuoteRequest)(nil),             // 114: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteRequest
+	(*TradeTenantServiceGetSubscriptionQuoteResponse)(nil),            // 115: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse
+	(*TradeTenantServiceConfirmSubscriptionRequest)(nil),              // 116: shared.trade.v1.TradeTenantServiceConfirmSubscriptionRequest
+	(*TradeTenantServiceConfirmSubscriptionResponse)(nil),             // 117: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse
+	(*TradeTenantServiceListSubscriptionOrdersRequest)(nil),           // 118: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersRequest
+	(*TradeTenantServiceListSubscriptionOrdersResponse)(nil),          // 119: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersResponse
+	(*TradeTenantServiceGetSubscriptionOrderRequest)(nil),             // 120: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderRequest
+	(*TradeTenantServiceGetSubscriptionOrderResponse)(nil),            // 121: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse
+	(*TradeTenantServiceStartSubscriptionPaymentRequest)(nil),         // 122: shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentRequest
+	(*TradeTenantServiceStartSubscriptionPaymentResponse)(nil),        // 123: shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentResponse
+	(*TradeTenantServiceResumeSubscriptionPaymentRequest)(nil),        // 124: shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentRequest
+	(*TradeTenantServiceResumeSubscriptionPaymentResponse)(nil),       // 125: shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentResponse
+	(*TradeTenantServiceCloseSubscriptionPaymentAttemptRequest)(nil),  // 126: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptRequest
+	(*TradeTenantServiceCloseSubscriptionPaymentAttemptResponse)(nil), // 127: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse
+	(*TradeTenantServiceRefreshSubscriptionPaymentRequest)(nil),       // 128: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentRequest
+	(*TradeTenantServiceRefreshSubscriptionPaymentResponse)(nil),      // 129: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse
+	(*TradeTenantServiceCancelSubscriptionOrderRequest)(nil),          // 130: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderRequest
+	(*TradeTenantServiceCancelSubscriptionOrderResponse)(nil),         // 131: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse
+	(*TradeTenantServicePreviewSubscriptionRefundRequest)(nil),        // 132: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundRequest
+	(*TradeTenantServicePreviewSubscriptionRefundResponse)(nil),       // 133: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse
+	(*TradeTenantServiceRequestSubscriptionRefundRequest)(nil),        // 134: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundRequest
+	(*TradeTenantServiceRequestSubscriptionRefundResponse)(nil),       // 135: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse
+	(*TradeTenantServiceConfirmSubscriptionAdjustmentRequest)(nil),    // 136: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentRequest
+	(*TradeTenantServiceConfirmSubscriptionAdjustmentResponse)(nil),   // 137: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse
+	(*TradeTenantServiceGetSubscriptionAfterSaleRequest)(nil),         // 138: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleRequest
+	(*TradeTenantServiceGetSubscriptionAfterSaleResponse)(nil),        // 139: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse
+	(*TradeTenantServiceWithdrawSubscriptionAfterSaleRequest)(nil),    // 140: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleRequest
+	(*TradeTenantServiceWithdrawSubscriptionAfterSaleResponse)(nil),   // 141: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse
+	(*TradeTenantServicePreviewSalesSubscriptionRefundRequest)(nil),   // 142: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundRequest
+	(*TradeTenantServicePreviewSalesSubscriptionRefundResponse)(nil),  // 143: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse
+	(*TradeTenantServiceRecordSubscriptionRefundRequest)(nil),         // 144: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundRequest
+	(*TradeTenantServiceRecordSubscriptionRefundResponse)(nil),        // 145: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse
+	(*TradeTenantServiceReviewSubscriptionRefundRequest)(nil),         // 146: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundRequest
+	(*TradeTenantServiceReviewSubscriptionRefundResponse)(nil),        // 147: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse
+	(*TradeTenantServiceApproveSubscriptionExceptionRequest)(nil),     // 148: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionRequest
+	(*TradeTenantServiceApproveSubscriptionExceptionResponse)(nil),    // 149: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse
+	(*TradeMemberServiceCreateQuoteRequest)(nil),                      // 150: shared.trade.v1.TradeMemberServiceCreateQuoteRequest
+	(*TradeMemberServiceCreateQuoteResponse)(nil),                     // 151: shared.trade.v1.TradeMemberServiceCreateQuoteResponse
+	(*TradeMemberServiceGetQuoteRequest)(nil),                         // 152: shared.trade.v1.TradeMemberServiceGetQuoteRequest
+	(*TradeMemberServiceGetQuoteResponse)(nil),                        // 153: shared.trade.v1.TradeMemberServiceGetQuoteResponse
+	(*TradeMemberServiceConfirmQuoteRequest)(nil),                     // 154: shared.trade.v1.TradeMemberServiceConfirmQuoteRequest
+	(*TradeMemberServiceConfirmQuoteResponse)(nil),                    // 155: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse
+	(*TradeMemberServiceListMyOrdersRequest)(nil),                     // 156: shared.trade.v1.TradeMemberServiceListMyOrdersRequest
+	(*TradeMemberServiceListMyOrdersResponse)(nil),                    // 157: shared.trade.v1.TradeMemberServiceListMyOrdersResponse
+	(*TradeMemberServiceGetMyOrderRequest)(nil),                       // 158: shared.trade.v1.TradeMemberServiceGetMyOrderRequest
+	(*TradeMemberServiceGetMyOrderResponse)(nil),                      // 159: shared.trade.v1.TradeMemberServiceGetMyOrderResponse
+	(*TradeMemberServiceStartPaymentRequest)(nil),                     // 160: shared.trade.v1.TradeMemberServiceStartPaymentRequest
+	(*TradeMemberServiceStartPaymentResponse)(nil),                    // 161: shared.trade.v1.TradeMemberServiceStartPaymentResponse
+	(*TradeMemberServiceRefreshPaymentRequest)(nil),                   // 162: shared.trade.v1.TradeMemberServiceRefreshPaymentRequest
+	(*TradeMemberServiceRefreshPaymentResponse)(nil),                  // 163: shared.trade.v1.TradeMemberServiceRefreshPaymentResponse
+	(*TradeMemberServiceResumePaymentRequest)(nil),                    // 164: shared.trade.v1.TradeMemberServiceResumePaymentRequest
+	(*TradeMemberServiceResumePaymentResponse)(nil),                   // 165: shared.trade.v1.TradeMemberServiceResumePaymentResponse
+	(*TradeMemberServiceClosePaymentAttemptRequest)(nil),              // 166: shared.trade.v1.TradeMemberServiceClosePaymentAttemptRequest
+	(*TradeMemberServiceClosePaymentAttemptResponse)(nil),             // 167: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse
+	(*TradeMemberServiceCancelMyOrderRequest)(nil),                    // 168: shared.trade.v1.TradeMemberServiceCancelMyOrderRequest
+	(*TradeMemberServiceCancelMyOrderResponse)(nil),                   // 169: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse
+	(*TradeMemberServiceAcceptDeliveryRequest)(nil),                   // 170: shared.trade.v1.TradeMemberServiceAcceptDeliveryRequest
+	(*TradeMemberServiceAcceptDeliveryResponse)(nil),                  // 171: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse
+	(*TradeMemberServiceListDeliveryBatchesRequest)(nil),              // 172: shared.trade.v1.TradeMemberServiceListDeliveryBatchesRequest
+	(*TradeMemberServiceListDeliveryBatchesResponse)(nil),             // 173: shared.trade.v1.TradeMemberServiceListDeliveryBatchesResponse
+	(*TradeMemberServiceIssuePickupPassRequest)(nil),                  // 174: shared.trade.v1.TradeMemberServiceIssuePickupPassRequest
+	(*TradeMemberServiceIssuePickupPassResponse)(nil),                 // 175: shared.trade.v1.TradeMemberServiceIssuePickupPassResponse
+	(*TradeMemberServiceRevokePickupPassRequest)(nil),                 // 176: shared.trade.v1.TradeMemberServiceRevokePickupPassRequest
+	(*TradeMemberServiceRevokePickupPassResponse)(nil),                // 177: shared.trade.v1.TradeMemberServiceRevokePickupPassResponse
+	(*TradeMemberServiceDecideExtensionRequest)(nil),                  // 178: shared.trade.v1.TradeMemberServiceDecideExtensionRequest
+	(*TradeMemberServiceDecideExtensionResponse)(nil),                 // 179: shared.trade.v1.TradeMemberServiceDecideExtensionResponse
+	(*TradeMemberServiceGetPurchaseAfterSaleRequest)(nil),             // 180: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleRequest
+	(*TradeMemberServiceGetPurchaseAfterSaleResponse)(nil),            // 181: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse
+	(*ShopRefundOwnerKey)(nil),                                        // 182: shared.trade.v1.ShopRefundOwnerKey
+	(*timestamppb.Timestamp)(nil),                                     // 183: google.protobuf.Timestamp
+	(*v1.TradePaymentDetail)(nil),                                     // 184: base.payment.v1.TradePaymentDetail
+	(*v1.TradeRefundDetail)(nil),                                      // 185: base.payment.v1.TradeRefundDetail
+	(*v1.ShopFinanceIntent)(nil),                                      // 186: base.payment.v1.ShopFinanceIntent
+	(*v1.TradeDifferenceView)(nil),                                    // 187: base.payment.v1.TradeDifferenceView
+	(*v1.TradeStatementSummary)(nil),                                  // 188: base.payment.v1.TradeStatementSummary
+	(*v1.ExternalPayoutReview)(nil),                                   // 189: base.payment.v1.ExternalPayoutReview
+	(*v1.PayoutAllocationView)(nil),                                   // 190: base.payment.v1.PayoutAllocationView
+	(*v1.ExternalPayoutRef)(nil),                                      // 191: base.payment.v1.ExternalPayoutRef
+	(*v1.PayoutFile)(nil),                                             // 192: base.payment.v1.PayoutFile
+	(*QuoteItem)(nil),                                                 // 193: shared.trade.v1.QuoteItem
+	(*CartChoice)(nil),                                                // 194: shared.trade.v1.CartChoice
+	(*CouponChoice)(nil),                                              // 195: shared.trade.v1.CouponChoice
+	(*QuoteLineView)(nil),                                             // 196: shared.trade.v1.QuoteLineView
+	(*SubscriptionPreview)(nil),                                       // 197: shared.trade.v1.SubscriptionPreview
+	(*SellerSnapshot)(nil),                                            // 198: shared.trade.v1.SellerSnapshot
+	(*PaymentOption)(nil),                                             // 199: shared.trade.v1.PaymentOption
+	(*ServicePolicy)(nil),                                             // 200: shared.trade.v1.ServicePolicy
+	(*QuoteDiscounts)(nil),                                            // 201: shared.trade.v1.QuoteDiscounts
+	(*PickupPoint)(nil),                                               // 202: shared.trade.v1.PickupPoint
+	(*OrderSummary)(nil),                                              // 203: shared.trade.v1.OrderSummary
+	(*PaymentView)(nil),                                               // 204: shared.trade.v1.PaymentView
+	(*OrderLineView)(nil),                                             // 205: shared.trade.v1.OrderLineView
+	(*Activity)(nil),                                                  // 206: shared.trade.v1.Activity
+	(*ServiceWork)(nil),                                               // 207: shared.trade.v1.ServiceWork
+	(*ServiceExtension)(nil),                                          // 208: shared.trade.v1.ServiceExtension
+	(*AppliedDiscount)(nil),                                           // 209: shared.trade.v1.AppliedDiscount
+	(*ServiceRange)(nil),                                              // 210: shared.trade.v1.ServiceRange
+	(*ServiceBatch)(nil),                                              // 211: shared.trade.v1.ServiceBatch
+	(*CollectionMerchant)(nil),                                        // 212: shared.trade.v1.CollectionMerchant
+	(*MerchantUseView)(nil),                                           // 213: shared.trade.v1.MerchantUseView
+	(*MerchantApplication)(nil),                                       // 214: shared.trade.v1.MerchantApplication
+	(*CaseLine)(nil),                                                  // 215: shared.trade.v1.CaseLine
+	(*CaseView)(nil),                                                  // 216: shared.trade.v1.CaseView
+	(*IssueView)(nil),                                                 // 217: shared.trade.v1.IssueView
+	(*IssueEvidence)(nil),                                             // 218: shared.trade.v1.IssueEvidence
+	(*CheckView)(nil),                                                 // 219: shared.trade.v1.CheckView
+	(*SubscriptionOffer)(nil),                                         // 220: shared.trade.v1.SubscriptionOffer
+	(*SubscriptionRefundTerms)(nil),                                   // 221: shared.trade.v1.SubscriptionRefundTerms
 }
 var file_shared_trade_v1_message_command_auto_proto_depIdxs = []int32{
-	180, // 0: shared.trade.v1.TradeTenantServiceGetShopRefundOwnerResponse.key:type_name -> shared.trade.v1.ShopRefundOwnerKey
-	180, // 1: shared.trade.v1.TradeTenantServiceSetShopRefundOwnerRequest.key:type_name -> shared.trade.v1.ShopRefundOwnerKey
-	180, // 2: shared.trade.v1.TradeTenantServiceSetShopRefundOwnerResponse.key:type_name -> shared.trade.v1.ShopRefundOwnerKey
-	181, // 3: shared.trade.v1.TradeTenantServiceListTradePaymentsRequest.from:type_name -> google.protobuf.Timestamp
-	181, // 4: shared.trade.v1.TradeTenantServiceListTradePaymentsRequest.until:type_name -> google.protobuf.Timestamp
-	182, // 5: shared.trade.v1.TradeTenantServiceListTradePaymentsResponse.data:type_name -> base.payment.v1.TradePaymentDetail
-	181, // 6: shared.trade.v1.TradeTenantServiceListTradeRefundsRequest.from:type_name -> google.protobuf.Timestamp
-	181, // 7: shared.trade.v1.TradeTenantServiceListTradeRefundsRequest.until:type_name -> google.protobuf.Timestamp
-	183, // 8: shared.trade.v1.TradeTenantServiceListTradeRefundsResponse.data:type_name -> base.payment.v1.TradeRefundDetail
-	184, // 9: shared.trade.v1.TradeTenantServiceReviewTradeRefundRequest.intent:type_name -> base.payment.v1.ShopFinanceIntent
-	181, // 10: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 11: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse.closed_at:type_name -> google.protobuf.Timestamp
-	181, // 12: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse.no_accept_after:type_name -> google.protobuf.Timestamp
-	181, // 13: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 14: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse.paid_at:type_name -> google.protobuf.Timestamp
-	185, // 15: shared.trade.v1.TradeTenantServiceListTradeDifferencesResponse.data:type_name -> base.payment.v1.TradeDifferenceView
-	186, // 16: shared.trade.v1.TradeTenantServiceListTradeDifferencesResponse.statement:type_name -> base.payment.v1.TradeStatementSummary
-	181, // 17: shared.trade.v1.TradeTenantServiceListTradeDifferencesResponse.attempted_at:type_name -> google.protobuf.Timestamp
-	184, // 18: shared.trade.v1.TradeTenantServiceReviewTradeDifferenceRequest.intent:type_name -> base.payment.v1.ShopFinanceIntent
-	181, // 19: shared.trade.v1.TradeTenantServiceReviewTradeDifferenceResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 20: shared.trade.v1.TradeTenantServiceReviewTradeDifferenceResponse.resolved_at:type_name -> google.protobuf.Timestamp
-	181, // 21: shared.trade.v1.TradeTenantServiceReviewTradeDifferenceResponse.updated_at:type_name -> google.protobuf.Timestamp
-	187, // 22: shared.trade.v1.TradeTenantServiceListExternalPayoutReviewsResponse.items:type_name -> base.payment.v1.ExternalPayoutReview
-	187, // 23: shared.trade.v1.TradeTenantServiceGetExternalPayoutReviewResponse.review:type_name -> base.payment.v1.ExternalPayoutReview
-	188, // 24: shared.trade.v1.TradeTenantServiceGetExternalPayoutReviewResponse.allocations:type_name -> base.payment.v1.PayoutAllocationView
-	189, // 25: shared.trade.v1.TradeTenantServicePreparePayoutEvidenceRequest.review:type_name -> base.payment.v1.ExternalPayoutRef
-	181, // 26: shared.trade.v1.TradeTenantServicePreparePayoutEvidenceResponse.expires_at:type_name -> google.protobuf.Timestamp
-	189, // 27: shared.trade.v1.TradeTenantServicePreviewPayoutEvidenceRequest.review:type_name -> base.payment.v1.ExternalPayoutRef
-	181, // 28: shared.trade.v1.TradeTenantServicePreviewPayoutEvidenceResponse.expires_at:type_name -> google.protobuf.Timestamp
-	189, // 29: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceRequest.review:type_name -> base.payment.v1.ExternalPayoutRef
-	181, // 30: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceRequest.occurred_at:type_name -> google.protobuf.Timestamp
-	190, // 31: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceRequest.file:type_name -> base.payment.v1.PayoutFile
-	187, // 32: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceResponse.review:type_name -> base.payment.v1.ExternalPayoutReview
-	188, // 33: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceResponse.allocations:type_name -> base.payment.v1.PayoutAllocationView
-	189, // 34: shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceRequest.review:type_name -> base.payment.v1.ExternalPayoutRef
-	184, // 35: shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceRequest.intent:type_name -> base.payment.v1.ShopFinanceIntent
-	187, // 36: shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceResponse.review:type_name -> base.payment.v1.ExternalPayoutReview
-	188, // 37: shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceResponse.allocations:type_name -> base.payment.v1.PayoutAllocationView
-	191, // 38: shared.trade.v1.TradeTenantServiceCreateQuoteRequest.items:type_name -> shared.trade.v1.QuoteItem
-	192, // 39: shared.trade.v1.TradeTenantServiceCreateQuoteRequest.cart:type_name -> shared.trade.v1.CartChoice
-	193, // 40: shared.trade.v1.TradeTenantServiceCreateQuoteRequest.coupon:type_name -> shared.trade.v1.CouponChoice
-	181, // 41: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
-	181, // 42: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
-	194, // 43: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
-	195, // 44: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
-	196, // 45: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
-	197, // 46: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	198, // 47: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
-	192, // 48: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
-	199, // 49: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
-	181, // 50: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
-	200, // 51: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
-	181, // 52: shared.trade.v1.TradeTenantServiceGetQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
-	181, // 53: shared.trade.v1.TradeTenantServiceGetQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
-	194, // 54: shared.trade.v1.TradeTenantServiceGetQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
-	195, // 55: shared.trade.v1.TradeTenantServiceGetQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
-	196, // 56: shared.trade.v1.TradeTenantServiceGetQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
-	197, // 57: shared.trade.v1.TradeTenantServiceGetQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	198, // 58: shared.trade.v1.TradeTenantServiceGetQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
-	192, // 59: shared.trade.v1.TradeTenantServiceGetQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
-	199, // 60: shared.trade.v1.TradeTenantServiceGetQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
-	181, // 61: shared.trade.v1.TradeTenantServiceGetQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
-	200, // 62: shared.trade.v1.TradeTenantServiceGetQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
-	201, // 63: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 64: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 65: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 66: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 67: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 68: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 69: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 70: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 71: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	181, // 72: shared.trade.v1.TradeTenantServiceListMyOrdersRequest.from:type_name -> google.protobuf.Timestamp
-	181, // 73: shared.trade.v1.TradeTenantServiceListMyOrdersRequest.until:type_name -> google.protobuf.Timestamp
-	201, // 74: shared.trade.v1.TradeTenantServiceListMyOrdersResponse.data:type_name -> shared.trade.v1.OrderSummary
-	201, // 75: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 76: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 77: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 78: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 79: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 80: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 81: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 82: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 83: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	181, // 84: shared.trade.v1.TradeTenantServiceListPurchaseOrdersRequest.from:type_name -> google.protobuf.Timestamp
-	181, // 85: shared.trade.v1.TradeTenantServiceListPurchaseOrdersRequest.until:type_name -> google.protobuf.Timestamp
-	201, // 86: shared.trade.v1.TradeTenantServiceListPurchaseOrdersResponse.data:type_name -> shared.trade.v1.OrderSummary
-	201, // 87: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 88: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 89: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 90: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 91: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 92: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 93: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 94: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 95: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	202, // 96: shared.trade.v1.TradeTenantServiceStartPaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
-	181, // 97: shared.trade.v1.TradeTenantServiceRefreshPaymentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	181, // 98: shared.trade.v1.TradeTenantServiceRefreshPaymentResponse.paid_at:type_name -> google.protobuf.Timestamp
-	181, // 99: shared.trade.v1.TradeTenantServiceRefreshPaymentResponse.next_query_at:type_name -> google.protobuf.Timestamp
-	202, // 100: shared.trade.v1.TradeTenantServiceResumePaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
-	201, // 101: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 102: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 103: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 104: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 105: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 106: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 107: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 108: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 109: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	202, // 110: shared.trade.v1.TradeTenantServiceConfirmPayeeChangeResponse.payment:type_name -> shared.trade.v1.PaymentView
-	201, // 111: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 112: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 113: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 114: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 115: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 116: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 117: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 118: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 119: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	201, // 120: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 121: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 122: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 123: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 124: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 125: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 126: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 127: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 128: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	208, // 129: shared.trade.v1.TradeTenantServiceAcceptServiceBatchRequest.ranges:type_name -> shared.trade.v1.ServiceRange
-	201, // 130: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 131: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 132: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 133: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 134: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 135: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 136: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 137: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 138: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	209, // 139: shared.trade.v1.TradeTenantServiceListDeliveryBatchesResponse.batches:type_name -> shared.trade.v1.ServiceBatch
-	181, // 140: shared.trade.v1.TradeTenantServiceIssuePickupPassResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 141: shared.trade.v1.TradeTenantServiceRevokePickupPassResponse.valid_until:type_name -> google.protobuf.Timestamp
-	201, // 142: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 143: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 144: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 145: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 146: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 147: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 148: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 149: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 150: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	210, // 151: shared.trade.v1.TradeTenantServiceGetShopCollectionResponse.merchants:type_name -> shared.trade.v1.CollectionMerchant
-	211, // 152: shared.trade.v1.TradeTenantServiceGetShopCollectionResponse.uses:type_name -> shared.trade.v1.MerchantUseView
-	212, // 153: shared.trade.v1.TradeTenantServiceGetShopCollectionResponse.applications:type_name -> shared.trade.v1.MerchantApplication
-	210, // 154: shared.trade.v1.TradeTenantServiceSetShopCollectionResponse.merchants:type_name -> shared.trade.v1.CollectionMerchant
-	211, // 155: shared.trade.v1.TradeTenantServiceSetShopCollectionResponse.uses:type_name -> shared.trade.v1.MerchantUseView
-	212, // 156: shared.trade.v1.TradeTenantServiceSetShopCollectionResponse.applications:type_name -> shared.trade.v1.MerchantApplication
-	210, // 157: shared.trade.v1.TradeTenantServiceSubmitMerchantUseResponse.merchants:type_name -> shared.trade.v1.CollectionMerchant
-	211, // 158: shared.trade.v1.TradeTenantServiceSubmitMerchantUseResponse.uses:type_name -> shared.trade.v1.MerchantUseView
-	212, // 159: shared.trade.v1.TradeTenantServiceSubmitMerchantUseResponse.applications:type_name -> shared.trade.v1.MerchantApplication
-	198, // 160: shared.trade.v1.TradeTenantServiceGetShopGateResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
-	198, // 161: shared.trade.v1.TradeTenantServiceGetShopGateResponse.pickup_policy:type_name -> shared.trade.v1.ServicePolicy
-	198, // 162: shared.trade.v1.TradeTenantServiceSetShopGateResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
-	198, // 163: shared.trade.v1.TradeTenantServiceSetShopGateResponse.pickup_policy:type_name -> shared.trade.v1.ServicePolicy
-	181, // 164: shared.trade.v1.TradeTenantServiceListSalesOrdersRequest.from:type_name -> google.protobuf.Timestamp
-	181, // 165: shared.trade.v1.TradeTenantServiceListSalesOrdersRequest.until:type_name -> google.protobuf.Timestamp
-	201, // 166: shared.trade.v1.TradeTenantServiceListSalesOrdersResponse.data:type_name -> shared.trade.v1.OrderSummary
-	201, // 167: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 168: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 169: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 170: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 171: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 172: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 173: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 174: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 175: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	198, // 176: shared.trade.v1.TradeTenantServiceSetServicePolicyRequest.policy:type_name -> shared.trade.v1.ServicePolicy
-	198, // 177: shared.trade.v1.TradeTenantServiceSetServicePolicyResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
-	198, // 178: shared.trade.v1.TradeTenantServiceSetServicePolicyResponse.pickup_policy:type_name -> shared.trade.v1.ServicePolicy
-	201, // 179: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 180: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 181: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 182: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 183: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 184: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 185: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 186: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 187: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	201, // 188: shared.trade.v1.TradeTenantServiceRejectOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 189: shared.trade.v1.TradeTenantServiceRejectOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 190: shared.trade.v1.TradeTenantServiceRejectOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 191: shared.trade.v1.TradeTenantServiceRejectOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 192: shared.trade.v1.TradeTenantServiceRejectOrderResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 193: shared.trade.v1.TradeTenantServiceRejectOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 194: shared.trade.v1.TradeTenantServiceRejectOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 195: shared.trade.v1.TradeTenantServiceRejectOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 196: shared.trade.v1.TradeTenantServiceRejectOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	181, // 197: shared.trade.v1.TradeTenantServiceProposeExtensionRequest.due_at:type_name -> google.protobuf.Timestamp
-	201, // 198: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 199: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 200: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 201: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 202: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 203: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 204: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 205: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 206: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	209, // 207: shared.trade.v1.TradeTenantServiceListSalesBatchesResponse.batches:type_name -> shared.trade.v1.ServiceBatch
-	213, // 208: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
-	181, // 209: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 210: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 211: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
-	181, // 212: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
-	181, // 213: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 214: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 215: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
-	181, // 216: shared.trade.v1.TradeTenantServiceListAfterSalesRequest.from:type_name -> google.protobuf.Timestamp
-	181, // 217: shared.trade.v1.TradeTenantServiceListAfterSalesRequest.until:type_name -> google.protobuf.Timestamp
-	214, // 218: shared.trade.v1.TradeTenantServiceListAfterSalesResponse.data:type_name -> shared.trade.v1.CaseView
-	213, // 219: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
-	181, // 220: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 221: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 222: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
-	181, // 223: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
-	181, // 224: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 225: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 226: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
-	213, // 227: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
-	181, // 228: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 229: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 230: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
-	181, // 231: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
-	181, // 232: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 233: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 234: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
-	181, // 235: shared.trade.v1.TradeTenantServiceListIssuesRequest.from:type_name -> google.protobuf.Timestamp
-	181, // 236: shared.trade.v1.TradeTenantServiceListIssuesRequest.until:type_name -> google.protobuf.Timestamp
-	215, // 237: shared.trade.v1.TradeTenantServiceListIssuesResponse.data:type_name -> shared.trade.v1.IssueView
-	181, // 238: shared.trade.v1.TradeTenantServiceGetIssueResponse.closed_at:type_name -> google.protobuf.Timestamp
-	181, // 239: shared.trade.v1.TradeTenantServiceGetIssueResponse.no_accept_after:type_name -> google.protobuf.Timestamp
-	181, // 240: shared.trade.v1.TradeTenantServiceGetIssueResponse.decision_at:type_name -> google.protobuf.Timestamp
-	216, // 241: shared.trade.v1.TradeTenantServiceGetIssueResponse.evidence:type_name -> shared.trade.v1.IssueEvidence
-	181, // 242: shared.trade.v1.TradeTenantServiceGetIssueResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 243: shared.trade.v1.TradeTenantServiceGetIssueResponse.resolved_at:type_name -> google.protobuf.Timestamp
-	181, // 244: shared.trade.v1.TradeTenantServiceReviewIssueResponse.closed_at:type_name -> google.protobuf.Timestamp
-	181, // 245: shared.trade.v1.TradeTenantServiceReviewIssueResponse.no_accept_after:type_name -> google.protobuf.Timestamp
-	181, // 246: shared.trade.v1.TradeTenantServiceReviewIssueResponse.decision_at:type_name -> google.protobuf.Timestamp
-	216, // 247: shared.trade.v1.TradeTenantServiceReviewIssueResponse.evidence:type_name -> shared.trade.v1.IssueEvidence
-	181, // 248: shared.trade.v1.TradeTenantServiceReviewIssueResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 249: shared.trade.v1.TradeTenantServiceReviewIssueResponse.resolved_at:type_name -> google.protobuf.Timestamp
-	217, // 250: shared.trade.v1.TradeTenantServiceListChecksResponse.data:type_name -> shared.trade.v1.CheckView
-	181, // 251: shared.trade.v1.TradeTenantServiceRecheckDayResponse.finished_at:type_name -> google.protobuf.Timestamp
-	218, // 252: shared.trade.v1.TradeTenantServiceListSubscriptionOffersResponse.data:type_name -> shared.trade.v1.SubscriptionOffer
-	181, // 253: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
-	181, // 254: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
-	194, // 255: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
-	195, // 256: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
-	196, // 257: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
-	197, // 258: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	198, // 259: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
-	192, // 260: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
-	199, // 261: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
-	181, // 262: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
-	200, // 263: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
-	181, // 264: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
-	181, // 265: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
-	194, // 266: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
-	195, // 267: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
-	196, // 268: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
-	197, // 269: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	198, // 270: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
-	192, // 271: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
-	199, // 272: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
-	181, // 273: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
-	200, // 274: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
-	201, // 275: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 276: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 277: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 278: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 279: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 280: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 281: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 282: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 283: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	181, // 284: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersRequest.from:type_name -> google.protobuf.Timestamp
-	181, // 285: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersRequest.until:type_name -> google.protobuf.Timestamp
-	201, // 286: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersResponse.data:type_name -> shared.trade.v1.OrderSummary
-	201, // 287: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 288: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 289: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 290: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 291: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 292: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 293: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 294: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 295: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	202, // 296: shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
-	202, // 297: shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
-	201, // 298: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 299: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 300: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 301: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 302: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 303: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 304: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 305: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 306: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	181, // 307: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	181, // 308: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse.paid_at:type_name -> google.protobuf.Timestamp
-	181, // 309: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse.next_query_at:type_name -> google.protobuf.Timestamp
-	201, // 310: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 311: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 312: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 313: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 314: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 315: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 316: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 317: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 318: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	181, // 319: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundRequest.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 320: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 321: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 322: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.refund_until:type_name -> google.protobuf.Timestamp
-	181, // 323: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.term_start:type_name -> google.protobuf.Timestamp
-	181, // 324: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.term_end:type_name -> google.protobuf.Timestamp
-	181, // 325: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.activated_at:type_name -> google.protobuf.Timestamp
-	219, // 326: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundRequest.terms:type_name -> shared.trade.v1.SubscriptionRefundTerms
-	213, // 327: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.lines:type_name -> shared.trade.v1.CaseLine
-	181, // 328: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 329: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 330: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.reviewed_at:type_name -> google.protobuf.Timestamp
-	181, // 331: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.ended_at:type_name -> google.protobuf.Timestamp
-	181, // 332: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 333: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 334: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.confirmed_at:type_name -> google.protobuf.Timestamp
-	181, // 335: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentRequest.stop_at:type_name -> google.protobuf.Timestamp
-	213, // 336: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.lines:type_name -> shared.trade.v1.CaseLine
-	181, // 337: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 338: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 339: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.reviewed_at:type_name -> google.protobuf.Timestamp
-	181, // 340: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.ended_at:type_name -> google.protobuf.Timestamp
-	181, // 341: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 342: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 343: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.confirmed_at:type_name -> google.protobuf.Timestamp
-	213, // 344: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
-	181, // 345: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 346: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 347: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
-	181, // 348: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
-	181, // 349: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 350: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 351: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
-	213, // 352: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
-	181, // 353: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 354: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 355: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
-	181, // 356: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
-	181, // 357: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 358: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 359: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
-	181, // 360: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundRequest.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 361: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 362: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 363: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.refund_until:type_name -> google.protobuf.Timestamp
-	181, // 364: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.term_start:type_name -> google.protobuf.Timestamp
-	181, // 365: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.term_end:type_name -> google.protobuf.Timestamp
-	181, // 366: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.activated_at:type_name -> google.protobuf.Timestamp
-	219, // 367: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundRequest.terms:type_name -> shared.trade.v1.SubscriptionRefundTerms
-	213, // 368: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.lines:type_name -> shared.trade.v1.CaseLine
-	181, // 369: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 370: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 371: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.reviewed_at:type_name -> google.protobuf.Timestamp
-	181, // 372: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.ended_at:type_name -> google.protobuf.Timestamp
-	181, // 373: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 374: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 375: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.confirmed_at:type_name -> google.protobuf.Timestamp
-	213, // 376: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.lines:type_name -> shared.trade.v1.CaseLine
-	181, // 377: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 378: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 379: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.reviewed_at:type_name -> google.protobuf.Timestamp
-	181, // 380: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.ended_at:type_name -> google.protobuf.Timestamp
-	181, // 381: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 382: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 383: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.confirmed_at:type_name -> google.protobuf.Timestamp
-	213, // 384: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.lines:type_name -> shared.trade.v1.CaseLine
-	181, // 385: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 386: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 387: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.reviewed_at:type_name -> google.protobuf.Timestamp
-	181, // 388: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.ended_at:type_name -> google.protobuf.Timestamp
-	181, // 389: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 390: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 391: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.confirmed_at:type_name -> google.protobuf.Timestamp
-	191, // 392: shared.trade.v1.TradeMemberServiceCreateQuoteRequest.items:type_name -> shared.trade.v1.QuoteItem
-	192, // 393: shared.trade.v1.TradeMemberServiceCreateQuoteRequest.cart:type_name -> shared.trade.v1.CartChoice
-	193, // 394: shared.trade.v1.TradeMemberServiceCreateQuoteRequest.coupon:type_name -> shared.trade.v1.CouponChoice
-	181, // 395: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
-	181, // 396: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
-	194, // 397: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
-	195, // 398: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
-	196, // 399: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
-	197, // 400: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	198, // 401: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
-	192, // 402: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
-	199, // 403: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
-	181, // 404: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
-	200, // 405: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
-	181, // 406: shared.trade.v1.TradeMemberServiceGetQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
-	181, // 407: shared.trade.v1.TradeMemberServiceGetQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
-	194, // 408: shared.trade.v1.TradeMemberServiceGetQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
-	195, // 409: shared.trade.v1.TradeMemberServiceGetQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
-	196, // 410: shared.trade.v1.TradeMemberServiceGetQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
-	197, // 411: shared.trade.v1.TradeMemberServiceGetQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	198, // 412: shared.trade.v1.TradeMemberServiceGetQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
-	192, // 413: shared.trade.v1.TradeMemberServiceGetQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
-	199, // 414: shared.trade.v1.TradeMemberServiceGetQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
-	181, // 415: shared.trade.v1.TradeMemberServiceGetQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
-	200, // 416: shared.trade.v1.TradeMemberServiceGetQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
-	201, // 417: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 418: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 419: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 420: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 421: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 422: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 423: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 424: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 425: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	181, // 426: shared.trade.v1.TradeMemberServiceListMyOrdersRequest.from:type_name -> google.protobuf.Timestamp
-	181, // 427: shared.trade.v1.TradeMemberServiceListMyOrdersRequest.until:type_name -> google.protobuf.Timestamp
-	201, // 428: shared.trade.v1.TradeMemberServiceListMyOrdersResponse.data:type_name -> shared.trade.v1.OrderSummary
-	201, // 429: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 430: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 431: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 432: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 433: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 434: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 435: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 436: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 437: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	202, // 438: shared.trade.v1.TradeMemberServiceStartPaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
-	181, // 439: shared.trade.v1.TradeMemberServiceRefreshPaymentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	181, // 440: shared.trade.v1.TradeMemberServiceRefreshPaymentResponse.paid_at:type_name -> google.protobuf.Timestamp
-	181, // 441: shared.trade.v1.TradeMemberServiceRefreshPaymentResponse.next_query_at:type_name -> google.protobuf.Timestamp
-	202, // 442: shared.trade.v1.TradeMemberServiceResumePaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
-	201, // 443: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 444: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 445: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 446: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 447: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 448: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 449: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 450: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 451: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	201, // 452: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 453: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 454: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 455: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 456: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 457: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 458: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 459: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 460: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	208, // 461: shared.trade.v1.TradeMemberServiceAcceptDeliveryRequest.ranges:type_name -> shared.trade.v1.ServiceRange
-	201, // 462: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 463: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 464: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 465: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 466: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 467: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 468: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 469: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 470: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	209, // 471: shared.trade.v1.TradeMemberServiceListDeliveryBatchesResponse.batches:type_name -> shared.trade.v1.ServiceBatch
-	181, // 472: shared.trade.v1.TradeMemberServiceIssuePickupPassResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 473: shared.trade.v1.TradeMemberServiceRevokePickupPassResponse.valid_until:type_name -> google.protobuf.Timestamp
-	201, // 474: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.summary:type_name -> shared.trade.v1.OrderSummary
-	181, // 475: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.paid_at:type_name -> google.protobuf.Timestamp
-	202, // 476: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.active_payment:type_name -> shared.trade.v1.PaymentView
-	203, // 477: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.lines:type_name -> shared.trade.v1.OrderLineView
-	204, // 478: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.activities:type_name -> shared.trade.v1.Activity
-	197, // 479: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
-	205, // 480: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.service_work:type_name -> shared.trade.v1.ServiceWork
-	206, // 481: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.extension:type_name -> shared.trade.v1.ServiceExtension
-	207, // 482: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
-	213, // 483: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
-	181, // 484: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
-	181, // 485: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
-	181, // 486: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
-	181, // 487: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
-	181, // 488: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
-	181, // 489: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
-	181, // 490: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	182, // 0: shared.trade.v1.TradeTenantServiceGetShopRefundOwnerResponse.key:type_name -> shared.trade.v1.ShopRefundOwnerKey
+	182, // 1: shared.trade.v1.TradeTenantServiceSetShopRefundOwnerRequest.key:type_name -> shared.trade.v1.ShopRefundOwnerKey
+	182, // 2: shared.trade.v1.TradeTenantServiceSetShopRefundOwnerResponse.key:type_name -> shared.trade.v1.ShopRefundOwnerKey
+	183, // 3: shared.trade.v1.TradeTenantServiceListTradePaymentsRequest.from:type_name -> google.protobuf.Timestamp
+	183, // 4: shared.trade.v1.TradeTenantServiceListTradePaymentsRequest.until:type_name -> google.protobuf.Timestamp
+	184, // 5: shared.trade.v1.TradeTenantServiceListTradePaymentsResponse.data:type_name -> base.payment.v1.TradePaymentDetail
+	183, // 6: shared.trade.v1.TradeTenantServiceListTradeRefundsRequest.from:type_name -> google.protobuf.Timestamp
+	183, // 7: shared.trade.v1.TradeTenantServiceListTradeRefundsRequest.until:type_name -> google.protobuf.Timestamp
+	185, // 8: shared.trade.v1.TradeTenantServiceListTradeRefundsResponse.data:type_name -> base.payment.v1.TradeRefundDetail
+	186, // 9: shared.trade.v1.TradeTenantServiceReviewTradeRefundRequest.intent:type_name -> base.payment.v1.ShopFinanceIntent
+	183, // 10: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 11: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse.closed_at:type_name -> google.protobuf.Timestamp
+	183, // 12: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse.no_accept_after:type_name -> google.protobuf.Timestamp
+	183, // 13: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 14: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse.paid_at:type_name -> google.protobuf.Timestamp
+	187, // 15: shared.trade.v1.TradeTenantServiceListTradeDifferencesResponse.data:type_name -> base.payment.v1.TradeDifferenceView
+	188, // 16: shared.trade.v1.TradeTenantServiceListTradeDifferencesResponse.statement:type_name -> base.payment.v1.TradeStatementSummary
+	183, // 17: shared.trade.v1.TradeTenantServiceListTradeDifferencesResponse.attempted_at:type_name -> google.protobuf.Timestamp
+	186, // 18: shared.trade.v1.TradeTenantServiceReviewTradeDifferenceRequest.intent:type_name -> base.payment.v1.ShopFinanceIntent
+	183, // 19: shared.trade.v1.TradeTenantServiceReviewTradeDifferenceResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 20: shared.trade.v1.TradeTenantServiceReviewTradeDifferenceResponse.resolved_at:type_name -> google.protobuf.Timestamp
+	183, // 21: shared.trade.v1.TradeTenantServiceReviewTradeDifferenceResponse.updated_at:type_name -> google.protobuf.Timestamp
+	189, // 22: shared.trade.v1.TradeTenantServiceListExternalPayoutReviewsResponse.items:type_name -> base.payment.v1.ExternalPayoutReview
+	189, // 23: shared.trade.v1.TradeTenantServiceGetExternalPayoutReviewResponse.review:type_name -> base.payment.v1.ExternalPayoutReview
+	190, // 24: shared.trade.v1.TradeTenantServiceGetExternalPayoutReviewResponse.allocations:type_name -> base.payment.v1.PayoutAllocationView
+	191, // 25: shared.trade.v1.TradeTenantServicePreparePayoutEvidenceRequest.review:type_name -> base.payment.v1.ExternalPayoutRef
+	183, // 26: shared.trade.v1.TradeTenantServicePreparePayoutEvidenceResponse.expires_at:type_name -> google.protobuf.Timestamp
+	191, // 27: shared.trade.v1.TradeTenantServicePreviewPayoutEvidenceRequest.review:type_name -> base.payment.v1.ExternalPayoutRef
+	183, // 28: shared.trade.v1.TradeTenantServicePreviewPayoutEvidenceResponse.expires_at:type_name -> google.protobuf.Timestamp
+	191, // 29: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceRequest.review:type_name -> base.payment.v1.ExternalPayoutRef
+	183, // 30: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceRequest.occurred_at:type_name -> google.protobuf.Timestamp
+	192, // 31: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceRequest.file:type_name -> base.payment.v1.PayoutFile
+	189, // 32: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceResponse.review:type_name -> base.payment.v1.ExternalPayoutReview
+	190, // 33: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceResponse.allocations:type_name -> base.payment.v1.PayoutAllocationView
+	191, // 34: shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceRequest.review:type_name -> base.payment.v1.ExternalPayoutRef
+	186, // 35: shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceRequest.intent:type_name -> base.payment.v1.ShopFinanceIntent
+	189, // 36: shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceResponse.review:type_name -> base.payment.v1.ExternalPayoutReview
+	190, // 37: shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceResponse.allocations:type_name -> base.payment.v1.PayoutAllocationView
+	193, // 38: shared.trade.v1.TradeTenantServiceCreateQuoteRequest.items:type_name -> shared.trade.v1.QuoteItem
+	194, // 39: shared.trade.v1.TradeTenantServiceCreateQuoteRequest.cart:type_name -> shared.trade.v1.CartChoice
+	195, // 40: shared.trade.v1.TradeTenantServiceCreateQuoteRequest.coupon:type_name -> shared.trade.v1.CouponChoice
+	183, // 41: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
+	183, // 42: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
+	196, // 43: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
+	197, // 44: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
+	198, // 45: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
+	199, // 46: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	200, // 47: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
+	194, // 48: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
+	201, // 49: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
+	183, // 50: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
+	202, // 51: shared.trade.v1.TradeTenantServiceCreateQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
+	183, // 52: shared.trade.v1.TradeTenantServiceGetQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
+	183, // 53: shared.trade.v1.TradeTenantServiceGetQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
+	196, // 54: shared.trade.v1.TradeTenantServiceGetQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
+	197, // 55: shared.trade.v1.TradeTenantServiceGetQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
+	198, // 56: shared.trade.v1.TradeTenantServiceGetQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
+	199, // 57: shared.trade.v1.TradeTenantServiceGetQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	200, // 58: shared.trade.v1.TradeTenantServiceGetQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
+	194, // 59: shared.trade.v1.TradeTenantServiceGetQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
+	201, // 60: shared.trade.v1.TradeTenantServiceGetQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
+	183, // 61: shared.trade.v1.TradeTenantServiceGetQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
+	202, // 62: shared.trade.v1.TradeTenantServiceGetQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
+	203, // 63: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 64: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 65: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 66: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 67: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 68: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 69: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 70: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 71: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	183, // 72: shared.trade.v1.TradeTenantServiceListMyOrdersRequest.from:type_name -> google.protobuf.Timestamp
+	183, // 73: shared.trade.v1.TradeTenantServiceListMyOrdersRequest.until:type_name -> google.protobuf.Timestamp
+	203, // 74: shared.trade.v1.TradeTenantServiceListMyOrdersResponse.data:type_name -> shared.trade.v1.OrderSummary
+	203, // 75: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 76: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 77: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 78: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 79: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 80: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 81: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 82: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 83: shared.trade.v1.TradeTenantServiceGetMyOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	183, // 84: shared.trade.v1.TradeTenantServiceListPurchaseOrdersRequest.from:type_name -> google.protobuf.Timestamp
+	183, // 85: shared.trade.v1.TradeTenantServiceListPurchaseOrdersRequest.until:type_name -> google.protobuf.Timestamp
+	203, // 86: shared.trade.v1.TradeTenantServiceListPurchaseOrdersResponse.data:type_name -> shared.trade.v1.OrderSummary
+	203, // 87: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 88: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 89: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 90: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 91: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 92: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 93: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 94: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 95: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	204, // 96: shared.trade.v1.TradeTenantServiceStartPaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
+	183, // 97: shared.trade.v1.TradeTenantServiceRefreshPaymentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	183, // 98: shared.trade.v1.TradeTenantServiceRefreshPaymentResponse.paid_at:type_name -> google.protobuf.Timestamp
+	183, // 99: shared.trade.v1.TradeTenantServiceRefreshPaymentResponse.next_query_at:type_name -> google.protobuf.Timestamp
+	204, // 100: shared.trade.v1.TradeTenantServiceResumePaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
+	203, // 101: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 102: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 103: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 104: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 105: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 106: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 107: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 108: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 109: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	204, // 110: shared.trade.v1.TradeTenantServiceConfirmPayeeChangeResponse.payment:type_name -> shared.trade.v1.PaymentView
+	203, // 111: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 112: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 113: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 114: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 115: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 116: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 117: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 118: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 119: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	203, // 120: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 121: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 122: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 123: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 124: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 125: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 126: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 127: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 128: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	210, // 129: shared.trade.v1.TradeTenantServiceAcceptServiceBatchRequest.ranges:type_name -> shared.trade.v1.ServiceRange
+	203, // 130: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 131: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 132: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 133: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 134: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 135: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 136: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 137: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 138: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	211, // 139: shared.trade.v1.TradeTenantServiceListDeliveryBatchesResponse.batches:type_name -> shared.trade.v1.ServiceBatch
+	183, // 140: shared.trade.v1.TradeTenantServiceIssuePickupPassResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 141: shared.trade.v1.TradeTenantServiceRevokePickupPassResponse.valid_until:type_name -> google.protobuf.Timestamp
+	203, // 142: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 143: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 144: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 145: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 146: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 147: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 148: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 149: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 150: shared.trade.v1.TradeTenantServiceDecideExtensionResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	212, // 151: shared.trade.v1.TradeTenantServiceGetShopCollectionResponse.merchants:type_name -> shared.trade.v1.CollectionMerchant
+	213, // 152: shared.trade.v1.TradeTenantServiceGetShopCollectionResponse.uses:type_name -> shared.trade.v1.MerchantUseView
+	214, // 153: shared.trade.v1.TradeTenantServiceGetShopCollectionResponse.applications:type_name -> shared.trade.v1.MerchantApplication
+	212, // 154: shared.trade.v1.TradeTenantServiceSetShopCollectionResponse.merchants:type_name -> shared.trade.v1.CollectionMerchant
+	213, // 155: shared.trade.v1.TradeTenantServiceSetShopCollectionResponse.uses:type_name -> shared.trade.v1.MerchantUseView
+	214, // 156: shared.trade.v1.TradeTenantServiceSetShopCollectionResponse.applications:type_name -> shared.trade.v1.MerchantApplication
+	212, // 157: shared.trade.v1.TradeTenantServiceSubmitMerchantUseResponse.merchants:type_name -> shared.trade.v1.CollectionMerchant
+	213, // 158: shared.trade.v1.TradeTenantServiceSubmitMerchantUseResponse.uses:type_name -> shared.trade.v1.MerchantUseView
+	214, // 159: shared.trade.v1.TradeTenantServiceSubmitMerchantUseResponse.applications:type_name -> shared.trade.v1.MerchantApplication
+	200, // 160: shared.trade.v1.TradeTenantServiceGetShopGateResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
+	200, // 161: shared.trade.v1.TradeTenantServiceGetShopGateResponse.pickup_policy:type_name -> shared.trade.v1.ServicePolicy
+	200, // 162: shared.trade.v1.TradeTenantServiceSetShopGateResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
+	200, // 163: shared.trade.v1.TradeTenantServiceSetShopGateResponse.pickup_policy:type_name -> shared.trade.v1.ServicePolicy
+	183, // 164: shared.trade.v1.TradeTenantServiceListSalesOrdersRequest.from:type_name -> google.protobuf.Timestamp
+	183, // 165: shared.trade.v1.TradeTenantServiceListSalesOrdersRequest.until:type_name -> google.protobuf.Timestamp
+	203, // 166: shared.trade.v1.TradeTenantServiceListSalesOrdersResponse.data:type_name -> shared.trade.v1.OrderSummary
+	203, // 167: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 168: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 169: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 170: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 171: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 172: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 173: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 174: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 175: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	200, // 176: shared.trade.v1.TradeTenantServiceSetServicePolicyRequest.policy:type_name -> shared.trade.v1.ServicePolicy
+	200, // 177: shared.trade.v1.TradeTenantServiceSetServicePolicyResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
+	200, // 178: shared.trade.v1.TradeTenantServiceSetServicePolicyResponse.pickup_policy:type_name -> shared.trade.v1.ServicePolicy
+	203, // 179: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 180: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 181: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 182: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 183: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 184: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 185: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 186: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 187: shared.trade.v1.TradeTenantServiceAcceptOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	203, // 188: shared.trade.v1.TradeTenantServiceRejectOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 189: shared.trade.v1.TradeTenantServiceRejectOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 190: shared.trade.v1.TradeTenantServiceRejectOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 191: shared.trade.v1.TradeTenantServiceRejectOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 192: shared.trade.v1.TradeTenantServiceRejectOrderResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 193: shared.trade.v1.TradeTenantServiceRejectOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 194: shared.trade.v1.TradeTenantServiceRejectOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 195: shared.trade.v1.TradeTenantServiceRejectOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 196: shared.trade.v1.TradeTenantServiceRejectOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	183, // 197: shared.trade.v1.TradeTenantServiceProposeExtensionRequest.due_at:type_name -> google.protobuf.Timestamp
+	203, // 198: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 199: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 200: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 201: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 202: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 203: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 204: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 205: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 206: shared.trade.v1.TradeTenantServiceProposeExtensionResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	211, // 207: shared.trade.v1.TradeTenantServiceListSalesBatchesResponse.batches:type_name -> shared.trade.v1.ServiceBatch
+	215, // 208: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
+	183, // 209: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 210: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 211: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
+	183, // 212: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
+	183, // 213: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 214: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 215: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	183, // 216: shared.trade.v1.TradeTenantServiceListAfterSalesRequest.from:type_name -> google.protobuf.Timestamp
+	183, // 217: shared.trade.v1.TradeTenantServiceListAfterSalesRequest.until:type_name -> google.protobuf.Timestamp
+	216, // 218: shared.trade.v1.TradeTenantServiceListAfterSalesResponse.data:type_name -> shared.trade.v1.CaseView
+	215, // 219: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
+	183, // 220: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 221: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 222: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
+	183, // 223: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
+	183, // 224: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 225: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 226: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	215, // 227: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
+	183, // 228: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 229: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 230: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
+	183, // 231: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
+	183, // 232: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 233: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 234: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	183, // 235: shared.trade.v1.TradeTenantServiceListIssuesRequest.from:type_name -> google.protobuf.Timestamp
+	183, // 236: shared.trade.v1.TradeTenantServiceListIssuesRequest.until:type_name -> google.protobuf.Timestamp
+	217, // 237: shared.trade.v1.TradeTenantServiceListIssuesResponse.data:type_name -> shared.trade.v1.IssueView
+	183, // 238: shared.trade.v1.TradeTenantServiceGetIssueResponse.closed_at:type_name -> google.protobuf.Timestamp
+	183, // 239: shared.trade.v1.TradeTenantServiceGetIssueResponse.no_accept_after:type_name -> google.protobuf.Timestamp
+	183, // 240: shared.trade.v1.TradeTenantServiceGetIssueResponse.decision_at:type_name -> google.protobuf.Timestamp
+	218, // 241: shared.trade.v1.TradeTenantServiceGetIssueResponse.evidence:type_name -> shared.trade.v1.IssueEvidence
+	183, // 242: shared.trade.v1.TradeTenantServiceGetIssueResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 243: shared.trade.v1.TradeTenantServiceGetIssueResponse.resolved_at:type_name -> google.protobuf.Timestamp
+	183, // 244: shared.trade.v1.TradeTenantServiceReviewIssueResponse.closed_at:type_name -> google.protobuf.Timestamp
+	183, // 245: shared.trade.v1.TradeTenantServiceReviewIssueResponse.no_accept_after:type_name -> google.protobuf.Timestamp
+	183, // 246: shared.trade.v1.TradeTenantServiceReviewIssueResponse.decision_at:type_name -> google.protobuf.Timestamp
+	218, // 247: shared.trade.v1.TradeTenantServiceReviewIssueResponse.evidence:type_name -> shared.trade.v1.IssueEvidence
+	183, // 248: shared.trade.v1.TradeTenantServiceReviewIssueResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 249: shared.trade.v1.TradeTenantServiceReviewIssueResponse.resolved_at:type_name -> google.protobuf.Timestamp
+	219, // 250: shared.trade.v1.TradeTenantServiceListChecksResponse.data:type_name -> shared.trade.v1.CheckView
+	183, // 251: shared.trade.v1.TradeTenantServiceRecheckDayResponse.finished_at:type_name -> google.protobuf.Timestamp
+	220, // 252: shared.trade.v1.TradeTenantServiceListSubscriptionOffersResponse.data:type_name -> shared.trade.v1.SubscriptionOffer
+	183, // 253: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
+	183, // 254: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
+	196, // 255: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
+	197, // 256: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
+	198, // 257: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
+	199, // 258: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	200, // 259: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
+	194, // 260: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
+	201, // 261: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
+	183, // 262: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
+	202, // 263: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
+	183, // 264: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
+	183, // 265: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
+	196, // 266: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
+	197, // 267: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
+	198, // 268: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
+	199, // 269: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	200, // 270: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
+	194, // 271: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
+	201, // 272: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
+	183, // 273: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
+	202, // 274: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
+	203, // 275: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 276: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 277: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 278: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 279: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 280: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 281: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 282: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 283: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	183, // 284: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersRequest.from:type_name -> google.protobuf.Timestamp
+	183, // 285: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersRequest.until:type_name -> google.protobuf.Timestamp
+	203, // 286: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersResponse.data:type_name -> shared.trade.v1.OrderSummary
+	203, // 287: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 288: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 289: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 290: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 291: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 292: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 293: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 294: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 295: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	204, // 296: shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
+	204, // 297: shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
+	203, // 298: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 299: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 300: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 301: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 302: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 303: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 304: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 305: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 306: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	183, // 307: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	183, // 308: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse.paid_at:type_name -> google.protobuf.Timestamp
+	183, // 309: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse.next_query_at:type_name -> google.protobuf.Timestamp
+	203, // 310: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 311: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 312: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 313: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 314: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 315: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 316: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 317: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 318: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	183, // 319: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundRequest.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 320: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 321: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 322: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.refund_until:type_name -> google.protobuf.Timestamp
+	183, // 323: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.term_start:type_name -> google.protobuf.Timestamp
+	183, // 324: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.term_end:type_name -> google.protobuf.Timestamp
+	183, // 325: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse.activated_at:type_name -> google.protobuf.Timestamp
+	221, // 326: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundRequest.terms:type_name -> shared.trade.v1.SubscriptionRefundTerms
+	215, // 327: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.lines:type_name -> shared.trade.v1.CaseLine
+	183, // 328: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 329: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 330: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.reviewed_at:type_name -> google.protobuf.Timestamp
+	183, // 331: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.ended_at:type_name -> google.protobuf.Timestamp
+	183, // 332: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 333: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 334: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	183, // 335: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentRequest.stop_at:type_name -> google.protobuf.Timestamp
+	215, // 336: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.lines:type_name -> shared.trade.v1.CaseLine
+	183, // 337: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 338: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 339: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.reviewed_at:type_name -> google.protobuf.Timestamp
+	183, // 340: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.ended_at:type_name -> google.protobuf.Timestamp
+	183, // 341: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 342: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 343: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	215, // 344: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
+	183, // 345: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 346: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 347: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
+	183, // 348: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
+	183, // 349: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 350: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 351: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	215, // 352: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
+	183, // 353: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 354: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 355: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
+	183, // 356: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
+	183, // 357: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 358: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 359: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	183, // 360: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundRequest.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 361: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 362: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 363: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.refund_until:type_name -> google.protobuf.Timestamp
+	183, // 364: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.term_start:type_name -> google.protobuf.Timestamp
+	183, // 365: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.term_end:type_name -> google.protobuf.Timestamp
+	183, // 366: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse.activated_at:type_name -> google.protobuf.Timestamp
+	221, // 367: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundRequest.terms:type_name -> shared.trade.v1.SubscriptionRefundTerms
+	215, // 368: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.lines:type_name -> shared.trade.v1.CaseLine
+	183, // 369: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 370: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 371: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.reviewed_at:type_name -> google.protobuf.Timestamp
+	183, // 372: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.ended_at:type_name -> google.protobuf.Timestamp
+	183, // 373: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 374: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 375: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	215, // 376: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.lines:type_name -> shared.trade.v1.CaseLine
+	183, // 377: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 378: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 379: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.reviewed_at:type_name -> google.protobuf.Timestamp
+	183, // 380: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.ended_at:type_name -> google.protobuf.Timestamp
+	183, // 381: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 382: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 383: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	215, // 384: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.lines:type_name -> shared.trade.v1.CaseLine
+	183, // 385: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 386: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 387: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.reviewed_at:type_name -> google.protobuf.Timestamp
+	183, // 388: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.ended_at:type_name -> google.protobuf.Timestamp
+	183, // 389: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 390: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 391: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	193, // 392: shared.trade.v1.TradeMemberServiceCreateQuoteRequest.items:type_name -> shared.trade.v1.QuoteItem
+	194, // 393: shared.trade.v1.TradeMemberServiceCreateQuoteRequest.cart:type_name -> shared.trade.v1.CartChoice
+	195, // 394: shared.trade.v1.TradeMemberServiceCreateQuoteRequest.coupon:type_name -> shared.trade.v1.CouponChoice
+	183, // 395: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
+	183, // 396: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
+	196, // 397: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
+	197, // 398: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
+	198, // 399: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
+	199, // 400: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	200, // 401: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
+	194, // 402: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
+	201, // 403: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
+	183, // 404: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
+	202, // 405: shared.trade.v1.TradeMemberServiceCreateQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
+	183, // 406: shared.trade.v1.TradeMemberServiceGetQuoteResponse.checked_at:type_name -> google.protobuf.Timestamp
+	183, // 407: shared.trade.v1.TradeMemberServiceGetQuoteResponse.expires_at:type_name -> google.protobuf.Timestamp
+	196, // 408: shared.trade.v1.TradeMemberServiceGetQuoteResponse.lines:type_name -> shared.trade.v1.QuoteLineView
+	197, // 409: shared.trade.v1.TradeMemberServiceGetQuoteResponse.subscription:type_name -> shared.trade.v1.SubscriptionPreview
+	198, // 410: shared.trade.v1.TradeMemberServiceGetQuoteResponse.seller:type_name -> shared.trade.v1.SellerSnapshot
+	199, // 411: shared.trade.v1.TradeMemberServiceGetQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	200, // 412: shared.trade.v1.TradeMemberServiceGetQuoteResponse.service_policy:type_name -> shared.trade.v1.ServicePolicy
+	194, // 413: shared.trade.v1.TradeMemberServiceGetQuoteResponse.cart:type_name -> shared.trade.v1.CartChoice
+	201, // 414: shared.trade.v1.TradeMemberServiceGetQuoteResponse.discounts:type_name -> shared.trade.v1.QuoteDiscounts
+	183, // 415: shared.trade.v1.TradeMemberServiceGetQuoteResponse.payment_deadline:type_name -> google.protobuf.Timestamp
+	202, // 416: shared.trade.v1.TradeMemberServiceGetQuoteResponse.pickup:type_name -> shared.trade.v1.PickupPoint
+	203, // 417: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 418: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 419: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 420: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 421: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 422: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 423: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 424: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 425: shared.trade.v1.TradeMemberServiceConfirmQuoteResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	183, // 426: shared.trade.v1.TradeMemberServiceListMyOrdersRequest.from:type_name -> google.protobuf.Timestamp
+	183, // 427: shared.trade.v1.TradeMemberServiceListMyOrdersRequest.until:type_name -> google.protobuf.Timestamp
+	203, // 428: shared.trade.v1.TradeMemberServiceListMyOrdersResponse.data:type_name -> shared.trade.v1.OrderSummary
+	203, // 429: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 430: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 431: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 432: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 433: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 434: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 435: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 436: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 437: shared.trade.v1.TradeMemberServiceGetMyOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	204, // 438: shared.trade.v1.TradeMemberServiceStartPaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
+	183, // 439: shared.trade.v1.TradeMemberServiceRefreshPaymentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	183, // 440: shared.trade.v1.TradeMemberServiceRefreshPaymentResponse.paid_at:type_name -> google.protobuf.Timestamp
+	183, // 441: shared.trade.v1.TradeMemberServiceRefreshPaymentResponse.next_query_at:type_name -> google.protobuf.Timestamp
+	204, // 442: shared.trade.v1.TradeMemberServiceResumePaymentResponse.payment:type_name -> shared.trade.v1.PaymentView
+	203, // 443: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 444: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 445: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 446: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 447: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 448: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 449: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 450: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 451: shared.trade.v1.TradeMemberServiceClosePaymentAttemptResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	203, // 452: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 453: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 454: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 455: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 456: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 457: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 458: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 459: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 460: shared.trade.v1.TradeMemberServiceCancelMyOrderResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	210, // 461: shared.trade.v1.TradeMemberServiceAcceptDeliveryRequest.ranges:type_name -> shared.trade.v1.ServiceRange
+	203, // 462: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 463: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 464: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 465: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 466: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 467: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 468: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 469: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 470: shared.trade.v1.TradeMemberServiceAcceptDeliveryResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	211, // 471: shared.trade.v1.TradeMemberServiceListDeliveryBatchesResponse.batches:type_name -> shared.trade.v1.ServiceBatch
+	183, // 472: shared.trade.v1.TradeMemberServiceIssuePickupPassResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 473: shared.trade.v1.TradeMemberServiceRevokePickupPassResponse.valid_until:type_name -> google.protobuf.Timestamp
+	203, // 474: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.summary:type_name -> shared.trade.v1.OrderSummary
+	183, // 475: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.paid_at:type_name -> google.protobuf.Timestamp
+	204, // 476: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.active_payment:type_name -> shared.trade.v1.PaymentView
+	205, // 477: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.lines:type_name -> shared.trade.v1.OrderLineView
+	206, // 478: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.activities:type_name -> shared.trade.v1.Activity
+	199, // 479: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.payment_candidates:type_name -> shared.trade.v1.PaymentOption
+	207, // 480: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.service_work:type_name -> shared.trade.v1.ServiceWork
+	208, // 481: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.extension:type_name -> shared.trade.v1.ServiceExtension
+	209, // 482: shared.trade.v1.TradeMemberServiceDecideExtensionResponse.discounts:type_name -> shared.trade.v1.AppliedDiscount
+	215, // 483: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.lines:type_name -> shared.trade.v1.CaseLine
+	183, // 484: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.refunded_at:type_name -> google.protobuf.Timestamp
+	183, // 485: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.created_at:type_name -> google.protobuf.Timestamp
+	183, // 486: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.reviewed_at:type_name -> google.protobuf.Timestamp
+	183, // 487: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.ended_at:type_name -> google.protobuf.Timestamp
+	183, // 488: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.stop_at:type_name -> google.protobuf.Timestamp
+	183, // 489: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.valid_until:type_name -> google.protobuf.Timestamp
+	183, // 490: shared.trade.v1.TradeMemberServiceGetPurchaseAfterSaleResponse.confirmed_at:type_name -> google.protobuf.Timestamp
 	491, // [491:491] is the sub-list for method output_type
 	491, // [491:491] is the sub-list for method input_type
 	491, // [491:491] is the sub-list for extension type_name
@@ -22512,7 +22597,7 @@ func file_shared_trade_v1_message_command_auto_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_message_command_auto_proto_rawDesc), len(file_shared_trade_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   180,
+			NumMessages:   182,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -477,6 +477,19 @@ message OptionRequest {
   string capability = 3 [(buf.validate.field).string.max_bytes = 63];
 }
 
+// 出站范围只按受权账号投影，不公开密钥、地址、处理方或其他单位信息。
+message AccountOption {
+  string scope = 1;
+  repeated string credential_refs = 2;
+}
+
+// 目标、类型和可固定的版本必须成组选择。
+message TargetOption {
+  string name = 1;
+  string kind = 2;
+  string revision = 3;
+}
+
 message EndpointOption {
   string code = 1;
   string provider = 2;
@@ -487,6 +500,8 @@ message EndpointOption {
   repeated string credential_refs = 7;
   repeated string operations = 8;
   repeated string features = 9;
+  repeated AccountOption accounts = 10;
+  repeated TargetOption bindings = 11;
 }
 
 message OptionReply {
@@ -495,6 +510,8 @@ message OptionReply {
   repeated string actions = 3;
   repeated ResourceView models = 4;
   repeated Purpose purposes = 5;
+  // 资源所有者配置允许自管，实际动作另需员工权限。
+  bool can_manage_supply = 6;
 }
 
 message ProbeReply {

@@ -83,6 +83,11 @@ const (
 	UserPlatformService_QueryWechatRows_FullMethodName                  = "/base.user.v1.UserPlatformService/QueryWechatRows"
 	UserPlatformService_CountWechats_FullMethodName                     = "/base.user.v1.UserPlatformService/CountWechats"
 	UserPlatformService_ListWechats_FullMethodName                      = "/base.user.v1.UserPlatformService/ListWechats"
+	UserPlatformService_CreateDisplayApp_FullMethodName                 = "/base.user.v1.UserPlatformService/CreateDisplayApp"
+	UserPlatformService_RenameDisplayApp_FullMethodName                 = "/base.user.v1.UserPlatformService/RenameDisplayApp"
+	UserPlatformService_EnableDisplayApps_FullMethodName                = "/base.user.v1.UserPlatformService/EnableDisplayApps"
+	UserPlatformService_DisableDisplayApps_FullMethodName               = "/base.user.v1.UserPlatformService/DisableDisplayApps"
+	UserPlatformService_DeleteDisplayApps_FullMethodName                = "/base.user.v1.UserPlatformService/DeleteDisplayApps"
 	UserPlatformService_ListUserSummaries_FullMethodName                = "/base.user.v1.UserPlatformService/ListUserSummaries"
 	UserPlatformService_ListAppSummaries_FullMethodName                 = "/base.user.v1.UserPlatformService/ListAppSummaries"
 	UserPlatformService_CreateUploadCredential_FullMethodName           = "/base.user.v1.UserPlatformService/CreateUploadCredential"
@@ -293,6 +298,21 @@ type UserPlatformServiceClient interface {
 	// 获取微信列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListWechats(ctx context.Context, in *UserPlatformServiceListWechatsRequest, opts ...grpc.CallOption) (*UserPlatformServiceListWechatsResponse, error)
+	// 登记普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CreateDisplayApp(ctx context.Context, in *UserPlatformServiceCreateDisplayAppRequest, opts ...grpc.CallOption) (*UserPlatformServiceCreateDisplayAppResponse, error)
+	// 更名普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	RenameDisplayApp(ctx context.Context, in *UserPlatformServiceRenameDisplayAppRequest, opts ...grpc.CallOption) (*UserPlatformServiceRenameDisplayAppResponse, error)
+	// 启用普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	EnableDisplayApps(ctx context.Context, in *UserPlatformServiceEnableDisplayAppsRequest, opts ...grpc.CallOption) (*UserPlatformServiceEnableDisplayAppsResponse, error)
+	// 停用普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	DisableDisplayApps(ctx context.Context, in *UserPlatformServiceDisableDisplayAppsRequest, opts ...grpc.CallOption) (*UserPlatformServiceDisableDisplayAppsResponse, error)
+	// 删除普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	DeleteDisplayApps(ctx context.Context, in *UserPlatformServiceDeleteDisplayAppsRequest, opts ...grpc.CallOption) (*UserPlatformServiceDeleteDisplayAppsResponse, error)
 	// 读取通行证账号的核验及启停摘要。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListUserSummaries(ctx context.Context, in *UserPlatformServiceListUserSummariesRequest, opts ...grpc.CallOption) (*UserPlatformServiceListUserSummariesResponse, error)
@@ -971,6 +991,56 @@ func (c *userPlatformServiceClient) ListWechats(ctx context.Context, in *UserPla
 	return out, nil
 }
 
+func (c *userPlatformServiceClient) CreateDisplayApp(ctx context.Context, in *UserPlatformServiceCreateDisplayAppRequest, opts ...grpc.CallOption) (*UserPlatformServiceCreateDisplayAppResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserPlatformServiceCreateDisplayAppResponse)
+	err := c.cc.Invoke(ctx, UserPlatformService_CreateDisplayApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userPlatformServiceClient) RenameDisplayApp(ctx context.Context, in *UserPlatformServiceRenameDisplayAppRequest, opts ...grpc.CallOption) (*UserPlatformServiceRenameDisplayAppResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserPlatformServiceRenameDisplayAppResponse)
+	err := c.cc.Invoke(ctx, UserPlatformService_RenameDisplayApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userPlatformServiceClient) EnableDisplayApps(ctx context.Context, in *UserPlatformServiceEnableDisplayAppsRequest, opts ...grpc.CallOption) (*UserPlatformServiceEnableDisplayAppsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserPlatformServiceEnableDisplayAppsResponse)
+	err := c.cc.Invoke(ctx, UserPlatformService_EnableDisplayApps_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userPlatformServiceClient) DisableDisplayApps(ctx context.Context, in *UserPlatformServiceDisableDisplayAppsRequest, opts ...grpc.CallOption) (*UserPlatformServiceDisableDisplayAppsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserPlatformServiceDisableDisplayAppsResponse)
+	err := c.cc.Invoke(ctx, UserPlatformService_DisableDisplayApps_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userPlatformServiceClient) DeleteDisplayApps(ctx context.Context, in *UserPlatformServiceDeleteDisplayAppsRequest, opts ...grpc.CallOption) (*UserPlatformServiceDeleteDisplayAppsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserPlatformServiceDeleteDisplayAppsResponse)
+	err := c.cc.Invoke(ctx, UserPlatformService_DeleteDisplayApps_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *userPlatformServiceClient) ListUserSummaries(ctx context.Context, in *UserPlatformServiceListUserSummariesRequest, opts ...grpc.CallOption) (*UserPlatformServiceListUserSummariesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserPlatformServiceListUserSummariesResponse)
@@ -1323,6 +1393,21 @@ type UserPlatformServiceServer interface {
 	// 获取微信列表
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListWechats(context.Context, *UserPlatformServiceListWechatsRequest) (*UserPlatformServiceListWechatsResponse, error)
+	// 登记普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CreateDisplayApp(context.Context, *UserPlatformServiceCreateDisplayAppRequest) (*UserPlatformServiceCreateDisplayAppResponse, error)
+	// 更名普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	RenameDisplayApp(context.Context, *UserPlatformServiceRenameDisplayAppRequest) (*UserPlatformServiceRenameDisplayAppResponse, error)
+	// 启用普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	EnableDisplayApps(context.Context, *UserPlatformServiceEnableDisplayAppsRequest) (*UserPlatformServiceEnableDisplayAppsResponse, error)
+	// 停用普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	DisableDisplayApps(context.Context, *UserPlatformServiceDisableDisplayAppsRequest) (*UserPlatformServiceDisableDisplayAppsResponse, error)
+	// 删除普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	DeleteDisplayApps(context.Context, *UserPlatformServiceDeleteDisplayAppsRequest) (*UserPlatformServiceDeleteDisplayAppsResponse, error)
 	// 读取通行证账号的核验及启停摘要。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	ListUserSummaries(context.Context, *UserPlatformServiceListUserSummariesRequest) (*UserPlatformServiceListUserSummariesResponse, error)
@@ -1566,6 +1651,21 @@ func (UnimplementedUserPlatformServiceServer) CountWechats(context.Context, *Use
 }
 func (UnimplementedUserPlatformServiceServer) ListWechats(context.Context, *UserPlatformServiceListWechatsRequest) (*UserPlatformServiceListWechatsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListWechats not implemented")
+}
+func (UnimplementedUserPlatformServiceServer) CreateDisplayApp(context.Context, *UserPlatformServiceCreateDisplayAppRequest) (*UserPlatformServiceCreateDisplayAppResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateDisplayApp not implemented")
+}
+func (UnimplementedUserPlatformServiceServer) RenameDisplayApp(context.Context, *UserPlatformServiceRenameDisplayAppRequest) (*UserPlatformServiceRenameDisplayAppResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RenameDisplayApp not implemented")
+}
+func (UnimplementedUserPlatformServiceServer) EnableDisplayApps(context.Context, *UserPlatformServiceEnableDisplayAppsRequest) (*UserPlatformServiceEnableDisplayAppsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableDisplayApps not implemented")
+}
+func (UnimplementedUserPlatformServiceServer) DisableDisplayApps(context.Context, *UserPlatformServiceDisableDisplayAppsRequest) (*UserPlatformServiceDisableDisplayAppsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableDisplayApps not implemented")
+}
+func (UnimplementedUserPlatformServiceServer) DeleteDisplayApps(context.Context, *UserPlatformServiceDeleteDisplayAppsRequest) (*UserPlatformServiceDeleteDisplayAppsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteDisplayApps not implemented")
 }
 func (UnimplementedUserPlatformServiceServer) ListUserSummaries(context.Context, *UserPlatformServiceListUserSummariesRequest) (*UserPlatformServiceListUserSummariesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListUserSummaries not implemented")
@@ -2752,6 +2852,96 @@ func _UserPlatformService_ListWechats_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserPlatformService_CreateDisplayApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserPlatformServiceCreateDisplayAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserPlatformServiceServer).CreateDisplayApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserPlatformService_CreateDisplayApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserPlatformServiceServer).CreateDisplayApp(ctx, req.(*UserPlatformServiceCreateDisplayAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserPlatformService_RenameDisplayApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserPlatformServiceRenameDisplayAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserPlatformServiceServer).RenameDisplayApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserPlatformService_RenameDisplayApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserPlatformServiceServer).RenameDisplayApp(ctx, req.(*UserPlatformServiceRenameDisplayAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserPlatformService_EnableDisplayApps_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserPlatformServiceEnableDisplayAppsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserPlatformServiceServer).EnableDisplayApps(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserPlatformService_EnableDisplayApps_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserPlatformServiceServer).EnableDisplayApps(ctx, req.(*UserPlatformServiceEnableDisplayAppsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserPlatformService_DisableDisplayApps_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserPlatformServiceDisableDisplayAppsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserPlatformServiceServer).DisableDisplayApps(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserPlatformService_DisableDisplayApps_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserPlatformServiceServer).DisableDisplayApps(ctx, req.(*UserPlatformServiceDisableDisplayAppsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserPlatformService_DeleteDisplayApps_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserPlatformServiceDeleteDisplayAppsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserPlatformServiceServer).DeleteDisplayApps(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserPlatformService_DeleteDisplayApps_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserPlatformServiceServer).DeleteDisplayApps(ctx, req.(*UserPlatformServiceDeleteDisplayAppsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _UserPlatformService_ListUserSummaries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UserPlatformServiceListUserSummariesRequest)
 	if err := dec(in); err != nil {
@@ -3294,6 +3484,26 @@ var UserPlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListWechats",
 			Handler:    _UserPlatformService_ListWechats_Handler,
+		},
+		{
+			MethodName: "CreateDisplayApp",
+			Handler:    _UserPlatformService_CreateDisplayApp_Handler,
+		},
+		{
+			MethodName: "RenameDisplayApp",
+			Handler:    _UserPlatformService_RenameDisplayApp_Handler,
+		},
+		{
+			MethodName: "EnableDisplayApps",
+			Handler:    _UserPlatformService_EnableDisplayApps_Handler,
+		},
+		{
+			MethodName: "DisableDisplayApps",
+			Handler:    _UserPlatformService_DisableDisplayApps_Handler,
+		},
+		{
+			MethodName: "DeleteDisplayApps",
+			Handler:    _UserPlatformService_DeleteDisplayApps_Handler,
 		},
 		{
 			MethodName: "ListUserSummaries",

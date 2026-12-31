@@ -28,7 +28,7 @@ var File_shared_trade_v1_service_tenant_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_service_tenant_proto_rawDesc = "" +
 	"\n" +
-	"$shared/trade/v1/service_tenant.proto\x12\x0fshared.trade.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a\"shared/trade/v1/message_auto.proto\x1a*shared/trade/v1/message_command_auto.proto2\xb2\x84\x01\n" +
+	"$shared/trade/v1/service_tenant.proto\x12\x0fshared.trade.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a\"shared/trade/v1/message_auto.proto\x1a*shared/trade/v1/message_command_auto.proto2\x89\x86\x01\n" +
 	"\x12TradeTenantService\x12\xd2\x01\n" +
 	"\x06Health\x120.shared.trade.v1.TradeTenantServiceHealthRequest\x1a1.shared.trade.v1.TradeTenantServiceHealthResponse\"c\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02RZ,B*\n" +
 	"\x04HEAD\x12\"/api/tenant/v1/shared/trade/health\x12\"/api/tenant/v1/shared/trade/health\x12\xdd\x01\n" +
@@ -89,7 +89,8 @@ const file_shared_trade_v1_service_tenant_proto_rawDesc = "" +
 	"\n" +
 	"ListChecks\x124.shared.trade.v1.TradeTenantServiceListChecksRequest\x1a5.shared.trade.v1.TradeTenantServiceListChecksResponse\"=\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02,:\x01*\"'/api/tenant/v1/shared/trade/checks:list\x12\xbb\x01\n" +
 	"\n" +
-	"RecheckDay\x124.shared.trade.v1.TradeTenantServiceRecheckDayRequest\x1a5.shared.trade.v1.TradeTenantServiceRecheckDayResponse\"@\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/tenant/v1/shared/trade/checks:recheckDay\x12\xe8\x01\n" +
+	"RecheckDay\x124.shared.trade.v1.TradeTenantServiceRecheckDayRequest\x1a5.shared.trade.v1.TradeTenantServiceRecheckDayResponse\"@\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/tenant/v1/shared/trade/checks:recheckDay\x12\xd4\x01\n" +
+	"\x14GetTradeCapabilities\x12>.shared.trade.v1.TradeTenantServiceGetTradeCapabilitiesRequest\x1a?.shared.trade.v1.TradeTenantServiceGetTradeCapabilitiesResponse\";\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02*\x12(/api/tenant/v1/shared/trade/capabilities\x12\xe8\x01\n" +
 	"\x16ListSubscriptionOffers\x12@.shared.trade.v1.TradeTenantServiceListSubscriptionOffersRequest\x1aA.shared.trade.v1.TradeTenantServiceListSubscriptionOffersResponse\"I\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x028:\x01*\"3/api/tenant/v1/shared/trade/subscriptionOffers:list\x12\xe3\x01\n" +
 	"\x17CreateSubscriptionQuote\x12A.shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteRequest\x1aB.shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse\"A\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x023:\x01*\"./api/tenant/v1/shared/trade/subscriptionQuotes\x12\xe5\x01\n" +
 	"\x14GetSubscriptionQuote\x12>.shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteRequest\x1a?.shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse\"L\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02;\x129/api/tenant/v1/shared/trade/subscriptionQuotes/{quote_id}\x12\xea\x01\n" +
@@ -167,101 +168,103 @@ var file_shared_trade_v1_service_tenant_proto_goTypes = []any{
 	(*TradeTenantServiceReviewIssueRequest)(nil),                      // 52: shared.trade.v1.TradeTenantServiceReviewIssueRequest
 	(*TradeTenantServiceListChecksRequest)(nil),                       // 53: shared.trade.v1.TradeTenantServiceListChecksRequest
 	(*TradeTenantServiceRecheckDayRequest)(nil),                       // 54: shared.trade.v1.TradeTenantServiceRecheckDayRequest
-	(*TradeTenantServiceListSubscriptionOffersRequest)(nil),           // 55: shared.trade.v1.TradeTenantServiceListSubscriptionOffersRequest
-	(*TradeTenantServiceCreateSubscriptionQuoteRequest)(nil),          // 56: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteRequest
-	(*TradeTenantServiceGetSubscriptionQuoteRequest)(nil),             // 57: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteRequest
-	(*TradeTenantServiceConfirmSubscriptionRequest)(nil),              // 58: shared.trade.v1.TradeTenantServiceConfirmSubscriptionRequest
-	(*TradeTenantServiceListSubscriptionOrdersRequest)(nil),           // 59: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersRequest
-	(*TradeTenantServiceGetSubscriptionOrderRequest)(nil),             // 60: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderRequest
-	(*TradeTenantServiceStartSubscriptionPaymentRequest)(nil),         // 61: shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentRequest
-	(*TradeTenantServiceResumeSubscriptionPaymentRequest)(nil),        // 62: shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentRequest
-	(*TradeTenantServiceCloseSubscriptionPaymentAttemptRequest)(nil),  // 63: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptRequest
-	(*TradeTenantServiceRefreshSubscriptionPaymentRequest)(nil),       // 64: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentRequest
-	(*TradeTenantServiceCancelSubscriptionOrderRequest)(nil),          // 65: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderRequest
-	(*TradeTenantServicePreviewSubscriptionRefundRequest)(nil),        // 66: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundRequest
-	(*TradeTenantServiceRequestSubscriptionRefundRequest)(nil),        // 67: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundRequest
-	(*TradeTenantServiceConfirmSubscriptionAdjustmentRequest)(nil),    // 68: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentRequest
-	(*TradeTenantServiceGetSubscriptionAfterSaleRequest)(nil),         // 69: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleRequest
-	(*TradeTenantServiceWithdrawSubscriptionAfterSaleRequest)(nil),    // 70: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleRequest
-	(*TradeTenantServicePreviewSalesSubscriptionRefundRequest)(nil),   // 71: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundRequest
-	(*TradeTenantServiceRecordSubscriptionRefundRequest)(nil),         // 72: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundRequest
-	(*TradeTenantServiceReviewSubscriptionRefundRequest)(nil),         // 73: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundRequest
-	(*TradeTenantServiceApproveSubscriptionExceptionRequest)(nil),     // 74: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionRequest
-	(*TradeTenantServiceHealthResponse)(nil),                          // 75: shared.trade.v1.TradeTenantServiceHealthResponse
-	(*TradeTenantServiceGetShopRefundOwnerResponse)(nil),              // 76: shared.trade.v1.TradeTenantServiceGetShopRefundOwnerResponse
-	(*TradeTenantServiceSetShopRefundOwnerResponse)(nil),              // 77: shared.trade.v1.TradeTenantServiceSetShopRefundOwnerResponse
-	(*TradeTenantServiceListTradePaymentsResponse)(nil),               // 78: shared.trade.v1.TradeTenantServiceListTradePaymentsResponse
-	(*TradeTenantServiceListTradeRefundsResponse)(nil),                // 79: shared.trade.v1.TradeTenantServiceListTradeRefundsResponse
-	(*TradeTenantServiceReviewTradeRefundResponse)(nil),               // 80: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse
-	(*TradeTenantServiceListTradeDifferencesResponse)(nil),            // 81: shared.trade.v1.TradeTenantServiceListTradeDifferencesResponse
-	(*TradeTenantServiceReviewTradeDifferenceResponse)(nil),           // 82: shared.trade.v1.TradeTenantServiceReviewTradeDifferenceResponse
-	(*TradeTenantServiceListExternalPayoutReviewsResponse)(nil),       // 83: shared.trade.v1.TradeTenantServiceListExternalPayoutReviewsResponse
-	(*TradeTenantServiceGetExternalPayoutReviewResponse)(nil),         // 84: shared.trade.v1.TradeTenantServiceGetExternalPayoutReviewResponse
-	(*TradeTenantServicePreparePayoutEvidenceResponse)(nil),           // 85: shared.trade.v1.TradeTenantServicePreparePayoutEvidenceResponse
-	(*TradeTenantServicePreviewPayoutEvidenceResponse)(nil),           // 86: shared.trade.v1.TradeTenantServicePreviewPayoutEvidenceResponse
-	(*TradeTenantServiceSubmitPayoutEvidenceResponse)(nil),            // 87: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceResponse
-	(*TradeTenantServiceReviewPayoutEvidenceResponse)(nil),            // 88: shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceResponse
-	(*TradeTenantServiceCreateQuoteResponse)(nil),                     // 89: shared.trade.v1.TradeTenantServiceCreateQuoteResponse
-	(*TradeTenantServiceGetQuoteResponse)(nil),                        // 90: shared.trade.v1.TradeTenantServiceGetQuoteResponse
-	(*TradeTenantServiceConfirmQuoteResponse)(nil),                    // 91: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse
-	(*TradeTenantServiceListMyOrdersResponse)(nil),                    // 92: shared.trade.v1.TradeTenantServiceListMyOrdersResponse
-	(*TradeTenantServiceGetMyOrderResponse)(nil),                      // 93: shared.trade.v1.TradeTenantServiceGetMyOrderResponse
-	(*TradeTenantServiceListPurchaseOrdersResponse)(nil),              // 94: shared.trade.v1.TradeTenantServiceListPurchaseOrdersResponse
-	(*TradeTenantServiceGetPurchaseOrderResponse)(nil),                // 95: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse
-	(*TradeTenantServiceStartPaymentResponse)(nil),                    // 96: shared.trade.v1.TradeTenantServiceStartPaymentResponse
-	(*TradeTenantServiceRefreshPaymentResponse)(nil),                  // 97: shared.trade.v1.TradeTenantServiceRefreshPaymentResponse
-	(*TradeTenantServiceResumePaymentResponse)(nil),                   // 98: shared.trade.v1.TradeTenantServiceResumePaymentResponse
-	(*TradeTenantServiceClosePaymentAttemptResponse)(nil),             // 99: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse
-	(*TradeTenantServiceConfirmPayeeChangeResponse)(nil),              // 100: shared.trade.v1.TradeTenantServiceConfirmPayeeChangeResponse
-	(*TradeTenantServiceCancelPurchaseOrderResponse)(nil),             // 101: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse
-	(*TradeTenantServiceCancelMyOrderResponse)(nil),                   // 102: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse
-	(*TradeTenantServiceAcceptServiceBatchResponse)(nil),              // 103: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse
-	(*TradeTenantServiceListDeliveryBatchesResponse)(nil),             // 104: shared.trade.v1.TradeTenantServiceListDeliveryBatchesResponse
-	(*TradeTenantServiceIssuePickupPassResponse)(nil),                 // 105: shared.trade.v1.TradeTenantServiceIssuePickupPassResponse
-	(*TradeTenantServiceRevokePickupPassResponse)(nil),                // 106: shared.trade.v1.TradeTenantServiceRevokePickupPassResponse
-	(*TradeTenantServiceDecideExtensionResponse)(nil),                 // 107: shared.trade.v1.TradeTenantServiceDecideExtensionResponse
-	(*TradeTenantServiceGetShopCollectionResponse)(nil),               // 108: shared.trade.v1.TradeTenantServiceGetShopCollectionResponse
-	(*TradeTenantServiceSetShopCollectionResponse)(nil),               // 109: shared.trade.v1.TradeTenantServiceSetShopCollectionResponse
-	(*TradeTenantServiceSubmitMerchantUseResponse)(nil),               // 110: shared.trade.v1.TradeTenantServiceSubmitMerchantUseResponse
-	(*TradeTenantServiceGetShopGateResponse)(nil),                     // 111: shared.trade.v1.TradeTenantServiceGetShopGateResponse
-	(*TradeTenantServiceCheckShopDrainResponse)(nil),                  // 112: shared.trade.v1.TradeTenantServiceCheckShopDrainResponse
-	(*TradeTenantServiceSetShopGateResponse)(nil),                     // 113: shared.trade.v1.TradeTenantServiceSetShopGateResponse
-	(*TradeTenantServiceListSalesOrdersResponse)(nil),                 // 114: shared.trade.v1.TradeTenantServiceListSalesOrdersResponse
-	(*TradeTenantServiceGetSalesOrderResponse)(nil),                   // 115: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse
-	(*TradeTenantServiceSetServicePolicyResponse)(nil),                // 116: shared.trade.v1.TradeTenantServiceSetServicePolicyResponse
-	(*TradeTenantServiceAcceptOrderResponse)(nil),                     // 117: shared.trade.v1.TradeTenantServiceAcceptOrderResponse
-	(*TradeTenantServiceRejectOrderResponse)(nil),                     // 118: shared.trade.v1.TradeTenantServiceRejectOrderResponse
-	(*TradeTenantServiceProposeExtensionResponse)(nil),                // 119: shared.trade.v1.TradeTenantServiceProposeExtensionResponse
-	(*TradeTenantServiceListSalesBatchesResponse)(nil),                // 120: shared.trade.v1.TradeTenantServiceListSalesBatchesResponse
-	(*TradeTenantServiceGetPurchaseAfterSaleResponse)(nil),            // 121: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse
-	(*TradeTenantServiceListAfterSalesResponse)(nil),                  // 122: shared.trade.v1.TradeTenantServiceListAfterSalesResponse
-	(*TradeTenantServiceGetSalesAfterSaleResponse)(nil),               // 123: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse
-	(*TradeTenantServiceReviewAfterSaleResponse)(nil),                 // 124: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse
-	(*TradeTenantServiceListIssuesResponse)(nil),                      // 125: shared.trade.v1.TradeTenantServiceListIssuesResponse
-	(*TradeTenantServiceGetIssueResponse)(nil),                        // 126: shared.trade.v1.TradeTenantServiceGetIssueResponse
-	(*TradeTenantServiceReviewIssueResponse)(nil),                     // 127: shared.trade.v1.TradeTenantServiceReviewIssueResponse
-	(*TradeTenantServiceListChecksResponse)(nil),                      // 128: shared.trade.v1.TradeTenantServiceListChecksResponse
-	(*TradeTenantServiceRecheckDayResponse)(nil),                      // 129: shared.trade.v1.TradeTenantServiceRecheckDayResponse
-	(*TradeTenantServiceListSubscriptionOffersResponse)(nil),          // 130: shared.trade.v1.TradeTenantServiceListSubscriptionOffersResponse
-	(*TradeTenantServiceCreateSubscriptionQuoteResponse)(nil),         // 131: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse
-	(*TradeTenantServiceGetSubscriptionQuoteResponse)(nil),            // 132: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse
-	(*TradeTenantServiceConfirmSubscriptionResponse)(nil),             // 133: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse
-	(*TradeTenantServiceListSubscriptionOrdersResponse)(nil),          // 134: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersResponse
-	(*TradeTenantServiceGetSubscriptionOrderResponse)(nil),            // 135: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse
-	(*TradeTenantServiceStartSubscriptionPaymentResponse)(nil),        // 136: shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentResponse
-	(*TradeTenantServiceResumeSubscriptionPaymentResponse)(nil),       // 137: shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentResponse
-	(*TradeTenantServiceCloseSubscriptionPaymentAttemptResponse)(nil), // 138: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse
-	(*TradeTenantServiceRefreshSubscriptionPaymentResponse)(nil),      // 139: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse
-	(*TradeTenantServiceCancelSubscriptionOrderResponse)(nil),         // 140: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse
-	(*TradeTenantServicePreviewSubscriptionRefundResponse)(nil),       // 141: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse
-	(*TradeTenantServiceRequestSubscriptionRefundResponse)(nil),       // 142: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse
-	(*TradeTenantServiceConfirmSubscriptionAdjustmentResponse)(nil),   // 143: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse
-	(*TradeTenantServiceGetSubscriptionAfterSaleResponse)(nil),        // 144: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse
-	(*TradeTenantServiceWithdrawSubscriptionAfterSaleResponse)(nil),   // 145: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse
-	(*TradeTenantServicePreviewSalesSubscriptionRefundResponse)(nil),  // 146: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse
-	(*TradeTenantServiceRecordSubscriptionRefundResponse)(nil),        // 147: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse
-	(*TradeTenantServiceReviewSubscriptionRefundResponse)(nil),        // 148: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse
-	(*TradeTenantServiceApproveSubscriptionExceptionResponse)(nil),    // 149: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse
+	(*TradeTenantServiceGetTradeCapabilitiesRequest)(nil),             // 55: shared.trade.v1.TradeTenantServiceGetTradeCapabilitiesRequest
+	(*TradeTenantServiceListSubscriptionOffersRequest)(nil),           // 56: shared.trade.v1.TradeTenantServiceListSubscriptionOffersRequest
+	(*TradeTenantServiceCreateSubscriptionQuoteRequest)(nil),          // 57: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteRequest
+	(*TradeTenantServiceGetSubscriptionQuoteRequest)(nil),             // 58: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteRequest
+	(*TradeTenantServiceConfirmSubscriptionRequest)(nil),              // 59: shared.trade.v1.TradeTenantServiceConfirmSubscriptionRequest
+	(*TradeTenantServiceListSubscriptionOrdersRequest)(nil),           // 60: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersRequest
+	(*TradeTenantServiceGetSubscriptionOrderRequest)(nil),             // 61: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderRequest
+	(*TradeTenantServiceStartSubscriptionPaymentRequest)(nil),         // 62: shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentRequest
+	(*TradeTenantServiceResumeSubscriptionPaymentRequest)(nil),        // 63: shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentRequest
+	(*TradeTenantServiceCloseSubscriptionPaymentAttemptRequest)(nil),  // 64: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptRequest
+	(*TradeTenantServiceRefreshSubscriptionPaymentRequest)(nil),       // 65: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentRequest
+	(*TradeTenantServiceCancelSubscriptionOrderRequest)(nil),          // 66: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderRequest
+	(*TradeTenantServicePreviewSubscriptionRefundRequest)(nil),        // 67: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundRequest
+	(*TradeTenantServiceRequestSubscriptionRefundRequest)(nil),        // 68: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundRequest
+	(*TradeTenantServiceConfirmSubscriptionAdjustmentRequest)(nil),    // 69: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentRequest
+	(*TradeTenantServiceGetSubscriptionAfterSaleRequest)(nil),         // 70: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleRequest
+	(*TradeTenantServiceWithdrawSubscriptionAfterSaleRequest)(nil),    // 71: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleRequest
+	(*TradeTenantServicePreviewSalesSubscriptionRefundRequest)(nil),   // 72: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundRequest
+	(*TradeTenantServiceRecordSubscriptionRefundRequest)(nil),         // 73: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundRequest
+	(*TradeTenantServiceReviewSubscriptionRefundRequest)(nil),         // 74: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundRequest
+	(*TradeTenantServiceApproveSubscriptionExceptionRequest)(nil),     // 75: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionRequest
+	(*TradeTenantServiceHealthResponse)(nil),                          // 76: shared.trade.v1.TradeTenantServiceHealthResponse
+	(*TradeTenantServiceGetShopRefundOwnerResponse)(nil),              // 77: shared.trade.v1.TradeTenantServiceGetShopRefundOwnerResponse
+	(*TradeTenantServiceSetShopRefundOwnerResponse)(nil),              // 78: shared.trade.v1.TradeTenantServiceSetShopRefundOwnerResponse
+	(*TradeTenantServiceListTradePaymentsResponse)(nil),               // 79: shared.trade.v1.TradeTenantServiceListTradePaymentsResponse
+	(*TradeTenantServiceListTradeRefundsResponse)(nil),                // 80: shared.trade.v1.TradeTenantServiceListTradeRefundsResponse
+	(*TradeTenantServiceReviewTradeRefundResponse)(nil),               // 81: shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse
+	(*TradeTenantServiceListTradeDifferencesResponse)(nil),            // 82: shared.trade.v1.TradeTenantServiceListTradeDifferencesResponse
+	(*TradeTenantServiceReviewTradeDifferenceResponse)(nil),           // 83: shared.trade.v1.TradeTenantServiceReviewTradeDifferenceResponse
+	(*TradeTenantServiceListExternalPayoutReviewsResponse)(nil),       // 84: shared.trade.v1.TradeTenantServiceListExternalPayoutReviewsResponse
+	(*TradeTenantServiceGetExternalPayoutReviewResponse)(nil),         // 85: shared.trade.v1.TradeTenantServiceGetExternalPayoutReviewResponse
+	(*TradeTenantServicePreparePayoutEvidenceResponse)(nil),           // 86: shared.trade.v1.TradeTenantServicePreparePayoutEvidenceResponse
+	(*TradeTenantServicePreviewPayoutEvidenceResponse)(nil),           // 87: shared.trade.v1.TradeTenantServicePreviewPayoutEvidenceResponse
+	(*TradeTenantServiceSubmitPayoutEvidenceResponse)(nil),            // 88: shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceResponse
+	(*TradeTenantServiceReviewPayoutEvidenceResponse)(nil),            // 89: shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceResponse
+	(*TradeTenantServiceCreateQuoteResponse)(nil),                     // 90: shared.trade.v1.TradeTenantServiceCreateQuoteResponse
+	(*TradeTenantServiceGetQuoteResponse)(nil),                        // 91: shared.trade.v1.TradeTenantServiceGetQuoteResponse
+	(*TradeTenantServiceConfirmQuoteResponse)(nil),                    // 92: shared.trade.v1.TradeTenantServiceConfirmQuoteResponse
+	(*TradeTenantServiceListMyOrdersResponse)(nil),                    // 93: shared.trade.v1.TradeTenantServiceListMyOrdersResponse
+	(*TradeTenantServiceGetMyOrderResponse)(nil),                      // 94: shared.trade.v1.TradeTenantServiceGetMyOrderResponse
+	(*TradeTenantServiceListPurchaseOrdersResponse)(nil),              // 95: shared.trade.v1.TradeTenantServiceListPurchaseOrdersResponse
+	(*TradeTenantServiceGetPurchaseOrderResponse)(nil),                // 96: shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse
+	(*TradeTenantServiceStartPaymentResponse)(nil),                    // 97: shared.trade.v1.TradeTenantServiceStartPaymentResponse
+	(*TradeTenantServiceRefreshPaymentResponse)(nil),                  // 98: shared.trade.v1.TradeTenantServiceRefreshPaymentResponse
+	(*TradeTenantServiceResumePaymentResponse)(nil),                   // 99: shared.trade.v1.TradeTenantServiceResumePaymentResponse
+	(*TradeTenantServiceClosePaymentAttemptResponse)(nil),             // 100: shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse
+	(*TradeTenantServiceConfirmPayeeChangeResponse)(nil),              // 101: shared.trade.v1.TradeTenantServiceConfirmPayeeChangeResponse
+	(*TradeTenantServiceCancelPurchaseOrderResponse)(nil),             // 102: shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse
+	(*TradeTenantServiceCancelMyOrderResponse)(nil),                   // 103: shared.trade.v1.TradeTenantServiceCancelMyOrderResponse
+	(*TradeTenantServiceAcceptServiceBatchResponse)(nil),              // 104: shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse
+	(*TradeTenantServiceListDeliveryBatchesResponse)(nil),             // 105: shared.trade.v1.TradeTenantServiceListDeliveryBatchesResponse
+	(*TradeTenantServiceIssuePickupPassResponse)(nil),                 // 106: shared.trade.v1.TradeTenantServiceIssuePickupPassResponse
+	(*TradeTenantServiceRevokePickupPassResponse)(nil),                // 107: shared.trade.v1.TradeTenantServiceRevokePickupPassResponse
+	(*TradeTenantServiceDecideExtensionResponse)(nil),                 // 108: shared.trade.v1.TradeTenantServiceDecideExtensionResponse
+	(*TradeTenantServiceGetShopCollectionResponse)(nil),               // 109: shared.trade.v1.TradeTenantServiceGetShopCollectionResponse
+	(*TradeTenantServiceSetShopCollectionResponse)(nil),               // 110: shared.trade.v1.TradeTenantServiceSetShopCollectionResponse
+	(*TradeTenantServiceSubmitMerchantUseResponse)(nil),               // 111: shared.trade.v1.TradeTenantServiceSubmitMerchantUseResponse
+	(*TradeTenantServiceGetShopGateResponse)(nil),                     // 112: shared.trade.v1.TradeTenantServiceGetShopGateResponse
+	(*TradeTenantServiceCheckShopDrainResponse)(nil),                  // 113: shared.trade.v1.TradeTenantServiceCheckShopDrainResponse
+	(*TradeTenantServiceSetShopGateResponse)(nil),                     // 114: shared.trade.v1.TradeTenantServiceSetShopGateResponse
+	(*TradeTenantServiceListSalesOrdersResponse)(nil),                 // 115: shared.trade.v1.TradeTenantServiceListSalesOrdersResponse
+	(*TradeTenantServiceGetSalesOrderResponse)(nil),                   // 116: shared.trade.v1.TradeTenantServiceGetSalesOrderResponse
+	(*TradeTenantServiceSetServicePolicyResponse)(nil),                // 117: shared.trade.v1.TradeTenantServiceSetServicePolicyResponse
+	(*TradeTenantServiceAcceptOrderResponse)(nil),                     // 118: shared.trade.v1.TradeTenantServiceAcceptOrderResponse
+	(*TradeTenantServiceRejectOrderResponse)(nil),                     // 119: shared.trade.v1.TradeTenantServiceRejectOrderResponse
+	(*TradeTenantServiceProposeExtensionResponse)(nil),                // 120: shared.trade.v1.TradeTenantServiceProposeExtensionResponse
+	(*TradeTenantServiceListSalesBatchesResponse)(nil),                // 121: shared.trade.v1.TradeTenantServiceListSalesBatchesResponse
+	(*TradeTenantServiceGetPurchaseAfterSaleResponse)(nil),            // 122: shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse
+	(*TradeTenantServiceListAfterSalesResponse)(nil),                  // 123: shared.trade.v1.TradeTenantServiceListAfterSalesResponse
+	(*TradeTenantServiceGetSalesAfterSaleResponse)(nil),               // 124: shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse
+	(*TradeTenantServiceReviewAfterSaleResponse)(nil),                 // 125: shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse
+	(*TradeTenantServiceListIssuesResponse)(nil),                      // 126: shared.trade.v1.TradeTenantServiceListIssuesResponse
+	(*TradeTenantServiceGetIssueResponse)(nil),                        // 127: shared.trade.v1.TradeTenantServiceGetIssueResponse
+	(*TradeTenantServiceReviewIssueResponse)(nil),                     // 128: shared.trade.v1.TradeTenantServiceReviewIssueResponse
+	(*TradeTenantServiceListChecksResponse)(nil),                      // 129: shared.trade.v1.TradeTenantServiceListChecksResponse
+	(*TradeTenantServiceRecheckDayResponse)(nil),                      // 130: shared.trade.v1.TradeTenantServiceRecheckDayResponse
+	(*TradeTenantServiceGetTradeCapabilitiesResponse)(nil),            // 131: shared.trade.v1.TradeTenantServiceGetTradeCapabilitiesResponse
+	(*TradeTenantServiceListSubscriptionOffersResponse)(nil),          // 132: shared.trade.v1.TradeTenantServiceListSubscriptionOffersResponse
+	(*TradeTenantServiceCreateSubscriptionQuoteResponse)(nil),         // 133: shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse
+	(*TradeTenantServiceGetSubscriptionQuoteResponse)(nil),            // 134: shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse
+	(*TradeTenantServiceConfirmSubscriptionResponse)(nil),             // 135: shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse
+	(*TradeTenantServiceListSubscriptionOrdersResponse)(nil),          // 136: shared.trade.v1.TradeTenantServiceListSubscriptionOrdersResponse
+	(*TradeTenantServiceGetSubscriptionOrderResponse)(nil),            // 137: shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse
+	(*TradeTenantServiceStartSubscriptionPaymentResponse)(nil),        // 138: shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentResponse
+	(*TradeTenantServiceResumeSubscriptionPaymentResponse)(nil),       // 139: shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentResponse
+	(*TradeTenantServiceCloseSubscriptionPaymentAttemptResponse)(nil), // 140: shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse
+	(*TradeTenantServiceRefreshSubscriptionPaymentResponse)(nil),      // 141: shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse
+	(*TradeTenantServiceCancelSubscriptionOrderResponse)(nil),         // 142: shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse
+	(*TradeTenantServicePreviewSubscriptionRefundResponse)(nil),       // 143: shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse
+	(*TradeTenantServiceRequestSubscriptionRefundResponse)(nil),       // 144: shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse
+	(*TradeTenantServiceConfirmSubscriptionAdjustmentResponse)(nil),   // 145: shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse
+	(*TradeTenantServiceGetSubscriptionAfterSaleResponse)(nil),        // 146: shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse
+	(*TradeTenantServiceWithdrawSubscriptionAfterSaleResponse)(nil),   // 147: shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse
+	(*TradeTenantServicePreviewSalesSubscriptionRefundResponse)(nil),  // 148: shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse
+	(*TradeTenantServiceRecordSubscriptionRefundResponse)(nil),        // 149: shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse
+	(*TradeTenantServiceReviewSubscriptionRefundResponse)(nil),        // 150: shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse
+	(*TradeTenantServiceApproveSubscriptionExceptionResponse)(nil),    // 151: shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse
 }
 var file_shared_trade_v1_service_tenant_proto_depIdxs = []int32{
 	0,   // 0: shared.trade.v1.TradeTenantService.Health:input_type -> shared.trade.v1.TradeTenantServiceHealthRequest
@@ -319,103 +322,105 @@ var file_shared_trade_v1_service_tenant_proto_depIdxs = []int32{
 	52,  // 52: shared.trade.v1.TradeTenantService.ReviewIssue:input_type -> shared.trade.v1.TradeTenantServiceReviewIssueRequest
 	53,  // 53: shared.trade.v1.TradeTenantService.ListChecks:input_type -> shared.trade.v1.TradeTenantServiceListChecksRequest
 	54,  // 54: shared.trade.v1.TradeTenantService.RecheckDay:input_type -> shared.trade.v1.TradeTenantServiceRecheckDayRequest
-	55,  // 55: shared.trade.v1.TradeTenantService.ListSubscriptionOffers:input_type -> shared.trade.v1.TradeTenantServiceListSubscriptionOffersRequest
-	56,  // 56: shared.trade.v1.TradeTenantService.CreateSubscriptionQuote:input_type -> shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteRequest
-	57,  // 57: shared.trade.v1.TradeTenantService.GetSubscriptionQuote:input_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteRequest
-	58,  // 58: shared.trade.v1.TradeTenantService.ConfirmSubscription:input_type -> shared.trade.v1.TradeTenantServiceConfirmSubscriptionRequest
-	59,  // 59: shared.trade.v1.TradeTenantService.ListSubscriptionOrders:input_type -> shared.trade.v1.TradeTenantServiceListSubscriptionOrdersRequest
-	60,  // 60: shared.trade.v1.TradeTenantService.GetSubscriptionOrder:input_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionOrderRequest
-	61,  // 61: shared.trade.v1.TradeTenantService.StartSubscriptionPayment:input_type -> shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentRequest
-	62,  // 62: shared.trade.v1.TradeTenantService.ResumeSubscriptionPayment:input_type -> shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentRequest
-	63,  // 63: shared.trade.v1.TradeTenantService.CloseSubscriptionPaymentAttempt:input_type -> shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptRequest
-	64,  // 64: shared.trade.v1.TradeTenantService.RefreshSubscriptionPayment:input_type -> shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentRequest
-	65,  // 65: shared.trade.v1.TradeTenantService.CancelSubscriptionOrder:input_type -> shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderRequest
-	66,  // 66: shared.trade.v1.TradeTenantService.PreviewSubscriptionRefund:input_type -> shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundRequest
-	67,  // 67: shared.trade.v1.TradeTenantService.RequestSubscriptionRefund:input_type -> shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundRequest
-	68,  // 68: shared.trade.v1.TradeTenantService.ConfirmSubscriptionAdjustment:input_type -> shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentRequest
-	69,  // 69: shared.trade.v1.TradeTenantService.GetSubscriptionAfterSale:input_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleRequest
-	70,  // 70: shared.trade.v1.TradeTenantService.WithdrawSubscriptionAfterSale:input_type -> shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleRequest
-	71,  // 71: shared.trade.v1.TradeTenantService.PreviewSalesSubscriptionRefund:input_type -> shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundRequest
-	72,  // 72: shared.trade.v1.TradeTenantService.RecordSubscriptionRefund:input_type -> shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundRequest
-	73,  // 73: shared.trade.v1.TradeTenantService.ReviewSubscriptionRefund:input_type -> shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundRequest
-	74,  // 74: shared.trade.v1.TradeTenantService.ApproveSubscriptionException:input_type -> shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionRequest
-	75,  // 75: shared.trade.v1.TradeTenantService.Health:output_type -> shared.trade.v1.TradeTenantServiceHealthResponse
-	76,  // 76: shared.trade.v1.TradeTenantService.GetShopRefundOwner:output_type -> shared.trade.v1.TradeTenantServiceGetShopRefundOwnerResponse
-	77,  // 77: shared.trade.v1.TradeTenantService.SetShopRefundOwner:output_type -> shared.trade.v1.TradeTenantServiceSetShopRefundOwnerResponse
-	78,  // 78: shared.trade.v1.TradeTenantService.ListTradePayments:output_type -> shared.trade.v1.TradeTenantServiceListTradePaymentsResponse
-	79,  // 79: shared.trade.v1.TradeTenantService.ListTradeRefunds:output_type -> shared.trade.v1.TradeTenantServiceListTradeRefundsResponse
-	80,  // 80: shared.trade.v1.TradeTenantService.ReviewTradeRefund:output_type -> shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse
-	81,  // 81: shared.trade.v1.TradeTenantService.ListTradeDifferences:output_type -> shared.trade.v1.TradeTenantServiceListTradeDifferencesResponse
-	82,  // 82: shared.trade.v1.TradeTenantService.ReviewTradeDifference:output_type -> shared.trade.v1.TradeTenantServiceReviewTradeDifferenceResponse
-	83,  // 83: shared.trade.v1.TradeTenantService.ListExternalPayoutReviews:output_type -> shared.trade.v1.TradeTenantServiceListExternalPayoutReviewsResponse
-	84,  // 84: shared.trade.v1.TradeTenantService.GetExternalPayoutReview:output_type -> shared.trade.v1.TradeTenantServiceGetExternalPayoutReviewResponse
-	85,  // 85: shared.trade.v1.TradeTenantService.PreparePayoutEvidence:output_type -> shared.trade.v1.TradeTenantServicePreparePayoutEvidenceResponse
-	86,  // 86: shared.trade.v1.TradeTenantService.PreviewPayoutEvidence:output_type -> shared.trade.v1.TradeTenantServicePreviewPayoutEvidenceResponse
-	87,  // 87: shared.trade.v1.TradeTenantService.SubmitPayoutEvidence:output_type -> shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceResponse
-	88,  // 88: shared.trade.v1.TradeTenantService.ReviewPayoutEvidence:output_type -> shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceResponse
-	89,  // 89: shared.trade.v1.TradeTenantService.CreateQuote:output_type -> shared.trade.v1.TradeTenantServiceCreateQuoteResponse
-	90,  // 90: shared.trade.v1.TradeTenantService.GetQuote:output_type -> shared.trade.v1.TradeTenantServiceGetQuoteResponse
-	91,  // 91: shared.trade.v1.TradeTenantService.ConfirmQuote:output_type -> shared.trade.v1.TradeTenantServiceConfirmQuoteResponse
-	92,  // 92: shared.trade.v1.TradeTenantService.ListMyOrders:output_type -> shared.trade.v1.TradeTenantServiceListMyOrdersResponse
-	93,  // 93: shared.trade.v1.TradeTenantService.GetMyOrder:output_type -> shared.trade.v1.TradeTenantServiceGetMyOrderResponse
-	94,  // 94: shared.trade.v1.TradeTenantService.ListPurchaseOrders:output_type -> shared.trade.v1.TradeTenantServiceListPurchaseOrdersResponse
-	95,  // 95: shared.trade.v1.TradeTenantService.GetPurchaseOrder:output_type -> shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse
-	96,  // 96: shared.trade.v1.TradeTenantService.StartPayment:output_type -> shared.trade.v1.TradeTenantServiceStartPaymentResponse
-	97,  // 97: shared.trade.v1.TradeTenantService.RefreshPayment:output_type -> shared.trade.v1.TradeTenantServiceRefreshPaymentResponse
-	98,  // 98: shared.trade.v1.TradeTenantService.ResumePayment:output_type -> shared.trade.v1.TradeTenantServiceResumePaymentResponse
-	99,  // 99: shared.trade.v1.TradeTenantService.ClosePaymentAttempt:output_type -> shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse
-	100, // 100: shared.trade.v1.TradeTenantService.ConfirmPayeeChange:output_type -> shared.trade.v1.TradeTenantServiceConfirmPayeeChangeResponse
-	101, // 101: shared.trade.v1.TradeTenantService.CancelPurchaseOrder:output_type -> shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse
-	102, // 102: shared.trade.v1.TradeTenantService.CancelMyOrder:output_type -> shared.trade.v1.TradeTenantServiceCancelMyOrderResponse
-	103, // 103: shared.trade.v1.TradeTenantService.AcceptServiceBatch:output_type -> shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse
-	104, // 104: shared.trade.v1.TradeTenantService.ListDeliveryBatches:output_type -> shared.trade.v1.TradeTenantServiceListDeliveryBatchesResponse
-	105, // 105: shared.trade.v1.TradeTenantService.IssuePickupPass:output_type -> shared.trade.v1.TradeTenantServiceIssuePickupPassResponse
-	106, // 106: shared.trade.v1.TradeTenantService.RevokePickupPass:output_type -> shared.trade.v1.TradeTenantServiceRevokePickupPassResponse
-	107, // 107: shared.trade.v1.TradeTenantService.DecideExtension:output_type -> shared.trade.v1.TradeTenantServiceDecideExtensionResponse
-	108, // 108: shared.trade.v1.TradeTenantService.GetShopCollection:output_type -> shared.trade.v1.TradeTenantServiceGetShopCollectionResponse
-	109, // 109: shared.trade.v1.TradeTenantService.SetShopCollection:output_type -> shared.trade.v1.TradeTenantServiceSetShopCollectionResponse
-	110, // 110: shared.trade.v1.TradeTenantService.SubmitMerchantUse:output_type -> shared.trade.v1.TradeTenantServiceSubmitMerchantUseResponse
-	111, // 111: shared.trade.v1.TradeTenantService.GetShopGate:output_type -> shared.trade.v1.TradeTenantServiceGetShopGateResponse
-	112, // 112: shared.trade.v1.TradeTenantService.CheckShopDrain:output_type -> shared.trade.v1.TradeTenantServiceCheckShopDrainResponse
-	113, // 113: shared.trade.v1.TradeTenantService.SetShopGate:output_type -> shared.trade.v1.TradeTenantServiceSetShopGateResponse
-	114, // 114: shared.trade.v1.TradeTenantService.ListSalesOrders:output_type -> shared.trade.v1.TradeTenantServiceListSalesOrdersResponse
-	115, // 115: shared.trade.v1.TradeTenantService.GetSalesOrder:output_type -> shared.trade.v1.TradeTenantServiceGetSalesOrderResponse
-	116, // 116: shared.trade.v1.TradeTenantService.SetServicePolicy:output_type -> shared.trade.v1.TradeTenantServiceSetServicePolicyResponse
-	117, // 117: shared.trade.v1.TradeTenantService.AcceptOrder:output_type -> shared.trade.v1.TradeTenantServiceAcceptOrderResponse
-	118, // 118: shared.trade.v1.TradeTenantService.RejectOrder:output_type -> shared.trade.v1.TradeTenantServiceRejectOrderResponse
-	119, // 119: shared.trade.v1.TradeTenantService.ProposeExtension:output_type -> shared.trade.v1.TradeTenantServiceProposeExtensionResponse
-	120, // 120: shared.trade.v1.TradeTenantService.ListSalesBatches:output_type -> shared.trade.v1.TradeTenantServiceListSalesBatchesResponse
-	121, // 121: shared.trade.v1.TradeTenantService.GetPurchaseAfterSale:output_type -> shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse
-	122, // 122: shared.trade.v1.TradeTenantService.ListAfterSales:output_type -> shared.trade.v1.TradeTenantServiceListAfterSalesResponse
-	123, // 123: shared.trade.v1.TradeTenantService.GetSalesAfterSale:output_type -> shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse
-	124, // 124: shared.trade.v1.TradeTenantService.ReviewAfterSale:output_type -> shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse
-	125, // 125: shared.trade.v1.TradeTenantService.ListIssues:output_type -> shared.trade.v1.TradeTenantServiceListIssuesResponse
-	126, // 126: shared.trade.v1.TradeTenantService.GetIssue:output_type -> shared.trade.v1.TradeTenantServiceGetIssueResponse
-	127, // 127: shared.trade.v1.TradeTenantService.ReviewIssue:output_type -> shared.trade.v1.TradeTenantServiceReviewIssueResponse
-	128, // 128: shared.trade.v1.TradeTenantService.ListChecks:output_type -> shared.trade.v1.TradeTenantServiceListChecksResponse
-	129, // 129: shared.trade.v1.TradeTenantService.RecheckDay:output_type -> shared.trade.v1.TradeTenantServiceRecheckDayResponse
-	130, // 130: shared.trade.v1.TradeTenantService.ListSubscriptionOffers:output_type -> shared.trade.v1.TradeTenantServiceListSubscriptionOffersResponse
-	131, // 131: shared.trade.v1.TradeTenantService.CreateSubscriptionQuote:output_type -> shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse
-	132, // 132: shared.trade.v1.TradeTenantService.GetSubscriptionQuote:output_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse
-	133, // 133: shared.trade.v1.TradeTenantService.ConfirmSubscription:output_type -> shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse
-	134, // 134: shared.trade.v1.TradeTenantService.ListSubscriptionOrders:output_type -> shared.trade.v1.TradeTenantServiceListSubscriptionOrdersResponse
-	135, // 135: shared.trade.v1.TradeTenantService.GetSubscriptionOrder:output_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse
-	136, // 136: shared.trade.v1.TradeTenantService.StartSubscriptionPayment:output_type -> shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentResponse
-	137, // 137: shared.trade.v1.TradeTenantService.ResumeSubscriptionPayment:output_type -> shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentResponse
-	138, // 138: shared.trade.v1.TradeTenantService.CloseSubscriptionPaymentAttempt:output_type -> shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse
-	139, // 139: shared.trade.v1.TradeTenantService.RefreshSubscriptionPayment:output_type -> shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse
-	140, // 140: shared.trade.v1.TradeTenantService.CancelSubscriptionOrder:output_type -> shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse
-	141, // 141: shared.trade.v1.TradeTenantService.PreviewSubscriptionRefund:output_type -> shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse
-	142, // 142: shared.trade.v1.TradeTenantService.RequestSubscriptionRefund:output_type -> shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse
-	143, // 143: shared.trade.v1.TradeTenantService.ConfirmSubscriptionAdjustment:output_type -> shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse
-	144, // 144: shared.trade.v1.TradeTenantService.GetSubscriptionAfterSale:output_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse
-	145, // 145: shared.trade.v1.TradeTenantService.WithdrawSubscriptionAfterSale:output_type -> shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse
-	146, // 146: shared.trade.v1.TradeTenantService.PreviewSalesSubscriptionRefund:output_type -> shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse
-	147, // 147: shared.trade.v1.TradeTenantService.RecordSubscriptionRefund:output_type -> shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse
-	148, // 148: shared.trade.v1.TradeTenantService.ReviewSubscriptionRefund:output_type -> shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse
-	149, // 149: shared.trade.v1.TradeTenantService.ApproveSubscriptionException:output_type -> shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse
-	75,  // [75:150] is the sub-list for method output_type
-	0,   // [0:75] is the sub-list for method input_type
+	55,  // 55: shared.trade.v1.TradeTenantService.GetTradeCapabilities:input_type -> shared.trade.v1.TradeTenantServiceGetTradeCapabilitiesRequest
+	56,  // 56: shared.trade.v1.TradeTenantService.ListSubscriptionOffers:input_type -> shared.trade.v1.TradeTenantServiceListSubscriptionOffersRequest
+	57,  // 57: shared.trade.v1.TradeTenantService.CreateSubscriptionQuote:input_type -> shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteRequest
+	58,  // 58: shared.trade.v1.TradeTenantService.GetSubscriptionQuote:input_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteRequest
+	59,  // 59: shared.trade.v1.TradeTenantService.ConfirmSubscription:input_type -> shared.trade.v1.TradeTenantServiceConfirmSubscriptionRequest
+	60,  // 60: shared.trade.v1.TradeTenantService.ListSubscriptionOrders:input_type -> shared.trade.v1.TradeTenantServiceListSubscriptionOrdersRequest
+	61,  // 61: shared.trade.v1.TradeTenantService.GetSubscriptionOrder:input_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionOrderRequest
+	62,  // 62: shared.trade.v1.TradeTenantService.StartSubscriptionPayment:input_type -> shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentRequest
+	63,  // 63: shared.trade.v1.TradeTenantService.ResumeSubscriptionPayment:input_type -> shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentRequest
+	64,  // 64: shared.trade.v1.TradeTenantService.CloseSubscriptionPaymentAttempt:input_type -> shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptRequest
+	65,  // 65: shared.trade.v1.TradeTenantService.RefreshSubscriptionPayment:input_type -> shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentRequest
+	66,  // 66: shared.trade.v1.TradeTenantService.CancelSubscriptionOrder:input_type -> shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderRequest
+	67,  // 67: shared.trade.v1.TradeTenantService.PreviewSubscriptionRefund:input_type -> shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundRequest
+	68,  // 68: shared.trade.v1.TradeTenantService.RequestSubscriptionRefund:input_type -> shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundRequest
+	69,  // 69: shared.trade.v1.TradeTenantService.ConfirmSubscriptionAdjustment:input_type -> shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentRequest
+	70,  // 70: shared.trade.v1.TradeTenantService.GetSubscriptionAfterSale:input_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleRequest
+	71,  // 71: shared.trade.v1.TradeTenantService.WithdrawSubscriptionAfterSale:input_type -> shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleRequest
+	72,  // 72: shared.trade.v1.TradeTenantService.PreviewSalesSubscriptionRefund:input_type -> shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundRequest
+	73,  // 73: shared.trade.v1.TradeTenantService.RecordSubscriptionRefund:input_type -> shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundRequest
+	74,  // 74: shared.trade.v1.TradeTenantService.ReviewSubscriptionRefund:input_type -> shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundRequest
+	75,  // 75: shared.trade.v1.TradeTenantService.ApproveSubscriptionException:input_type -> shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionRequest
+	76,  // 76: shared.trade.v1.TradeTenantService.Health:output_type -> shared.trade.v1.TradeTenantServiceHealthResponse
+	77,  // 77: shared.trade.v1.TradeTenantService.GetShopRefundOwner:output_type -> shared.trade.v1.TradeTenantServiceGetShopRefundOwnerResponse
+	78,  // 78: shared.trade.v1.TradeTenantService.SetShopRefundOwner:output_type -> shared.trade.v1.TradeTenantServiceSetShopRefundOwnerResponse
+	79,  // 79: shared.trade.v1.TradeTenantService.ListTradePayments:output_type -> shared.trade.v1.TradeTenantServiceListTradePaymentsResponse
+	80,  // 80: shared.trade.v1.TradeTenantService.ListTradeRefunds:output_type -> shared.trade.v1.TradeTenantServiceListTradeRefundsResponse
+	81,  // 81: shared.trade.v1.TradeTenantService.ReviewTradeRefund:output_type -> shared.trade.v1.TradeTenantServiceReviewTradeRefundResponse
+	82,  // 82: shared.trade.v1.TradeTenantService.ListTradeDifferences:output_type -> shared.trade.v1.TradeTenantServiceListTradeDifferencesResponse
+	83,  // 83: shared.trade.v1.TradeTenantService.ReviewTradeDifference:output_type -> shared.trade.v1.TradeTenantServiceReviewTradeDifferenceResponse
+	84,  // 84: shared.trade.v1.TradeTenantService.ListExternalPayoutReviews:output_type -> shared.trade.v1.TradeTenantServiceListExternalPayoutReviewsResponse
+	85,  // 85: shared.trade.v1.TradeTenantService.GetExternalPayoutReview:output_type -> shared.trade.v1.TradeTenantServiceGetExternalPayoutReviewResponse
+	86,  // 86: shared.trade.v1.TradeTenantService.PreparePayoutEvidence:output_type -> shared.trade.v1.TradeTenantServicePreparePayoutEvidenceResponse
+	87,  // 87: shared.trade.v1.TradeTenantService.PreviewPayoutEvidence:output_type -> shared.trade.v1.TradeTenantServicePreviewPayoutEvidenceResponse
+	88,  // 88: shared.trade.v1.TradeTenantService.SubmitPayoutEvidence:output_type -> shared.trade.v1.TradeTenantServiceSubmitPayoutEvidenceResponse
+	89,  // 89: shared.trade.v1.TradeTenantService.ReviewPayoutEvidence:output_type -> shared.trade.v1.TradeTenantServiceReviewPayoutEvidenceResponse
+	90,  // 90: shared.trade.v1.TradeTenantService.CreateQuote:output_type -> shared.trade.v1.TradeTenantServiceCreateQuoteResponse
+	91,  // 91: shared.trade.v1.TradeTenantService.GetQuote:output_type -> shared.trade.v1.TradeTenantServiceGetQuoteResponse
+	92,  // 92: shared.trade.v1.TradeTenantService.ConfirmQuote:output_type -> shared.trade.v1.TradeTenantServiceConfirmQuoteResponse
+	93,  // 93: shared.trade.v1.TradeTenantService.ListMyOrders:output_type -> shared.trade.v1.TradeTenantServiceListMyOrdersResponse
+	94,  // 94: shared.trade.v1.TradeTenantService.GetMyOrder:output_type -> shared.trade.v1.TradeTenantServiceGetMyOrderResponse
+	95,  // 95: shared.trade.v1.TradeTenantService.ListPurchaseOrders:output_type -> shared.trade.v1.TradeTenantServiceListPurchaseOrdersResponse
+	96,  // 96: shared.trade.v1.TradeTenantService.GetPurchaseOrder:output_type -> shared.trade.v1.TradeTenantServiceGetPurchaseOrderResponse
+	97,  // 97: shared.trade.v1.TradeTenantService.StartPayment:output_type -> shared.trade.v1.TradeTenantServiceStartPaymentResponse
+	98,  // 98: shared.trade.v1.TradeTenantService.RefreshPayment:output_type -> shared.trade.v1.TradeTenantServiceRefreshPaymentResponse
+	99,  // 99: shared.trade.v1.TradeTenantService.ResumePayment:output_type -> shared.trade.v1.TradeTenantServiceResumePaymentResponse
+	100, // 100: shared.trade.v1.TradeTenantService.ClosePaymentAttempt:output_type -> shared.trade.v1.TradeTenantServiceClosePaymentAttemptResponse
+	101, // 101: shared.trade.v1.TradeTenantService.ConfirmPayeeChange:output_type -> shared.trade.v1.TradeTenantServiceConfirmPayeeChangeResponse
+	102, // 102: shared.trade.v1.TradeTenantService.CancelPurchaseOrder:output_type -> shared.trade.v1.TradeTenantServiceCancelPurchaseOrderResponse
+	103, // 103: shared.trade.v1.TradeTenantService.CancelMyOrder:output_type -> shared.trade.v1.TradeTenantServiceCancelMyOrderResponse
+	104, // 104: shared.trade.v1.TradeTenantService.AcceptServiceBatch:output_type -> shared.trade.v1.TradeTenantServiceAcceptServiceBatchResponse
+	105, // 105: shared.trade.v1.TradeTenantService.ListDeliveryBatches:output_type -> shared.trade.v1.TradeTenantServiceListDeliveryBatchesResponse
+	106, // 106: shared.trade.v1.TradeTenantService.IssuePickupPass:output_type -> shared.trade.v1.TradeTenantServiceIssuePickupPassResponse
+	107, // 107: shared.trade.v1.TradeTenantService.RevokePickupPass:output_type -> shared.trade.v1.TradeTenantServiceRevokePickupPassResponse
+	108, // 108: shared.trade.v1.TradeTenantService.DecideExtension:output_type -> shared.trade.v1.TradeTenantServiceDecideExtensionResponse
+	109, // 109: shared.trade.v1.TradeTenantService.GetShopCollection:output_type -> shared.trade.v1.TradeTenantServiceGetShopCollectionResponse
+	110, // 110: shared.trade.v1.TradeTenantService.SetShopCollection:output_type -> shared.trade.v1.TradeTenantServiceSetShopCollectionResponse
+	111, // 111: shared.trade.v1.TradeTenantService.SubmitMerchantUse:output_type -> shared.trade.v1.TradeTenantServiceSubmitMerchantUseResponse
+	112, // 112: shared.trade.v1.TradeTenantService.GetShopGate:output_type -> shared.trade.v1.TradeTenantServiceGetShopGateResponse
+	113, // 113: shared.trade.v1.TradeTenantService.CheckShopDrain:output_type -> shared.trade.v1.TradeTenantServiceCheckShopDrainResponse
+	114, // 114: shared.trade.v1.TradeTenantService.SetShopGate:output_type -> shared.trade.v1.TradeTenantServiceSetShopGateResponse
+	115, // 115: shared.trade.v1.TradeTenantService.ListSalesOrders:output_type -> shared.trade.v1.TradeTenantServiceListSalesOrdersResponse
+	116, // 116: shared.trade.v1.TradeTenantService.GetSalesOrder:output_type -> shared.trade.v1.TradeTenantServiceGetSalesOrderResponse
+	117, // 117: shared.trade.v1.TradeTenantService.SetServicePolicy:output_type -> shared.trade.v1.TradeTenantServiceSetServicePolicyResponse
+	118, // 118: shared.trade.v1.TradeTenantService.AcceptOrder:output_type -> shared.trade.v1.TradeTenantServiceAcceptOrderResponse
+	119, // 119: shared.trade.v1.TradeTenantService.RejectOrder:output_type -> shared.trade.v1.TradeTenantServiceRejectOrderResponse
+	120, // 120: shared.trade.v1.TradeTenantService.ProposeExtension:output_type -> shared.trade.v1.TradeTenantServiceProposeExtensionResponse
+	121, // 121: shared.trade.v1.TradeTenantService.ListSalesBatches:output_type -> shared.trade.v1.TradeTenantServiceListSalesBatchesResponse
+	122, // 122: shared.trade.v1.TradeTenantService.GetPurchaseAfterSale:output_type -> shared.trade.v1.TradeTenantServiceGetPurchaseAfterSaleResponse
+	123, // 123: shared.trade.v1.TradeTenantService.ListAfterSales:output_type -> shared.trade.v1.TradeTenantServiceListAfterSalesResponse
+	124, // 124: shared.trade.v1.TradeTenantService.GetSalesAfterSale:output_type -> shared.trade.v1.TradeTenantServiceGetSalesAfterSaleResponse
+	125, // 125: shared.trade.v1.TradeTenantService.ReviewAfterSale:output_type -> shared.trade.v1.TradeTenantServiceReviewAfterSaleResponse
+	126, // 126: shared.trade.v1.TradeTenantService.ListIssues:output_type -> shared.trade.v1.TradeTenantServiceListIssuesResponse
+	127, // 127: shared.trade.v1.TradeTenantService.GetIssue:output_type -> shared.trade.v1.TradeTenantServiceGetIssueResponse
+	128, // 128: shared.trade.v1.TradeTenantService.ReviewIssue:output_type -> shared.trade.v1.TradeTenantServiceReviewIssueResponse
+	129, // 129: shared.trade.v1.TradeTenantService.ListChecks:output_type -> shared.trade.v1.TradeTenantServiceListChecksResponse
+	130, // 130: shared.trade.v1.TradeTenantService.RecheckDay:output_type -> shared.trade.v1.TradeTenantServiceRecheckDayResponse
+	131, // 131: shared.trade.v1.TradeTenantService.GetTradeCapabilities:output_type -> shared.trade.v1.TradeTenantServiceGetTradeCapabilitiesResponse
+	132, // 132: shared.trade.v1.TradeTenantService.ListSubscriptionOffers:output_type -> shared.trade.v1.TradeTenantServiceListSubscriptionOffersResponse
+	133, // 133: shared.trade.v1.TradeTenantService.CreateSubscriptionQuote:output_type -> shared.trade.v1.TradeTenantServiceCreateSubscriptionQuoteResponse
+	134, // 134: shared.trade.v1.TradeTenantService.GetSubscriptionQuote:output_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionQuoteResponse
+	135, // 135: shared.trade.v1.TradeTenantService.ConfirmSubscription:output_type -> shared.trade.v1.TradeTenantServiceConfirmSubscriptionResponse
+	136, // 136: shared.trade.v1.TradeTenantService.ListSubscriptionOrders:output_type -> shared.trade.v1.TradeTenantServiceListSubscriptionOrdersResponse
+	137, // 137: shared.trade.v1.TradeTenantService.GetSubscriptionOrder:output_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionOrderResponse
+	138, // 138: shared.trade.v1.TradeTenantService.StartSubscriptionPayment:output_type -> shared.trade.v1.TradeTenantServiceStartSubscriptionPaymentResponse
+	139, // 139: shared.trade.v1.TradeTenantService.ResumeSubscriptionPayment:output_type -> shared.trade.v1.TradeTenantServiceResumeSubscriptionPaymentResponse
+	140, // 140: shared.trade.v1.TradeTenantService.CloseSubscriptionPaymentAttempt:output_type -> shared.trade.v1.TradeTenantServiceCloseSubscriptionPaymentAttemptResponse
+	141, // 141: shared.trade.v1.TradeTenantService.RefreshSubscriptionPayment:output_type -> shared.trade.v1.TradeTenantServiceRefreshSubscriptionPaymentResponse
+	142, // 142: shared.trade.v1.TradeTenantService.CancelSubscriptionOrder:output_type -> shared.trade.v1.TradeTenantServiceCancelSubscriptionOrderResponse
+	143, // 143: shared.trade.v1.TradeTenantService.PreviewSubscriptionRefund:output_type -> shared.trade.v1.TradeTenantServicePreviewSubscriptionRefundResponse
+	144, // 144: shared.trade.v1.TradeTenantService.RequestSubscriptionRefund:output_type -> shared.trade.v1.TradeTenantServiceRequestSubscriptionRefundResponse
+	145, // 145: shared.trade.v1.TradeTenantService.ConfirmSubscriptionAdjustment:output_type -> shared.trade.v1.TradeTenantServiceConfirmSubscriptionAdjustmentResponse
+	146, // 146: shared.trade.v1.TradeTenantService.GetSubscriptionAfterSale:output_type -> shared.trade.v1.TradeTenantServiceGetSubscriptionAfterSaleResponse
+	147, // 147: shared.trade.v1.TradeTenantService.WithdrawSubscriptionAfterSale:output_type -> shared.trade.v1.TradeTenantServiceWithdrawSubscriptionAfterSaleResponse
+	148, // 148: shared.trade.v1.TradeTenantService.PreviewSalesSubscriptionRefund:output_type -> shared.trade.v1.TradeTenantServicePreviewSalesSubscriptionRefundResponse
+	149, // 149: shared.trade.v1.TradeTenantService.RecordSubscriptionRefund:output_type -> shared.trade.v1.TradeTenantServiceRecordSubscriptionRefundResponse
+	150, // 150: shared.trade.v1.TradeTenantService.ReviewSubscriptionRefund:output_type -> shared.trade.v1.TradeTenantServiceReviewSubscriptionRefundResponse
+	151, // 151: shared.trade.v1.TradeTenantService.ApproveSubscriptionException:output_type -> shared.trade.v1.TradeTenantServiceApproveSubscriptionExceptionResponse
+	76,  // [76:152] is the sub-list for method output_type
+	0,   // [0:76] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

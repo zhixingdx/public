@@ -74,6 +74,30 @@ service AiTenantService {
       body: "*"
     };
   }
+  // 批量启用Agent
+  // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc EnableAgents(AiTenantServiceEnableAgentsRequest) returns (AiTenantServiceEnableAgentsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/agents:enable"
+      body: "*"
+    };
+  }
+  // 批量禁用Agent
+  // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc DisableAgents(AiTenantServiceDisableAgentsRequest) returns (AiTenantServiceDisableAgentsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/agents:disable"
+      body: "*"
+    };
+  }
   // 创建或克隆Agent草稿
   // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc CreateAgentDraft(AiTenantServiceCreateAgentDraftRequest) returns (AiTenantServiceCreateAgentDraftResponse) {

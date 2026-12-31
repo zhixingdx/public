@@ -532,6 +532,54 @@ service MemberTenantService {
       body: "*"
     };
   }
+  // 登记会员登录名。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc CreateMemberAccount(MemberTenantServiceCreateMemberAccountRequest) returns (MemberTenantServiceCreateMemberAccountResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/member/memberAccounts"
+      body: "*"
+    };
+  }
+  // 更名会员登录名。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc RenameMemberAccount(MemberTenantServiceRenameMemberAccountRequest) returns (MemberTenantServiceRenameMemberAccountResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/member/memberAccounts/{id}:rename"
+      body: "*"
+    };
+  }
+  // 登记停用的会员身份。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc RegisterMemberIdentity(MemberTenantServiceRegisterMemberIdentityRequest) returns (MemberTenantServiceRegisterMemberIdentityResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/member/identities:register"
+      body: "*"
+    };
+  }
+  // 修改会员身份的展示资料。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc EditIdentityProfile(MemberTenantServiceEditIdentityProfileRequest) returns (MemberTenantServiceEditIdentityProfileResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/member/identities/{id}:editProfile"
+      body: "*"
+    };
+  }
   // 获取本租户认证配置
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc GetAuthSettings(MemberTenantServiceGetAuthSettingsRequest) returns (MemberTenantServiceGetAuthSettingsResponse) {

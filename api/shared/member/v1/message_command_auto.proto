@@ -12,6 +12,54 @@ import "shared/member/v1/message_member.proto";
 import "shared/member/v1/message_preference.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/member/v1;memberv1";
+message MemberTenantServiceCreateMemberAccountRequest {
+  string name = 1 [(buf.validate.field).string = {
+    min_len: 4
+    max_len: 63
+  }];
+}
+message MemberTenantServiceCreateMemberAccountResponse {
+  string id = 1;
+}
+message MemberTenantServiceRenameMemberAccountRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string name = 2 [(buf.validate.field).string = {
+    min_len: 4
+    max_len: 63
+  }];
+}
+message MemberTenantServiceRenameMemberAccountResponse {
+  string id = 1;
+}
+message MemberTenantServiceRegisterMemberIdentityRequest {
+  string member_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string code = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  optional string nickname = 3 [(buf.validate.field).string.max_len = 63];
+  optional string bio = 4 [(buf.validate.field).string.max_len = 255];
+}
+message MemberTenantServiceRegisterMemberIdentityResponse {
+  string id = 1;
+}
+message MemberTenantServiceEditIdentityProfileRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  optional string nickname = 2 [(buf.validate.field).string.max_len = 63];
+  optional string bio = 3 [(buf.validate.field).string.max_len = 255];
+}
+message MemberTenantServiceEditIdentityProfileResponse {
+  string id = 1;
+}
 message MemberTenantServiceGetAuthSettingsRequest {}
 message MemberTenantServiceGetAuthSettingsResponse {
   string id = 1;

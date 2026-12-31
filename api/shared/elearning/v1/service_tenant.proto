@@ -393,6 +393,19 @@ service ElearningTenantService {
       body: "*"
     };
   }
+  // 查询本单位未送审草稿占用，不返回草稿内容
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ListCourseDraftLocks(ElearningTenantServiceListCourseDraftLocksRequest) returns (ElearningTenantServiceListCourseDraftLocksResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/elearning/courseDraftLocks:list"
+      body: "*"
+    };
+  }
   // 清理失权草稿
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc CleanCourseDraft(ElearningTenantServiceCleanCourseDraftRequest) returns (ElearningTenantServiceCleanCourseDraftResponse) {

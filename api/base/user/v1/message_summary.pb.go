@@ -251,15 +251,17 @@ func (x *UserSummaryPage) GetTotalPages() int32 {
 
 // 平台全局应用摘要不含小程序、授权配置、扩展和负责人信息。
 type AppSummary struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	Channel       string                 `protobuf:"bytes,3,opt,name=channel,proto3" json:"channel,omitempty"`
-	Platform      string                 `protobuf:"bytes,4,opt,name=platform,proto3" json:"platform,omitempty"`
-	IsInternal    bool                   `protobuf:"varint,5,opt,name=is_internal,json=isInternal,proto3" json:"is_internal,omitempty"`
-	Switch        bool                   `protobuf:"varint,6,opt,name=switch,proto3" json:"switch,omitempty"`
-	CreateTime    *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Id         string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title      string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Channel    string                 `protobuf:"bytes,3,opt,name=channel,proto3" json:"channel,omitempty"`
+	Platform   string                 `protobuf:"bytes,4,opt,name=platform,proto3" json:"platform,omitempty"`
+	IsInternal bool                   `protobuf:"varint,5,opt,name=is_internal,json=isInternal,proto3" json:"is_internal,omitempty"`
+	Switch     bool                   `protobuf:"varint,6,opt,name=switch,proto3" json:"switch,omitempty"`
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// 是否属于普通展示应用。动作仍须相应员工权限。
+	DisplayOnly   bool `protobuf:"varint,9,opt,name=display_only,json=displayOnly,proto3" json:"display_only,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -350,6 +352,13 @@ func (x *AppSummary) GetUpdateTime() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *AppSummary) GetDisplayOnly() bool {
+	if x != nil {
+		return x.DisplayOnly
+	}
+	return false
+}
+
 // 分页和总数都排除小程序。
 type AppSummaryPage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -427,6 +436,202 @@ func (x *AppSummaryPage) GetTotalPages() int32 {
 	return 0
 }
 
+// 仅登记普通展示应用，服务端固定为停用。
+type CreateDisplayAppRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Title         string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
+	Channel       string                 `protobuf:"bytes,2,opt,name=channel,proto3" json:"channel,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateDisplayAppRequest) Reset() {
+	*x = CreateDisplayAppRequest{}
+	mi := &file_base_user_v1_message_summary_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateDisplayAppRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateDisplayAppRequest) ProtoMessage() {}
+
+func (x *CreateDisplayAppRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_message_summary_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateDisplayAppRequest.ProtoReflect.Descriptor instead.
+func (*CreateDisplayAppRequest) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_message_summary_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *CreateDisplayAppRequest) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *CreateDisplayAppRequest) GetChannel() string {
+	if x != nil {
+		return x.Channel
+	}
+	return ""
+}
+
+// 只修改普通展示应用，不接收其他身份或认证字段。
+type RenameDisplayAppRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RenameDisplayAppRequest) Reset() {
+	*x = RenameDisplayAppRequest{}
+	mi := &file_base_user_v1_message_summary_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RenameDisplayAppRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RenameDisplayAppRequest) ProtoMessage() {}
+
+func (x *RenameDisplayAppRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_message_summary_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RenameDisplayAppRequest.ProtoReflect.Descriptor instead.
+func (*RenameDisplayAppRequest) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_message_summary_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *RenameDisplayAppRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *RenameDisplayAppRequest) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+// 写入后按编号、独立读取权限核验。
+type DisplayAppReceipt struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DisplayAppReceipt) Reset() {
+	*x = DisplayAppReceipt{}
+	mi := &file_base_user_v1_message_summary_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DisplayAppReceipt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DisplayAppReceipt) ProtoMessage() {}
+
+func (x *DisplayAppReceipt) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_message_summary_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DisplayAppReceipt.ProtoReflect.Descriptor instead.
+func (*DisplayAppReceipt) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_message_summary_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *DisplayAppReceipt) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+// 单次授权只操作一项展示应用。
+type DisplayAppSelection struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DisplayAppSelection) Reset() {
+	*x = DisplayAppSelection{}
+	mi := &file_base_user_v1_message_summary_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DisplayAppSelection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DisplayAppSelection) ProtoMessage() {}
+
+func (x *DisplayAppSelection) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_message_summary_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DisplayAppSelection.ProtoReflect.Descriptor instead.
+func (*DisplayAppSelection) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_message_summary_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *DisplayAppSelection) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 var File_base_user_v1_message_summary_proto protoreflect.FileDescriptor
 
 const file_base_user_v1_message_summary_proto_rawDesc = "" +
@@ -455,7 +660,7 @@ const file_base_user_v1_message_summary_proto_rawDesc = "" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\x9b\x02\n" +
+	"totalPages\"\xbe\x02\n" +
 	"\n" +
 	"AppSummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
@@ -468,14 +673,25 @@ const file_base_user_v1_message_summary_proto_rawDesc = "" +
 	"\vcreate_time\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12;\n" +
 	"\vupdate_time\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"\xa6\x01\n" +
+	"updateTime\x12!\n" +
+	"\fdisplay_only\x18\t \x01(\bR\vdisplayOnly\"\xa6\x01\n" +
 	"\x0eAppSummaryPage\x12,\n" +
 	"\x04data\x18\x01 \x03(\v2\x18.base.user.v1.AppSummaryR\x04data\x12\x14\n" +
 	"\x05count\x18\x02 \x01(\x03R\x05count\x12\x12\n" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPagesB5Z3github.com/zhixingdx/public/api/base/user/v1;userv1b\x06proto3"
+	"totalPages\"y\n" +
+	"\x17CreateDisplayAppRequest\x12\x1f\n" +
+	"\x05title\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x05title\x12=\n" +
+	"\achannel\x18\x02 \x01(\tB#\xbaH r\x1eR\x03webR\x03appR\x02h5R\x05embedR\adesktopR\achannel\"U\n" +
+	"\x17RenameDisplayAppRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12\x1f\n" +
+	"\x05title\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x05title\"#\n" +
+	"\x11DisplayAppReceipt\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\";\n" +
+	"\x13DisplayAppSelection\x12$\n" +
+	"\x03ids\x18\x01 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\x01\"\x06r\x04 \x01(\x0fR\x03idsB5Z3github.com/zhixingdx/public/api/base/user/v1;userv1b\x06proto3"
 
 var (
 	file_base_user_v1_message_summary_proto_rawDescOnce sync.Once
@@ -489,21 +705,25 @@ func file_base_user_v1_message_summary_proto_rawDescGZIP() []byte {
 	return file_base_user_v1_message_summary_proto_rawDescData
 }
 
-var file_base_user_v1_message_summary_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_base_user_v1_message_summary_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_base_user_v1_message_summary_proto_goTypes = []any{
-	(*SummaryQuery)(nil),          // 0: base.user.v1.SummaryQuery
-	(*UserSummary)(nil),           // 1: base.user.v1.UserSummary
-	(*UserSummaryPage)(nil),       // 2: base.user.v1.UserSummaryPage
-	(*AppSummary)(nil),            // 3: base.user.v1.AppSummary
-	(*AppSummaryPage)(nil),        // 4: base.user.v1.AppSummaryPage
-	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
+	(*SummaryQuery)(nil),            // 0: base.user.v1.SummaryQuery
+	(*UserSummary)(nil),             // 1: base.user.v1.UserSummary
+	(*UserSummaryPage)(nil),         // 2: base.user.v1.UserSummaryPage
+	(*AppSummary)(nil),              // 3: base.user.v1.AppSummary
+	(*AppSummaryPage)(nil),          // 4: base.user.v1.AppSummaryPage
+	(*CreateDisplayAppRequest)(nil), // 5: base.user.v1.CreateDisplayAppRequest
+	(*RenameDisplayAppRequest)(nil), // 6: base.user.v1.RenameDisplayAppRequest
+	(*DisplayAppReceipt)(nil),       // 7: base.user.v1.DisplayAppReceipt
+	(*DisplayAppSelection)(nil),     // 8: base.user.v1.DisplayAppSelection
+	(*timestamppb.Timestamp)(nil),   // 9: google.protobuf.Timestamp
 }
 var file_base_user_v1_message_summary_proto_depIdxs = []int32{
-	5, // 0: base.user.v1.UserSummary.create_time:type_name -> google.protobuf.Timestamp
-	5, // 1: base.user.v1.UserSummary.update_time:type_name -> google.protobuf.Timestamp
+	9, // 0: base.user.v1.UserSummary.create_time:type_name -> google.protobuf.Timestamp
+	9, // 1: base.user.v1.UserSummary.update_time:type_name -> google.protobuf.Timestamp
 	1, // 2: base.user.v1.UserSummaryPage.data:type_name -> base.user.v1.UserSummary
-	5, // 3: base.user.v1.AppSummary.create_time:type_name -> google.protobuf.Timestamp
-	5, // 4: base.user.v1.AppSummary.update_time:type_name -> google.protobuf.Timestamp
+	9, // 3: base.user.v1.AppSummary.create_time:type_name -> google.protobuf.Timestamp
+	9, // 4: base.user.v1.AppSummary.update_time:type_name -> google.protobuf.Timestamp
 	3, // 5: base.user.v1.AppSummaryPage.data:type_name -> base.user.v1.AppSummary
 	6, // [6:6] is the sub-list for method output_type
 	6, // [6:6] is the sub-list for method input_type
@@ -524,7 +744,7 @@ func file_base_user_v1_message_summary_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_user_v1_message_summary_proto_rawDesc), len(file_base_user_v1_message_summary_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

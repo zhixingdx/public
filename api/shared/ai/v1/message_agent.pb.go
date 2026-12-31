@@ -3635,11 +3635,13 @@ func (x *AgentPublicationSummary) GetUpdatedAt() *timestamppb.Timestamp {
 }
 
 type ListAgentPublicationsReply struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*AgentPublicationSummary `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Next          string                     `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state protoimpl.MessageState     `protogen:"open.v1"`
+	Data  []*AgentPublicationSummary `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next  string                     `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	// 由服务端判定当前单位能否管理跨租户授权，具体操作仍独立鉴权。
+	OfficialTenant bool `protobuf:"varint,3,opt,name=official_tenant,json=officialTenant,proto3" json:"official_tenant,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ListAgentPublicationsReply) Reset() {
@@ -3684,6 +3686,13 @@ func (x *ListAgentPublicationsReply) GetNext() string {
 		return x.Next
 	}
 	return ""
+}
+
+func (x *ListAgentPublicationsReply) GetOfficialTenant() bool {
+	if x != nil {
+		return x.OfficialTenant
+	}
+	return false
 }
 
 type ListPlazaAgentsRequest struct {
@@ -22854,10 +22863,11 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"\vusage_count\x18\r \x01(\x03R\n" +
 	"usageCount\x129\n" +
 	"\n" +
-	"updated_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"k\n" +
+	"updated_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x94\x01\n" +
 	"\x1aListAgentPublicationsReply\x129\n" +
 	"\x04data\x18\x01 \x03(\v2%.shared.ai.v1.AgentPublicationSummaryR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xc7\x01\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\x12'\n" +
+	"\x0fofficial_tenant\x18\x03 \x01(\bR\x0eofficialTenant\"\xc7\x01\n" +
 	"\x16ListPlazaAgentsRequest\x12#\n" +
 	"\bcategory\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18@R\bcategory\x12\"\n" +
 	"\akeyword\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\akeyword\x12#\n" +

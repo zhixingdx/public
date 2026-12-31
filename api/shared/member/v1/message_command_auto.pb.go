@@ -29,6 +29,406 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type MemberTenantServiceCreateMemberAccountRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberTenantServiceCreateMemberAccountRequest) Reset() {
+	*x = MemberTenantServiceCreateMemberAccountRequest{}
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberTenantServiceCreateMemberAccountRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberTenantServiceCreateMemberAccountRequest) ProtoMessage() {}
+
+func (x *MemberTenantServiceCreateMemberAccountRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberTenantServiceCreateMemberAccountRequest.ProtoReflect.Descriptor instead.
+func (*MemberTenantServiceCreateMemberAccountRequest) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *MemberTenantServiceCreateMemberAccountRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type MemberTenantServiceCreateMemberAccountResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberTenantServiceCreateMemberAccountResponse) Reset() {
+	*x = MemberTenantServiceCreateMemberAccountResponse{}
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberTenantServiceCreateMemberAccountResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberTenantServiceCreateMemberAccountResponse) ProtoMessage() {}
+
+func (x *MemberTenantServiceCreateMemberAccountResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberTenantServiceCreateMemberAccountResponse.ProtoReflect.Descriptor instead.
+func (*MemberTenantServiceCreateMemberAccountResponse) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *MemberTenantServiceCreateMemberAccountResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MemberTenantServiceRenameMemberAccountRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberTenantServiceRenameMemberAccountRequest) Reset() {
+	*x = MemberTenantServiceRenameMemberAccountRequest{}
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberTenantServiceRenameMemberAccountRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberTenantServiceRenameMemberAccountRequest) ProtoMessage() {}
+
+func (x *MemberTenantServiceRenameMemberAccountRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberTenantServiceRenameMemberAccountRequest.ProtoReflect.Descriptor instead.
+func (*MemberTenantServiceRenameMemberAccountRequest) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *MemberTenantServiceRenameMemberAccountRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *MemberTenantServiceRenameMemberAccountRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type MemberTenantServiceRenameMemberAccountResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberTenantServiceRenameMemberAccountResponse) Reset() {
+	*x = MemberTenantServiceRenameMemberAccountResponse{}
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberTenantServiceRenameMemberAccountResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberTenantServiceRenameMemberAccountResponse) ProtoMessage() {}
+
+func (x *MemberTenantServiceRenameMemberAccountResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberTenantServiceRenameMemberAccountResponse.ProtoReflect.Descriptor instead.
+func (*MemberTenantServiceRenameMemberAccountResponse) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *MemberTenantServiceRenameMemberAccountResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MemberTenantServiceRegisterMemberIdentityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MemberId      string                 `protobuf:"bytes,1,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
+	Code          string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	Nickname      *string                `protobuf:"bytes,3,opt,name=nickname,proto3,oneof" json:"nickname,omitempty"`
+	Bio           *string                `protobuf:"bytes,4,opt,name=bio,proto3,oneof" json:"bio,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberTenantServiceRegisterMemberIdentityRequest) Reset() {
+	*x = MemberTenantServiceRegisterMemberIdentityRequest{}
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberTenantServiceRegisterMemberIdentityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberTenantServiceRegisterMemberIdentityRequest) ProtoMessage() {}
+
+func (x *MemberTenantServiceRegisterMemberIdentityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberTenantServiceRegisterMemberIdentityRequest.ProtoReflect.Descriptor instead.
+func (*MemberTenantServiceRegisterMemberIdentityRequest) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *MemberTenantServiceRegisterMemberIdentityRequest) GetMemberId() string {
+	if x != nil {
+		return x.MemberId
+	}
+	return ""
+}
+
+func (x *MemberTenantServiceRegisterMemberIdentityRequest) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *MemberTenantServiceRegisterMemberIdentityRequest) GetNickname() string {
+	if x != nil && x.Nickname != nil {
+		return *x.Nickname
+	}
+	return ""
+}
+
+func (x *MemberTenantServiceRegisterMemberIdentityRequest) GetBio() string {
+	if x != nil && x.Bio != nil {
+		return *x.Bio
+	}
+	return ""
+}
+
+type MemberTenantServiceRegisterMemberIdentityResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberTenantServiceRegisterMemberIdentityResponse) Reset() {
+	*x = MemberTenantServiceRegisterMemberIdentityResponse{}
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberTenantServiceRegisterMemberIdentityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberTenantServiceRegisterMemberIdentityResponse) ProtoMessage() {}
+
+func (x *MemberTenantServiceRegisterMemberIdentityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberTenantServiceRegisterMemberIdentityResponse.ProtoReflect.Descriptor instead.
+func (*MemberTenantServiceRegisterMemberIdentityResponse) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *MemberTenantServiceRegisterMemberIdentityResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MemberTenantServiceEditIdentityProfileRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Nickname      *string                `protobuf:"bytes,2,opt,name=nickname,proto3,oneof" json:"nickname,omitempty"`
+	Bio           *string                `protobuf:"bytes,3,opt,name=bio,proto3,oneof" json:"bio,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberTenantServiceEditIdentityProfileRequest) Reset() {
+	*x = MemberTenantServiceEditIdentityProfileRequest{}
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberTenantServiceEditIdentityProfileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberTenantServiceEditIdentityProfileRequest) ProtoMessage() {}
+
+func (x *MemberTenantServiceEditIdentityProfileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberTenantServiceEditIdentityProfileRequest.ProtoReflect.Descriptor instead.
+func (*MemberTenantServiceEditIdentityProfileRequest) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *MemberTenantServiceEditIdentityProfileRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *MemberTenantServiceEditIdentityProfileRequest) GetNickname() string {
+	if x != nil && x.Nickname != nil {
+		return *x.Nickname
+	}
+	return ""
+}
+
+func (x *MemberTenantServiceEditIdentityProfileRequest) GetBio() string {
+	if x != nil && x.Bio != nil {
+		return *x.Bio
+	}
+	return ""
+}
+
+type MemberTenantServiceEditIdentityProfileResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberTenantServiceEditIdentityProfileResponse) Reset() {
+	*x = MemberTenantServiceEditIdentityProfileResponse{}
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberTenantServiceEditIdentityProfileResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberTenantServiceEditIdentityProfileResponse) ProtoMessage() {}
+
+func (x *MemberTenantServiceEditIdentityProfileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberTenantServiceEditIdentityProfileResponse.ProtoReflect.Descriptor instead.
+func (*MemberTenantServiceEditIdentityProfileResponse) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *MemberTenantServiceEditIdentityProfileResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
 type MemberTenantServiceGetAuthSettingsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -37,7 +437,7 @@ type MemberTenantServiceGetAuthSettingsRequest struct {
 
 func (x *MemberTenantServiceGetAuthSettingsRequest) Reset() {
 	*x = MemberTenantServiceGetAuthSettingsRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[0]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -49,7 +449,7 @@ func (x *MemberTenantServiceGetAuthSettingsRequest) String() string {
 func (*MemberTenantServiceGetAuthSettingsRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceGetAuthSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[0]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -62,7 +462,7 @@ func (x *MemberTenantServiceGetAuthSettingsRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberTenantServiceGetAuthSettingsRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceGetAuthSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{0}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
 }
 
 type MemberTenantServiceGetAuthSettingsResponse struct {
@@ -78,7 +478,7 @@ type MemberTenantServiceGetAuthSettingsResponse struct {
 
 func (x *MemberTenantServiceGetAuthSettingsResponse) Reset() {
 	*x = MemberTenantServiceGetAuthSettingsResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[1]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -90,7 +490,7 @@ func (x *MemberTenantServiceGetAuthSettingsResponse) String() string {
 func (*MemberTenantServiceGetAuthSettingsResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceGetAuthSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[1]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -103,7 +503,7 @@ func (x *MemberTenantServiceGetAuthSettingsResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberTenantServiceGetAuthSettingsResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceGetAuthSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{1}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *MemberTenantServiceGetAuthSettingsResponse) GetId() string {
@@ -152,7 +552,7 @@ type MemberTenantServiceReplaceAuthSettingsRequest struct {
 
 func (x *MemberTenantServiceReplaceAuthSettingsRequest) Reset() {
 	*x = MemberTenantServiceReplaceAuthSettingsRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[2]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -164,7 +564,7 @@ func (x *MemberTenantServiceReplaceAuthSettingsRequest) String() string {
 func (*MemberTenantServiceReplaceAuthSettingsRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceReplaceAuthSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[2]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -177,7 +577,7 @@ func (x *MemberTenantServiceReplaceAuthSettingsRequest) ProtoReflect() protorefl
 
 // Deprecated: Use MemberTenantServiceReplaceAuthSettingsRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceReplaceAuthSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{2}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *MemberTenantServiceReplaceAuthSettingsRequest) GetRegister() *RegisterConfig {
@@ -214,7 +614,7 @@ type MemberTenantServiceReplaceAuthSettingsResponse struct {
 
 func (x *MemberTenantServiceReplaceAuthSettingsResponse) Reset() {
 	*x = MemberTenantServiceReplaceAuthSettingsResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[3]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -226,7 +626,7 @@ func (x *MemberTenantServiceReplaceAuthSettingsResponse) String() string {
 func (*MemberTenantServiceReplaceAuthSettingsResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceReplaceAuthSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[3]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -239,7 +639,7 @@ func (x *MemberTenantServiceReplaceAuthSettingsResponse) ProtoReflect() protoref
 
 // Deprecated: Use MemberTenantServiceReplaceAuthSettingsResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceReplaceAuthSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{3}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *MemberTenantServiceReplaceAuthSettingsResponse) GetId() string {
@@ -286,7 +686,7 @@ type MemberTenantServiceCreatePasswordKeyRequest struct {
 
 func (x *MemberTenantServiceCreatePasswordKeyRequest) Reset() {
 	*x = MemberTenantServiceCreatePasswordKeyRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[4]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -298,7 +698,7 @@ func (x *MemberTenantServiceCreatePasswordKeyRequest) String() string {
 func (*MemberTenantServiceCreatePasswordKeyRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceCreatePasswordKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[4]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -311,7 +711,7 @@ func (x *MemberTenantServiceCreatePasswordKeyRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use MemberTenantServiceCreatePasswordKeyRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCreatePasswordKeyRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{4}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *MemberTenantServiceCreatePasswordKeyRequest) GetAction() string {
@@ -338,7 +738,7 @@ type MemberTenantServiceCreatePasswordKeyResponse struct {
 
 func (x *MemberTenantServiceCreatePasswordKeyResponse) Reset() {
 	*x = MemberTenantServiceCreatePasswordKeyResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[5]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -350,7 +750,7 @@ func (x *MemberTenantServiceCreatePasswordKeyResponse) String() string {
 func (*MemberTenantServiceCreatePasswordKeyResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceCreatePasswordKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[5]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -363,7 +763,7 @@ func (x *MemberTenantServiceCreatePasswordKeyResponse) ProtoReflect() protorefle
 
 // Deprecated: Use MemberTenantServiceCreatePasswordKeyResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCreatePasswordKeyResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{5}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *MemberTenantServiceCreatePasswordKeyResponse) GetKid() string {
@@ -439,7 +839,7 @@ type MemberTenantServiceResetMemberPasswordRequest struct {
 
 func (x *MemberTenantServiceResetMemberPasswordRequest) Reset() {
 	*x = MemberTenantServiceResetMemberPasswordRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -451,7 +851,7 @@ func (x *MemberTenantServiceResetMemberPasswordRequest) String() string {
 func (*MemberTenantServiceResetMemberPasswordRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceResetMemberPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[6]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -464,7 +864,7 @@ func (x *MemberTenantServiceResetMemberPasswordRequest) ProtoReflect() protorefl
 
 // Deprecated: Use MemberTenantServiceResetMemberPasswordRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceResetMemberPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{6}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *MemberTenantServiceResetMemberPasswordRequest) GetId() string {
@@ -490,7 +890,7 @@ type MemberTenantServiceResetMemberPasswordResponse struct {
 
 func (x *MemberTenantServiceResetMemberPasswordResponse) Reset() {
 	*x = MemberTenantServiceResetMemberPasswordResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -502,7 +902,7 @@ func (x *MemberTenantServiceResetMemberPasswordResponse) String() string {
 func (*MemberTenantServiceResetMemberPasswordResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceResetMemberPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[7]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -515,7 +915,7 @@ func (x *MemberTenantServiceResetMemberPasswordResponse) ProtoReflect() protoref
 
 // Deprecated: Use MemberTenantServiceResetMemberPasswordResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceResetMemberPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{7}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *MemberTenantServiceResetMemberPasswordResponse) GetValue() bool {
@@ -535,7 +935,7 @@ type MemberTenantServiceReadUnmaskedMemberRequest struct {
 
 func (x *MemberTenantServiceReadUnmaskedMemberRequest) Reset() {
 	*x = MemberTenantServiceReadUnmaskedMemberRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -547,7 +947,7 @@ func (x *MemberTenantServiceReadUnmaskedMemberRequest) String() string {
 func (*MemberTenantServiceReadUnmaskedMemberRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceReadUnmaskedMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[8]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -560,7 +960,7 @@ func (x *MemberTenantServiceReadUnmaskedMemberRequest) ProtoReflect() protorefle
 
 // Deprecated: Use MemberTenantServiceReadUnmaskedMemberRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceReadUnmaskedMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{8}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *MemberTenantServiceReadUnmaskedMemberRequest) GetId() string {
@@ -596,7 +996,7 @@ type MemberTenantServiceReadUnmaskedMemberResponse struct {
 
 func (x *MemberTenantServiceReadUnmaskedMemberResponse) Reset() {
 	*x = MemberTenantServiceReadUnmaskedMemberResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -608,7 +1008,7 @@ func (x *MemberTenantServiceReadUnmaskedMemberResponse) String() string {
 func (*MemberTenantServiceReadUnmaskedMemberResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceReadUnmaskedMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[9]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -621,7 +1021,7 @@ func (x *MemberTenantServiceReadUnmaskedMemberResponse) ProtoReflect() protorefl
 
 // Deprecated: Use MemberTenantServiceReadUnmaskedMemberResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceReadUnmaskedMemberResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *MemberTenantServiceReadUnmaskedMemberResponse) GetId() string {
@@ -710,7 +1110,7 @@ type MemberTenantServiceQueryRecycledMembersRequest struct {
 
 func (x *MemberTenantServiceQueryRecycledMembersRequest) Reset() {
 	*x = MemberTenantServiceQueryRecycledMembersRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -722,7 +1122,7 @@ func (x *MemberTenantServiceQueryRecycledMembersRequest) String() string {
 func (*MemberTenantServiceQueryRecycledMembersRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceQueryRecycledMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -735,7 +1135,7 @@ func (x *MemberTenantServiceQueryRecycledMembersRequest) ProtoReflect() protoref
 
 // Deprecated: Use MemberTenantServiceQueryRecycledMembersRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceQueryRecycledMembersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *MemberTenantServiceQueryRecycledMembersRequest) GetAccountIds() []string {
@@ -754,7 +1154,7 @@ type MemberTenantServiceQueryRecycledMembersResponse struct {
 
 func (x *MemberTenantServiceQueryRecycledMembersResponse) Reset() {
 	*x = MemberTenantServiceQueryRecycledMembersResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -766,7 +1166,7 @@ func (x *MemberTenantServiceQueryRecycledMembersResponse) String() string {
 func (*MemberTenantServiceQueryRecycledMembersResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceQueryRecycledMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -779,7 +1179,7 @@ func (x *MemberTenantServiceQueryRecycledMembersResponse) ProtoReflect() protore
 
 // Deprecated: Use MemberTenantServiceQueryRecycledMembersResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceQueryRecycledMembersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *MemberTenantServiceQueryRecycledMembersResponse) GetItems() []*RecycledMember {
@@ -800,7 +1200,7 @@ type MemberTenantServiceRestoreMemberRequest struct {
 
 func (x *MemberTenantServiceRestoreMemberRequest) Reset() {
 	*x = MemberTenantServiceRestoreMemberRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -812,7 +1212,7 @@ func (x *MemberTenantServiceRestoreMemberRequest) String() string {
 func (*MemberTenantServiceRestoreMemberRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceRestoreMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -825,7 +1225,7 @@ func (x *MemberTenantServiceRestoreMemberRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MemberTenantServiceRestoreMemberRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceRestoreMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *MemberTenantServiceRestoreMemberRequest) GetAccountId() string {
@@ -858,7 +1258,7 @@ type MemberTenantServiceRestoreMemberResponse struct {
 
 func (x *MemberTenantServiceRestoreMemberResponse) Reset() {
 	*x = MemberTenantServiceRestoreMemberResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -870,7 +1270,7 @@ func (x *MemberTenantServiceRestoreMemberResponse) String() string {
 func (*MemberTenantServiceRestoreMemberResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceRestoreMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -883,7 +1283,7 @@ func (x *MemberTenantServiceRestoreMemberResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberTenantServiceRestoreMemberResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceRestoreMemberResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *MemberTenantServiceRestoreMemberResponse) GetValue() bool {
@@ -904,7 +1304,7 @@ type MemberTenantServiceCloseMemberRequest struct {
 
 func (x *MemberTenantServiceCloseMemberRequest) Reset() {
 	*x = MemberTenantServiceCloseMemberRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[14]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -916,7 +1316,7 @@ func (x *MemberTenantServiceCloseMemberRequest) String() string {
 func (*MemberTenantServiceCloseMemberRequest) ProtoMessage() {}
 
 func (x *MemberTenantServiceCloseMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[14]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -929,7 +1329,7 @@ func (x *MemberTenantServiceCloseMemberRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use MemberTenantServiceCloseMemberRequest.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCloseMemberRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *MemberTenantServiceCloseMemberRequest) GetAccountId() string {
@@ -962,7 +1362,7 @@ type MemberTenantServiceCloseMemberResponse struct {
 
 func (x *MemberTenantServiceCloseMemberResponse) Reset() {
 	*x = MemberTenantServiceCloseMemberResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[15]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -974,7 +1374,7 @@ func (x *MemberTenantServiceCloseMemberResponse) String() string {
 func (*MemberTenantServiceCloseMemberResponse) ProtoMessage() {}
 
 func (x *MemberTenantServiceCloseMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[15]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -987,7 +1387,7 @@ func (x *MemberTenantServiceCloseMemberResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use MemberTenantServiceCloseMemberResponse.ProtoReflect.Descriptor instead.
 func (*MemberTenantServiceCloseMemberResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *MemberTenantServiceCloseMemberResponse) GetValue() bool {
@@ -1006,7 +1406,7 @@ type MemberMemberServiceBatchGetMyPreferencesRequest struct {
 
 func (x *MemberMemberServiceBatchGetMyPreferencesRequest) Reset() {
 	*x = MemberMemberServiceBatchGetMyPreferencesRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[16]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1018,7 +1418,7 @@ func (x *MemberMemberServiceBatchGetMyPreferencesRequest) String() string {
 func (*MemberMemberServiceBatchGetMyPreferencesRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceBatchGetMyPreferencesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[16]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1031,7 +1431,7 @@ func (x *MemberMemberServiceBatchGetMyPreferencesRequest) ProtoReflect() protore
 
 // Deprecated: Use MemberMemberServiceBatchGetMyPreferencesRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBatchGetMyPreferencesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *MemberMemberServiceBatchGetMyPreferencesRequest) GetItems() []*MyPreferenceQuery {
@@ -1050,7 +1450,7 @@ type MemberMemberServiceBatchGetMyPreferencesResponse struct {
 
 func (x *MemberMemberServiceBatchGetMyPreferencesResponse) Reset() {
 	*x = MemberMemberServiceBatchGetMyPreferencesResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[17]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1062,7 +1462,7 @@ func (x *MemberMemberServiceBatchGetMyPreferencesResponse) String() string {
 func (*MemberMemberServiceBatchGetMyPreferencesResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceBatchGetMyPreferencesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[17]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1075,7 +1475,7 @@ func (x *MemberMemberServiceBatchGetMyPreferencesResponse) ProtoReflect() protor
 
 // Deprecated: Use MemberMemberServiceBatchGetMyPreferencesResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBatchGetMyPreferencesResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *MemberMemberServiceBatchGetMyPreferencesResponse) GetItems() []*MyPreferenceSnapshot {
@@ -1098,7 +1498,7 @@ type MemberMemberServiceSaveMyPreferenceRequest struct {
 
 func (x *MemberMemberServiceSaveMyPreferenceRequest) Reset() {
 	*x = MemberMemberServiceSaveMyPreferenceRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[18]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1110,7 +1510,7 @@ func (x *MemberMemberServiceSaveMyPreferenceRequest) String() string {
 func (*MemberMemberServiceSaveMyPreferenceRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceSaveMyPreferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[18]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1123,7 +1523,7 @@ func (x *MemberMemberServiceSaveMyPreferenceRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberMemberServiceSaveMyPreferenceRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceSaveMyPreferenceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{18}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *MemberMemberServiceSaveMyPreferenceRequest) GetKind() string {
@@ -1176,7 +1576,7 @@ type MemberMemberServiceSaveMyPreferenceResponse struct {
 
 func (x *MemberMemberServiceSaveMyPreferenceResponse) Reset() {
 	*x = MemberMemberServiceSaveMyPreferenceResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[19]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1188,7 +1588,7 @@ func (x *MemberMemberServiceSaveMyPreferenceResponse) String() string {
 func (*MemberMemberServiceSaveMyPreferenceResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceSaveMyPreferenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[19]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1201,7 +1601,7 @@ func (x *MemberMemberServiceSaveMyPreferenceResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use MemberMemberServiceSaveMyPreferenceResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceSaveMyPreferenceResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{19}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *MemberMemberServiceSaveMyPreferenceResponse) GetKind() string {
@@ -1264,7 +1664,7 @@ type MemberMemberServiceResetMyPreferenceRequest struct {
 
 func (x *MemberMemberServiceResetMyPreferenceRequest) Reset() {
 	*x = MemberMemberServiceResetMyPreferenceRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[20]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1276,7 +1676,7 @@ func (x *MemberMemberServiceResetMyPreferenceRequest) String() string {
 func (*MemberMemberServiceResetMyPreferenceRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceResetMyPreferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[20]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1289,7 +1689,7 @@ func (x *MemberMemberServiceResetMyPreferenceRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use MemberMemberServiceResetMyPreferenceRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceResetMyPreferenceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{20}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *MemberMemberServiceResetMyPreferenceRequest) GetKind() string {
@@ -1328,7 +1728,7 @@ type MemberMemberServiceResetMyPreferenceResponse struct {
 
 func (x *MemberMemberServiceResetMyPreferenceResponse) Reset() {
 	*x = MemberMemberServiceResetMyPreferenceResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[21]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1340,7 +1740,7 @@ func (x *MemberMemberServiceResetMyPreferenceResponse) String() string {
 func (*MemberMemberServiceResetMyPreferenceResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceResetMyPreferenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[21]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1353,7 +1753,7 @@ func (x *MemberMemberServiceResetMyPreferenceResponse) ProtoReflect() protorefle
 
 // Deprecated: Use MemberMemberServiceResetMyPreferenceResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceResetMyPreferenceResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{21}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *MemberMemberServiceResetMyPreferenceResponse) GetKind() string {
@@ -1413,7 +1813,7 @@ type MemberMemberServiceGetAuthConfigRequest struct {
 
 func (x *MemberMemberServiceGetAuthConfigRequest) Reset() {
 	*x = MemberMemberServiceGetAuthConfigRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[22]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1425,7 +1825,7 @@ func (x *MemberMemberServiceGetAuthConfigRequest) String() string {
 func (*MemberMemberServiceGetAuthConfigRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceGetAuthConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[22]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1438,7 +1838,7 @@ func (x *MemberMemberServiceGetAuthConfigRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MemberMemberServiceGetAuthConfigRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceGetAuthConfigRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{22}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{30}
 }
 
 type MemberMemberServiceGetAuthConfigResponse struct {
@@ -1452,7 +1852,7 @@ type MemberMemberServiceGetAuthConfigResponse struct {
 
 func (x *MemberMemberServiceGetAuthConfigResponse) Reset() {
 	*x = MemberMemberServiceGetAuthConfigResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[23]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1464,7 +1864,7 @@ func (x *MemberMemberServiceGetAuthConfigResponse) String() string {
 func (*MemberMemberServiceGetAuthConfigResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceGetAuthConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[23]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1477,7 +1877,7 @@ func (x *MemberMemberServiceGetAuthConfigResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberMemberServiceGetAuthConfigResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceGetAuthConfigResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{23}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *MemberMemberServiceGetAuthConfigResponse) GetRegister() *RegisterConfig {
@@ -1509,7 +1909,7 @@ type MemberMemberServiceCreateClientIDRequest struct {
 
 func (x *MemberMemberServiceCreateClientIDRequest) Reset() {
 	*x = MemberMemberServiceCreateClientIDRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[24]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1521,7 +1921,7 @@ func (x *MemberMemberServiceCreateClientIDRequest) String() string {
 func (*MemberMemberServiceCreateClientIDRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceCreateClientIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[24]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1534,7 +1934,7 @@ func (x *MemberMemberServiceCreateClientIDRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberMemberServiceCreateClientIDRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceCreateClientIDRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{24}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{32}
 }
 
 type MemberMemberServiceCreateClientIDResponse struct {
@@ -1546,7 +1946,7 @@ type MemberMemberServiceCreateClientIDResponse struct {
 
 func (x *MemberMemberServiceCreateClientIDResponse) Reset() {
 	*x = MemberMemberServiceCreateClientIDResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[25]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1558,7 +1958,7 @@ func (x *MemberMemberServiceCreateClientIDResponse) String() string {
 func (*MemberMemberServiceCreateClientIDResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceCreateClientIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[25]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1571,7 +1971,7 @@ func (x *MemberMemberServiceCreateClientIDResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberMemberServiceCreateClientIDResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceCreateClientIDResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{25}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *MemberMemberServiceCreateClientIDResponse) GetValue() string {
@@ -1590,7 +1990,7 @@ type MemberMemberServiceCreatePasswordKeyRequest struct {
 
 func (x *MemberMemberServiceCreatePasswordKeyRequest) Reset() {
 	*x = MemberMemberServiceCreatePasswordKeyRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[26]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1602,7 +2002,7 @@ func (x *MemberMemberServiceCreatePasswordKeyRequest) String() string {
 func (*MemberMemberServiceCreatePasswordKeyRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceCreatePasswordKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[26]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1615,7 +2015,7 @@ func (x *MemberMemberServiceCreatePasswordKeyRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use MemberMemberServiceCreatePasswordKeyRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceCreatePasswordKeyRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{26}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *MemberMemberServiceCreatePasswordKeyRequest) GetAction() string {
@@ -1642,7 +2042,7 @@ type MemberMemberServiceCreatePasswordKeyResponse struct {
 
 func (x *MemberMemberServiceCreatePasswordKeyResponse) Reset() {
 	*x = MemberMemberServiceCreatePasswordKeyResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[27]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1654,7 +2054,7 @@ func (x *MemberMemberServiceCreatePasswordKeyResponse) String() string {
 func (*MemberMemberServiceCreatePasswordKeyResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceCreatePasswordKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[27]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1667,7 +2067,7 @@ func (x *MemberMemberServiceCreatePasswordKeyResponse) ProtoReflect() protorefle
 
 // Deprecated: Use MemberMemberServiceCreatePasswordKeyResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceCreatePasswordKeyResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{27}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *MemberMemberServiceCreatePasswordKeyResponse) GetKid() string {
@@ -1742,7 +2142,7 @@ type MemberMemberServiceCreateImageCaptchaRequest struct {
 
 func (x *MemberMemberServiceCreateImageCaptchaRequest) Reset() {
 	*x = MemberMemberServiceCreateImageCaptchaRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[28]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1754,7 +2154,7 @@ func (x *MemberMemberServiceCreateImageCaptchaRequest) String() string {
 func (*MemberMemberServiceCreateImageCaptchaRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceCreateImageCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[28]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1767,7 +2167,7 @@ func (x *MemberMemberServiceCreateImageCaptchaRequest) ProtoReflect() protorefle
 
 // Deprecated: Use MemberMemberServiceCreateImageCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceCreateImageCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{28}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *MemberMemberServiceCreateImageCaptchaRequest) GetPurpose() string {
@@ -1787,7 +2187,7 @@ type MemberMemberServiceCreateImageCaptchaResponse struct {
 
 func (x *MemberMemberServiceCreateImageCaptchaResponse) Reset() {
 	*x = MemberMemberServiceCreateImageCaptchaResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[29]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1799,7 +2199,7 @@ func (x *MemberMemberServiceCreateImageCaptchaResponse) String() string {
 func (*MemberMemberServiceCreateImageCaptchaResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceCreateImageCaptchaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[29]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1812,7 +2212,7 @@ func (x *MemberMemberServiceCreateImageCaptchaResponse) ProtoReflect() protorefl
 
 // Deprecated: Use MemberMemberServiceCreateImageCaptchaResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceCreateImageCaptchaResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{29}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *MemberMemberServiceCreateImageCaptchaResponse) GetChallengeId() string {
@@ -1844,7 +2244,7 @@ type MemberMemberServiceSendVerificationCodeRequest struct {
 
 func (x *MemberMemberServiceSendVerificationCodeRequest) Reset() {
 	*x = MemberMemberServiceSendVerificationCodeRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[30]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1856,7 +2256,7 @@ func (x *MemberMemberServiceSendVerificationCodeRequest) String() string {
 func (*MemberMemberServiceSendVerificationCodeRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceSendVerificationCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[30]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1869,7 +2269,7 @@ func (x *MemberMemberServiceSendVerificationCodeRequest) ProtoReflect() protoref
 
 // Deprecated: Use MemberMemberServiceSendVerificationCodeRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceSendVerificationCodeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{30}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *MemberMemberServiceSendVerificationCodeRequest) GetPurpose() string {
@@ -1923,7 +2323,7 @@ type MemberMemberServiceSendVerificationCodeResponse struct {
 
 func (x *MemberMemberServiceSendVerificationCodeResponse) Reset() {
 	*x = MemberMemberServiceSendVerificationCodeResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[31]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1935,7 +2335,7 @@ func (x *MemberMemberServiceSendVerificationCodeResponse) String() string {
 func (*MemberMemberServiceSendVerificationCodeResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceSendVerificationCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[31]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1948,7 +2348,7 @@ func (x *MemberMemberServiceSendVerificationCodeResponse) ProtoReflect() protore
 
 // Deprecated: Use MemberMemberServiceSendVerificationCodeResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceSendVerificationCodeResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{31}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *MemberMemberServiceSendVerificationCodeResponse) GetChallengeId() string {
@@ -1978,7 +2378,7 @@ type MemberMemberServiceRegisterRequest struct {
 
 func (x *MemberMemberServiceRegisterRequest) Reset() {
 	*x = MemberMemberServiceRegisterRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[32]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1990,7 +2390,7 @@ func (x *MemberMemberServiceRegisterRequest) String() string {
 func (*MemberMemberServiceRegisterRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceRegisterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[32]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2003,7 +2403,7 @@ func (x *MemberMemberServiceRegisterRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use MemberMemberServiceRegisterRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceRegisterRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{32}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *MemberMemberServiceRegisterRequest) GetName() string {
@@ -2106,7 +2506,7 @@ type MemberMemberServiceRegisterResponse struct {
 
 func (x *MemberMemberServiceRegisterResponse) Reset() {
 	*x = MemberMemberServiceRegisterResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[33]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2118,7 +2518,7 @@ func (x *MemberMemberServiceRegisterResponse) String() string {
 func (*MemberMemberServiceRegisterResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceRegisterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[33]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2131,7 +2531,7 @@ func (x *MemberMemberServiceRegisterResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use MemberMemberServiceRegisterResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceRegisterResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{33}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *MemberMemberServiceRegisterResponse) GetToken() string {
@@ -2192,7 +2592,7 @@ type MemberMemberServiceLoginByPasswordRequest struct {
 
 func (x *MemberMemberServiceLoginByPasswordRequest) Reset() {
 	*x = MemberMemberServiceLoginByPasswordRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[34]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2204,7 +2604,7 @@ func (x *MemberMemberServiceLoginByPasswordRequest) String() string {
 func (*MemberMemberServiceLoginByPasswordRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[34]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2217,7 +2617,7 @@ func (x *MemberMemberServiceLoginByPasswordRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberMemberServiceLoginByPasswordRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{34}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *MemberMemberServiceLoginByPasswordRequest) GetAccount() string {
@@ -2285,7 +2685,7 @@ type MemberMemberServiceLoginByPasswordResponse struct {
 
 func (x *MemberMemberServiceLoginByPasswordResponse) Reset() {
 	*x = MemberMemberServiceLoginByPasswordResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[35]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2297,7 +2697,7 @@ func (x *MemberMemberServiceLoginByPasswordResponse) String() string {
 func (*MemberMemberServiceLoginByPasswordResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[35]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2310,7 +2710,7 @@ func (x *MemberMemberServiceLoginByPasswordResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberMemberServiceLoginByPasswordResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{35}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *MemberMemberServiceLoginByPasswordResponse) GetToken() string {
@@ -2371,7 +2771,7 @@ type MemberMemberServiceLoginByCodeRequest struct {
 
 func (x *MemberMemberServiceLoginByCodeRequest) Reset() {
 	*x = MemberMemberServiceLoginByCodeRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[36]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2383,7 +2783,7 @@ func (x *MemberMemberServiceLoginByCodeRequest) String() string {
 func (*MemberMemberServiceLoginByCodeRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[36]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2396,7 +2796,7 @@ func (x *MemberMemberServiceLoginByCodeRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use MemberMemberServiceLoginByCodeRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByCodeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{36}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *MemberMemberServiceLoginByCodeRequest) GetPhonePrefix() string {
@@ -2464,7 +2864,7 @@ type MemberMemberServiceLoginByCodeResponse struct {
 
 func (x *MemberMemberServiceLoginByCodeResponse) Reset() {
 	*x = MemberMemberServiceLoginByCodeResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[37]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2476,7 +2876,7 @@ func (x *MemberMemberServiceLoginByCodeResponse) String() string {
 func (*MemberMemberServiceLoginByCodeResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[37]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2489,7 +2889,7 @@ func (x *MemberMemberServiceLoginByCodeResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use MemberMemberServiceLoginByCodeResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByCodeResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{37}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *MemberMemberServiceLoginByCodeResponse) GetToken() string {
@@ -2550,7 +2950,7 @@ type MemberMemberServiceResetPasswordRequest struct {
 
 func (x *MemberMemberServiceResetPasswordRequest) Reset() {
 	*x = MemberMemberServiceResetPasswordRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[38]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2562,7 +2962,7 @@ func (x *MemberMemberServiceResetPasswordRequest) String() string {
 func (*MemberMemberServiceResetPasswordRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceResetPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[38]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2575,7 +2975,7 @@ func (x *MemberMemberServiceResetPasswordRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MemberMemberServiceResetPasswordRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceResetPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{38}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *MemberMemberServiceResetPasswordRequest) GetPhonePrefix() string {
@@ -2636,7 +3036,7 @@ type MemberMemberServiceResetPasswordResponse struct {
 
 func (x *MemberMemberServiceResetPasswordResponse) Reset() {
 	*x = MemberMemberServiceResetPasswordResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[39]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2648,7 +3048,7 @@ func (x *MemberMemberServiceResetPasswordResponse) String() string {
 func (*MemberMemberServiceResetPasswordResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceResetPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[39]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2661,7 +3061,7 @@ func (x *MemberMemberServiceResetPasswordResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberMemberServiceResetPasswordResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceResetPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{39}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *MemberMemberServiceResetPasswordResponse) GetValue() bool {
@@ -2682,7 +3082,7 @@ type MemberMemberServiceLoginByPassportRequest struct {
 
 func (x *MemberMemberServiceLoginByPassportRequest) Reset() {
 	*x = MemberMemberServiceLoginByPassportRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[40]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2694,7 +3094,7 @@ func (x *MemberMemberServiceLoginByPassportRequest) String() string {
 func (*MemberMemberServiceLoginByPassportRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByPassportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[40]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2707,7 +3107,7 @@ func (x *MemberMemberServiceLoginByPassportRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberMemberServiceLoginByPassportRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByPassportRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{40}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *MemberMemberServiceLoginByPassportRequest) GetPassportToken() string {
@@ -2740,7 +3140,7 @@ type MemberMemberServiceLoginByPassportResponse struct {
 
 func (x *MemberMemberServiceLoginByPassportResponse) Reset() {
 	*x = MemberMemberServiceLoginByPassportResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[41]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2752,7 +3152,7 @@ func (x *MemberMemberServiceLoginByPassportResponse) String() string {
 func (*MemberMemberServiceLoginByPassportResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByPassportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[41]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2765,7 +3165,7 @@ func (x *MemberMemberServiceLoginByPassportResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberMemberServiceLoginByPassportResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByPassportResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{41}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *MemberMemberServiceLoginByPassportResponse) GetToken() string {
@@ -2822,7 +3222,7 @@ type MemberMemberServiceLoginByWechatMiniCodeRequest struct {
 
 func (x *MemberMemberServiceLoginByWechatMiniCodeRequest) Reset() {
 	*x = MemberMemberServiceLoginByWechatMiniCodeRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[42]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2834,7 +3234,7 @@ func (x *MemberMemberServiceLoginByWechatMiniCodeRequest) String() string {
 func (*MemberMemberServiceLoginByWechatMiniCodeRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByWechatMiniCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[42]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2847,7 +3247,7 @@ func (x *MemberMemberServiceLoginByWechatMiniCodeRequest) ProtoReflect() protore
 
 // Deprecated: Use MemberMemberServiceLoginByWechatMiniCodeRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByWechatMiniCodeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{42}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *MemberMemberServiceLoginByWechatMiniCodeRequest) GetClientId() string {
@@ -2882,7 +3282,7 @@ type MemberMemberServiceLoginByWechatMiniCodeResponse struct {
 
 func (x *MemberMemberServiceLoginByWechatMiniCodeResponse) Reset() {
 	*x = MemberMemberServiceLoginByWechatMiniCodeResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[43]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2894,7 +3294,7 @@ func (x *MemberMemberServiceLoginByWechatMiniCodeResponse) String() string {
 func (*MemberMemberServiceLoginByWechatMiniCodeResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByWechatMiniCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[43]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2907,7 +3307,7 @@ func (x *MemberMemberServiceLoginByWechatMiniCodeResponse) ProtoReflect() protor
 
 // Deprecated: Use MemberMemberServiceLoginByWechatMiniCodeResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByWechatMiniCodeResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{43}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *MemberMemberServiceLoginByWechatMiniCodeResponse) GetNeedBind() bool {
@@ -2944,7 +3344,7 @@ type MemberMemberServiceLoginByWechatMiniPhoneRequest struct {
 
 func (x *MemberMemberServiceLoginByWechatMiniPhoneRequest) Reset() {
 	*x = MemberMemberServiceLoginByWechatMiniPhoneRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[44]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2956,7 +3356,7 @@ func (x *MemberMemberServiceLoginByWechatMiniPhoneRequest) String() string {
 func (*MemberMemberServiceLoginByWechatMiniPhoneRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByWechatMiniPhoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[44]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2969,7 +3369,7 @@ func (x *MemberMemberServiceLoginByWechatMiniPhoneRequest) ProtoReflect() protor
 
 // Deprecated: Use MemberMemberServiceLoginByWechatMiniPhoneRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByWechatMiniPhoneRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{44}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *MemberMemberServiceLoginByWechatMiniPhoneRequest) GetClientId() string {
@@ -3016,7 +3416,7 @@ type MemberMemberServiceLoginByWechatMiniPhoneResponse struct {
 
 func (x *MemberMemberServiceLoginByWechatMiniPhoneResponse) Reset() {
 	*x = MemberMemberServiceLoginByWechatMiniPhoneResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[45]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3028,7 +3428,7 @@ func (x *MemberMemberServiceLoginByWechatMiniPhoneResponse) String() string {
 func (*MemberMemberServiceLoginByWechatMiniPhoneResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByWechatMiniPhoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[45]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3041,7 +3441,7 @@ func (x *MemberMemberServiceLoginByWechatMiniPhoneResponse) ProtoReflect() proto
 
 // Deprecated: Use MemberMemberServiceLoginByWechatMiniPhoneResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByWechatMiniPhoneResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{45}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *MemberMemberServiceLoginByWechatMiniPhoneResponse) GetToken() string {
@@ -3099,7 +3499,7 @@ type MemberMemberServiceCreateThirdAuthURLRequest struct {
 
 func (x *MemberMemberServiceCreateThirdAuthURLRequest) Reset() {
 	*x = MemberMemberServiceCreateThirdAuthURLRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[46]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3111,7 +3511,7 @@ func (x *MemberMemberServiceCreateThirdAuthURLRequest) String() string {
 func (*MemberMemberServiceCreateThirdAuthURLRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceCreateThirdAuthURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[46]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3124,7 +3524,7 @@ func (x *MemberMemberServiceCreateThirdAuthURLRequest) ProtoReflect() protorefle
 
 // Deprecated: Use MemberMemberServiceCreateThirdAuthURLRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceCreateThirdAuthURLRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{46}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *MemberMemberServiceCreateThirdAuthURLRequest) GetProvider() string {
@@ -3165,7 +3565,7 @@ type MemberMemberServiceCreateThirdAuthURLResponse struct {
 
 func (x *MemberMemberServiceCreateThirdAuthURLResponse) Reset() {
 	*x = MemberMemberServiceCreateThirdAuthURLResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[47]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3177,7 +3577,7 @@ func (x *MemberMemberServiceCreateThirdAuthURLResponse) String() string {
 func (*MemberMemberServiceCreateThirdAuthURLResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceCreateThirdAuthURLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[47]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3190,7 +3590,7 @@ func (x *MemberMemberServiceCreateThirdAuthURLResponse) ProtoReflect() protorefl
 
 // Deprecated: Use MemberMemberServiceCreateThirdAuthURLResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceCreateThirdAuthURLResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{47}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *MemberMemberServiceCreateThirdAuthURLResponse) GetAuthorizeUrl() string {
@@ -3222,7 +3622,7 @@ type MemberMemberServiceLoginByThirdCodeRequest struct {
 
 func (x *MemberMemberServiceLoginByThirdCodeRequest) Reset() {
 	*x = MemberMemberServiceLoginByThirdCodeRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[48]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3234,7 +3634,7 @@ func (x *MemberMemberServiceLoginByThirdCodeRequest) String() string {
 func (*MemberMemberServiceLoginByThirdCodeRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByThirdCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[48]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3247,7 +3647,7 @@ func (x *MemberMemberServiceLoginByThirdCodeRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberMemberServiceLoginByThirdCodeRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByThirdCodeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{48}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *MemberMemberServiceLoginByThirdCodeRequest) GetProvider() string {
@@ -3303,7 +3703,7 @@ type MemberMemberServiceLoginByThirdCodeResponse struct {
 
 func (x *MemberMemberServiceLoginByThirdCodeResponse) Reset() {
 	*x = MemberMemberServiceLoginByThirdCodeResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[49]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3315,7 +3715,7 @@ func (x *MemberMemberServiceLoginByThirdCodeResponse) String() string {
 func (*MemberMemberServiceLoginByThirdCodeResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByThirdCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[49]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3328,7 +3728,7 @@ func (x *MemberMemberServiceLoginByThirdCodeResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use MemberMemberServiceLoginByThirdCodeResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByThirdCodeResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{49}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *MemberMemberServiceLoginByThirdCodeResponse) GetNeedBind() bool {
@@ -3360,7 +3760,7 @@ type MemberMemberServiceRefreshSessionRequest struct {
 
 func (x *MemberMemberServiceRefreshSessionRequest) Reset() {
 	*x = MemberMemberServiceRefreshSessionRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[50]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3372,7 +3772,7 @@ func (x *MemberMemberServiceRefreshSessionRequest) String() string {
 func (*MemberMemberServiceRefreshSessionRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceRefreshSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[50]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3385,7 +3785,7 @@ func (x *MemberMemberServiceRefreshSessionRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberMemberServiceRefreshSessionRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceRefreshSessionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{50}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{58}
 }
 
 type MemberMemberServiceRefreshSessionResponse struct {
@@ -3404,7 +3804,7 @@ type MemberMemberServiceRefreshSessionResponse struct {
 
 func (x *MemberMemberServiceRefreshSessionResponse) Reset() {
 	*x = MemberMemberServiceRefreshSessionResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[51]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3416,7 +3816,7 @@ func (x *MemberMemberServiceRefreshSessionResponse) String() string {
 func (*MemberMemberServiceRefreshSessionResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceRefreshSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[51]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3429,7 +3829,7 @@ func (x *MemberMemberServiceRefreshSessionResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberMemberServiceRefreshSessionResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceRefreshSessionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{51}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *MemberMemberServiceRefreshSessionResponse) GetToken() string {
@@ -3483,7 +3883,7 @@ type MemberMemberServiceResolveDeviceAuthorizationRequest struct {
 
 func (x *MemberMemberServiceResolveDeviceAuthorizationRequest) Reset() {
 	*x = MemberMemberServiceResolveDeviceAuthorizationRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[52]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3495,7 +3895,7 @@ func (x *MemberMemberServiceResolveDeviceAuthorizationRequest) String() string {
 func (*MemberMemberServiceResolveDeviceAuthorizationRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceResolveDeviceAuthorizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[52]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3508,7 +3908,7 @@ func (x *MemberMemberServiceResolveDeviceAuthorizationRequest) ProtoReflect() pr
 
 // Deprecated: Use MemberMemberServiceResolveDeviceAuthorizationRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceResolveDeviceAuthorizationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{52}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *MemberMemberServiceResolveDeviceAuthorizationRequest) GetUserCode() string {
@@ -3527,7 +3927,7 @@ type MemberMemberServiceResolveDeviceAuthorizationResponse struct {
 
 func (x *MemberMemberServiceResolveDeviceAuthorizationResponse) Reset() {
 	*x = MemberMemberServiceResolveDeviceAuthorizationResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[53]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3539,7 +3939,7 @@ func (x *MemberMemberServiceResolveDeviceAuthorizationResponse) String() string 
 func (*MemberMemberServiceResolveDeviceAuthorizationResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceResolveDeviceAuthorizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[53]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3552,7 +3952,7 @@ func (x *MemberMemberServiceResolveDeviceAuthorizationResponse) ProtoReflect() p
 
 // Deprecated: Use MemberMemberServiceResolveDeviceAuthorizationResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceResolveDeviceAuthorizationResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{53}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *MemberMemberServiceResolveDeviceAuthorizationResponse) GetChallenge() string {
@@ -3571,7 +3971,7 @@ type MemberMemberServiceDescribeAuthorizationRequest struct {
 
 func (x *MemberMemberServiceDescribeAuthorizationRequest) Reset() {
 	*x = MemberMemberServiceDescribeAuthorizationRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[54]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3583,7 +3983,7 @@ func (x *MemberMemberServiceDescribeAuthorizationRequest) String() string {
 func (*MemberMemberServiceDescribeAuthorizationRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceDescribeAuthorizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[54]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3596,7 +3996,7 @@ func (x *MemberMemberServiceDescribeAuthorizationRequest) ProtoReflect() protore
 
 // Deprecated: Use MemberMemberServiceDescribeAuthorizationRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceDescribeAuthorizationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{54}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *MemberMemberServiceDescribeAuthorizationRequest) GetChallenge() string {
@@ -3624,7 +4024,7 @@ type MemberMemberServiceDescribeAuthorizationResponse struct {
 
 func (x *MemberMemberServiceDescribeAuthorizationResponse) Reset() {
 	*x = MemberMemberServiceDescribeAuthorizationResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[55]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3636,7 +4036,7 @@ func (x *MemberMemberServiceDescribeAuthorizationResponse) String() string {
 func (*MemberMemberServiceDescribeAuthorizationResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceDescribeAuthorizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[55]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3649,7 +4049,7 @@ func (x *MemberMemberServiceDescribeAuthorizationResponse) ProtoReflect() protor
 
 // Deprecated: Use MemberMemberServiceDescribeAuthorizationResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceDescribeAuthorizationResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{55}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *MemberMemberServiceDescribeAuthorizationResponse) GetIssuer() string {
@@ -3733,7 +4133,7 @@ type MemberMemberServiceDecideAuthorizationRequest struct {
 
 func (x *MemberMemberServiceDecideAuthorizationRequest) Reset() {
 	*x = MemberMemberServiceDecideAuthorizationRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[56]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3745,7 +4145,7 @@ func (x *MemberMemberServiceDecideAuthorizationRequest) String() string {
 func (*MemberMemberServiceDecideAuthorizationRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceDecideAuthorizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[56]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3758,7 +4158,7 @@ func (x *MemberMemberServiceDecideAuthorizationRequest) ProtoReflect() protorefl
 
 // Deprecated: Use MemberMemberServiceDecideAuthorizationRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceDecideAuthorizationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{56}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *MemberMemberServiceDecideAuthorizationRequest) GetChallenge() string {
@@ -3792,7 +4192,7 @@ type MemberMemberServiceDecideAuthorizationResponse struct {
 
 func (x *MemberMemberServiceDecideAuthorizationResponse) Reset() {
 	*x = MemberMemberServiceDecideAuthorizationResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[57]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3804,7 +4204,7 @@ func (x *MemberMemberServiceDecideAuthorizationResponse) String() string {
 func (*MemberMemberServiceDecideAuthorizationResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceDecideAuthorizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[57]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3817,7 +4217,7 @@ func (x *MemberMemberServiceDecideAuthorizationResponse) ProtoReflect() protoref
 
 // Deprecated: Use MemberMemberServiceDecideAuthorizationResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceDecideAuthorizationResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{57}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *MemberMemberServiceDecideAuthorizationResponse) GetRedirectUri() string {
@@ -3842,7 +4242,7 @@ type MemberMemberServiceGetSecuritySummaryRequest struct {
 
 func (x *MemberMemberServiceGetSecuritySummaryRequest) Reset() {
 	*x = MemberMemberServiceGetSecuritySummaryRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[58]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3854,7 +4254,7 @@ func (x *MemberMemberServiceGetSecuritySummaryRequest) String() string {
 func (*MemberMemberServiceGetSecuritySummaryRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceGetSecuritySummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[58]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3867,7 +4267,7 @@ func (x *MemberMemberServiceGetSecuritySummaryRequest) ProtoReflect() protorefle
 
 // Deprecated: Use MemberMemberServiceGetSecuritySummaryRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceGetSecuritySummaryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{58}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{66}
 }
 
 type MemberMemberServiceGetSecuritySummaryResponse struct {
@@ -3886,7 +4286,7 @@ type MemberMemberServiceGetSecuritySummaryResponse struct {
 
 func (x *MemberMemberServiceGetSecuritySummaryResponse) Reset() {
 	*x = MemberMemberServiceGetSecuritySummaryResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[59]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3898,7 +4298,7 @@ func (x *MemberMemberServiceGetSecuritySummaryResponse) String() string {
 func (*MemberMemberServiceGetSecuritySummaryResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceGetSecuritySummaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[59]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3911,7 +4311,7 @@ func (x *MemberMemberServiceGetSecuritySummaryResponse) ProtoReflect() protorefl
 
 // Deprecated: Use MemberMemberServiceGetSecuritySummaryResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceGetSecuritySummaryResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{59}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *MemberMemberServiceGetSecuritySummaryResponse) GetSubjectVersion() uint64 {
@@ -3971,7 +4371,7 @@ type MemberMemberServiceBeginTotpEnrollmentRequest struct {
 
 func (x *MemberMemberServiceBeginTotpEnrollmentRequest) Reset() {
 	*x = MemberMemberServiceBeginTotpEnrollmentRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[60]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3983,7 +4383,7 @@ func (x *MemberMemberServiceBeginTotpEnrollmentRequest) String() string {
 func (*MemberMemberServiceBeginTotpEnrollmentRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceBeginTotpEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[60]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3996,7 +4396,7 @@ func (x *MemberMemberServiceBeginTotpEnrollmentRequest) ProtoReflect() protorefl
 
 // Deprecated: Use MemberMemberServiceBeginTotpEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBeginTotpEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{60}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{68}
 }
 
 type MemberMemberServiceBeginTotpEnrollmentResponse struct {
@@ -4010,7 +4410,7 @@ type MemberMemberServiceBeginTotpEnrollmentResponse struct {
 
 func (x *MemberMemberServiceBeginTotpEnrollmentResponse) Reset() {
 	*x = MemberMemberServiceBeginTotpEnrollmentResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[61]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4022,7 +4422,7 @@ func (x *MemberMemberServiceBeginTotpEnrollmentResponse) String() string {
 func (*MemberMemberServiceBeginTotpEnrollmentResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceBeginTotpEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[61]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4035,7 +4435,7 @@ func (x *MemberMemberServiceBeginTotpEnrollmentResponse) ProtoReflect() protoref
 
 // Deprecated: Use MemberMemberServiceBeginTotpEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBeginTotpEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{61}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *MemberMemberServiceBeginTotpEnrollmentResponse) GetChallenge() string {
@@ -4069,7 +4469,7 @@ type MemberMemberServiceConfirmTotpEnrollmentRequest struct {
 
 func (x *MemberMemberServiceConfirmTotpEnrollmentRequest) Reset() {
 	*x = MemberMemberServiceConfirmTotpEnrollmentRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[62]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4081,7 +4481,7 @@ func (x *MemberMemberServiceConfirmTotpEnrollmentRequest) String() string {
 func (*MemberMemberServiceConfirmTotpEnrollmentRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceConfirmTotpEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[62]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4094,7 +4494,7 @@ func (x *MemberMemberServiceConfirmTotpEnrollmentRequest) ProtoReflect() protore
 
 // Deprecated: Use MemberMemberServiceConfirmTotpEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceConfirmTotpEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{62}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *MemberMemberServiceConfirmTotpEnrollmentRequest) GetChallenge() string {
@@ -4121,7 +4521,7 @@ type MemberMemberServiceConfirmTotpEnrollmentResponse struct {
 
 func (x *MemberMemberServiceConfirmTotpEnrollmentResponse) Reset() {
 	*x = MemberMemberServiceConfirmTotpEnrollmentResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[63]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4133,7 +4533,7 @@ func (x *MemberMemberServiceConfirmTotpEnrollmentResponse) String() string {
 func (*MemberMemberServiceConfirmTotpEnrollmentResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceConfirmTotpEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[63]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4146,7 +4546,7 @@ func (x *MemberMemberServiceConfirmTotpEnrollmentResponse) ProtoReflect() protor
 
 // Deprecated: Use MemberMemberServiceConfirmTotpEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceConfirmTotpEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{63}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *MemberMemberServiceConfirmTotpEnrollmentResponse) GetCodes() []string {
@@ -4172,7 +4572,7 @@ type MemberMemberServiceDisableTotpRequest struct {
 
 func (x *MemberMemberServiceDisableTotpRequest) Reset() {
 	*x = MemberMemberServiceDisableTotpRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[64]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4184,7 +4584,7 @@ func (x *MemberMemberServiceDisableTotpRequest) String() string {
 func (*MemberMemberServiceDisableTotpRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceDisableTotpRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[64]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4197,7 +4597,7 @@ func (x *MemberMemberServiceDisableTotpRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use MemberMemberServiceDisableTotpRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceDisableTotpRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{64}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *MemberMemberServiceDisableTotpRequest) GetSecondFactor() string {
@@ -4216,7 +4616,7 @@ type MemberMemberServiceDisableTotpResponse struct {
 
 func (x *MemberMemberServiceDisableTotpResponse) Reset() {
 	*x = MemberMemberServiceDisableTotpResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[65]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4228,7 +4628,7 @@ func (x *MemberMemberServiceDisableTotpResponse) String() string {
 func (*MemberMemberServiceDisableTotpResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceDisableTotpResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[65]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4241,7 +4641,7 @@ func (x *MemberMemberServiceDisableTotpResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use MemberMemberServiceDisableTotpResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceDisableTotpResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{65}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *MemberMemberServiceDisableTotpResponse) GetVersion() uint64 {
@@ -4259,7 +4659,7 @@ type MemberMemberServiceBeginPasskeyEnrollmentRequest struct {
 
 func (x *MemberMemberServiceBeginPasskeyEnrollmentRequest) Reset() {
 	*x = MemberMemberServiceBeginPasskeyEnrollmentRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[66]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4271,7 +4671,7 @@ func (x *MemberMemberServiceBeginPasskeyEnrollmentRequest) String() string {
 func (*MemberMemberServiceBeginPasskeyEnrollmentRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceBeginPasskeyEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[66]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4284,7 +4684,7 @@ func (x *MemberMemberServiceBeginPasskeyEnrollmentRequest) ProtoReflect() protor
 
 // Deprecated: Use MemberMemberServiceBeginPasskeyEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBeginPasskeyEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{66}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{74}
 }
 
 type MemberMemberServiceBeginPasskeyEnrollmentResponse struct {
@@ -4298,7 +4698,7 @@ type MemberMemberServiceBeginPasskeyEnrollmentResponse struct {
 
 func (x *MemberMemberServiceBeginPasskeyEnrollmentResponse) Reset() {
 	*x = MemberMemberServiceBeginPasskeyEnrollmentResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[67]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4310,7 +4710,7 @@ func (x *MemberMemberServiceBeginPasskeyEnrollmentResponse) String() string {
 func (*MemberMemberServiceBeginPasskeyEnrollmentResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceBeginPasskeyEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[67]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4323,7 +4723,7 @@ func (x *MemberMemberServiceBeginPasskeyEnrollmentResponse) ProtoReflect() proto
 
 // Deprecated: Use MemberMemberServiceBeginPasskeyEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBeginPasskeyEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{67}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *MemberMemberServiceBeginPasskeyEnrollmentResponse) GetChallenge() string {
@@ -4357,7 +4757,7 @@ type MemberMemberServiceConfirmPasskeyEnrollmentRequest struct {
 
 func (x *MemberMemberServiceConfirmPasskeyEnrollmentRequest) Reset() {
 	*x = MemberMemberServiceConfirmPasskeyEnrollmentRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[68]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4369,7 +4769,7 @@ func (x *MemberMemberServiceConfirmPasskeyEnrollmentRequest) String() string {
 func (*MemberMemberServiceConfirmPasskeyEnrollmentRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceConfirmPasskeyEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[68]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4382,7 +4782,7 @@ func (x *MemberMemberServiceConfirmPasskeyEnrollmentRequest) ProtoReflect() prot
 
 // Deprecated: Use MemberMemberServiceConfirmPasskeyEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceConfirmPasskeyEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{68}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *MemberMemberServiceConfirmPasskeyEnrollmentRequest) GetChallenge() string {
@@ -4409,7 +4809,7 @@ type MemberMemberServiceConfirmPasskeyEnrollmentResponse struct {
 
 func (x *MemberMemberServiceConfirmPasskeyEnrollmentResponse) Reset() {
 	*x = MemberMemberServiceConfirmPasskeyEnrollmentResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[69]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4421,7 +4821,7 @@ func (x *MemberMemberServiceConfirmPasskeyEnrollmentResponse) String() string {
 func (*MemberMemberServiceConfirmPasskeyEnrollmentResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceConfirmPasskeyEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[69]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4434,7 +4834,7 @@ func (x *MemberMemberServiceConfirmPasskeyEnrollmentResponse) ProtoReflect() pro
 
 // Deprecated: Use MemberMemberServiceConfirmPasskeyEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceConfirmPasskeyEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{69}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *MemberMemberServiceConfirmPasskeyEnrollmentResponse) GetCredentialId() string {
@@ -4460,7 +4860,7 @@ type MemberMemberServiceRemovePasskeyRequest struct {
 
 func (x *MemberMemberServiceRemovePasskeyRequest) Reset() {
 	*x = MemberMemberServiceRemovePasskeyRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[70]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4472,7 +4872,7 @@ func (x *MemberMemberServiceRemovePasskeyRequest) String() string {
 func (*MemberMemberServiceRemovePasskeyRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceRemovePasskeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[70]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4485,7 +4885,7 @@ func (x *MemberMemberServiceRemovePasskeyRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MemberMemberServiceRemovePasskeyRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceRemovePasskeyRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{70}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *MemberMemberServiceRemovePasskeyRequest) GetCredentialId() string {
@@ -4504,7 +4904,7 @@ type MemberMemberServiceRemovePasskeyResponse struct {
 
 func (x *MemberMemberServiceRemovePasskeyResponse) Reset() {
 	*x = MemberMemberServiceRemovePasskeyResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[71]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4516,7 +4916,7 @@ func (x *MemberMemberServiceRemovePasskeyResponse) String() string {
 func (*MemberMemberServiceRemovePasskeyResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceRemovePasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[71]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4529,7 +4929,7 @@ func (x *MemberMemberServiceRemovePasskeyResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberMemberServiceRemovePasskeyResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceRemovePasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{71}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *MemberMemberServiceRemovePasskeyResponse) GetVersion() uint64 {
@@ -4547,7 +4947,7 @@ type MemberMemberServiceRememberDeviceRequest struct {
 
 func (x *MemberMemberServiceRememberDeviceRequest) Reset() {
 	*x = MemberMemberServiceRememberDeviceRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[72]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4559,7 +4959,7 @@ func (x *MemberMemberServiceRememberDeviceRequest) String() string {
 func (*MemberMemberServiceRememberDeviceRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceRememberDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[72]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4572,7 +4972,7 @@ func (x *MemberMemberServiceRememberDeviceRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberMemberServiceRememberDeviceRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceRememberDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{72}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{80}
 }
 
 type MemberMemberServiceRememberDeviceResponse struct {
@@ -4584,7 +4984,7 @@ type MemberMemberServiceRememberDeviceResponse struct {
 
 func (x *MemberMemberServiceRememberDeviceResponse) Reset() {
 	*x = MemberMemberServiceRememberDeviceResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[73]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4596,7 +4996,7 @@ func (x *MemberMemberServiceRememberDeviceResponse) String() string {
 func (*MemberMemberServiceRememberDeviceResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceRememberDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[73]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4609,7 +5009,7 @@ func (x *MemberMemberServiceRememberDeviceResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberMemberServiceRememberDeviceResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceRememberDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{73}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *MemberMemberServiceRememberDeviceResponse) GetTrusted() bool {
@@ -4628,7 +5028,7 @@ type MemberMemberServiceForgetDeviceRequest struct {
 
 func (x *MemberMemberServiceForgetDeviceRequest) Reset() {
 	*x = MemberMemberServiceForgetDeviceRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[74]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4640,7 +5040,7 @@ func (x *MemberMemberServiceForgetDeviceRequest) String() string {
 func (*MemberMemberServiceForgetDeviceRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceForgetDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[74]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4653,7 +5053,7 @@ func (x *MemberMemberServiceForgetDeviceRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use MemberMemberServiceForgetDeviceRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceForgetDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{74}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *MemberMemberServiceForgetDeviceRequest) GetId() string {
@@ -4672,7 +5072,7 @@ type MemberMemberServiceForgetDeviceResponse struct {
 
 func (x *MemberMemberServiceForgetDeviceResponse) Reset() {
 	*x = MemberMemberServiceForgetDeviceResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[75]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4684,7 +5084,7 @@ func (x *MemberMemberServiceForgetDeviceResponse) String() string {
 func (*MemberMemberServiceForgetDeviceResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceForgetDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[75]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4697,7 +5097,7 @@ func (x *MemberMemberServiceForgetDeviceResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MemberMemberServiceForgetDeviceResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceForgetDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{75}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *MemberMemberServiceForgetDeviceResponse) GetTrusted() bool {
@@ -4719,7 +5119,7 @@ type MemberMemberServiceBeginPasskeyLoginRequest struct {
 
 func (x *MemberMemberServiceBeginPasskeyLoginRequest) Reset() {
 	*x = MemberMemberServiceBeginPasskeyLoginRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[76]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4731,7 +5131,7 @@ func (x *MemberMemberServiceBeginPasskeyLoginRequest) String() string {
 func (*MemberMemberServiceBeginPasskeyLoginRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceBeginPasskeyLoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[76]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4744,7 +5144,7 @@ func (x *MemberMemberServiceBeginPasskeyLoginRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use MemberMemberServiceBeginPasskeyLoginRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBeginPasskeyLoginRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{76}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *MemberMemberServiceBeginPasskeyLoginRequest) GetName() string {
@@ -4786,7 +5186,7 @@ type MemberMemberServiceBeginPasskeyLoginResponse struct {
 
 func (x *MemberMemberServiceBeginPasskeyLoginResponse) Reset() {
 	*x = MemberMemberServiceBeginPasskeyLoginResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[77]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4798,7 +5198,7 @@ func (x *MemberMemberServiceBeginPasskeyLoginResponse) String() string {
 func (*MemberMemberServiceBeginPasskeyLoginResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceBeginPasskeyLoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[77]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4811,7 +5211,7 @@ func (x *MemberMemberServiceBeginPasskeyLoginResponse) ProtoReflect() protorefle
 
 // Deprecated: Use MemberMemberServiceBeginPasskeyLoginResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBeginPasskeyLoginResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{77}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *MemberMemberServiceBeginPasskeyLoginResponse) GetChallenge() string {
@@ -4847,7 +5247,7 @@ type MemberMemberServiceLoginByPasskeyRequest struct {
 
 func (x *MemberMemberServiceLoginByPasskeyRequest) Reset() {
 	*x = MemberMemberServiceLoginByPasskeyRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[78]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4859,7 +5259,7 @@ func (x *MemberMemberServiceLoginByPasskeyRequest) String() string {
 func (*MemberMemberServiceLoginByPasskeyRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByPasskeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[78]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4872,7 +5272,7 @@ func (x *MemberMemberServiceLoginByPasskeyRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberMemberServiceLoginByPasskeyRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByPasskeyRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{78}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *MemberMemberServiceLoginByPasskeyRequest) GetName() string {
@@ -4919,7 +5319,7 @@ type MemberMemberServiceLoginByPasskeyResponse struct {
 
 func (x *MemberMemberServiceLoginByPasskeyResponse) Reset() {
 	*x = MemberMemberServiceLoginByPasskeyResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[79]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4931,7 +5331,7 @@ func (x *MemberMemberServiceLoginByPasskeyResponse) String() string {
 func (*MemberMemberServiceLoginByPasskeyResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceLoginByPasskeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[79]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4944,7 +5344,7 @@ func (x *MemberMemberServiceLoginByPasskeyResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberMemberServiceLoginByPasskeyResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLoginByPasskeyResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{79}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *MemberMemberServiceLoginByPasskeyResponse) GetToken() string {
@@ -4997,7 +5397,7 @@ type MemberMemberServiceGetMyInfoRequest struct {
 
 func (x *MemberMemberServiceGetMyInfoRequest) Reset() {
 	*x = MemberMemberServiceGetMyInfoRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[80]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5009,7 +5409,7 @@ func (x *MemberMemberServiceGetMyInfoRequest) String() string {
 func (*MemberMemberServiceGetMyInfoRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceGetMyInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[80]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5022,7 +5422,7 @@ func (x *MemberMemberServiceGetMyInfoRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use MemberMemberServiceGetMyInfoRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceGetMyInfoRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{80}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{88}
 }
 
 type MemberMemberServiceGetMyInfoResponse struct {
@@ -5041,7 +5441,7 @@ type MemberMemberServiceGetMyInfoResponse struct {
 
 func (x *MemberMemberServiceGetMyInfoResponse) Reset() {
 	*x = MemberMemberServiceGetMyInfoResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[81]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5053,7 +5453,7 @@ func (x *MemberMemberServiceGetMyInfoResponse) String() string {
 func (*MemberMemberServiceGetMyInfoResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceGetMyInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[81]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5066,7 +5466,7 @@ func (x *MemberMemberServiceGetMyInfoResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use MemberMemberServiceGetMyInfoResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceGetMyInfoResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{81}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *MemberMemberServiceGetMyInfoResponse) GetToken() string {
@@ -5119,7 +5519,7 @@ type MemberMemberServiceLogoutRequest struct {
 
 func (x *MemberMemberServiceLogoutRequest) Reset() {
 	*x = MemberMemberServiceLogoutRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[82]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5131,7 +5531,7 @@ func (x *MemberMemberServiceLogoutRequest) String() string {
 func (*MemberMemberServiceLogoutRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceLogoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[82]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5144,7 +5544,7 @@ func (x *MemberMemberServiceLogoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberMemberServiceLogoutRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLogoutRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{82}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{90}
 }
 
 type MemberMemberServiceLogoutResponse struct {
@@ -5156,7 +5556,7 @@ type MemberMemberServiceLogoutResponse struct {
 
 func (x *MemberMemberServiceLogoutResponse) Reset() {
 	*x = MemberMemberServiceLogoutResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[83]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5168,7 +5568,7 @@ func (x *MemberMemberServiceLogoutResponse) String() string {
 func (*MemberMemberServiceLogoutResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceLogoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[83]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5181,7 +5581,7 @@ func (x *MemberMemberServiceLogoutResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MemberMemberServiceLogoutResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceLogoutResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{83}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *MemberMemberServiceLogoutResponse) GetValue() bool {
@@ -5206,7 +5606,7 @@ type MemberMemberServiceUpdateMyIdentityRequest struct {
 
 func (x *MemberMemberServiceUpdateMyIdentityRequest) Reset() {
 	*x = MemberMemberServiceUpdateMyIdentityRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[84]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5218,7 +5618,7 @@ func (x *MemberMemberServiceUpdateMyIdentityRequest) String() string {
 func (*MemberMemberServiceUpdateMyIdentityRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceUpdateMyIdentityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[84]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5231,7 +5631,7 @@ func (x *MemberMemberServiceUpdateMyIdentityRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberMemberServiceUpdateMyIdentityRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceUpdateMyIdentityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{84}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *MemberMemberServiceUpdateMyIdentityRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
@@ -5293,7 +5693,7 @@ type MemberMemberServiceUpdateMyIdentityResponse struct {
 
 func (x *MemberMemberServiceUpdateMyIdentityResponse) Reset() {
 	*x = MemberMemberServiceUpdateMyIdentityResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[85]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5305,7 +5705,7 @@ func (x *MemberMemberServiceUpdateMyIdentityResponse) String() string {
 func (*MemberMemberServiceUpdateMyIdentityResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceUpdateMyIdentityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[85]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5318,7 +5718,7 @@ func (x *MemberMemberServiceUpdateMyIdentityResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use MemberMemberServiceUpdateMyIdentityResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceUpdateMyIdentityResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{85}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *MemberMemberServiceUpdateMyIdentityResponse) GetId() string {
@@ -5396,7 +5796,7 @@ type MemberMemberServiceCreateMyAvatarUploadCredentialRequest struct {
 
 func (x *MemberMemberServiceCreateMyAvatarUploadCredentialRequest) Reset() {
 	*x = MemberMemberServiceCreateMyAvatarUploadCredentialRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[86]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5408,7 +5808,7 @@ func (x *MemberMemberServiceCreateMyAvatarUploadCredentialRequest) String() stri
 func (*MemberMemberServiceCreateMyAvatarUploadCredentialRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceCreateMyAvatarUploadCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[86]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5421,7 +5821,7 @@ func (x *MemberMemberServiceCreateMyAvatarUploadCredentialRequest) ProtoReflect(
 
 // Deprecated: Use MemberMemberServiceCreateMyAvatarUploadCredentialRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceCreateMyAvatarUploadCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{86}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *MemberMemberServiceCreateMyAvatarUploadCredentialRequest) GetFilename() string {
@@ -5457,7 +5857,7 @@ type MemberMemberServiceCreateMyAvatarUploadCredentialResponse struct {
 
 func (x *MemberMemberServiceCreateMyAvatarUploadCredentialResponse) Reset() {
 	*x = MemberMemberServiceCreateMyAvatarUploadCredentialResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[87]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5469,7 +5869,7 @@ func (x *MemberMemberServiceCreateMyAvatarUploadCredentialResponse) String() str
 func (*MemberMemberServiceCreateMyAvatarUploadCredentialResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceCreateMyAvatarUploadCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[87]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5482,7 +5882,7 @@ func (x *MemberMemberServiceCreateMyAvatarUploadCredentialResponse) ProtoReflect
 
 // Deprecated: Use MemberMemberServiceCreateMyAvatarUploadCredentialResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceCreateMyAvatarUploadCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{87}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *MemberMemberServiceCreateMyAvatarUploadCredentialResponse) GetUploadUrl() string {
@@ -5524,7 +5924,7 @@ type MemberMemberServiceInitializeMyPasswordRequest struct {
 
 func (x *MemberMemberServiceInitializeMyPasswordRequest) Reset() {
 	*x = MemberMemberServiceInitializeMyPasswordRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[88]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5536,7 +5936,7 @@ func (x *MemberMemberServiceInitializeMyPasswordRequest) String() string {
 func (*MemberMemberServiceInitializeMyPasswordRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceInitializeMyPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[88]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5549,7 +5949,7 @@ func (x *MemberMemberServiceInitializeMyPasswordRequest) ProtoReflect() protoref
 
 // Deprecated: Use MemberMemberServiceInitializeMyPasswordRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceInitializeMyPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{88}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *MemberMemberServiceInitializeMyPasswordRequest) GetPassword() string {
@@ -5575,7 +5975,7 @@ type MemberMemberServiceInitializeMyPasswordResponse struct {
 
 func (x *MemberMemberServiceInitializeMyPasswordResponse) Reset() {
 	*x = MemberMemberServiceInitializeMyPasswordResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[89]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5587,7 +5987,7 @@ func (x *MemberMemberServiceInitializeMyPasswordResponse) String() string {
 func (*MemberMemberServiceInitializeMyPasswordResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceInitializeMyPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[89]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5600,7 +6000,7 @@ func (x *MemberMemberServiceInitializeMyPasswordResponse) ProtoReflect() protore
 
 // Deprecated: Use MemberMemberServiceInitializeMyPasswordResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceInitializeMyPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{89}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *MemberMemberServiceInitializeMyPasswordResponse) GetValue() bool {
@@ -5624,7 +6024,7 @@ type MemberMemberServiceChangeMyPasswordRequest struct {
 
 func (x *MemberMemberServiceChangeMyPasswordRequest) Reset() {
 	*x = MemberMemberServiceChangeMyPasswordRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[90]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5636,7 +6036,7 @@ func (x *MemberMemberServiceChangeMyPasswordRequest) String() string {
 func (*MemberMemberServiceChangeMyPasswordRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceChangeMyPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[90]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5649,7 +6049,7 @@ func (x *MemberMemberServiceChangeMyPasswordRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberMemberServiceChangeMyPasswordRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceChangeMyPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{90}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *MemberMemberServiceChangeMyPasswordRequest) GetOldPassword() string {
@@ -5696,7 +6096,7 @@ type MemberMemberServiceChangeMyPasswordResponse struct {
 
 func (x *MemberMemberServiceChangeMyPasswordResponse) Reset() {
 	*x = MemberMemberServiceChangeMyPasswordResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[91]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5708,7 +6108,7 @@ func (x *MemberMemberServiceChangeMyPasswordResponse) String() string {
 func (*MemberMemberServiceChangeMyPasswordResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceChangeMyPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[91]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5721,7 +6121,7 @@ func (x *MemberMemberServiceChangeMyPasswordResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use MemberMemberServiceChangeMyPasswordResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceChangeMyPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{91}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *MemberMemberServiceChangeMyPasswordResponse) GetValue() bool {
@@ -5744,7 +6144,7 @@ type MemberMemberServiceBindMyContactRequest struct {
 
 func (x *MemberMemberServiceBindMyContactRequest) Reset() {
 	*x = MemberMemberServiceBindMyContactRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[92]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5756,7 +6156,7 @@ func (x *MemberMemberServiceBindMyContactRequest) String() string {
 func (*MemberMemberServiceBindMyContactRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceBindMyContactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[92]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5769,7 +6169,7 @@ func (x *MemberMemberServiceBindMyContactRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MemberMemberServiceBindMyContactRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBindMyContactRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{92}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *MemberMemberServiceBindMyContactRequest) GetPhonePrefix() string {
@@ -5826,7 +6226,7 @@ type MemberMemberServiceBindMyContactResponse struct {
 
 func (x *MemberMemberServiceBindMyContactResponse) Reset() {
 	*x = MemberMemberServiceBindMyContactResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[93]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5838,7 +6238,7 @@ func (x *MemberMemberServiceBindMyContactResponse) String() string {
 func (*MemberMemberServiceBindMyContactResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceBindMyContactResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[93]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5851,7 +6251,7 @@ func (x *MemberMemberServiceBindMyContactResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberMemberServiceBindMyContactResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBindMyContactResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{93}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *MemberMemberServiceBindMyContactResponse) GetId() string {
@@ -5940,7 +6340,7 @@ type MemberMemberServiceBindMyPassportRequest struct {
 
 func (x *MemberMemberServiceBindMyPassportRequest) Reset() {
 	*x = MemberMemberServiceBindMyPassportRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[94]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5952,7 +6352,7 @@ func (x *MemberMemberServiceBindMyPassportRequest) String() string {
 func (*MemberMemberServiceBindMyPassportRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceBindMyPassportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[94]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5965,7 +6365,7 @@ func (x *MemberMemberServiceBindMyPassportRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberMemberServiceBindMyPassportRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBindMyPassportRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{94}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *MemberMemberServiceBindMyPassportRequest) GetPassportToken() string {
@@ -5994,7 +6394,7 @@ type MemberMemberServiceBindMyPassportResponse struct {
 
 func (x *MemberMemberServiceBindMyPassportResponse) Reset() {
 	*x = MemberMemberServiceBindMyPassportResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[95]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6006,7 +6406,7 @@ func (x *MemberMemberServiceBindMyPassportResponse) String() string {
 func (*MemberMemberServiceBindMyPassportResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceBindMyPassportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[95]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6019,7 +6419,7 @@ func (x *MemberMemberServiceBindMyPassportResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberMemberServiceBindMyPassportResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBindMyPassportResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{95}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *MemberMemberServiceBindMyPassportResponse) GetId() string {
@@ -6107,7 +6507,7 @@ type MemberMemberServiceUnbindMyPassportRequest struct {
 
 func (x *MemberMemberServiceUnbindMyPassportRequest) Reset() {
 	*x = MemberMemberServiceUnbindMyPassportRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[96]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6119,7 +6519,7 @@ func (x *MemberMemberServiceUnbindMyPassportRequest) String() string {
 func (*MemberMemberServiceUnbindMyPassportRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceUnbindMyPassportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[96]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6132,7 +6532,7 @@ func (x *MemberMemberServiceUnbindMyPassportRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberMemberServiceUnbindMyPassportRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceUnbindMyPassportRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{96}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{104}
 }
 
 type MemberMemberServiceUnbindMyPassportResponse struct {
@@ -6154,7 +6554,7 @@ type MemberMemberServiceUnbindMyPassportResponse struct {
 
 func (x *MemberMemberServiceUnbindMyPassportResponse) Reset() {
 	*x = MemberMemberServiceUnbindMyPassportResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[97]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6166,7 +6566,7 @@ func (x *MemberMemberServiceUnbindMyPassportResponse) String() string {
 func (*MemberMemberServiceUnbindMyPassportResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceUnbindMyPassportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[97]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6179,7 +6579,7 @@ func (x *MemberMemberServiceUnbindMyPassportResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use MemberMemberServiceUnbindMyPassportResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceUnbindMyPassportResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{97}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *MemberMemberServiceUnbindMyPassportResponse) GetId() string {
@@ -6267,7 +6667,7 @@ type MemberMemberServiceListMyBindingsRequest struct {
 
 func (x *MemberMemberServiceListMyBindingsRequest) Reset() {
 	*x = MemberMemberServiceListMyBindingsRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[98]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6279,7 +6679,7 @@ func (x *MemberMemberServiceListMyBindingsRequest) String() string {
 func (*MemberMemberServiceListMyBindingsRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceListMyBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[98]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6292,7 +6692,7 @@ func (x *MemberMemberServiceListMyBindingsRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MemberMemberServiceListMyBindingsRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceListMyBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{98}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{106}
 }
 
 type MemberMemberServiceListMyBindingsResponse struct {
@@ -6304,7 +6704,7 @@ type MemberMemberServiceListMyBindingsResponse struct {
 
 func (x *MemberMemberServiceListMyBindingsResponse) Reset() {
 	*x = MemberMemberServiceListMyBindingsResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[99]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6316,7 +6716,7 @@ func (x *MemberMemberServiceListMyBindingsResponse) String() string {
 func (*MemberMemberServiceListMyBindingsResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceListMyBindingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[99]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6329,7 +6729,7 @@ func (x *MemberMemberServiceListMyBindingsResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberMemberServiceListMyBindingsResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceListMyBindingsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{99}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *MemberMemberServiceListMyBindingsResponse) GetData() []*MyBindingView {
@@ -6353,7 +6753,7 @@ type MemberMemberServiceBindMyThirdAccountRequest struct {
 
 func (x *MemberMemberServiceBindMyThirdAccountRequest) Reset() {
 	*x = MemberMemberServiceBindMyThirdAccountRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[100]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6365,7 +6765,7 @@ func (x *MemberMemberServiceBindMyThirdAccountRequest) String() string {
 func (*MemberMemberServiceBindMyThirdAccountRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceBindMyThirdAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[100]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6378,7 +6778,7 @@ func (x *MemberMemberServiceBindMyThirdAccountRequest) ProtoReflect() protorefle
 
 // Deprecated: Use MemberMemberServiceBindMyThirdAccountRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBindMyThirdAccountRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{100}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *MemberMemberServiceBindMyThirdAccountRequest) GetBindTicket() string {
@@ -6438,7 +6838,7 @@ type MemberMemberServiceBindMyThirdAccountResponse struct {
 
 func (x *MemberMemberServiceBindMyThirdAccountResponse) Reset() {
 	*x = MemberMemberServiceBindMyThirdAccountResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[101]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6450,7 +6850,7 @@ func (x *MemberMemberServiceBindMyThirdAccountResponse) String() string {
 func (*MemberMemberServiceBindMyThirdAccountResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceBindMyThirdAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[101]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6463,7 +6863,7 @@ func (x *MemberMemberServiceBindMyThirdAccountResponse) ProtoReflect() protorefl
 
 // Deprecated: Use MemberMemberServiceBindMyThirdAccountResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceBindMyThirdAccountResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{101}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *MemberMemberServiceBindMyThirdAccountResponse) GetId() string {
@@ -6524,7 +6924,7 @@ type MemberMemberServiceUnbindMyThirdAccountRequest struct {
 
 func (x *MemberMemberServiceUnbindMyThirdAccountRequest) Reset() {
 	*x = MemberMemberServiceUnbindMyThirdAccountRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[102]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6536,7 +6936,7 @@ func (x *MemberMemberServiceUnbindMyThirdAccountRequest) String() string {
 func (*MemberMemberServiceUnbindMyThirdAccountRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceUnbindMyThirdAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[102]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6549,7 +6949,7 @@ func (x *MemberMemberServiceUnbindMyThirdAccountRequest) ProtoReflect() protoref
 
 // Deprecated: Use MemberMemberServiceUnbindMyThirdAccountRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceUnbindMyThirdAccountRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{102}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *MemberMemberServiceUnbindMyThirdAccountRequest) GetId() string {
@@ -6568,7 +6968,7 @@ type MemberMemberServiceUnbindMyThirdAccountResponse struct {
 
 func (x *MemberMemberServiceUnbindMyThirdAccountResponse) Reset() {
 	*x = MemberMemberServiceUnbindMyThirdAccountResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[103]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6580,7 +6980,7 @@ func (x *MemberMemberServiceUnbindMyThirdAccountResponse) String() string {
 func (*MemberMemberServiceUnbindMyThirdAccountResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceUnbindMyThirdAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[103]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6593,7 +6993,7 @@ func (x *MemberMemberServiceUnbindMyThirdAccountResponse) ProtoReflect() protore
 
 // Deprecated: Use MemberMemberServiceUnbindMyThirdAccountResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceUnbindMyThirdAccountResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{103}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *MemberMemberServiceUnbindMyThirdAccountResponse) GetValue() bool {
@@ -6611,7 +7011,7 @@ type MemberMemberServiceDeleteMyAccountRequest struct {
 
 func (x *MemberMemberServiceDeleteMyAccountRequest) Reset() {
 	*x = MemberMemberServiceDeleteMyAccountRequest{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[104]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6623,7 +7023,7 @@ func (x *MemberMemberServiceDeleteMyAccountRequest) String() string {
 func (*MemberMemberServiceDeleteMyAccountRequest) ProtoMessage() {}
 
 func (x *MemberMemberServiceDeleteMyAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[104]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6636,7 +7036,7 @@ func (x *MemberMemberServiceDeleteMyAccountRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use MemberMemberServiceDeleteMyAccountRequest.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceDeleteMyAccountRequest) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{104}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{112}
 }
 
 type MemberMemberServiceDeleteMyAccountResponse struct {
@@ -6648,7 +7048,7 @@ type MemberMemberServiceDeleteMyAccountResponse struct {
 
 func (x *MemberMemberServiceDeleteMyAccountResponse) Reset() {
 	*x = MemberMemberServiceDeleteMyAccountResponse{}
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[105]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6660,7 +7060,7 @@ func (x *MemberMemberServiceDeleteMyAccountResponse) String() string {
 func (*MemberMemberServiceDeleteMyAccountResponse) ProtoMessage() {}
 
 func (x *MemberMemberServiceDeleteMyAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[105]
+	mi := &file_shared_member_v1_message_command_auto_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6673,7 +7073,7 @@ func (x *MemberMemberServiceDeleteMyAccountResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use MemberMemberServiceDeleteMyAccountResponse.ProtoReflect.Descriptor instead.
 func (*MemberMemberServiceDeleteMyAccountResponse) Descriptor() ([]byte, []int) {
-	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{105}
+	return file_shared_member_v1_message_command_auto_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *MemberMemberServiceDeleteMyAccountResponse) GetValue() bool {
@@ -6687,7 +7087,33 @@ var File_shared_member_v1_message_command_auto_proto protoreflect.FileDescriptor
 
 const file_shared_member_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
-	"+shared/member/v1/message_command_auto.proto\x12\x10shared.member.v1\x1a!base/auth/v1/message_factor.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a%shared/member/v1/message_member.proto\x1a)shared/member/v1/message_preference.proto\"+\n" +
+	"+shared/member/v1/message_command_auto.proto\x12\x10shared.member.v1\x1a!base/auth/v1/message_factor.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a%shared/member/v1/message_member.proto\x1a)shared/member/v1/message_preference.proto\"N\n" +
+	"-MemberTenantServiceCreateMemberAccountRequest\x12\x1d\n" +
+	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18?R\x04name\"@\n" +
+	".MemberTenantServiceCreateMemberAccountResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"i\n" +
+	"-MemberTenantServiceRenameMemberAccountRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12\x1d\n" +
+	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18?R\x04name\"@\n" +
+	".MemberTenantServiceRenameMemberAccountResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\xd9\x01\n" +
+	"0MemberTenantServiceRegisterMemberIdentityRequest\x12&\n" +
+	"\tmember_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bmemberId\x12\x1d\n" +
+	"\x04code\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x04code\x12(\n" +
+	"\bnickname\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\bnickname\x88\x01\x01\x12\x1f\n" +
+	"\x03bio\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x01R\x03bio\x88\x01\x01B\v\n" +
+	"\t_nicknameB\x06\n" +
+	"\x04_bio\"C\n" +
+	"1MemberTenantServiceRegisterMemberIdentityResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\xaa\x01\n" +
+	"-MemberTenantServiceEditIdentityProfileRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12(\n" +
+	"\bnickname\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\bnickname\x88\x01\x01\x12\x1f\n" +
+	"\x03bio\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x01R\x03bio\x88\x01\x01B\v\n" +
+	"\t_nicknameB\x06\n" +
+	"\x04_bio\"@\n" +
+	".MemberTenantServiceEditIdentityProfileResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"+\n" +
 	")MemberTenantServiceGetAuthSettingsRequest\"\x84\x02\n" +
 	"*MemberTenantServiceGetAuthSettingsResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
@@ -7260,214 +7686,222 @@ func file_shared_member_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_shared_member_v1_message_command_auto_proto_rawDescData
 }
 
-var file_shared_member_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 107)
+var file_shared_member_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 115)
 var file_shared_member_v1_message_command_auto_proto_goTypes = []any{
-	(*MemberTenantServiceGetAuthSettingsRequest)(nil),                 // 0: shared.member.v1.MemberTenantServiceGetAuthSettingsRequest
-	(*MemberTenantServiceGetAuthSettingsResponse)(nil),                // 1: shared.member.v1.MemberTenantServiceGetAuthSettingsResponse
-	(*MemberTenantServiceReplaceAuthSettingsRequest)(nil),             // 2: shared.member.v1.MemberTenantServiceReplaceAuthSettingsRequest
-	(*MemberTenantServiceReplaceAuthSettingsResponse)(nil),            // 3: shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse
-	(*MemberTenantServiceCreatePasswordKeyRequest)(nil),               // 4: shared.member.v1.MemberTenantServiceCreatePasswordKeyRequest
-	(*MemberTenantServiceCreatePasswordKeyResponse)(nil),              // 5: shared.member.v1.MemberTenantServiceCreatePasswordKeyResponse
-	(*MemberTenantServiceResetMemberPasswordRequest)(nil),             // 6: shared.member.v1.MemberTenantServiceResetMemberPasswordRequest
-	(*MemberTenantServiceResetMemberPasswordResponse)(nil),            // 7: shared.member.v1.MemberTenantServiceResetMemberPasswordResponse
-	(*MemberTenantServiceReadUnmaskedMemberRequest)(nil),              // 8: shared.member.v1.MemberTenantServiceReadUnmaskedMemberRequest
-	(*MemberTenantServiceReadUnmaskedMemberResponse)(nil),             // 9: shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse
-	(*MemberTenantServiceQueryRecycledMembersRequest)(nil),            // 10: shared.member.v1.MemberTenantServiceQueryRecycledMembersRequest
-	(*MemberTenantServiceQueryRecycledMembersResponse)(nil),           // 11: shared.member.v1.MemberTenantServiceQueryRecycledMembersResponse
-	(*MemberTenantServiceRestoreMemberRequest)(nil),                   // 12: shared.member.v1.MemberTenantServiceRestoreMemberRequest
-	(*MemberTenantServiceRestoreMemberResponse)(nil),                  // 13: shared.member.v1.MemberTenantServiceRestoreMemberResponse
-	(*MemberTenantServiceCloseMemberRequest)(nil),                     // 14: shared.member.v1.MemberTenantServiceCloseMemberRequest
-	(*MemberTenantServiceCloseMemberResponse)(nil),                    // 15: shared.member.v1.MemberTenantServiceCloseMemberResponse
-	(*MemberMemberServiceBatchGetMyPreferencesRequest)(nil),           // 16: shared.member.v1.MemberMemberServiceBatchGetMyPreferencesRequest
-	(*MemberMemberServiceBatchGetMyPreferencesResponse)(nil),          // 17: shared.member.v1.MemberMemberServiceBatchGetMyPreferencesResponse
-	(*MemberMemberServiceSaveMyPreferenceRequest)(nil),                // 18: shared.member.v1.MemberMemberServiceSaveMyPreferenceRequest
-	(*MemberMemberServiceSaveMyPreferenceResponse)(nil),               // 19: shared.member.v1.MemberMemberServiceSaveMyPreferenceResponse
-	(*MemberMemberServiceResetMyPreferenceRequest)(nil),               // 20: shared.member.v1.MemberMemberServiceResetMyPreferenceRequest
-	(*MemberMemberServiceResetMyPreferenceResponse)(nil),              // 21: shared.member.v1.MemberMemberServiceResetMyPreferenceResponse
-	(*MemberMemberServiceGetAuthConfigRequest)(nil),                   // 22: shared.member.v1.MemberMemberServiceGetAuthConfigRequest
-	(*MemberMemberServiceGetAuthConfigResponse)(nil),                  // 23: shared.member.v1.MemberMemberServiceGetAuthConfigResponse
-	(*MemberMemberServiceCreateClientIDRequest)(nil),                  // 24: shared.member.v1.MemberMemberServiceCreateClientIDRequest
-	(*MemberMemberServiceCreateClientIDResponse)(nil),                 // 25: shared.member.v1.MemberMemberServiceCreateClientIDResponse
-	(*MemberMemberServiceCreatePasswordKeyRequest)(nil),               // 26: shared.member.v1.MemberMemberServiceCreatePasswordKeyRequest
-	(*MemberMemberServiceCreatePasswordKeyResponse)(nil),              // 27: shared.member.v1.MemberMemberServiceCreatePasswordKeyResponse
-	(*MemberMemberServiceCreateImageCaptchaRequest)(nil),              // 28: shared.member.v1.MemberMemberServiceCreateImageCaptchaRequest
-	(*MemberMemberServiceCreateImageCaptchaResponse)(nil),             // 29: shared.member.v1.MemberMemberServiceCreateImageCaptchaResponse
-	(*MemberMemberServiceSendVerificationCodeRequest)(nil),            // 30: shared.member.v1.MemberMemberServiceSendVerificationCodeRequest
-	(*MemberMemberServiceSendVerificationCodeResponse)(nil),           // 31: shared.member.v1.MemberMemberServiceSendVerificationCodeResponse
-	(*MemberMemberServiceRegisterRequest)(nil),                        // 32: shared.member.v1.MemberMemberServiceRegisterRequest
-	(*MemberMemberServiceRegisterResponse)(nil),                       // 33: shared.member.v1.MemberMemberServiceRegisterResponse
-	(*MemberMemberServiceLoginByPasswordRequest)(nil),                 // 34: shared.member.v1.MemberMemberServiceLoginByPasswordRequest
-	(*MemberMemberServiceLoginByPasswordResponse)(nil),                // 35: shared.member.v1.MemberMemberServiceLoginByPasswordResponse
-	(*MemberMemberServiceLoginByCodeRequest)(nil),                     // 36: shared.member.v1.MemberMemberServiceLoginByCodeRequest
-	(*MemberMemberServiceLoginByCodeResponse)(nil),                    // 37: shared.member.v1.MemberMemberServiceLoginByCodeResponse
-	(*MemberMemberServiceResetPasswordRequest)(nil),                   // 38: shared.member.v1.MemberMemberServiceResetPasswordRequest
-	(*MemberMemberServiceResetPasswordResponse)(nil),                  // 39: shared.member.v1.MemberMemberServiceResetPasswordResponse
-	(*MemberMemberServiceLoginByPassportRequest)(nil),                 // 40: shared.member.v1.MemberMemberServiceLoginByPassportRequest
-	(*MemberMemberServiceLoginByPassportResponse)(nil),                // 41: shared.member.v1.MemberMemberServiceLoginByPassportResponse
-	(*MemberMemberServiceLoginByWechatMiniCodeRequest)(nil),           // 42: shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeRequest
-	(*MemberMemberServiceLoginByWechatMiniCodeResponse)(nil),          // 43: shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeResponse
-	(*MemberMemberServiceLoginByWechatMiniPhoneRequest)(nil),          // 44: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneRequest
-	(*MemberMemberServiceLoginByWechatMiniPhoneResponse)(nil),         // 45: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse
-	(*MemberMemberServiceCreateThirdAuthURLRequest)(nil),              // 46: shared.member.v1.MemberMemberServiceCreateThirdAuthURLRequest
-	(*MemberMemberServiceCreateThirdAuthURLResponse)(nil),             // 47: shared.member.v1.MemberMemberServiceCreateThirdAuthURLResponse
-	(*MemberMemberServiceLoginByThirdCodeRequest)(nil),                // 48: shared.member.v1.MemberMemberServiceLoginByThirdCodeRequest
-	(*MemberMemberServiceLoginByThirdCodeResponse)(nil),               // 49: shared.member.v1.MemberMemberServiceLoginByThirdCodeResponse
-	(*MemberMemberServiceRefreshSessionRequest)(nil),                  // 50: shared.member.v1.MemberMemberServiceRefreshSessionRequest
-	(*MemberMemberServiceRefreshSessionResponse)(nil),                 // 51: shared.member.v1.MemberMemberServiceRefreshSessionResponse
-	(*MemberMemberServiceResolveDeviceAuthorizationRequest)(nil),      // 52: shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationRequest
-	(*MemberMemberServiceResolveDeviceAuthorizationResponse)(nil),     // 53: shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationResponse
-	(*MemberMemberServiceDescribeAuthorizationRequest)(nil),           // 54: shared.member.v1.MemberMemberServiceDescribeAuthorizationRequest
-	(*MemberMemberServiceDescribeAuthorizationResponse)(nil),          // 55: shared.member.v1.MemberMemberServiceDescribeAuthorizationResponse
-	(*MemberMemberServiceDecideAuthorizationRequest)(nil),             // 56: shared.member.v1.MemberMemberServiceDecideAuthorizationRequest
-	(*MemberMemberServiceDecideAuthorizationResponse)(nil),            // 57: shared.member.v1.MemberMemberServiceDecideAuthorizationResponse
-	(*MemberMemberServiceGetSecuritySummaryRequest)(nil),              // 58: shared.member.v1.MemberMemberServiceGetSecuritySummaryRequest
-	(*MemberMemberServiceGetSecuritySummaryResponse)(nil),             // 59: shared.member.v1.MemberMemberServiceGetSecuritySummaryResponse
-	(*MemberMemberServiceBeginTotpEnrollmentRequest)(nil),             // 60: shared.member.v1.MemberMemberServiceBeginTotpEnrollmentRequest
-	(*MemberMemberServiceBeginTotpEnrollmentResponse)(nil),            // 61: shared.member.v1.MemberMemberServiceBeginTotpEnrollmentResponse
-	(*MemberMemberServiceConfirmTotpEnrollmentRequest)(nil),           // 62: shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentRequest
-	(*MemberMemberServiceConfirmTotpEnrollmentResponse)(nil),          // 63: shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentResponse
-	(*MemberMemberServiceDisableTotpRequest)(nil),                     // 64: shared.member.v1.MemberMemberServiceDisableTotpRequest
-	(*MemberMemberServiceDisableTotpResponse)(nil),                    // 65: shared.member.v1.MemberMemberServiceDisableTotpResponse
-	(*MemberMemberServiceBeginPasskeyEnrollmentRequest)(nil),          // 66: shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentRequest
-	(*MemberMemberServiceBeginPasskeyEnrollmentResponse)(nil),         // 67: shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentResponse
-	(*MemberMemberServiceConfirmPasskeyEnrollmentRequest)(nil),        // 68: shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentRequest
-	(*MemberMemberServiceConfirmPasskeyEnrollmentResponse)(nil),       // 69: shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentResponse
-	(*MemberMemberServiceRemovePasskeyRequest)(nil),                   // 70: shared.member.v1.MemberMemberServiceRemovePasskeyRequest
-	(*MemberMemberServiceRemovePasskeyResponse)(nil),                  // 71: shared.member.v1.MemberMemberServiceRemovePasskeyResponse
-	(*MemberMemberServiceRememberDeviceRequest)(nil),                  // 72: shared.member.v1.MemberMemberServiceRememberDeviceRequest
-	(*MemberMemberServiceRememberDeviceResponse)(nil),                 // 73: shared.member.v1.MemberMemberServiceRememberDeviceResponse
-	(*MemberMemberServiceForgetDeviceRequest)(nil),                    // 74: shared.member.v1.MemberMemberServiceForgetDeviceRequest
-	(*MemberMemberServiceForgetDeviceResponse)(nil),                   // 75: shared.member.v1.MemberMemberServiceForgetDeviceResponse
-	(*MemberMemberServiceBeginPasskeyLoginRequest)(nil),               // 76: shared.member.v1.MemberMemberServiceBeginPasskeyLoginRequest
-	(*MemberMemberServiceBeginPasskeyLoginResponse)(nil),              // 77: shared.member.v1.MemberMemberServiceBeginPasskeyLoginResponse
-	(*MemberMemberServiceLoginByPasskeyRequest)(nil),                  // 78: shared.member.v1.MemberMemberServiceLoginByPasskeyRequest
-	(*MemberMemberServiceLoginByPasskeyResponse)(nil),                 // 79: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse
-	(*MemberMemberServiceGetMyInfoRequest)(nil),                       // 80: shared.member.v1.MemberMemberServiceGetMyInfoRequest
-	(*MemberMemberServiceGetMyInfoResponse)(nil),                      // 81: shared.member.v1.MemberMemberServiceGetMyInfoResponse
-	(*MemberMemberServiceLogoutRequest)(nil),                          // 82: shared.member.v1.MemberMemberServiceLogoutRequest
-	(*MemberMemberServiceLogoutResponse)(nil),                         // 83: shared.member.v1.MemberMemberServiceLogoutResponse
-	(*MemberMemberServiceUpdateMyIdentityRequest)(nil),                // 84: shared.member.v1.MemberMemberServiceUpdateMyIdentityRequest
-	(*MemberMemberServiceUpdateMyIdentityResponse)(nil),               // 85: shared.member.v1.MemberMemberServiceUpdateMyIdentityResponse
-	(*MemberMemberServiceCreateMyAvatarUploadCredentialRequest)(nil),  // 86: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialRequest
-	(*MemberMemberServiceCreateMyAvatarUploadCredentialResponse)(nil), // 87: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse
-	(*MemberMemberServiceInitializeMyPasswordRequest)(nil),            // 88: shared.member.v1.MemberMemberServiceInitializeMyPasswordRequest
-	(*MemberMemberServiceInitializeMyPasswordResponse)(nil),           // 89: shared.member.v1.MemberMemberServiceInitializeMyPasswordResponse
-	(*MemberMemberServiceChangeMyPasswordRequest)(nil),                // 90: shared.member.v1.MemberMemberServiceChangeMyPasswordRequest
-	(*MemberMemberServiceChangeMyPasswordResponse)(nil),               // 91: shared.member.v1.MemberMemberServiceChangeMyPasswordResponse
-	(*MemberMemberServiceBindMyContactRequest)(nil),                   // 92: shared.member.v1.MemberMemberServiceBindMyContactRequest
-	(*MemberMemberServiceBindMyContactResponse)(nil),                  // 93: shared.member.v1.MemberMemberServiceBindMyContactResponse
-	(*MemberMemberServiceBindMyPassportRequest)(nil),                  // 94: shared.member.v1.MemberMemberServiceBindMyPassportRequest
-	(*MemberMemberServiceBindMyPassportResponse)(nil),                 // 95: shared.member.v1.MemberMemberServiceBindMyPassportResponse
-	(*MemberMemberServiceUnbindMyPassportRequest)(nil),                // 96: shared.member.v1.MemberMemberServiceUnbindMyPassportRequest
-	(*MemberMemberServiceUnbindMyPassportResponse)(nil),               // 97: shared.member.v1.MemberMemberServiceUnbindMyPassportResponse
-	(*MemberMemberServiceListMyBindingsRequest)(nil),                  // 98: shared.member.v1.MemberMemberServiceListMyBindingsRequest
-	(*MemberMemberServiceListMyBindingsResponse)(nil),                 // 99: shared.member.v1.MemberMemberServiceListMyBindingsResponse
-	(*MemberMemberServiceBindMyThirdAccountRequest)(nil),              // 100: shared.member.v1.MemberMemberServiceBindMyThirdAccountRequest
-	(*MemberMemberServiceBindMyThirdAccountResponse)(nil),             // 101: shared.member.v1.MemberMemberServiceBindMyThirdAccountResponse
-	(*MemberMemberServiceUnbindMyThirdAccountRequest)(nil),            // 102: shared.member.v1.MemberMemberServiceUnbindMyThirdAccountRequest
-	(*MemberMemberServiceUnbindMyThirdAccountResponse)(nil),           // 103: shared.member.v1.MemberMemberServiceUnbindMyThirdAccountResponse
-	(*MemberMemberServiceDeleteMyAccountRequest)(nil),                 // 104: shared.member.v1.MemberMemberServiceDeleteMyAccountRequest
-	(*MemberMemberServiceDeleteMyAccountResponse)(nil),                // 105: shared.member.v1.MemberMemberServiceDeleteMyAccountResponse
-	nil,                                  // 106: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse.HeadersEntry
-	(*RegisterConfig)(nil),               // 107: shared.member.v1.RegisterConfig
-	(*LoginConfig)(nil),                  // 108: shared.member.v1.LoginConfig
-	(*timestamppb.Timestamp)(nil),        // 109: google.protobuf.Timestamp
-	(*RecycledMember)(nil),               // 110: shared.member.v1.RecycledMember
-	(*MyPreferenceQuery)(nil),            // 111: shared.member.v1.MyPreferenceQuery
-	(*MyPreferenceSnapshot)(nil),         // 112: shared.member.v1.MyPreferenceSnapshot
-	(*structpb.Struct)(nil),              // 113: google.protobuf.Struct
-	(*PublicProviderView)(nil),           // 114: shared.member.v1.PublicProviderView
-	(*MemberView)(nil),                   // 115: shared.member.v1.MemberView
-	(*IdentityView)(nil),                 // 116: shared.member.v1.IdentityView
-	(*MemberAuthReply)(nil),              // 117: shared.member.v1.MemberAuthReply
-	(*v1.PasskeyRegistration)(nil),       // 118: base.auth.v1.PasskeyRegistration
-	(*v1.TrustedDeviceRegistration)(nil), // 119: base.auth.v1.TrustedDeviceRegistration
-	(*fieldmaskpb.FieldMask)(nil),        // 120: google.protobuf.FieldMask
-	(*MyBindingView)(nil),                // 121: shared.member.v1.MyBindingView
+	(*MemberTenantServiceCreateMemberAccountRequest)(nil),             // 0: shared.member.v1.MemberTenantServiceCreateMemberAccountRequest
+	(*MemberTenantServiceCreateMemberAccountResponse)(nil),            // 1: shared.member.v1.MemberTenantServiceCreateMemberAccountResponse
+	(*MemberTenantServiceRenameMemberAccountRequest)(nil),             // 2: shared.member.v1.MemberTenantServiceRenameMemberAccountRequest
+	(*MemberTenantServiceRenameMemberAccountResponse)(nil),            // 3: shared.member.v1.MemberTenantServiceRenameMemberAccountResponse
+	(*MemberTenantServiceRegisterMemberIdentityRequest)(nil),          // 4: shared.member.v1.MemberTenantServiceRegisterMemberIdentityRequest
+	(*MemberTenantServiceRegisterMemberIdentityResponse)(nil),         // 5: shared.member.v1.MemberTenantServiceRegisterMemberIdentityResponse
+	(*MemberTenantServiceEditIdentityProfileRequest)(nil),             // 6: shared.member.v1.MemberTenantServiceEditIdentityProfileRequest
+	(*MemberTenantServiceEditIdentityProfileResponse)(nil),            // 7: shared.member.v1.MemberTenantServiceEditIdentityProfileResponse
+	(*MemberTenantServiceGetAuthSettingsRequest)(nil),                 // 8: shared.member.v1.MemberTenantServiceGetAuthSettingsRequest
+	(*MemberTenantServiceGetAuthSettingsResponse)(nil),                // 9: shared.member.v1.MemberTenantServiceGetAuthSettingsResponse
+	(*MemberTenantServiceReplaceAuthSettingsRequest)(nil),             // 10: shared.member.v1.MemberTenantServiceReplaceAuthSettingsRequest
+	(*MemberTenantServiceReplaceAuthSettingsResponse)(nil),            // 11: shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse
+	(*MemberTenantServiceCreatePasswordKeyRequest)(nil),               // 12: shared.member.v1.MemberTenantServiceCreatePasswordKeyRequest
+	(*MemberTenantServiceCreatePasswordKeyResponse)(nil),              // 13: shared.member.v1.MemberTenantServiceCreatePasswordKeyResponse
+	(*MemberTenantServiceResetMemberPasswordRequest)(nil),             // 14: shared.member.v1.MemberTenantServiceResetMemberPasswordRequest
+	(*MemberTenantServiceResetMemberPasswordResponse)(nil),            // 15: shared.member.v1.MemberTenantServiceResetMemberPasswordResponse
+	(*MemberTenantServiceReadUnmaskedMemberRequest)(nil),              // 16: shared.member.v1.MemberTenantServiceReadUnmaskedMemberRequest
+	(*MemberTenantServiceReadUnmaskedMemberResponse)(nil),             // 17: shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse
+	(*MemberTenantServiceQueryRecycledMembersRequest)(nil),            // 18: shared.member.v1.MemberTenantServiceQueryRecycledMembersRequest
+	(*MemberTenantServiceQueryRecycledMembersResponse)(nil),           // 19: shared.member.v1.MemberTenantServiceQueryRecycledMembersResponse
+	(*MemberTenantServiceRestoreMemberRequest)(nil),                   // 20: shared.member.v1.MemberTenantServiceRestoreMemberRequest
+	(*MemberTenantServiceRestoreMemberResponse)(nil),                  // 21: shared.member.v1.MemberTenantServiceRestoreMemberResponse
+	(*MemberTenantServiceCloseMemberRequest)(nil),                     // 22: shared.member.v1.MemberTenantServiceCloseMemberRequest
+	(*MemberTenantServiceCloseMemberResponse)(nil),                    // 23: shared.member.v1.MemberTenantServiceCloseMemberResponse
+	(*MemberMemberServiceBatchGetMyPreferencesRequest)(nil),           // 24: shared.member.v1.MemberMemberServiceBatchGetMyPreferencesRequest
+	(*MemberMemberServiceBatchGetMyPreferencesResponse)(nil),          // 25: shared.member.v1.MemberMemberServiceBatchGetMyPreferencesResponse
+	(*MemberMemberServiceSaveMyPreferenceRequest)(nil),                // 26: shared.member.v1.MemberMemberServiceSaveMyPreferenceRequest
+	(*MemberMemberServiceSaveMyPreferenceResponse)(nil),               // 27: shared.member.v1.MemberMemberServiceSaveMyPreferenceResponse
+	(*MemberMemberServiceResetMyPreferenceRequest)(nil),               // 28: shared.member.v1.MemberMemberServiceResetMyPreferenceRequest
+	(*MemberMemberServiceResetMyPreferenceResponse)(nil),              // 29: shared.member.v1.MemberMemberServiceResetMyPreferenceResponse
+	(*MemberMemberServiceGetAuthConfigRequest)(nil),                   // 30: shared.member.v1.MemberMemberServiceGetAuthConfigRequest
+	(*MemberMemberServiceGetAuthConfigResponse)(nil),                  // 31: shared.member.v1.MemberMemberServiceGetAuthConfigResponse
+	(*MemberMemberServiceCreateClientIDRequest)(nil),                  // 32: shared.member.v1.MemberMemberServiceCreateClientIDRequest
+	(*MemberMemberServiceCreateClientIDResponse)(nil),                 // 33: shared.member.v1.MemberMemberServiceCreateClientIDResponse
+	(*MemberMemberServiceCreatePasswordKeyRequest)(nil),               // 34: shared.member.v1.MemberMemberServiceCreatePasswordKeyRequest
+	(*MemberMemberServiceCreatePasswordKeyResponse)(nil),              // 35: shared.member.v1.MemberMemberServiceCreatePasswordKeyResponse
+	(*MemberMemberServiceCreateImageCaptchaRequest)(nil),              // 36: shared.member.v1.MemberMemberServiceCreateImageCaptchaRequest
+	(*MemberMemberServiceCreateImageCaptchaResponse)(nil),             // 37: shared.member.v1.MemberMemberServiceCreateImageCaptchaResponse
+	(*MemberMemberServiceSendVerificationCodeRequest)(nil),            // 38: shared.member.v1.MemberMemberServiceSendVerificationCodeRequest
+	(*MemberMemberServiceSendVerificationCodeResponse)(nil),           // 39: shared.member.v1.MemberMemberServiceSendVerificationCodeResponse
+	(*MemberMemberServiceRegisterRequest)(nil),                        // 40: shared.member.v1.MemberMemberServiceRegisterRequest
+	(*MemberMemberServiceRegisterResponse)(nil),                       // 41: shared.member.v1.MemberMemberServiceRegisterResponse
+	(*MemberMemberServiceLoginByPasswordRequest)(nil),                 // 42: shared.member.v1.MemberMemberServiceLoginByPasswordRequest
+	(*MemberMemberServiceLoginByPasswordResponse)(nil),                // 43: shared.member.v1.MemberMemberServiceLoginByPasswordResponse
+	(*MemberMemberServiceLoginByCodeRequest)(nil),                     // 44: shared.member.v1.MemberMemberServiceLoginByCodeRequest
+	(*MemberMemberServiceLoginByCodeResponse)(nil),                    // 45: shared.member.v1.MemberMemberServiceLoginByCodeResponse
+	(*MemberMemberServiceResetPasswordRequest)(nil),                   // 46: shared.member.v1.MemberMemberServiceResetPasswordRequest
+	(*MemberMemberServiceResetPasswordResponse)(nil),                  // 47: shared.member.v1.MemberMemberServiceResetPasswordResponse
+	(*MemberMemberServiceLoginByPassportRequest)(nil),                 // 48: shared.member.v1.MemberMemberServiceLoginByPassportRequest
+	(*MemberMemberServiceLoginByPassportResponse)(nil),                // 49: shared.member.v1.MemberMemberServiceLoginByPassportResponse
+	(*MemberMemberServiceLoginByWechatMiniCodeRequest)(nil),           // 50: shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeRequest
+	(*MemberMemberServiceLoginByWechatMiniCodeResponse)(nil),          // 51: shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeResponse
+	(*MemberMemberServiceLoginByWechatMiniPhoneRequest)(nil),          // 52: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneRequest
+	(*MemberMemberServiceLoginByWechatMiniPhoneResponse)(nil),         // 53: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse
+	(*MemberMemberServiceCreateThirdAuthURLRequest)(nil),              // 54: shared.member.v1.MemberMemberServiceCreateThirdAuthURLRequest
+	(*MemberMemberServiceCreateThirdAuthURLResponse)(nil),             // 55: shared.member.v1.MemberMemberServiceCreateThirdAuthURLResponse
+	(*MemberMemberServiceLoginByThirdCodeRequest)(nil),                // 56: shared.member.v1.MemberMemberServiceLoginByThirdCodeRequest
+	(*MemberMemberServiceLoginByThirdCodeResponse)(nil),               // 57: shared.member.v1.MemberMemberServiceLoginByThirdCodeResponse
+	(*MemberMemberServiceRefreshSessionRequest)(nil),                  // 58: shared.member.v1.MemberMemberServiceRefreshSessionRequest
+	(*MemberMemberServiceRefreshSessionResponse)(nil),                 // 59: shared.member.v1.MemberMemberServiceRefreshSessionResponse
+	(*MemberMemberServiceResolveDeviceAuthorizationRequest)(nil),      // 60: shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationRequest
+	(*MemberMemberServiceResolveDeviceAuthorizationResponse)(nil),     // 61: shared.member.v1.MemberMemberServiceResolveDeviceAuthorizationResponse
+	(*MemberMemberServiceDescribeAuthorizationRequest)(nil),           // 62: shared.member.v1.MemberMemberServiceDescribeAuthorizationRequest
+	(*MemberMemberServiceDescribeAuthorizationResponse)(nil),          // 63: shared.member.v1.MemberMemberServiceDescribeAuthorizationResponse
+	(*MemberMemberServiceDecideAuthorizationRequest)(nil),             // 64: shared.member.v1.MemberMemberServiceDecideAuthorizationRequest
+	(*MemberMemberServiceDecideAuthorizationResponse)(nil),            // 65: shared.member.v1.MemberMemberServiceDecideAuthorizationResponse
+	(*MemberMemberServiceGetSecuritySummaryRequest)(nil),              // 66: shared.member.v1.MemberMemberServiceGetSecuritySummaryRequest
+	(*MemberMemberServiceGetSecuritySummaryResponse)(nil),             // 67: shared.member.v1.MemberMemberServiceGetSecuritySummaryResponse
+	(*MemberMemberServiceBeginTotpEnrollmentRequest)(nil),             // 68: shared.member.v1.MemberMemberServiceBeginTotpEnrollmentRequest
+	(*MemberMemberServiceBeginTotpEnrollmentResponse)(nil),            // 69: shared.member.v1.MemberMemberServiceBeginTotpEnrollmentResponse
+	(*MemberMemberServiceConfirmTotpEnrollmentRequest)(nil),           // 70: shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentRequest
+	(*MemberMemberServiceConfirmTotpEnrollmentResponse)(nil),          // 71: shared.member.v1.MemberMemberServiceConfirmTotpEnrollmentResponse
+	(*MemberMemberServiceDisableTotpRequest)(nil),                     // 72: shared.member.v1.MemberMemberServiceDisableTotpRequest
+	(*MemberMemberServiceDisableTotpResponse)(nil),                    // 73: shared.member.v1.MemberMemberServiceDisableTotpResponse
+	(*MemberMemberServiceBeginPasskeyEnrollmentRequest)(nil),          // 74: shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentRequest
+	(*MemberMemberServiceBeginPasskeyEnrollmentResponse)(nil),         // 75: shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentResponse
+	(*MemberMemberServiceConfirmPasskeyEnrollmentRequest)(nil),        // 76: shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentRequest
+	(*MemberMemberServiceConfirmPasskeyEnrollmentResponse)(nil),       // 77: shared.member.v1.MemberMemberServiceConfirmPasskeyEnrollmentResponse
+	(*MemberMemberServiceRemovePasskeyRequest)(nil),                   // 78: shared.member.v1.MemberMemberServiceRemovePasskeyRequest
+	(*MemberMemberServiceRemovePasskeyResponse)(nil),                  // 79: shared.member.v1.MemberMemberServiceRemovePasskeyResponse
+	(*MemberMemberServiceRememberDeviceRequest)(nil),                  // 80: shared.member.v1.MemberMemberServiceRememberDeviceRequest
+	(*MemberMemberServiceRememberDeviceResponse)(nil),                 // 81: shared.member.v1.MemberMemberServiceRememberDeviceResponse
+	(*MemberMemberServiceForgetDeviceRequest)(nil),                    // 82: shared.member.v1.MemberMemberServiceForgetDeviceRequest
+	(*MemberMemberServiceForgetDeviceResponse)(nil),                   // 83: shared.member.v1.MemberMemberServiceForgetDeviceResponse
+	(*MemberMemberServiceBeginPasskeyLoginRequest)(nil),               // 84: shared.member.v1.MemberMemberServiceBeginPasskeyLoginRequest
+	(*MemberMemberServiceBeginPasskeyLoginResponse)(nil),              // 85: shared.member.v1.MemberMemberServiceBeginPasskeyLoginResponse
+	(*MemberMemberServiceLoginByPasskeyRequest)(nil),                  // 86: shared.member.v1.MemberMemberServiceLoginByPasskeyRequest
+	(*MemberMemberServiceLoginByPasskeyResponse)(nil),                 // 87: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse
+	(*MemberMemberServiceGetMyInfoRequest)(nil),                       // 88: shared.member.v1.MemberMemberServiceGetMyInfoRequest
+	(*MemberMemberServiceGetMyInfoResponse)(nil),                      // 89: shared.member.v1.MemberMemberServiceGetMyInfoResponse
+	(*MemberMemberServiceLogoutRequest)(nil),                          // 90: shared.member.v1.MemberMemberServiceLogoutRequest
+	(*MemberMemberServiceLogoutResponse)(nil),                         // 91: shared.member.v1.MemberMemberServiceLogoutResponse
+	(*MemberMemberServiceUpdateMyIdentityRequest)(nil),                // 92: shared.member.v1.MemberMemberServiceUpdateMyIdentityRequest
+	(*MemberMemberServiceUpdateMyIdentityResponse)(nil),               // 93: shared.member.v1.MemberMemberServiceUpdateMyIdentityResponse
+	(*MemberMemberServiceCreateMyAvatarUploadCredentialRequest)(nil),  // 94: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialRequest
+	(*MemberMemberServiceCreateMyAvatarUploadCredentialResponse)(nil), // 95: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse
+	(*MemberMemberServiceInitializeMyPasswordRequest)(nil),            // 96: shared.member.v1.MemberMemberServiceInitializeMyPasswordRequest
+	(*MemberMemberServiceInitializeMyPasswordResponse)(nil),           // 97: shared.member.v1.MemberMemberServiceInitializeMyPasswordResponse
+	(*MemberMemberServiceChangeMyPasswordRequest)(nil),                // 98: shared.member.v1.MemberMemberServiceChangeMyPasswordRequest
+	(*MemberMemberServiceChangeMyPasswordResponse)(nil),               // 99: shared.member.v1.MemberMemberServiceChangeMyPasswordResponse
+	(*MemberMemberServiceBindMyContactRequest)(nil),                   // 100: shared.member.v1.MemberMemberServiceBindMyContactRequest
+	(*MemberMemberServiceBindMyContactResponse)(nil),                  // 101: shared.member.v1.MemberMemberServiceBindMyContactResponse
+	(*MemberMemberServiceBindMyPassportRequest)(nil),                  // 102: shared.member.v1.MemberMemberServiceBindMyPassportRequest
+	(*MemberMemberServiceBindMyPassportResponse)(nil),                 // 103: shared.member.v1.MemberMemberServiceBindMyPassportResponse
+	(*MemberMemberServiceUnbindMyPassportRequest)(nil),                // 104: shared.member.v1.MemberMemberServiceUnbindMyPassportRequest
+	(*MemberMemberServiceUnbindMyPassportResponse)(nil),               // 105: shared.member.v1.MemberMemberServiceUnbindMyPassportResponse
+	(*MemberMemberServiceListMyBindingsRequest)(nil),                  // 106: shared.member.v1.MemberMemberServiceListMyBindingsRequest
+	(*MemberMemberServiceListMyBindingsResponse)(nil),                 // 107: shared.member.v1.MemberMemberServiceListMyBindingsResponse
+	(*MemberMemberServiceBindMyThirdAccountRequest)(nil),              // 108: shared.member.v1.MemberMemberServiceBindMyThirdAccountRequest
+	(*MemberMemberServiceBindMyThirdAccountResponse)(nil),             // 109: shared.member.v1.MemberMemberServiceBindMyThirdAccountResponse
+	(*MemberMemberServiceUnbindMyThirdAccountRequest)(nil),            // 110: shared.member.v1.MemberMemberServiceUnbindMyThirdAccountRequest
+	(*MemberMemberServiceUnbindMyThirdAccountResponse)(nil),           // 111: shared.member.v1.MemberMemberServiceUnbindMyThirdAccountResponse
+	(*MemberMemberServiceDeleteMyAccountRequest)(nil),                 // 112: shared.member.v1.MemberMemberServiceDeleteMyAccountRequest
+	(*MemberMemberServiceDeleteMyAccountResponse)(nil),                // 113: shared.member.v1.MemberMemberServiceDeleteMyAccountResponse
+	nil,                                  // 114: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse.HeadersEntry
+	(*RegisterConfig)(nil),               // 115: shared.member.v1.RegisterConfig
+	(*LoginConfig)(nil),                  // 116: shared.member.v1.LoginConfig
+	(*timestamppb.Timestamp)(nil),        // 117: google.protobuf.Timestamp
+	(*RecycledMember)(nil),               // 118: shared.member.v1.RecycledMember
+	(*MyPreferenceQuery)(nil),            // 119: shared.member.v1.MyPreferenceQuery
+	(*MyPreferenceSnapshot)(nil),         // 120: shared.member.v1.MyPreferenceSnapshot
+	(*structpb.Struct)(nil),              // 121: google.protobuf.Struct
+	(*PublicProviderView)(nil),           // 122: shared.member.v1.PublicProviderView
+	(*MemberView)(nil),                   // 123: shared.member.v1.MemberView
+	(*IdentityView)(nil),                 // 124: shared.member.v1.IdentityView
+	(*MemberAuthReply)(nil),              // 125: shared.member.v1.MemberAuthReply
+	(*v1.PasskeyRegistration)(nil),       // 126: base.auth.v1.PasskeyRegistration
+	(*v1.TrustedDeviceRegistration)(nil), // 127: base.auth.v1.TrustedDeviceRegistration
+	(*fieldmaskpb.FieldMask)(nil),        // 128: google.protobuf.FieldMask
+	(*MyBindingView)(nil),                // 129: shared.member.v1.MyBindingView
 }
 var file_shared_member_v1_message_command_auto_proto_depIdxs = []int32{
-	107, // 0: shared.member.v1.MemberTenantServiceGetAuthSettingsResponse.register:type_name -> shared.member.v1.RegisterConfig
-	108, // 1: shared.member.v1.MemberTenantServiceGetAuthSettingsResponse.login:type_name -> shared.member.v1.LoginConfig
-	109, // 2: shared.member.v1.MemberTenantServiceGetAuthSettingsResponse.update_time:type_name -> google.protobuf.Timestamp
-	107, // 3: shared.member.v1.MemberTenantServiceReplaceAuthSettingsRequest.register:type_name -> shared.member.v1.RegisterConfig
-	108, // 4: shared.member.v1.MemberTenantServiceReplaceAuthSettingsRequest.login:type_name -> shared.member.v1.LoginConfig
-	107, // 5: shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse.register:type_name -> shared.member.v1.RegisterConfig
-	108, // 6: shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse.login:type_name -> shared.member.v1.LoginConfig
-	109, // 7: shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse.update_time:type_name -> google.protobuf.Timestamp
-	109, // 8: shared.member.v1.MemberTenantServiceCreatePasswordKeyResponse.expires_at:type_name -> google.protobuf.Timestamp
-	109, // 9: shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse.create_time:type_name -> google.protobuf.Timestamp
-	109, // 10: shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse.update_time:type_name -> google.protobuf.Timestamp
-	110, // 11: shared.member.v1.MemberTenantServiceQueryRecycledMembersResponse.items:type_name -> shared.member.v1.RecycledMember
-	111, // 12: shared.member.v1.MemberMemberServiceBatchGetMyPreferencesRequest.items:type_name -> shared.member.v1.MyPreferenceQuery
-	112, // 13: shared.member.v1.MemberMemberServiceBatchGetMyPreferencesResponse.items:type_name -> shared.member.v1.MyPreferenceSnapshot
-	113, // 14: shared.member.v1.MemberMemberServiceSaveMyPreferenceRequest.payload:type_name -> google.protobuf.Struct
-	113, // 15: shared.member.v1.MemberMemberServiceSaveMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
-	113, // 16: shared.member.v1.MemberMemberServiceResetMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
-	107, // 17: shared.member.v1.MemberMemberServiceGetAuthConfigResponse.register:type_name -> shared.member.v1.RegisterConfig
-	108, // 18: shared.member.v1.MemberMemberServiceGetAuthConfigResponse.login:type_name -> shared.member.v1.LoginConfig
-	114, // 19: shared.member.v1.MemberMemberServiceGetAuthConfigResponse.providers:type_name -> shared.member.v1.PublicProviderView
-	109, // 20: shared.member.v1.MemberMemberServiceCreatePasswordKeyResponse.expires_at:type_name -> google.protobuf.Timestamp
-	115, // 21: shared.member.v1.MemberMemberServiceRegisterResponse.member:type_name -> shared.member.v1.MemberView
-	116, // 22: shared.member.v1.MemberMemberServiceRegisterResponse.current_identity:type_name -> shared.member.v1.IdentityView
-	116, // 23: shared.member.v1.MemberMemberServiceRegisterResponse.identities:type_name -> shared.member.v1.IdentityView
-	109, // 24: shared.member.v1.MemberMemberServiceRegisterResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	109, // 25: shared.member.v1.MemberMemberServiceRegisterResponse.expires_at:type_name -> google.protobuf.Timestamp
-	115, // 26: shared.member.v1.MemberMemberServiceLoginByPasswordResponse.member:type_name -> shared.member.v1.MemberView
-	116, // 27: shared.member.v1.MemberMemberServiceLoginByPasswordResponse.current_identity:type_name -> shared.member.v1.IdentityView
-	116, // 28: shared.member.v1.MemberMemberServiceLoginByPasswordResponse.identities:type_name -> shared.member.v1.IdentityView
-	109, // 29: shared.member.v1.MemberMemberServiceLoginByPasswordResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	109, // 30: shared.member.v1.MemberMemberServiceLoginByPasswordResponse.expires_at:type_name -> google.protobuf.Timestamp
-	115, // 31: shared.member.v1.MemberMemberServiceLoginByCodeResponse.member:type_name -> shared.member.v1.MemberView
-	116, // 32: shared.member.v1.MemberMemberServiceLoginByCodeResponse.current_identity:type_name -> shared.member.v1.IdentityView
-	116, // 33: shared.member.v1.MemberMemberServiceLoginByCodeResponse.identities:type_name -> shared.member.v1.IdentityView
-	109, // 34: shared.member.v1.MemberMemberServiceLoginByCodeResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	109, // 35: shared.member.v1.MemberMemberServiceLoginByCodeResponse.expires_at:type_name -> google.protobuf.Timestamp
-	115, // 36: shared.member.v1.MemberMemberServiceLoginByPassportResponse.member:type_name -> shared.member.v1.MemberView
-	116, // 37: shared.member.v1.MemberMemberServiceLoginByPassportResponse.current_identity:type_name -> shared.member.v1.IdentityView
-	116, // 38: shared.member.v1.MemberMemberServiceLoginByPassportResponse.identities:type_name -> shared.member.v1.IdentityView
-	109, // 39: shared.member.v1.MemberMemberServiceLoginByPassportResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	109, // 40: shared.member.v1.MemberMemberServiceLoginByPassportResponse.expires_at:type_name -> google.protobuf.Timestamp
-	117, // 41: shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeResponse.auth:type_name -> shared.member.v1.MemberAuthReply
-	115, // 42: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse.member:type_name -> shared.member.v1.MemberView
-	116, // 43: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse.current_identity:type_name -> shared.member.v1.IdentityView
-	116, // 44: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse.identities:type_name -> shared.member.v1.IdentityView
-	109, // 45: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	109, // 46: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse.expires_at:type_name -> google.protobuf.Timestamp
-	117, // 47: shared.member.v1.MemberMemberServiceLoginByThirdCodeResponse.auth:type_name -> shared.member.v1.MemberAuthReply
-	115, // 48: shared.member.v1.MemberMemberServiceRefreshSessionResponse.member:type_name -> shared.member.v1.MemberView
-	116, // 49: shared.member.v1.MemberMemberServiceRefreshSessionResponse.current_identity:type_name -> shared.member.v1.IdentityView
-	116, // 50: shared.member.v1.MemberMemberServiceRefreshSessionResponse.identities:type_name -> shared.member.v1.IdentityView
-	109, // 51: shared.member.v1.MemberMemberServiceRefreshSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	109, // 52: shared.member.v1.MemberMemberServiceRefreshSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
-	109, // 53: shared.member.v1.MemberMemberServiceDescribeAuthorizationResponse.expires_at:type_name -> google.protobuf.Timestamp
-	118, // 54: shared.member.v1.MemberMemberServiceGetSecuritySummaryResponse.passkeys:type_name -> base.auth.v1.PasskeyRegistration
-	119, // 55: shared.member.v1.MemberMemberServiceGetSecuritySummaryResponse.devices:type_name -> base.auth.v1.TrustedDeviceRegistration
-	109, // 56: shared.member.v1.MemberMemberServiceBeginTotpEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	109, // 57: shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
-	109, // 58: shared.member.v1.MemberMemberServiceBeginPasskeyLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
-	115, // 59: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse.member:type_name -> shared.member.v1.MemberView
-	116, // 60: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse.current_identity:type_name -> shared.member.v1.IdentityView
-	116, // 61: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse.identities:type_name -> shared.member.v1.IdentityView
-	109, // 62: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	109, // 63: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse.expires_at:type_name -> google.protobuf.Timestamp
-	115, // 64: shared.member.v1.MemberMemberServiceGetMyInfoResponse.member:type_name -> shared.member.v1.MemberView
-	116, // 65: shared.member.v1.MemberMemberServiceGetMyInfoResponse.current_identity:type_name -> shared.member.v1.IdentityView
-	116, // 66: shared.member.v1.MemberMemberServiceGetMyInfoResponse.identities:type_name -> shared.member.v1.IdentityView
-	109, // 67: shared.member.v1.MemberMemberServiceGetMyInfoResponse.access_expires_at:type_name -> google.protobuf.Timestamp
-	109, // 68: shared.member.v1.MemberMemberServiceGetMyInfoResponse.expires_at:type_name -> google.protobuf.Timestamp
-	120, // 69: shared.member.v1.MemberMemberServiceUpdateMyIdentityRequest.update_mask:type_name -> google.protobuf.FieldMask
-	113, // 70: shared.member.v1.MemberMemberServiceUpdateMyIdentityRequest.extra:type_name -> google.protobuf.Struct
-	113, // 71: shared.member.v1.MemberMemberServiceUpdateMyIdentityResponse.extra:type_name -> google.protobuf.Struct
-	106, // 72: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse.headers:type_name -> shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse.HeadersEntry
-	109, // 73: shared.member.v1.MemberMemberServiceBindMyContactResponse.create_time:type_name -> google.protobuf.Timestamp
-	109, // 74: shared.member.v1.MemberMemberServiceBindMyContactResponse.update_time:type_name -> google.protobuf.Timestamp
-	109, // 75: shared.member.v1.MemberMemberServiceBindMyPassportResponse.create_time:type_name -> google.protobuf.Timestamp
-	109, // 76: shared.member.v1.MemberMemberServiceBindMyPassportResponse.update_time:type_name -> google.protobuf.Timestamp
-	109, // 77: shared.member.v1.MemberMemberServiceUnbindMyPassportResponse.create_time:type_name -> google.protobuf.Timestamp
-	109, // 78: shared.member.v1.MemberMemberServiceUnbindMyPassportResponse.update_time:type_name -> google.protobuf.Timestamp
-	121, // 79: shared.member.v1.MemberMemberServiceListMyBindingsResponse.data:type_name -> shared.member.v1.MyBindingView
-	109, // 80: shared.member.v1.MemberMemberServiceBindMyThirdAccountResponse.last_login_time:type_name -> google.protobuf.Timestamp
-	109, // 81: shared.member.v1.MemberMemberServiceBindMyThirdAccountResponse.create_time:type_name -> google.protobuf.Timestamp
+	115, // 0: shared.member.v1.MemberTenantServiceGetAuthSettingsResponse.register:type_name -> shared.member.v1.RegisterConfig
+	116, // 1: shared.member.v1.MemberTenantServiceGetAuthSettingsResponse.login:type_name -> shared.member.v1.LoginConfig
+	117, // 2: shared.member.v1.MemberTenantServiceGetAuthSettingsResponse.update_time:type_name -> google.protobuf.Timestamp
+	115, // 3: shared.member.v1.MemberTenantServiceReplaceAuthSettingsRequest.register:type_name -> shared.member.v1.RegisterConfig
+	116, // 4: shared.member.v1.MemberTenantServiceReplaceAuthSettingsRequest.login:type_name -> shared.member.v1.LoginConfig
+	115, // 5: shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse.register:type_name -> shared.member.v1.RegisterConfig
+	116, // 6: shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse.login:type_name -> shared.member.v1.LoginConfig
+	117, // 7: shared.member.v1.MemberTenantServiceReplaceAuthSettingsResponse.update_time:type_name -> google.protobuf.Timestamp
+	117, // 8: shared.member.v1.MemberTenantServiceCreatePasswordKeyResponse.expires_at:type_name -> google.protobuf.Timestamp
+	117, // 9: shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse.create_time:type_name -> google.protobuf.Timestamp
+	117, // 10: shared.member.v1.MemberTenantServiceReadUnmaskedMemberResponse.update_time:type_name -> google.protobuf.Timestamp
+	118, // 11: shared.member.v1.MemberTenantServiceQueryRecycledMembersResponse.items:type_name -> shared.member.v1.RecycledMember
+	119, // 12: shared.member.v1.MemberMemberServiceBatchGetMyPreferencesRequest.items:type_name -> shared.member.v1.MyPreferenceQuery
+	120, // 13: shared.member.v1.MemberMemberServiceBatchGetMyPreferencesResponse.items:type_name -> shared.member.v1.MyPreferenceSnapshot
+	121, // 14: shared.member.v1.MemberMemberServiceSaveMyPreferenceRequest.payload:type_name -> google.protobuf.Struct
+	121, // 15: shared.member.v1.MemberMemberServiceSaveMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
+	121, // 16: shared.member.v1.MemberMemberServiceResetMyPreferenceResponse.payload:type_name -> google.protobuf.Struct
+	115, // 17: shared.member.v1.MemberMemberServiceGetAuthConfigResponse.register:type_name -> shared.member.v1.RegisterConfig
+	116, // 18: shared.member.v1.MemberMemberServiceGetAuthConfigResponse.login:type_name -> shared.member.v1.LoginConfig
+	122, // 19: shared.member.v1.MemberMemberServiceGetAuthConfigResponse.providers:type_name -> shared.member.v1.PublicProviderView
+	117, // 20: shared.member.v1.MemberMemberServiceCreatePasswordKeyResponse.expires_at:type_name -> google.protobuf.Timestamp
+	123, // 21: shared.member.v1.MemberMemberServiceRegisterResponse.member:type_name -> shared.member.v1.MemberView
+	124, // 22: shared.member.v1.MemberMemberServiceRegisterResponse.current_identity:type_name -> shared.member.v1.IdentityView
+	124, // 23: shared.member.v1.MemberMemberServiceRegisterResponse.identities:type_name -> shared.member.v1.IdentityView
+	117, // 24: shared.member.v1.MemberMemberServiceRegisterResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	117, // 25: shared.member.v1.MemberMemberServiceRegisterResponse.expires_at:type_name -> google.protobuf.Timestamp
+	123, // 26: shared.member.v1.MemberMemberServiceLoginByPasswordResponse.member:type_name -> shared.member.v1.MemberView
+	124, // 27: shared.member.v1.MemberMemberServiceLoginByPasswordResponse.current_identity:type_name -> shared.member.v1.IdentityView
+	124, // 28: shared.member.v1.MemberMemberServiceLoginByPasswordResponse.identities:type_name -> shared.member.v1.IdentityView
+	117, // 29: shared.member.v1.MemberMemberServiceLoginByPasswordResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	117, // 30: shared.member.v1.MemberMemberServiceLoginByPasswordResponse.expires_at:type_name -> google.protobuf.Timestamp
+	123, // 31: shared.member.v1.MemberMemberServiceLoginByCodeResponse.member:type_name -> shared.member.v1.MemberView
+	124, // 32: shared.member.v1.MemberMemberServiceLoginByCodeResponse.current_identity:type_name -> shared.member.v1.IdentityView
+	124, // 33: shared.member.v1.MemberMemberServiceLoginByCodeResponse.identities:type_name -> shared.member.v1.IdentityView
+	117, // 34: shared.member.v1.MemberMemberServiceLoginByCodeResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	117, // 35: shared.member.v1.MemberMemberServiceLoginByCodeResponse.expires_at:type_name -> google.protobuf.Timestamp
+	123, // 36: shared.member.v1.MemberMemberServiceLoginByPassportResponse.member:type_name -> shared.member.v1.MemberView
+	124, // 37: shared.member.v1.MemberMemberServiceLoginByPassportResponse.current_identity:type_name -> shared.member.v1.IdentityView
+	124, // 38: shared.member.v1.MemberMemberServiceLoginByPassportResponse.identities:type_name -> shared.member.v1.IdentityView
+	117, // 39: shared.member.v1.MemberMemberServiceLoginByPassportResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	117, // 40: shared.member.v1.MemberMemberServiceLoginByPassportResponse.expires_at:type_name -> google.protobuf.Timestamp
+	125, // 41: shared.member.v1.MemberMemberServiceLoginByWechatMiniCodeResponse.auth:type_name -> shared.member.v1.MemberAuthReply
+	123, // 42: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse.member:type_name -> shared.member.v1.MemberView
+	124, // 43: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse.current_identity:type_name -> shared.member.v1.IdentityView
+	124, // 44: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse.identities:type_name -> shared.member.v1.IdentityView
+	117, // 45: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	117, // 46: shared.member.v1.MemberMemberServiceLoginByWechatMiniPhoneResponse.expires_at:type_name -> google.protobuf.Timestamp
+	125, // 47: shared.member.v1.MemberMemberServiceLoginByThirdCodeResponse.auth:type_name -> shared.member.v1.MemberAuthReply
+	123, // 48: shared.member.v1.MemberMemberServiceRefreshSessionResponse.member:type_name -> shared.member.v1.MemberView
+	124, // 49: shared.member.v1.MemberMemberServiceRefreshSessionResponse.current_identity:type_name -> shared.member.v1.IdentityView
+	124, // 50: shared.member.v1.MemberMemberServiceRefreshSessionResponse.identities:type_name -> shared.member.v1.IdentityView
+	117, // 51: shared.member.v1.MemberMemberServiceRefreshSessionResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	117, // 52: shared.member.v1.MemberMemberServiceRefreshSessionResponse.expires_at:type_name -> google.protobuf.Timestamp
+	117, // 53: shared.member.v1.MemberMemberServiceDescribeAuthorizationResponse.expires_at:type_name -> google.protobuf.Timestamp
+	126, // 54: shared.member.v1.MemberMemberServiceGetSecuritySummaryResponse.passkeys:type_name -> base.auth.v1.PasskeyRegistration
+	127, // 55: shared.member.v1.MemberMemberServiceGetSecuritySummaryResponse.devices:type_name -> base.auth.v1.TrustedDeviceRegistration
+	117, // 56: shared.member.v1.MemberMemberServiceBeginTotpEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	117, // 57: shared.member.v1.MemberMemberServiceBeginPasskeyEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	117, // 58: shared.member.v1.MemberMemberServiceBeginPasskeyLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
+	123, // 59: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse.member:type_name -> shared.member.v1.MemberView
+	124, // 60: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse.current_identity:type_name -> shared.member.v1.IdentityView
+	124, // 61: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse.identities:type_name -> shared.member.v1.IdentityView
+	117, // 62: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	117, // 63: shared.member.v1.MemberMemberServiceLoginByPasskeyResponse.expires_at:type_name -> google.protobuf.Timestamp
+	123, // 64: shared.member.v1.MemberMemberServiceGetMyInfoResponse.member:type_name -> shared.member.v1.MemberView
+	124, // 65: shared.member.v1.MemberMemberServiceGetMyInfoResponse.current_identity:type_name -> shared.member.v1.IdentityView
+	124, // 66: shared.member.v1.MemberMemberServiceGetMyInfoResponse.identities:type_name -> shared.member.v1.IdentityView
+	117, // 67: shared.member.v1.MemberMemberServiceGetMyInfoResponse.access_expires_at:type_name -> google.protobuf.Timestamp
+	117, // 68: shared.member.v1.MemberMemberServiceGetMyInfoResponse.expires_at:type_name -> google.protobuf.Timestamp
+	128, // 69: shared.member.v1.MemberMemberServiceUpdateMyIdentityRequest.update_mask:type_name -> google.protobuf.FieldMask
+	121, // 70: shared.member.v1.MemberMemberServiceUpdateMyIdentityRequest.extra:type_name -> google.protobuf.Struct
+	121, // 71: shared.member.v1.MemberMemberServiceUpdateMyIdentityResponse.extra:type_name -> google.protobuf.Struct
+	114, // 72: shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse.headers:type_name -> shared.member.v1.MemberMemberServiceCreateMyAvatarUploadCredentialResponse.HeadersEntry
+	117, // 73: shared.member.v1.MemberMemberServiceBindMyContactResponse.create_time:type_name -> google.protobuf.Timestamp
+	117, // 74: shared.member.v1.MemberMemberServiceBindMyContactResponse.update_time:type_name -> google.protobuf.Timestamp
+	117, // 75: shared.member.v1.MemberMemberServiceBindMyPassportResponse.create_time:type_name -> google.protobuf.Timestamp
+	117, // 76: shared.member.v1.MemberMemberServiceBindMyPassportResponse.update_time:type_name -> google.protobuf.Timestamp
+	117, // 77: shared.member.v1.MemberMemberServiceUnbindMyPassportResponse.create_time:type_name -> google.protobuf.Timestamp
+	117, // 78: shared.member.v1.MemberMemberServiceUnbindMyPassportResponse.update_time:type_name -> google.protobuf.Timestamp
+	129, // 79: shared.member.v1.MemberMemberServiceListMyBindingsResponse.data:type_name -> shared.member.v1.MyBindingView
+	117, // 80: shared.member.v1.MemberMemberServiceBindMyThirdAccountResponse.last_login_time:type_name -> google.protobuf.Timestamp
+	117, // 81: shared.member.v1.MemberMemberServiceBindMyThirdAccountResponse.create_time:type_name -> google.protobuf.Timestamp
 	82,  // [82:82] is the sub-list for method output_type
 	82,  // [82:82] is the sub-list for method input_type
 	82,  // [82:82] is the sub-list for extension type_name
@@ -7482,16 +7916,18 @@ func file_shared_member_v1_message_command_auto_proto_init() {
 	}
 	file_shared_member_v1_message_member_proto_init()
 	file_shared_member_v1_message_preference_proto_init()
-	file_shared_member_v1_message_command_auto_proto_msgTypes[18].OneofWrappers = []any{}
-	file_shared_member_v1_message_command_auto_proto_msgTypes[20].OneofWrappers = []any{}
-	file_shared_member_v1_message_command_auto_proto_msgTypes[84].OneofWrappers = []any{}
+	file_shared_member_v1_message_command_auto_proto_msgTypes[4].OneofWrappers = []any{}
+	file_shared_member_v1_message_command_auto_proto_msgTypes[6].OneofWrappers = []any{}
+	file_shared_member_v1_message_command_auto_proto_msgTypes[26].OneofWrappers = []any{}
+	file_shared_member_v1_message_command_auto_proto_msgTypes[28].OneofWrappers = []any{}
+	file_shared_member_v1_message_command_auto_proto_msgTypes[92].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_member_v1_message_command_auto_proto_rawDesc), len(file_shared_member_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   107,
+			NumMessages:   115,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

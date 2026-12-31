@@ -145,6 +145,24 @@ message AiTenantServiceDeleteAgentsRequest {
 message AiTenantServiceDeleteAgentsResponse {
   int64 value = 1;
 }
+message AiTenantServiceEnableAgentsRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
+}
+message AiTenantServiceEnableAgentsResponse {
+  int64 value = 1;
+}
+message AiTenantServiceDisableAgentsRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
+}
+message AiTenantServiceDisableAgentsResponse {
+  int64 value = 1;
+}
 message AiTenantServiceCreateAgentDraftRequest {
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
   optional string source_version_id = 2 [(buf.validate.field).string = {min_len: 1}];

@@ -64,6 +64,10 @@ const (
 	MemberTenantService_ListThirdAuthProviders_FullMethodName      = "/shared.member.v1.MemberTenantService/ListThirdAuthProviders"
 	MemberTenantService_EnableThirdAuthProviders_FullMethodName    = "/shared.member.v1.MemberTenantService/EnableThirdAuthProviders"
 	MemberTenantService_DisableThirdAuthProviders_FullMethodName   = "/shared.member.v1.MemberTenantService/DisableThirdAuthProviders"
+	MemberTenantService_CreateMemberAccount_FullMethodName         = "/shared.member.v1.MemberTenantService/CreateMemberAccount"
+	MemberTenantService_RenameMemberAccount_FullMethodName         = "/shared.member.v1.MemberTenantService/RenameMemberAccount"
+	MemberTenantService_RegisterMemberIdentity_FullMethodName      = "/shared.member.v1.MemberTenantService/RegisterMemberIdentity"
+	MemberTenantService_EditIdentityProfile_FullMethodName         = "/shared.member.v1.MemberTenantService/EditIdentityProfile"
 	MemberTenantService_GetAuthSettings_FullMethodName             = "/shared.member.v1.MemberTenantService/GetAuthSettings"
 	MemberTenantService_ReplaceAuthSettings_FullMethodName         = "/shared.member.v1.MemberTenantService/ReplaceAuthSettings"
 	MemberTenantService_CreatePasswordKey_FullMethodName           = "/shared.member.v1.MemberTenantService/CreatePasswordKey"
@@ -209,6 +213,18 @@ type MemberTenantServiceClient interface {
 	// 批量禁用第三方认证源
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableThirdAuthProviders(ctx context.Context, in *MemberTenantServiceDisableThirdAuthProvidersRequest, opts ...grpc.CallOption) (*MemberTenantServiceDisableThirdAuthProvidersResponse, error)
+	// 登记会员登录名。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CreateMemberAccount(ctx context.Context, in *MemberTenantServiceCreateMemberAccountRequest, opts ...grpc.CallOption) (*MemberTenantServiceCreateMemberAccountResponse, error)
+	// 更名会员登录名。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RenameMemberAccount(ctx context.Context, in *MemberTenantServiceRenameMemberAccountRequest, opts ...grpc.CallOption) (*MemberTenantServiceRenameMemberAccountResponse, error)
+	// 登记停用的会员身份。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RegisterMemberIdentity(ctx context.Context, in *MemberTenantServiceRegisterMemberIdentityRequest, opts ...grpc.CallOption) (*MemberTenantServiceRegisterMemberIdentityResponse, error)
+	// 修改会员身份的展示资料。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	EditIdentityProfile(ctx context.Context, in *MemberTenantServiceEditIdentityProfileRequest, opts ...grpc.CallOption) (*MemberTenantServiceEditIdentityProfileResponse, error)
 	// 获取本租户认证配置
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetAuthSettings(ctx context.Context, in *MemberTenantServiceGetAuthSettingsRequest, opts ...grpc.CallOption) (*MemberTenantServiceGetAuthSettingsResponse, error)
@@ -673,6 +689,46 @@ func (c *memberTenantServiceClient) DisableThirdAuthProviders(ctx context.Contex
 	return out, nil
 }
 
+func (c *memberTenantServiceClient) CreateMemberAccount(ctx context.Context, in *MemberTenantServiceCreateMemberAccountRequest, opts ...grpc.CallOption) (*MemberTenantServiceCreateMemberAccountResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberTenantServiceCreateMemberAccountResponse)
+	err := c.cc.Invoke(ctx, MemberTenantService_CreateMemberAccount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memberTenantServiceClient) RenameMemberAccount(ctx context.Context, in *MemberTenantServiceRenameMemberAccountRequest, opts ...grpc.CallOption) (*MemberTenantServiceRenameMemberAccountResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberTenantServiceRenameMemberAccountResponse)
+	err := c.cc.Invoke(ctx, MemberTenantService_RenameMemberAccount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memberTenantServiceClient) RegisterMemberIdentity(ctx context.Context, in *MemberTenantServiceRegisterMemberIdentityRequest, opts ...grpc.CallOption) (*MemberTenantServiceRegisterMemberIdentityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberTenantServiceRegisterMemberIdentityResponse)
+	err := c.cc.Invoke(ctx, MemberTenantService_RegisterMemberIdentity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memberTenantServiceClient) EditIdentityProfile(ctx context.Context, in *MemberTenantServiceEditIdentityProfileRequest, opts ...grpc.CallOption) (*MemberTenantServiceEditIdentityProfileResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberTenantServiceEditIdentityProfileResponse)
+	err := c.cc.Invoke(ctx, MemberTenantService_EditIdentityProfile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *memberTenantServiceClient) GetAuthSettings(ctx context.Context, in *MemberTenantServiceGetAuthSettingsRequest, opts ...grpc.CallOption) (*MemberTenantServiceGetAuthSettingsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(MemberTenantServiceGetAuthSettingsResponse)
@@ -888,6 +944,18 @@ type MemberTenantServiceServer interface {
 	// 批量禁用第三方认证源
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableThirdAuthProviders(context.Context, *MemberTenantServiceDisableThirdAuthProvidersRequest) (*MemberTenantServiceDisableThirdAuthProvidersResponse, error)
+	// 登记会员登录名。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CreateMemberAccount(context.Context, *MemberTenantServiceCreateMemberAccountRequest) (*MemberTenantServiceCreateMemberAccountResponse, error)
+	// 更名会员登录名。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RenameMemberAccount(context.Context, *MemberTenantServiceRenameMemberAccountRequest) (*MemberTenantServiceRenameMemberAccountResponse, error)
+	// 登记停用的会员身份。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RegisterMemberIdentity(context.Context, *MemberTenantServiceRegisterMemberIdentityRequest) (*MemberTenantServiceRegisterMemberIdentityResponse, error)
+	// 修改会员身份的展示资料。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	EditIdentityProfile(context.Context, *MemberTenantServiceEditIdentityProfileRequest) (*MemberTenantServiceEditIdentityProfileResponse, error)
 	// 获取本租户认证配置
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetAuthSettings(context.Context, *MemberTenantServiceGetAuthSettingsRequest) (*MemberTenantServiceGetAuthSettingsResponse, error)
@@ -1050,6 +1118,18 @@ func (UnimplementedMemberTenantServiceServer) EnableThirdAuthProviders(context.C
 }
 func (UnimplementedMemberTenantServiceServer) DisableThirdAuthProviders(context.Context, *MemberTenantServiceDisableThirdAuthProvidersRequest) (*MemberTenantServiceDisableThirdAuthProvidersResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableThirdAuthProviders not implemented")
+}
+func (UnimplementedMemberTenantServiceServer) CreateMemberAccount(context.Context, *MemberTenantServiceCreateMemberAccountRequest) (*MemberTenantServiceCreateMemberAccountResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateMemberAccount not implemented")
+}
+func (UnimplementedMemberTenantServiceServer) RenameMemberAccount(context.Context, *MemberTenantServiceRenameMemberAccountRequest) (*MemberTenantServiceRenameMemberAccountResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RenameMemberAccount not implemented")
+}
+func (UnimplementedMemberTenantServiceServer) RegisterMemberIdentity(context.Context, *MemberTenantServiceRegisterMemberIdentityRequest) (*MemberTenantServiceRegisterMemberIdentityResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RegisterMemberIdentity not implemented")
+}
+func (UnimplementedMemberTenantServiceServer) EditIdentityProfile(context.Context, *MemberTenantServiceEditIdentityProfileRequest) (*MemberTenantServiceEditIdentityProfileResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditIdentityProfile not implemented")
 }
 func (UnimplementedMemberTenantServiceServer) GetAuthSettings(context.Context, *MemberTenantServiceGetAuthSettingsRequest) (*MemberTenantServiceGetAuthSettingsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAuthSettings not implemented")
@@ -1870,6 +1950,78 @@ func _MemberTenantService_DisableThirdAuthProviders_Handler(srv interface{}, ctx
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MemberTenantService_CreateMemberAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MemberTenantServiceCreateMemberAccountRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemberTenantServiceServer).CreateMemberAccount(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemberTenantService_CreateMemberAccount_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemberTenantServiceServer).CreateMemberAccount(ctx, req.(*MemberTenantServiceCreateMemberAccountRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemberTenantService_RenameMemberAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MemberTenantServiceRenameMemberAccountRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemberTenantServiceServer).RenameMemberAccount(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemberTenantService_RenameMemberAccount_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemberTenantServiceServer).RenameMemberAccount(ctx, req.(*MemberTenantServiceRenameMemberAccountRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemberTenantService_RegisterMemberIdentity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MemberTenantServiceRegisterMemberIdentityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemberTenantServiceServer).RegisterMemberIdentity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemberTenantService_RegisterMemberIdentity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemberTenantServiceServer).RegisterMemberIdentity(ctx, req.(*MemberTenantServiceRegisterMemberIdentityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemberTenantService_EditIdentityProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MemberTenantServiceEditIdentityProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemberTenantServiceServer).EditIdentityProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemberTenantService_EditIdentityProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemberTenantServiceServer).EditIdentityProfile(ctx, req.(*MemberTenantServiceEditIdentityProfileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _MemberTenantService_GetAuthSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(MemberTenantServiceGetAuthSettingsRequest)
 	if err := dec(in); err != nil {
@@ -2192,6 +2344,22 @@ var MemberTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DisableThirdAuthProviders",
 			Handler:    _MemberTenantService_DisableThirdAuthProviders_Handler,
+		},
+		{
+			MethodName: "CreateMemberAccount",
+			Handler:    _MemberTenantService_CreateMemberAccount_Handler,
+		},
+		{
+			MethodName: "RenameMemberAccount",
+			Handler:    _MemberTenantService_RenameMemberAccount_Handler,
+		},
+		{
+			MethodName: "RegisterMemberIdentity",
+			Handler:    _MemberTenantService_RegisterMemberIdentity_Handler,
+		},
+		{
+			MethodName: "EditIdentityProfile",
+			Handler:    _MemberTenantService_EditIdentityProfile_Handler,
 		},
 		{
 			MethodName: "GetAuthSettings",

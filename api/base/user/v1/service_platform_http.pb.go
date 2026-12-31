@@ -37,6 +37,7 @@ const OperationUserPlatformServiceCountThirdAuthProviders = "/base.user.v1.UserP
 const OperationUserPlatformServiceCountUsers = "/base.user.v1.UserPlatformService/CountUsers"
 const OperationUserPlatformServiceCountWechats = "/base.user.v1.UserPlatformService/CountWechats"
 const OperationUserPlatformServiceCreateApp = "/base.user.v1.UserPlatformService/CreateApp"
+const OperationUserPlatformServiceCreateDisplayApp = "/base.user.v1.UserPlatformService/CreateDisplayApp"
 const OperationUserPlatformServiceCreateThirdAccount = "/base.user.v1.UserPlatformService/CreateThirdAccount"
 const OperationUserPlatformServiceCreateThirdAccountSyncItem = "/base.user.v1.UserPlatformService/CreateThirdAccountSyncItem"
 const OperationUserPlatformServiceCreateThirdAuthProvider = "/base.user.v1.UserPlatformService/CreateThirdAuthProvider"
@@ -46,13 +47,16 @@ const OperationUserPlatformServiceDeleteAppCaches = "/base.user.v1.UserPlatformS
 const OperationUserPlatformServiceDeleteAppCachesByDomain = "/base.user.v1.UserPlatformService/DeleteAppCachesByDomain"
 const OperationUserPlatformServiceDeleteApps = "/base.user.v1.UserPlatformService/DeleteApps"
 const OperationUserPlatformServiceDeleteAuthCache = "/base.user.v1.UserPlatformService/DeleteAuthCache"
+const OperationUserPlatformServiceDeleteDisplayApps = "/base.user.v1.UserPlatformService/DeleteDisplayApps"
 const OperationUserPlatformServiceDeleteThirdAccountSync = "/base.user.v1.UserPlatformService/DeleteThirdAccountSync"
 const OperationUserPlatformServiceDeleteThirdAuthProviders = "/base.user.v1.UserPlatformService/DeleteThirdAuthProviders"
 const OperationUserPlatformServiceDeleteUsers = "/base.user.v1.UserPlatformService/DeleteUsers"
 const OperationUserPlatformServiceDisableApps = "/base.user.v1.UserPlatformService/DisableApps"
+const OperationUserPlatformServiceDisableDisplayApps = "/base.user.v1.UserPlatformService/DisableDisplayApps"
 const OperationUserPlatformServiceDisableThirdAuthProviders = "/base.user.v1.UserPlatformService/DisableThirdAuthProviders"
 const OperationUserPlatformServiceDisableUsers = "/base.user.v1.UserPlatformService/DisableUsers"
 const OperationUserPlatformServiceEnableApps = "/base.user.v1.UserPlatformService/EnableApps"
+const OperationUserPlatformServiceEnableDisplayApps = "/base.user.v1.UserPlatformService/EnableDisplayApps"
 const OperationUserPlatformServiceEnableThirdAuthProviders = "/base.user.v1.UserPlatformService/EnableThirdAuthProviders"
 const OperationUserPlatformServiceEnableUsers = "/base.user.v1.UserPlatformService/EnableUsers"
 const OperationUserPlatformServiceFindUniqueApp = "/base.user.v1.UserPlatformService/FindUniqueApp"
@@ -88,6 +92,7 @@ const OperationUserPlatformServiceQueryWechatRows = "/base.user.v1.UserPlatformS
 const OperationUserPlatformServiceRefreshAppCache = "/base.user.v1.UserPlatformService/RefreshAppCache"
 const OperationUserPlatformServiceRefreshAppCacheByDomain = "/base.user.v1.UserPlatformService/RefreshAppCacheByDomain"
 const OperationUserPlatformServiceRefreshAuthCache = "/base.user.v1.UserPlatformService/RefreshAuthCache"
+const OperationUserPlatformServiceRenameDisplayApp = "/base.user.v1.UserPlatformService/RenameDisplayApp"
 const OperationUserPlatformServiceRestoreApp = "/base.user.v1.UserPlatformService/RestoreApp"
 const OperationUserPlatformServiceRestoreUser = "/base.user.v1.UserPlatformService/RestoreUser"
 const OperationUserPlatformServiceStartProfileBackfill = "/base.user.v1.UserPlatformService/StartProfileBackfill"
@@ -155,6 +160,9 @@ type UserPlatformServiceHTTPServer interface {
 	// CreateApp 创建应用
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CreateApp(context.Context, *UserPlatformServiceCreateAppRequest) (*UserPlatformServiceCreateAppResponse, error)
+	// CreateDisplayApp 登记普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CreateDisplayApp(context.Context, *UserPlatformServiceCreateDisplayAppRequest) (*UserPlatformServiceCreateDisplayAppResponse, error)
 	// CreateThirdAccount 创建第三方 OAuth 账号绑定
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CreateThirdAccount(context.Context, *UserPlatformServiceCreateThirdAccountRequest) (*UserPlatformServiceCreateThirdAccountResponse, error)
@@ -182,6 +190,9 @@ type UserPlatformServiceHTTPServer interface {
 	// DeleteAuthCache 删除全局认证配置缓存
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DeleteAuthCache(context.Context, *UserPlatformServiceDeleteAuthCacheRequest) (*UserPlatformServiceDeleteAuthCacheResponse, error)
+	// DeleteDisplayApps 删除普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	DeleteDisplayApps(context.Context, *UserPlatformServiceDeleteDisplayAppsRequest) (*UserPlatformServiceDeleteDisplayAppsResponse, error)
 	// DeleteThirdAccountSync 清理已完成批次的暂存资料，每次最多100条；不删除正式账号或操作审计。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DeleteThirdAccountSync(context.Context, *UserPlatformServiceDeleteThirdAccountSyncRequest) (*UserPlatformServiceDeleteThirdAccountSyncResponse, error)
@@ -194,6 +205,9 @@ type UserPlatformServiceHTTPServer interface {
 	// DisableApps 批量禁用应用
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DisableApps(context.Context, *UserPlatformServiceDisableAppsRequest) (*UserPlatformServiceDisableAppsResponse, error)
+	// DisableDisplayApps 停用普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	DisableDisplayApps(context.Context, *UserPlatformServiceDisableDisplayAppsRequest) (*UserPlatformServiceDisableDisplayAppsResponse, error)
 	// DisableThirdAuthProviders 批量禁用第三方 OAuth 认证配置
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DisableThirdAuthProviders(context.Context, *UserPlatformServiceDisableThirdAuthProvidersRequest) (*UserPlatformServiceDisableThirdAuthProvidersResponse, error)
@@ -203,6 +217,9 @@ type UserPlatformServiceHTTPServer interface {
 	// EnableApps 批量启用应用
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	EnableApps(context.Context, *UserPlatformServiceEnableAppsRequest) (*UserPlatformServiceEnableAppsResponse, error)
+	// EnableDisplayApps 启用普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	EnableDisplayApps(context.Context, *UserPlatformServiceEnableDisplayAppsRequest) (*UserPlatformServiceEnableDisplayAppsResponse, error)
 	// EnableThirdAuthProviders 批量启用第三方 OAuth 认证配置
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	EnableThirdAuthProviders(context.Context, *UserPlatformServiceEnableThirdAuthProvidersRequest) (*UserPlatformServiceEnableThirdAuthProvidersResponse, error)
@@ -308,6 +325,9 @@ type UserPlatformServiceHTTPServer interface {
 	// RefreshAuthCache 设置全局认证配置缓存
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RefreshAuthCache(context.Context, *UserPlatformServiceRefreshAuthCacheRequest) (*UserPlatformServiceRefreshAuthCacheResponse, error)
+	// RenameDisplayApp 更名普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	RenameDisplayApp(context.Context, *UserPlatformServiceRenameDisplayAppRequest) (*UserPlatformServiceRenameDisplayAppResponse, error)
 	// RestoreApp 根据已确认归档重建停用应用，返回新的应用 ID。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RestoreApp(context.Context, *UserPlatformServiceRestoreAppRequest) (*UserPlatformServiceRestoreAppResponse, error)
@@ -399,6 +419,11 @@ func RegisterUserPlatformServiceHTTPServer(s *http.Server, srv UserPlatformServi
 	r.Handle("POST", "/api/platform/v1/base/user/wechats:queryRows", _UserPlatformService_QueryWechatRows0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/wechats:count", _UserPlatformService_CountWechats0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/wechats:list", _UserPlatformService_ListWechats0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/user/displayApps", _UserPlatformService_CreateDisplayApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/user/displayApps/{id}:rename", _UserPlatformService_RenameDisplayApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/user/displayApps:enable", _UserPlatformService_EnableDisplayApps0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/user/displayApps:disable", _UserPlatformService_DisableDisplayApps0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/user/displayApps:delete", _UserPlatformService_DeleteDisplayApps0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/userSummaries:list", _UserPlatformService_ListUserSummaries0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/appSummaries:list", _UserPlatformService_ListAppSummaries0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/user/uploadCredentials", _UserPlatformService_CreateUploadCredential0_HTTP_Handler(srv))
@@ -1641,6 +1666,104 @@ func _UserPlatformService_ListWechats0_HTTP_Handler(srv UserPlatformServiceHTTPS
 	}
 }
 
+func _UserPlatformService_CreateDisplayApp0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserPlatformServiceCreateDisplayAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserPlatformServiceCreateDisplayApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CreateDisplayApp(ctx, req.(*UserPlatformServiceCreateDisplayAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserPlatformServiceCreateDisplayAppResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _UserPlatformService_RenameDisplayApp0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserPlatformServiceRenameDisplayAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserPlatformServiceRenameDisplayApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RenameDisplayApp(ctx, req.(*UserPlatformServiceRenameDisplayAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserPlatformServiceRenameDisplayAppResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _UserPlatformService_EnableDisplayApps0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserPlatformServiceEnableDisplayAppsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserPlatformServiceEnableDisplayApps)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableDisplayApps(ctx, req.(*UserPlatformServiceEnableDisplayAppsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserPlatformServiceEnableDisplayAppsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _UserPlatformService_DisableDisplayApps0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserPlatformServiceDisableDisplayAppsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserPlatformServiceDisableDisplayApps)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableDisplayApps(ctx, req.(*UserPlatformServiceDisableDisplayAppsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserPlatformServiceDisableDisplayAppsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _UserPlatformService_DeleteDisplayApps0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UserPlatformServiceDeleteDisplayAppsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationUserPlatformServiceDeleteDisplayApps)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeleteDisplayApps(ctx, req.(*UserPlatformServiceDeleteDisplayAppsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UserPlatformServiceDeleteDisplayAppsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _UserPlatformService_ListUserSummaries0_HTTP_Handler(srv UserPlatformServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in UserPlatformServiceListUserSummariesRequest
@@ -2009,6 +2132,9 @@ type UserPlatformServiceHTTPClient interface {
 	// CreateApp 创建应用
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CreateApp(ctx context.Context, req *UserPlatformServiceCreateAppRequest, opts ...http.CallOption) (rsp *UserPlatformServiceCreateAppResponse, err error)
+	// CreateDisplayApp 登记普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	CreateDisplayApp(ctx context.Context, req *UserPlatformServiceCreateDisplayAppRequest, opts ...http.CallOption) (rsp *UserPlatformServiceCreateDisplayAppResponse, err error)
 	// CreateThirdAccount 创建第三方 OAuth 账号绑定
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	CreateThirdAccount(ctx context.Context, req *UserPlatformServiceCreateThirdAccountRequest, opts ...http.CallOption) (rsp *UserPlatformServiceCreateThirdAccountResponse, err error)
@@ -2036,6 +2162,9 @@ type UserPlatformServiceHTTPClient interface {
 	// DeleteAuthCache 删除全局认证配置缓存
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DeleteAuthCache(ctx context.Context, req *UserPlatformServiceDeleteAuthCacheRequest, opts ...http.CallOption) (rsp *UserPlatformServiceDeleteAuthCacheResponse, err error)
+	// DeleteDisplayApps 删除普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	DeleteDisplayApps(ctx context.Context, req *UserPlatformServiceDeleteDisplayAppsRequest, opts ...http.CallOption) (rsp *UserPlatformServiceDeleteDisplayAppsResponse, err error)
 	// DeleteThirdAccountSync 清理已完成批次的暂存资料，每次最多100条；不删除正式账号或操作审计。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DeleteThirdAccountSync(ctx context.Context, req *UserPlatformServiceDeleteThirdAccountSyncRequest, opts ...http.CallOption) (rsp *UserPlatformServiceDeleteThirdAccountSyncResponse, err error)
@@ -2048,6 +2177,9 @@ type UserPlatformServiceHTTPClient interface {
 	// DisableApps 批量禁用应用
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DisableApps(ctx context.Context, req *UserPlatformServiceDisableAppsRequest, opts ...http.CallOption) (rsp *UserPlatformServiceDisableAppsResponse, err error)
+	// DisableDisplayApps 停用普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	DisableDisplayApps(ctx context.Context, req *UserPlatformServiceDisableDisplayAppsRequest, opts ...http.CallOption) (rsp *UserPlatformServiceDisableDisplayAppsResponse, err error)
 	// DisableThirdAuthProviders 批量禁用第三方 OAuth 认证配置
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	DisableThirdAuthProviders(ctx context.Context, req *UserPlatformServiceDisableThirdAuthProvidersRequest, opts ...http.CallOption) (rsp *UserPlatformServiceDisableThirdAuthProvidersResponse, err error)
@@ -2057,6 +2189,9 @@ type UserPlatformServiceHTTPClient interface {
 	// EnableApps 批量启用应用
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	EnableApps(ctx context.Context, req *UserPlatformServiceEnableAppsRequest, opts ...http.CallOption) (rsp *UserPlatformServiceEnableAppsResponse, err error)
+	// EnableDisplayApps 启用普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	EnableDisplayApps(ctx context.Context, req *UserPlatformServiceEnableDisplayAppsRequest, opts ...http.CallOption) (rsp *UserPlatformServiceEnableDisplayAppsResponse, err error)
 	// EnableThirdAuthProviders 批量启用第三方 OAuth 认证配置
 	// 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	EnableThirdAuthProviders(ctx context.Context, req *UserPlatformServiceEnableThirdAuthProvidersRequest, opts ...http.CallOption) (rsp *UserPlatformServiceEnableThirdAuthProvidersResponse, err error)
@@ -2162,6 +2297,9 @@ type UserPlatformServiceHTTPClient interface {
 	// RefreshAuthCache 设置全局认证配置缓存
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RefreshAuthCache(ctx context.Context, req *UserPlatformServiceRefreshAuthCacheRequest, opts ...http.CallOption) (rsp *UserPlatformServiceRefreshAuthCacheResponse, err error)
+	// RenameDisplayApp 更名普通展示应用。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	RenameDisplayApp(ctx context.Context, req *UserPlatformServiceRenameDisplayAppRequest, opts ...http.CallOption) (rsp *UserPlatformServiceRenameDisplayAppResponse, err error)
 	// RestoreApp 根据已确认归档重建停用应用，返回新的应用 ID。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	RestoreApp(ctx context.Context, req *UserPlatformServiceRestoreAppRequest, opts ...http.CallOption) (rsp *UserPlatformServiceRestoreAppResponse, err error)
@@ -2551,6 +2689,25 @@ func (c *UserPlatformServiceHTTPClientImpl) CreateApp(ctx context.Context, in *U
 	return &out, nil
 }
 
+// CreateDisplayApp 登记普通展示应用。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *UserPlatformServiceHTTPClientImpl) CreateDisplayApp(ctx context.Context, in *UserPlatformServiceCreateDisplayAppRequest, opts ...http.CallOption) (*UserPlatformServiceCreateDisplayAppResponse, error) {
+	var out UserPlatformServiceCreateDisplayAppResponse
+	pattern := "/api/platform/v1/base/user/displayApps"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserPlatformServiceCreateDisplayApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // CreateThirdAccount 创建第三方 OAuth 账号绑定
 // 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *UserPlatformServiceHTTPClientImpl) CreateThirdAccount(ctx context.Context, in *UserPlatformServiceCreateThirdAccountRequest, opts ...http.CallOption) (*UserPlatformServiceCreateThirdAccountResponse, error) {
@@ -2721,6 +2878,25 @@ func (c *UserPlatformServiceHTTPClientImpl) DeleteAuthCache(ctx context.Context,
 	return &out, nil
 }
 
+// DeleteDisplayApps 删除普通展示应用。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *UserPlatformServiceHTTPClientImpl) DeleteDisplayApps(ctx context.Context, in *UserPlatformServiceDeleteDisplayAppsRequest, opts ...http.CallOption) (*UserPlatformServiceDeleteDisplayAppsResponse, error) {
+	var out UserPlatformServiceDeleteDisplayAppsResponse
+	pattern := "/api/platform/v1/base/user/displayApps:delete"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserPlatformServiceDeleteDisplayApps),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // DeleteThirdAccountSync 清理已完成批次的暂存资料，每次最多100条；不删除正式账号或操作审计。
 // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *UserPlatformServiceHTTPClientImpl) DeleteThirdAccountSync(ctx context.Context, in *UserPlatformServiceDeleteThirdAccountSyncRequest, opts ...http.CallOption) (*UserPlatformServiceDeleteThirdAccountSyncResponse, error) {
@@ -2797,6 +2973,25 @@ func (c *UserPlatformServiceHTTPClientImpl) DisableApps(ctx context.Context, in 
 	return &out, nil
 }
 
+// DisableDisplayApps 停用普通展示应用。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *UserPlatformServiceHTTPClientImpl) DisableDisplayApps(ctx context.Context, in *UserPlatformServiceDisableDisplayAppsRequest, opts ...http.CallOption) (*UserPlatformServiceDisableDisplayAppsResponse, error) {
+	var out UserPlatformServiceDisableDisplayAppsResponse
+	pattern := "/api/platform/v1/base/user/displayApps:disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserPlatformServiceDisableDisplayApps),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // DisableThirdAuthProviders 批量禁用第三方 OAuth 认证配置
 // 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *UserPlatformServiceHTTPClientImpl) DisableThirdAuthProviders(ctx context.Context, in *UserPlatformServiceDisableThirdAuthProvidersRequest, opts ...http.CallOption) (*UserPlatformServiceDisableThirdAuthProvidersResponse, error) {
@@ -2845,6 +3040,25 @@ func (c *UserPlatformServiceHTTPClientImpl) EnableApps(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationUserPlatformServiceEnableApps),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableDisplayApps 启用普通展示应用。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *UserPlatformServiceHTTPClientImpl) EnableDisplayApps(ctx context.Context, in *UserPlatformServiceEnableDisplayAppsRequest, opts ...http.CallOption) (*UserPlatformServiceEnableDisplayAppsResponse, error) {
+	var out UserPlatformServiceEnableDisplayAppsResponse
+	pattern := "/api/platform/v1/base/user/displayApps:enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserPlatformServiceEnableDisplayApps),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3499,6 +3713,25 @@ func (c *UserPlatformServiceHTTPClientImpl) RefreshAuthCache(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationUserPlatformServiceRefreshAuthCache),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RenameDisplayApp 更名普通展示应用。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *UserPlatformServiceHTTPClientImpl) RenameDisplayApp(ctx context.Context, in *UserPlatformServiceRenameDisplayAppRequest, opts ...http.CallOption) (*UserPlatformServiceRenameDisplayAppResponse, error) {
+	var out UserPlatformServiceRenameDisplayAppResponse
+	pattern := "/api/platform/v1/base/user/displayApps/{id}:rename"
+	path := "/api/platform/v1/base/user/displayApps/" + url.PathEscape(in.GetId()) + ":rename"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationUserPlatformServiceRenameDisplayApp),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -31,6 +31,7 @@ const OperationMemberTenantServiceCountThirdAccounts = "/shared.member.v1.Member
 const OperationMemberTenantServiceCountThirdAuthProviders = "/shared.member.v1.MemberTenantService/CountThirdAuthProviders"
 const OperationMemberTenantServiceCreateIdentity = "/shared.member.v1.MemberTenantService/CreateIdentity"
 const OperationMemberTenantServiceCreateMember = "/shared.member.v1.MemberTenantService/CreateMember"
+const OperationMemberTenantServiceCreateMemberAccount = "/shared.member.v1.MemberTenantService/CreateMemberAccount"
 const OperationMemberTenantServiceCreatePasswordKey = "/shared.member.v1.MemberTenantService/CreatePasswordKey"
 const OperationMemberTenantServiceCreateThirdAuthProvider = "/shared.member.v1.MemberTenantService/CreateThirdAuthProvider"
 const OperationMemberTenantServiceDeleteIdentities = "/shared.member.v1.MemberTenantService/DeleteIdentities"
@@ -40,6 +41,7 @@ const OperationMemberTenantServiceDeleteThirdAuthProviders = "/shared.member.v1.
 const OperationMemberTenantServiceDisableIdentities = "/shared.member.v1.MemberTenantService/DisableIdentities"
 const OperationMemberTenantServiceDisableMembers = "/shared.member.v1.MemberTenantService/DisableMembers"
 const OperationMemberTenantServiceDisableThirdAuthProviders = "/shared.member.v1.MemberTenantService/DisableThirdAuthProviders"
+const OperationMemberTenantServiceEditIdentityProfile = "/shared.member.v1.MemberTenantService/EditIdentityProfile"
 const OperationMemberTenantServiceEnableIdentities = "/shared.member.v1.MemberTenantService/EnableIdentities"
 const OperationMemberTenantServiceEnableMembers = "/shared.member.v1.MemberTenantService/EnableMembers"
 const OperationMemberTenantServiceEnableThirdAuthProviders = "/shared.member.v1.MemberTenantService/EnableThirdAuthProviders"
@@ -63,6 +65,8 @@ const OperationMemberTenantServiceQueryRecycledMembers = "/shared.member.v1.Memb
 const OperationMemberTenantServiceQueryThirdAccountRows = "/shared.member.v1.MemberTenantService/QueryThirdAccountRows"
 const OperationMemberTenantServiceQueryThirdAuthProviderRows = "/shared.member.v1.MemberTenantService/QueryThirdAuthProviderRows"
 const OperationMemberTenantServiceReadUnmaskedMember = "/shared.member.v1.MemberTenantService/ReadUnmaskedMember"
+const OperationMemberTenantServiceRegisterMemberIdentity = "/shared.member.v1.MemberTenantService/RegisterMemberIdentity"
+const OperationMemberTenantServiceRenameMemberAccount = "/shared.member.v1.MemberTenantService/RenameMemberAccount"
 const OperationMemberTenantServiceReplaceAuthSettings = "/shared.member.v1.MemberTenantService/ReplaceAuthSettings"
 const OperationMemberTenantServiceResetMemberPassword = "/shared.member.v1.MemberTenantService/ResetMemberPassword"
 const OperationMemberTenantServiceRestoreMember = "/shared.member.v1.MemberTenantService/RestoreMember"
@@ -110,6 +114,9 @@ type MemberTenantServiceHTTPServer interface {
 	// CreateMember 创建成员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateMember(context.Context, *MemberTenantServiceCreateMemberRequest) (*MemberTenantServiceCreateMemberResponse, error)
+	// CreateMemberAccount 登记会员登录名。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CreateMemberAccount(context.Context, *MemberTenantServiceCreateMemberAccountRequest) (*MemberTenantServiceCreateMemberAccountResponse, error)
 	// CreatePasswordKey 获取管理端密码重置公钥与单次挑战
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CreatePasswordKey(context.Context, *MemberTenantServiceCreatePasswordKeyRequest) (*MemberTenantServiceCreatePasswordKeyResponse, error)
@@ -137,6 +144,9 @@ type MemberTenantServiceHTTPServer interface {
 	// DisableThirdAuthProviders 批量禁用第三方认证源
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableThirdAuthProviders(context.Context, *MemberTenantServiceDisableThirdAuthProvidersRequest) (*MemberTenantServiceDisableThirdAuthProvidersResponse, error)
+	// EditIdentityProfile 修改会员身份的展示资料。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	EditIdentityProfile(context.Context, *MemberTenantServiceEditIdentityProfileRequest) (*MemberTenantServiceEditIdentityProfileResponse, error)
 	// EnableIdentities 批量启用成员身份
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	EnableIdentities(context.Context, *MemberTenantServiceEnableIdentitiesRequest) (*MemberTenantServiceEnableIdentitiesResponse, error)
@@ -206,6 +216,12 @@ type MemberTenantServiceHTTPServer interface {
 	// ReadUnmaskedMember 经同步审计授权查看成员未脱敏联系方式
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReadUnmaskedMember(context.Context, *MemberTenantServiceReadUnmaskedMemberRequest) (*MemberTenantServiceReadUnmaskedMemberResponse, error)
+	// RegisterMemberIdentity 登记停用的会员身份。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RegisterMemberIdentity(context.Context, *MemberTenantServiceRegisterMemberIdentityRequest) (*MemberTenantServiceRegisterMemberIdentityResponse, error)
+	// RenameMemberAccount 更名会员登录名。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RenameMemberAccount(context.Context, *MemberTenantServiceRenameMemberAccountRequest) (*MemberTenantServiceRenameMemberAccountResponse, error)
 	// ReplaceAuthSettings 保存本租户认证配置
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReplaceAuthSettings(context.Context, *MemberTenantServiceReplaceAuthSettingsRequest) (*MemberTenantServiceReplaceAuthSettingsResponse, error)
@@ -272,6 +288,10 @@ func RegisterMemberTenantServiceHTTPServer(s *http.Server, srv MemberTenantServi
 	r.Handle("POST", "/api/tenant/v1/shared/member/thirdAuthProviders:list", _MemberTenantService_ListThirdAuthProviders0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/member/thirdAuthProviders:enable", _MemberTenantService_EnableThirdAuthProviders0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/member/thirdAuthProviders:disable", _MemberTenantService_DisableThirdAuthProviders0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/member/memberAccounts", _MemberTenantService_CreateMemberAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/member/memberAccounts/{id}:rename", _MemberTenantService_RenameMemberAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/member/identities:register", _MemberTenantService_RegisterMemberIdentity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/member/identities/{id}:editProfile", _MemberTenantService_EditIdentityProfile0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/member/authSettings", _MemberTenantService_GetAuthSettings0_HTTP_Handler(srv))
 	r.Handle("PUT", "/api/tenant/v1/shared/member/authSettings", _MemberTenantService_ReplaceAuthSettings0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/member/passwordKeys", _MemberTenantService_CreatePasswordKey1_HTTP_Handler(srv))
@@ -1139,6 +1159,88 @@ func _MemberTenantService_DisableThirdAuthProviders0_HTTP_Handler(srv MemberTena
 	}
 }
 
+func _MemberTenantService_CreateMemberAccount0_HTTP_Handler(srv MemberTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MemberTenantServiceCreateMemberAccountRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationMemberTenantServiceCreateMemberAccount)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CreateMemberAccount(ctx, req.(*MemberTenantServiceCreateMemberAccountRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberTenantServiceCreateMemberAccountResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _MemberTenantService_RenameMemberAccount0_HTTP_Handler(srv MemberTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MemberTenantServiceRenameMemberAccountRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationMemberTenantServiceRenameMemberAccount)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RenameMemberAccount(ctx, req.(*MemberTenantServiceRenameMemberAccountRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberTenantServiceRenameMemberAccountResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _MemberTenantService_RegisterMemberIdentity0_HTTP_Handler(srv MemberTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MemberTenantServiceRegisterMemberIdentityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationMemberTenantServiceRegisterMemberIdentity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RegisterMemberIdentity(ctx, req.(*MemberTenantServiceRegisterMemberIdentityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberTenantServiceRegisterMemberIdentityResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _MemberTenantService_EditIdentityProfile0_HTTP_Handler(srv MemberTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MemberTenantServiceEditIdentityProfileRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationMemberTenantServiceEditIdentityProfile)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditIdentityProfile(ctx, req.(*MemberTenantServiceEditIdentityProfileRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberTenantServiceEditIdentityProfileResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _MemberTenantService_GetAuthSettings0_HTTP_Handler(srv MemberTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MemberTenantServiceGetAuthSettingsRequest
@@ -1343,6 +1445,9 @@ type MemberTenantServiceHTTPClient interface {
 	// CreateMember 创建成员
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateMember(ctx context.Context, req *MemberTenantServiceCreateMemberRequest, opts ...http.CallOption) (rsp *MemberTenantServiceCreateMemberResponse, err error)
+	// CreateMemberAccount 登记会员登录名。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	CreateMemberAccount(ctx context.Context, req *MemberTenantServiceCreateMemberAccountRequest, opts ...http.CallOption) (rsp *MemberTenantServiceCreateMemberAccountResponse, err error)
 	// CreatePasswordKey 获取管理端密码重置公钥与单次挑战
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	CreatePasswordKey(ctx context.Context, req *MemberTenantServiceCreatePasswordKeyRequest, opts ...http.CallOption) (rsp *MemberTenantServiceCreatePasswordKeyResponse, err error)
@@ -1370,6 +1475,9 @@ type MemberTenantServiceHTTPClient interface {
 	// DisableThirdAuthProviders 批量禁用第三方认证源
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableThirdAuthProviders(ctx context.Context, req *MemberTenantServiceDisableThirdAuthProvidersRequest, opts ...http.CallOption) (rsp *MemberTenantServiceDisableThirdAuthProvidersResponse, err error)
+	// EditIdentityProfile 修改会员身份的展示资料。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	EditIdentityProfile(ctx context.Context, req *MemberTenantServiceEditIdentityProfileRequest, opts ...http.CallOption) (rsp *MemberTenantServiceEditIdentityProfileResponse, err error)
 	// EnableIdentities 批量启用成员身份
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	EnableIdentities(ctx context.Context, req *MemberTenantServiceEnableIdentitiesRequest, opts ...http.CallOption) (rsp *MemberTenantServiceEnableIdentitiesResponse, err error)
@@ -1439,6 +1547,12 @@ type MemberTenantServiceHTTPClient interface {
 	// ReadUnmaskedMember 经同步审计授权查看成员未脱敏联系方式
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReadUnmaskedMember(ctx context.Context, req *MemberTenantServiceReadUnmaskedMemberRequest, opts ...http.CallOption) (rsp *MemberTenantServiceReadUnmaskedMemberResponse, err error)
+	// RegisterMemberIdentity 登记停用的会员身份。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RegisterMemberIdentity(ctx context.Context, req *MemberTenantServiceRegisterMemberIdentityRequest, opts ...http.CallOption) (rsp *MemberTenantServiceRegisterMemberIdentityResponse, err error)
+	// RenameMemberAccount 更名会员登录名。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	RenameMemberAccount(ctx context.Context, req *MemberTenantServiceRenameMemberAccountRequest, opts ...http.CallOption) (rsp *MemberTenantServiceRenameMemberAccountResponse, err error)
 	// ReplaceAuthSettings 保存本租户认证配置
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReplaceAuthSettings(ctx context.Context, req *MemberTenantServiceReplaceAuthSettingsRequest, opts ...http.CallOption) (rsp *MemberTenantServiceReplaceAuthSettingsResponse, err error)
@@ -1710,6 +1824,25 @@ func (c *MemberTenantServiceHTTPClientImpl) CreateMember(ctx context.Context, in
 	return &out, nil
 }
 
+// CreateMemberAccount 登记会员登录名。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *MemberTenantServiceHTTPClientImpl) CreateMemberAccount(ctx context.Context, in *MemberTenantServiceCreateMemberAccountRequest, opts ...http.CallOption) (*MemberTenantServiceCreateMemberAccountResponse, error) {
+	var out MemberTenantServiceCreateMemberAccountResponse
+	pattern := "/api/tenant/v1/shared/member/memberAccounts"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationMemberTenantServiceCreateMemberAccount),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // CreatePasswordKey 获取管理端密码重置公钥与单次挑战
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *MemberTenantServiceHTTPClientImpl) CreatePasswordKey(ctx context.Context, in *MemberTenantServiceCreatePasswordKeyRequest, opts ...http.CallOption) (*MemberTenantServiceCreatePasswordKeyResponse, error) {
@@ -1872,6 +2005,25 @@ func (c *MemberTenantServiceHTTPClientImpl) DisableThirdAuthProviders(ctx contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationMemberTenantServiceDisableThirdAuthProviders),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditIdentityProfile 修改会员身份的展示资料。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *MemberTenantServiceHTTPClientImpl) EditIdentityProfile(ctx context.Context, in *MemberTenantServiceEditIdentityProfileRequest, opts ...http.CallOption) (*MemberTenantServiceEditIdentityProfileResponse, error) {
+	var out MemberTenantServiceEditIdentityProfileResponse
+	pattern := "/api/tenant/v1/shared/member/identities/{id}:editProfile"
+	path := "/api/tenant/v1/shared/member/identities/" + url.PathEscape(in.GetId()) + ":editProfile"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationMemberTenantServiceEditIdentityProfile),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2303,6 +2455,44 @@ func (c *MemberTenantServiceHTTPClientImpl) ReadUnmaskedMember(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationMemberTenantServiceReadUnmaskedMember),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RegisterMemberIdentity 登记停用的会员身份。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *MemberTenantServiceHTTPClientImpl) RegisterMemberIdentity(ctx context.Context, in *MemberTenantServiceRegisterMemberIdentityRequest, opts ...http.CallOption) (*MemberTenantServiceRegisterMemberIdentityResponse, error) {
+	var out MemberTenantServiceRegisterMemberIdentityResponse
+	pattern := "/api/tenant/v1/shared/member/identities:register"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationMemberTenantServiceRegisterMemberIdentity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RenameMemberAccount 更名会员登录名。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *MemberTenantServiceHTTPClientImpl) RenameMemberAccount(ctx context.Context, in *MemberTenantServiceRenameMemberAccountRequest, opts ...http.CallOption) (*MemberTenantServiceRenameMemberAccountResponse, error) {
+	var out MemberTenantServiceRenameMemberAccountResponse
+	pattern := "/api/tenant/v1/shared/member/memberAccounts/{id}:rename"
+	path := "/api/tenant/v1/shared/member/memberAccounts/" + url.PathEscape(in.GetId()) + ":rename"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationMemberTenantServiceRenameMemberAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

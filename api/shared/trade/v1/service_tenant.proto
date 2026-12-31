@@ -666,6 +666,16 @@ service TradeTenantService {
       body: "*"
     };
   }
+  // 查询交易入口开通情况
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc GetTradeCapabilities(TradeTenantServiceGetTradeCapabilitiesRequest) returns (TradeTenantServiceGetTradeCapabilitiesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {get: "/api/tenant/v1/shared/trade/capabilities"};
+  }
   // 查询可购单位订阅
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc ListSubscriptionOffers(TradeTenantServiceListSubscriptionOffersRequest) returns (TradeTenantServiceListSubscriptionOffersResponse) {

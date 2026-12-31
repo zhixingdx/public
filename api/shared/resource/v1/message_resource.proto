@@ -195,6 +195,15 @@ message LibrarySelection {
     lte: 10000
   }];
 }
+// 管理员按分类或在架条目标识精确回读，不扩大员工和成员的可见范围。
+message ManagedLibrarySelection {
+  string category_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  string id = 3 [(buf.validate.field).string.max_bytes = 15];
+}
 message SubmitFileRequest {
   string file_id = 1 [(buf.validate.field).string = {
     min_bytes: 1

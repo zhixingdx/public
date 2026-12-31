@@ -45,6 +45,8 @@ message AppSummary {
   bool switch = 6;
   google.protobuf.Timestamp create_time = 7;
   google.protobuf.Timestamp update_time = 8;
+  // 是否属于普通展示应用。动作仍须相应员工权限。
+  bool display_only = 9;
 }
 
 // 分页和总数都排除小程序。
@@ -54,4 +56,30 @@ message AppSummaryPage {
   int32 page = 3;
   int32 page_size = 4;
   int32 total_pages = 5;
+}
+
+// 仅登记普通展示应用，服务端固定为停用。
+message CreateDisplayAppRequest {
+  string title = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string channel = 2 [(buf.validate.field).string = {in: ["web", "app", "h5", "embed", "desktop"]}];
+}
+
+// 只修改普通展示应用，不接收其他身份或认证字段。
+message RenameDisplayAppRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string title = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+}
+
+// 写入后按编号、独立读取权限核验。
+message DisplayAppReceipt {
+  string id = 1;
+}
+
+// 单次授权只操作一项展示应用。
+message DisplayAppSelection {
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 1
+    items: {string: {min_bytes: 1, max_bytes: 15}}
+  }];
 }

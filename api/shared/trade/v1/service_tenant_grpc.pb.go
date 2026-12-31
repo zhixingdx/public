@@ -76,6 +76,7 @@ const (
 	TradeTenantService_ReviewIssue_FullMethodName                     = "/shared.trade.v1.TradeTenantService/ReviewIssue"
 	TradeTenantService_ListChecks_FullMethodName                      = "/shared.trade.v1.TradeTenantService/ListChecks"
 	TradeTenantService_RecheckDay_FullMethodName                      = "/shared.trade.v1.TradeTenantService/RecheckDay"
+	TradeTenantService_GetTradeCapabilities_FullMethodName            = "/shared.trade.v1.TradeTenantService/GetTradeCapabilities"
 	TradeTenantService_ListSubscriptionOffers_FullMethodName          = "/shared.trade.v1.TradeTenantService/ListSubscriptionOffers"
 	TradeTenantService_CreateSubscriptionQuote_FullMethodName         = "/shared.trade.v1.TradeTenantService/CreateSubscriptionQuote"
 	TradeTenantService_GetSubscriptionQuote_FullMethodName            = "/shared.trade.v1.TradeTenantService/GetSubscriptionQuote"
@@ -269,6 +270,9 @@ type TradeTenantServiceClient interface {
 	// 发起店铺单日重核
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RecheckDay(ctx context.Context, in *TradeTenantServiceRecheckDayRequest, opts ...grpc.CallOption) (*TradeTenantServiceRecheckDayResponse, error)
+	// 查询交易入口开通情况
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetTradeCapabilities(ctx context.Context, in *TradeTenantServiceGetTradeCapabilitiesRequest, opts ...grpc.CallOption) (*TradeTenantServiceGetTradeCapabilitiesResponse, error)
 	// 查询可购单位订阅
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListSubscriptionOffers(ctx context.Context, in *TradeTenantServiceListSubscriptionOffersRequest, opts ...grpc.CallOption) (*TradeTenantServiceListSubscriptionOffersResponse, error)
@@ -889,6 +893,16 @@ func (c *tradeTenantServiceClient) RecheckDay(ctx context.Context, in *TradeTena
 	return out, nil
 }
 
+func (c *tradeTenantServiceClient) GetTradeCapabilities(ctx context.Context, in *TradeTenantServiceGetTradeCapabilitiesRequest, opts ...grpc.CallOption) (*TradeTenantServiceGetTradeCapabilitiesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradeTenantServiceGetTradeCapabilitiesResponse)
+	err := c.cc.Invoke(ctx, TradeTenantService_GetTradeCapabilities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *tradeTenantServiceClient) ListSubscriptionOffers(ctx context.Context, in *TradeTenantServiceListSubscriptionOffersRequest, opts ...grpc.CallOption) (*TradeTenantServiceListSubscriptionOffersResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TradeTenantServiceListSubscriptionOffersResponse)
@@ -1260,6 +1274,9 @@ type TradeTenantServiceServer interface {
 	// 发起店铺单日重核
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RecheckDay(context.Context, *TradeTenantServiceRecheckDayRequest) (*TradeTenantServiceRecheckDayResponse, error)
+	// 查询交易入口开通情况
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetTradeCapabilities(context.Context, *TradeTenantServiceGetTradeCapabilitiesRequest) (*TradeTenantServiceGetTradeCapabilitiesResponse, error)
 	// 查询可购单位订阅
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListSubscriptionOffers(context.Context, *TradeTenantServiceListSubscriptionOffersRequest) (*TradeTenantServiceListSubscriptionOffersResponse, error)
@@ -1494,6 +1511,9 @@ func (UnimplementedTradeTenantServiceServer) ListChecks(context.Context, *TradeT
 }
 func (UnimplementedTradeTenantServiceServer) RecheckDay(context.Context, *TradeTenantServiceRecheckDayRequest) (*TradeTenantServiceRecheckDayResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RecheckDay not implemented")
+}
+func (UnimplementedTradeTenantServiceServer) GetTradeCapabilities(context.Context, *TradeTenantServiceGetTradeCapabilitiesRequest) (*TradeTenantServiceGetTradeCapabilitiesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTradeCapabilities not implemented")
 }
 func (UnimplementedTradeTenantServiceServer) ListSubscriptionOffers(context.Context, *TradeTenantServiceListSubscriptionOffersRequest) (*TradeTenantServiceListSubscriptionOffersResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSubscriptionOffers not implemented")
@@ -2566,6 +2586,24 @@ func _TradeTenantService_RecheckDay_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TradeTenantService_GetTradeCapabilities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TradeTenantServiceGetTradeCapabilitiesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TradeTenantServiceServer).GetTradeCapabilities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TradeTenantService_GetTradeCapabilities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TradeTenantServiceServer).GetTradeCapabilities(ctx, req.(*TradeTenantServiceGetTradeCapabilitiesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _TradeTenantService_ListSubscriptionOffers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(TradeTenantServiceListSubscriptionOffersRequest)
 	if err := dec(in); err != nil {
@@ -3152,6 +3190,10 @@ var TradeTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RecheckDay",
 			Handler:    _TradeTenantService_RecheckDay_Handler,
+		},
+		{
+			MethodName: "GetTradeCapabilities",
+			Handler:    _TradeTenantService_GetTradeCapabilities_Handler,
 		},
 		{
 			MethodName: "ListSubscriptionOffers",

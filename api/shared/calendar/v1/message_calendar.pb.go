@@ -5129,8 +5129,10 @@ type PublishAllEventDraftsRequest struct {
 	BizCallService string                 `protobuf:"bytes,2,opt,name=biz_call_service,json=bizCallService,proto3" json:"biz_call_service,omitempty"`
 	BizCallAction  string                 `protobuf:"bytes,3,opt,name=biz_call_action,json=bizCallAction,proto3" json:"biz_call_action,omitempty"`
 	BizIdPrefix    string                 `protobuf:"bytes,4,opt,name=biz_id_prefix,json=bizIdPrefix,proto3" json:"biz_id_prefix,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 员工端需提供确认时看到的完整草稿集合。工作负载可按当前全部草稿发布。
+	Expected      []*EventDraftPublishItem `protobuf:"bytes,5,rep,name=expected,proto3" json:"expected,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PublishAllEventDraftsRequest) Reset() {
@@ -5189,6 +5191,13 @@ func (x *PublishAllEventDraftsRequest) GetBizIdPrefix() string {
 		return x.BizIdPrefix
 	}
 	return ""
+}
+
+func (x *PublishAllEventDraftsRequest) GetExpected() []*EventDraftPublishItem {
+	if x != nil {
+		return x.Expected
+	}
+	return nil
 }
 
 type DiscardEventDraftRequest struct {
@@ -16866,13 +16875,14 @@ const file_shared_calendar_v1_message_calendar_proto_rawDesc = "" +
 	"\x1eBatchPublishEventDraftsRequest\x12*\n" +
 	"\vcalendar_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarId\x12J\n" +
-	"\x04data\x18\x02 \x03(\v2).shared.calendar.v1.EventDraftPublishItemB\v\xbaH\b\x92\x01\x05\b\x01\x10\xd0\x0fR\x04data\"\x96\x02\n" +
+	"\x04data\x18\x02 \x03(\v2).shared.calendar.v1.EventDraftPublishItemB\v\xbaH\b\x92\x01\x05\b\x01\x10\xd0\x0fR\x04data\"\xe8\x02\n" +
 	"\x1cPublishAllEventDraftsRequest\x12*\n" +
 	"\vcalendar_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarId\x12N\n" +
 	"\x10biz_call_service\x18\x02 \x01(\tB$\xbaH!\xd8\x01\x01r\x1c\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\x0ebizCallService\x12L\n" +
 	"\x0fbiz_call_action\x18\x03 \x01(\tB$\xbaH!\xd8\x01\x01r\x1c\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\rbizCallAction\x12,\n" +
-	"\rbiz_id_prefix\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\vbizIdPrefix\"\x99\x01\n" +
+	"\rbiz_id_prefix\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\vbizIdPrefix\x12P\n" +
+	"\bexpected\x18\x05 \x03(\v2).shared.calendar.v1.EventDraftPublishItemB\t\xbaH\x06\x92\x01\x03\x10\xd0\x0fR\bexpected\"\x99\x01\n" +
 	"\x18DiscardEventDraftRequest\x12>\n" +
 	"\bbiz_call\x18\x01 \x01(\v2\x1b.shared.calendar.v1.BizCallB\x06\xbaH\x03\xc8\x01\x01R\abizCall\x12=\n" +
 	"\x16expected_draft_version\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x14expectedDraftVersion\"j\n" +
@@ -18091,191 +18101,192 @@ var file_shared_calendar_v1_message_calendar_proto_depIdxs = []int32{
 	4,   // 107: shared.calendar.v1.PublishEventDraftRequest.biz_call:type_name -> shared.calendar.v1.BizCall
 	4,   // 108: shared.calendar.v1.EventDraftPublishItem.biz_call:type_name -> shared.calendar.v1.BizCall
 	70,  // 109: shared.calendar.v1.BatchPublishEventDraftsRequest.data:type_name -> shared.calendar.v1.EventDraftPublishItem
-	4,   // 110: shared.calendar.v1.DiscardEventDraftRequest.biz_call:type_name -> shared.calendar.v1.BizCall
-	23,  // 111: shared.calendar.v1.ListEventsRequest.page:type_name -> shared.calendar.v1.Page
-	13,  // 112: shared.calendar.v1.UpdateEventScheduleRequest.schedule:type_name -> shared.calendar.v1.NonStructuralSchedule
-	11,  // 113: shared.calendar.v1.PreviewConvertEventRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
-	0,   // 114: shared.calendar.v1.PreviewConvertEventRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
-	11,  // 115: shared.calendar.v1.CommitConvertEventRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
-	0,   // 116: shared.calendar.v1.CommitConvertEventRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
-	11,  // 117: shared.calendar.v1.PreviewFollowingRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
-	0,   // 118: shared.calendar.v1.PreviewFollowingRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
-	1,   // 119: shared.calendar.v1.PreviewFollowingRequest.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
-	11,  // 120: shared.calendar.v1.CommitFollowingRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
-	0,   // 121: shared.calendar.v1.CommitFollowingRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
-	1,   // 122: shared.calendar.v1.CommitFollowingRequest.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
-	14,  // 123: shared.calendar.v1.ReplaceAttendeesRequest.attendees:type_name -> shared.calendar.v1.Attendee
-	15,  // 124: shared.calendar.v1.ReplaceRemindersRequest.reminders:type_name -> shared.calendar.v1.Reminder
-	262, // 125: shared.calendar.v1.OccurrenceSession.started_at:type_name -> google.protobuf.Timestamp
-	262, // 126: shared.calendar.v1.OccurrenceSession.ended_at:type_name -> google.protobuf.Timestamp
-	3,   // 127: shared.calendar.v1.OccurrenceSession.started_by:type_name -> shared.calendar.v1.Subject
-	87,  // 128: shared.calendar.v1.OccurrenceSessionReply.session:type_name -> shared.calendar.v1.OccurrenceSession
-	87,  // 129: shared.calendar.v1.BatchGetOccurrenceSessionsReply.data:type_name -> shared.calendar.v1.OccurrenceSession
-	25,  // 130: shared.calendar.v1.ListOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
-	23,  // 131: shared.calendar.v1.ListOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
-	267, // 132: shared.calendar.v1.ListOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	3,   // 133: shared.calendar.v1.ListOccurrencesByAttendeeRequest.subject:type_name -> shared.calendar.v1.Subject
-	25,  // 134: shared.calendar.v1.ListOccurrencesByAttendeeRequest.window:type_name -> shared.calendar.v1.Window
-	23,  // 135: shared.calendar.v1.ListOccurrencesByAttendeeRequest.page:type_name -> shared.calendar.v1.Page
-	267, // 136: shared.calendar.v1.ListOccurrencesByAttendeeRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	25,  // 137: shared.calendar.v1.FreeBusyRequest.window:type_name -> shared.calendar.v1.Window
-	3,   // 138: shared.calendar.v1.FreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
-	25,  // 139: shared.calendar.v1.ManageableFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
-	27,  // 140: shared.calendar.v1.ManageableFreeBusyRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
-	25,  // 141: shared.calendar.v1.FindFreeSlotsRequest.window:type_name -> shared.calendar.v1.Window
-	27,  // 142: shared.calendar.v1.FindFreeSlotsRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
-	8,   // 143: shared.calendar.v1.RescheduleOccurrenceRequest.time:type_name -> shared.calendar.v1.EventTime
-	4,   // 144: shared.calendar.v1.BizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
-	4,   // 145: shared.calendar.v1.UpsertCalendarByBizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
-	31,  // 146: shared.calendar.v1.UpsertCalendarByBizCallRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
-	4,   // 147: shared.calendar.v1.UpsertEventByBizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
-	32,  // 148: shared.calendar.v1.UpsertEventByBizCallRequest.event:type_name -> shared.calendar.v1.EventWrite
-	19,  // 149: shared.calendar.v1.AddEventAttachmentRequest.attachment:type_name -> shared.calendar.v1.Attachment
-	19,  // 150: shared.calendar.v1.AddOccurrenceAttachmentRequest.attachment:type_name -> shared.calendar.v1.Attachment
-	20,  // 151: shared.calendar.v1.ListManageableCalendarsResponse.calendars:type_name -> shared.calendar.v1.Calendar
-	24,  // 152: shared.calendar.v1.ListManageableCalendarsResponse.page:type_name -> shared.calendar.v1.PageResult
-	23,  // 153: shared.calendar.v1.ListManageableCalendarsRequest.page:type_name -> shared.calendar.v1.Page
-	20,  // 154: shared.calendar.v1.GetManageableCalendarResponse.calendar:type_name -> shared.calendar.v1.Calendar
-	21,  // 155: shared.calendar.v1.ListManageableEventsResponse.events:type_name -> shared.calendar.v1.Event
-	24,  // 156: shared.calendar.v1.ListManageableEventsResponse.page:type_name -> shared.calendar.v1.PageResult
-	23,  // 157: shared.calendar.v1.ListManageableEventsRequest.page:type_name -> shared.calendar.v1.Page
-	21,  // 158: shared.calendar.v1.GetManageableEventResponse.event:type_name -> shared.calendar.v1.Event
-	48,  // 159: shared.calendar.v1.BatchGetManageableEventsResponse.data:type_name -> shared.calendar.v1.BatchGetEventResult
-	33,  // 160: shared.calendar.v1.SaveEventDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
-	33,  // 161: shared.calendar.v1.ReplaySaveEventDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
-	4,   // 162: shared.calendar.v1.ReplaySaveEventDraftRequest.biz_call:type_name -> shared.calendar.v1.BizCall
-	2,   // 163: shared.calendar.v1.ReplaySaveEventDraftRequest.operation:type_name -> shared.calendar.v1.EventDraftOperation
-	32,  // 164: shared.calendar.v1.ReplaySaveEventDraftRequest.event:type_name -> shared.calendar.v1.EventWrite
-	33,  // 165: shared.calendar.v1.ReplayStageOccurrenceDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
-	4,   // 166: shared.calendar.v1.ReplayStageOccurrenceDraftRequest.biz_call:type_name -> shared.calendar.v1.BizCall
-	8,   // 167: shared.calendar.v1.ReplayStageOccurrenceDraftRequest.time:type_name -> shared.calendar.v1.EventTime
-	33,  // 168: shared.calendar.v1.ReplayStageFollowingDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
-	4,   // 169: shared.calendar.v1.ReplayStageFollowingDraftRequest.biz_call:type_name -> shared.calendar.v1.BizCall
-	11,  // 170: shared.calendar.v1.ReplayStageFollowingDraftRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
-	0,   // 171: shared.calendar.v1.ReplayStageFollowingDraftRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
-	1,   // 172: shared.calendar.v1.ReplayStageFollowingDraftRequest.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
-	33,  // 173: shared.calendar.v1.StageOccurrenceDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
-	33,  // 174: shared.calendar.v1.StageFollowingDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
-	33,  // 175: shared.calendar.v1.StageCancelFutureDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
-	33,  // 176: shared.calendar.v1.GetEventDraftByBizCallResponse.draft:type_name -> shared.calendar.v1.EventDraft
-	4,   // 177: shared.calendar.v1.GetEventDraftByBizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
-	33,  // 178: shared.calendar.v1.ListManageableEventDraftsResponse.data:type_name -> shared.calendar.v1.EventDraft
-	24,  // 179: shared.calendar.v1.ListManageableEventDraftsResponse.page:type_name -> shared.calendar.v1.PageResult
-	23,  // 180: shared.calendar.v1.ListManageableEventDraftsRequest.page:type_name -> shared.calendar.v1.Page
-	37,  // 181: shared.calendar.v1.ListManageableDraftOccurrencesResponse.data:type_name -> shared.calendar.v1.DraftOccurrence
-	24,  // 182: shared.calendar.v1.ListManageableDraftOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
-	25,  // 183: shared.calendar.v1.ListManageableDraftOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
-	23,  // 184: shared.calendar.v1.ListManageableDraftOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
-	267, // 185: shared.calendar.v1.ListManageableDraftOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	3,   // 186: shared.calendar.v1.ListManageableDraftOccurrencesRequest.subject:type_name -> shared.calendar.v1.Subject
-	22,  // 187: shared.calendar.v1.ListManageableOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
-	24,  // 188: shared.calendar.v1.ListManageableOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
-	25,  // 189: shared.calendar.v1.ListManageableOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
-	23,  // 190: shared.calendar.v1.ListManageableOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
-	267, // 191: shared.calendar.v1.ListManageableOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	22,  // 192: shared.calendar.v1.GetManageableOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
-	45,  // 193: shared.calendar.v1.GetManageableOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
-	87,  // 194: shared.calendar.v1.GetOccurrenceSessionResponse.session:type_name -> shared.calendar.v1.OccurrenceSession
-	87,  // 195: shared.calendar.v1.BatchGetOccurrenceSessionsResponse.data:type_name -> shared.calendar.v1.OccurrenceSession
-	87,  // 196: shared.calendar.v1.StartOccurrenceSessionResponse.session:type_name -> shared.calendar.v1.OccurrenceSession
-	87,  // 197: shared.calendar.v1.EndOccurrenceSessionResponse.session:type_name -> shared.calendar.v1.OccurrenceSession
-	50,  // 198: shared.calendar.v1.BatchGetManageableOccurrencesResponse.data:type_name -> shared.calendar.v1.BatchGetOccurrenceResult
-	22,  // 199: shared.calendar.v1.ListManageableOccurrencesByAttendeeResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
-	24,  // 200: shared.calendar.v1.ListManageableOccurrencesByAttendeeResponse.page:type_name -> shared.calendar.v1.PageResult
-	3,   // 201: shared.calendar.v1.ListManageableOccurrencesByAttendeeRequest.subject:type_name -> shared.calendar.v1.Subject
-	25,  // 202: shared.calendar.v1.ListManageableOccurrencesByAttendeeRequest.window:type_name -> shared.calendar.v1.Window
-	23,  // 203: shared.calendar.v1.ListManageableOccurrencesByAttendeeRequest.page:type_name -> shared.calendar.v1.Page
-	267, // 204: shared.calendar.v1.ListManageableOccurrencesByAttendeeRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	0,   // 205: shared.calendar.v1.PreviewConvertEventResponse.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
-	1,   // 206: shared.calendar.v1.PreviewConvertEventResponse.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
-	30,  // 207: shared.calendar.v1.PreviewConvertEventResponse.impact:type_name -> shared.calendar.v1.WriteImpact
-	55,  // 208: shared.calendar.v1.PreviewConvertEventResponse.conflict:type_name -> shared.calendar.v1.ConflictReply
-	11,  // 209: shared.calendar.v1.ConvertSingleToRecurringRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
-	0,   // 210: shared.calendar.v1.ConvertSingleToRecurringRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
-	11,  // 211: shared.calendar.v1.ConvertRecurringToSingleRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
-	0,   // 212: shared.calendar.v1.ConvertRecurringToSingleRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
-	0,   // 213: shared.calendar.v1.PreviewChangeFollowingOccurrencesResponse.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
-	1,   // 214: shared.calendar.v1.PreviewChangeFollowingOccurrencesResponse.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
-	30,  // 215: shared.calendar.v1.PreviewChangeFollowingOccurrencesResponse.impact:type_name -> shared.calendar.v1.WriteImpact
-	55,  // 216: shared.calendar.v1.PreviewChangeFollowingOccurrencesResponse.conflict:type_name -> shared.calendar.v1.ConflictReply
-	11,  // 217: shared.calendar.v1.PreviewChangeFollowingOccurrencesRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
-	0,   // 218: shared.calendar.v1.PreviewChangeFollowingOccurrencesRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
-	1,   // 219: shared.calendar.v1.PreviewChangeFollowingOccurrencesRequest.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
-	11,  // 220: shared.calendar.v1.ChangeFollowingOccurrencesRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
-	0,   // 221: shared.calendar.v1.ChangeFollowingOccurrencesRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
-	1,   // 222: shared.calendar.v1.ChangeFollowingOccurrencesRequest.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
-	14,  // 223: shared.calendar.v1.ReplaceEventAttendeesRequest.attendees:type_name -> shared.calendar.v1.Attendee
-	15,  // 224: shared.calendar.v1.ReplaceEventRemindersRequest.reminders:type_name -> shared.calendar.v1.Reminder
-	29,  // 225: shared.calendar.v1.CheckManageableConflictsResponse.overlaps:type_name -> shared.calendar.v1.BusyInterval
-	25,  // 226: shared.calendar.v1.CheckManageableConflictsRequest.window:type_name -> shared.calendar.v1.Window
-	27,  // 227: shared.calendar.v1.CheckManageableConflictsRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
-	29,  // 228: shared.calendar.v1.EvaluateManageableFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
-	25,  // 229: shared.calendar.v1.EvaluateManageableFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
-	27,  // 230: shared.calendar.v1.EvaluateManageableFreeBusyRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
-	29,  // 231: shared.calendar.v1.FindManageableFreeSlotsResponse.slots:type_name -> shared.calendar.v1.BusyInterval
-	25,  // 232: shared.calendar.v1.FindManageableFreeSlotsRequest.window:type_name -> shared.calendar.v1.Window
-	27,  // 233: shared.calendar.v1.FindManageableFreeSlotsRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
-	20,  // 234: shared.calendar.v1.ListMyCalendarsResponse.calendars:type_name -> shared.calendar.v1.Calendar
-	24,  // 235: shared.calendar.v1.ListMyCalendarsResponse.page:type_name -> shared.calendar.v1.PageResult
-	23,  // 236: shared.calendar.v1.ListMyCalendarsRequest.page:type_name -> shared.calendar.v1.Page
-	20,  // 237: shared.calendar.v1.GetMyCalendarResponse.calendar:type_name -> shared.calendar.v1.Calendar
-	31,  // 238: shared.calendar.v1.UpdateMyCalendarRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
-	266, // 239: shared.calendar.v1.UpdateMyCalendarRequest.update_mask:type_name -> google.protobuf.FieldMask
-	20,  // 240: shared.calendar.v1.ListAccessibleCalendarsResponse.calendars:type_name -> shared.calendar.v1.Calendar
-	24,  // 241: shared.calendar.v1.ListAccessibleCalendarsResponse.page:type_name -> shared.calendar.v1.PageResult
-	23,  // 242: shared.calendar.v1.ListAccessibleCalendarsRequest.page:type_name -> shared.calendar.v1.Page
-	20,  // 243: shared.calendar.v1.GetAccessibleCalendarResponse.calendar:type_name -> shared.calendar.v1.Calendar
-	22,  // 244: shared.calendar.v1.ListMyOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
-	24,  // 245: shared.calendar.v1.ListMyOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
-	25,  // 246: shared.calendar.v1.ListMyOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
-	23,  // 247: shared.calendar.v1.ListMyOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
-	267, // 248: shared.calendar.v1.ListMyOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	22,  // 249: shared.calendar.v1.GetMyOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
-	45,  // 250: shared.calendar.v1.GetMyOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
-	50,  // 251: shared.calendar.v1.BatchGetMyOccurrencesResponse.data:type_name -> shared.calendar.v1.BatchGetOccurrenceResult
-	22,  // 252: shared.calendar.v1.ListAccessibleOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
-	24,  // 253: shared.calendar.v1.ListAccessibleOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
-	25,  // 254: shared.calendar.v1.ListAccessibleOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
-	23,  // 255: shared.calendar.v1.ListAccessibleOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
-	267, // 256: shared.calendar.v1.ListAccessibleOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	22,  // 257: shared.calendar.v1.GetAccessibleOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
-	45,  // 258: shared.calendar.v1.GetAccessibleOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
-	50,  // 259: shared.calendar.v1.BatchGetAccessibleOccurrencesResponse.data:type_name -> shared.calendar.v1.BatchGetOccurrenceResult
-	22,  // 260: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
-	24,  // 261: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeResponse.page:type_name -> shared.calendar.v1.PageResult
-	3,   // 262: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeRequest.subject:type_name -> shared.calendar.v1.Subject
-	25,  // 263: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeRequest.window:type_name -> shared.calendar.v1.Window
-	23,  // 264: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeRequest.page:type_name -> shared.calendar.v1.Page
-	267, // 265: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
-	29,  // 266: shared.calendar.v1.GetMyFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
-	25,  // 267: shared.calendar.v1.GetMyFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
-	3,   // 268: shared.calendar.v1.GetMyFreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
-	29,  // 269: shared.calendar.v1.GetAccessibleCalendarFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
-	25,  // 270: shared.calendar.v1.GetAccessibleCalendarFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
-	3,   // 271: shared.calendar.v1.GetAccessibleCalendarFreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
-	29,  // 272: shared.calendar.v1.GetAccessibleAttendeeFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
-	25,  // 273: shared.calendar.v1.GetAccessibleAttendeeFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
-	3,   // 274: shared.calendar.v1.GetAccessibleAttendeeFreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
-	29,  // 275: shared.calendar.v1.CheckAccessibleConflictsResponse.overlaps:type_name -> shared.calendar.v1.BusyInterval
-	25,  // 276: shared.calendar.v1.CheckAccessibleConflictsRequest.window:type_name -> shared.calendar.v1.Window
-	3,   // 277: shared.calendar.v1.CheckAccessibleConflictsRequest.subject:type_name -> shared.calendar.v1.Subject
-	14,  // 278: shared.calendar.v1.ReplaceOccurrenceAttendeesRequest.attendees:type_name -> shared.calendar.v1.Attendee
-	15,  // 279: shared.calendar.v1.ReplaceOccurrenceRemindersRequest.reminders:type_name -> shared.calendar.v1.Reminder
-	20,  // 280: shared.calendar.v1.GetCalendarByBizCallResponse.calendar:type_name -> shared.calendar.v1.Calendar
-	4,   // 281: shared.calendar.v1.GetCalendarByBizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
-	21,  // 282: shared.calendar.v1.GetEventByBizCallResponse.event:type_name -> shared.calendar.v1.Event
-	4,   // 283: shared.calendar.v1.GetEventByBizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
-	19,  // 284: shared.calendar.v1.ListManageableEventAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
-	19,  // 285: shared.calendar.v1.ListManageableOccurrenceAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
-	19,  // 286: shared.calendar.v1.ListMyEventAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
-	19,  // 287: shared.calendar.v1.ListMyOccurrenceAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
-	19,  // 288: shared.calendar.v1.ListAccessibleEventAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
-	19,  // 289: shared.calendar.v1.ListAccessibleOccurrenceAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
-	290, // [290:290] is the sub-list for method output_type
-	290, // [290:290] is the sub-list for method input_type
-	290, // [290:290] is the sub-list for extension type_name
-	290, // [290:290] is the sub-list for extension extendee
-	0,   // [0:290] is the sub-list for field type_name
+	70,  // 110: shared.calendar.v1.PublishAllEventDraftsRequest.expected:type_name -> shared.calendar.v1.EventDraftPublishItem
+	4,   // 111: shared.calendar.v1.DiscardEventDraftRequest.biz_call:type_name -> shared.calendar.v1.BizCall
+	23,  // 112: shared.calendar.v1.ListEventsRequest.page:type_name -> shared.calendar.v1.Page
+	13,  // 113: shared.calendar.v1.UpdateEventScheduleRequest.schedule:type_name -> shared.calendar.v1.NonStructuralSchedule
+	11,  // 114: shared.calendar.v1.PreviewConvertEventRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
+	0,   // 115: shared.calendar.v1.PreviewConvertEventRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
+	11,  // 116: shared.calendar.v1.CommitConvertEventRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
+	0,   // 117: shared.calendar.v1.CommitConvertEventRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
+	11,  // 118: shared.calendar.v1.PreviewFollowingRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
+	0,   // 119: shared.calendar.v1.PreviewFollowingRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
+	1,   // 120: shared.calendar.v1.PreviewFollowingRequest.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
+	11,  // 121: shared.calendar.v1.CommitFollowingRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
+	0,   // 122: shared.calendar.v1.CommitFollowingRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
+	1,   // 123: shared.calendar.v1.CommitFollowingRequest.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
+	14,  // 124: shared.calendar.v1.ReplaceAttendeesRequest.attendees:type_name -> shared.calendar.v1.Attendee
+	15,  // 125: shared.calendar.v1.ReplaceRemindersRequest.reminders:type_name -> shared.calendar.v1.Reminder
+	262, // 126: shared.calendar.v1.OccurrenceSession.started_at:type_name -> google.protobuf.Timestamp
+	262, // 127: shared.calendar.v1.OccurrenceSession.ended_at:type_name -> google.protobuf.Timestamp
+	3,   // 128: shared.calendar.v1.OccurrenceSession.started_by:type_name -> shared.calendar.v1.Subject
+	87,  // 129: shared.calendar.v1.OccurrenceSessionReply.session:type_name -> shared.calendar.v1.OccurrenceSession
+	87,  // 130: shared.calendar.v1.BatchGetOccurrenceSessionsReply.data:type_name -> shared.calendar.v1.OccurrenceSession
+	25,  // 131: shared.calendar.v1.ListOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
+	23,  // 132: shared.calendar.v1.ListOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
+	267, // 133: shared.calendar.v1.ListOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	3,   // 134: shared.calendar.v1.ListOccurrencesByAttendeeRequest.subject:type_name -> shared.calendar.v1.Subject
+	25,  // 135: shared.calendar.v1.ListOccurrencesByAttendeeRequest.window:type_name -> shared.calendar.v1.Window
+	23,  // 136: shared.calendar.v1.ListOccurrencesByAttendeeRequest.page:type_name -> shared.calendar.v1.Page
+	267, // 137: shared.calendar.v1.ListOccurrencesByAttendeeRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	25,  // 138: shared.calendar.v1.FreeBusyRequest.window:type_name -> shared.calendar.v1.Window
+	3,   // 139: shared.calendar.v1.FreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
+	25,  // 140: shared.calendar.v1.ManageableFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
+	27,  // 141: shared.calendar.v1.ManageableFreeBusyRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
+	25,  // 142: shared.calendar.v1.FindFreeSlotsRequest.window:type_name -> shared.calendar.v1.Window
+	27,  // 143: shared.calendar.v1.FindFreeSlotsRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
+	8,   // 144: shared.calendar.v1.RescheduleOccurrenceRequest.time:type_name -> shared.calendar.v1.EventTime
+	4,   // 145: shared.calendar.v1.BizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
+	4,   // 146: shared.calendar.v1.UpsertCalendarByBizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
+	31,  // 147: shared.calendar.v1.UpsertCalendarByBizCallRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
+	4,   // 148: shared.calendar.v1.UpsertEventByBizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
+	32,  // 149: shared.calendar.v1.UpsertEventByBizCallRequest.event:type_name -> shared.calendar.v1.EventWrite
+	19,  // 150: shared.calendar.v1.AddEventAttachmentRequest.attachment:type_name -> shared.calendar.v1.Attachment
+	19,  // 151: shared.calendar.v1.AddOccurrenceAttachmentRequest.attachment:type_name -> shared.calendar.v1.Attachment
+	20,  // 152: shared.calendar.v1.ListManageableCalendarsResponse.calendars:type_name -> shared.calendar.v1.Calendar
+	24,  // 153: shared.calendar.v1.ListManageableCalendarsResponse.page:type_name -> shared.calendar.v1.PageResult
+	23,  // 154: shared.calendar.v1.ListManageableCalendarsRequest.page:type_name -> shared.calendar.v1.Page
+	20,  // 155: shared.calendar.v1.GetManageableCalendarResponse.calendar:type_name -> shared.calendar.v1.Calendar
+	21,  // 156: shared.calendar.v1.ListManageableEventsResponse.events:type_name -> shared.calendar.v1.Event
+	24,  // 157: shared.calendar.v1.ListManageableEventsResponse.page:type_name -> shared.calendar.v1.PageResult
+	23,  // 158: shared.calendar.v1.ListManageableEventsRequest.page:type_name -> shared.calendar.v1.Page
+	21,  // 159: shared.calendar.v1.GetManageableEventResponse.event:type_name -> shared.calendar.v1.Event
+	48,  // 160: shared.calendar.v1.BatchGetManageableEventsResponse.data:type_name -> shared.calendar.v1.BatchGetEventResult
+	33,  // 161: shared.calendar.v1.SaveEventDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
+	33,  // 162: shared.calendar.v1.ReplaySaveEventDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
+	4,   // 163: shared.calendar.v1.ReplaySaveEventDraftRequest.biz_call:type_name -> shared.calendar.v1.BizCall
+	2,   // 164: shared.calendar.v1.ReplaySaveEventDraftRequest.operation:type_name -> shared.calendar.v1.EventDraftOperation
+	32,  // 165: shared.calendar.v1.ReplaySaveEventDraftRequest.event:type_name -> shared.calendar.v1.EventWrite
+	33,  // 166: shared.calendar.v1.ReplayStageOccurrenceDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
+	4,   // 167: shared.calendar.v1.ReplayStageOccurrenceDraftRequest.biz_call:type_name -> shared.calendar.v1.BizCall
+	8,   // 168: shared.calendar.v1.ReplayStageOccurrenceDraftRequest.time:type_name -> shared.calendar.v1.EventTime
+	33,  // 169: shared.calendar.v1.ReplayStageFollowingDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
+	4,   // 170: shared.calendar.v1.ReplayStageFollowingDraftRequest.biz_call:type_name -> shared.calendar.v1.BizCall
+	11,  // 171: shared.calendar.v1.ReplayStageFollowingDraftRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
+	0,   // 172: shared.calendar.v1.ReplayStageFollowingDraftRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
+	1,   // 173: shared.calendar.v1.ReplayStageFollowingDraftRequest.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
+	33,  // 174: shared.calendar.v1.StageOccurrenceDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
+	33,  // 175: shared.calendar.v1.StageFollowingDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
+	33,  // 176: shared.calendar.v1.StageCancelFutureDraftResponse.draft:type_name -> shared.calendar.v1.EventDraft
+	33,  // 177: shared.calendar.v1.GetEventDraftByBizCallResponse.draft:type_name -> shared.calendar.v1.EventDraft
+	4,   // 178: shared.calendar.v1.GetEventDraftByBizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
+	33,  // 179: shared.calendar.v1.ListManageableEventDraftsResponse.data:type_name -> shared.calendar.v1.EventDraft
+	24,  // 180: shared.calendar.v1.ListManageableEventDraftsResponse.page:type_name -> shared.calendar.v1.PageResult
+	23,  // 181: shared.calendar.v1.ListManageableEventDraftsRequest.page:type_name -> shared.calendar.v1.Page
+	37,  // 182: shared.calendar.v1.ListManageableDraftOccurrencesResponse.data:type_name -> shared.calendar.v1.DraftOccurrence
+	24,  // 183: shared.calendar.v1.ListManageableDraftOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
+	25,  // 184: shared.calendar.v1.ListManageableDraftOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
+	23,  // 185: shared.calendar.v1.ListManageableDraftOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
+	267, // 186: shared.calendar.v1.ListManageableDraftOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	3,   // 187: shared.calendar.v1.ListManageableDraftOccurrencesRequest.subject:type_name -> shared.calendar.v1.Subject
+	22,  // 188: shared.calendar.v1.ListManageableOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
+	24,  // 189: shared.calendar.v1.ListManageableOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
+	25,  // 190: shared.calendar.v1.ListManageableOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
+	23,  // 191: shared.calendar.v1.ListManageableOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
+	267, // 192: shared.calendar.v1.ListManageableOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	22,  // 193: shared.calendar.v1.GetManageableOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
+	45,  // 194: shared.calendar.v1.GetManageableOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
+	87,  // 195: shared.calendar.v1.GetOccurrenceSessionResponse.session:type_name -> shared.calendar.v1.OccurrenceSession
+	87,  // 196: shared.calendar.v1.BatchGetOccurrenceSessionsResponse.data:type_name -> shared.calendar.v1.OccurrenceSession
+	87,  // 197: shared.calendar.v1.StartOccurrenceSessionResponse.session:type_name -> shared.calendar.v1.OccurrenceSession
+	87,  // 198: shared.calendar.v1.EndOccurrenceSessionResponse.session:type_name -> shared.calendar.v1.OccurrenceSession
+	50,  // 199: shared.calendar.v1.BatchGetManageableOccurrencesResponse.data:type_name -> shared.calendar.v1.BatchGetOccurrenceResult
+	22,  // 200: shared.calendar.v1.ListManageableOccurrencesByAttendeeResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
+	24,  // 201: shared.calendar.v1.ListManageableOccurrencesByAttendeeResponse.page:type_name -> shared.calendar.v1.PageResult
+	3,   // 202: shared.calendar.v1.ListManageableOccurrencesByAttendeeRequest.subject:type_name -> shared.calendar.v1.Subject
+	25,  // 203: shared.calendar.v1.ListManageableOccurrencesByAttendeeRequest.window:type_name -> shared.calendar.v1.Window
+	23,  // 204: shared.calendar.v1.ListManageableOccurrencesByAttendeeRequest.page:type_name -> shared.calendar.v1.Page
+	267, // 205: shared.calendar.v1.ListManageableOccurrencesByAttendeeRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	0,   // 206: shared.calendar.v1.PreviewConvertEventResponse.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
+	1,   // 207: shared.calendar.v1.PreviewConvertEventResponse.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
+	30,  // 208: shared.calendar.v1.PreviewConvertEventResponse.impact:type_name -> shared.calendar.v1.WriteImpact
+	55,  // 209: shared.calendar.v1.PreviewConvertEventResponse.conflict:type_name -> shared.calendar.v1.ConflictReply
+	11,  // 210: shared.calendar.v1.ConvertSingleToRecurringRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
+	0,   // 211: shared.calendar.v1.ConvertSingleToRecurringRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
+	11,  // 212: shared.calendar.v1.ConvertRecurringToSingleRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
+	0,   // 213: shared.calendar.v1.ConvertRecurringToSingleRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
+	0,   // 214: shared.calendar.v1.PreviewChangeFollowingOccurrencesResponse.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
+	1,   // 215: shared.calendar.v1.PreviewChangeFollowingOccurrencesResponse.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
+	30,  // 216: shared.calendar.v1.PreviewChangeFollowingOccurrencesResponse.impact:type_name -> shared.calendar.v1.WriteImpact
+	55,  // 217: shared.calendar.v1.PreviewChangeFollowingOccurrencesResponse.conflict:type_name -> shared.calendar.v1.ConflictReply
+	11,  // 218: shared.calendar.v1.PreviewChangeFollowingOccurrencesRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
+	0,   // 219: shared.calendar.v1.PreviewChangeFollowingOccurrencesRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
+	1,   // 220: shared.calendar.v1.PreviewChangeFollowingOccurrencesRequest.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
+	11,  // 221: shared.calendar.v1.ChangeFollowingOccurrencesRequest.schedule:type_name -> shared.calendar.v1.EventSchedule
+	0,   // 222: shared.calendar.v1.ChangeFollowingOccurrencesRequest.identity_policy:type_name -> shared.calendar.v1.IdentityPolicy
+	1,   // 223: shared.calendar.v1.ChangeFollowingOccurrencesRequest.exception_policy:type_name -> shared.calendar.v1.ExceptionPolicy
+	14,  // 224: shared.calendar.v1.ReplaceEventAttendeesRequest.attendees:type_name -> shared.calendar.v1.Attendee
+	15,  // 225: shared.calendar.v1.ReplaceEventRemindersRequest.reminders:type_name -> shared.calendar.v1.Reminder
+	29,  // 226: shared.calendar.v1.CheckManageableConflictsResponse.overlaps:type_name -> shared.calendar.v1.BusyInterval
+	25,  // 227: shared.calendar.v1.CheckManageableConflictsRequest.window:type_name -> shared.calendar.v1.Window
+	27,  // 228: shared.calendar.v1.CheckManageableConflictsRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
+	29,  // 229: shared.calendar.v1.EvaluateManageableFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
+	25,  // 230: shared.calendar.v1.EvaluateManageableFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
+	27,  // 231: shared.calendar.v1.EvaluateManageableFreeBusyRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
+	29,  // 232: shared.calendar.v1.FindManageableFreeSlotsResponse.slots:type_name -> shared.calendar.v1.BusyInterval
+	25,  // 233: shared.calendar.v1.FindManageableFreeSlotsRequest.window:type_name -> shared.calendar.v1.Window
+	27,  // 234: shared.calendar.v1.FindManageableFreeSlotsRequest.expression:type_name -> shared.calendar.v1.FreeBusyExpression
+	20,  // 235: shared.calendar.v1.ListMyCalendarsResponse.calendars:type_name -> shared.calendar.v1.Calendar
+	24,  // 236: shared.calendar.v1.ListMyCalendarsResponse.page:type_name -> shared.calendar.v1.PageResult
+	23,  // 237: shared.calendar.v1.ListMyCalendarsRequest.page:type_name -> shared.calendar.v1.Page
+	20,  // 238: shared.calendar.v1.GetMyCalendarResponse.calendar:type_name -> shared.calendar.v1.Calendar
+	31,  // 239: shared.calendar.v1.UpdateMyCalendarRequest.calendar:type_name -> shared.calendar.v1.CalendarWrite
+	266, // 240: shared.calendar.v1.UpdateMyCalendarRequest.update_mask:type_name -> google.protobuf.FieldMask
+	20,  // 241: shared.calendar.v1.ListAccessibleCalendarsResponse.calendars:type_name -> shared.calendar.v1.Calendar
+	24,  // 242: shared.calendar.v1.ListAccessibleCalendarsResponse.page:type_name -> shared.calendar.v1.PageResult
+	23,  // 243: shared.calendar.v1.ListAccessibleCalendarsRequest.page:type_name -> shared.calendar.v1.Page
+	20,  // 244: shared.calendar.v1.GetAccessibleCalendarResponse.calendar:type_name -> shared.calendar.v1.Calendar
+	22,  // 245: shared.calendar.v1.ListMyOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
+	24,  // 246: shared.calendar.v1.ListMyOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
+	25,  // 247: shared.calendar.v1.ListMyOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
+	23,  // 248: shared.calendar.v1.ListMyOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
+	267, // 249: shared.calendar.v1.ListMyOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	22,  // 250: shared.calendar.v1.GetMyOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
+	45,  // 251: shared.calendar.v1.GetMyOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
+	50,  // 252: shared.calendar.v1.BatchGetMyOccurrencesResponse.data:type_name -> shared.calendar.v1.BatchGetOccurrenceResult
+	22,  // 253: shared.calendar.v1.ListAccessibleOccurrencesResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
+	24,  // 254: shared.calendar.v1.ListAccessibleOccurrencesResponse.page:type_name -> shared.calendar.v1.PageResult
+	25,  // 255: shared.calendar.v1.ListAccessibleOccurrencesRequest.window:type_name -> shared.calendar.v1.Window
+	23,  // 256: shared.calendar.v1.ListAccessibleOccurrencesRequest.page:type_name -> shared.calendar.v1.Page
+	267, // 257: shared.calendar.v1.ListAccessibleOccurrencesRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	22,  // 258: shared.calendar.v1.GetAccessibleOccurrenceResponse.occurrence:type_name -> shared.calendar.v1.Occurrence
+	45,  // 259: shared.calendar.v1.GetAccessibleOccurrenceResponse.my_event:type_name -> shared.calendar.v1.MyEventInfo
+	50,  // 260: shared.calendar.v1.BatchGetAccessibleOccurrencesResponse.data:type_name -> shared.calendar.v1.BatchGetOccurrenceResult
+	22,  // 261: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeResponse.occurrences:type_name -> shared.calendar.v1.Occurrence
+	24,  // 262: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeResponse.page:type_name -> shared.calendar.v1.PageResult
+	3,   // 263: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeRequest.subject:type_name -> shared.calendar.v1.Subject
+	25,  // 264: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeRequest.window:type_name -> shared.calendar.v1.Window
+	23,  // 265: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeRequest.page:type_name -> shared.calendar.v1.Page
+	267, // 266: shared.calendar.v1.ListAccessibleOccurrencesByAttendeeRequest.metadata:type_name -> apicommon.v1.ResourceMetadataExpression
+	29,  // 267: shared.calendar.v1.GetMyFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
+	25,  // 268: shared.calendar.v1.GetMyFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
+	3,   // 269: shared.calendar.v1.GetMyFreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
+	29,  // 270: shared.calendar.v1.GetAccessibleCalendarFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
+	25,  // 271: shared.calendar.v1.GetAccessibleCalendarFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
+	3,   // 272: shared.calendar.v1.GetAccessibleCalendarFreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
+	29,  // 273: shared.calendar.v1.GetAccessibleAttendeeFreeBusyResponse.busy:type_name -> shared.calendar.v1.BusyInterval
+	25,  // 274: shared.calendar.v1.GetAccessibleAttendeeFreeBusyRequest.window:type_name -> shared.calendar.v1.Window
+	3,   // 275: shared.calendar.v1.GetAccessibleAttendeeFreeBusyRequest.subject:type_name -> shared.calendar.v1.Subject
+	29,  // 276: shared.calendar.v1.CheckAccessibleConflictsResponse.overlaps:type_name -> shared.calendar.v1.BusyInterval
+	25,  // 277: shared.calendar.v1.CheckAccessibleConflictsRequest.window:type_name -> shared.calendar.v1.Window
+	3,   // 278: shared.calendar.v1.CheckAccessibleConflictsRequest.subject:type_name -> shared.calendar.v1.Subject
+	14,  // 279: shared.calendar.v1.ReplaceOccurrenceAttendeesRequest.attendees:type_name -> shared.calendar.v1.Attendee
+	15,  // 280: shared.calendar.v1.ReplaceOccurrenceRemindersRequest.reminders:type_name -> shared.calendar.v1.Reminder
+	20,  // 281: shared.calendar.v1.GetCalendarByBizCallResponse.calendar:type_name -> shared.calendar.v1.Calendar
+	4,   // 282: shared.calendar.v1.GetCalendarByBizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
+	21,  // 283: shared.calendar.v1.GetEventByBizCallResponse.event:type_name -> shared.calendar.v1.Event
+	4,   // 284: shared.calendar.v1.GetEventByBizCallRequest.biz_call:type_name -> shared.calendar.v1.BizCall
+	19,  // 285: shared.calendar.v1.ListManageableEventAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
+	19,  // 286: shared.calendar.v1.ListManageableOccurrenceAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
+	19,  // 287: shared.calendar.v1.ListMyEventAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
+	19,  // 288: shared.calendar.v1.ListMyOccurrenceAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
+	19,  // 289: shared.calendar.v1.ListAccessibleEventAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
+	19,  // 290: shared.calendar.v1.ListAccessibleOccurrenceAttachmentsResponse.attachments:type_name -> shared.calendar.v1.Attachment
+	291, // [291:291] is the sub-list for method output_type
+	291, // [291:291] is the sub-list for method input_type
+	291, // [291:291] is the sub-list for extension type_name
+	291, // [291:291] is the sub-list for extension extendee
+	0,   // [0:291] is the sub-list for field type_name
 }
 
 func init() { file_shared_calendar_v1_message_calendar_proto_init() }

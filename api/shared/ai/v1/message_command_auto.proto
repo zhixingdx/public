@@ -1846,6 +1846,8 @@ message AiTenantServiceListAgentPublicationsRequest {
 message AiTenantServiceListAgentPublicationsResponse {
   repeated AgentPublicationSummary data = 1;
   string next = 2;
+  // 由服务端判定当前单位能否管理跨租户授权，具体操作仍独立鉴权。
+  bool official_tenant = 3;
 }
 message AiTenantServiceListPlazaAgentsRequest {
   string category = 1 [(buf.validate.field).string = {max_len: 64}];

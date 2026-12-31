@@ -253,6 +253,8 @@ message ModelPlatformServiceListOptionsResponse {
   repeated string actions = 3;
   repeated ResourceView models = 4;
   repeated Purpose purposes = 5;
+  // 资源所有者配置允许自管，实际动作另需员工权限。
+  bool can_manage_supply = 6;
 }
 message ModelPlatformServicePreviewRouteRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -733,6 +735,8 @@ message ModelTenantServiceListOptionsResponse {
   repeated string actions = 3;
   repeated ResourceView models = 4;
   repeated Purpose purposes = 5;
+  // 资源所有者配置允许自管，实际动作另需员工权限。
+  bool can_manage_supply = 6;
 }
 message ModelTenantServicePreviewRouteRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];

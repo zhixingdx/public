@@ -2888,6 +2888,7 @@ type ResourceTenantServiceListManagedLibraryFilesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CategoryId    string                 `protobuf:"bytes,1,opt,name=category_id,json=categoryId,proto3" json:"category_id,omitempty"`
 	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	Id            string                 `protobuf:"bytes,3,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2934,6 +2935,13 @@ func (x *ResourceTenantServiceListManagedLibraryFilesRequest) GetPage() int32 {
 		return x.Page
 	}
 	return 0
+}
+
+func (x *ResourceTenantServiceListManagedLibraryFilesRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
 }
 
 type ResourceTenantServiceListManagedLibraryFilesResponse struct {
@@ -3443,12 +3451,13 @@ const file_shared_resource_v1_message_command_auto_proto_rawDesc = "" +
 	"\x03url\x18\x01 \x01(\tR\x03url\x129\n" +
 	"\n" +
 	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\"\x7f\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\"\x98\x01\n" +
 	"3ResourceTenantServiceListManagedLibraryFilesRequest\x12(\n" +
 	"\vcategory_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
 	"categoryId\x12\x1e\n" +
 	"\x04page\x18\x02 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\"\x88\x01\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12\x17\n" +
+	"\x02id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\"\x88\x01\n" +
 	"4ResourceTenantServiceListManagedLibraryFilesResponse\x125\n" +
 	"\x05items\x18\x01 \x03(\v2\x1f.shared.resource.v1.LibraryItemR\x05items\x12\x19\n" +
 	"\bhas_more\x18\x02 \x01(\bR\ahasMore\"\x82\x01\n" +

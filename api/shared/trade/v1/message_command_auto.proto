@@ -2191,6 +2191,10 @@ message TradeTenantServiceRecheckDayResponse {
   string seller_party_id = 12;
   string seller_binding_id = 13;
 }
+message TradeTenantServiceGetTradeCapabilitiesRequest {}
+message TradeTenantServiceGetTradeCapabilitiesResponse {
+  bool subscription_purchase = 1;
+}
 message TradeTenantServiceListSubscriptionOffersRequest {
   string cursor = 1 [(buf.validate.field).string.max_bytes = 512];
   int32 page_size = 2 [(buf.validate.field).int32 = {

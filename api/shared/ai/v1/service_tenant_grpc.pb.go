@@ -26,6 +26,8 @@ const (
 	AiTenantService_CreateAgent_FullMethodName                     = "/shared.ai.v1.AiTenantService/CreateAgent"
 	AiTenantService_GetAgent_FullMethodName                        = "/shared.ai.v1.AiTenantService/GetAgent"
 	AiTenantService_DeleteAgents_FullMethodName                    = "/shared.ai.v1.AiTenantService/DeleteAgents"
+	AiTenantService_EnableAgents_FullMethodName                    = "/shared.ai.v1.AiTenantService/EnableAgents"
+	AiTenantService_DisableAgents_FullMethodName                   = "/shared.ai.v1.AiTenantService/DisableAgents"
 	AiTenantService_CreateAgentDraft_FullMethodName                = "/shared.ai.v1.AiTenantService/CreateAgentDraft"
 	AiTenantService_ReviseAgentDraft_FullMethodName                = "/shared.ai.v1.AiTenantService/ReviseAgentDraft"
 	AiTenantService_PublishAgentDraft_FullMethodName               = "/shared.ai.v1.AiTenantService/PublishAgentDraft"
@@ -239,6 +241,12 @@ type AiTenantServiceClient interface {
 	// 批量删除Agent
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DeleteAgents(ctx context.Context, in *AiTenantServiceDeleteAgentsRequest, opts ...grpc.CallOption) (*AiTenantServiceDeleteAgentsResponse, error)
+	// 批量启用Agent
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	EnableAgents(ctx context.Context, in *AiTenantServiceEnableAgentsRequest, opts ...grpc.CallOption) (*AiTenantServiceEnableAgentsResponse, error)
+	// 批量禁用Agent
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DisableAgents(ctx context.Context, in *AiTenantServiceDisableAgentsRequest, opts ...grpc.CallOption) (*AiTenantServiceDisableAgentsResponse, error)
 	// 创建或克隆Agent草稿
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateAgentDraft(ctx context.Context, in *AiTenantServiceCreateAgentDraftRequest, opts ...grpc.CallOption) (*AiTenantServiceCreateAgentDraftResponse, error)
@@ -863,6 +871,26 @@ func (c *aiTenantServiceClient) DeleteAgents(ctx context.Context, in *AiTenantSe
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AiTenantServiceDeleteAgentsResponse)
 	err := c.cc.Invoke(ctx, AiTenantService_DeleteAgents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) EnableAgents(ctx context.Context, in *AiTenantServiceEnableAgentsRequest, opts ...grpc.CallOption) (*AiTenantServiceEnableAgentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceEnableAgentsResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_EnableAgents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) DisableAgents(ctx context.Context, in *AiTenantServiceDisableAgentsRequest, opts ...grpc.CallOption) (*AiTenantServiceDisableAgentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceDisableAgentsResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_DisableAgents_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2790,6 +2818,12 @@ type AiTenantServiceServer interface {
 	// 批量删除Agent
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DeleteAgents(context.Context, *AiTenantServiceDeleteAgentsRequest) (*AiTenantServiceDeleteAgentsResponse, error)
+	// 批量启用Agent
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	EnableAgents(context.Context, *AiTenantServiceEnableAgentsRequest) (*AiTenantServiceEnableAgentsResponse, error)
+	// 批量禁用Agent
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DisableAgents(context.Context, *AiTenantServiceDisableAgentsRequest) (*AiTenantServiceDisableAgentsResponse, error)
 	// 创建或克隆Agent草稿
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CreateAgentDraft(context.Context, *AiTenantServiceCreateAgentDraftRequest) (*AiTenantServiceCreateAgentDraftResponse, error)
@@ -3384,6 +3418,12 @@ func (UnimplementedAiTenantServiceServer) GetAgent(context.Context, *AiTenantSer
 }
 func (UnimplementedAiTenantServiceServer) DeleteAgents(context.Context, *AiTenantServiceDeleteAgentsRequest) (*AiTenantServiceDeleteAgentsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteAgents not implemented")
+}
+func (UnimplementedAiTenantServiceServer) EnableAgents(context.Context, *AiTenantServiceEnableAgentsRequest) (*AiTenantServiceEnableAgentsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableAgents not implemented")
+}
+func (UnimplementedAiTenantServiceServer) DisableAgents(context.Context, *AiTenantServiceDisableAgentsRequest) (*AiTenantServiceDisableAgentsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableAgents not implemented")
 }
 func (UnimplementedAiTenantServiceServer) CreateAgentDraft(context.Context, *AiTenantServiceCreateAgentDraftRequest) (*AiTenantServiceCreateAgentDraftResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateAgentDraft not implemented")
@@ -4062,6 +4102,42 @@ func _AiTenantService_DeleteAgents_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AiTenantServiceServer).DeleteAgents(ctx, req.(*AiTenantServiceDeleteAgentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_EnableAgents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceEnableAgentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).EnableAgents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_EnableAgents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).EnableAgents(ctx, req.(*AiTenantServiceEnableAgentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_DisableAgents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceDisableAgentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).DisableAgents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_DisableAgents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).DisableAgents(ctx, req.(*AiTenantServiceDisableAgentsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -7512,6 +7588,14 @@ var AiTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteAgents",
 			Handler:    _AiTenantService_DeleteAgents_Handler,
+		},
+		{
+			MethodName: "EnableAgents",
+			Handler:    _AiTenantService_EnableAgents_Handler,
+		},
+		{
+			MethodName: "DisableAgents",
+			Handler:    _AiTenantService_DisableAgents_Handler,
 		},
 		{
 			MethodName: "CreateAgentDraft",

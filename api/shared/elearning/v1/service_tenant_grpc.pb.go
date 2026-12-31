@@ -52,6 +52,7 @@ const (
 	ElearningTenantService_QueryMyLessonSummary_FullMethodName             = "/shared.elearning.v1.ElearningTenantService/QueryMyLessonSummary"
 	ElearningTenantService_SaveCourseDraft_FullMethodName                  = "/shared.elearning.v1.ElearningTenantService/SaveCourseDraft"
 	ElearningTenantService_RestrictCourse_FullMethodName                   = "/shared.elearning.v1.ElearningTenantService/RestrictCourse"
+	ElearningTenantService_ListCourseDraftLocks_FullMethodName             = "/shared.elearning.v1.ElearningTenantService/ListCourseDraftLocks"
 	ElearningTenantService_CleanCourseDraft_FullMethodName                 = "/shared.elearning.v1.ElearningTenantService/CleanCourseDraft"
 	ElearningTenantService_ListCourses_FullMethodName                      = "/shared.elearning.v1.ElearningTenantService/ListCourses"
 	ElearningTenantService_GetCourse_FullMethodName                        = "/shared.elearning.v1.ElearningTenantService/GetCourse"
@@ -166,6 +167,9 @@ type ElearningTenantServiceClient interface {
 	// 停用或收窄受众
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestrictCourse(ctx context.Context, in *ElearningTenantServiceRestrictCourseRequest, opts ...grpc.CallOption) (*ElearningTenantServiceRestrictCourseResponse, error)
+	// 查询本单位未送审草稿占用，不返回草稿内容
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListCourseDraftLocks(ctx context.Context, in *ElearningTenantServiceListCourseDraftLocksRequest, opts ...grpc.CallOption) (*ElearningTenantServiceListCourseDraftLocksResponse, error)
 	// 清理失权草稿
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CleanCourseDraft(ctx context.Context, in *ElearningTenantServiceCleanCourseDraftRequest, opts ...grpc.CallOption) (*ElearningTenantServiceCleanCourseDraftResponse, error)
@@ -525,6 +529,16 @@ func (c *elearningTenantServiceClient) RestrictCourse(ctx context.Context, in *E
 	return out, nil
 }
 
+func (c *elearningTenantServiceClient) ListCourseDraftLocks(ctx context.Context, in *ElearningTenantServiceListCourseDraftLocksRequest, opts ...grpc.CallOption) (*ElearningTenantServiceListCourseDraftLocksResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ElearningTenantServiceListCourseDraftLocksResponse)
+	err := c.cc.Invoke(ctx, ElearningTenantService_ListCourseDraftLocks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *elearningTenantServiceClient) CleanCourseDraft(ctx context.Context, in *ElearningTenantServiceCleanCourseDraftRequest, opts ...grpc.CallOption) (*ElearningTenantServiceCleanCourseDraftResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ElearningTenantServiceCleanCourseDraftResponse)
@@ -754,6 +768,9 @@ type ElearningTenantServiceServer interface {
 	// 停用或收窄受众
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestrictCourse(context.Context, *ElearningTenantServiceRestrictCourseRequest) (*ElearningTenantServiceRestrictCourseResponse, error)
+	// 查询本单位未送审草稿占用，不返回草稿内容
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListCourseDraftLocks(context.Context, *ElearningTenantServiceListCourseDraftLocksRequest) (*ElearningTenantServiceListCourseDraftLocksResponse, error)
 	// 清理失权草稿
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	CleanCourseDraft(context.Context, *ElearningTenantServiceCleanCourseDraftRequest) (*ElearningTenantServiceCleanCourseDraftResponse, error)
@@ -895,6 +912,9 @@ func (UnimplementedElearningTenantServiceServer) SaveCourseDraft(context.Context
 }
 func (UnimplementedElearningTenantServiceServer) RestrictCourse(context.Context, *ElearningTenantServiceRestrictCourseRequest) (*ElearningTenantServiceRestrictCourseResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestrictCourse not implemented")
+}
+func (UnimplementedElearningTenantServiceServer) ListCourseDraftLocks(context.Context, *ElearningTenantServiceListCourseDraftLocksRequest) (*ElearningTenantServiceListCourseDraftLocksResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListCourseDraftLocks not implemented")
 }
 func (UnimplementedElearningTenantServiceServer) CleanCourseDraft(context.Context, *ElearningTenantServiceCleanCourseDraftRequest) (*ElearningTenantServiceCleanCourseDraftResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CleanCourseDraft not implemented")
@@ -1515,6 +1535,24 @@ func _ElearningTenantService_RestrictCourse_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ElearningTenantService_ListCourseDraftLocks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ElearningTenantServiceListCourseDraftLocksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ElearningTenantServiceServer).ListCourseDraftLocks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ElearningTenantService_ListCourseDraftLocks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ElearningTenantServiceServer).ListCourseDraftLocks(ctx, req.(*ElearningTenantServiceListCourseDraftLocksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ElearningTenantService_CleanCourseDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ElearningTenantServiceCleanCourseDraftRequest)
 	if err := dec(in); err != nil {
@@ -1879,6 +1917,10 @@ var ElearningTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RestrictCourse",
 			Handler:    _ElearningTenantService_RestrictCourse_Handler,
+		},
+		{
+			MethodName: "ListCourseDraftLocks",
+			Handler:    _ElearningTenantService_ListCourseDraftLocks_Handler,
 		},
 		{
 			MethodName: "CleanCourseDraft",

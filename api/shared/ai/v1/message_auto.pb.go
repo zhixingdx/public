@@ -887,6 +887,182 @@ func (x *AiTenantServiceDeleteAgentsResponse) GetValue() int64 {
 	return 0
 }
 
+type AiTenantServiceEnableAgentsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AiTenantServiceEnableAgentsRequest) Reset() {
+	*x = AiTenantServiceEnableAgentsRequest{}
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AiTenantServiceEnableAgentsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AiTenantServiceEnableAgentsRequest) ProtoMessage() {}
+
+func (x *AiTenantServiceEnableAgentsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AiTenantServiceEnableAgentsRequest.ProtoReflect.Descriptor instead.
+func (*AiTenantServiceEnableAgentsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *AiTenantServiceEnableAgentsRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type AiTenantServiceEnableAgentsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Value         int64                  `protobuf:"varint,1,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AiTenantServiceEnableAgentsResponse) Reset() {
+	*x = AiTenantServiceEnableAgentsResponse{}
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AiTenantServiceEnableAgentsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AiTenantServiceEnableAgentsResponse) ProtoMessage() {}
+
+func (x *AiTenantServiceEnableAgentsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AiTenantServiceEnableAgentsResponse.ProtoReflect.Descriptor instead.
+func (*AiTenantServiceEnableAgentsResponse) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *AiTenantServiceEnableAgentsResponse) GetValue() int64 {
+	if x != nil {
+		return x.Value
+	}
+	return 0
+}
+
+type AiTenantServiceDisableAgentsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AiTenantServiceDisableAgentsRequest) Reset() {
+	*x = AiTenantServiceDisableAgentsRequest{}
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AiTenantServiceDisableAgentsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AiTenantServiceDisableAgentsRequest) ProtoMessage() {}
+
+func (x *AiTenantServiceDisableAgentsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AiTenantServiceDisableAgentsRequest.ProtoReflect.Descriptor instead.
+func (*AiTenantServiceDisableAgentsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *AiTenantServiceDisableAgentsRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type AiTenantServiceDisableAgentsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Value         int64                  `protobuf:"varint,1,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AiTenantServiceDisableAgentsResponse) Reset() {
+	*x = AiTenantServiceDisableAgentsResponse{}
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AiTenantServiceDisableAgentsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AiTenantServiceDisableAgentsResponse) ProtoMessage() {}
+
+func (x *AiTenantServiceDisableAgentsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AiTenantServiceDisableAgentsResponse.ProtoReflect.Descriptor instead.
+func (*AiTenantServiceDisableAgentsResponse) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *AiTenantServiceDisableAgentsResponse) GetValue() int64 {
+	if x != nil {
+		return x.Value
+	}
+	return 0
+}
+
 type AiTenantServiceCreateAgentDraftRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -902,7 +1078,7 @@ type AiTenantServiceCreateAgentDraftRequest struct {
 
 func (x *AiTenantServiceCreateAgentDraftRequest) Reset() {
 	*x = AiTenantServiceCreateAgentDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[12]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -914,7 +1090,7 @@ func (x *AiTenantServiceCreateAgentDraftRequest) String() string {
 func (*AiTenantServiceCreateAgentDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateAgentDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[12]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -927,7 +1103,7 @@ func (x *AiTenantServiceCreateAgentDraftRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceCreateAgentDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateAgentDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{12}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *AiTenantServiceCreateAgentDraftRequest) GetId() string {
@@ -997,7 +1173,7 @@ type AiTenantServiceCreateAgentDraftResponse struct {
 
 func (x *AiTenantServiceCreateAgentDraftResponse) Reset() {
 	*x = AiTenantServiceCreateAgentDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[13]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1009,7 +1185,7 @@ func (x *AiTenantServiceCreateAgentDraftResponse) String() string {
 func (*AiTenantServiceCreateAgentDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateAgentDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[13]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1022,7 +1198,7 @@ func (x *AiTenantServiceCreateAgentDraftResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceCreateAgentDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateAgentDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{13}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *AiTenantServiceCreateAgentDraftResponse) GetId() string {
@@ -1124,7 +1300,7 @@ type AiTenantServiceReviseAgentDraftRequest struct {
 
 func (x *AiTenantServiceReviseAgentDraftRequest) Reset() {
 	*x = AiTenantServiceReviseAgentDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[14]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1136,7 +1312,7 @@ func (x *AiTenantServiceReviseAgentDraftRequest) String() string {
 func (*AiTenantServiceReviseAgentDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceReviseAgentDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[14]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1149,7 +1325,7 @@ func (x *AiTenantServiceReviseAgentDraftRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceReviseAgentDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceReviseAgentDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{14}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *AiTenantServiceReviseAgentDraftRequest) GetId() string {
@@ -1219,7 +1395,7 @@ type AiTenantServiceReviseAgentDraftResponse struct {
 
 func (x *AiTenantServiceReviseAgentDraftResponse) Reset() {
 	*x = AiTenantServiceReviseAgentDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[15]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1231,7 +1407,7 @@ func (x *AiTenantServiceReviseAgentDraftResponse) String() string {
 func (*AiTenantServiceReviseAgentDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceReviseAgentDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[15]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1244,7 +1420,7 @@ func (x *AiTenantServiceReviseAgentDraftResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceReviseAgentDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceReviseAgentDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{15}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *AiTenantServiceReviseAgentDraftResponse) GetId() string {
@@ -1341,7 +1517,7 @@ type AiTenantServicePublishAgentDraftRequest struct {
 
 func (x *AiTenantServicePublishAgentDraftRequest) Reset() {
 	*x = AiTenantServicePublishAgentDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[16]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1353,7 +1529,7 @@ func (x *AiTenantServicePublishAgentDraftRequest) String() string {
 func (*AiTenantServicePublishAgentDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServicePublishAgentDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[16]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1366,7 +1542,7 @@ func (x *AiTenantServicePublishAgentDraftRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServicePublishAgentDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServicePublishAgentDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{16}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *AiTenantServicePublishAgentDraftRequest) GetId() string {
@@ -1415,7 +1591,7 @@ type AiTenantServicePublishAgentDraftResponse struct {
 
 func (x *AiTenantServicePublishAgentDraftResponse) Reset() {
 	*x = AiTenantServicePublishAgentDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[17]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1427,7 +1603,7 @@ func (x *AiTenantServicePublishAgentDraftResponse) String() string {
 func (*AiTenantServicePublishAgentDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServicePublishAgentDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[17]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1440,7 +1616,7 @@ func (x *AiTenantServicePublishAgentDraftResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServicePublishAgentDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServicePublishAgentDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{17}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AiTenantServicePublishAgentDraftResponse) GetId() string {
@@ -1537,7 +1713,7 @@ type AiTenantServiceDiscardAgentDraftRequest struct {
 
 func (x *AiTenantServiceDiscardAgentDraftRequest) Reset() {
 	*x = AiTenantServiceDiscardAgentDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[18]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1549,7 +1725,7 @@ func (x *AiTenantServiceDiscardAgentDraftRequest) String() string {
 func (*AiTenantServiceDiscardAgentDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDiscardAgentDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[18]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1562,7 +1738,7 @@ func (x *AiTenantServiceDiscardAgentDraftRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceDiscardAgentDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDiscardAgentDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{18}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AiTenantServiceDiscardAgentDraftRequest) GetId() string {
@@ -1611,7 +1787,7 @@ type AiTenantServiceDiscardAgentDraftResponse struct {
 
 func (x *AiTenantServiceDiscardAgentDraftResponse) Reset() {
 	*x = AiTenantServiceDiscardAgentDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[19]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1623,7 +1799,7 @@ func (x *AiTenantServiceDiscardAgentDraftResponse) String() string {
 func (*AiTenantServiceDiscardAgentDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDiscardAgentDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[19]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1636,7 +1812,7 @@ func (x *AiTenantServiceDiscardAgentDraftResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceDiscardAgentDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDiscardAgentDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{19}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *AiTenantServiceDiscardAgentDraftResponse) GetId() string {
@@ -1733,7 +1909,7 @@ type AiTenantServiceDeprecateAgentVersionRequest struct {
 
 func (x *AiTenantServiceDeprecateAgentVersionRequest) Reset() {
 	*x = AiTenantServiceDeprecateAgentVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[20]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1745,7 +1921,7 @@ func (x *AiTenantServiceDeprecateAgentVersionRequest) String() string {
 func (*AiTenantServiceDeprecateAgentVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDeprecateAgentVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[20]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1758,7 +1934,7 @@ func (x *AiTenantServiceDeprecateAgentVersionRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use AiTenantServiceDeprecateAgentVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeprecateAgentVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{20}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *AiTenantServiceDeprecateAgentVersionRequest) GetId() string {
@@ -1800,7 +1976,7 @@ type AiTenantServiceDeprecateAgentVersionResponse struct {
 
 func (x *AiTenantServiceDeprecateAgentVersionResponse) Reset() {
 	*x = AiTenantServiceDeprecateAgentVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[21]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1812,7 +1988,7 @@ func (x *AiTenantServiceDeprecateAgentVersionResponse) String() string {
 func (*AiTenantServiceDeprecateAgentVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDeprecateAgentVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[21]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1825,7 +2001,7 @@ func (x *AiTenantServiceDeprecateAgentVersionResponse) ProtoReflect() protorefle
 
 // Deprecated: Use AiTenantServiceDeprecateAgentVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeprecateAgentVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{21}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *AiTenantServiceDeprecateAgentVersionResponse) GetId() string {
@@ -1924,7 +2100,7 @@ type AiTenantServiceActivateAgentVersionRequest struct {
 
 func (x *AiTenantServiceActivateAgentVersionRequest) Reset() {
 	*x = AiTenantServiceActivateAgentVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[22]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1936,7 +2112,7 @@ func (x *AiTenantServiceActivateAgentVersionRequest) String() string {
 func (*AiTenantServiceActivateAgentVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceActivateAgentVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[22]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1949,7 +2125,7 @@ func (x *AiTenantServiceActivateAgentVersionRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use AiTenantServiceActivateAgentVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceActivateAgentVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{22}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *AiTenantServiceActivateAgentVersionRequest) GetId() string {
@@ -1998,7 +2174,7 @@ type AiTenantServiceActivateAgentVersionResponse struct {
 
 func (x *AiTenantServiceActivateAgentVersionResponse) Reset() {
 	*x = AiTenantServiceActivateAgentVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[23]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2010,7 +2186,7 @@ func (x *AiTenantServiceActivateAgentVersionResponse) String() string {
 func (*AiTenantServiceActivateAgentVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceActivateAgentVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[23]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2023,7 +2199,7 @@ func (x *AiTenantServiceActivateAgentVersionResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use AiTenantServiceActivateAgentVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceActivateAgentVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{23}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *AiTenantServiceActivateAgentVersionResponse) GetId() string {
@@ -2120,7 +2296,7 @@ type AiTenantServiceGetAgentVersionRequest struct {
 
 func (x *AiTenantServiceGetAgentVersionRequest) Reset() {
 	*x = AiTenantServiceGetAgentVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[24]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2132,7 +2308,7 @@ func (x *AiTenantServiceGetAgentVersionRequest) String() string {
 func (*AiTenantServiceGetAgentVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceGetAgentVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[24]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2145,7 +2321,7 @@ func (x *AiTenantServiceGetAgentVersionRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiTenantServiceGetAgentVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetAgentVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{24}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *AiTenantServiceGetAgentVersionRequest) GetId() string {
@@ -2235,7 +2411,7 @@ type AiTenantServiceGetAgentVersionResponse struct {
 
 func (x *AiTenantServiceGetAgentVersionResponse) Reset() {
 	*x = AiTenantServiceGetAgentVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[25]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2247,7 +2423,7 @@ func (x *AiTenantServiceGetAgentVersionResponse) String() string {
 func (*AiTenantServiceGetAgentVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceGetAgentVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[25]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2260,7 +2436,7 @@ func (x *AiTenantServiceGetAgentVersionResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceGetAgentVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetAgentVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{25}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *AiTenantServiceGetAgentVersionResponse) GetId() string {
@@ -2659,7 +2835,7 @@ type AiTenantServiceListAgentVersionsRequest struct {
 
 func (x *AiTenantServiceListAgentVersionsRequest) Reset() {
 	*x = AiTenantServiceListAgentVersionsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[26]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2671,7 +2847,7 @@ func (x *AiTenantServiceListAgentVersionsRequest) String() string {
 func (*AiTenantServiceListAgentVersionsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceListAgentVersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[26]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2684,7 +2860,7 @@ func (x *AiTenantServiceListAgentVersionsRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceListAgentVersionsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListAgentVersionsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{26}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *AiTenantServiceListAgentVersionsRequest) GetId() string {
@@ -3181,7 +3357,7 @@ type AiTenantServiceListAgentVersionsResponse struct {
 
 func (x *AiTenantServiceListAgentVersionsResponse) Reset() {
 	*x = AiTenantServiceListAgentVersionsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[27]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3193,7 +3369,7 @@ func (x *AiTenantServiceListAgentVersionsResponse) String() string {
 func (*AiTenantServiceListAgentVersionsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceListAgentVersionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[27]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3206,7 +3382,7 @@ func (x *AiTenantServiceListAgentVersionsResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceListAgentVersionsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListAgentVersionsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{27}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *AiTenantServiceListAgentVersionsResponse) GetData() []*AgentVersionRowsItem {
@@ -3256,7 +3432,7 @@ type AiTenantServiceRestoreAiWorkflowRequest struct {
 
 func (x *AiTenantServiceRestoreAiWorkflowRequest) Reset() {
 	*x = AiTenantServiceRestoreAiWorkflowRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[28]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3268,7 +3444,7 @@ func (x *AiTenantServiceRestoreAiWorkflowRequest) String() string {
 func (*AiTenantServiceRestoreAiWorkflowRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceRestoreAiWorkflowRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[28]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3281,7 +3457,7 @@ func (x *AiTenantServiceRestoreAiWorkflowRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceRestoreAiWorkflowRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceRestoreAiWorkflowRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{28}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *AiTenantServiceRestoreAiWorkflowRequest) GetRecordId() string {
@@ -3328,7 +3504,7 @@ type AiTenantServiceRestoreAiWorkflowResponse struct {
 
 func (x *AiTenantServiceRestoreAiWorkflowResponse) Reset() {
 	*x = AiTenantServiceRestoreAiWorkflowResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[29]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3340,7 +3516,7 @@ func (x *AiTenantServiceRestoreAiWorkflowResponse) String() string {
 func (*AiTenantServiceRestoreAiWorkflowResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceRestoreAiWorkflowResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[29]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3353,7 +3529,7 @@ func (x *AiTenantServiceRestoreAiWorkflowResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceRestoreAiWorkflowResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceRestoreAiWorkflowResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{29}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *AiTenantServiceRestoreAiWorkflowResponse) GetId() string {
@@ -3447,7 +3623,7 @@ type AiTenantServiceCreateAiWorkflowRequest struct {
 
 func (x *AiTenantServiceCreateAiWorkflowRequest) Reset() {
 	*x = AiTenantServiceCreateAiWorkflowRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[30]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3459,7 +3635,7 @@ func (x *AiTenantServiceCreateAiWorkflowRequest) String() string {
 func (*AiTenantServiceCreateAiWorkflowRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateAiWorkflowRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[30]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3472,7 +3648,7 @@ func (x *AiTenantServiceCreateAiWorkflowRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceCreateAiWorkflowRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateAiWorkflowRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{30}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *AiTenantServiceCreateAiWorkflowRequest) GetCode() string {
@@ -3526,7 +3702,7 @@ type AiTenantServiceCreateAiWorkflowResponse struct {
 
 func (x *AiTenantServiceCreateAiWorkflowResponse) Reset() {
 	*x = AiTenantServiceCreateAiWorkflowResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[31]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3538,7 +3714,7 @@ func (x *AiTenantServiceCreateAiWorkflowResponse) String() string {
 func (*AiTenantServiceCreateAiWorkflowResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateAiWorkflowResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[31]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3551,7 +3727,7 @@ func (x *AiTenantServiceCreateAiWorkflowResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceCreateAiWorkflowResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateAiWorkflowResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{31}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *AiTenantServiceCreateAiWorkflowResponse) GetId() string {
@@ -3641,7 +3817,7 @@ type AiTenantServiceGetAiWorkflowRequest struct {
 
 func (x *AiTenantServiceGetAiWorkflowRequest) Reset() {
 	*x = AiTenantServiceGetAiWorkflowRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[32]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3653,7 +3829,7 @@ func (x *AiTenantServiceGetAiWorkflowRequest) String() string {
 func (*AiTenantServiceGetAiWorkflowRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceGetAiWorkflowRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[32]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3666,7 +3842,7 @@ func (x *AiTenantServiceGetAiWorkflowRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use AiTenantServiceGetAiWorkflowRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetAiWorkflowRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{32}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *AiTenantServiceGetAiWorkflowRequest) GetId() string {
@@ -3706,7 +3882,7 @@ type AiTenantServiceGetAiWorkflowResponse struct {
 
 func (x *AiTenantServiceGetAiWorkflowResponse) Reset() {
 	*x = AiTenantServiceGetAiWorkflowResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[33]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3718,7 +3894,7 @@ func (x *AiTenantServiceGetAiWorkflowResponse) String() string {
 func (*AiTenantServiceGetAiWorkflowResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceGetAiWorkflowResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[33]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3731,7 +3907,7 @@ func (x *AiTenantServiceGetAiWorkflowResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AiTenantServiceGetAiWorkflowResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetAiWorkflowResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{33}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *AiTenantServiceGetAiWorkflowResponse) GetId() string {
@@ -3820,7 +3996,7 @@ type AiTenantServiceDeleteAiWorkflowsRequest struct {
 
 func (x *AiTenantServiceDeleteAiWorkflowsRequest) Reset() {
 	*x = AiTenantServiceDeleteAiWorkflowsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[34]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3832,7 +4008,7 @@ func (x *AiTenantServiceDeleteAiWorkflowsRequest) String() string {
 func (*AiTenantServiceDeleteAiWorkflowsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteAiWorkflowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[34]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3845,7 +4021,7 @@ func (x *AiTenantServiceDeleteAiWorkflowsRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceDeleteAiWorkflowsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteAiWorkflowsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{34}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *AiTenantServiceDeleteAiWorkflowsRequest) GetIds() []string {
@@ -3864,7 +4040,7 @@ type AiTenantServiceDeleteAiWorkflowsResponse struct {
 
 func (x *AiTenantServiceDeleteAiWorkflowsResponse) Reset() {
 	*x = AiTenantServiceDeleteAiWorkflowsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[35]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3876,7 +4052,7 @@ func (x *AiTenantServiceDeleteAiWorkflowsResponse) String() string {
 func (*AiTenantServiceDeleteAiWorkflowsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteAiWorkflowsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[35]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3889,7 +4065,7 @@ func (x *AiTenantServiceDeleteAiWorkflowsResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceDeleteAiWorkflowsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteAiWorkflowsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{35}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *AiTenantServiceDeleteAiWorkflowsResponse) GetValue() int64 {
@@ -3969,7 +4145,7 @@ type AiTenantServiceListAiWorkflowsRequest struct {
 
 func (x *AiTenantServiceListAiWorkflowsRequest) Reset() {
 	*x = AiTenantServiceListAiWorkflowsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[36]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3981,7 +4157,7 @@ func (x *AiTenantServiceListAiWorkflowsRequest) String() string {
 func (*AiTenantServiceListAiWorkflowsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceListAiWorkflowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[36]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3994,7 +4170,7 @@ func (x *AiTenantServiceListAiWorkflowsRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiTenantServiceListAiWorkflowsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListAiWorkflowsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{36}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *AiTenantServiceListAiWorkflowsRequest) GetId() string {
@@ -4232,7 +4408,7 @@ type AiTenantServiceListAiWorkflowsResponse struct {
 
 func (x *AiTenantServiceListAiWorkflowsResponse) Reset() {
 	*x = AiTenantServiceListAiWorkflowsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[37]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4244,7 +4420,7 @@ func (x *AiTenantServiceListAiWorkflowsResponse) String() string {
 func (*AiTenantServiceListAiWorkflowsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceListAiWorkflowsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[37]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4257,7 +4433,7 @@ func (x *AiTenantServiceListAiWorkflowsResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceListAiWorkflowsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListAiWorkflowsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{37}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *AiTenantServiceListAiWorkflowsResponse) GetData() []*AiWorkflowRowsItem {
@@ -4304,7 +4480,7 @@ type AiTenantServiceEnableAiWorkflowsRequest struct {
 
 func (x *AiTenantServiceEnableAiWorkflowsRequest) Reset() {
 	*x = AiTenantServiceEnableAiWorkflowsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[38]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4316,7 +4492,7 @@ func (x *AiTenantServiceEnableAiWorkflowsRequest) String() string {
 func (*AiTenantServiceEnableAiWorkflowsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceEnableAiWorkflowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[38]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4329,7 +4505,7 @@ func (x *AiTenantServiceEnableAiWorkflowsRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceEnableAiWorkflowsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceEnableAiWorkflowsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{38}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *AiTenantServiceEnableAiWorkflowsRequest) GetIds() []string {
@@ -4348,7 +4524,7 @@ type AiTenantServiceEnableAiWorkflowsResponse struct {
 
 func (x *AiTenantServiceEnableAiWorkflowsResponse) Reset() {
 	*x = AiTenantServiceEnableAiWorkflowsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[39]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4360,7 +4536,7 @@ func (x *AiTenantServiceEnableAiWorkflowsResponse) String() string {
 func (*AiTenantServiceEnableAiWorkflowsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceEnableAiWorkflowsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[39]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4373,7 +4549,7 @@ func (x *AiTenantServiceEnableAiWorkflowsResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceEnableAiWorkflowsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceEnableAiWorkflowsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{39}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *AiTenantServiceEnableAiWorkflowsResponse) GetValue() int64 {
@@ -4392,7 +4568,7 @@ type AiTenantServiceDisableAiWorkflowsRequest struct {
 
 func (x *AiTenantServiceDisableAiWorkflowsRequest) Reset() {
 	*x = AiTenantServiceDisableAiWorkflowsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[40]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4404,7 +4580,7 @@ func (x *AiTenantServiceDisableAiWorkflowsRequest) String() string {
 func (*AiTenantServiceDisableAiWorkflowsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDisableAiWorkflowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[40]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4417,7 +4593,7 @@ func (x *AiTenantServiceDisableAiWorkflowsRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceDisableAiWorkflowsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDisableAiWorkflowsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{40}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *AiTenantServiceDisableAiWorkflowsRequest) GetIds() []string {
@@ -4436,7 +4612,7 @@ type AiTenantServiceDisableAiWorkflowsResponse struct {
 
 func (x *AiTenantServiceDisableAiWorkflowsResponse) Reset() {
 	*x = AiTenantServiceDisableAiWorkflowsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[41]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4448,7 +4624,7 @@ func (x *AiTenantServiceDisableAiWorkflowsResponse) String() string {
 func (*AiTenantServiceDisableAiWorkflowsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDisableAiWorkflowsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[41]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4461,7 +4637,7 @@ func (x *AiTenantServiceDisableAiWorkflowsResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use AiTenantServiceDisableAiWorkflowsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDisableAiWorkflowsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{41}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *AiTenantServiceDisableAiWorkflowsResponse) GetValue() int64 {
@@ -4482,7 +4658,7 @@ type AiTenantServiceCreateAiWorkflowDraftRequest struct {
 
 func (x *AiTenantServiceCreateAiWorkflowDraftRequest) Reset() {
 	*x = AiTenantServiceCreateAiWorkflowDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[42]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4494,7 +4670,7 @@ func (x *AiTenantServiceCreateAiWorkflowDraftRequest) String() string {
 func (*AiTenantServiceCreateAiWorkflowDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateAiWorkflowDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[42]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4507,7 +4683,7 @@ func (x *AiTenantServiceCreateAiWorkflowDraftRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use AiTenantServiceCreateAiWorkflowDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateAiWorkflowDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{42}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *AiTenantServiceCreateAiWorkflowDraftRequest) GetId() string {
@@ -4561,7 +4737,7 @@ type AiTenantServiceCreateAiWorkflowDraftResponse struct {
 
 func (x *AiTenantServiceCreateAiWorkflowDraftResponse) Reset() {
 	*x = AiTenantServiceCreateAiWorkflowDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[43]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4573,7 +4749,7 @@ func (x *AiTenantServiceCreateAiWorkflowDraftResponse) String() string {
 func (*AiTenantServiceCreateAiWorkflowDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateAiWorkflowDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[43]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4586,7 +4762,7 @@ func (x *AiTenantServiceCreateAiWorkflowDraftResponse) ProtoReflect() protorefle
 
 // Deprecated: Use AiTenantServiceCreateAiWorkflowDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateAiWorkflowDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{43}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *AiTenantServiceCreateAiWorkflowDraftResponse) GetId() string {
@@ -4677,7 +4853,7 @@ type AiTenantServiceReplaceAiWorkflowDraftContentRequest struct {
 
 func (x *AiTenantServiceReplaceAiWorkflowDraftContentRequest) Reset() {
 	*x = AiTenantServiceReplaceAiWorkflowDraftContentRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[44]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4689,7 +4865,7 @@ func (x *AiTenantServiceReplaceAiWorkflowDraftContentRequest) String() string {
 func (*AiTenantServiceReplaceAiWorkflowDraftContentRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceReplaceAiWorkflowDraftContentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[44]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4702,7 +4878,7 @@ func (x *AiTenantServiceReplaceAiWorkflowDraftContentRequest) ProtoReflect() pro
 
 // Deprecated: Use AiTenantServiceReplaceAiWorkflowDraftContentRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceReplaceAiWorkflowDraftContentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{44}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *AiTenantServiceReplaceAiWorkflowDraftContentRequest) GetId() string {
@@ -4756,7 +4932,7 @@ type AiTenantServiceReplaceAiWorkflowDraftContentResponse struct {
 
 func (x *AiTenantServiceReplaceAiWorkflowDraftContentResponse) Reset() {
 	*x = AiTenantServiceReplaceAiWorkflowDraftContentResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[45]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4768,7 +4944,7 @@ func (x *AiTenantServiceReplaceAiWorkflowDraftContentResponse) String() string {
 func (*AiTenantServiceReplaceAiWorkflowDraftContentResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceReplaceAiWorkflowDraftContentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[45]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4781,7 +4957,7 @@ func (x *AiTenantServiceReplaceAiWorkflowDraftContentResponse) ProtoReflect() pr
 
 // Deprecated: Use AiTenantServiceReplaceAiWorkflowDraftContentResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceReplaceAiWorkflowDraftContentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{45}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *AiTenantServiceReplaceAiWorkflowDraftContentResponse) GetId() string {
@@ -4871,7 +5047,7 @@ type AiTenantServicePublishAiWorkflowDraftRequest struct {
 
 func (x *AiTenantServicePublishAiWorkflowDraftRequest) Reset() {
 	*x = AiTenantServicePublishAiWorkflowDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[46]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4883,7 +5059,7 @@ func (x *AiTenantServicePublishAiWorkflowDraftRequest) String() string {
 func (*AiTenantServicePublishAiWorkflowDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServicePublishAiWorkflowDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[46]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4896,7 +5072,7 @@ func (x *AiTenantServicePublishAiWorkflowDraftRequest) ProtoReflect() protorefle
 
 // Deprecated: Use AiTenantServicePublishAiWorkflowDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServicePublishAiWorkflowDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{46}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *AiTenantServicePublishAiWorkflowDraftRequest) GetId() string {
@@ -4943,7 +5119,7 @@ type AiTenantServicePublishAiWorkflowDraftResponse struct {
 
 func (x *AiTenantServicePublishAiWorkflowDraftResponse) Reset() {
 	*x = AiTenantServicePublishAiWorkflowDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[47]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4955,7 +5131,7 @@ func (x *AiTenantServicePublishAiWorkflowDraftResponse) String() string {
 func (*AiTenantServicePublishAiWorkflowDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServicePublishAiWorkflowDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[47]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4968,7 +5144,7 @@ func (x *AiTenantServicePublishAiWorkflowDraftResponse) ProtoReflect() protorefl
 
 // Deprecated: Use AiTenantServicePublishAiWorkflowDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServicePublishAiWorkflowDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{47}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *AiTenantServicePublishAiWorkflowDraftResponse) GetId() string {
@@ -5058,7 +5234,7 @@ type AiTenantServiceDiscardAiWorkflowDraftRequest struct {
 
 func (x *AiTenantServiceDiscardAiWorkflowDraftRequest) Reset() {
 	*x = AiTenantServiceDiscardAiWorkflowDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[48]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5070,7 +5246,7 @@ func (x *AiTenantServiceDiscardAiWorkflowDraftRequest) String() string {
 func (*AiTenantServiceDiscardAiWorkflowDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDiscardAiWorkflowDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[48]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5083,7 +5259,7 @@ func (x *AiTenantServiceDiscardAiWorkflowDraftRequest) ProtoReflect() protorefle
 
 // Deprecated: Use AiTenantServiceDiscardAiWorkflowDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDiscardAiWorkflowDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{48}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *AiTenantServiceDiscardAiWorkflowDraftRequest) GetId() string {
@@ -5130,7 +5306,7 @@ type AiTenantServiceDiscardAiWorkflowDraftResponse struct {
 
 func (x *AiTenantServiceDiscardAiWorkflowDraftResponse) Reset() {
 	*x = AiTenantServiceDiscardAiWorkflowDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[49]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5142,7 +5318,7 @@ func (x *AiTenantServiceDiscardAiWorkflowDraftResponse) String() string {
 func (*AiTenantServiceDiscardAiWorkflowDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDiscardAiWorkflowDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[49]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5155,7 +5331,7 @@ func (x *AiTenantServiceDiscardAiWorkflowDraftResponse) ProtoReflect() protorefl
 
 // Deprecated: Use AiTenantServiceDiscardAiWorkflowDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDiscardAiWorkflowDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{49}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *AiTenantServiceDiscardAiWorkflowDraftResponse) GetId() string {
@@ -5245,7 +5421,7 @@ type AiTenantServiceDeprecateAiWorkflowVersionRequest struct {
 
 func (x *AiTenantServiceDeprecateAiWorkflowVersionRequest) Reset() {
 	*x = AiTenantServiceDeprecateAiWorkflowVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[50]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5257,7 +5433,7 @@ func (x *AiTenantServiceDeprecateAiWorkflowVersionRequest) String() string {
 func (*AiTenantServiceDeprecateAiWorkflowVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDeprecateAiWorkflowVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[50]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5270,7 +5446,7 @@ func (x *AiTenantServiceDeprecateAiWorkflowVersionRequest) ProtoReflect() protor
 
 // Deprecated: Use AiTenantServiceDeprecateAiWorkflowVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeprecateAiWorkflowVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{50}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *AiTenantServiceDeprecateAiWorkflowVersionRequest) GetId() string {
@@ -5310,7 +5486,7 @@ type AiTenantServiceDeprecateAiWorkflowVersionResponse struct {
 
 func (x *AiTenantServiceDeprecateAiWorkflowVersionResponse) Reset() {
 	*x = AiTenantServiceDeprecateAiWorkflowVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[51]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5322,7 +5498,7 @@ func (x *AiTenantServiceDeprecateAiWorkflowVersionResponse) String() string {
 func (*AiTenantServiceDeprecateAiWorkflowVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDeprecateAiWorkflowVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[51]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5335,7 +5511,7 @@ func (x *AiTenantServiceDeprecateAiWorkflowVersionResponse) ProtoReflect() proto
 
 // Deprecated: Use AiTenantServiceDeprecateAiWorkflowVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeprecateAiWorkflowVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{51}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *AiTenantServiceDeprecateAiWorkflowVersionResponse) GetId() string {
@@ -5427,7 +5603,7 @@ type AiTenantServiceActivateAiWorkflowVersionRequest struct {
 
 func (x *AiTenantServiceActivateAiWorkflowVersionRequest) Reset() {
 	*x = AiTenantServiceActivateAiWorkflowVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[52]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5439,7 +5615,7 @@ func (x *AiTenantServiceActivateAiWorkflowVersionRequest) String() string {
 func (*AiTenantServiceActivateAiWorkflowVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceActivateAiWorkflowVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[52]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5452,7 +5628,7 @@ func (x *AiTenantServiceActivateAiWorkflowVersionRequest) ProtoReflect() protore
 
 // Deprecated: Use AiTenantServiceActivateAiWorkflowVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceActivateAiWorkflowVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{52}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *AiTenantServiceActivateAiWorkflowVersionRequest) GetId() string {
@@ -5499,7 +5675,7 @@ type AiTenantServiceActivateAiWorkflowVersionResponse struct {
 
 func (x *AiTenantServiceActivateAiWorkflowVersionResponse) Reset() {
 	*x = AiTenantServiceActivateAiWorkflowVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[53]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5511,7 +5687,7 @@ func (x *AiTenantServiceActivateAiWorkflowVersionResponse) String() string {
 func (*AiTenantServiceActivateAiWorkflowVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceActivateAiWorkflowVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[53]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5524,7 +5700,7 @@ func (x *AiTenantServiceActivateAiWorkflowVersionResponse) ProtoReflect() protor
 
 // Deprecated: Use AiTenantServiceActivateAiWorkflowVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceActivateAiWorkflowVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{53}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *AiTenantServiceActivateAiWorkflowVersionResponse) GetId() string {
@@ -5614,7 +5790,7 @@ type AiTenantServiceGetAiWorkflowVersionRequest struct {
 
 func (x *AiTenantServiceGetAiWorkflowVersionRequest) Reset() {
 	*x = AiTenantServiceGetAiWorkflowVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[54]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5626,7 +5802,7 @@ func (x *AiTenantServiceGetAiWorkflowVersionRequest) String() string {
 func (*AiTenantServiceGetAiWorkflowVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceGetAiWorkflowVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[54]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5639,7 +5815,7 @@ func (x *AiTenantServiceGetAiWorkflowVersionRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use AiTenantServiceGetAiWorkflowVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetAiWorkflowVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{54}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *AiTenantServiceGetAiWorkflowVersionRequest) GetId() string {
@@ -5687,7 +5863,7 @@ type AiTenantServiceGetAiWorkflowVersionResponse struct {
 
 func (x *AiTenantServiceGetAiWorkflowVersionResponse) Reset() {
 	*x = AiTenantServiceGetAiWorkflowVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[55]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5699,7 +5875,7 @@ func (x *AiTenantServiceGetAiWorkflowVersionResponse) String() string {
 func (*AiTenantServiceGetAiWorkflowVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceGetAiWorkflowVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[55]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5712,7 +5888,7 @@ func (x *AiTenantServiceGetAiWorkflowVersionResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use AiTenantServiceGetAiWorkflowVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetAiWorkflowVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{55}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *AiTenantServiceGetAiWorkflowVersionResponse) GetId() string {
@@ -5930,7 +6106,7 @@ type AiTenantServiceListAiWorkflowVersionsRequest struct {
 
 func (x *AiTenantServiceListAiWorkflowVersionsRequest) Reset() {
 	*x = AiTenantServiceListAiWorkflowVersionsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[56]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5942,7 +6118,7 @@ func (x *AiTenantServiceListAiWorkflowVersionsRequest) String() string {
 func (*AiTenantServiceListAiWorkflowVersionsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceListAiWorkflowVersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[56]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5955,7 +6131,7 @@ func (x *AiTenantServiceListAiWorkflowVersionsRequest) ProtoReflect() protorefle
 
 // Deprecated: Use AiTenantServiceListAiWorkflowVersionsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListAiWorkflowVersionsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{56}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *AiTenantServiceListAiWorkflowVersionsRequest) GetId() string {
@@ -6333,7 +6509,7 @@ type AiTenantServiceListAiWorkflowVersionsResponse struct {
 
 func (x *AiTenantServiceListAiWorkflowVersionsResponse) Reset() {
 	*x = AiTenantServiceListAiWorkflowVersionsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[57]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6345,7 +6521,7 @@ func (x *AiTenantServiceListAiWorkflowVersionsResponse) String() string {
 func (*AiTenantServiceListAiWorkflowVersionsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceListAiWorkflowVersionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[57]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6358,7 +6534,7 @@ func (x *AiTenantServiceListAiWorkflowVersionsResponse) ProtoReflect() protorefl
 
 // Deprecated: Use AiTenantServiceListAiWorkflowVersionsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListAiWorkflowVersionsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{57}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *AiTenantServiceListAiWorkflowVersionsResponse) GetData() []*AiWorkflowVersionRowsItem {
@@ -6408,7 +6584,7 @@ type AiTenantServiceRestoreDigitalHumanRequest struct {
 
 func (x *AiTenantServiceRestoreDigitalHumanRequest) Reset() {
 	*x = AiTenantServiceRestoreDigitalHumanRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[58]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6420,7 +6596,7 @@ func (x *AiTenantServiceRestoreDigitalHumanRequest) String() string {
 func (*AiTenantServiceRestoreDigitalHumanRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceRestoreDigitalHumanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[58]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6433,7 +6609,7 @@ func (x *AiTenantServiceRestoreDigitalHumanRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use AiTenantServiceRestoreDigitalHumanRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceRestoreDigitalHumanRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{58}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *AiTenantServiceRestoreDigitalHumanRequest) GetRecordId() string {
@@ -6494,7 +6670,7 @@ type AiTenantServiceRestoreDigitalHumanResponse struct {
 
 func (x *AiTenantServiceRestoreDigitalHumanResponse) Reset() {
 	*x = AiTenantServiceRestoreDigitalHumanResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[59]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6506,7 +6682,7 @@ func (x *AiTenantServiceRestoreDigitalHumanResponse) String() string {
 func (*AiTenantServiceRestoreDigitalHumanResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceRestoreDigitalHumanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[59]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6519,7 +6695,7 @@ func (x *AiTenantServiceRestoreDigitalHumanResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use AiTenantServiceRestoreDigitalHumanResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceRestoreDigitalHumanResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{59}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *AiTenantServiceRestoreDigitalHumanResponse) GetId() string {
@@ -6682,7 +6858,7 @@ type AiTenantServiceCreateDigitalHumanRequest struct {
 
 func (x *AiTenantServiceCreateDigitalHumanRequest) Reset() {
 	*x = AiTenantServiceCreateDigitalHumanRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[60]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6694,7 +6870,7 @@ func (x *AiTenantServiceCreateDigitalHumanRequest) String() string {
 func (*AiTenantServiceCreateDigitalHumanRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateDigitalHumanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[60]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6707,7 +6883,7 @@ func (x *AiTenantServiceCreateDigitalHumanRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceCreateDigitalHumanRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateDigitalHumanRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{60}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *AiTenantServiceCreateDigitalHumanRequest) GetCode() string {
@@ -6845,7 +7021,7 @@ type AiTenantServiceCreateDigitalHumanResponse struct {
 
 func (x *AiTenantServiceCreateDigitalHumanResponse) Reset() {
 	*x = AiTenantServiceCreateDigitalHumanResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[61]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6857,7 +7033,7 @@ func (x *AiTenantServiceCreateDigitalHumanResponse) String() string {
 func (*AiTenantServiceCreateDigitalHumanResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateDigitalHumanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[61]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6870,7 +7046,7 @@ func (x *AiTenantServiceCreateDigitalHumanResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use AiTenantServiceCreateDigitalHumanResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateDigitalHumanResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{61}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *AiTenantServiceCreateDigitalHumanResponse) GetId() string {
@@ -7033,7 +7209,7 @@ type AiTenantServiceUpdateDigitalHumanRequest struct {
 
 func (x *AiTenantServiceUpdateDigitalHumanRequest) Reset() {
 	*x = AiTenantServiceUpdateDigitalHumanRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[62]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7045,7 +7221,7 @@ func (x *AiTenantServiceUpdateDigitalHumanRequest) String() string {
 func (*AiTenantServiceUpdateDigitalHumanRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceUpdateDigitalHumanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[62]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7058,7 +7234,7 @@ func (x *AiTenantServiceUpdateDigitalHumanRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceUpdateDigitalHumanRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceUpdateDigitalHumanRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{62}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *AiTenantServiceUpdateDigitalHumanRequest) GetId() string {
@@ -7196,7 +7372,7 @@ type AiTenantServiceUpdateDigitalHumanResponse struct {
 
 func (x *AiTenantServiceUpdateDigitalHumanResponse) Reset() {
 	*x = AiTenantServiceUpdateDigitalHumanResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[63]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7208,7 +7384,7 @@ func (x *AiTenantServiceUpdateDigitalHumanResponse) String() string {
 func (*AiTenantServiceUpdateDigitalHumanResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceUpdateDigitalHumanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[63]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7221,7 +7397,7 @@ func (x *AiTenantServiceUpdateDigitalHumanResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use AiTenantServiceUpdateDigitalHumanResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceUpdateDigitalHumanResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{63}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *AiTenantServiceUpdateDigitalHumanResponse) GetId() string {
@@ -7360,7 +7536,7 @@ type AiTenantServiceGetDigitalHumanRequest struct {
 
 func (x *AiTenantServiceGetDigitalHumanRequest) Reset() {
 	*x = AiTenantServiceGetDigitalHumanRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[64]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7372,7 +7548,7 @@ func (x *AiTenantServiceGetDigitalHumanRequest) String() string {
 func (*AiTenantServiceGetDigitalHumanRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceGetDigitalHumanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[64]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7385,7 +7561,7 @@ func (x *AiTenantServiceGetDigitalHumanRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiTenantServiceGetDigitalHumanRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetDigitalHumanRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{64}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *AiTenantServiceGetDigitalHumanRequest) GetId() string {
@@ -7439,7 +7615,7 @@ type AiTenantServiceGetDigitalHumanResponse struct {
 
 func (x *AiTenantServiceGetDigitalHumanResponse) Reset() {
 	*x = AiTenantServiceGetDigitalHumanResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[65]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7451,7 +7627,7 @@ func (x *AiTenantServiceGetDigitalHumanResponse) String() string {
 func (*AiTenantServiceGetDigitalHumanResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceGetDigitalHumanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[65]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7464,7 +7640,7 @@ func (x *AiTenantServiceGetDigitalHumanResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceGetDigitalHumanResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetDigitalHumanResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{65}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *AiTenantServiceGetDigitalHumanResponse) GetId() string {
@@ -7602,7 +7778,7 @@ type AiTenantServiceDeleteDigitalHumansRequest struct {
 
 func (x *AiTenantServiceDeleteDigitalHumansRequest) Reset() {
 	*x = AiTenantServiceDeleteDigitalHumansRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[66]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7614,7 +7790,7 @@ func (x *AiTenantServiceDeleteDigitalHumansRequest) String() string {
 func (*AiTenantServiceDeleteDigitalHumansRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteDigitalHumansRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[66]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7627,7 +7803,7 @@ func (x *AiTenantServiceDeleteDigitalHumansRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use AiTenantServiceDeleteDigitalHumansRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteDigitalHumansRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{66}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *AiTenantServiceDeleteDigitalHumansRequest) GetIds() []string {
@@ -7646,7 +7822,7 @@ type AiTenantServiceDeleteDigitalHumansResponse struct {
 
 func (x *AiTenantServiceDeleteDigitalHumansResponse) Reset() {
 	*x = AiTenantServiceDeleteDigitalHumansResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[67]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7658,7 +7834,7 @@ func (x *AiTenantServiceDeleteDigitalHumansResponse) String() string {
 func (*AiTenantServiceDeleteDigitalHumansResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteDigitalHumansResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[67]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7671,7 +7847,7 @@ func (x *AiTenantServiceDeleteDigitalHumansResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use AiTenantServiceDeleteDigitalHumansResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteDigitalHumansResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{67}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *AiTenantServiceDeleteDigitalHumansResponse) GetValue() int64 {
@@ -7781,7 +7957,7 @@ type AiTenantServiceListDigitalHumansRequest struct {
 
 func (x *AiTenantServiceListDigitalHumansRequest) Reset() {
 	*x = AiTenantServiceListDigitalHumansRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[68]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7793,7 +7969,7 @@ func (x *AiTenantServiceListDigitalHumansRequest) String() string {
 func (*AiTenantServiceListDigitalHumansRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceListDigitalHumansRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[68]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7806,7 +7982,7 @@ func (x *AiTenantServiceListDigitalHumansRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceListDigitalHumansRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListDigitalHumansRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{68}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *AiTenantServiceListDigitalHumansRequest) GetId() string {
@@ -8149,7 +8325,7 @@ type AiTenantServiceListDigitalHumansResponse struct {
 
 func (x *AiTenantServiceListDigitalHumansResponse) Reset() {
 	*x = AiTenantServiceListDigitalHumansResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[69]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8161,7 +8337,7 @@ func (x *AiTenantServiceListDigitalHumansResponse) String() string {
 func (*AiTenantServiceListDigitalHumansResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceListDigitalHumansResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[69]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8174,7 +8350,7 @@ func (x *AiTenantServiceListDigitalHumansResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceListDigitalHumansResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListDigitalHumansResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{69}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *AiTenantServiceListDigitalHumansResponse) GetData() []*DigitalHumanDetailReply {
@@ -8221,7 +8397,7 @@ type AiTenantServiceEnableDigitalHumansRequest struct {
 
 func (x *AiTenantServiceEnableDigitalHumansRequest) Reset() {
 	*x = AiTenantServiceEnableDigitalHumansRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[70]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8233,7 +8409,7 @@ func (x *AiTenantServiceEnableDigitalHumansRequest) String() string {
 func (*AiTenantServiceEnableDigitalHumansRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceEnableDigitalHumansRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[70]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8246,7 +8422,7 @@ func (x *AiTenantServiceEnableDigitalHumansRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use AiTenantServiceEnableDigitalHumansRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceEnableDigitalHumansRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{70}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *AiTenantServiceEnableDigitalHumansRequest) GetIds() []string {
@@ -8265,7 +8441,7 @@ type AiTenantServiceEnableDigitalHumansResponse struct {
 
 func (x *AiTenantServiceEnableDigitalHumansResponse) Reset() {
 	*x = AiTenantServiceEnableDigitalHumansResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[71]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8277,7 +8453,7 @@ func (x *AiTenantServiceEnableDigitalHumansResponse) String() string {
 func (*AiTenantServiceEnableDigitalHumansResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceEnableDigitalHumansResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[71]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8290,7 +8466,7 @@ func (x *AiTenantServiceEnableDigitalHumansResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use AiTenantServiceEnableDigitalHumansResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceEnableDigitalHumansResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{71}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *AiTenantServiceEnableDigitalHumansResponse) GetValue() int64 {
@@ -8309,7 +8485,7 @@ type AiTenantServiceDisableDigitalHumansRequest struct {
 
 func (x *AiTenantServiceDisableDigitalHumansRequest) Reset() {
 	*x = AiTenantServiceDisableDigitalHumansRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[72]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8321,7 +8497,7 @@ func (x *AiTenantServiceDisableDigitalHumansRequest) String() string {
 func (*AiTenantServiceDisableDigitalHumansRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDisableDigitalHumansRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[72]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8334,7 +8510,7 @@ func (x *AiTenantServiceDisableDigitalHumansRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use AiTenantServiceDisableDigitalHumansRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDisableDigitalHumansRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{72}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *AiTenantServiceDisableDigitalHumansRequest) GetIds() []string {
@@ -8353,7 +8529,7 @@ type AiTenantServiceDisableDigitalHumansResponse struct {
 
 func (x *AiTenantServiceDisableDigitalHumansResponse) Reset() {
 	*x = AiTenantServiceDisableDigitalHumansResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[73]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8365,7 +8541,7 @@ func (x *AiTenantServiceDisableDigitalHumansResponse) String() string {
 func (*AiTenantServiceDisableDigitalHumansResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDisableDigitalHumansResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[73]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8378,7 +8554,7 @@ func (x *AiTenantServiceDisableDigitalHumansResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use AiTenantServiceDisableDigitalHumansResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDisableDigitalHumansResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{73}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *AiTenantServiceDisableDigitalHumansResponse) GetValue() int64 {
@@ -8398,7 +8574,7 @@ type AiTenantServiceGetOntologyAgentBindingRequest struct {
 
 func (x *AiTenantServiceGetOntologyAgentBindingRequest) Reset() {
 	*x = AiTenantServiceGetOntologyAgentBindingRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[74]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8410,7 +8586,7 @@ func (x *AiTenantServiceGetOntologyAgentBindingRequest) String() string {
 func (*AiTenantServiceGetOntologyAgentBindingRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceGetOntologyAgentBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[74]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8423,7 +8599,7 @@ func (x *AiTenantServiceGetOntologyAgentBindingRequest) ProtoReflect() protorefl
 
 // Deprecated: Use AiTenantServiceGetOntologyAgentBindingRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetOntologyAgentBindingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{74}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *AiTenantServiceGetOntologyAgentBindingRequest) GetId() string {
@@ -8461,7 +8637,7 @@ type AiTenantServiceGetOntologyAgentBindingResponse struct {
 
 func (x *AiTenantServiceGetOntologyAgentBindingResponse) Reset() {
 	*x = AiTenantServiceGetOntologyAgentBindingResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[75]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8473,7 +8649,7 @@ func (x *AiTenantServiceGetOntologyAgentBindingResponse) String() string {
 func (*AiTenantServiceGetOntologyAgentBindingResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceGetOntologyAgentBindingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[75]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8486,7 +8662,7 @@ func (x *AiTenantServiceGetOntologyAgentBindingResponse) ProtoReflect() protoref
 
 // Deprecated: Use AiTenantServiceGetOntologyAgentBindingResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetOntologyAgentBindingResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{75}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *AiTenantServiceGetOntologyAgentBindingResponse) GetId() string {
@@ -8568,7 +8744,7 @@ type AiTenantServiceDeleteOntologyAgentBindingsRequest struct {
 
 func (x *AiTenantServiceDeleteOntologyAgentBindingsRequest) Reset() {
 	*x = AiTenantServiceDeleteOntologyAgentBindingsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[76]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8580,7 +8756,7 @@ func (x *AiTenantServiceDeleteOntologyAgentBindingsRequest) String() string {
 func (*AiTenantServiceDeleteOntologyAgentBindingsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteOntologyAgentBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[76]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8593,7 +8769,7 @@ func (x *AiTenantServiceDeleteOntologyAgentBindingsRequest) ProtoReflect() proto
 
 // Deprecated: Use AiTenantServiceDeleteOntologyAgentBindingsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteOntologyAgentBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{76}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *AiTenantServiceDeleteOntologyAgentBindingsRequest) GetIds() []string {
@@ -8612,7 +8788,7 @@ type AiTenantServiceDeleteOntologyAgentBindingsResponse struct {
 
 func (x *AiTenantServiceDeleteOntologyAgentBindingsResponse) Reset() {
 	*x = AiTenantServiceDeleteOntologyAgentBindingsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[77]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8624,7 +8800,7 @@ func (x *AiTenantServiceDeleteOntologyAgentBindingsResponse) String() string {
 func (*AiTenantServiceDeleteOntologyAgentBindingsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteOntologyAgentBindingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[77]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8637,7 +8813,7 @@ func (x *AiTenantServiceDeleteOntologyAgentBindingsResponse) ProtoReflect() prot
 
 // Deprecated: Use AiTenantServiceDeleteOntologyAgentBindingsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteOntologyAgentBindingsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{77}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *AiTenantServiceDeleteOntologyAgentBindingsResponse) GetValue() int64 {
@@ -8656,7 +8832,7 @@ type AiTenantServiceEnableOntologyAgentBindingsRequest struct {
 
 func (x *AiTenantServiceEnableOntologyAgentBindingsRequest) Reset() {
 	*x = AiTenantServiceEnableOntologyAgentBindingsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[78]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8668,7 +8844,7 @@ func (x *AiTenantServiceEnableOntologyAgentBindingsRequest) String() string {
 func (*AiTenantServiceEnableOntologyAgentBindingsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceEnableOntologyAgentBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[78]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8681,7 +8857,7 @@ func (x *AiTenantServiceEnableOntologyAgentBindingsRequest) ProtoReflect() proto
 
 // Deprecated: Use AiTenantServiceEnableOntologyAgentBindingsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceEnableOntologyAgentBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{78}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *AiTenantServiceEnableOntologyAgentBindingsRequest) GetIds() []string {
@@ -8700,7 +8876,7 @@ type AiTenantServiceEnableOntologyAgentBindingsResponse struct {
 
 func (x *AiTenantServiceEnableOntologyAgentBindingsResponse) Reset() {
 	*x = AiTenantServiceEnableOntologyAgentBindingsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[79]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8712,7 +8888,7 @@ func (x *AiTenantServiceEnableOntologyAgentBindingsResponse) String() string {
 func (*AiTenantServiceEnableOntologyAgentBindingsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceEnableOntologyAgentBindingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[79]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8725,7 +8901,7 @@ func (x *AiTenantServiceEnableOntologyAgentBindingsResponse) ProtoReflect() prot
 
 // Deprecated: Use AiTenantServiceEnableOntologyAgentBindingsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceEnableOntologyAgentBindingsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{79}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *AiTenantServiceEnableOntologyAgentBindingsResponse) GetValue() int64 {
@@ -8744,7 +8920,7 @@ type AiTenantServiceDisableOntologyAgentBindingsRequest struct {
 
 func (x *AiTenantServiceDisableOntologyAgentBindingsRequest) Reset() {
 	*x = AiTenantServiceDisableOntologyAgentBindingsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[80]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8756,7 +8932,7 @@ func (x *AiTenantServiceDisableOntologyAgentBindingsRequest) String() string {
 func (*AiTenantServiceDisableOntologyAgentBindingsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDisableOntologyAgentBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[80]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8769,7 +8945,7 @@ func (x *AiTenantServiceDisableOntologyAgentBindingsRequest) ProtoReflect() prot
 
 // Deprecated: Use AiTenantServiceDisableOntologyAgentBindingsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDisableOntologyAgentBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{80}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *AiTenantServiceDisableOntologyAgentBindingsRequest) GetIds() []string {
@@ -8788,7 +8964,7 @@ type AiTenantServiceDisableOntologyAgentBindingsResponse struct {
 
 func (x *AiTenantServiceDisableOntologyAgentBindingsResponse) Reset() {
 	*x = AiTenantServiceDisableOntologyAgentBindingsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[81]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8800,7 +8976,7 @@ func (x *AiTenantServiceDisableOntologyAgentBindingsResponse) String() string {
 func (*AiTenantServiceDisableOntologyAgentBindingsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDisableOntologyAgentBindingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[81]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8813,7 +8989,7 @@ func (x *AiTenantServiceDisableOntologyAgentBindingsResponse) ProtoReflect() pro
 
 // Deprecated: Use AiTenantServiceDisableOntologyAgentBindingsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDisableOntologyAgentBindingsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{81}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *AiTenantServiceDisableOntologyAgentBindingsResponse) GetValue() int64 {
@@ -8835,7 +9011,7 @@ type AiTenantServiceRestoreProviderRequest struct {
 
 func (x *AiTenantServiceRestoreProviderRequest) Reset() {
 	*x = AiTenantServiceRestoreProviderRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[82]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8847,7 +9023,7 @@ func (x *AiTenantServiceRestoreProviderRequest) String() string {
 func (*AiTenantServiceRestoreProviderRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceRestoreProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[82]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8860,7 +9036,7 @@ func (x *AiTenantServiceRestoreProviderRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiTenantServiceRestoreProviderRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceRestoreProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{82}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *AiTenantServiceRestoreProviderRequest) GetRecordId() string {
@@ -8913,7 +9089,7 @@ type AiTenantServiceRestoreProviderResponse struct {
 
 func (x *AiTenantServiceRestoreProviderResponse) Reset() {
 	*x = AiTenantServiceRestoreProviderResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[83]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8925,7 +9101,7 @@ func (x *AiTenantServiceRestoreProviderResponse) String() string {
 func (*AiTenantServiceRestoreProviderResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceRestoreProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[83]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8938,7 +9114,7 @@ func (x *AiTenantServiceRestoreProviderResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceRestoreProviderResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceRestoreProviderResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{83}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *AiTenantServiceRestoreProviderResponse) GetId() string {
@@ -9063,7 +9239,7 @@ type AiTenantServiceCreateProviderRequest struct {
 
 func (x *AiTenantServiceCreateProviderRequest) Reset() {
 	*x = AiTenantServiceCreateProviderRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[84]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9075,7 +9251,7 @@ func (x *AiTenantServiceCreateProviderRequest) String() string {
 func (*AiTenantServiceCreateProviderRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[84]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9088,7 +9264,7 @@ func (x *AiTenantServiceCreateProviderRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AiTenantServiceCreateProviderRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{84}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *AiTenantServiceCreateProviderRequest) GetCode() string {
@@ -9183,7 +9359,7 @@ type AiTenantServiceCreateProviderResponse struct {
 
 func (x *AiTenantServiceCreateProviderResponse) Reset() {
 	*x = AiTenantServiceCreateProviderResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[85]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9195,7 +9371,7 @@ func (x *AiTenantServiceCreateProviderResponse) String() string {
 func (*AiTenantServiceCreateProviderResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[85]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9208,7 +9384,7 @@ func (x *AiTenantServiceCreateProviderResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiTenantServiceCreateProviderResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateProviderResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{85}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *AiTenantServiceCreateProviderResponse) GetId() string {
@@ -9319,7 +9495,7 @@ type AiTenantServiceGetProviderRequest struct {
 
 func (x *AiTenantServiceGetProviderRequest) Reset() {
 	*x = AiTenantServiceGetProviderRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[86]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9331,7 +9507,7 @@ func (x *AiTenantServiceGetProviderRequest) String() string {
 func (*AiTenantServiceGetProviderRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceGetProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[86]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9344,7 +9520,7 @@ func (x *AiTenantServiceGetProviderRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AiTenantServiceGetProviderRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetProviderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{86}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *AiTenantServiceGetProviderRequest) GetId() string {
@@ -9390,7 +9566,7 @@ type AiTenantServiceGetProviderResponse struct {
 
 func (x *AiTenantServiceGetProviderResponse) Reset() {
 	*x = AiTenantServiceGetProviderResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[87]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9402,7 +9578,7 @@ func (x *AiTenantServiceGetProviderResponse) String() string {
 func (*AiTenantServiceGetProviderResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceGetProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[87]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9415,7 +9591,7 @@ func (x *AiTenantServiceGetProviderResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use AiTenantServiceGetProviderResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetProviderResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{87}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *AiTenantServiceGetProviderResponse) GetId() string {
@@ -9525,7 +9701,7 @@ type AiTenantServiceDeleteProvidersRequest struct {
 
 func (x *AiTenantServiceDeleteProvidersRequest) Reset() {
 	*x = AiTenantServiceDeleteProvidersRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[88]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9537,7 +9713,7 @@ func (x *AiTenantServiceDeleteProvidersRequest) String() string {
 func (*AiTenantServiceDeleteProvidersRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteProvidersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[88]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9550,7 +9726,7 @@ func (x *AiTenantServiceDeleteProvidersRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiTenantServiceDeleteProvidersRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteProvidersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{88}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *AiTenantServiceDeleteProvidersRequest) GetIds() []string {
@@ -9569,7 +9745,7 @@ type AiTenantServiceDeleteProvidersResponse struct {
 
 func (x *AiTenantServiceDeleteProvidersResponse) Reset() {
 	*x = AiTenantServiceDeleteProvidersResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[89]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9581,7 +9757,7 @@ func (x *AiTenantServiceDeleteProvidersResponse) String() string {
 func (*AiTenantServiceDeleteProvidersResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteProvidersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[89]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9594,7 +9770,7 @@ func (x *AiTenantServiceDeleteProvidersResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceDeleteProvidersResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteProvidersResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{89}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *AiTenantServiceDeleteProvidersResponse) GetValue() int64 {
@@ -9615,7 +9791,7 @@ type AiTenantServiceCreateProviderDraftRequest struct {
 
 func (x *AiTenantServiceCreateProviderDraftRequest) Reset() {
 	*x = AiTenantServiceCreateProviderDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[90]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9627,7 +9803,7 @@ func (x *AiTenantServiceCreateProviderDraftRequest) String() string {
 func (*AiTenantServiceCreateProviderDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateProviderDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[90]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9640,7 +9816,7 @@ func (x *AiTenantServiceCreateProviderDraftRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use AiTenantServiceCreateProviderDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateProviderDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{90}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *AiTenantServiceCreateProviderDraftRequest) GetId() string {
@@ -9700,7 +9876,7 @@ type AiTenantServiceCreateProviderDraftResponse struct {
 
 func (x *AiTenantServiceCreateProviderDraftResponse) Reset() {
 	*x = AiTenantServiceCreateProviderDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[91]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9712,7 +9888,7 @@ func (x *AiTenantServiceCreateProviderDraftResponse) String() string {
 func (*AiTenantServiceCreateProviderDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateProviderDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[91]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9725,7 +9901,7 @@ func (x *AiTenantServiceCreateProviderDraftResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use AiTenantServiceCreateProviderDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateProviderDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{91}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *AiTenantServiceCreateProviderDraftResponse) GetId() string {
@@ -9837,7 +10013,7 @@ type AiTenantServiceReplaceProviderDraftContentRequest struct {
 
 func (x *AiTenantServiceReplaceProviderDraftContentRequest) Reset() {
 	*x = AiTenantServiceReplaceProviderDraftContentRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[92]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9849,7 +10025,7 @@ func (x *AiTenantServiceReplaceProviderDraftContentRequest) String() string {
 func (*AiTenantServiceReplaceProviderDraftContentRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceReplaceProviderDraftContentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[92]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9862,7 +10038,7 @@ func (x *AiTenantServiceReplaceProviderDraftContentRequest) ProtoReflect() proto
 
 // Deprecated: Use AiTenantServiceReplaceProviderDraftContentRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceReplaceProviderDraftContentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{92}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *AiTenantServiceReplaceProviderDraftContentRequest) GetId() string {
@@ -9922,7 +10098,7 @@ type AiTenantServiceReplaceProviderDraftContentResponse struct {
 
 func (x *AiTenantServiceReplaceProviderDraftContentResponse) Reset() {
 	*x = AiTenantServiceReplaceProviderDraftContentResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[93]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9934,7 +10110,7 @@ func (x *AiTenantServiceReplaceProviderDraftContentResponse) String() string {
 func (*AiTenantServiceReplaceProviderDraftContentResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceReplaceProviderDraftContentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[93]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9947,7 +10123,7 @@ func (x *AiTenantServiceReplaceProviderDraftContentResponse) ProtoReflect() prot
 
 // Deprecated: Use AiTenantServiceReplaceProviderDraftContentResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceReplaceProviderDraftContentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{93}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *AiTenantServiceReplaceProviderDraftContentResponse) GetId() string {
@@ -10058,7 +10234,7 @@ type AiTenantServicePublishProviderDraftRequest struct {
 
 func (x *AiTenantServicePublishProviderDraftRequest) Reset() {
 	*x = AiTenantServicePublishProviderDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[94]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10070,7 +10246,7 @@ func (x *AiTenantServicePublishProviderDraftRequest) String() string {
 func (*AiTenantServicePublishProviderDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServicePublishProviderDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[94]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10083,7 +10259,7 @@ func (x *AiTenantServicePublishProviderDraftRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use AiTenantServicePublishProviderDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServicePublishProviderDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{94}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *AiTenantServicePublishProviderDraftRequest) GetId() string {
@@ -10136,7 +10312,7 @@ type AiTenantServicePublishProviderDraftResponse struct {
 
 func (x *AiTenantServicePublishProviderDraftResponse) Reset() {
 	*x = AiTenantServicePublishProviderDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[95]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10148,7 +10324,7 @@ func (x *AiTenantServicePublishProviderDraftResponse) String() string {
 func (*AiTenantServicePublishProviderDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServicePublishProviderDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[95]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10161,7 +10337,7 @@ func (x *AiTenantServicePublishProviderDraftResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use AiTenantServicePublishProviderDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServicePublishProviderDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{95}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *AiTenantServicePublishProviderDraftResponse) GetId() string {
@@ -10272,7 +10448,7 @@ type AiTenantServiceDiscardProviderDraftRequest struct {
 
 func (x *AiTenantServiceDiscardProviderDraftRequest) Reset() {
 	*x = AiTenantServiceDiscardProviderDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[96]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10284,7 +10460,7 @@ func (x *AiTenantServiceDiscardProviderDraftRequest) String() string {
 func (*AiTenantServiceDiscardProviderDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDiscardProviderDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[96]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10297,7 +10473,7 @@ func (x *AiTenantServiceDiscardProviderDraftRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use AiTenantServiceDiscardProviderDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDiscardProviderDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{96}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *AiTenantServiceDiscardProviderDraftRequest) GetId() string {
@@ -10350,7 +10526,7 @@ type AiTenantServiceDiscardProviderDraftResponse struct {
 
 func (x *AiTenantServiceDiscardProviderDraftResponse) Reset() {
 	*x = AiTenantServiceDiscardProviderDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[97]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10362,7 +10538,7 @@ func (x *AiTenantServiceDiscardProviderDraftResponse) String() string {
 func (*AiTenantServiceDiscardProviderDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDiscardProviderDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[97]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10375,7 +10551,7 @@ func (x *AiTenantServiceDiscardProviderDraftResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use AiTenantServiceDiscardProviderDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDiscardProviderDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{97}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *AiTenantServiceDiscardProviderDraftResponse) GetId() string {
@@ -10486,7 +10662,7 @@ type AiTenantServiceDeprecateProviderVersionRequest struct {
 
 func (x *AiTenantServiceDeprecateProviderVersionRequest) Reset() {
 	*x = AiTenantServiceDeprecateProviderVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[98]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10498,7 +10674,7 @@ func (x *AiTenantServiceDeprecateProviderVersionRequest) String() string {
 func (*AiTenantServiceDeprecateProviderVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDeprecateProviderVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[98]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10511,7 +10687,7 @@ func (x *AiTenantServiceDeprecateProviderVersionRequest) ProtoReflect() protoref
 
 // Deprecated: Use AiTenantServiceDeprecateProviderVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeprecateProviderVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{98}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *AiTenantServiceDeprecateProviderVersionRequest) GetId() string {
@@ -10557,7 +10733,7 @@ type AiTenantServiceDeprecateProviderVersionResponse struct {
 
 func (x *AiTenantServiceDeprecateProviderVersionResponse) Reset() {
 	*x = AiTenantServiceDeprecateProviderVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[99]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10569,7 +10745,7 @@ func (x *AiTenantServiceDeprecateProviderVersionResponse) String() string {
 func (*AiTenantServiceDeprecateProviderVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDeprecateProviderVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[99]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10582,7 +10758,7 @@ func (x *AiTenantServiceDeprecateProviderVersionResponse) ProtoReflect() protore
 
 // Deprecated: Use AiTenantServiceDeprecateProviderVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeprecateProviderVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{99}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *AiTenantServiceDeprecateProviderVersionResponse) GetId() string {
@@ -10695,7 +10871,7 @@ type AiTenantServiceActivateProviderVersionRequest struct {
 
 func (x *AiTenantServiceActivateProviderVersionRequest) Reset() {
 	*x = AiTenantServiceActivateProviderVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[100]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10707,7 +10883,7 @@ func (x *AiTenantServiceActivateProviderVersionRequest) String() string {
 func (*AiTenantServiceActivateProviderVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceActivateProviderVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[100]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10720,7 +10896,7 @@ func (x *AiTenantServiceActivateProviderVersionRequest) ProtoReflect() protorefl
 
 // Deprecated: Use AiTenantServiceActivateProviderVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceActivateProviderVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{100}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *AiTenantServiceActivateProviderVersionRequest) GetId() string {
@@ -10773,7 +10949,7 @@ type AiTenantServiceActivateProviderVersionResponse struct {
 
 func (x *AiTenantServiceActivateProviderVersionResponse) Reset() {
 	*x = AiTenantServiceActivateProviderVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[101]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10785,7 +10961,7 @@ func (x *AiTenantServiceActivateProviderVersionResponse) String() string {
 func (*AiTenantServiceActivateProviderVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceActivateProviderVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[101]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10798,7 +10974,7 @@ func (x *AiTenantServiceActivateProviderVersionResponse) ProtoReflect() protoref
 
 // Deprecated: Use AiTenantServiceActivateProviderVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceActivateProviderVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{101}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *AiTenantServiceActivateProviderVersionResponse) GetId() string {
@@ -10909,7 +11085,7 @@ type AiTenantServiceGetProviderVersionRequest struct {
 
 func (x *AiTenantServiceGetProviderVersionRequest) Reset() {
 	*x = AiTenantServiceGetProviderVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[102]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10921,7 +11097,7 @@ func (x *AiTenantServiceGetProviderVersionRequest) String() string {
 func (*AiTenantServiceGetProviderVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceGetProviderVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[102]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10934,7 +11110,7 @@ func (x *AiTenantServiceGetProviderVersionRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceGetProviderVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetProviderVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{102}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *AiTenantServiceGetProviderVersionRequest) GetId() string {
@@ -10984,7 +11160,7 @@ type AiTenantServiceGetProviderVersionResponse struct {
 
 func (x *AiTenantServiceGetProviderVersionResponse) Reset() {
 	*x = AiTenantServiceGetProviderVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[103]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10996,7 +11172,7 @@ func (x *AiTenantServiceGetProviderVersionResponse) String() string {
 func (*AiTenantServiceGetProviderVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceGetProviderVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[103]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11009,7 +11185,7 @@ func (x *AiTenantServiceGetProviderVersionResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use AiTenantServiceGetProviderVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetProviderVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{103}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *AiTenantServiceGetProviderVersionResponse) GetId() string {
@@ -11234,7 +11410,7 @@ type AiTenantServiceListProviderVersionsRequest struct {
 
 func (x *AiTenantServiceListProviderVersionsRequest) Reset() {
 	*x = AiTenantServiceListProviderVersionsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[104]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11246,7 +11422,7 @@ func (x *AiTenantServiceListProviderVersionsRequest) String() string {
 func (*AiTenantServiceListProviderVersionsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceListProviderVersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[104]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11259,7 +11435,7 @@ func (x *AiTenantServiceListProviderVersionsRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use AiTenantServiceListProviderVersionsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListProviderVersionsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{104}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *AiTenantServiceListProviderVersionsRequest) GetId() string {
@@ -11637,7 +11813,7 @@ type AiTenantServiceListProviderVersionsResponse struct {
 
 func (x *AiTenantServiceListProviderVersionsResponse) Reset() {
 	*x = AiTenantServiceListProviderVersionsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[105]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11649,7 +11825,7 @@ func (x *AiTenantServiceListProviderVersionsResponse) String() string {
 func (*AiTenantServiceListProviderVersionsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceListProviderVersionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[105]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11662,7 +11838,7 @@ func (x *AiTenantServiceListProviderVersionsResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use AiTenantServiceListProviderVersionsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListProviderVersionsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{105}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *AiTenantServiceListProviderVersionsResponse) GetData() []*ProviderVersionRowsItem {
@@ -11712,7 +11888,7 @@ type AiTenantServiceRestoreSkillRequest struct {
 
 func (x *AiTenantServiceRestoreSkillRequest) Reset() {
 	*x = AiTenantServiceRestoreSkillRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[106]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11724,7 +11900,7 @@ func (x *AiTenantServiceRestoreSkillRequest) String() string {
 func (*AiTenantServiceRestoreSkillRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceRestoreSkillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[106]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11737,7 +11913,7 @@ func (x *AiTenantServiceRestoreSkillRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use AiTenantServiceRestoreSkillRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceRestoreSkillRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{106}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *AiTenantServiceRestoreSkillRequest) GetRecordId() string {
@@ -11788,7 +11964,7 @@ type AiTenantServiceRestoreSkillResponse struct {
 
 func (x *AiTenantServiceRestoreSkillResponse) Reset() {
 	*x = AiTenantServiceRestoreSkillResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[107]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11800,7 +11976,7 @@ func (x *AiTenantServiceRestoreSkillResponse) String() string {
 func (*AiTenantServiceRestoreSkillResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceRestoreSkillResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[107]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11813,7 +11989,7 @@ func (x *AiTenantServiceRestoreSkillResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use AiTenantServiceRestoreSkillResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceRestoreSkillResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{107}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *AiTenantServiceRestoreSkillResponse) GetId() string {
@@ -11925,7 +12101,7 @@ type AiTenantServiceCreateSkillRequest struct {
 
 func (x *AiTenantServiceCreateSkillRequest) Reset() {
 	*x = AiTenantServiceCreateSkillRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[108]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11937,7 +12113,7 @@ func (x *AiTenantServiceCreateSkillRequest) String() string {
 func (*AiTenantServiceCreateSkillRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateSkillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[108]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11950,7 +12126,7 @@ func (x *AiTenantServiceCreateSkillRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AiTenantServiceCreateSkillRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateSkillRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{108}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *AiTenantServiceCreateSkillRequest) GetCode() string {
@@ -12022,7 +12198,7 @@ type AiTenantServiceCreateSkillResponse struct {
 
 func (x *AiTenantServiceCreateSkillResponse) Reset() {
 	*x = AiTenantServiceCreateSkillResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[109]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12034,7 +12210,7 @@ func (x *AiTenantServiceCreateSkillResponse) String() string {
 func (*AiTenantServiceCreateSkillResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateSkillResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[109]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12047,7 +12223,7 @@ func (x *AiTenantServiceCreateSkillResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use AiTenantServiceCreateSkillResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateSkillResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{109}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *AiTenantServiceCreateSkillResponse) GetId() string {
@@ -12151,7 +12327,7 @@ type AiTenantServiceGetSkillRequest struct {
 
 func (x *AiTenantServiceGetSkillRequest) Reset() {
 	*x = AiTenantServiceGetSkillRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[110]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12163,7 +12339,7 @@ func (x *AiTenantServiceGetSkillRequest) String() string {
 func (*AiTenantServiceGetSkillRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceGetSkillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[110]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12176,7 +12352,7 @@ func (x *AiTenantServiceGetSkillRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AiTenantServiceGetSkillRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetSkillRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{110}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *AiTenantServiceGetSkillRequest) GetId() string {
@@ -12220,7 +12396,7 @@ type AiTenantServiceGetSkillResponse struct {
 
 func (x *AiTenantServiceGetSkillResponse) Reset() {
 	*x = AiTenantServiceGetSkillResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[111]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12232,7 +12408,7 @@ func (x *AiTenantServiceGetSkillResponse) String() string {
 func (*AiTenantServiceGetSkillResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceGetSkillResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[111]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12245,7 +12421,7 @@ func (x *AiTenantServiceGetSkillResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AiTenantServiceGetSkillResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetSkillResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{111}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *AiTenantServiceGetSkillResponse) GetId() string {
@@ -12348,7 +12524,7 @@ type AiTenantServiceDeleteSkillsRequest struct {
 
 func (x *AiTenantServiceDeleteSkillsRequest) Reset() {
 	*x = AiTenantServiceDeleteSkillsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[112]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12360,7 +12536,7 @@ func (x *AiTenantServiceDeleteSkillsRequest) String() string {
 func (*AiTenantServiceDeleteSkillsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteSkillsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[112]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12373,7 +12549,7 @@ func (x *AiTenantServiceDeleteSkillsRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use AiTenantServiceDeleteSkillsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteSkillsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{112}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *AiTenantServiceDeleteSkillsRequest) GetIds() []string {
@@ -12392,7 +12568,7 @@ type AiTenantServiceDeleteSkillsResponse struct {
 
 func (x *AiTenantServiceDeleteSkillsResponse) Reset() {
 	*x = AiTenantServiceDeleteSkillsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[113]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12404,7 +12580,7 @@ func (x *AiTenantServiceDeleteSkillsResponse) String() string {
 func (*AiTenantServiceDeleteSkillsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteSkillsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[113]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12417,7 +12593,7 @@ func (x *AiTenantServiceDeleteSkillsResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use AiTenantServiceDeleteSkillsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteSkillsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{113}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *AiTenantServiceDeleteSkillsResponse) GetValue() int64 {
@@ -12507,7 +12683,7 @@ type AiTenantServiceListSkillsRequest struct {
 
 func (x *AiTenantServiceListSkillsRequest) Reset() {
 	*x = AiTenantServiceListSkillsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[114]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12519,7 +12695,7 @@ func (x *AiTenantServiceListSkillsRequest) String() string {
 func (*AiTenantServiceListSkillsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceListSkillsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[114]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12532,7 +12708,7 @@ func (x *AiTenantServiceListSkillsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AiTenantServiceListSkillsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListSkillsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{114}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *AiTenantServiceListSkillsRequest) GetId() string {
@@ -12805,7 +12981,7 @@ type AiTenantServiceListSkillsResponse struct {
 
 func (x *AiTenantServiceListSkillsResponse) Reset() {
 	*x = AiTenantServiceListSkillsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[115]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12817,7 +12993,7 @@ func (x *AiTenantServiceListSkillsResponse) String() string {
 func (*AiTenantServiceListSkillsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceListSkillsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[115]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12830,7 +13006,7 @@ func (x *AiTenantServiceListSkillsResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AiTenantServiceListSkillsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListSkillsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{115}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *AiTenantServiceListSkillsResponse) GetData() []*SkillRowsItem {
@@ -12877,7 +13053,7 @@ type AiTenantServiceEnableSkillsRequest struct {
 
 func (x *AiTenantServiceEnableSkillsRequest) Reset() {
 	*x = AiTenantServiceEnableSkillsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[116]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12889,7 +13065,7 @@ func (x *AiTenantServiceEnableSkillsRequest) String() string {
 func (*AiTenantServiceEnableSkillsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceEnableSkillsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[116]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12902,7 +13078,7 @@ func (x *AiTenantServiceEnableSkillsRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use AiTenantServiceEnableSkillsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceEnableSkillsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{116}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *AiTenantServiceEnableSkillsRequest) GetIds() []string {
@@ -12921,7 +13097,7 @@ type AiTenantServiceEnableSkillsResponse struct {
 
 func (x *AiTenantServiceEnableSkillsResponse) Reset() {
 	*x = AiTenantServiceEnableSkillsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[117]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12933,7 +13109,7 @@ func (x *AiTenantServiceEnableSkillsResponse) String() string {
 func (*AiTenantServiceEnableSkillsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceEnableSkillsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[117]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12946,7 +13122,7 @@ func (x *AiTenantServiceEnableSkillsResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use AiTenantServiceEnableSkillsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceEnableSkillsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{117}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *AiTenantServiceEnableSkillsResponse) GetValue() int64 {
@@ -12965,7 +13141,7 @@ type AiTenantServiceDisableSkillsRequest struct {
 
 func (x *AiTenantServiceDisableSkillsRequest) Reset() {
 	*x = AiTenantServiceDisableSkillsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[118]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12977,7 +13153,7 @@ func (x *AiTenantServiceDisableSkillsRequest) String() string {
 func (*AiTenantServiceDisableSkillsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDisableSkillsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[118]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12990,7 +13166,7 @@ func (x *AiTenantServiceDisableSkillsRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use AiTenantServiceDisableSkillsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDisableSkillsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{118}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *AiTenantServiceDisableSkillsRequest) GetIds() []string {
@@ -13009,7 +13185,7 @@ type AiTenantServiceDisableSkillsResponse struct {
 
 func (x *AiTenantServiceDisableSkillsResponse) Reset() {
 	*x = AiTenantServiceDisableSkillsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[119]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13021,7 +13197,7 @@ func (x *AiTenantServiceDisableSkillsResponse) String() string {
 func (*AiTenantServiceDisableSkillsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDisableSkillsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[119]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13034,7 +13210,7 @@ func (x *AiTenantServiceDisableSkillsResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AiTenantServiceDisableSkillsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDisableSkillsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{119}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *AiTenantServiceDisableSkillsResponse) GetValue() int64 {
@@ -13055,7 +13231,7 @@ type AiTenantServiceCreateSkillDraftRequest struct {
 
 func (x *AiTenantServiceCreateSkillDraftRequest) Reset() {
 	*x = AiTenantServiceCreateSkillDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[120]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13067,7 +13243,7 @@ func (x *AiTenantServiceCreateSkillDraftRequest) String() string {
 func (*AiTenantServiceCreateSkillDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateSkillDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[120]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13080,7 +13256,7 @@ func (x *AiTenantServiceCreateSkillDraftRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceCreateSkillDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateSkillDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{120}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *AiTenantServiceCreateSkillDraftRequest) GetId() string {
@@ -13138,7 +13314,7 @@ type AiTenantServiceCreateSkillDraftResponse struct {
 
 func (x *AiTenantServiceCreateSkillDraftResponse) Reset() {
 	*x = AiTenantServiceCreateSkillDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[121]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13150,7 +13326,7 @@ func (x *AiTenantServiceCreateSkillDraftResponse) String() string {
 func (*AiTenantServiceCreateSkillDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateSkillDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[121]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13163,7 +13339,7 @@ func (x *AiTenantServiceCreateSkillDraftResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceCreateSkillDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateSkillDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{121}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *AiTenantServiceCreateSkillDraftResponse) GetId() string {
@@ -13268,7 +13444,7 @@ type AiTenantServiceReplaceSkillDraftContentRequest struct {
 
 func (x *AiTenantServiceReplaceSkillDraftContentRequest) Reset() {
 	*x = AiTenantServiceReplaceSkillDraftContentRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[122]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13280,7 +13456,7 @@ func (x *AiTenantServiceReplaceSkillDraftContentRequest) String() string {
 func (*AiTenantServiceReplaceSkillDraftContentRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceReplaceSkillDraftContentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[122]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13293,7 +13469,7 @@ func (x *AiTenantServiceReplaceSkillDraftContentRequest) ProtoReflect() protoref
 
 // Deprecated: Use AiTenantServiceReplaceSkillDraftContentRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceReplaceSkillDraftContentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{122}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *AiTenantServiceReplaceSkillDraftContentRequest) GetId() string {
@@ -13351,7 +13527,7 @@ type AiTenantServiceReplaceSkillDraftContentResponse struct {
 
 func (x *AiTenantServiceReplaceSkillDraftContentResponse) Reset() {
 	*x = AiTenantServiceReplaceSkillDraftContentResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[123]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13363,7 +13539,7 @@ func (x *AiTenantServiceReplaceSkillDraftContentResponse) String() string {
 func (*AiTenantServiceReplaceSkillDraftContentResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceReplaceSkillDraftContentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[123]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13376,7 +13552,7 @@ func (x *AiTenantServiceReplaceSkillDraftContentResponse) ProtoReflect() protore
 
 // Deprecated: Use AiTenantServiceReplaceSkillDraftContentResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceReplaceSkillDraftContentResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{123}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *AiTenantServiceReplaceSkillDraftContentResponse) GetId() string {
@@ -13480,7 +13656,7 @@ type AiTenantServicePublishSkillDraftRequest struct {
 
 func (x *AiTenantServicePublishSkillDraftRequest) Reset() {
 	*x = AiTenantServicePublishSkillDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[124]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13492,7 +13668,7 @@ func (x *AiTenantServicePublishSkillDraftRequest) String() string {
 func (*AiTenantServicePublishSkillDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServicePublishSkillDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[124]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13505,7 +13681,7 @@ func (x *AiTenantServicePublishSkillDraftRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServicePublishSkillDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServicePublishSkillDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{124}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *AiTenantServicePublishSkillDraftRequest) GetId() string {
@@ -13556,7 +13732,7 @@ type AiTenantServicePublishSkillDraftResponse struct {
 
 func (x *AiTenantServicePublishSkillDraftResponse) Reset() {
 	*x = AiTenantServicePublishSkillDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[125]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13568,7 +13744,7 @@ func (x *AiTenantServicePublishSkillDraftResponse) String() string {
 func (*AiTenantServicePublishSkillDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServicePublishSkillDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[125]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13581,7 +13757,7 @@ func (x *AiTenantServicePublishSkillDraftResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServicePublishSkillDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServicePublishSkillDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{125}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *AiTenantServicePublishSkillDraftResponse) GetId() string {
@@ -13685,7 +13861,7 @@ type AiTenantServiceDiscardSkillDraftRequest struct {
 
 func (x *AiTenantServiceDiscardSkillDraftRequest) Reset() {
 	*x = AiTenantServiceDiscardSkillDraftRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[126]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13697,7 +13873,7 @@ func (x *AiTenantServiceDiscardSkillDraftRequest) String() string {
 func (*AiTenantServiceDiscardSkillDraftRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDiscardSkillDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[126]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13710,7 +13886,7 @@ func (x *AiTenantServiceDiscardSkillDraftRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceDiscardSkillDraftRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDiscardSkillDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{126}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *AiTenantServiceDiscardSkillDraftRequest) GetId() string {
@@ -13761,7 +13937,7 @@ type AiTenantServiceDiscardSkillDraftResponse struct {
 
 func (x *AiTenantServiceDiscardSkillDraftResponse) Reset() {
 	*x = AiTenantServiceDiscardSkillDraftResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[127]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13773,7 +13949,7 @@ func (x *AiTenantServiceDiscardSkillDraftResponse) String() string {
 func (*AiTenantServiceDiscardSkillDraftResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDiscardSkillDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[127]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13786,7 +13962,7 @@ func (x *AiTenantServiceDiscardSkillDraftResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceDiscardSkillDraftResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDiscardSkillDraftResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{127}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *AiTenantServiceDiscardSkillDraftResponse) GetId() string {
@@ -13890,7 +14066,7 @@ type AiTenantServiceDeprecateSkillVersionRequest struct {
 
 func (x *AiTenantServiceDeprecateSkillVersionRequest) Reset() {
 	*x = AiTenantServiceDeprecateSkillVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[128]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13902,7 +14078,7 @@ func (x *AiTenantServiceDeprecateSkillVersionRequest) String() string {
 func (*AiTenantServiceDeprecateSkillVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDeprecateSkillVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[128]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13915,7 +14091,7 @@ func (x *AiTenantServiceDeprecateSkillVersionRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use AiTenantServiceDeprecateSkillVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeprecateSkillVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{128}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *AiTenantServiceDeprecateSkillVersionRequest) GetId() string {
@@ -13959,7 +14135,7 @@ type AiTenantServiceDeprecateSkillVersionResponse struct {
 
 func (x *AiTenantServiceDeprecateSkillVersionResponse) Reset() {
 	*x = AiTenantServiceDeprecateSkillVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[129]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13971,7 +14147,7 @@ func (x *AiTenantServiceDeprecateSkillVersionResponse) String() string {
 func (*AiTenantServiceDeprecateSkillVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDeprecateSkillVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[129]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13984,7 +14160,7 @@ func (x *AiTenantServiceDeprecateSkillVersionResponse) ProtoReflect() protorefle
 
 // Deprecated: Use AiTenantServiceDeprecateSkillVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeprecateSkillVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{129}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *AiTenantServiceDeprecateSkillVersionResponse) GetId() string {
@@ -14090,7 +14266,7 @@ type AiTenantServiceActivateSkillVersionRequest struct {
 
 func (x *AiTenantServiceActivateSkillVersionRequest) Reset() {
 	*x = AiTenantServiceActivateSkillVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[130]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14102,7 +14278,7 @@ func (x *AiTenantServiceActivateSkillVersionRequest) String() string {
 func (*AiTenantServiceActivateSkillVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceActivateSkillVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[130]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14115,7 +14291,7 @@ func (x *AiTenantServiceActivateSkillVersionRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use AiTenantServiceActivateSkillVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceActivateSkillVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{130}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *AiTenantServiceActivateSkillVersionRequest) GetId() string {
@@ -14166,7 +14342,7 @@ type AiTenantServiceActivateSkillVersionResponse struct {
 
 func (x *AiTenantServiceActivateSkillVersionResponse) Reset() {
 	*x = AiTenantServiceActivateSkillVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[131]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14178,7 +14354,7 @@ func (x *AiTenantServiceActivateSkillVersionResponse) String() string {
 func (*AiTenantServiceActivateSkillVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceActivateSkillVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[131]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14191,7 +14367,7 @@ func (x *AiTenantServiceActivateSkillVersionResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use AiTenantServiceActivateSkillVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceActivateSkillVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{131}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *AiTenantServiceActivateSkillVersionResponse) GetId() string {
@@ -14295,7 +14471,7 @@ type AiTenantServiceGetSkillVersionRequest struct {
 
 func (x *AiTenantServiceGetSkillVersionRequest) Reset() {
 	*x = AiTenantServiceGetSkillVersionRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[132]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14307,7 +14483,7 @@ func (x *AiTenantServiceGetSkillVersionRequest) String() string {
 func (*AiTenantServiceGetSkillVersionRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceGetSkillVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[132]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14320,7 +14496,7 @@ func (x *AiTenantServiceGetSkillVersionRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiTenantServiceGetSkillVersionRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetSkillVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{132}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *AiTenantServiceGetSkillVersionRequest) GetId() string {
@@ -14368,7 +14544,7 @@ type AiTenantServiceGetSkillVersionResponse struct {
 
 func (x *AiTenantServiceGetSkillVersionResponse) Reset() {
 	*x = AiTenantServiceGetSkillVersionResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[133]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14380,7 +14556,7 @@ func (x *AiTenantServiceGetSkillVersionResponse) String() string {
 func (*AiTenantServiceGetSkillVersionResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceGetSkillVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[133]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14393,7 +14569,7 @@ func (x *AiTenantServiceGetSkillVersionResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceGetSkillVersionResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetSkillVersionResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{133}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *AiTenantServiceGetSkillVersionResponse) GetId() string {
@@ -14613,7 +14789,7 @@ type AiTenantServiceListSkillVersionsRequest struct {
 
 func (x *AiTenantServiceListSkillVersionsRequest) Reset() {
 	*x = AiTenantServiceListSkillVersionsRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[134]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14625,7 +14801,7 @@ func (x *AiTenantServiceListSkillVersionsRequest) String() string {
 func (*AiTenantServiceListSkillVersionsRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceListSkillVersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[134]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14638,7 +14814,7 @@ func (x *AiTenantServiceListSkillVersionsRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceListSkillVersionsRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListSkillVersionsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{134}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *AiTenantServiceListSkillVersionsRequest) GetId() string {
@@ -15023,7 +15199,7 @@ type AiTenantServiceListSkillVersionsResponse struct {
 
 func (x *AiTenantServiceListSkillVersionsResponse) Reset() {
 	*x = AiTenantServiceListSkillVersionsResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[135]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15035,7 +15211,7 @@ func (x *AiTenantServiceListSkillVersionsResponse) String() string {
 func (*AiTenantServiceListSkillVersionsResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceListSkillVersionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[135]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15048,7 +15224,7 @@ func (x *AiTenantServiceListSkillVersionsResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceListSkillVersionsResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListSkillVersionsResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{135}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *AiTenantServiceListSkillVersionsResponse) GetData() []*SkillVersionRowsItem {
@@ -15098,7 +15274,7 @@ type AiTenantServiceRestoreVoiceToneRequest struct {
 
 func (x *AiTenantServiceRestoreVoiceToneRequest) Reset() {
 	*x = AiTenantServiceRestoreVoiceToneRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[136]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15110,7 +15286,7 @@ func (x *AiTenantServiceRestoreVoiceToneRequest) String() string {
 func (*AiTenantServiceRestoreVoiceToneRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceRestoreVoiceToneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[136]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15123,7 +15299,7 @@ func (x *AiTenantServiceRestoreVoiceToneRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceRestoreVoiceToneRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceRestoreVoiceToneRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{136}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *AiTenantServiceRestoreVoiceToneRequest) GetRecordId() string {
@@ -15190,7 +15366,7 @@ type AiTenantServiceRestoreVoiceToneResponse struct {
 
 func (x *AiTenantServiceRestoreVoiceToneResponse) Reset() {
 	*x = AiTenantServiceRestoreVoiceToneResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[137]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15202,7 +15378,7 @@ func (x *AiTenantServiceRestoreVoiceToneResponse) String() string {
 func (*AiTenantServiceRestoreVoiceToneResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceRestoreVoiceToneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[137]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15215,7 +15391,7 @@ func (x *AiTenantServiceRestoreVoiceToneResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceRestoreVoiceToneResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceRestoreVoiceToneResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{137}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *AiTenantServiceRestoreVoiceToneResponse) GetId() string {
@@ -15405,7 +15581,7 @@ type AiTenantServiceCreateVoiceToneRequest struct {
 
 func (x *AiTenantServiceCreateVoiceToneRequest) Reset() {
 	*x = AiTenantServiceCreateVoiceToneRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[138]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15417,7 +15593,7 @@ func (x *AiTenantServiceCreateVoiceToneRequest) String() string {
 func (*AiTenantServiceCreateVoiceToneRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateVoiceToneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[138]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15430,7 +15606,7 @@ func (x *AiTenantServiceCreateVoiceToneRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiTenantServiceCreateVoiceToneRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateVoiceToneRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{138}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *AiTenantServiceCreateVoiceToneRequest) GetCode() string {
@@ -15595,7 +15771,7 @@ type AiTenantServiceCreateVoiceToneResponse struct {
 
 func (x *AiTenantServiceCreateVoiceToneResponse) Reset() {
 	*x = AiTenantServiceCreateVoiceToneResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[139]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15607,7 +15783,7 @@ func (x *AiTenantServiceCreateVoiceToneResponse) String() string {
 func (*AiTenantServiceCreateVoiceToneResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceCreateVoiceToneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[139]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15620,7 +15796,7 @@ func (x *AiTenantServiceCreateVoiceToneResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceCreateVoiceToneResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceCreateVoiceToneResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{139}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *AiTenantServiceCreateVoiceToneResponse) GetId() string {
@@ -15810,7 +15986,7 @@ type AiTenantServiceUpdateVoiceToneRequest struct {
 
 func (x *AiTenantServiceUpdateVoiceToneRequest) Reset() {
 	*x = AiTenantServiceUpdateVoiceToneRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[140]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15822,7 +15998,7 @@ func (x *AiTenantServiceUpdateVoiceToneRequest) String() string {
 func (*AiTenantServiceUpdateVoiceToneRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceUpdateVoiceToneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[140]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15835,7 +16011,7 @@ func (x *AiTenantServiceUpdateVoiceToneRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiTenantServiceUpdateVoiceToneRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceUpdateVoiceToneRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{140}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *AiTenantServiceUpdateVoiceToneRequest) GetId() string {
@@ -16000,7 +16176,7 @@ type AiTenantServiceUpdateVoiceToneResponse struct {
 
 func (x *AiTenantServiceUpdateVoiceToneResponse) Reset() {
 	*x = AiTenantServiceUpdateVoiceToneResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[141]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16012,7 +16188,7 @@ func (x *AiTenantServiceUpdateVoiceToneResponse) String() string {
 func (*AiTenantServiceUpdateVoiceToneResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceUpdateVoiceToneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[141]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16025,7 +16201,7 @@ func (x *AiTenantServiceUpdateVoiceToneResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceUpdateVoiceToneResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceUpdateVoiceToneResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{141}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *AiTenantServiceUpdateVoiceToneResponse) GetId() string {
@@ -16185,7 +16361,7 @@ type AiTenantServiceGetVoiceToneRequest struct {
 
 func (x *AiTenantServiceGetVoiceToneRequest) Reset() {
 	*x = AiTenantServiceGetVoiceToneRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[142]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16197,7 +16373,7 @@ func (x *AiTenantServiceGetVoiceToneRequest) String() string {
 func (*AiTenantServiceGetVoiceToneRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceGetVoiceToneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[142]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16210,7 +16386,7 @@ func (x *AiTenantServiceGetVoiceToneRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use AiTenantServiceGetVoiceToneRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetVoiceToneRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{142}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *AiTenantServiceGetVoiceToneRequest) GetId() string {
@@ -16270,7 +16446,7 @@ type AiTenantServiceGetVoiceToneResponse struct {
 
 func (x *AiTenantServiceGetVoiceToneResponse) Reset() {
 	*x = AiTenantServiceGetVoiceToneResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[143]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16282,7 +16458,7 @@ func (x *AiTenantServiceGetVoiceToneResponse) String() string {
 func (*AiTenantServiceGetVoiceToneResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceGetVoiceToneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[143]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16295,7 +16471,7 @@ func (x *AiTenantServiceGetVoiceToneResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use AiTenantServiceGetVoiceToneResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceGetVoiceToneResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{143}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *AiTenantServiceGetVoiceToneResponse) GetId() string {
@@ -16454,7 +16630,7 @@ type AiTenantServiceDeleteVoiceTonesRequest struct {
 
 func (x *AiTenantServiceDeleteVoiceTonesRequest) Reset() {
 	*x = AiTenantServiceDeleteVoiceTonesRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[144]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16466,7 +16642,7 @@ func (x *AiTenantServiceDeleteVoiceTonesRequest) String() string {
 func (*AiTenantServiceDeleteVoiceTonesRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteVoiceTonesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[144]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16479,7 +16655,7 @@ func (x *AiTenantServiceDeleteVoiceTonesRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceDeleteVoiceTonesRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteVoiceTonesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{144}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *AiTenantServiceDeleteVoiceTonesRequest) GetIds() []string {
@@ -16498,7 +16674,7 @@ type AiTenantServiceDeleteVoiceTonesResponse struct {
 
 func (x *AiTenantServiceDeleteVoiceTonesResponse) Reset() {
 	*x = AiTenantServiceDeleteVoiceTonesResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[145]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16510,7 +16686,7 @@ func (x *AiTenantServiceDeleteVoiceTonesResponse) String() string {
 func (*AiTenantServiceDeleteVoiceTonesResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDeleteVoiceTonesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[145]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16523,7 +16699,7 @@ func (x *AiTenantServiceDeleteVoiceTonesResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceDeleteVoiceTonesResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDeleteVoiceTonesResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{145}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *AiTenantServiceDeleteVoiceTonesResponse) GetValue() int64 {
@@ -16641,7 +16817,7 @@ type AiTenantServiceListVoiceTonesRequest struct {
 
 func (x *AiTenantServiceListVoiceTonesRequest) Reset() {
 	*x = AiTenantServiceListVoiceTonesRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[146]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16653,7 +16829,7 @@ func (x *AiTenantServiceListVoiceTonesRequest) String() string {
 func (*AiTenantServiceListVoiceTonesRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceListVoiceTonesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[146]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16666,7 +16842,7 @@ func (x *AiTenantServiceListVoiceTonesRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AiTenantServiceListVoiceTonesRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListVoiceTonesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{146}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *AiTenantServiceListVoiceTonesRequest) GetId() string {
@@ -17037,7 +17213,7 @@ type AiTenantServiceListVoiceTonesResponse struct {
 
 func (x *AiTenantServiceListVoiceTonesResponse) Reset() {
 	*x = AiTenantServiceListVoiceTonesResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[147]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17049,7 +17225,7 @@ func (x *AiTenantServiceListVoiceTonesResponse) String() string {
 func (*AiTenantServiceListVoiceTonesResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceListVoiceTonesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[147]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17062,7 +17238,7 @@ func (x *AiTenantServiceListVoiceTonesResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AiTenantServiceListVoiceTonesResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceListVoiceTonesResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{147}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *AiTenantServiceListVoiceTonesResponse) GetData() []*VoiceToneDetailReply {
@@ -17109,7 +17285,7 @@ type AiTenantServiceEnableVoiceTonesRequest struct {
 
 func (x *AiTenantServiceEnableVoiceTonesRequest) Reset() {
 	*x = AiTenantServiceEnableVoiceTonesRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[148]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17121,7 +17297,7 @@ func (x *AiTenantServiceEnableVoiceTonesRequest) String() string {
 func (*AiTenantServiceEnableVoiceTonesRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceEnableVoiceTonesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[148]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17134,7 +17310,7 @@ func (x *AiTenantServiceEnableVoiceTonesRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AiTenantServiceEnableVoiceTonesRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceEnableVoiceTonesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{148}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *AiTenantServiceEnableVoiceTonesRequest) GetIds() []string {
@@ -17153,7 +17329,7 @@ type AiTenantServiceEnableVoiceTonesResponse struct {
 
 func (x *AiTenantServiceEnableVoiceTonesResponse) Reset() {
 	*x = AiTenantServiceEnableVoiceTonesResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[149]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17165,7 +17341,7 @@ func (x *AiTenantServiceEnableVoiceTonesResponse) String() string {
 func (*AiTenantServiceEnableVoiceTonesResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceEnableVoiceTonesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[149]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17178,7 +17354,7 @@ func (x *AiTenantServiceEnableVoiceTonesResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceEnableVoiceTonesResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceEnableVoiceTonesResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{149}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *AiTenantServiceEnableVoiceTonesResponse) GetValue() int64 {
@@ -17197,7 +17373,7 @@ type AiTenantServiceDisableVoiceTonesRequest struct {
 
 func (x *AiTenantServiceDisableVoiceTonesRequest) Reset() {
 	*x = AiTenantServiceDisableVoiceTonesRequest{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[150]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17209,7 +17385,7 @@ func (x *AiTenantServiceDisableVoiceTonesRequest) String() string {
 func (*AiTenantServiceDisableVoiceTonesRequest) ProtoMessage() {}
 
 func (x *AiTenantServiceDisableVoiceTonesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[150]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17222,7 +17398,7 @@ func (x *AiTenantServiceDisableVoiceTonesRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AiTenantServiceDisableVoiceTonesRequest.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDisableVoiceTonesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{150}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *AiTenantServiceDisableVoiceTonesRequest) GetIds() []string {
@@ -17241,7 +17417,7 @@ type AiTenantServiceDisableVoiceTonesResponse struct {
 
 func (x *AiTenantServiceDisableVoiceTonesResponse) Reset() {
 	*x = AiTenantServiceDisableVoiceTonesResponse{}
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[151]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17253,7 +17429,7 @@ func (x *AiTenantServiceDisableVoiceTonesResponse) String() string {
 func (*AiTenantServiceDisableVoiceTonesResponse) ProtoMessage() {}
 
 func (x *AiTenantServiceDisableVoiceTonesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[151]
+	mi := &file_shared_ai_v1_message_auto_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17266,7 +17442,7 @@ func (x *AiTenantServiceDisableVoiceTonesResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AiTenantServiceDisableVoiceTonesResponse.ProtoReflect.Descriptor instead.
 func (*AiTenantServiceDisableVoiceTonesResponse) Descriptor() ([]byte, []int) {
-	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{151}
+	return file_shared_ai_v1_message_auto_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *AiTenantServiceDisableVoiceTonesResponse) GetValue() int64 {
@@ -17372,6 +17548,16 @@ const file_shared_ai_v1_message_auto_proto_rawDesc = "" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
 	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\";\n" +
 	"#AiTenantServiceDeleteAgentsResponse\x12\x14\n" +
+	"\x05value\x18\x01 \x01(\x03R\x05value\"B\n" +
+	"\"AiTenantServiceEnableAgentsRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\";\n" +
+	"#AiTenantServiceEnableAgentsResponse\x12\x14\n" +
+	"\x05value\x18\x01 \x01(\x03R\x05value\"C\n" +
+	"#AiTenantServiceDisableAgentsRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"<\n" +
+	"$AiTenantServiceDisableAgentsResponse\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\x03R\x05value\"\xdf\x02\n" +
 	"&AiTenantServiceCreateAgentDraftRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x128\n" +
@@ -19665,7 +19851,7 @@ func file_shared_ai_v1_message_auto_proto_rawDescGZIP() []byte {
 	return file_shared_ai_v1_message_auto_proto_rawDescData
 }
 
-var file_shared_ai_v1_message_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 152)
+var file_shared_ai_v1_message_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 156)
 var file_shared_ai_v1_message_auto_proto_goTypes = []any{
 	(*AiTenantServiceHealthRequest)(nil),                         // 0: shared.ai.v1.AiTenantServiceHealthRequest
 	(*AiTenantServiceHealthResponse)(nil),                        // 1: shared.ai.v1.AiTenantServiceHealthResponse
@@ -19679,471 +19865,475 @@ var file_shared_ai_v1_message_auto_proto_goTypes = []any{
 	(*AiTenantServiceGetAgentResponse)(nil),                      // 9: shared.ai.v1.AiTenantServiceGetAgentResponse
 	(*AiTenantServiceDeleteAgentsRequest)(nil),                   // 10: shared.ai.v1.AiTenantServiceDeleteAgentsRequest
 	(*AiTenantServiceDeleteAgentsResponse)(nil),                  // 11: shared.ai.v1.AiTenantServiceDeleteAgentsResponse
-	(*AiTenantServiceCreateAgentDraftRequest)(nil),               // 12: shared.ai.v1.AiTenantServiceCreateAgentDraftRequest
-	(*AiTenantServiceCreateAgentDraftResponse)(nil),              // 13: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse
-	(*AiTenantServiceReviseAgentDraftRequest)(nil),               // 14: shared.ai.v1.AiTenantServiceReviseAgentDraftRequest
-	(*AiTenantServiceReviseAgentDraftResponse)(nil),              // 15: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse
-	(*AiTenantServicePublishAgentDraftRequest)(nil),              // 16: shared.ai.v1.AiTenantServicePublishAgentDraftRequest
-	(*AiTenantServicePublishAgentDraftResponse)(nil),             // 17: shared.ai.v1.AiTenantServicePublishAgentDraftResponse
-	(*AiTenantServiceDiscardAgentDraftRequest)(nil),              // 18: shared.ai.v1.AiTenantServiceDiscardAgentDraftRequest
-	(*AiTenantServiceDiscardAgentDraftResponse)(nil),             // 19: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse
-	(*AiTenantServiceDeprecateAgentVersionRequest)(nil),          // 20: shared.ai.v1.AiTenantServiceDeprecateAgentVersionRequest
-	(*AiTenantServiceDeprecateAgentVersionResponse)(nil),         // 21: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse
-	(*AiTenantServiceActivateAgentVersionRequest)(nil),           // 22: shared.ai.v1.AiTenantServiceActivateAgentVersionRequest
-	(*AiTenantServiceActivateAgentVersionResponse)(nil),          // 23: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse
-	(*AiTenantServiceGetAgentVersionRequest)(nil),                // 24: shared.ai.v1.AiTenantServiceGetAgentVersionRequest
-	(*AiTenantServiceGetAgentVersionResponse)(nil),               // 25: shared.ai.v1.AiTenantServiceGetAgentVersionResponse
-	(*AiTenantServiceListAgentVersionsRequest)(nil),              // 26: shared.ai.v1.AiTenantServiceListAgentVersionsRequest
-	(*AiTenantServiceListAgentVersionsResponse)(nil),             // 27: shared.ai.v1.AiTenantServiceListAgentVersionsResponse
-	(*AiTenantServiceRestoreAiWorkflowRequest)(nil),              // 28: shared.ai.v1.AiTenantServiceRestoreAiWorkflowRequest
-	(*AiTenantServiceRestoreAiWorkflowResponse)(nil),             // 29: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse
-	(*AiTenantServiceCreateAiWorkflowRequest)(nil),               // 30: shared.ai.v1.AiTenantServiceCreateAiWorkflowRequest
-	(*AiTenantServiceCreateAiWorkflowResponse)(nil),              // 31: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse
-	(*AiTenantServiceGetAiWorkflowRequest)(nil),                  // 32: shared.ai.v1.AiTenantServiceGetAiWorkflowRequest
-	(*AiTenantServiceGetAiWorkflowResponse)(nil),                 // 33: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse
-	(*AiTenantServiceDeleteAiWorkflowsRequest)(nil),              // 34: shared.ai.v1.AiTenantServiceDeleteAiWorkflowsRequest
-	(*AiTenantServiceDeleteAiWorkflowsResponse)(nil),             // 35: shared.ai.v1.AiTenantServiceDeleteAiWorkflowsResponse
-	(*AiTenantServiceListAiWorkflowsRequest)(nil),                // 36: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest
-	(*AiTenantServiceListAiWorkflowsResponse)(nil),               // 37: shared.ai.v1.AiTenantServiceListAiWorkflowsResponse
-	(*AiTenantServiceEnableAiWorkflowsRequest)(nil),              // 38: shared.ai.v1.AiTenantServiceEnableAiWorkflowsRequest
-	(*AiTenantServiceEnableAiWorkflowsResponse)(nil),             // 39: shared.ai.v1.AiTenantServiceEnableAiWorkflowsResponse
-	(*AiTenantServiceDisableAiWorkflowsRequest)(nil),             // 40: shared.ai.v1.AiTenantServiceDisableAiWorkflowsRequest
-	(*AiTenantServiceDisableAiWorkflowsResponse)(nil),            // 41: shared.ai.v1.AiTenantServiceDisableAiWorkflowsResponse
-	(*AiTenantServiceCreateAiWorkflowDraftRequest)(nil),          // 42: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftRequest
-	(*AiTenantServiceCreateAiWorkflowDraftResponse)(nil),         // 43: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse
-	(*AiTenantServiceReplaceAiWorkflowDraftContentRequest)(nil),  // 44: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentRequest
-	(*AiTenantServiceReplaceAiWorkflowDraftContentResponse)(nil), // 45: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse
-	(*AiTenantServicePublishAiWorkflowDraftRequest)(nil),         // 46: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftRequest
-	(*AiTenantServicePublishAiWorkflowDraftResponse)(nil),        // 47: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse
-	(*AiTenantServiceDiscardAiWorkflowDraftRequest)(nil),         // 48: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftRequest
-	(*AiTenantServiceDiscardAiWorkflowDraftResponse)(nil),        // 49: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse
-	(*AiTenantServiceDeprecateAiWorkflowVersionRequest)(nil),     // 50: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionRequest
-	(*AiTenantServiceDeprecateAiWorkflowVersionResponse)(nil),    // 51: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse
-	(*AiTenantServiceActivateAiWorkflowVersionRequest)(nil),      // 52: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionRequest
-	(*AiTenantServiceActivateAiWorkflowVersionResponse)(nil),     // 53: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse
-	(*AiTenantServiceGetAiWorkflowVersionRequest)(nil),           // 54: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionRequest
-	(*AiTenantServiceGetAiWorkflowVersionResponse)(nil),          // 55: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse
-	(*AiTenantServiceListAiWorkflowVersionsRequest)(nil),         // 56: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest
-	(*AiTenantServiceListAiWorkflowVersionsResponse)(nil),        // 57: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsResponse
-	(*AiTenantServiceRestoreDigitalHumanRequest)(nil),            // 58: shared.ai.v1.AiTenantServiceRestoreDigitalHumanRequest
-	(*AiTenantServiceRestoreDigitalHumanResponse)(nil),           // 59: shared.ai.v1.AiTenantServiceRestoreDigitalHumanResponse
-	(*AiTenantServiceCreateDigitalHumanRequest)(nil),             // 60: shared.ai.v1.AiTenantServiceCreateDigitalHumanRequest
-	(*AiTenantServiceCreateDigitalHumanResponse)(nil),            // 61: shared.ai.v1.AiTenantServiceCreateDigitalHumanResponse
-	(*AiTenantServiceUpdateDigitalHumanRequest)(nil),             // 62: shared.ai.v1.AiTenantServiceUpdateDigitalHumanRequest
-	(*AiTenantServiceUpdateDigitalHumanResponse)(nil),            // 63: shared.ai.v1.AiTenantServiceUpdateDigitalHumanResponse
-	(*AiTenantServiceGetDigitalHumanRequest)(nil),                // 64: shared.ai.v1.AiTenantServiceGetDigitalHumanRequest
-	(*AiTenantServiceGetDigitalHumanResponse)(nil),               // 65: shared.ai.v1.AiTenantServiceGetDigitalHumanResponse
-	(*AiTenantServiceDeleteDigitalHumansRequest)(nil),            // 66: shared.ai.v1.AiTenantServiceDeleteDigitalHumansRequest
-	(*AiTenantServiceDeleteDigitalHumansResponse)(nil),           // 67: shared.ai.v1.AiTenantServiceDeleteDigitalHumansResponse
-	(*AiTenantServiceListDigitalHumansRequest)(nil),              // 68: shared.ai.v1.AiTenantServiceListDigitalHumansRequest
-	(*AiTenantServiceListDigitalHumansResponse)(nil),             // 69: shared.ai.v1.AiTenantServiceListDigitalHumansResponse
-	(*AiTenantServiceEnableDigitalHumansRequest)(nil),            // 70: shared.ai.v1.AiTenantServiceEnableDigitalHumansRequest
-	(*AiTenantServiceEnableDigitalHumansResponse)(nil),           // 71: shared.ai.v1.AiTenantServiceEnableDigitalHumansResponse
-	(*AiTenantServiceDisableDigitalHumansRequest)(nil),           // 72: shared.ai.v1.AiTenantServiceDisableDigitalHumansRequest
-	(*AiTenantServiceDisableDigitalHumansResponse)(nil),          // 73: shared.ai.v1.AiTenantServiceDisableDigitalHumansResponse
-	(*AiTenantServiceGetOntologyAgentBindingRequest)(nil),        // 74: shared.ai.v1.AiTenantServiceGetOntologyAgentBindingRequest
-	(*AiTenantServiceGetOntologyAgentBindingResponse)(nil),       // 75: shared.ai.v1.AiTenantServiceGetOntologyAgentBindingResponse
-	(*AiTenantServiceDeleteOntologyAgentBindingsRequest)(nil),    // 76: shared.ai.v1.AiTenantServiceDeleteOntologyAgentBindingsRequest
-	(*AiTenantServiceDeleteOntologyAgentBindingsResponse)(nil),   // 77: shared.ai.v1.AiTenantServiceDeleteOntologyAgentBindingsResponse
-	(*AiTenantServiceEnableOntologyAgentBindingsRequest)(nil),    // 78: shared.ai.v1.AiTenantServiceEnableOntologyAgentBindingsRequest
-	(*AiTenantServiceEnableOntologyAgentBindingsResponse)(nil),   // 79: shared.ai.v1.AiTenantServiceEnableOntologyAgentBindingsResponse
-	(*AiTenantServiceDisableOntologyAgentBindingsRequest)(nil),   // 80: shared.ai.v1.AiTenantServiceDisableOntologyAgentBindingsRequest
-	(*AiTenantServiceDisableOntologyAgentBindingsResponse)(nil),  // 81: shared.ai.v1.AiTenantServiceDisableOntologyAgentBindingsResponse
-	(*AiTenantServiceRestoreProviderRequest)(nil),                // 82: shared.ai.v1.AiTenantServiceRestoreProviderRequest
-	(*AiTenantServiceRestoreProviderResponse)(nil),               // 83: shared.ai.v1.AiTenantServiceRestoreProviderResponse
-	(*AiTenantServiceCreateProviderRequest)(nil),                 // 84: shared.ai.v1.AiTenantServiceCreateProviderRequest
-	(*AiTenantServiceCreateProviderResponse)(nil),                // 85: shared.ai.v1.AiTenantServiceCreateProviderResponse
-	(*AiTenantServiceGetProviderRequest)(nil),                    // 86: shared.ai.v1.AiTenantServiceGetProviderRequest
-	(*AiTenantServiceGetProviderResponse)(nil),                   // 87: shared.ai.v1.AiTenantServiceGetProviderResponse
-	(*AiTenantServiceDeleteProvidersRequest)(nil),                // 88: shared.ai.v1.AiTenantServiceDeleteProvidersRequest
-	(*AiTenantServiceDeleteProvidersResponse)(nil),               // 89: shared.ai.v1.AiTenantServiceDeleteProvidersResponse
-	(*AiTenantServiceCreateProviderDraftRequest)(nil),            // 90: shared.ai.v1.AiTenantServiceCreateProviderDraftRequest
-	(*AiTenantServiceCreateProviderDraftResponse)(nil),           // 91: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse
-	(*AiTenantServiceReplaceProviderDraftContentRequest)(nil),    // 92: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentRequest
-	(*AiTenantServiceReplaceProviderDraftContentResponse)(nil),   // 93: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse
-	(*AiTenantServicePublishProviderDraftRequest)(nil),           // 94: shared.ai.v1.AiTenantServicePublishProviderDraftRequest
-	(*AiTenantServicePublishProviderDraftResponse)(nil),          // 95: shared.ai.v1.AiTenantServicePublishProviderDraftResponse
-	(*AiTenantServiceDiscardProviderDraftRequest)(nil),           // 96: shared.ai.v1.AiTenantServiceDiscardProviderDraftRequest
-	(*AiTenantServiceDiscardProviderDraftResponse)(nil),          // 97: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse
-	(*AiTenantServiceDeprecateProviderVersionRequest)(nil),       // 98: shared.ai.v1.AiTenantServiceDeprecateProviderVersionRequest
-	(*AiTenantServiceDeprecateProviderVersionResponse)(nil),      // 99: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse
-	(*AiTenantServiceActivateProviderVersionRequest)(nil),        // 100: shared.ai.v1.AiTenantServiceActivateProviderVersionRequest
-	(*AiTenantServiceActivateProviderVersionResponse)(nil),       // 101: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse
-	(*AiTenantServiceGetProviderVersionRequest)(nil),             // 102: shared.ai.v1.AiTenantServiceGetProviderVersionRequest
-	(*AiTenantServiceGetProviderVersionResponse)(nil),            // 103: shared.ai.v1.AiTenantServiceGetProviderVersionResponse
-	(*AiTenantServiceListProviderVersionsRequest)(nil),           // 104: shared.ai.v1.AiTenantServiceListProviderVersionsRequest
-	(*AiTenantServiceListProviderVersionsResponse)(nil),          // 105: shared.ai.v1.AiTenantServiceListProviderVersionsResponse
-	(*AiTenantServiceRestoreSkillRequest)(nil),                   // 106: shared.ai.v1.AiTenantServiceRestoreSkillRequest
-	(*AiTenantServiceRestoreSkillResponse)(nil),                  // 107: shared.ai.v1.AiTenantServiceRestoreSkillResponse
-	(*AiTenantServiceCreateSkillRequest)(nil),                    // 108: shared.ai.v1.AiTenantServiceCreateSkillRequest
-	(*AiTenantServiceCreateSkillResponse)(nil),                   // 109: shared.ai.v1.AiTenantServiceCreateSkillResponse
-	(*AiTenantServiceGetSkillRequest)(nil),                       // 110: shared.ai.v1.AiTenantServiceGetSkillRequest
-	(*AiTenantServiceGetSkillResponse)(nil),                      // 111: shared.ai.v1.AiTenantServiceGetSkillResponse
-	(*AiTenantServiceDeleteSkillsRequest)(nil),                   // 112: shared.ai.v1.AiTenantServiceDeleteSkillsRequest
-	(*AiTenantServiceDeleteSkillsResponse)(nil),                  // 113: shared.ai.v1.AiTenantServiceDeleteSkillsResponse
-	(*AiTenantServiceListSkillsRequest)(nil),                     // 114: shared.ai.v1.AiTenantServiceListSkillsRequest
-	(*AiTenantServiceListSkillsResponse)(nil),                    // 115: shared.ai.v1.AiTenantServiceListSkillsResponse
-	(*AiTenantServiceEnableSkillsRequest)(nil),                   // 116: shared.ai.v1.AiTenantServiceEnableSkillsRequest
-	(*AiTenantServiceEnableSkillsResponse)(nil),                  // 117: shared.ai.v1.AiTenantServiceEnableSkillsResponse
-	(*AiTenantServiceDisableSkillsRequest)(nil),                  // 118: shared.ai.v1.AiTenantServiceDisableSkillsRequest
-	(*AiTenantServiceDisableSkillsResponse)(nil),                 // 119: shared.ai.v1.AiTenantServiceDisableSkillsResponse
-	(*AiTenantServiceCreateSkillDraftRequest)(nil),               // 120: shared.ai.v1.AiTenantServiceCreateSkillDraftRequest
-	(*AiTenantServiceCreateSkillDraftResponse)(nil),              // 121: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse
-	(*AiTenantServiceReplaceSkillDraftContentRequest)(nil),       // 122: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentRequest
-	(*AiTenantServiceReplaceSkillDraftContentResponse)(nil),      // 123: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse
-	(*AiTenantServicePublishSkillDraftRequest)(nil),              // 124: shared.ai.v1.AiTenantServicePublishSkillDraftRequest
-	(*AiTenantServicePublishSkillDraftResponse)(nil),             // 125: shared.ai.v1.AiTenantServicePublishSkillDraftResponse
-	(*AiTenantServiceDiscardSkillDraftRequest)(nil),              // 126: shared.ai.v1.AiTenantServiceDiscardSkillDraftRequest
-	(*AiTenantServiceDiscardSkillDraftResponse)(nil),             // 127: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse
-	(*AiTenantServiceDeprecateSkillVersionRequest)(nil),          // 128: shared.ai.v1.AiTenantServiceDeprecateSkillVersionRequest
-	(*AiTenantServiceDeprecateSkillVersionResponse)(nil),         // 129: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse
-	(*AiTenantServiceActivateSkillVersionRequest)(nil),           // 130: shared.ai.v1.AiTenantServiceActivateSkillVersionRequest
-	(*AiTenantServiceActivateSkillVersionResponse)(nil),          // 131: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse
-	(*AiTenantServiceGetSkillVersionRequest)(nil),                // 132: shared.ai.v1.AiTenantServiceGetSkillVersionRequest
-	(*AiTenantServiceGetSkillVersionResponse)(nil),               // 133: shared.ai.v1.AiTenantServiceGetSkillVersionResponse
-	(*AiTenantServiceListSkillVersionsRequest)(nil),              // 134: shared.ai.v1.AiTenantServiceListSkillVersionsRequest
-	(*AiTenantServiceListSkillVersionsResponse)(nil),             // 135: shared.ai.v1.AiTenantServiceListSkillVersionsResponse
-	(*AiTenantServiceRestoreVoiceToneRequest)(nil),               // 136: shared.ai.v1.AiTenantServiceRestoreVoiceToneRequest
-	(*AiTenantServiceRestoreVoiceToneResponse)(nil),              // 137: shared.ai.v1.AiTenantServiceRestoreVoiceToneResponse
-	(*AiTenantServiceCreateVoiceToneRequest)(nil),                // 138: shared.ai.v1.AiTenantServiceCreateVoiceToneRequest
-	(*AiTenantServiceCreateVoiceToneResponse)(nil),               // 139: shared.ai.v1.AiTenantServiceCreateVoiceToneResponse
-	(*AiTenantServiceUpdateVoiceToneRequest)(nil),                // 140: shared.ai.v1.AiTenantServiceUpdateVoiceToneRequest
-	(*AiTenantServiceUpdateVoiceToneResponse)(nil),               // 141: shared.ai.v1.AiTenantServiceUpdateVoiceToneResponse
-	(*AiTenantServiceGetVoiceToneRequest)(nil),                   // 142: shared.ai.v1.AiTenantServiceGetVoiceToneRequest
-	(*AiTenantServiceGetVoiceToneResponse)(nil),                  // 143: shared.ai.v1.AiTenantServiceGetVoiceToneResponse
-	(*AiTenantServiceDeleteVoiceTonesRequest)(nil),               // 144: shared.ai.v1.AiTenantServiceDeleteVoiceTonesRequest
-	(*AiTenantServiceDeleteVoiceTonesResponse)(nil),              // 145: shared.ai.v1.AiTenantServiceDeleteVoiceTonesResponse
-	(*AiTenantServiceListVoiceTonesRequest)(nil),                 // 146: shared.ai.v1.AiTenantServiceListVoiceTonesRequest
-	(*AiTenantServiceListVoiceTonesResponse)(nil),                // 147: shared.ai.v1.AiTenantServiceListVoiceTonesResponse
-	(*AiTenantServiceEnableVoiceTonesRequest)(nil),               // 148: shared.ai.v1.AiTenantServiceEnableVoiceTonesRequest
-	(*AiTenantServiceEnableVoiceTonesResponse)(nil),              // 149: shared.ai.v1.AiTenantServiceEnableVoiceTonesResponse
-	(*AiTenantServiceDisableVoiceTonesRequest)(nil),              // 150: shared.ai.v1.AiTenantServiceDisableVoiceTonesRequest
-	(*AiTenantServiceDisableVoiceTonesResponse)(nil),             // 151: shared.ai.v1.AiTenantServiceDisableVoiceTonesResponse
-	(*timestamppb.Timestamp)(nil),                                // 152: google.protobuf.Timestamp
-	(*AgentVersionDetailReply)(nil),                              // 153: shared.ai.v1.AgentVersionDetailReply
-	(*AgentDraftInput)(nil),                                      // 154: shared.ai.v1.AgentDraftInput
-	(*v1.SortOrder)(nil),                                         // 155: apicommon.v1.SortOrder
-	(*AgentVersionRowsItem)(nil),                                 // 156: shared.ai.v1.AgentVersionRowsItem
-	(*AiWorkflowVersionDetailReply)(nil),                         // 157: shared.ai.v1.AiWorkflowVersionDetailReply
-	(*AiWorkflowDraftInput)(nil),                                 // 158: shared.ai.v1.AiWorkflowDraftInput
-	(*AiWorkflowRowsItem)(nil),                                   // 159: shared.ai.v1.AiWorkflowRowsItem
-	(*AiWorkflowVersionRowsItem)(nil),                            // 160: shared.ai.v1.AiWorkflowVersionRowsItem
-	(*fieldmaskpb.FieldMask)(nil),                                // 161: google.protobuf.FieldMask
-	(*DigitalHumanDetailReply)(nil),                              // 162: shared.ai.v1.DigitalHumanDetailReply
-	(*ProviderVersionDetailReply)(nil),                           // 163: shared.ai.v1.ProviderVersionDetailReply
-	(*ProviderDraftInput)(nil),                                   // 164: shared.ai.v1.ProviderDraftInput
-	(*ProviderVersionRowsItem)(nil),                              // 165: shared.ai.v1.ProviderVersionRowsItem
-	(*SkillVersionDetailReply)(nil),                              // 166: shared.ai.v1.SkillVersionDetailReply
-	(*SkillDraftInput)(nil),                                      // 167: shared.ai.v1.SkillDraftInput
-	(*SkillRowsItem)(nil),                                        // 168: shared.ai.v1.SkillRowsItem
-	(*SkillVersionRowsItem)(nil),                                 // 169: shared.ai.v1.SkillVersionRowsItem
-	(*VoiceToneDetailReply)(nil),                                 // 170: shared.ai.v1.VoiceToneDetailReply
+	(*AiTenantServiceEnableAgentsRequest)(nil),                   // 12: shared.ai.v1.AiTenantServiceEnableAgentsRequest
+	(*AiTenantServiceEnableAgentsResponse)(nil),                  // 13: shared.ai.v1.AiTenantServiceEnableAgentsResponse
+	(*AiTenantServiceDisableAgentsRequest)(nil),                  // 14: shared.ai.v1.AiTenantServiceDisableAgentsRequest
+	(*AiTenantServiceDisableAgentsResponse)(nil),                 // 15: shared.ai.v1.AiTenantServiceDisableAgentsResponse
+	(*AiTenantServiceCreateAgentDraftRequest)(nil),               // 16: shared.ai.v1.AiTenantServiceCreateAgentDraftRequest
+	(*AiTenantServiceCreateAgentDraftResponse)(nil),              // 17: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse
+	(*AiTenantServiceReviseAgentDraftRequest)(nil),               // 18: shared.ai.v1.AiTenantServiceReviseAgentDraftRequest
+	(*AiTenantServiceReviseAgentDraftResponse)(nil),              // 19: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse
+	(*AiTenantServicePublishAgentDraftRequest)(nil),              // 20: shared.ai.v1.AiTenantServicePublishAgentDraftRequest
+	(*AiTenantServicePublishAgentDraftResponse)(nil),             // 21: shared.ai.v1.AiTenantServicePublishAgentDraftResponse
+	(*AiTenantServiceDiscardAgentDraftRequest)(nil),              // 22: shared.ai.v1.AiTenantServiceDiscardAgentDraftRequest
+	(*AiTenantServiceDiscardAgentDraftResponse)(nil),             // 23: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse
+	(*AiTenantServiceDeprecateAgentVersionRequest)(nil),          // 24: shared.ai.v1.AiTenantServiceDeprecateAgentVersionRequest
+	(*AiTenantServiceDeprecateAgentVersionResponse)(nil),         // 25: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse
+	(*AiTenantServiceActivateAgentVersionRequest)(nil),           // 26: shared.ai.v1.AiTenantServiceActivateAgentVersionRequest
+	(*AiTenantServiceActivateAgentVersionResponse)(nil),          // 27: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse
+	(*AiTenantServiceGetAgentVersionRequest)(nil),                // 28: shared.ai.v1.AiTenantServiceGetAgentVersionRequest
+	(*AiTenantServiceGetAgentVersionResponse)(nil),               // 29: shared.ai.v1.AiTenantServiceGetAgentVersionResponse
+	(*AiTenantServiceListAgentVersionsRequest)(nil),              // 30: shared.ai.v1.AiTenantServiceListAgentVersionsRequest
+	(*AiTenantServiceListAgentVersionsResponse)(nil),             // 31: shared.ai.v1.AiTenantServiceListAgentVersionsResponse
+	(*AiTenantServiceRestoreAiWorkflowRequest)(nil),              // 32: shared.ai.v1.AiTenantServiceRestoreAiWorkflowRequest
+	(*AiTenantServiceRestoreAiWorkflowResponse)(nil),             // 33: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse
+	(*AiTenantServiceCreateAiWorkflowRequest)(nil),               // 34: shared.ai.v1.AiTenantServiceCreateAiWorkflowRequest
+	(*AiTenantServiceCreateAiWorkflowResponse)(nil),              // 35: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse
+	(*AiTenantServiceGetAiWorkflowRequest)(nil),                  // 36: shared.ai.v1.AiTenantServiceGetAiWorkflowRequest
+	(*AiTenantServiceGetAiWorkflowResponse)(nil),                 // 37: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse
+	(*AiTenantServiceDeleteAiWorkflowsRequest)(nil),              // 38: shared.ai.v1.AiTenantServiceDeleteAiWorkflowsRequest
+	(*AiTenantServiceDeleteAiWorkflowsResponse)(nil),             // 39: shared.ai.v1.AiTenantServiceDeleteAiWorkflowsResponse
+	(*AiTenantServiceListAiWorkflowsRequest)(nil),                // 40: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest
+	(*AiTenantServiceListAiWorkflowsResponse)(nil),               // 41: shared.ai.v1.AiTenantServiceListAiWorkflowsResponse
+	(*AiTenantServiceEnableAiWorkflowsRequest)(nil),              // 42: shared.ai.v1.AiTenantServiceEnableAiWorkflowsRequest
+	(*AiTenantServiceEnableAiWorkflowsResponse)(nil),             // 43: shared.ai.v1.AiTenantServiceEnableAiWorkflowsResponse
+	(*AiTenantServiceDisableAiWorkflowsRequest)(nil),             // 44: shared.ai.v1.AiTenantServiceDisableAiWorkflowsRequest
+	(*AiTenantServiceDisableAiWorkflowsResponse)(nil),            // 45: shared.ai.v1.AiTenantServiceDisableAiWorkflowsResponse
+	(*AiTenantServiceCreateAiWorkflowDraftRequest)(nil),          // 46: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftRequest
+	(*AiTenantServiceCreateAiWorkflowDraftResponse)(nil),         // 47: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse
+	(*AiTenantServiceReplaceAiWorkflowDraftContentRequest)(nil),  // 48: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentRequest
+	(*AiTenantServiceReplaceAiWorkflowDraftContentResponse)(nil), // 49: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse
+	(*AiTenantServicePublishAiWorkflowDraftRequest)(nil),         // 50: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftRequest
+	(*AiTenantServicePublishAiWorkflowDraftResponse)(nil),        // 51: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse
+	(*AiTenantServiceDiscardAiWorkflowDraftRequest)(nil),         // 52: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftRequest
+	(*AiTenantServiceDiscardAiWorkflowDraftResponse)(nil),        // 53: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse
+	(*AiTenantServiceDeprecateAiWorkflowVersionRequest)(nil),     // 54: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionRequest
+	(*AiTenantServiceDeprecateAiWorkflowVersionResponse)(nil),    // 55: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse
+	(*AiTenantServiceActivateAiWorkflowVersionRequest)(nil),      // 56: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionRequest
+	(*AiTenantServiceActivateAiWorkflowVersionResponse)(nil),     // 57: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse
+	(*AiTenantServiceGetAiWorkflowVersionRequest)(nil),           // 58: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionRequest
+	(*AiTenantServiceGetAiWorkflowVersionResponse)(nil),          // 59: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse
+	(*AiTenantServiceListAiWorkflowVersionsRequest)(nil),         // 60: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest
+	(*AiTenantServiceListAiWorkflowVersionsResponse)(nil),        // 61: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsResponse
+	(*AiTenantServiceRestoreDigitalHumanRequest)(nil),            // 62: shared.ai.v1.AiTenantServiceRestoreDigitalHumanRequest
+	(*AiTenantServiceRestoreDigitalHumanResponse)(nil),           // 63: shared.ai.v1.AiTenantServiceRestoreDigitalHumanResponse
+	(*AiTenantServiceCreateDigitalHumanRequest)(nil),             // 64: shared.ai.v1.AiTenantServiceCreateDigitalHumanRequest
+	(*AiTenantServiceCreateDigitalHumanResponse)(nil),            // 65: shared.ai.v1.AiTenantServiceCreateDigitalHumanResponse
+	(*AiTenantServiceUpdateDigitalHumanRequest)(nil),             // 66: shared.ai.v1.AiTenantServiceUpdateDigitalHumanRequest
+	(*AiTenantServiceUpdateDigitalHumanResponse)(nil),            // 67: shared.ai.v1.AiTenantServiceUpdateDigitalHumanResponse
+	(*AiTenantServiceGetDigitalHumanRequest)(nil),                // 68: shared.ai.v1.AiTenantServiceGetDigitalHumanRequest
+	(*AiTenantServiceGetDigitalHumanResponse)(nil),               // 69: shared.ai.v1.AiTenantServiceGetDigitalHumanResponse
+	(*AiTenantServiceDeleteDigitalHumansRequest)(nil),            // 70: shared.ai.v1.AiTenantServiceDeleteDigitalHumansRequest
+	(*AiTenantServiceDeleteDigitalHumansResponse)(nil),           // 71: shared.ai.v1.AiTenantServiceDeleteDigitalHumansResponse
+	(*AiTenantServiceListDigitalHumansRequest)(nil),              // 72: shared.ai.v1.AiTenantServiceListDigitalHumansRequest
+	(*AiTenantServiceListDigitalHumansResponse)(nil),             // 73: shared.ai.v1.AiTenantServiceListDigitalHumansResponse
+	(*AiTenantServiceEnableDigitalHumansRequest)(nil),            // 74: shared.ai.v1.AiTenantServiceEnableDigitalHumansRequest
+	(*AiTenantServiceEnableDigitalHumansResponse)(nil),           // 75: shared.ai.v1.AiTenantServiceEnableDigitalHumansResponse
+	(*AiTenantServiceDisableDigitalHumansRequest)(nil),           // 76: shared.ai.v1.AiTenantServiceDisableDigitalHumansRequest
+	(*AiTenantServiceDisableDigitalHumansResponse)(nil),          // 77: shared.ai.v1.AiTenantServiceDisableDigitalHumansResponse
+	(*AiTenantServiceGetOntologyAgentBindingRequest)(nil),        // 78: shared.ai.v1.AiTenantServiceGetOntologyAgentBindingRequest
+	(*AiTenantServiceGetOntologyAgentBindingResponse)(nil),       // 79: shared.ai.v1.AiTenantServiceGetOntologyAgentBindingResponse
+	(*AiTenantServiceDeleteOntologyAgentBindingsRequest)(nil),    // 80: shared.ai.v1.AiTenantServiceDeleteOntologyAgentBindingsRequest
+	(*AiTenantServiceDeleteOntologyAgentBindingsResponse)(nil),   // 81: shared.ai.v1.AiTenantServiceDeleteOntologyAgentBindingsResponse
+	(*AiTenantServiceEnableOntologyAgentBindingsRequest)(nil),    // 82: shared.ai.v1.AiTenantServiceEnableOntologyAgentBindingsRequest
+	(*AiTenantServiceEnableOntologyAgentBindingsResponse)(nil),   // 83: shared.ai.v1.AiTenantServiceEnableOntologyAgentBindingsResponse
+	(*AiTenantServiceDisableOntologyAgentBindingsRequest)(nil),   // 84: shared.ai.v1.AiTenantServiceDisableOntologyAgentBindingsRequest
+	(*AiTenantServiceDisableOntologyAgentBindingsResponse)(nil),  // 85: shared.ai.v1.AiTenantServiceDisableOntologyAgentBindingsResponse
+	(*AiTenantServiceRestoreProviderRequest)(nil),                // 86: shared.ai.v1.AiTenantServiceRestoreProviderRequest
+	(*AiTenantServiceRestoreProviderResponse)(nil),               // 87: shared.ai.v1.AiTenantServiceRestoreProviderResponse
+	(*AiTenantServiceCreateProviderRequest)(nil),                 // 88: shared.ai.v1.AiTenantServiceCreateProviderRequest
+	(*AiTenantServiceCreateProviderResponse)(nil),                // 89: shared.ai.v1.AiTenantServiceCreateProviderResponse
+	(*AiTenantServiceGetProviderRequest)(nil),                    // 90: shared.ai.v1.AiTenantServiceGetProviderRequest
+	(*AiTenantServiceGetProviderResponse)(nil),                   // 91: shared.ai.v1.AiTenantServiceGetProviderResponse
+	(*AiTenantServiceDeleteProvidersRequest)(nil),                // 92: shared.ai.v1.AiTenantServiceDeleteProvidersRequest
+	(*AiTenantServiceDeleteProvidersResponse)(nil),               // 93: shared.ai.v1.AiTenantServiceDeleteProvidersResponse
+	(*AiTenantServiceCreateProviderDraftRequest)(nil),            // 94: shared.ai.v1.AiTenantServiceCreateProviderDraftRequest
+	(*AiTenantServiceCreateProviderDraftResponse)(nil),           // 95: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse
+	(*AiTenantServiceReplaceProviderDraftContentRequest)(nil),    // 96: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentRequest
+	(*AiTenantServiceReplaceProviderDraftContentResponse)(nil),   // 97: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse
+	(*AiTenantServicePublishProviderDraftRequest)(nil),           // 98: shared.ai.v1.AiTenantServicePublishProviderDraftRequest
+	(*AiTenantServicePublishProviderDraftResponse)(nil),          // 99: shared.ai.v1.AiTenantServicePublishProviderDraftResponse
+	(*AiTenantServiceDiscardProviderDraftRequest)(nil),           // 100: shared.ai.v1.AiTenantServiceDiscardProviderDraftRequest
+	(*AiTenantServiceDiscardProviderDraftResponse)(nil),          // 101: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse
+	(*AiTenantServiceDeprecateProviderVersionRequest)(nil),       // 102: shared.ai.v1.AiTenantServiceDeprecateProviderVersionRequest
+	(*AiTenantServiceDeprecateProviderVersionResponse)(nil),      // 103: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse
+	(*AiTenantServiceActivateProviderVersionRequest)(nil),        // 104: shared.ai.v1.AiTenantServiceActivateProviderVersionRequest
+	(*AiTenantServiceActivateProviderVersionResponse)(nil),       // 105: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse
+	(*AiTenantServiceGetProviderVersionRequest)(nil),             // 106: shared.ai.v1.AiTenantServiceGetProviderVersionRequest
+	(*AiTenantServiceGetProviderVersionResponse)(nil),            // 107: shared.ai.v1.AiTenantServiceGetProviderVersionResponse
+	(*AiTenantServiceListProviderVersionsRequest)(nil),           // 108: shared.ai.v1.AiTenantServiceListProviderVersionsRequest
+	(*AiTenantServiceListProviderVersionsResponse)(nil),          // 109: shared.ai.v1.AiTenantServiceListProviderVersionsResponse
+	(*AiTenantServiceRestoreSkillRequest)(nil),                   // 110: shared.ai.v1.AiTenantServiceRestoreSkillRequest
+	(*AiTenantServiceRestoreSkillResponse)(nil),                  // 111: shared.ai.v1.AiTenantServiceRestoreSkillResponse
+	(*AiTenantServiceCreateSkillRequest)(nil),                    // 112: shared.ai.v1.AiTenantServiceCreateSkillRequest
+	(*AiTenantServiceCreateSkillResponse)(nil),                   // 113: shared.ai.v1.AiTenantServiceCreateSkillResponse
+	(*AiTenantServiceGetSkillRequest)(nil),                       // 114: shared.ai.v1.AiTenantServiceGetSkillRequest
+	(*AiTenantServiceGetSkillResponse)(nil),                      // 115: shared.ai.v1.AiTenantServiceGetSkillResponse
+	(*AiTenantServiceDeleteSkillsRequest)(nil),                   // 116: shared.ai.v1.AiTenantServiceDeleteSkillsRequest
+	(*AiTenantServiceDeleteSkillsResponse)(nil),                  // 117: shared.ai.v1.AiTenantServiceDeleteSkillsResponse
+	(*AiTenantServiceListSkillsRequest)(nil),                     // 118: shared.ai.v1.AiTenantServiceListSkillsRequest
+	(*AiTenantServiceListSkillsResponse)(nil),                    // 119: shared.ai.v1.AiTenantServiceListSkillsResponse
+	(*AiTenantServiceEnableSkillsRequest)(nil),                   // 120: shared.ai.v1.AiTenantServiceEnableSkillsRequest
+	(*AiTenantServiceEnableSkillsResponse)(nil),                  // 121: shared.ai.v1.AiTenantServiceEnableSkillsResponse
+	(*AiTenantServiceDisableSkillsRequest)(nil),                  // 122: shared.ai.v1.AiTenantServiceDisableSkillsRequest
+	(*AiTenantServiceDisableSkillsResponse)(nil),                 // 123: shared.ai.v1.AiTenantServiceDisableSkillsResponse
+	(*AiTenantServiceCreateSkillDraftRequest)(nil),               // 124: shared.ai.v1.AiTenantServiceCreateSkillDraftRequest
+	(*AiTenantServiceCreateSkillDraftResponse)(nil),              // 125: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse
+	(*AiTenantServiceReplaceSkillDraftContentRequest)(nil),       // 126: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentRequest
+	(*AiTenantServiceReplaceSkillDraftContentResponse)(nil),      // 127: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse
+	(*AiTenantServicePublishSkillDraftRequest)(nil),              // 128: shared.ai.v1.AiTenantServicePublishSkillDraftRequest
+	(*AiTenantServicePublishSkillDraftResponse)(nil),             // 129: shared.ai.v1.AiTenantServicePublishSkillDraftResponse
+	(*AiTenantServiceDiscardSkillDraftRequest)(nil),              // 130: shared.ai.v1.AiTenantServiceDiscardSkillDraftRequest
+	(*AiTenantServiceDiscardSkillDraftResponse)(nil),             // 131: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse
+	(*AiTenantServiceDeprecateSkillVersionRequest)(nil),          // 132: shared.ai.v1.AiTenantServiceDeprecateSkillVersionRequest
+	(*AiTenantServiceDeprecateSkillVersionResponse)(nil),         // 133: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse
+	(*AiTenantServiceActivateSkillVersionRequest)(nil),           // 134: shared.ai.v1.AiTenantServiceActivateSkillVersionRequest
+	(*AiTenantServiceActivateSkillVersionResponse)(nil),          // 135: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse
+	(*AiTenantServiceGetSkillVersionRequest)(nil),                // 136: shared.ai.v1.AiTenantServiceGetSkillVersionRequest
+	(*AiTenantServiceGetSkillVersionResponse)(nil),               // 137: shared.ai.v1.AiTenantServiceGetSkillVersionResponse
+	(*AiTenantServiceListSkillVersionsRequest)(nil),              // 138: shared.ai.v1.AiTenantServiceListSkillVersionsRequest
+	(*AiTenantServiceListSkillVersionsResponse)(nil),             // 139: shared.ai.v1.AiTenantServiceListSkillVersionsResponse
+	(*AiTenantServiceRestoreVoiceToneRequest)(nil),               // 140: shared.ai.v1.AiTenantServiceRestoreVoiceToneRequest
+	(*AiTenantServiceRestoreVoiceToneResponse)(nil),              // 141: shared.ai.v1.AiTenantServiceRestoreVoiceToneResponse
+	(*AiTenantServiceCreateVoiceToneRequest)(nil),                // 142: shared.ai.v1.AiTenantServiceCreateVoiceToneRequest
+	(*AiTenantServiceCreateVoiceToneResponse)(nil),               // 143: shared.ai.v1.AiTenantServiceCreateVoiceToneResponse
+	(*AiTenantServiceUpdateVoiceToneRequest)(nil),                // 144: shared.ai.v1.AiTenantServiceUpdateVoiceToneRequest
+	(*AiTenantServiceUpdateVoiceToneResponse)(nil),               // 145: shared.ai.v1.AiTenantServiceUpdateVoiceToneResponse
+	(*AiTenantServiceGetVoiceToneRequest)(nil),                   // 146: shared.ai.v1.AiTenantServiceGetVoiceToneRequest
+	(*AiTenantServiceGetVoiceToneResponse)(nil),                  // 147: shared.ai.v1.AiTenantServiceGetVoiceToneResponse
+	(*AiTenantServiceDeleteVoiceTonesRequest)(nil),               // 148: shared.ai.v1.AiTenantServiceDeleteVoiceTonesRequest
+	(*AiTenantServiceDeleteVoiceTonesResponse)(nil),              // 149: shared.ai.v1.AiTenantServiceDeleteVoiceTonesResponse
+	(*AiTenantServiceListVoiceTonesRequest)(nil),                 // 150: shared.ai.v1.AiTenantServiceListVoiceTonesRequest
+	(*AiTenantServiceListVoiceTonesResponse)(nil),                // 151: shared.ai.v1.AiTenantServiceListVoiceTonesResponse
+	(*AiTenantServiceEnableVoiceTonesRequest)(nil),               // 152: shared.ai.v1.AiTenantServiceEnableVoiceTonesRequest
+	(*AiTenantServiceEnableVoiceTonesResponse)(nil),              // 153: shared.ai.v1.AiTenantServiceEnableVoiceTonesResponse
+	(*AiTenantServiceDisableVoiceTonesRequest)(nil),              // 154: shared.ai.v1.AiTenantServiceDisableVoiceTonesRequest
+	(*AiTenantServiceDisableVoiceTonesResponse)(nil),             // 155: shared.ai.v1.AiTenantServiceDisableVoiceTonesResponse
+	(*timestamppb.Timestamp)(nil),                                // 156: google.protobuf.Timestamp
+	(*AgentVersionDetailReply)(nil),                              // 157: shared.ai.v1.AgentVersionDetailReply
+	(*AgentDraftInput)(nil),                                      // 158: shared.ai.v1.AgentDraftInput
+	(*v1.SortOrder)(nil),                                         // 159: apicommon.v1.SortOrder
+	(*AgentVersionRowsItem)(nil),                                 // 160: shared.ai.v1.AgentVersionRowsItem
+	(*AiWorkflowVersionDetailReply)(nil),                         // 161: shared.ai.v1.AiWorkflowVersionDetailReply
+	(*AiWorkflowDraftInput)(nil),                                 // 162: shared.ai.v1.AiWorkflowDraftInput
+	(*AiWorkflowRowsItem)(nil),                                   // 163: shared.ai.v1.AiWorkflowRowsItem
+	(*AiWorkflowVersionRowsItem)(nil),                            // 164: shared.ai.v1.AiWorkflowVersionRowsItem
+	(*fieldmaskpb.FieldMask)(nil),                                // 165: google.protobuf.FieldMask
+	(*DigitalHumanDetailReply)(nil),                              // 166: shared.ai.v1.DigitalHumanDetailReply
+	(*ProviderVersionDetailReply)(nil),                           // 167: shared.ai.v1.ProviderVersionDetailReply
+	(*ProviderDraftInput)(nil),                                   // 168: shared.ai.v1.ProviderDraftInput
+	(*ProviderVersionRowsItem)(nil),                              // 169: shared.ai.v1.ProviderVersionRowsItem
+	(*SkillVersionDetailReply)(nil),                              // 170: shared.ai.v1.SkillVersionDetailReply
+	(*SkillDraftInput)(nil),                                      // 171: shared.ai.v1.SkillDraftInput
+	(*SkillRowsItem)(nil),                                        // 172: shared.ai.v1.SkillRowsItem
+	(*SkillVersionRowsItem)(nil),                                 // 173: shared.ai.v1.SkillVersionRowsItem
+	(*VoiceToneDetailReply)(nil),                                 // 174: shared.ai.v1.VoiceToneDetailReply
 }
 var file_shared_ai_v1_message_auto_proto_depIdxs = []int32{
-	152, // 0: shared.ai.v1.AiTenantServiceRestoreAgentResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 1: shared.ai.v1.AiTenantServiceRestoreAgentResponse.update_time:type_name -> google.protobuf.Timestamp
-	153, // 2: shared.ai.v1.AiTenantServiceRestoreAgentResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	153, // 3: shared.ai.v1.AiTenantServiceRestoreAgentResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	154, // 4: shared.ai.v1.AiTenantServiceCreateAgentRequest.draft:type_name -> shared.ai.v1.AgentDraftInput
-	152, // 5: shared.ai.v1.AiTenantServiceCreateAgentResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 6: shared.ai.v1.AiTenantServiceCreateAgentResponse.update_time:type_name -> google.protobuf.Timestamp
-	153, // 7: shared.ai.v1.AiTenantServiceCreateAgentResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	153, // 8: shared.ai.v1.AiTenantServiceCreateAgentResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	152, // 9: shared.ai.v1.AiTenantServiceGetAgentResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 10: shared.ai.v1.AiTenantServiceGetAgentResponse.update_time:type_name -> google.protobuf.Timestamp
-	153, // 11: shared.ai.v1.AiTenantServiceGetAgentResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	153, // 12: shared.ai.v1.AiTenantServiceGetAgentResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	154, // 13: shared.ai.v1.AiTenantServiceCreateAgentDraftRequest.draft:type_name -> shared.ai.v1.AgentDraftInput
-	152, // 14: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 15: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	153, // 16: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	153, // 17: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	154, // 18: shared.ai.v1.AiTenantServiceReviseAgentDraftRequest.draft:type_name -> shared.ai.v1.AgentDraftInput
-	152, // 19: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 20: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	153, // 21: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	153, // 22: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	152, // 23: shared.ai.v1.AiTenantServicePublishAgentDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 24: shared.ai.v1.AiTenantServicePublishAgentDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	153, // 25: shared.ai.v1.AiTenantServicePublishAgentDraftResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	153, // 26: shared.ai.v1.AiTenantServicePublishAgentDraftResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	152, // 27: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 28: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	153, // 29: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	153, // 30: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	152, // 31: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 32: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	153, // 33: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	153, // 34: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	152, // 35: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 36: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	153, // 37: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	153, // 38: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
-	152, // 39: shared.ai.v1.AiTenantServiceGetAgentVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 40: shared.ai.v1.AiTenantServiceGetAgentVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	152, // 41: shared.ai.v1.AiTenantServiceGetAgentVersionResponse.published_time:type_name -> google.protobuf.Timestamp
-	152, // 42: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.create_time:type_name -> google.protobuf.Timestamp
-	152, // 43: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.update_time:type_name -> google.protobuf.Timestamp
-	152, // 44: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.published_time:type_name -> google.protobuf.Timestamp
-	152, // 45: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 46: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 47: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 48: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 49: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 50: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 51: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 52: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 53: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.published_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 54: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.published_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 55: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.published_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 56: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.published_time_lte:type_name -> google.protobuf.Timestamp
-	155, // 57: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	156, // 58: shared.ai.v1.AiTenantServiceListAgentVersionsResponse.data:type_name -> shared.ai.v1.AgentVersionRowsItem
-	152, // 59: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 60: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse.update_time:type_name -> google.protobuf.Timestamp
-	157, // 61: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	157, // 62: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	158, // 63: shared.ai.v1.AiTenantServiceCreateAiWorkflowRequest.draft:type_name -> shared.ai.v1.AiWorkflowDraftInput
-	152, // 64: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 65: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse.update_time:type_name -> google.protobuf.Timestamp
-	157, // 66: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	157, // 67: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	152, // 68: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 69: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse.update_time:type_name -> google.protobuf.Timestamp
-	157, // 70: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	157, // 71: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	152, // 72: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.create_time:type_name -> google.protobuf.Timestamp
-	152, // 73: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.update_time:type_name -> google.protobuf.Timestamp
-	152, // 74: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 75: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 76: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 77: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 78: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 79: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 80: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 81: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	155, // 82: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	159, // 83: shared.ai.v1.AiTenantServiceListAiWorkflowsResponse.data:type_name -> shared.ai.v1.AiWorkflowRowsItem
-	158, // 84: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftRequest.draft:type_name -> shared.ai.v1.AiWorkflowDraftInput
-	152, // 85: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 86: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	157, // 87: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	157, // 88: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	158, // 89: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentRequest.draft:type_name -> shared.ai.v1.AiWorkflowDraftInput
-	152, // 90: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 91: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse.update_time:type_name -> google.protobuf.Timestamp
-	157, // 92: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	157, // 93: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	152, // 94: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 95: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	157, // 96: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	157, // 97: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	152, // 98: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 99: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	157, // 100: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	157, // 101: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	152, // 102: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 103: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	157, // 104: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	157, // 105: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	152, // 106: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 107: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	157, // 108: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	157, // 109: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
-	152, // 110: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 111: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	152, // 112: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse.published_time:type_name -> google.protobuf.Timestamp
-	152, // 113: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.create_time:type_name -> google.protobuf.Timestamp
-	152, // 114: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.update_time:type_name -> google.protobuf.Timestamp
-	152, // 115: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.published_time:type_name -> google.protobuf.Timestamp
-	152, // 116: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 117: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 118: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 119: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 120: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 121: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 122: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 123: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 124: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.published_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 125: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.published_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 126: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.published_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 127: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.published_time_lte:type_name -> google.protobuf.Timestamp
-	155, // 128: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	160, // 129: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsResponse.data:type_name -> shared.ai.v1.AiWorkflowVersionRowsItem
-	152, // 130: shared.ai.v1.AiTenantServiceRestoreDigitalHumanResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 131: shared.ai.v1.AiTenantServiceRestoreDigitalHumanResponse.update_time:type_name -> google.protobuf.Timestamp
-	152, // 132: shared.ai.v1.AiTenantServiceCreateDigitalHumanResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 133: shared.ai.v1.AiTenantServiceCreateDigitalHumanResponse.update_time:type_name -> google.protobuf.Timestamp
-	161, // 134: shared.ai.v1.AiTenantServiceUpdateDigitalHumanRequest.update_mask:type_name -> google.protobuf.FieldMask
-	152, // 135: shared.ai.v1.AiTenantServiceUpdateDigitalHumanResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 136: shared.ai.v1.AiTenantServiceUpdateDigitalHumanResponse.update_time:type_name -> google.protobuf.Timestamp
-	152, // 137: shared.ai.v1.AiTenantServiceGetDigitalHumanResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 138: shared.ai.v1.AiTenantServiceGetDigitalHumanResponse.update_time:type_name -> google.protobuf.Timestamp
-	152, // 139: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.create_time:type_name -> google.protobuf.Timestamp
-	152, // 140: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.update_time:type_name -> google.protobuf.Timestamp
-	152, // 141: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 142: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 143: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 144: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 145: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 146: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 147: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 148: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	155, // 149: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	162, // 150: shared.ai.v1.AiTenantServiceListDigitalHumansResponse.data:type_name -> shared.ai.v1.DigitalHumanDetailReply
-	152, // 151: shared.ai.v1.AiTenantServiceGetOntologyAgentBindingResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 152: shared.ai.v1.AiTenantServiceGetOntologyAgentBindingResponse.update_time:type_name -> google.protobuf.Timestamp
-	152, // 153: shared.ai.v1.AiTenantServiceRestoreProviderResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 154: shared.ai.v1.AiTenantServiceRestoreProviderResponse.update_time:type_name -> google.protobuf.Timestamp
-	163, // 155: shared.ai.v1.AiTenantServiceRestoreProviderResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	163, // 156: shared.ai.v1.AiTenantServiceRestoreProviderResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	164, // 157: shared.ai.v1.AiTenantServiceCreateProviderRequest.draft:type_name -> shared.ai.v1.ProviderDraftInput
-	152, // 158: shared.ai.v1.AiTenantServiceCreateProviderResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 159: shared.ai.v1.AiTenantServiceCreateProviderResponse.update_time:type_name -> google.protobuf.Timestamp
-	163, // 160: shared.ai.v1.AiTenantServiceCreateProviderResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	163, // 161: shared.ai.v1.AiTenantServiceCreateProviderResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	152, // 162: shared.ai.v1.AiTenantServiceGetProviderResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 163: shared.ai.v1.AiTenantServiceGetProviderResponse.update_time:type_name -> google.protobuf.Timestamp
-	163, // 164: shared.ai.v1.AiTenantServiceGetProviderResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	163, // 165: shared.ai.v1.AiTenantServiceGetProviderResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	164, // 166: shared.ai.v1.AiTenantServiceCreateProviderDraftRequest.draft:type_name -> shared.ai.v1.ProviderDraftInput
-	152, // 167: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 168: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	163, // 169: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	163, // 170: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	164, // 171: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentRequest.draft:type_name -> shared.ai.v1.ProviderDraftInput
-	152, // 172: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 173: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse.update_time:type_name -> google.protobuf.Timestamp
-	163, // 174: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	163, // 175: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	152, // 176: shared.ai.v1.AiTenantServicePublishProviderDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 177: shared.ai.v1.AiTenantServicePublishProviderDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	163, // 178: shared.ai.v1.AiTenantServicePublishProviderDraftResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	163, // 179: shared.ai.v1.AiTenantServicePublishProviderDraftResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	152, // 180: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 181: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	163, // 182: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	163, // 183: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	152, // 184: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 185: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	163, // 186: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	163, // 187: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	152, // 188: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 189: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	163, // 190: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	163, // 191: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
-	152, // 192: shared.ai.v1.AiTenantServiceGetProviderVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 193: shared.ai.v1.AiTenantServiceGetProviderVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	152, // 194: shared.ai.v1.AiTenantServiceGetProviderVersionResponse.published_time:type_name -> google.protobuf.Timestamp
-	152, // 195: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.create_time:type_name -> google.protobuf.Timestamp
-	152, // 196: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.update_time:type_name -> google.protobuf.Timestamp
-	152, // 197: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.published_time:type_name -> google.protobuf.Timestamp
-	152, // 198: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 199: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 200: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 201: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 202: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 203: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 204: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 205: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 206: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.published_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 207: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.published_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 208: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.published_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 209: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.published_time_lte:type_name -> google.protobuf.Timestamp
-	155, // 210: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	165, // 211: shared.ai.v1.AiTenantServiceListProviderVersionsResponse.data:type_name -> shared.ai.v1.ProviderVersionRowsItem
-	152, // 212: shared.ai.v1.AiTenantServiceRestoreSkillResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 213: shared.ai.v1.AiTenantServiceRestoreSkillResponse.update_time:type_name -> google.protobuf.Timestamp
-	166, // 214: shared.ai.v1.AiTenantServiceRestoreSkillResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	166, // 215: shared.ai.v1.AiTenantServiceRestoreSkillResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	167, // 216: shared.ai.v1.AiTenantServiceCreateSkillRequest.draft:type_name -> shared.ai.v1.SkillDraftInput
-	152, // 217: shared.ai.v1.AiTenantServiceCreateSkillResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 218: shared.ai.v1.AiTenantServiceCreateSkillResponse.update_time:type_name -> google.protobuf.Timestamp
-	166, // 219: shared.ai.v1.AiTenantServiceCreateSkillResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	166, // 220: shared.ai.v1.AiTenantServiceCreateSkillResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	152, // 221: shared.ai.v1.AiTenantServiceGetSkillResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 222: shared.ai.v1.AiTenantServiceGetSkillResponse.update_time:type_name -> google.protobuf.Timestamp
-	166, // 223: shared.ai.v1.AiTenantServiceGetSkillResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	166, // 224: shared.ai.v1.AiTenantServiceGetSkillResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	152, // 225: shared.ai.v1.AiTenantServiceListSkillsRequest.create_time:type_name -> google.protobuf.Timestamp
-	152, // 226: shared.ai.v1.AiTenantServiceListSkillsRequest.update_time:type_name -> google.protobuf.Timestamp
-	152, // 227: shared.ai.v1.AiTenantServiceListSkillsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 228: shared.ai.v1.AiTenantServiceListSkillsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 229: shared.ai.v1.AiTenantServiceListSkillsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 230: shared.ai.v1.AiTenantServiceListSkillsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 231: shared.ai.v1.AiTenantServiceListSkillsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 232: shared.ai.v1.AiTenantServiceListSkillsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 233: shared.ai.v1.AiTenantServiceListSkillsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 234: shared.ai.v1.AiTenantServiceListSkillsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	155, // 235: shared.ai.v1.AiTenantServiceListSkillsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	168, // 236: shared.ai.v1.AiTenantServiceListSkillsResponse.data:type_name -> shared.ai.v1.SkillRowsItem
-	167, // 237: shared.ai.v1.AiTenantServiceCreateSkillDraftRequest.draft:type_name -> shared.ai.v1.SkillDraftInput
-	152, // 238: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 239: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	166, // 240: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	166, // 241: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	167, // 242: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentRequest.draft:type_name -> shared.ai.v1.SkillDraftInput
-	152, // 243: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 244: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse.update_time:type_name -> google.protobuf.Timestamp
-	166, // 245: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	166, // 246: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	152, // 247: shared.ai.v1.AiTenantServicePublishSkillDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 248: shared.ai.v1.AiTenantServicePublishSkillDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	166, // 249: shared.ai.v1.AiTenantServicePublishSkillDraftResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	166, // 250: shared.ai.v1.AiTenantServicePublishSkillDraftResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	152, // 251: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 252: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse.update_time:type_name -> google.protobuf.Timestamp
-	166, // 253: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	166, // 254: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	152, // 255: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 256: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	166, // 257: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	166, // 258: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	152, // 259: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 260: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	166, // 261: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	166, // 262: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
-	152, // 263: shared.ai.v1.AiTenantServiceGetSkillVersionResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 264: shared.ai.v1.AiTenantServiceGetSkillVersionResponse.update_time:type_name -> google.protobuf.Timestamp
-	152, // 265: shared.ai.v1.AiTenantServiceGetSkillVersionResponse.published_time:type_name -> google.protobuf.Timestamp
-	152, // 266: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.create_time:type_name -> google.protobuf.Timestamp
-	152, // 267: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.update_time:type_name -> google.protobuf.Timestamp
-	152, // 268: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.published_time:type_name -> google.protobuf.Timestamp
-	152, // 269: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 270: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 271: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 272: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 273: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 274: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 275: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 276: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 277: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.published_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 278: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.published_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 279: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.published_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 280: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.published_time_lte:type_name -> google.protobuf.Timestamp
-	155, // 281: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	169, // 282: shared.ai.v1.AiTenantServiceListSkillVersionsResponse.data:type_name -> shared.ai.v1.SkillVersionRowsItem
-	152, // 283: shared.ai.v1.AiTenantServiceRestoreVoiceToneResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 284: shared.ai.v1.AiTenantServiceRestoreVoiceToneResponse.update_time:type_name -> google.protobuf.Timestamp
-	152, // 285: shared.ai.v1.AiTenantServiceCreateVoiceToneResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 286: shared.ai.v1.AiTenantServiceCreateVoiceToneResponse.update_time:type_name -> google.protobuf.Timestamp
-	161, // 287: shared.ai.v1.AiTenantServiceUpdateVoiceToneRequest.update_mask:type_name -> google.protobuf.FieldMask
-	152, // 288: shared.ai.v1.AiTenantServiceUpdateVoiceToneResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 289: shared.ai.v1.AiTenantServiceUpdateVoiceToneResponse.update_time:type_name -> google.protobuf.Timestamp
-	152, // 290: shared.ai.v1.AiTenantServiceGetVoiceToneResponse.create_time:type_name -> google.protobuf.Timestamp
-	152, // 291: shared.ai.v1.AiTenantServiceGetVoiceToneResponse.update_time:type_name -> google.protobuf.Timestamp
-	152, // 292: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.create_time:type_name -> google.protobuf.Timestamp
-	152, // 293: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.update_time:type_name -> google.protobuf.Timestamp
-	152, // 294: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 295: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 296: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 297: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	152, // 298: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	152, // 299: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	152, // 300: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	152, // 301: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	155, // 302: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	170, // 303: shared.ai.v1.AiTenantServiceListVoiceTonesResponse.data:type_name -> shared.ai.v1.VoiceToneDetailReply
+	156, // 0: shared.ai.v1.AiTenantServiceRestoreAgentResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 1: shared.ai.v1.AiTenantServiceRestoreAgentResponse.update_time:type_name -> google.protobuf.Timestamp
+	157, // 2: shared.ai.v1.AiTenantServiceRestoreAgentResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	157, // 3: shared.ai.v1.AiTenantServiceRestoreAgentResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	158, // 4: shared.ai.v1.AiTenantServiceCreateAgentRequest.draft:type_name -> shared.ai.v1.AgentDraftInput
+	156, // 5: shared.ai.v1.AiTenantServiceCreateAgentResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 6: shared.ai.v1.AiTenantServiceCreateAgentResponse.update_time:type_name -> google.protobuf.Timestamp
+	157, // 7: shared.ai.v1.AiTenantServiceCreateAgentResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	157, // 8: shared.ai.v1.AiTenantServiceCreateAgentResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	156, // 9: shared.ai.v1.AiTenantServiceGetAgentResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 10: shared.ai.v1.AiTenantServiceGetAgentResponse.update_time:type_name -> google.protobuf.Timestamp
+	157, // 11: shared.ai.v1.AiTenantServiceGetAgentResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	157, // 12: shared.ai.v1.AiTenantServiceGetAgentResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	158, // 13: shared.ai.v1.AiTenantServiceCreateAgentDraftRequest.draft:type_name -> shared.ai.v1.AgentDraftInput
+	156, // 14: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 15: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	157, // 16: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	157, // 17: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	158, // 18: shared.ai.v1.AiTenantServiceReviseAgentDraftRequest.draft:type_name -> shared.ai.v1.AgentDraftInput
+	156, // 19: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 20: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	157, // 21: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	157, // 22: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	156, // 23: shared.ai.v1.AiTenantServicePublishAgentDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 24: shared.ai.v1.AiTenantServicePublishAgentDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	157, // 25: shared.ai.v1.AiTenantServicePublishAgentDraftResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	157, // 26: shared.ai.v1.AiTenantServicePublishAgentDraftResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	156, // 27: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 28: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	157, // 29: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	157, // 30: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	156, // 31: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 32: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	157, // 33: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	157, // 34: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	156, // 35: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 36: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	157, // 37: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse.draft_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	157, // 38: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse.published_version:type_name -> shared.ai.v1.AgentVersionDetailReply
+	156, // 39: shared.ai.v1.AiTenantServiceGetAgentVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 40: shared.ai.v1.AiTenantServiceGetAgentVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	156, // 41: shared.ai.v1.AiTenantServiceGetAgentVersionResponse.published_time:type_name -> google.protobuf.Timestamp
+	156, // 42: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.create_time:type_name -> google.protobuf.Timestamp
+	156, // 43: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.update_time:type_name -> google.protobuf.Timestamp
+	156, // 44: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.published_time:type_name -> google.protobuf.Timestamp
+	156, // 45: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 46: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 47: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 48: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 49: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 50: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 51: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 52: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 53: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.published_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 54: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.published_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 55: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.published_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 56: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.published_time_lte:type_name -> google.protobuf.Timestamp
+	159, // 57: shared.ai.v1.AiTenantServiceListAgentVersionsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	160, // 58: shared.ai.v1.AiTenantServiceListAgentVersionsResponse.data:type_name -> shared.ai.v1.AgentVersionRowsItem
+	156, // 59: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 60: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse.update_time:type_name -> google.protobuf.Timestamp
+	161, // 61: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	161, // 62: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	162, // 63: shared.ai.v1.AiTenantServiceCreateAiWorkflowRequest.draft:type_name -> shared.ai.v1.AiWorkflowDraftInput
+	156, // 64: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 65: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse.update_time:type_name -> google.protobuf.Timestamp
+	161, // 66: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	161, // 67: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	156, // 68: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 69: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse.update_time:type_name -> google.protobuf.Timestamp
+	161, // 70: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	161, // 71: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	156, // 72: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.create_time:type_name -> google.protobuf.Timestamp
+	156, // 73: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.update_time:type_name -> google.protobuf.Timestamp
+	156, // 74: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 75: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 76: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 77: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 78: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 79: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 80: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 81: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	159, // 82: shared.ai.v1.AiTenantServiceListAiWorkflowsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	163, // 83: shared.ai.v1.AiTenantServiceListAiWorkflowsResponse.data:type_name -> shared.ai.v1.AiWorkflowRowsItem
+	162, // 84: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftRequest.draft:type_name -> shared.ai.v1.AiWorkflowDraftInput
+	156, // 85: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 86: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	161, // 87: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	161, // 88: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	162, // 89: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentRequest.draft:type_name -> shared.ai.v1.AiWorkflowDraftInput
+	156, // 90: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 91: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse.update_time:type_name -> google.protobuf.Timestamp
+	161, // 92: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	161, // 93: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	156, // 94: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 95: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	161, // 96: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	161, // 97: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	156, // 98: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 99: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	161, // 100: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	161, // 101: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	156, // 102: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 103: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	161, // 104: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	161, // 105: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	156, // 106: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 107: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	161, // 108: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse.draft_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	161, // 109: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse.published_version:type_name -> shared.ai.v1.AiWorkflowVersionDetailReply
+	156, // 110: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 111: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	156, // 112: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse.published_time:type_name -> google.protobuf.Timestamp
+	156, // 113: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.create_time:type_name -> google.protobuf.Timestamp
+	156, // 114: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.update_time:type_name -> google.protobuf.Timestamp
+	156, // 115: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.published_time:type_name -> google.protobuf.Timestamp
+	156, // 116: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 117: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 118: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 119: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 120: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 121: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 122: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 123: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 124: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.published_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 125: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.published_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 126: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.published_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 127: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.published_time_lte:type_name -> google.protobuf.Timestamp
+	159, // 128: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	164, // 129: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsResponse.data:type_name -> shared.ai.v1.AiWorkflowVersionRowsItem
+	156, // 130: shared.ai.v1.AiTenantServiceRestoreDigitalHumanResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 131: shared.ai.v1.AiTenantServiceRestoreDigitalHumanResponse.update_time:type_name -> google.protobuf.Timestamp
+	156, // 132: shared.ai.v1.AiTenantServiceCreateDigitalHumanResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 133: shared.ai.v1.AiTenantServiceCreateDigitalHumanResponse.update_time:type_name -> google.protobuf.Timestamp
+	165, // 134: shared.ai.v1.AiTenantServiceUpdateDigitalHumanRequest.update_mask:type_name -> google.protobuf.FieldMask
+	156, // 135: shared.ai.v1.AiTenantServiceUpdateDigitalHumanResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 136: shared.ai.v1.AiTenantServiceUpdateDigitalHumanResponse.update_time:type_name -> google.protobuf.Timestamp
+	156, // 137: shared.ai.v1.AiTenantServiceGetDigitalHumanResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 138: shared.ai.v1.AiTenantServiceGetDigitalHumanResponse.update_time:type_name -> google.protobuf.Timestamp
+	156, // 139: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.create_time:type_name -> google.protobuf.Timestamp
+	156, // 140: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.update_time:type_name -> google.protobuf.Timestamp
+	156, // 141: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 142: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 143: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 144: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 145: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 146: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 147: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 148: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	159, // 149: shared.ai.v1.AiTenantServiceListDigitalHumansRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	166, // 150: shared.ai.v1.AiTenantServiceListDigitalHumansResponse.data:type_name -> shared.ai.v1.DigitalHumanDetailReply
+	156, // 151: shared.ai.v1.AiTenantServiceGetOntologyAgentBindingResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 152: shared.ai.v1.AiTenantServiceGetOntologyAgentBindingResponse.update_time:type_name -> google.protobuf.Timestamp
+	156, // 153: shared.ai.v1.AiTenantServiceRestoreProviderResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 154: shared.ai.v1.AiTenantServiceRestoreProviderResponse.update_time:type_name -> google.protobuf.Timestamp
+	167, // 155: shared.ai.v1.AiTenantServiceRestoreProviderResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	167, // 156: shared.ai.v1.AiTenantServiceRestoreProviderResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	168, // 157: shared.ai.v1.AiTenantServiceCreateProviderRequest.draft:type_name -> shared.ai.v1.ProviderDraftInput
+	156, // 158: shared.ai.v1.AiTenantServiceCreateProviderResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 159: shared.ai.v1.AiTenantServiceCreateProviderResponse.update_time:type_name -> google.protobuf.Timestamp
+	167, // 160: shared.ai.v1.AiTenantServiceCreateProviderResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	167, // 161: shared.ai.v1.AiTenantServiceCreateProviderResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	156, // 162: shared.ai.v1.AiTenantServiceGetProviderResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 163: shared.ai.v1.AiTenantServiceGetProviderResponse.update_time:type_name -> google.protobuf.Timestamp
+	167, // 164: shared.ai.v1.AiTenantServiceGetProviderResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	167, // 165: shared.ai.v1.AiTenantServiceGetProviderResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	168, // 166: shared.ai.v1.AiTenantServiceCreateProviderDraftRequest.draft:type_name -> shared.ai.v1.ProviderDraftInput
+	156, // 167: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 168: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	167, // 169: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	167, // 170: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	168, // 171: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentRequest.draft:type_name -> shared.ai.v1.ProviderDraftInput
+	156, // 172: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 173: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse.update_time:type_name -> google.protobuf.Timestamp
+	167, // 174: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	167, // 175: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	156, // 176: shared.ai.v1.AiTenantServicePublishProviderDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 177: shared.ai.v1.AiTenantServicePublishProviderDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	167, // 178: shared.ai.v1.AiTenantServicePublishProviderDraftResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	167, // 179: shared.ai.v1.AiTenantServicePublishProviderDraftResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	156, // 180: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 181: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	167, // 182: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	167, // 183: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	156, // 184: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 185: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	167, // 186: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	167, // 187: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	156, // 188: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 189: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	167, // 190: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse.draft_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	167, // 191: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse.published_version:type_name -> shared.ai.v1.ProviderVersionDetailReply
+	156, // 192: shared.ai.v1.AiTenantServiceGetProviderVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 193: shared.ai.v1.AiTenantServiceGetProviderVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	156, // 194: shared.ai.v1.AiTenantServiceGetProviderVersionResponse.published_time:type_name -> google.protobuf.Timestamp
+	156, // 195: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.create_time:type_name -> google.protobuf.Timestamp
+	156, // 196: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.update_time:type_name -> google.protobuf.Timestamp
+	156, // 197: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.published_time:type_name -> google.protobuf.Timestamp
+	156, // 198: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 199: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 200: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 201: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 202: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 203: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 204: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 205: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 206: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.published_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 207: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.published_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 208: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.published_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 209: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.published_time_lte:type_name -> google.protobuf.Timestamp
+	159, // 210: shared.ai.v1.AiTenantServiceListProviderVersionsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	169, // 211: shared.ai.v1.AiTenantServiceListProviderVersionsResponse.data:type_name -> shared.ai.v1.ProviderVersionRowsItem
+	156, // 212: shared.ai.v1.AiTenantServiceRestoreSkillResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 213: shared.ai.v1.AiTenantServiceRestoreSkillResponse.update_time:type_name -> google.protobuf.Timestamp
+	170, // 214: shared.ai.v1.AiTenantServiceRestoreSkillResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	170, // 215: shared.ai.v1.AiTenantServiceRestoreSkillResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	171, // 216: shared.ai.v1.AiTenantServiceCreateSkillRequest.draft:type_name -> shared.ai.v1.SkillDraftInput
+	156, // 217: shared.ai.v1.AiTenantServiceCreateSkillResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 218: shared.ai.v1.AiTenantServiceCreateSkillResponse.update_time:type_name -> google.protobuf.Timestamp
+	170, // 219: shared.ai.v1.AiTenantServiceCreateSkillResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	170, // 220: shared.ai.v1.AiTenantServiceCreateSkillResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	156, // 221: shared.ai.v1.AiTenantServiceGetSkillResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 222: shared.ai.v1.AiTenantServiceGetSkillResponse.update_time:type_name -> google.protobuf.Timestamp
+	170, // 223: shared.ai.v1.AiTenantServiceGetSkillResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	170, // 224: shared.ai.v1.AiTenantServiceGetSkillResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	156, // 225: shared.ai.v1.AiTenantServiceListSkillsRequest.create_time:type_name -> google.protobuf.Timestamp
+	156, // 226: shared.ai.v1.AiTenantServiceListSkillsRequest.update_time:type_name -> google.protobuf.Timestamp
+	156, // 227: shared.ai.v1.AiTenantServiceListSkillsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 228: shared.ai.v1.AiTenantServiceListSkillsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 229: shared.ai.v1.AiTenantServiceListSkillsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 230: shared.ai.v1.AiTenantServiceListSkillsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 231: shared.ai.v1.AiTenantServiceListSkillsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 232: shared.ai.v1.AiTenantServiceListSkillsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 233: shared.ai.v1.AiTenantServiceListSkillsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 234: shared.ai.v1.AiTenantServiceListSkillsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	159, // 235: shared.ai.v1.AiTenantServiceListSkillsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	172, // 236: shared.ai.v1.AiTenantServiceListSkillsResponse.data:type_name -> shared.ai.v1.SkillRowsItem
+	171, // 237: shared.ai.v1.AiTenantServiceCreateSkillDraftRequest.draft:type_name -> shared.ai.v1.SkillDraftInput
+	156, // 238: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 239: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	170, // 240: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	170, // 241: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	171, // 242: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentRequest.draft:type_name -> shared.ai.v1.SkillDraftInput
+	156, // 243: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 244: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse.update_time:type_name -> google.protobuf.Timestamp
+	170, // 245: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	170, // 246: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	156, // 247: shared.ai.v1.AiTenantServicePublishSkillDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 248: shared.ai.v1.AiTenantServicePublishSkillDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	170, // 249: shared.ai.v1.AiTenantServicePublishSkillDraftResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	170, // 250: shared.ai.v1.AiTenantServicePublishSkillDraftResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	156, // 251: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 252: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse.update_time:type_name -> google.protobuf.Timestamp
+	170, // 253: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	170, // 254: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	156, // 255: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 256: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	170, // 257: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	170, // 258: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	156, // 259: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 260: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	170, // 261: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse.draft_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	170, // 262: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse.published_version:type_name -> shared.ai.v1.SkillVersionDetailReply
+	156, // 263: shared.ai.v1.AiTenantServiceGetSkillVersionResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 264: shared.ai.v1.AiTenantServiceGetSkillVersionResponse.update_time:type_name -> google.protobuf.Timestamp
+	156, // 265: shared.ai.v1.AiTenantServiceGetSkillVersionResponse.published_time:type_name -> google.protobuf.Timestamp
+	156, // 266: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.create_time:type_name -> google.protobuf.Timestamp
+	156, // 267: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.update_time:type_name -> google.protobuf.Timestamp
+	156, // 268: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.published_time:type_name -> google.protobuf.Timestamp
+	156, // 269: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 270: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 271: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 272: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 273: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 274: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 275: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 276: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 277: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.published_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 278: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.published_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 279: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.published_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 280: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.published_time_lte:type_name -> google.protobuf.Timestamp
+	159, // 281: shared.ai.v1.AiTenantServiceListSkillVersionsRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	173, // 282: shared.ai.v1.AiTenantServiceListSkillVersionsResponse.data:type_name -> shared.ai.v1.SkillVersionRowsItem
+	156, // 283: shared.ai.v1.AiTenantServiceRestoreVoiceToneResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 284: shared.ai.v1.AiTenantServiceRestoreVoiceToneResponse.update_time:type_name -> google.protobuf.Timestamp
+	156, // 285: shared.ai.v1.AiTenantServiceCreateVoiceToneResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 286: shared.ai.v1.AiTenantServiceCreateVoiceToneResponse.update_time:type_name -> google.protobuf.Timestamp
+	165, // 287: shared.ai.v1.AiTenantServiceUpdateVoiceToneRequest.update_mask:type_name -> google.protobuf.FieldMask
+	156, // 288: shared.ai.v1.AiTenantServiceUpdateVoiceToneResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 289: shared.ai.v1.AiTenantServiceUpdateVoiceToneResponse.update_time:type_name -> google.protobuf.Timestamp
+	156, // 290: shared.ai.v1.AiTenantServiceGetVoiceToneResponse.create_time:type_name -> google.protobuf.Timestamp
+	156, // 291: shared.ai.v1.AiTenantServiceGetVoiceToneResponse.update_time:type_name -> google.protobuf.Timestamp
+	156, // 292: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.create_time:type_name -> google.protobuf.Timestamp
+	156, // 293: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.update_time:type_name -> google.protobuf.Timestamp
+	156, // 294: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 295: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 296: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 297: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	156, // 298: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	156, // 299: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	156, // 300: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	156, // 301: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	159, // 302: shared.ai.v1.AiTenantServiceListVoiceTonesRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	174, // 303: shared.ai.v1.AiTenantServiceListVoiceTonesResponse.data:type_name -> shared.ai.v1.VoiceToneDetailReply
 	304, // [304:304] is the sub-list for method output_type
 	304, // [304:304] is the sub-list for method input_type
 	304, // [304:304] is the sub-list for extension type_name
@@ -20161,78 +20351,78 @@ func file_shared_ai_v1_message_auto_proto_init() {
 	file_shared_ai_v1_message_auto_proto_msgTypes[6].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[7].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[9].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[12].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[13].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[14].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[15].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[16].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[17].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[18].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[19].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[21].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[23].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[25].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[26].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[27].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[29].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[31].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[30].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[33].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[36].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[42].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[43].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[45].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[35].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[37].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[40].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[46].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[47].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[49].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[51].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[53].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[55].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[56].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[57].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[59].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[60].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[61].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[62].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[63].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[64].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[65].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[68].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[75].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[83].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[84].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[85].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[66].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[67].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[69].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[72].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[79].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[87].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[90].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[88].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[89].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[91].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[93].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[94].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[95].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[97].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[99].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[101].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[103].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[104].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[105].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[107].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[108].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[109].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[111].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[114].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[120].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[121].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[123].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[112].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[113].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[115].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[118].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[124].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[125].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[127].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[129].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[131].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[133].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[134].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[135].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[137].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[138].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[139].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[140].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[141].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[142].OneofWrappers = []any{}
 	file_shared_ai_v1_message_auto_proto_msgTypes[143].OneofWrappers = []any{}
-	file_shared_ai_v1_message_auto_proto_msgTypes[146].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[144].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[145].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[147].OneofWrappers = []any{}
+	file_shared_ai_v1_message_auto_proto_msgTypes[150].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_ai_v1_message_auto_proto_rawDesc), len(file_shared_ai_v1_message_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   152,
+			NumMessages:   156,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

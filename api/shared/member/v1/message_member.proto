@@ -560,6 +560,37 @@ message ResolveMemberClosuresResponse {
   repeated AccountClosure items = 3;
 }
 
+// 仅登记会员登录名，服务端固定为停用。
+message CreateMemberAccountRequest {
+  string name = 1 [(buf.validate.field).string = {min_len: 4, max_len: 63}];
+}
+
+// 只修改会员登录名，不接收其他身份或认证字段。
+message RenameMemberAccountRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string name = 2 [(buf.validate.field).string = {min_len: 4, max_len: 63}];
+}
+
+// 写入后按编号、独立读取权限核验。
+message MemberAccountReceipt {
+  string id = 1;
+}
+
+// 会员身份登记只能指定所属会员、身份代码与展示资料。
+message RegisterMemberIdentityRequest {
+  string member_id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string code = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  optional string nickname = 3 [(buf.validate.field).string.max_len = 63];
+  optional string bio = 4 [(buf.validate.field).string.max_len = 255];
+}
+
+// 未出现的字段保持不变，空字符串表示清空。
+message EditIdentityProfileRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  optional string nickname = 2 [(buf.validate.field).string.max_len = 63];
+  optional string bio = 3 [(buf.validate.field).string.max_len = 255];
+}
+
 // 由 MemberView 派生，供 ReadUnmaskedMember 使用。
 message ReadUnmaskedMemberResponse {
   reserved 8;

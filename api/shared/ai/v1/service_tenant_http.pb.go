@@ -61,6 +61,7 @@ const OperationAiTenantServiceDeprecateAgentVersion = "/shared.ai.v1.AiTenantSer
 const OperationAiTenantServiceDeprecateAiWorkflowVersion = "/shared.ai.v1.AiTenantService/DeprecateAiWorkflowVersion"
 const OperationAiTenantServiceDeprecateProviderVersion = "/shared.ai.v1.AiTenantService/DeprecateProviderVersion"
 const OperationAiTenantServiceDeprecateSkillVersion = "/shared.ai.v1.AiTenantService/DeprecateSkillVersion"
+const OperationAiTenantServiceDisableAgents = "/shared.ai.v1.AiTenantService/DisableAgents"
 const OperationAiTenantServiceDisableAiWorkflows = "/shared.ai.v1.AiTenantService/DisableAiWorkflows"
 const OperationAiTenantServiceDisableDigitalHumans = "/shared.ai.v1.AiTenantService/DisableDigitalHumans"
 const OperationAiTenantServiceDisableOntologyAgentBindings = "/shared.ai.v1.AiTenantService/DisableOntologyAgentBindings"
@@ -71,6 +72,7 @@ const OperationAiTenantServiceDiscardAiWorkflowDraft = "/shared.ai.v1.AiTenantSe
 const OperationAiTenantServiceDiscardProviderDraft = "/shared.ai.v1.AiTenantService/DiscardProviderDraft"
 const OperationAiTenantServiceDiscardSkillDraft = "/shared.ai.v1.AiTenantService/DiscardSkillDraft"
 const OperationAiTenantServiceDiscoverApplications = "/shared.ai.v1.AiTenantService/DiscoverApplications"
+const OperationAiTenantServiceEnableAgents = "/shared.ai.v1.AiTenantService/EnableAgents"
 const OperationAiTenantServiceEnableAiWorkflows = "/shared.ai.v1.AiTenantService/EnableAiWorkflows"
 const OperationAiTenantServiceEnableDigitalHumans = "/shared.ai.v1.AiTenantService/EnableDigitalHumans"
 const OperationAiTenantServiceEnableOntologyAgentBindings = "/shared.ai.v1.AiTenantService/EnableOntologyAgentBindings"
@@ -344,6 +346,9 @@ type AiTenantServiceHTTPServer interface {
 	// DeprecateSkillVersion 废弃AI技能历史版本
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DeprecateSkillVersion(context.Context, *AiTenantServiceDeprecateSkillVersionRequest) (*AiTenantServiceDeprecateSkillVersionResponse, error)
+	// DisableAgents 批量禁用Agent
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DisableAgents(context.Context, *AiTenantServiceDisableAgentsRequest) (*AiTenantServiceDisableAgentsResponse, error)
 	// DisableAiWorkflows 批量禁用AI工作流
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableAiWorkflows(context.Context, *AiTenantServiceDisableAiWorkflowsRequest) (*AiTenantServiceDisableAiWorkflowsResponse, error)
@@ -374,6 +379,9 @@ type AiTenantServiceHTTPServer interface {
 	// DiscoverApplications 发现供应商远端可用应用
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DiscoverApplications(context.Context, *AiTenantServiceDiscoverApplicationsRequest) (*AiTenantServiceDiscoverApplicationsResponse, error)
+	// EnableAgents 批量启用Agent
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	EnableAgents(context.Context, *AiTenantServiceEnableAgentsRequest) (*AiTenantServiceEnableAgentsResponse, error)
 	// EnableAiWorkflows 批量启用AI工作流
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	EnableAiWorkflows(context.Context, *AiTenantServiceEnableAiWorkflowsRequest) (*AiTenantServiceEnableAiWorkflowsResponse, error)
@@ -810,6 +818,8 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agents", _AiTenantService_CreateAgent0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/ai/agents/{id}", _AiTenantService_GetAgent0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agents:delete", _AiTenantService_DeleteAgents0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/agents:enable", _AiTenantService_EnableAgents0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/agents:disable", _AiTenantService_DisableAgents0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agents/{id}/drafts", _AiTenantService_CreateAgentDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agentDrafts/{id}:revise", _AiTenantService_ReviseAgentDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agentDrafts/{id}:publish", _AiTenantService_PublishAgentDraft0_HTTP_Handler(srv))
@@ -1115,6 +1125,44 @@ func _AiTenantService_DeleteAgents0_HTTP_Handler(srv AiTenantServiceHTTPServer) 
 			return err
 		}
 		reply := out.(*AiTenantServiceDeleteAgentsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_EnableAgents0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceEnableAgentsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceEnableAgents)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableAgents(ctx, req.(*AiTenantServiceEnableAgentsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceEnableAgentsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_DisableAgents0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceDisableAgentsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceDisableAgents)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableAgents(ctx, req.(*AiTenantServiceDisableAgentsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceDisableAgentsResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -5096,6 +5144,9 @@ type AiTenantServiceHTTPClient interface {
 	// DeprecateSkillVersion 废弃AI技能历史版本
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DeprecateSkillVersion(ctx context.Context, req *AiTenantServiceDeprecateSkillVersionRequest, opts ...http.CallOption) (rsp *AiTenantServiceDeprecateSkillVersionResponse, err error)
+	// DisableAgents 批量禁用Agent
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DisableAgents(ctx context.Context, req *AiTenantServiceDisableAgentsRequest, opts ...http.CallOption) (rsp *AiTenantServiceDisableAgentsResponse, err error)
 	// DisableAiWorkflows 批量禁用AI工作流
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableAiWorkflows(ctx context.Context, req *AiTenantServiceDisableAiWorkflowsRequest, opts ...http.CallOption) (rsp *AiTenantServiceDisableAiWorkflowsResponse, err error)
@@ -5126,6 +5177,9 @@ type AiTenantServiceHTTPClient interface {
 	// DiscoverApplications 发现供应商远端可用应用
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DiscoverApplications(ctx context.Context, req *AiTenantServiceDiscoverApplicationsRequest, opts ...http.CallOption) (rsp *AiTenantServiceDiscoverApplicationsResponse, err error)
+	// EnableAgents 批量启用Agent
+	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	EnableAgents(ctx context.Context, req *AiTenantServiceEnableAgentsRequest, opts ...http.CallOption) (rsp *AiTenantServiceEnableAgentsResponse, err error)
 	// EnableAiWorkflows 批量启用AI工作流
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	EnableAiWorkflows(ctx context.Context, req *AiTenantServiceEnableAiWorkflowsRequest, opts ...http.CallOption) (rsp *AiTenantServiceEnableAiWorkflowsResponse, err error)
@@ -6377,6 +6431,25 @@ func (c *AiTenantServiceHTTPClientImpl) DeprecateSkillVersion(ctx context.Contex
 	return &out, nil
 }
 
+// DisableAgents 批量禁用Agent
+// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) DisableAgents(ctx context.Context, in *AiTenantServiceDisableAgentsRequest, opts ...http.CallOption) (*AiTenantServiceDisableAgentsResponse, error) {
+	var out AiTenantServiceDisableAgentsResponse
+	pattern := "/api/tenant/v1/shared/ai/agents:disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceDisableAgents),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // DisableAiWorkflows 批量禁用AI工作流
 // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) DisableAiWorkflows(ctx context.Context, in *AiTenantServiceDisableAiWorkflowsRequest, opts ...http.CallOption) (*AiTenantServiceDisableAiWorkflowsResponse, error) {
@@ -6558,6 +6631,25 @@ func (c *AiTenantServiceHTTPClientImpl) DiscoverApplications(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceDiscoverApplications),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableAgents 批量启用Agent
+// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) EnableAgents(ctx context.Context, in *AiTenantServiceEnableAgentsRequest, opts ...http.CallOption) (*AiTenantServiceEnableAgentsResponse, error) {
+	var out AiTenantServiceEnableAgentsResponse
+	pattern := "/api/tenant/v1/shared/ai/agents:enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceEnableAgents),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

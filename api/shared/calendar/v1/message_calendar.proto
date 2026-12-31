@@ -688,6 +688,9 @@ message PublishAllEventDraftsRequest {
     string : {max_len : 63, pattern : "^[a-z][a-z0-9_.-]{0,62}$"}
   } ];
   string biz_id_prefix = 4 [ (buf.validate.field).string.max_len = 255 ];
+  // 员工端需提供确认时看到的完整草稿集合。工作负载可按当前全部草稿发布。
+  repeated EventDraftPublishItem expected = 5
+      [ (buf.validate.field).repeated.max_items = 2000 ];
 }
 
 message DiscardEventDraftRequest {

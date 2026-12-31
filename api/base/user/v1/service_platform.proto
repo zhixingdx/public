@@ -754,6 +754,66 @@ service UserPlatformService {
       body: "*"
     };
   }
+  // 登记普通展示应用。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc CreateDisplayApp(UserPlatformServiceCreateDisplayAppRequest) returns (UserPlatformServiceCreateDisplayAppResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/user/displayApps"
+      body: "*"
+    };
+  }
+  // 更名普通展示应用。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc RenameDisplayApp(UserPlatformServiceRenameDisplayAppRequest) returns (UserPlatformServiceRenameDisplayAppResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/user/displayApps/{id}:rename"
+      body: "*"
+    };
+  }
+  // 启用普通展示应用。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc EnableDisplayApps(UserPlatformServiceEnableDisplayAppsRequest) returns (UserPlatformServiceEnableDisplayAppsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/user/displayApps:enable"
+      body: "*"
+    };
+  }
+  // 停用普通展示应用。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc DisableDisplayApps(UserPlatformServiceDisableDisplayAppsRequest) returns (UserPlatformServiceDisableDisplayAppsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/user/displayApps:disable"
+      body: "*"
+    };
+  }
+  // 删除普通展示应用。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc DeleteDisplayApps(UserPlatformServiceDeleteDisplayAppsRequest) returns (UserPlatformServiceDeleteDisplayAppsResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/user/displayApps:delete"
+      body: "*"
+    };
+  }
   // 读取通行证账号的核验及启停摘要。
   // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
   rpc ListUserSummaries(UserPlatformServiceListUserSummariesRequest) returns (UserPlatformServiceListUserSummariesResponse) {

@@ -48,6 +48,7 @@ const OperationTradeTenantServiceGetShopRefundOwner = "/shared.trade.v1.TradeTen
 const OperationTradeTenantServiceGetSubscriptionAfterSale = "/shared.trade.v1.TradeTenantService/GetSubscriptionAfterSale"
 const OperationTradeTenantServiceGetSubscriptionOrder = "/shared.trade.v1.TradeTenantService/GetSubscriptionOrder"
 const OperationTradeTenantServiceGetSubscriptionQuote = "/shared.trade.v1.TradeTenantService/GetSubscriptionQuote"
+const OperationTradeTenantServiceGetTradeCapabilities = "/shared.trade.v1.TradeTenantService/GetTradeCapabilities"
 const OperationTradeTenantServiceHealth = "/shared.trade.v1.TradeTenantService/Health"
 const OperationTradeTenantServiceIssuePickupPass = "/shared.trade.v1.TradeTenantService/IssuePickupPass"
 const OperationTradeTenantServiceListAfterSales = "/shared.trade.v1.TradeTenantService/ListAfterSales"
@@ -185,6 +186,9 @@ type TradeTenantServiceHTTPServer interface {
 	// GetSubscriptionQuote 查看本人订阅报价
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetSubscriptionQuote(context.Context, *TradeTenantServiceGetSubscriptionQuoteRequest) (*TradeTenantServiceGetSubscriptionQuoteResponse, error)
+	// GetTradeCapabilities 查询交易入口开通情况
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetTradeCapabilities(context.Context, *TradeTenantServiceGetTradeCapabilitiesRequest) (*TradeTenantServiceGetTradeCapabilitiesResponse, error)
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(context.Context, *TradeTenantServiceHealthRequest) (*TradeTenantServiceHealthResponse, error)
@@ -380,6 +384,7 @@ func RegisterTradeTenantServiceHTTPServer(s *http.Server, srv TradeTenantService
 	r.Handle("POST", "/api/tenant/v1/shared/trade/issues/{issue_id}:review", _TradeTenantService_ReviewIssue0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/trade/checks:list", _TradeTenantService_ListChecks0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/trade/checks:recheckDay", _TradeTenantService_RecheckDay0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/shared/trade/capabilities", _TradeTenantService_GetTradeCapabilities0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/trade/subscriptionOffers:list", _TradeTenantService_ListSubscriptionOffers0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/trade/subscriptionQuotes", _TradeTenantService_CreateSubscriptionQuote0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/trade/subscriptionQuotes/{quote_id}", _TradeTenantService_GetSubscriptionQuote0_HTTP_Handler(srv))
@@ -1574,6 +1579,25 @@ func _TradeTenantService_RecheckDay0_HTTP_Handler(srv TradeTenantServiceHTTPServ
 	}
 }
 
+func _TradeTenantService_GetTradeCapabilities0_HTTP_Handler(srv TradeTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in TradeTenantServiceGetTradeCapabilitiesRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationTradeTenantServiceGetTradeCapabilities)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetTradeCapabilities(ctx, req.(*TradeTenantServiceGetTradeCapabilitiesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TradeTenantServiceGetTradeCapabilitiesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _TradeTenantService_ListSubscriptionOffers0_HTTP_Handler(srv TradeTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in TradeTenantServiceListSubscriptionOffersRequest
@@ -2090,6 +2114,9 @@ type TradeTenantServiceHTTPClient interface {
 	// GetSubscriptionQuote 查看本人订阅报价
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetSubscriptionQuote(ctx context.Context, req *TradeTenantServiceGetSubscriptionQuoteRequest, opts ...http.CallOption) (rsp *TradeTenantServiceGetSubscriptionQuoteResponse, err error)
+	// GetTradeCapabilities 查询交易入口开通情况
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetTradeCapabilities(ctx context.Context, req *TradeTenantServiceGetTradeCapabilitiesRequest, opts ...http.CallOption) (rsp *TradeTenantServiceGetTradeCapabilitiesResponse, err error)
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(ctx context.Context, req *TradeTenantServiceHealthRequest, opts ...http.CallOption) (rsp *TradeTenantServiceHealthResponse, err error)
@@ -2782,6 +2809,24 @@ func (c *TradeTenantServiceHTTPClientImpl) GetSubscriptionQuote(ctx context.Cont
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationTradeTenantServiceGetSubscriptionQuote),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetTradeCapabilities 查询交易入口开通情况
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *TradeTenantServiceHTTPClientImpl) GetTradeCapabilities(ctx context.Context, in *TradeTenantServiceGetTradeCapabilitiesRequest, opts ...http.CallOption) (*TradeTenantServiceGetTradeCapabilitiesResponse, error) {
+	var out TradeTenantServiceGetTradeCapabilitiesResponse
+	pattern := "/api/tenant/v1/shared/trade/capabilities"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationTradeTenantServiceGetTradeCapabilities),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
