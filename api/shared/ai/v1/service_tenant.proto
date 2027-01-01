@@ -2071,6 +2071,18 @@ service AiTenantService {
       body: "*"
     };
   }
+  // 独立授权下载本人的普通回答作品。每次确认交付均需复核版本与来源。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc DownloadMyArtifact(AiTenantServiceDownloadMyArtifactRequest) returns (AiTenantServiceDownloadMyArtifactResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/artifacts/{id}:download"
+      body: "*"
+    };
+  }
   // 分页查询当前租户可访问的自有及官方共享知识库
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc ListAccessibleLibraries(AiTenantServiceListAccessibleLibrariesRequest) returns (AiTenantServiceListAccessibleLibrariesResponse) {

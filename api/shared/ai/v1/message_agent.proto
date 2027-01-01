@@ -328,6 +328,8 @@ message MyArtifactDetail {
   string source_task_id = 12;
   google.protobuf.Timestamp created_at = 13;
   google.protobuf.Timestamp updated_at = 14;
+  // 仅表示当前来源满足 Markdown 下载条件。下载动作还须独立授权并重新核验。
+  bool can_download_markdown = 15;
 }
 
 message MyOntologyReference {
@@ -873,6 +875,26 @@ message SaveMyArtifactRequest {
   }];
   // 必须来自本次编辑时打开的作品版本，正文相同但标题已改也要检测冲突。
   int64 expected_revision = 5 [(buf.validate.field).int64.gt = 0];
+}
+
+// 下载员工已确认的保存版本，标题变化也必须重新确认。
+message DownloadMyArtifactRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string expected_content_hash = 2 [(buf.validate.field).string = {pattern: "^[0-9a-fA-F]{64}$"}];
+  int64 expected_revision = 3 [(buf.validate.field).int64.gt = 0];
+}
+
+// 仅交付单份 UTF-8 原文及校验信息，不下发源消息、存储地址或访问凭据。
+message DownloadMyArtifactReply {
+  string filename = 1;
+  string mime_type = 2;
+  string content = 3;
+  string content_hash = 4;
+  int64 revision = 5;
+  int64 size_bytes = 6;
 }
 
 message AccessibleLibrarySummary {

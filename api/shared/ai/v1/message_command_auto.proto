@@ -2183,6 +2183,8 @@ message AiTenantServicePublishMyMessageArtifactResponse {
   string source_task_id = 12;
   google.protobuf.Timestamp created_at = 13;
   google.protobuf.Timestamp updated_at = 14;
+  // 仅表示当前来源满足 Markdown 下载条件。下载动作还须独立授权并重新核验。
+  bool can_download_markdown = 15;
 }
 message AiTenantServiceListMyArtifactsRequest {
   string kind = 1 [(buf.validate.field).string = {
@@ -2226,6 +2228,8 @@ message AiTenantServiceGetMyArtifactResponse {
   string source_task_id = 12;
   google.protobuf.Timestamp created_at = 13;
   google.protobuf.Timestamp updated_at = 14;
+  // 仅表示当前来源满足 Markdown 下载条件。下载动作还须独立授权并重新核验。
+  bool can_download_markdown = 15;
 }
 message AiTenantServiceSaveMyArtifactRequest {
   string id = 1 [(buf.validate.field).string = {
@@ -2257,6 +2261,24 @@ message AiTenantServiceSaveMyArtifactResponse {
   string source_task_id = 12;
   google.protobuf.Timestamp created_at = 13;
   google.protobuf.Timestamp updated_at = 14;
+  // 仅表示当前来源满足 Markdown 下载条件。下载动作还须独立授权并重新核验。
+  bool can_download_markdown = 15;
+}
+message AiTenantServiceDownloadMyArtifactRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string expected_content_hash = 2 [(buf.validate.field).string = {pattern: "^[0-9a-fA-F]{64}$"}];
+  int64 expected_revision = 3 [(buf.validate.field).int64.gt = 0];
+}
+message AiTenantServiceDownloadMyArtifactResponse {
+  string filename = 1;
+  string mime_type = 2;
+  string content = 3;
+  string content_hash = 4;
+  int64 revision = 5;
+  int64 size_bytes = 6;
 }
 message AiTenantServiceListAccessibleLibrariesRequest {
   string category_id = 1 [(buf.validate.field).string = {max_bytes: 63}];

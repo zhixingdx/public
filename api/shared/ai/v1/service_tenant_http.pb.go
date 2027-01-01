@@ -74,6 +74,7 @@ const OperationAiTenantServiceDiscardAiWorkflowDraft = "/shared.ai.v1.AiTenantSe
 const OperationAiTenantServiceDiscardProviderDraft = "/shared.ai.v1.AiTenantService/DiscardProviderDraft"
 const OperationAiTenantServiceDiscardSkillDraft = "/shared.ai.v1.AiTenantService/DiscardSkillDraft"
 const OperationAiTenantServiceDiscoverApplications = "/shared.ai.v1.AiTenantService/DiscoverApplications"
+const OperationAiTenantServiceDownloadMyArtifact = "/shared.ai.v1.AiTenantService/DownloadMyArtifact"
 const OperationAiTenantServiceEnableAgents = "/shared.ai.v1.AiTenantService/EnableAgents"
 const OperationAiTenantServiceEnableAiWorkflows = "/shared.ai.v1.AiTenantService/EnableAiWorkflows"
 const OperationAiTenantServiceEnableDigitalHumans = "/shared.ai.v1.AiTenantService/EnableDigitalHumans"
@@ -400,6 +401,9 @@ type AiTenantServiceHTTPServer interface {
 	// DiscoverApplications 发现供应商远端可用应用
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DiscoverApplications(context.Context, *AiTenantServiceDiscoverApplicationsRequest) (*AiTenantServiceDiscoverApplicationsResponse, error)
+	// DownloadMyArtifact 独立授权下载本人的普通回答作品。每次确认交付均需复核版本与来源。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DownloadMyArtifact(context.Context, *AiTenantServiceDownloadMyArtifactRequest) (*AiTenantServiceDownloadMyArtifactResponse, error)
 	// EnableAgents 批量启用Agent
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	EnableAgents(context.Context, *AiTenantServiceEnableAgentsRequest) (*AiTenantServiceEnableAgentsResponse, error)
@@ -1047,6 +1051,7 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/artifacts:list", _AiTenantService_ListMyArtifacts0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/ai/me/artifacts/{id}", _AiTenantService_GetMyArtifact0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/artifacts/{id}:save", _AiTenantService_SaveMyArtifact0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/artifacts/{id}:download", _AiTenantService_DownloadMyArtifact0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/accessibleLibraries:list", _AiTenantService_ListAccessibleLibraries0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agents/{agent_id}/libraries:bind", _AiTenantService_BindAgentLibrary0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agents/{agent_id}/libraries:unbind", _AiTenantService_UnbindAgentLibrary0_HTTP_Handler(srv))
@@ -4607,6 +4612,28 @@ func _AiTenantService_SaveMyArtifact0_HTTP_Handler(srv AiTenantServiceHTTPServer
 	}
 }
 
+func _AiTenantService_DownloadMyArtifact0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceDownloadMyArtifactRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceDownloadMyArtifact)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DownloadMyArtifact(ctx, req.(*AiTenantServiceDownloadMyArtifactRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceDownloadMyArtifactResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _AiTenantService_ListAccessibleLibraries0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceListAccessibleLibrariesRequest
@@ -5555,6 +5582,9 @@ type AiTenantServiceHTTPClient interface {
 	// DiscoverApplications 发现供应商远端可用应用
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DiscoverApplications(ctx context.Context, req *AiTenantServiceDiscoverApplicationsRequest, opts ...http.CallOption) (rsp *AiTenantServiceDiscoverApplicationsResponse, err error)
+	// DownloadMyArtifact 独立授权下载本人的普通回答作品。每次确认交付均需复核版本与来源。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DownloadMyArtifact(ctx context.Context, req *AiTenantServiceDownloadMyArtifactRequest, opts ...http.CallOption) (rsp *AiTenantServiceDownloadMyArtifactResponse, err error)
 	// EnableAgents 批量启用Agent
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	EnableAgents(ctx context.Context, req *AiTenantServiceEnableAgentsRequest, opts ...http.CallOption) (rsp *AiTenantServiceEnableAgentsResponse, err error)
@@ -7087,6 +7117,25 @@ func (c *AiTenantServiceHTTPClientImpl) DiscoverApplications(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceDiscoverApplications),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DownloadMyArtifact 独立授权下载本人的普通回答作品。每次确认交付均需复核版本与来源。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) DownloadMyArtifact(ctx context.Context, in *AiTenantServiceDownloadMyArtifactRequest, opts ...http.CallOption) (*AiTenantServiceDownloadMyArtifactResponse, error) {
+	var out AiTenantServiceDownloadMyArtifactResponse
+	pattern := "/api/tenant/v1/shared/ai/me/artifacts/{id}:download"
+	path := "/api/tenant/v1/shared/ai/me/artifacts/" + url.PathEscape(in.GetId()) + ":download"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceDownloadMyArtifact),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

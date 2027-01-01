@@ -195,6 +195,7 @@ const (
 	AiTenantService_ListMyArtifacts_FullMethodName                 = "/shared.ai.v1.AiTenantService/ListMyArtifacts"
 	AiTenantService_GetMyArtifact_FullMethodName                   = "/shared.ai.v1.AiTenantService/GetMyArtifact"
 	AiTenantService_SaveMyArtifact_FullMethodName                  = "/shared.ai.v1.AiTenantService/SaveMyArtifact"
+	AiTenantService_DownloadMyArtifact_FullMethodName              = "/shared.ai.v1.AiTenantService/DownloadMyArtifact"
 	AiTenantService_ListAccessibleLibraries_FullMethodName         = "/shared.ai.v1.AiTenantService/ListAccessibleLibraries"
 	AiTenantService_BindAgentLibrary_FullMethodName                = "/shared.ai.v1.AiTenantService/BindAgentLibrary"
 	AiTenantService_UnbindAgentLibrary_FullMethodName              = "/shared.ai.v1.AiTenantService/UnbindAgentLibrary"
@@ -763,6 +764,9 @@ type AiTenantServiceClient interface {
 	// 同时核对打开时的修订号和正文摘要，保存本人的作品
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyArtifact(ctx context.Context, in *AiTenantServiceSaveMyArtifactRequest, opts ...grpc.CallOption) (*AiTenantServiceSaveMyArtifactResponse, error)
+	// 独立授权下载本人的普通回答作品。每次确认交付均需复核版本与来源。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DownloadMyArtifact(ctx context.Context, in *AiTenantServiceDownloadMyArtifactRequest, opts ...grpc.CallOption) (*AiTenantServiceDownloadMyArtifactResponse, error)
 	// 分页查询当前租户可访问的自有及官方共享知识库
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListAccessibleLibraries(ctx context.Context, in *AiTenantServiceListAccessibleLibrariesRequest, opts ...grpc.CallOption) (*AiTenantServiceListAccessibleLibrariesResponse, error)
@@ -2627,6 +2631,16 @@ func (c *aiTenantServiceClient) SaveMyArtifact(ctx context.Context, in *AiTenant
 	return out, nil
 }
 
+func (c *aiTenantServiceClient) DownloadMyArtifact(ctx context.Context, in *AiTenantServiceDownloadMyArtifactRequest, opts ...grpc.CallOption) (*AiTenantServiceDownloadMyArtifactResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceDownloadMyArtifactResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_DownloadMyArtifact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *aiTenantServiceClient) ListAccessibleLibraries(ctx context.Context, in *AiTenantServiceListAccessibleLibrariesRequest, opts ...grpc.CallOption) (*AiTenantServiceListAccessibleLibrariesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AiTenantServiceListAccessibleLibrariesResponse)
@@ -3535,6 +3549,9 @@ type AiTenantServiceServer interface {
 	// 同时核对打开时的修订号和正文摘要，保存本人的作品
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyArtifact(context.Context, *AiTenantServiceSaveMyArtifactRequest) (*AiTenantServiceSaveMyArtifactResponse, error)
+	// 独立授权下载本人的普通回答作品。每次确认交付均需复核版本与来源。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	DownloadMyArtifact(context.Context, *AiTenantServiceDownloadMyArtifactRequest) (*AiTenantServiceDownloadMyArtifactResponse, error)
 	// 分页查询当前租户可访问的自有及官方共享知识库
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListAccessibleLibraries(context.Context, *AiTenantServiceListAccessibleLibrariesRequest) (*AiTenantServiceListAccessibleLibrariesResponse, error)
@@ -4180,6 +4197,9 @@ func (UnimplementedAiTenantServiceServer) GetMyArtifact(context.Context, *AiTena
 }
 func (UnimplementedAiTenantServiceServer) SaveMyArtifact(context.Context, *AiTenantServiceSaveMyArtifactRequest) (*AiTenantServiceSaveMyArtifactResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SaveMyArtifact not implemented")
+}
+func (UnimplementedAiTenantServiceServer) DownloadMyArtifact(context.Context, *AiTenantServiceDownloadMyArtifactRequest) (*AiTenantServiceDownloadMyArtifactResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DownloadMyArtifact not implemented")
 }
 func (UnimplementedAiTenantServiceServer) ListAccessibleLibraries(context.Context, *AiTenantServiceListAccessibleLibrariesRequest) (*AiTenantServiceListAccessibleLibrariesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAccessibleLibraries not implemented")
@@ -7448,6 +7468,24 @@ func _AiTenantService_SaveMyArtifact_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AiTenantService_DownloadMyArtifact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceDownloadMyArtifactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).DownloadMyArtifact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_DownloadMyArtifact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).DownloadMyArtifact(ctx, req.(*AiTenantServiceDownloadMyArtifactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AiTenantService_ListAccessibleLibraries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AiTenantServiceListAccessibleLibrariesRequest)
 	if err := dec(in); err != nil {
@@ -8834,6 +8872,10 @@ var AiTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SaveMyArtifact",
 			Handler:    _AiTenantService_SaveMyArtifact_Handler,
+		},
+		{
+			MethodName: "DownloadMyArtifact",
+			Handler:    _AiTenantService_DownloadMyArtifact_Handler,
 		},
 		{
 			MethodName: "ListAccessibleLibraries",
