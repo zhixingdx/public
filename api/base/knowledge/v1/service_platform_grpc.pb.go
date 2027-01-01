@@ -27,6 +27,8 @@ const (
 	KnowledgePlatformService_PublishStrategy_FullMethodName         = "/base.knowledge.v1.KnowledgePlatformService/PublishStrategy"
 	KnowledgePlatformService_ActivateStrategyVersion_FullMethodName = "/base.knowledge.v1.KnowledgePlatformService/ActivateStrategyVersion"
 	KnowledgePlatformService_SetDefaultStrategy_FullMethodName      = "/base.knowledge.v1.KnowledgePlatformService/SetDefaultStrategy"
+	KnowledgePlatformService_PreviewStrategyChange_FullMethodName   = "/base.knowledge.v1.KnowledgePlatformService/PreviewStrategyChange"
+	KnowledgePlatformService_GetStrategyChange_FullMethodName       = "/base.knowledge.v1.KnowledgePlatformService/GetStrategyChange"
 	KnowledgePlatformService_SetStrategyEnabled_FullMethodName      = "/base.knowledge.v1.KnowledgePlatformService/SetStrategyEnabled"
 	KnowledgePlatformService_ListTenantJobs_FullMethodName          = "/base.knowledge.v1.KnowledgePlatformService/ListTenantJobs"
 	KnowledgePlatformService_RetryTenantJob_FullMethodName          = "/base.knowledge.v1.KnowledgePlatformService/RetryTenantJob"
@@ -55,7 +57,13 @@ type KnowledgePlatformServiceClient interface {
 	// 设置指定类型的默认策略。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	SetDefaultStrategy(ctx context.Context, in *KnowledgePlatformServiceSetDefaultStrategyRequest, opts ...grpc.CallOption) (*KnowledgePlatformServiceSetDefaultStrategyResponse, error)
-	// 切换策略可用状态。
+	// 只读汇总此策略所有版本的影响，不返回单位或库的标识。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	PreviewStrategyChange(ctx context.Context, in *KnowledgePlatformServicePreviewStrategyChangeRequest, opts ...grpc.CallOption) (*KnowledgePlatformServicePreviewStrategyChangeResponse, error)
+	// 根据当前授权查询本人已提交的策略启停回执。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetStrategyChange(ctx context.Context, in *KnowledgePlatformServiceGetStrategyChangeRequest, opts ...grpc.CallOption) (*KnowledgePlatformServiceGetStrategyChangeResponse, error)
+	// 按头修订、发布版、草稿和预览摘要复核并切换策略。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	SetStrategyEnabled(ctx context.Context, in *KnowledgePlatformServiceSetStrategyEnabledRequest, opts ...grpc.CallOption) (*KnowledgePlatformServiceSetStrategyEnabledResponse, error)
 	// 查看指定租户的脱敏任务诊断。
@@ -137,6 +145,26 @@ func (c *knowledgePlatformServiceClient) SetDefaultStrategy(ctx context.Context,
 	return out, nil
 }
 
+func (c *knowledgePlatformServiceClient) PreviewStrategyChange(ctx context.Context, in *KnowledgePlatformServicePreviewStrategyChangeRequest, opts ...grpc.CallOption) (*KnowledgePlatformServicePreviewStrategyChangeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KnowledgePlatformServicePreviewStrategyChangeResponse)
+	err := c.cc.Invoke(ctx, KnowledgePlatformService_PreviewStrategyChange_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *knowledgePlatformServiceClient) GetStrategyChange(ctx context.Context, in *KnowledgePlatformServiceGetStrategyChangeRequest, opts ...grpc.CallOption) (*KnowledgePlatformServiceGetStrategyChangeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KnowledgePlatformServiceGetStrategyChangeResponse)
+	err := c.cc.Invoke(ctx, KnowledgePlatformService_GetStrategyChange_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *knowledgePlatformServiceClient) SetStrategyEnabled(ctx context.Context, in *KnowledgePlatformServiceSetStrategyEnabledRequest, opts ...grpc.CallOption) (*KnowledgePlatformServiceSetStrategyEnabledResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(KnowledgePlatformServiceSetStrategyEnabledResponse)
@@ -199,7 +227,13 @@ type KnowledgePlatformServiceServer interface {
 	// 设置指定类型的默认策略。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	SetDefaultStrategy(context.Context, *KnowledgePlatformServiceSetDefaultStrategyRequest) (*KnowledgePlatformServiceSetDefaultStrategyResponse, error)
-	// 切换策略可用状态。
+	// 只读汇总此策略所有版本的影响，不返回单位或库的标识。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	PreviewStrategyChange(context.Context, *KnowledgePlatformServicePreviewStrategyChangeRequest) (*KnowledgePlatformServicePreviewStrategyChangeResponse, error)
+	// 根据当前授权查询本人已提交的策略启停回执。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetStrategyChange(context.Context, *KnowledgePlatformServiceGetStrategyChangeRequest) (*KnowledgePlatformServiceGetStrategyChangeResponse, error)
+	// 按头修订、发布版、草稿和预览摘要复核并切换策略。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	SetStrategyEnabled(context.Context, *KnowledgePlatformServiceSetStrategyEnabledRequest) (*KnowledgePlatformServiceSetStrategyEnabledResponse, error)
 	// 查看指定租户的脱敏任务诊断。
@@ -238,6 +272,12 @@ func (UnimplementedKnowledgePlatformServiceServer) ActivateStrategyVersion(conte
 }
 func (UnimplementedKnowledgePlatformServiceServer) SetDefaultStrategy(context.Context, *KnowledgePlatformServiceSetDefaultStrategyRequest) (*KnowledgePlatformServiceSetDefaultStrategyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetDefaultStrategy not implemented")
+}
+func (UnimplementedKnowledgePlatformServiceServer) PreviewStrategyChange(context.Context, *KnowledgePlatformServicePreviewStrategyChangeRequest) (*KnowledgePlatformServicePreviewStrategyChangeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewStrategyChange not implemented")
+}
+func (UnimplementedKnowledgePlatformServiceServer) GetStrategyChange(context.Context, *KnowledgePlatformServiceGetStrategyChangeRequest) (*KnowledgePlatformServiceGetStrategyChangeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetStrategyChange not implemented")
 }
 func (UnimplementedKnowledgePlatformServiceServer) SetStrategyEnabled(context.Context, *KnowledgePlatformServiceSetStrategyEnabledRequest) (*KnowledgePlatformServiceSetStrategyEnabledResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetStrategyEnabled not implemented")
@@ -381,6 +421,42 @@ func _KnowledgePlatformService_SetDefaultStrategy_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _KnowledgePlatformService_PreviewStrategyChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(KnowledgePlatformServicePreviewStrategyChangeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgePlatformServiceServer).PreviewStrategyChange(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgePlatformService_PreviewStrategyChange_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgePlatformServiceServer).PreviewStrategyChange(ctx, req.(*KnowledgePlatformServicePreviewStrategyChangeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _KnowledgePlatformService_GetStrategyChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(KnowledgePlatformServiceGetStrategyChangeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgePlatformServiceServer).GetStrategyChange(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgePlatformService_GetStrategyChange_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgePlatformServiceServer).GetStrategyChange(ctx, req.(*KnowledgePlatformServiceGetStrategyChangeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _KnowledgePlatformService_SetStrategyEnabled_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(KnowledgePlatformServiceSetStrategyEnabledRequest)
 	if err := dec(in); err != nil {
@@ -483,6 +559,14 @@ var KnowledgePlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetDefaultStrategy",
 			Handler:    _KnowledgePlatformService_SetDefaultStrategy_Handler,
+		},
+		{
+			MethodName: "PreviewStrategyChange",
+			Handler:    _KnowledgePlatformService_PreviewStrategyChange_Handler,
+		},
+		{
+			MethodName: "GetStrategyChange",
+			Handler:    _KnowledgePlatformService_GetStrategyChange_Handler,
 		},
 		{
 			MethodName: "SetStrategyEnabled",

@@ -15,6 +15,12 @@ message ModelPlatformServiceArchiveConnectionRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServiceArchiveConnectionResponse {
   string type = 1;
@@ -30,6 +36,8 @@ message ModelPlatformServiceArchiveConnectionResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceRestoreConnectionRequest {
   string record_id = 1 [(buf.validate.field).string = {
@@ -55,6 +63,8 @@ message ModelPlatformServiceRestoreConnectionResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceListResourcesRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -91,6 +101,8 @@ message ModelPlatformServiceGetResourceResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceSaveResourceDraftRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -98,6 +110,9 @@ message ModelPlatformServiceSaveResourceDraftRequest {
   string version_id = 3 [(buf.validate.field).string.max_bytes = 15];
   string expected_hash = 4 [(buf.validate.field).string.max_bytes = 64];
   ResourceSpec spec = 5 [(buf.validate.field).required = true];
+  // 仅首次建档传 true。已有资源保存草稿时必须传当前头修订。
+  bool create_only = 6;
+  int64 expected_head_revision = 7 [(buf.validate.field).int64.gte = 0];
 }
 message ModelPlatformServiceSaveResourceDraftResponse {
   string type = 1;
@@ -113,6 +128,8 @@ message ModelPlatformServiceSaveResourceDraftResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServicePublishResourceRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -122,6 +139,12 @@ message ModelPlatformServicePublishResourceRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServicePublishResourceResponse {
   string type = 1;
@@ -137,6 +160,8 @@ message ModelPlatformServicePublishResourceResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceActivateResourceVersionRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -146,6 +171,12 @@ message ModelPlatformServiceActivateResourceVersionRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServiceActivateResourceVersionResponse {
   string type = 1;
@@ -161,6 +192,8 @@ message ModelPlatformServiceActivateResourceVersionResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceEnableResourceRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -170,6 +203,12 @@ message ModelPlatformServiceEnableResourceRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServiceEnableResourceResponse {
   string type = 1;
@@ -185,6 +224,8 @@ message ModelPlatformServiceEnableResourceResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceDisableResourceRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -194,6 +235,12 @@ message ModelPlatformServiceDisableResourceRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServiceDisableResourceResponse {
   string type = 1;
@@ -209,12 +256,15 @@ message ModelPlatformServiceDisableResourceResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceRotateConnectionCredentialRequest {
   string id = 1 [(buf.validate.field).string.max_bytes = 15];
   int64 expected_generation = 2 [(buf.validate.field).int64.gte = 0];
   string credential = 3 [(buf.validate.field).string.max_bytes = 8192];
   string credential_ref = 4 [(buf.validate.field).string.max_bytes = 127];
+  int64 expected_head_revision = 5 [(buf.validate.field).int64.gt = 0];
 }
 message ModelPlatformServiceRotateConnectionCredentialResponse {
   string type = 1;
@@ -230,6 +280,8 @@ message ModelPlatformServiceRotateConnectionCredentialResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceCheckConnectionRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -255,6 +307,7 @@ message ModelPlatformServiceListOptionsResponse {
   repeated Purpose purposes = 5;
   // 资源所有者配置允许自管，实际动作另需员工权限。
   bool can_manage_supply = 6;
+  repeated EditCandidate edit_candidates = 7;
 }
 message ModelPlatformServicePreviewRouteRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -264,11 +317,18 @@ message ModelPlatformServicePreviewRouteRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServicePreviewRouteResponse {
   string preview_digest = 1;
   bool confirm_platform = 2;
   repeated string changes = 3;
+  repeated RouteEffect effects = 4;
 }
 message ModelPlatformServicePublishRouteRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -278,6 +338,12 @@ message ModelPlatformServicePublishRouteRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServicePublishRouteResponse {
   string type = 1;
@@ -293,6 +359,8 @@ message ModelPlatformServicePublishRouteResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceActivateRouteVersionRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -302,6 +370,12 @@ message ModelPlatformServiceActivateRouteVersionRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServiceActivateRouteVersionResponse {
   string type = 1;
@@ -317,6 +391,8 @@ message ModelPlatformServiceActivateRouteVersionResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceTestDeploymentRequest {
   string deployment_version_id = 1 [(buf.validate.field).string.max_bytes = 15];
@@ -377,6 +453,9 @@ message ModelPlatformServiceSaveRateDraftRequest {
   string version_id = 3 [(buf.validate.field).string.max_bytes = 15];
   string expected_hash = 4 [(buf.validate.field).string.max_bytes = 64];
   ResourceSpec spec = 5 [(buf.validate.field).required = true];
+  // 仅首次建档传 true。已有资源保存草稿时必须传当前头修订。
+  bool create_only = 6;
+  int64 expected_head_revision = 7 [(buf.validate.field).int64.gte = 0];
 }
 message ModelPlatformServiceSaveRateDraftResponse {
   string type = 1;
@@ -392,6 +471,8 @@ message ModelPlatformServiceSaveRateDraftResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServicePublishRateRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -401,6 +482,12 @@ message ModelPlatformServicePublishRateRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServicePublishRateResponse {
   string type = 1;
@@ -416,6 +503,8 @@ message ModelPlatformServicePublishRateResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceActivateRateVersionRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -425,6 +514,12 @@ message ModelPlatformServiceActivateRateVersionRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServiceActivateRateVersionResponse {
   string type = 1;
@@ -440,6 +535,8 @@ message ModelPlatformServiceActivateRateVersionResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceEnableRateRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -449,6 +546,12 @@ message ModelPlatformServiceEnableRateRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServiceEnableRateResponse {
   string type = 1;
@@ -464,6 +567,8 @@ message ModelPlatformServiceEnableRateResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelPlatformServiceDisableRateRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -473,6 +578,12 @@ message ModelPlatformServiceDisableRateRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelPlatformServiceDisableRateResponse {
   string type = 1;
@@ -488,6 +599,8 @@ message ModelPlatformServiceDisableRateResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServiceArchiveConnectionRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -497,6 +610,12 @@ message ModelTenantServiceArchiveConnectionRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelTenantServiceArchiveConnectionResponse {
   string type = 1;
@@ -512,6 +631,8 @@ message ModelTenantServiceArchiveConnectionResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServiceRestoreConnectionRequest {
   string record_id = 1 [(buf.validate.field).string = {
@@ -537,6 +658,8 @@ message ModelTenantServiceRestoreConnectionResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServiceListResourcesRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -573,6 +696,8 @@ message ModelTenantServiceGetResourceResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServiceSaveResourceDraftRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -580,6 +705,9 @@ message ModelTenantServiceSaveResourceDraftRequest {
   string version_id = 3 [(buf.validate.field).string.max_bytes = 15];
   string expected_hash = 4 [(buf.validate.field).string.max_bytes = 64];
   ResourceSpec spec = 5 [(buf.validate.field).required = true];
+  // 仅首次建档传 true。已有资源保存草稿时必须传当前头修订。
+  bool create_only = 6;
+  int64 expected_head_revision = 7 [(buf.validate.field).int64.gte = 0];
 }
 message ModelTenantServiceSaveResourceDraftResponse {
   string type = 1;
@@ -595,6 +723,8 @@ message ModelTenantServiceSaveResourceDraftResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServicePublishResourceRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -604,6 +734,12 @@ message ModelTenantServicePublishResourceRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelTenantServicePublishResourceResponse {
   string type = 1;
@@ -619,6 +755,8 @@ message ModelTenantServicePublishResourceResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServiceActivateResourceVersionRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -628,6 +766,12 @@ message ModelTenantServiceActivateResourceVersionRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelTenantServiceActivateResourceVersionResponse {
   string type = 1;
@@ -643,6 +787,8 @@ message ModelTenantServiceActivateResourceVersionResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServiceEnableResourceRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -652,6 +798,12 @@ message ModelTenantServiceEnableResourceRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelTenantServiceEnableResourceResponse {
   string type = 1;
@@ -667,6 +819,8 @@ message ModelTenantServiceEnableResourceResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServiceDisableResourceRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -676,6 +830,12 @@ message ModelTenantServiceDisableResourceRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelTenantServiceDisableResourceResponse {
   string type = 1;
@@ -691,12 +851,15 @@ message ModelTenantServiceDisableResourceResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServiceRotateConnectionCredentialRequest {
   string id = 1 [(buf.validate.field).string.max_bytes = 15];
   int64 expected_generation = 2 [(buf.validate.field).int64.gte = 0];
   string credential = 3 [(buf.validate.field).string.max_bytes = 8192];
   string credential_ref = 4 [(buf.validate.field).string.max_bytes = 127];
+  int64 expected_head_revision = 5 [(buf.validate.field).int64.gt = 0];
 }
 message ModelTenantServiceRotateConnectionCredentialResponse {
   string type = 1;
@@ -712,6 +875,8 @@ message ModelTenantServiceRotateConnectionCredentialResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServiceCheckConnectionRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -737,6 +902,7 @@ message ModelTenantServiceListOptionsResponse {
   repeated Purpose purposes = 5;
   // 资源所有者配置允许自管，实际动作另需员工权限。
   bool can_manage_supply = 6;
+  repeated EditCandidate edit_candidates = 7;
 }
 message ModelTenantServicePreviewRouteRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -746,11 +912,18 @@ message ModelTenantServicePreviewRouteRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelTenantServicePreviewRouteResponse {
   string preview_digest = 1;
   bool confirm_platform = 2;
   repeated string changes = 3;
+  repeated RouteEffect effects = 4;
 }
 message ModelTenantServicePublishRouteRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -760,6 +933,12 @@ message ModelTenantServicePublishRouteRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelTenantServicePublishRouteResponse {
   string type = 1;
@@ -775,6 +954,8 @@ message ModelTenantServicePublishRouteResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServiceActivateRouteVersionRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];
@@ -784,6 +965,12 @@ message ModelTenantServiceActivateRouteVersionRequest {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 message ModelTenantServiceActivateRouteVersionResponse {
   string type = 1;
@@ -799,6 +986,8 @@ message ModelTenantServiceActivateRouteVersionResponse {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 message ModelTenantServiceTestDeploymentRequest {
   string deployment_version_id = 1 [(buf.validate.field).string.max_bytes = 15];

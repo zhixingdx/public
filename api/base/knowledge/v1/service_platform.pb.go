@@ -28,7 +28,7 @@ var File_base_knowledge_v1_service_platform_proto protoreflect.FileDescriptor
 
 const file_base_knowledge_v1_service_platform_proto_rawDesc = "" +
 	"\n" +
-	"(base/knowledge/v1/service_platform.proto\x12\x11base.knowledge.v1\x1a\x19apicommon/v1/access.proto\x1a$base/knowledge/v1/message_auto.proto\x1a,base/knowledge/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xaf\x12\n" +
+	"(base/knowledge/v1/service_platform.proto\x12\x11base.knowledge.v1\x1a\x19apicommon/v1/access.proto\x1a$base/knowledge/v1/message_auto.proto\x1a,base/knowledge/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xa0\x16\n" +
 	"\x18KnowledgePlatformService\x12\xea\x01\n" +
 	"\x06Health\x128.base.knowledge.v1.KnowledgePlatformServiceHealthRequest\x1a9.base.knowledge.v1.KnowledgePlatformServiceHealthResponse\"k\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02ZZ0B.\n" +
 	"\x04HEAD\x12&/api/platform/v1/base/knowledge/health\x12&/api/platform/v1/base/knowledge/health\x12\xdc\x01\n" +
@@ -36,7 +36,9 @@ const file_base_knowledge_v1_service_platform_proto_rawDesc = "" +
 	"\x11SaveStrategyDraft\x12C.base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftRequest\x1aD.base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse\"G\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x029:\x01*\"4/api/platform/v1/base/knowledge/strategies:saveDraft\x12\xe4\x01\n" +
 	"\x0fPublishStrategy\x12A.base.knowledge.v1.KnowledgePlatformServicePublishStrategyRequest\x1aB.base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse\"J\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02<:\x01*\"7/api/platform/v1/base/knowledge/strategies/{id}:publish\x12\x84\x02\n" +
 	"\x17ActivateStrategyVersion\x12I.base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionRequest\x1aJ.base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse\"R\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02D:\x01*\"?/api/platform/v1/base/knowledge/strategies/{id}:activateVersion\x12\xf0\x01\n" +
-	"\x12SetDefaultStrategy\x12D.base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyRequest\x1aE.base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyResponse\"M\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02?:\x01*\":/api/platform/v1/base/knowledge/strategies/{id}:setDefault\x12\xf0\x01\n" +
+	"\x12SetDefaultStrategy\x12D.base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyRequest\x1aE.base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyResponse\"M\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02?:\x01*\":/api/platform/v1/base/knowledge/strategies/{id}:setDefault\x12\xff\x01\n" +
+	"\x15PreviewStrategyChange\x12G.base.knowledge.v1.KnowledgePlatformServicePreviewStrategyChangeRequest\x1aH.base.knowledge.v1.KnowledgePlatformServicePreviewStrategyChangeResponse\"S\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02B:\x01*\"=/api/platform/v1/base/knowledge/strategies/{id}:previewChange\x12\xec\x01\n" +
+	"\x11GetStrategyChange\x12C.base.knowledge.v1.KnowledgePlatformServiceGetStrategyChangeRequest\x1aD.base.knowledge.v1.KnowledgePlatformServiceGetStrategyChangeResponse\"L\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02;:\x01*\"6/api/platform/v1/base/knowledge/strategyChanges:lookup\x12\xf0\x01\n" +
 	"\x12SetStrategyEnabled\x12D.base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledRequest\x1aE.base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse\"M\x8a\xb5\x18\x04\b\x01\x10\x04\x82\xd3\xe4\x93\x02?:\x01*\":/api/platform/v1/base/knowledge/strategies/{id}:setEnabled\x12\xd6\x01\n" +
 	"\x0eListTenantJobs\x12@.base.knowledge.v1.KnowledgePlatformServiceListTenantJobsRequest\x1aA.base.knowledge.v1.KnowledgePlatformServiceListTenantJobsResponse\"?\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02.:\x01*\")/api/platform/v1/base/knowledge/jobs:list\x12\xd4\x01\n" +
 	"\x0eRetryTenantJob\x12@.base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobRequest\x1aA.base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse\"=\x8a\xb5\x18\x04\b\x01\x10\x01\x82\xd3\xe4\x93\x02/:\x01*\"*/api/platform/v1/base/knowledge/jobs:retry\x12\xd8\x01\n" +
@@ -49,20 +51,24 @@ var file_base_knowledge_v1_service_platform_proto_goTypes = []any{
 	(*KnowledgePlatformServicePublishStrategyRequest)(nil),          // 3: base.knowledge.v1.KnowledgePlatformServicePublishStrategyRequest
 	(*KnowledgePlatformServiceActivateStrategyVersionRequest)(nil),  // 4: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionRequest
 	(*KnowledgePlatformServiceSetDefaultStrategyRequest)(nil),       // 5: base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyRequest
-	(*KnowledgePlatformServiceSetStrategyEnabledRequest)(nil),       // 6: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledRequest
-	(*KnowledgePlatformServiceListTenantJobsRequest)(nil),           // 7: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsRequest
-	(*KnowledgePlatformServiceRetryTenantJobRequest)(nil),           // 8: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobRequest
-	(*KnowledgePlatformServiceCancelTenantJobRequest)(nil),          // 9: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobRequest
-	(*KnowledgePlatformServiceHealthResponse)(nil),                  // 10: base.knowledge.v1.KnowledgePlatformServiceHealthResponse
-	(*KnowledgePlatformServiceListStrategiesResponse)(nil),          // 11: base.knowledge.v1.KnowledgePlatformServiceListStrategiesResponse
-	(*KnowledgePlatformServiceSaveStrategyDraftResponse)(nil),       // 12: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse
-	(*KnowledgePlatformServicePublishStrategyResponse)(nil),         // 13: base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse
-	(*KnowledgePlatformServiceActivateStrategyVersionResponse)(nil), // 14: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse
-	(*KnowledgePlatformServiceSetDefaultStrategyResponse)(nil),      // 15: base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyResponse
-	(*KnowledgePlatformServiceSetStrategyEnabledResponse)(nil),      // 16: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse
-	(*KnowledgePlatformServiceListTenantJobsResponse)(nil),          // 17: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsResponse
-	(*KnowledgePlatformServiceRetryTenantJobResponse)(nil),          // 18: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse
-	(*KnowledgePlatformServiceCancelTenantJobResponse)(nil),         // 19: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse
+	(*KnowledgePlatformServicePreviewStrategyChangeRequest)(nil),    // 6: base.knowledge.v1.KnowledgePlatformServicePreviewStrategyChangeRequest
+	(*KnowledgePlatformServiceGetStrategyChangeRequest)(nil),        // 7: base.knowledge.v1.KnowledgePlatformServiceGetStrategyChangeRequest
+	(*KnowledgePlatformServiceSetStrategyEnabledRequest)(nil),       // 8: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledRequest
+	(*KnowledgePlatformServiceListTenantJobsRequest)(nil),           // 9: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsRequest
+	(*KnowledgePlatformServiceRetryTenantJobRequest)(nil),           // 10: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobRequest
+	(*KnowledgePlatformServiceCancelTenantJobRequest)(nil),          // 11: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobRequest
+	(*KnowledgePlatformServiceHealthResponse)(nil),                  // 12: base.knowledge.v1.KnowledgePlatformServiceHealthResponse
+	(*KnowledgePlatformServiceListStrategiesResponse)(nil),          // 13: base.knowledge.v1.KnowledgePlatformServiceListStrategiesResponse
+	(*KnowledgePlatformServiceSaveStrategyDraftResponse)(nil),       // 14: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse
+	(*KnowledgePlatformServicePublishStrategyResponse)(nil),         // 15: base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse
+	(*KnowledgePlatformServiceActivateStrategyVersionResponse)(nil), // 16: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse
+	(*KnowledgePlatformServiceSetDefaultStrategyResponse)(nil),      // 17: base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyResponse
+	(*KnowledgePlatformServicePreviewStrategyChangeResponse)(nil),   // 18: base.knowledge.v1.KnowledgePlatformServicePreviewStrategyChangeResponse
+	(*KnowledgePlatformServiceGetStrategyChangeResponse)(nil),       // 19: base.knowledge.v1.KnowledgePlatformServiceGetStrategyChangeResponse
+	(*KnowledgePlatformServiceSetStrategyEnabledResponse)(nil),      // 20: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse
+	(*KnowledgePlatformServiceListTenantJobsResponse)(nil),          // 21: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsResponse
+	(*KnowledgePlatformServiceRetryTenantJobResponse)(nil),          // 22: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse
+	(*KnowledgePlatformServiceCancelTenantJobResponse)(nil),         // 23: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse
 }
 var file_base_knowledge_v1_service_platform_proto_depIdxs = []int32{
 	0,  // 0: base.knowledge.v1.KnowledgePlatformService.Health:input_type -> base.knowledge.v1.KnowledgePlatformServiceHealthRequest
@@ -71,22 +77,26 @@ var file_base_knowledge_v1_service_platform_proto_depIdxs = []int32{
 	3,  // 3: base.knowledge.v1.KnowledgePlatformService.PublishStrategy:input_type -> base.knowledge.v1.KnowledgePlatformServicePublishStrategyRequest
 	4,  // 4: base.knowledge.v1.KnowledgePlatformService.ActivateStrategyVersion:input_type -> base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionRequest
 	5,  // 5: base.knowledge.v1.KnowledgePlatformService.SetDefaultStrategy:input_type -> base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyRequest
-	6,  // 6: base.knowledge.v1.KnowledgePlatformService.SetStrategyEnabled:input_type -> base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledRequest
-	7,  // 7: base.knowledge.v1.KnowledgePlatformService.ListTenantJobs:input_type -> base.knowledge.v1.KnowledgePlatformServiceListTenantJobsRequest
-	8,  // 8: base.knowledge.v1.KnowledgePlatformService.RetryTenantJob:input_type -> base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobRequest
-	9,  // 9: base.knowledge.v1.KnowledgePlatformService.CancelTenantJob:input_type -> base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobRequest
-	10, // 10: base.knowledge.v1.KnowledgePlatformService.Health:output_type -> base.knowledge.v1.KnowledgePlatformServiceHealthResponse
-	11, // 11: base.knowledge.v1.KnowledgePlatformService.ListStrategies:output_type -> base.knowledge.v1.KnowledgePlatformServiceListStrategiesResponse
-	12, // 12: base.knowledge.v1.KnowledgePlatformService.SaveStrategyDraft:output_type -> base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse
-	13, // 13: base.knowledge.v1.KnowledgePlatformService.PublishStrategy:output_type -> base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse
-	14, // 14: base.knowledge.v1.KnowledgePlatformService.ActivateStrategyVersion:output_type -> base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse
-	15, // 15: base.knowledge.v1.KnowledgePlatformService.SetDefaultStrategy:output_type -> base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyResponse
-	16, // 16: base.knowledge.v1.KnowledgePlatformService.SetStrategyEnabled:output_type -> base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse
-	17, // 17: base.knowledge.v1.KnowledgePlatformService.ListTenantJobs:output_type -> base.knowledge.v1.KnowledgePlatformServiceListTenantJobsResponse
-	18, // 18: base.knowledge.v1.KnowledgePlatformService.RetryTenantJob:output_type -> base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse
-	19, // 19: base.knowledge.v1.KnowledgePlatformService.CancelTenantJob:output_type -> base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse
-	10, // [10:20] is the sub-list for method output_type
-	0,  // [0:10] is the sub-list for method input_type
+	6,  // 6: base.knowledge.v1.KnowledgePlatformService.PreviewStrategyChange:input_type -> base.knowledge.v1.KnowledgePlatformServicePreviewStrategyChangeRequest
+	7,  // 7: base.knowledge.v1.KnowledgePlatformService.GetStrategyChange:input_type -> base.knowledge.v1.KnowledgePlatformServiceGetStrategyChangeRequest
+	8,  // 8: base.knowledge.v1.KnowledgePlatformService.SetStrategyEnabled:input_type -> base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledRequest
+	9,  // 9: base.knowledge.v1.KnowledgePlatformService.ListTenantJobs:input_type -> base.knowledge.v1.KnowledgePlatformServiceListTenantJobsRequest
+	10, // 10: base.knowledge.v1.KnowledgePlatformService.RetryTenantJob:input_type -> base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobRequest
+	11, // 11: base.knowledge.v1.KnowledgePlatformService.CancelTenantJob:input_type -> base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobRequest
+	12, // 12: base.knowledge.v1.KnowledgePlatformService.Health:output_type -> base.knowledge.v1.KnowledgePlatformServiceHealthResponse
+	13, // 13: base.knowledge.v1.KnowledgePlatformService.ListStrategies:output_type -> base.knowledge.v1.KnowledgePlatformServiceListStrategiesResponse
+	14, // 14: base.knowledge.v1.KnowledgePlatformService.SaveStrategyDraft:output_type -> base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse
+	15, // 15: base.knowledge.v1.KnowledgePlatformService.PublishStrategy:output_type -> base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse
+	16, // 16: base.knowledge.v1.KnowledgePlatformService.ActivateStrategyVersion:output_type -> base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse
+	17, // 17: base.knowledge.v1.KnowledgePlatformService.SetDefaultStrategy:output_type -> base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyResponse
+	18, // 18: base.knowledge.v1.KnowledgePlatformService.PreviewStrategyChange:output_type -> base.knowledge.v1.KnowledgePlatformServicePreviewStrategyChangeResponse
+	19, // 19: base.knowledge.v1.KnowledgePlatformService.GetStrategyChange:output_type -> base.knowledge.v1.KnowledgePlatformServiceGetStrategyChangeResponse
+	20, // 20: base.knowledge.v1.KnowledgePlatformService.SetStrategyEnabled:output_type -> base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse
+	21, // 21: base.knowledge.v1.KnowledgePlatformService.ListTenantJobs:output_type -> base.knowledge.v1.KnowledgePlatformServiceListTenantJobsResponse
+	22, // 22: base.knowledge.v1.KnowledgePlatformService.RetryTenantJob:output_type -> base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse
+	23, // 23: base.knowledge.v1.KnowledgePlatformService.CancelTenantJob:output_type -> base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse
+	12, // [12:24] is the sub-list for method output_type
+	0,  // [0:12] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

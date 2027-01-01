@@ -1313,6 +1313,8 @@ type ConnectionDetailReply struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -1431,6 +1433,13 @@ func (x *ConnectionDetailReply) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *ConnectionDetailReply) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *ConnectionDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -1555,6 +1564,8 @@ type ConnectionRowsItem struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -1673,6 +1684,13 @@ func (x *ConnectionRowsItem) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *ConnectionRowsItem) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *ConnectionRowsItem) GetCreateTime() *timestamppb.Timestamp {
@@ -2084,6 +2102,8 @@ type AddConnectionRequest struct {
 	Credential *string `protobuf:"bytes,11,opt,name=credential,proto3,oneof" json:"credential,omitempty"`
 	// 凭据代次
 	Generation *int64 `protobuf:"varint,12,opt,name=generation,proto3,oneof" json:"generation,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// [必填] 租户 ID
 	TenantId string `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
 	// 开关
@@ -2197,6 +2217,13 @@ func (x *AddConnectionRequest) GetCredential() string {
 func (x *AddConnectionRequest) GetGeneration() int64 {
 	if x != nil && x.Generation != nil {
 		return *x.Generation
+	}
+	return 0
+}
+
+func (x *AddConnectionRequest) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
 	}
 	return 0
 }
@@ -3105,6 +3132,8 @@ type DeploymentDetailReply struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -3202,6 +3231,13 @@ func (x *DeploymentDetailReply) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *DeploymentDetailReply) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *DeploymentDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -3320,6 +3356,8 @@ type DeploymentRowsItem struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -3417,6 +3455,13 @@ func (x *DeploymentRowsItem) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *DeploymentRowsItem) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *DeploymentRowsItem) GetCreateTime() *timestamppb.Timestamp {
@@ -3850,6 +3895,8 @@ type AddDeploymentRequest struct {
 	ConnectionId string `protobuf:"bytes,4,opt,name=connection_id,json=connectionId,proto3" json:"connection_id,omitempty"`
 	// [必填] 模型ID
 	ModelId string `protobuf:"bytes,5,opt,name=model_id,json=modelId,proto3" json:"model_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// [必填] 租户 ID
 	TenantId string `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
 	// 开关
@@ -3916,6 +3963,13 @@ func (x *AddDeploymentRequest) GetModelId() string {
 		return x.ModelId
 	}
 	return ""
+}
+
+func (x *AddDeploymentRequest) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *AddDeploymentRequest) GetTenantId() string {
@@ -4876,6 +4930,8 @@ type ModelDetailReply struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -4973,6 +5029,13 @@ func (x *ModelDetailReply) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *ModelDetailReply) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *ModelDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -5091,6 +5154,8 @@ type ModelRowsItem struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -5188,6 +5253,13 @@ func (x *ModelRowsItem) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *ModelRowsItem) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *ModelRowsItem) GetCreateTime() *timestamppb.Timestamp {
@@ -5567,6 +5639,8 @@ type AddModelRequest struct {
 	Publisher string `protobuf:"bytes,4,opt,name=publisher,proto3" json:"publisher,omitempty"`
 	// [必填] 模型系列
 	Family string `protobuf:"bytes,5,opt,name=family,proto3" json:"family,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// [必填] 租户 ID
 	TenantId string `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
 	// 开关
@@ -5633,6 +5707,13 @@ func (x *AddModelRequest) GetFamily() string {
 		return x.Family
 	}
 	return ""
+}
+
+func (x *AddModelRequest) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *AddModelRequest) GetTenantId() string {
@@ -6537,6 +6618,8 @@ type RateDetailReply struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -6625,6 +6708,13 @@ func (x *RateDetailReply) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *RateDetailReply) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *RateDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -6734,6 +6824,8 @@ type RateRowsItem struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -6822,6 +6914,13 @@ func (x *RateRowsItem) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *RateRowsItem) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *RateRowsItem) GetCreateTime() *timestamppb.Timestamp {
@@ -7158,6 +7257,8 @@ type AddRateRequest struct {
 	Capability string `protobuf:"bytes,3,opt,name=capability,proto3" json:"capability,omitempty"`
 	// [必填] 费率种类
 	Kind string `protobuf:"bytes,4,opt,name=kind,proto3" json:"kind,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 首个草稿完整 payload
@@ -7215,6 +7316,13 @@ func (x *AddRateRequest) GetKind() string {
 		return x.Kind
 	}
 	return ""
+}
+
+func (x *AddRateRequest) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *AddRateRequest) GetSwitch() bool {
@@ -8074,6 +8182,8 @@ type RouteDetailReply struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -8150,6 +8260,13 @@ func (x *RouteDetailReply) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *RouteDetailReply) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *RouteDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -8262,6 +8379,8 @@ type RouteRowsItem struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -8338,6 +8457,13 @@ func (x *RouteRowsItem) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *RouteRowsItem) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *RouteRowsItem) GetCreateTime() *timestamppb.Timestamp {
@@ -8684,6 +8810,8 @@ type AddRouteRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// [必填] 平台或租户域
 	Scope string `protobuf:"bytes,2,opt,name=scope,proto3" json:"scope,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// [必填] 租户 ID
 	TenantId string `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
 	// 开关
@@ -8729,6 +8857,13 @@ func (x *AddRouteRequest) GetScope() string {
 		return x.Scope
 	}
 	return ""
+}
+
+func (x *AddRouteRequest) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *AddRouteRequest) GetTenantId() string {
@@ -11289,6 +11424,8 @@ type ConnectionPortalDetailReply struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -11395,6 +11532,13 @@ func (x *ConnectionPortalDetailReply) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *ConnectionPortalDetailReply) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *ConnectionPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -12132,6 +12276,8 @@ type DeploymentPortalDetailReply struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -12217,6 +12363,13 @@ func (x *DeploymentPortalDetailReply) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *DeploymentPortalDetailReply) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *DeploymentPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -13008,6 +13161,8 @@ type ModelPortalDetailReply struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -13093,6 +13248,13 @@ func (x *ModelPortalDetailReply) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *ModelPortalDetailReply) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *ModelPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -13739,6 +13901,8 @@ type RatePortalDetailReply struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -13817,6 +13981,13 @@ func (x *RatePortalDetailReply) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *RatePortalDetailReply) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *RatePortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -14459,6 +14630,8 @@ type RoutePortalDetailReply struct {
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
 	PublishedVersionId *string `protobuf:"bytes,31,opt,name=published_version_id,json=publishedVersionId,proto3,oneof" json:"published_version_id,omitempty"`
+	// 配置头修订，覆盖内容、指针与启停变更
+	HeadRevision int64 `protobuf:"varint,33,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -14523,6 +14696,13 @@ func (x *RoutePortalDetailReply) GetPublishedVersionId() string {
 		return *x.PublishedVersionId
 	}
 	return ""
+}
+
+func (x *RoutePortalDetailReply) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 func (x *RoutePortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -15673,7 +15853,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"Z\n" +
 	"\x15MultiCallScopeRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12%\n" +
-	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xa4\a\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xc9\a\n" +
 	"\x15ConnectionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -15687,7 +15867,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"generation\x18\f \x01(\x03H\x00R\n" +
 	"generation\x88\x01\x01\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x01R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x02R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x02R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -15706,7 +15887,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0e_draft_versionB\x14\n" +
 	"\x12_published_version\"P\n" +
 	"\x14ConnectionMultiReply\x128\n" +
-	"\x04data\x18\x01 \x03(\v2$.base.model.v1.ConnectionDetailReplyR\x04data\"\x9b\a\n" +
+	"\x04data\x18\x01 \x03(\v2$.base.model.v1.ConnectionDetailReplyR\x04data\"\xc0\a\n" +
 	"\x12ConnectionRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -15720,7 +15901,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"generation\x18\f \x01(\x03H\x00R\n" +
 	"generation\x88\x01\x01\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x01R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x02R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x02R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -15770,7 +15952,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\n" +
 	"\b_optionsB\f\n" +
 	"\n" +
-	"_resources\"\xf7\x04\n" +
+	"_resources\"\xa5\x05\n" +
 	"\x14AddConnectionRequest\x12\x1c\n" +
 	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12\x1a\n" +
 	"\x04code\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12\"\n" +
@@ -15788,7 +15970,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"credential\x88\x01\x01\x12#\n" +
 	"\n" +
 	"generation\x18\f \x01(\x03H\x02R\n" +
-	"generation\x88\x01\x01\x12A\n" +
+	"generation\x88\x01\x01\x12,\n" +
+	"\rhead_revision\x18! \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fheadRevision\x12A\n" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantId\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12A\n" +
 	"\x05draft\x18\x14 \x01(\v2#.base.model.v1.ConnectionDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draftB\x11\n" +
@@ -15869,7 +16052,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"b\n" +
 	"\x1dMultiConnectionVersionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12%\n" +
-	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xc0\x06\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xe5\x06\n" +
 	"\x15DeploymentDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -15877,7 +16060,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\rconnection_id\x18\x04 \x01(\tR\fconnectionId\x12\x19\n" +
 	"\bmodel_id\x18\x05 \x01(\tR\amodelId\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -15895,7 +16079,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0e_draft_versionB\x14\n" +
 	"\x12_published_version\"P\n" +
 	"\x14DeploymentMultiReply\x128\n" +
-	"\x04data\x18\x01 \x03(\v2$.base.model.v1.DeploymentDetailReplyR\x04data\"\xb7\x06\n" +
+	"\x04data\x18\x01 \x03(\v2$.base.model.v1.DeploymentDetailReplyR\x04data\"\xdc\x06\n" +
 	"\x12DeploymentRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -15903,7 +16087,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\rconnection_id\x18\x04 \x01(\tR\fconnectionId\x12\x19\n" +
 	"\bmodel_id\x18\x05 \x01(\tR\amodelId\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -15956,12 +16141,13 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\n" +
 	"\b_regionsB\f\n" +
 	"\n" +
-	"_remote_id\"\xbf\x02\n" +
+	"_remote_id\"\xed\x02\n" +
 	"\x14AddDeploymentRequest\x12\x1c\n" +
 	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12\x1a\n" +
 	"\x04code\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12+\n" +
 	"\rconnection_id\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fconnectionId\x12!\n" +
-	"\bmodel_id\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\amodelId\x12A\n" +
+	"\bmodel_id\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\amodelId\x12,\n" +
+	"\rhead_revision\x18! \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fheadRevision\x12A\n" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantId\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12A\n" +
 	"\x05draft\x18\x14 \x01(\v2#.base.model.v1.DeploymentDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xbf\x01\n" +
@@ -16047,7 +16233,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"b\n" +
 	"\x1dMultiDeploymentVersionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12%\n" +
-	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xa7\x06\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xcc\x06\n" +
 	"\x10ModelDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -16055,7 +16241,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\tpublisher\x18\x04 \x01(\tR\tpublisher\x12\x16\n" +
 	"\x06family\x18\x05 \x01(\tR\x06family\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -16073,7 +16260,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0e_draft_versionB\x14\n" +
 	"\x12_published_version\"F\n" +
 	"\x0fModelMultiReply\x123\n" +
-	"\x04data\x18\x01 \x03(\v2\x1f.base.model.v1.ModelDetailReplyR\x04data\"\x9e\x06\n" +
+	"\x04data\x18\x01 \x03(\v2\x1f.base.model.v1.ModelDetailReplyR\x04data\"\xc3\x06\n" +
 	"\rModelRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -16081,7 +16268,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\tpublisher\x18\x04 \x01(\tR\tpublisher\x12\x16\n" +
 	"\x06family\x18\x05 \x01(\tR\x06family\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -16123,12 +16311,13 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"_artifactsB\x0f\n" +
 	"\r_capabilitiesB\x0e\n" +
 	"\f_constraintsB\x14\n" +
-	"\x12_upstream_revision\"\xab\x02\n" +
+	"\x12_upstream_revision\"\xd9\x02\n" +
 	"\x0fAddModelRequest\x12\x1c\n" +
 	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12\x1a\n" +
 	"\x04code\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12$\n" +
 	"\tpublisher\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\tpublisher\x12\x1e\n" +
-	"\x06family\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06family\x12A\n" +
+	"\x06family\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06family\x12,\n" +
+	"\rhead_revision\x18! \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fheadRevision\x12A\n" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantId\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12<\n" +
 	"\x05draft\x18\x14 \x01(\v2\x1e.base.model.v1.ModelDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xb5\x01\n" +
@@ -16206,7 +16395,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"]\n" +
 	"\x18MultiModelVersionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12%\n" +
-	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xff\x05\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xa4\x06\n" +
 	"\x0fRateDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
 	"\rdeployment_id\x18\x02 \x01(\tR\fdeploymentId\x12\x1e\n" +
@@ -16215,7 +16404,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"capability\x12\x12\n" +
 	"\x04kind\x18\x04 \x01(\tR\x04kind\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -16232,7 +16422,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0e_draft_versionB\x14\n" +
 	"\x12_published_version\"D\n" +
 	"\x0eRateMultiReply\x122\n" +
-	"\x04data\x18\x01 \x03(\v2\x1e.base.model.v1.RateDetailReplyR\x04data\"\xf6\x05\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.base.model.v1.RateDetailReplyR\x04data\"\x9b\x06\n" +
 	"\fRateRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
 	"\rdeployment_id\x18\x02 \x01(\tR\fdeploymentId\x12\x1e\n" +
@@ -16241,7 +16431,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"capability\x12\x12\n" +
 	"\x04kind\x18\x04 \x01(\tR\x04kind\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -16274,13 +16465,14 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\brounding\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\brounding\x12\x1f\n" +
 	"\bschedule\x18\x03 \x01(\tH\x00R\bschedule\x88\x01\x01\x12\"\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05titleB\v\n" +
-	"\t_schedule\"\xd7\x01\n" +
+	"\t_schedule\"\x85\x02\n" +
 	"\x0eAddRateRequest\x12+\n" +
 	"\rdeployment_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fdeploymentId\x12&\n" +
 	"\n" +
 	"capability\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"capability\x12\x1a\n" +
-	"\x04kind\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04kind\x12\x17\n" +
+	"\x04kind\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04kind\x12,\n" +
+	"\rhead_revision\x18! \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fheadRevision\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12;\n" +
 	"\x05draft\x18\x14 \x01(\v2\x1d.base.model.v1.RateDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xb3\x01\n" +
 	"\x13AddRateDraftRequest\x12\x17\n" +
@@ -16352,12 +16544,13 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x15OneRateVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
 	"\x17MultiRateVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xdd\x05\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x82\x06\n" +
 	"\x10RouteDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -16375,12 +16568,13 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0e_draft_versionB\x14\n" +
 	"\x12_published_version\"F\n" +
 	"\x0fRouteMultiReply\x123\n" +
-	"\x04data\x18\x01 \x03(\v2\x1f.base.model.v1.RouteDetailReplyR\x04data\"\xd4\x05\n" +
+	"\x04data\x18\x01 \x03(\v2\x1f.base.model.v1.RouteDetailReplyR\x04data\"\xf9\x05\n" +
 	"\rRouteRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -16415,9 +16609,10 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0fRouteDraftInput\x12\x19\n" +
 	"\x05rules\x18\x03 \x01(\tH\x00R\x05rules\x88\x01\x01\x12\"\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05titleB\b\n" +
-	"\x06_rules\"\xc9\x01\n" +
+	"\x06_rules\"\xf7\x01\n" +
 	"\x0fAddRouteRequest\x12\x1c\n" +
-	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12A\n" +
+	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12,\n" +
+	"\rhead_revision\x18! \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fheadRevision\x12A\n" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantId\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12<\n" +
 	"\x05draft\x18\x14 \x01(\v2\x1e.base.model.v1.RouteDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xb5\x01\n" +
@@ -16673,7 +16868,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x1aOneConnectionPortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
 	"\x1cMultiConnectionPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8b\x04\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb0\x04\n" +
 	"\x1bConnectionPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -16687,7 +16882,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"generation\x18\f \x01(\x03H\x00R\n" +
 	"generation\x88\x01\x01\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x01R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x02R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x02R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -16748,7 +16944,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x1aOneDeploymentPortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
 	"\x1cMultiDeploymentPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa7\x03\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xcc\x03\n" +
 	"\x1bDeploymentPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -16756,7 +16952,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\rconnection_id\x18\x04 \x01(\tR\fconnectionId\x12\x19\n" +
 	"\bmodel_id\x18\x05 \x01(\tR\amodelId\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -16824,7 +17021,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x15OneModelPortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
 	"\x17MultiModelPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x98\x03\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xbd\x03\n" +
 	"\x16ModelPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -16832,7 +17029,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\tpublisher\x18\x04 \x01(\tR\tpublisher\x12\x16\n" +
 	"\x06family\x18\x05 \x01(\tR\x06family\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -16888,7 +17086,7 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\x90\x03\n" +
+	"totalPages\"\xb5\x03\n" +
 	"\x15RatePortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
 	"\rdeployment_id\x18\x02 \x01(\tR\fdeploymentId\x12\x1e\n" +
@@ -16897,7 +17095,8 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"capability\x12\x12\n" +
 	"\x04kind\x18\x04 \x01(\tR\x04kind\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -16952,12 +17151,13 @@ const file_base_model_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x15OneRoutePortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
 	"\x17MultiRoutePortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xce\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf3\x02\n" +
 	"\x16RoutePortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
-	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
+	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12#\n" +
+	"\rhead_revision\x18! \x01(\x03R\fheadRevision\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +

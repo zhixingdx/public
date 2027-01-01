@@ -25,6 +25,7 @@ const (
 	KnowledgeTenantService_ListLibraries_FullMethodName               = "/base.knowledge.v1.KnowledgeTenantService/ListLibraries"
 	KnowledgeTenantService_ListAccessibleLibraries_FullMethodName     = "/base.knowledge.v1.KnowledgeTenantService/ListAccessibleLibraries"
 	KnowledgeTenantService_GetLibrarySettings_FullMethodName          = "/base.knowledge.v1.KnowledgeTenantService/GetLibrarySettings"
+	KnowledgeTenantService_ListStrategyUses_FullMethodName            = "/base.knowledge.v1.KnowledgeTenantService/ListStrategyUses"
 	KnowledgeTenantService_SaveLibraryDraft_FullMethodName            = "/base.knowledge.v1.KnowledgeTenantService/SaveLibraryDraft"
 	KnowledgeTenantService_PublishLibrary_FullMethodName              = "/base.knowledge.v1.KnowledgeTenantService/PublishLibrary"
 	KnowledgeTenantService_ActivateLibraryVersion_FullMethodName      = "/base.knowledge.v1.KnowledgeTenantService/ActivateLibraryVersion"
@@ -100,6 +101,9 @@ type KnowledgeTenantServiceClient interface {
 	// 核验治理权后读取库配置及修订。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetLibrarySettings(ctx context.Context, in *KnowledgeTenantServiceGetLibrarySettingsRequest, opts ...grpc.CallOption) (*KnowledgeTenantServiceGetLibrarySettingsResponse, error)
+	// 仅在本单位可管理的库中查看策略引用，历史绑定另需清退权。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListStrategyUses(ctx context.Context, in *KnowledgeTenantServiceListStrategyUsesRequest, opts ...grpc.CallOption) (*KnowledgeTenantServiceListStrategyUsesResponse, error)
 	// 新建库或保存库说明草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SaveLibraryDraft(ctx context.Context, in *KnowledgeTenantServiceSaveLibraryDraftRequest, opts ...grpc.CallOption) (*KnowledgeTenantServiceSaveLibraryDraftResponse, error)
@@ -315,6 +319,16 @@ func (c *knowledgeTenantServiceClient) GetLibrarySettings(ctx context.Context, i
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(KnowledgeTenantServiceGetLibrarySettingsResponse)
 	err := c.cc.Invoke(ctx, KnowledgeTenantService_GetLibrarySettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *knowledgeTenantServiceClient) ListStrategyUses(ctx context.Context, in *KnowledgeTenantServiceListStrategyUsesRequest, opts ...grpc.CallOption) (*KnowledgeTenantServiceListStrategyUsesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KnowledgeTenantServiceListStrategyUsesResponse)
+	err := c.cc.Invoke(ctx, KnowledgeTenantService_ListStrategyUses_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -907,6 +921,9 @@ type KnowledgeTenantServiceServer interface {
 	// 核验治理权后读取库配置及修订。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetLibrarySettings(context.Context, *KnowledgeTenantServiceGetLibrarySettingsRequest) (*KnowledgeTenantServiceGetLibrarySettingsResponse, error)
+	// 仅在本单位可管理的库中查看策略引用，历史绑定另需清退权。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListStrategyUses(context.Context, *KnowledgeTenantServiceListStrategyUsesRequest) (*KnowledgeTenantServiceListStrategyUsesResponse, error)
 	// 新建库或保存库说明草稿。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	SaveLibraryDraft(context.Context, *KnowledgeTenantServiceSaveLibraryDraftRequest) (*KnowledgeTenantServiceSaveLibraryDraftResponse, error)
@@ -1099,6 +1116,9 @@ func (UnimplementedKnowledgeTenantServiceServer) ListAccessibleLibraries(context
 }
 func (UnimplementedKnowledgeTenantServiceServer) GetLibrarySettings(context.Context, *KnowledgeTenantServiceGetLibrarySettingsRequest) (*KnowledgeTenantServiceGetLibrarySettingsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetLibrarySettings not implemented")
+}
+func (UnimplementedKnowledgeTenantServiceServer) ListStrategyUses(context.Context, *KnowledgeTenantServiceListStrategyUsesRequest) (*KnowledgeTenantServiceListStrategyUsesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListStrategyUses not implemented")
 }
 func (UnimplementedKnowledgeTenantServiceServer) SaveLibraryDraft(context.Context, *KnowledgeTenantServiceSaveLibraryDraftRequest) (*KnowledgeTenantServiceSaveLibraryDraftResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SaveLibraryDraft not implemented")
@@ -1361,6 +1381,24 @@ func _KnowledgeTenantService_GetLibrarySettings_Handler(srv interface{}, ctx con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(KnowledgeTenantServiceServer).GetLibrarySettings(ctx, req.(*KnowledgeTenantServiceGetLibrarySettingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _KnowledgeTenantService_ListStrategyUses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(KnowledgeTenantServiceListStrategyUsesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgeTenantServiceServer).ListStrategyUses(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgeTenantService_ListStrategyUses_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgeTenantServiceServer).ListStrategyUses(ctx, req.(*KnowledgeTenantServiceListStrategyUsesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2413,6 +2451,10 @@ var KnowledgeTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetLibrarySettings",
 			Handler:    _KnowledgeTenantService_GetLibrarySettings_Handler,
+		},
+		{
+			MethodName: "ListStrategyUses",
+			Handler:    _KnowledgeTenantService_ListStrategyUses_Handler,
 		},
 		{
 			MethodName: "SaveLibraryDraft",

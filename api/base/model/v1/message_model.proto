@@ -425,6 +425,8 @@ message ResourceView {
   int64 generation = 11;
   ResourceSpec spec = 12;
   string source = 13;
+  // 同一配置的草稿、发布、开关和凭据共用单调头修订。
+  int64 head_revision = 14;
 }
 
 message ListResourcesRequest {
@@ -445,6 +447,9 @@ message SaveDraftRequest {
   string version_id = 3 [(buf.validate.field).string.max_bytes = 15];
   string expected_hash = 4 [(buf.validate.field).string.max_bytes = 64];
   ResourceSpec spec = 5 [(buf.validate.field).required = true];
+  // 仅首次建档传 true。已有资源保存草稿时必须传当前头修订。
+  bool create_only = 6;
+  int64 expected_head_revision = 7 [(buf.validate.field).int64.gte = 0];
 }
 
 message ResourceCommand {
@@ -455,6 +460,12 @@ message ResourceCommand {
   string expected_published_version_id = 5 [(buf.validate.field).string.max_bytes = 15];
   string preview_digest = 6 [(buf.validate.field).string.max_bytes = 64];
   bool confirm_platform = 7;
+  int64 expected_head_revision = 8 [(buf.validate.field).int64.gt = 0];
+  // 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+  string action = 9 [(buf.validate.field).string.max_bytes = 16];
+  // 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+  // 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+  bool retire = 10;
 }
 
 message RestoreConnectionRequest {
@@ -467,12 +478,37 @@ message RotateCredentialRequest {
   int64 expected_generation = 2 [(buf.validate.field).int64.gte = 0];
   string credential = 3 [(buf.validate.field).string.max_bytes = 8192];
   string credential_ref = 4 [(buf.validate.field).string.max_bytes = 127];
+  int64 expected_head_revision = 5 [(buf.validate.field).int64.gt = 0];
+}
+
+// RouteDestination 只在目标可见时展示部署信息与消费价格，不暴露供应成本及凭据。
+message RouteDestination {
+  // USE、DENY、UNSET、UNAVAILABLE 或 DISABLED。
+  string state = 1;
+  string source = 2;
+  string title = 3;
+  repeated string regions = 4;
+  bool inherited = 5;
+  string deployment_version_id = 6;
+  string rate_version_id = 7;
+  RatePeriod period = 8;
+}
+
+// RouteEffect 给出实际用途继承后的前后变化，确认摘要另绑定操作和依赖修订。
+message RouteEffect {
+  string service = 1;
+  string action = 2;
+  string capability = 3;
+  RouteDestination before = 4;
+  RouteDestination after = 5;
+  bool confirm_platform = 6;
 }
 
 message RoutePreview {
   string preview_digest = 1;
   bool confirm_platform = 2;
   repeated string changes = 3;
+  repeated RouteEffect effects = 4;
 }
 
 message OptionRequest {
@@ -508,6 +544,19 @@ message EndpointOption {
   repeated TargetOption bindings = 11;
 }
 
+// EditCandidate 只供单位配置路由使用，不具有运行计划、试验、评测或朗读授权。
+message EditCandidate {
+  string source = 1;
+  string title = 2;
+  repeated string regions = 3;
+  string model_id = 4;
+  string capability = 5;
+  repeated string capabilities = 6;
+  string version_policy = 7;
+  string deployment_version_id = 8;
+  string rate_ref = 9;
+}
+
 message OptionReply {
   repeated Plan data = 1;
   repeated EndpointOption endpoints = 2;
@@ -516,6 +565,7 @@ message OptionReply {
   repeated Purpose purposes = 5;
   // 资源所有者配置允许自管，实际动作另需员工权限。
   bool can_manage_supply = 6;
+  repeated EditCandidate edit_candidates = 7;
 }
 
 message ProbeReply {

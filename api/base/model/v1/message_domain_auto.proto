@@ -212,6 +212,8 @@ message ConnectionDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -255,6 +257,8 @@ message ConnectionRowsItem {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -340,6 +344,8 @@ message AddConnectionRequest {
   optional string credential = 11;
   // 凭据代次
   optional int64 generation = 12;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33 [(buf.validate.field).int64 = {gt: 0}];
   // [必填] 租户 ID
   string tenant_id = 205 [
     (buf.validate.field).required = true,
@@ -481,6 +487,8 @@ message DeploymentDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -518,6 +526,8 @@ message DeploymentRowsItem {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -597,6 +607,8 @@ message AddDeploymentRequest {
   string connection_id = 4 [(buf.validate.field).required = true];
   // [必填] 模型ID
   string model_id = 5 [(buf.validate.field).required = true];
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33 [(buf.validate.field).int64 = {gt: 0}];
   // [必填] 租户 ID
   string tenant_id = 205 [
     (buf.validate.field).required = true,
@@ -750,6 +762,8 @@ message ModelDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -787,6 +801,8 @@ message ModelRowsItem {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -854,6 +870,8 @@ message AddModelRequest {
   string publisher = 4 [(buf.validate.field).required = true];
   // [必填] 模型系列
   string family = 5 [(buf.validate.field).required = true];
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33 [(buf.validate.field).int64 = {gt: 0}];
   // [必填] 租户 ID
   string tenant_id = 205 [
     (buf.validate.field).required = true,
@@ -993,6 +1011,8 @@ message RateDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -1026,6 +1046,8 @@ message RateRowsItem {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -1083,6 +1105,8 @@ message AddRateRequest {
   string capability = 3 [(buf.validate.field).required = true];
   // [必填] 费率种类
   string kind = 4 [(buf.validate.field).required = true];
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33 [(buf.validate.field).int64 = {gt: 0}];
   // 开关
   bool switch = 213;
 
@@ -1203,6 +1227,8 @@ message RouteDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -1234,6 +1260,8 @@ message RouteRowsItem {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -1289,6 +1317,8 @@ message RouteDraftInput {
 message AddRouteRequest {
   // [必填] 平台或租户域
   string scope = 2 [(buf.validate.field).required = true];
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33 [(buf.validate.field).int64 = {gt: 0}];
   // [必填] 租户 ID
   string tenant_id = 205 [
     (buf.validate.field).required = true,
@@ -1654,6 +1684,8 @@ message ConnectionPortalDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -1756,6 +1788,8 @@ message DeploymentPortalDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -1870,6 +1904,8 @@ message ModelPortalDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -1963,6 +1999,8 @@ message RatePortalDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -2052,6 +2090,8 @@ message RoutePortalDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间

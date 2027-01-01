@@ -34,8 +34,14 @@ type ModelPlatformServiceArchiveConnectionRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceArchiveConnectionRequest) Reset() {
@@ -117,6 +123,27 @@ func (x *ModelPlatformServiceArchiveConnectionRequest) GetConfirmPlatform() bool
 	return false
 }
 
+func (x *ModelPlatformServiceArchiveConnectionRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServiceArchiveConnectionRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServiceArchiveConnectionRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServiceArchiveConnectionResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -132,8 +159,10 @@ type ModelPlatformServiceArchiveConnectionResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceArchiveConnectionResponse) Reset() {
@@ -257,6 +286,13 @@ func (x *ModelPlatformServiceArchiveConnectionResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServiceArchiveConnectionResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceRestoreConnectionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RecordId      string                 `protobuf:"bytes,1,opt,name=record_id,json=recordId,proto3" json:"record_id,omitempty"`
@@ -324,8 +360,10 @@ type ModelPlatformServiceRestoreConnectionResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceRestoreConnectionResponse) Reset() {
@@ -447,6 +485,13 @@ func (x *ModelPlatformServiceRestoreConnectionResponse) GetSource() string {
 		return x.Source
 	}
 	return ""
+}
+
+func (x *ModelPlatformServiceRestoreConnectionResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 type ModelPlatformServiceListResourcesRequest struct {
@@ -644,8 +689,10 @@ type ModelPlatformServiceGetResourceResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceGetResourceResponse) Reset() {
@@ -769,15 +816,25 @@ func (x *ModelPlatformServiceGetResourceResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServiceGetResourceResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceSaveResourceDraftRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	VersionId     string                 `protobuf:"bytes,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
-	ExpectedHash  string                 `protobuf:"bytes,4,opt,name=expected_hash,json=expectedHash,proto3" json:"expected_hash,omitempty"`
-	Spec          *ResourceSpec          `protobuf:"bytes,5,opt,name=spec,proto3" json:"spec,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Type         string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Id           string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	VersionId    string                 `protobuf:"bytes,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	ExpectedHash string                 `protobuf:"bytes,4,opt,name=expected_hash,json=expectedHash,proto3" json:"expected_hash,omitempty"`
+	Spec         *ResourceSpec          `protobuf:"bytes,5,opt,name=spec,proto3" json:"spec,omitempty"`
+	// 仅首次建档传 true。已有资源保存草稿时必须传当前头修订。
+	CreateOnly           bool  `protobuf:"varint,6,opt,name=create_only,json=createOnly,proto3" json:"create_only,omitempty"`
+	ExpectedHeadRevision int64 `protobuf:"varint,7,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceSaveResourceDraftRequest) Reset() {
@@ -845,6 +902,20 @@ func (x *ModelPlatformServiceSaveResourceDraftRequest) GetSpec() *ResourceSpec {
 	return nil
 }
 
+func (x *ModelPlatformServiceSaveResourceDraftRequest) GetCreateOnly() bool {
+	if x != nil {
+		return x.CreateOnly
+	}
+	return false
+}
+
+func (x *ModelPlatformServiceSaveResourceDraftRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceSaveResourceDraftResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -860,8 +931,10 @@ type ModelPlatformServiceSaveResourceDraftResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceSaveResourceDraftResponse) Reset() {
@@ -985,6 +1058,13 @@ func (x *ModelPlatformServiceSaveResourceDraftResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServiceSaveResourceDraftResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServicePublishResourceRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -994,8 +1074,14 @@ type ModelPlatformServicePublishResourceRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServicePublishResourceRequest) Reset() {
@@ -1077,6 +1163,27 @@ func (x *ModelPlatformServicePublishResourceRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelPlatformServicePublishResourceRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServicePublishResourceRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServicePublishResourceRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServicePublishResourceResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -1092,8 +1199,10 @@ type ModelPlatformServicePublishResourceResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServicePublishResourceResponse) Reset() {
@@ -1217,6 +1326,13 @@ func (x *ModelPlatformServicePublishResourceResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServicePublishResourceResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceActivateResourceVersionRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -1226,8 +1342,14 @@ type ModelPlatformServiceActivateResourceVersionRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceActivateResourceVersionRequest) Reset() {
@@ -1309,6 +1431,27 @@ func (x *ModelPlatformServiceActivateResourceVersionRequest) GetConfirmPlatform(
 	return false
 }
 
+func (x *ModelPlatformServiceActivateResourceVersionRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServiceActivateResourceVersionRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServiceActivateResourceVersionRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServiceActivateResourceVersionResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -1324,8 +1467,10 @@ type ModelPlatformServiceActivateResourceVersionResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceActivateResourceVersionResponse) Reset() {
@@ -1449,6 +1594,13 @@ func (x *ModelPlatformServiceActivateResourceVersionResponse) GetSource() string
 	return ""
 }
 
+func (x *ModelPlatformServiceActivateResourceVersionResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceEnableResourceRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -1458,8 +1610,14 @@ type ModelPlatformServiceEnableResourceRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceEnableResourceRequest) Reset() {
@@ -1541,6 +1699,27 @@ func (x *ModelPlatformServiceEnableResourceRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelPlatformServiceEnableResourceRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServiceEnableResourceRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServiceEnableResourceRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServiceEnableResourceResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -1556,8 +1735,10 @@ type ModelPlatformServiceEnableResourceResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceEnableResourceResponse) Reset() {
@@ -1681,6 +1862,13 @@ func (x *ModelPlatformServiceEnableResourceResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServiceEnableResourceResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceDisableResourceRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -1690,8 +1878,14 @@ type ModelPlatformServiceDisableResourceRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceDisableResourceRequest) Reset() {
@@ -1773,6 +1967,27 @@ func (x *ModelPlatformServiceDisableResourceRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelPlatformServiceDisableResourceRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServiceDisableResourceRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServiceDisableResourceRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServiceDisableResourceResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -1788,8 +2003,10 @@ type ModelPlatformServiceDisableResourceResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceDisableResourceResponse) Reset() {
@@ -1913,14 +2130,22 @@ func (x *ModelPlatformServiceDisableResourceResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServiceDisableResourceResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceRotateConnectionCredentialRequest struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedGeneration int64                  `protobuf:"varint,2,opt,name=expected_generation,json=expectedGeneration,proto3" json:"expected_generation,omitempty"`
-	Credential         string                 `protobuf:"bytes,3,opt,name=credential,proto3" json:"credential,omitempty"`
-	CredentialRef      string                 `protobuf:"bytes,4,opt,name=credential_ref,json=credentialRef,proto3" json:"credential_ref,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	Id                   string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExpectedGeneration   int64                  `protobuf:"varint,2,opt,name=expected_generation,json=expectedGeneration,proto3" json:"expected_generation,omitempty"`
+	Credential           string                 `protobuf:"bytes,3,opt,name=credential,proto3" json:"credential,omitempty"`
+	CredentialRef        string                 `protobuf:"bytes,4,opt,name=credential_ref,json=credentialRef,proto3" json:"credential_ref,omitempty"`
+	ExpectedHeadRevision int64                  `protobuf:"varint,5,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceRotateConnectionCredentialRequest) Reset() {
@@ -1981,6 +2206,13 @@ func (x *ModelPlatformServiceRotateConnectionCredentialRequest) GetCredentialRef
 	return ""
 }
 
+func (x *ModelPlatformServiceRotateConnectionCredentialRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceRotateConnectionCredentialResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -1996,8 +2228,10 @@ type ModelPlatformServiceRotateConnectionCredentialResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceRotateConnectionCredentialResponse) Reset() {
@@ -2119,6 +2353,13 @@ func (x *ModelPlatformServiceRotateConnectionCredentialResponse) GetSource() str
 		return x.Source
 	}
 	return ""
+}
+
+func (x *ModelPlatformServiceRotateConnectionCredentialResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 type ModelPlatformServiceCheckConnectionRequest struct {
@@ -2317,7 +2558,8 @@ type ModelPlatformServiceListOptionsResponse struct {
 	Models    []*ResourceView        `protobuf:"bytes,4,rep,name=models,proto3" json:"models,omitempty"`
 	Purposes  []*Purpose             `protobuf:"bytes,5,rep,name=purposes,proto3" json:"purposes,omitempty"`
 	// 资源所有者配置允许自管，实际动作另需员工权限。
-	CanManageSupply bool `protobuf:"varint,6,opt,name=can_manage_supply,json=canManageSupply,proto3" json:"can_manage_supply,omitempty"`
+	CanManageSupply bool             `protobuf:"varint,6,opt,name=can_manage_supply,json=canManageSupply,proto3" json:"can_manage_supply,omitempty"`
+	EditCandidates  []*EditCandidate `protobuf:"bytes,7,rep,name=edit_candidates,json=editCandidates,proto3" json:"edit_candidates,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -2394,6 +2636,13 @@ func (x *ModelPlatformServiceListOptionsResponse) GetCanManageSupply() bool {
 	return false
 }
 
+func (x *ModelPlatformServiceListOptionsResponse) GetEditCandidates() []*EditCandidate {
+	if x != nil {
+		return x.EditCandidates
+	}
+	return nil
+}
+
 type ModelPlatformServicePreviewRouteRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -2403,8 +2652,14 @@ type ModelPlatformServicePreviewRouteRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServicePreviewRouteRequest) Reset() {
@@ -2486,11 +2741,33 @@ func (x *ModelPlatformServicePreviewRouteRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelPlatformServicePreviewRouteRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServicePreviewRouteRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServicePreviewRouteRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServicePreviewRouteResponse struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	PreviewDigest   string                 `protobuf:"bytes,1,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform bool                   `protobuf:"varint,2,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
 	Changes         []string               `protobuf:"bytes,3,rep,name=changes,proto3" json:"changes,omitempty"`
+	Effects         []*RouteEffect         `protobuf:"bytes,4,rep,name=effects,proto3" json:"effects,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -2546,6 +2823,13 @@ func (x *ModelPlatformServicePreviewRouteResponse) GetChanges() []string {
 	return nil
 }
 
+func (x *ModelPlatformServicePreviewRouteResponse) GetEffects() []*RouteEffect {
+	if x != nil {
+		return x.Effects
+	}
+	return nil
+}
+
 type ModelPlatformServicePublishRouteRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -2555,8 +2839,14 @@ type ModelPlatformServicePublishRouteRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServicePublishRouteRequest) Reset() {
@@ -2638,6 +2928,27 @@ func (x *ModelPlatformServicePublishRouteRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelPlatformServicePublishRouteRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServicePublishRouteRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServicePublishRouteRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServicePublishRouteResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -2653,8 +2964,10 @@ type ModelPlatformServicePublishRouteResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServicePublishRouteResponse) Reset() {
@@ -2778,6 +3091,13 @@ func (x *ModelPlatformServicePublishRouteResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServicePublishRouteResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceActivateRouteVersionRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -2787,8 +3107,14 @@ type ModelPlatformServiceActivateRouteVersionRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceActivateRouteVersionRequest) Reset() {
@@ -2870,6 +3196,27 @@ func (x *ModelPlatformServiceActivateRouteVersionRequest) GetConfirmPlatform() b
 	return false
 }
 
+func (x *ModelPlatformServiceActivateRouteVersionRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServiceActivateRouteVersionRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServiceActivateRouteVersionRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServiceActivateRouteVersionResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -2885,8 +3232,10 @@ type ModelPlatformServiceActivateRouteVersionResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceActivateRouteVersionResponse) Reset() {
@@ -3008,6 +3357,13 @@ func (x *ModelPlatformServiceActivateRouteVersionResponse) GetSource() string {
 		return x.Source
 	}
 	return ""
+}
+
+func (x *ModelPlatformServiceActivateRouteVersionResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 type ModelPlatformServiceTestDeploymentRequest struct {
@@ -3459,14 +3815,17 @@ func (x *ModelPlatformServiceGetCallResponse) GetReservationId() string {
 }
 
 type ModelPlatformServiceSaveRateDraftRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	VersionId     string                 `protobuf:"bytes,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
-	ExpectedHash  string                 `protobuf:"bytes,4,opt,name=expected_hash,json=expectedHash,proto3" json:"expected_hash,omitempty"`
-	Spec          *ResourceSpec          `protobuf:"bytes,5,opt,name=spec,proto3" json:"spec,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Type         string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Id           string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	VersionId    string                 `protobuf:"bytes,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	ExpectedHash string                 `protobuf:"bytes,4,opt,name=expected_hash,json=expectedHash,proto3" json:"expected_hash,omitempty"`
+	Spec         *ResourceSpec          `protobuf:"bytes,5,opt,name=spec,proto3" json:"spec,omitempty"`
+	// 仅首次建档传 true。已有资源保存草稿时必须传当前头修订。
+	CreateOnly           bool  `protobuf:"varint,6,opt,name=create_only,json=createOnly,proto3" json:"create_only,omitempty"`
+	ExpectedHeadRevision int64 `protobuf:"varint,7,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceSaveRateDraftRequest) Reset() {
@@ -3534,6 +3893,20 @@ func (x *ModelPlatformServiceSaveRateDraftRequest) GetSpec() *ResourceSpec {
 	return nil
 }
 
+func (x *ModelPlatformServiceSaveRateDraftRequest) GetCreateOnly() bool {
+	if x != nil {
+		return x.CreateOnly
+	}
+	return false
+}
+
+func (x *ModelPlatformServiceSaveRateDraftRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceSaveRateDraftResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -3549,8 +3922,10 @@ type ModelPlatformServiceSaveRateDraftResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceSaveRateDraftResponse) Reset() {
@@ -3674,6 +4049,13 @@ func (x *ModelPlatformServiceSaveRateDraftResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServiceSaveRateDraftResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServicePublishRateRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -3683,8 +4065,14 @@ type ModelPlatformServicePublishRateRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServicePublishRateRequest) Reset() {
@@ -3766,6 +4154,27 @@ func (x *ModelPlatformServicePublishRateRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelPlatformServicePublishRateRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServicePublishRateRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServicePublishRateRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServicePublishRateResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -3781,8 +4190,10 @@ type ModelPlatformServicePublishRateResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServicePublishRateResponse) Reset() {
@@ -3906,6 +4317,13 @@ func (x *ModelPlatformServicePublishRateResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServicePublishRateResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceActivateRateVersionRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -3915,8 +4333,14 @@ type ModelPlatformServiceActivateRateVersionRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceActivateRateVersionRequest) Reset() {
@@ -3998,6 +4422,27 @@ func (x *ModelPlatformServiceActivateRateVersionRequest) GetConfirmPlatform() bo
 	return false
 }
 
+func (x *ModelPlatformServiceActivateRateVersionRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServiceActivateRateVersionRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServiceActivateRateVersionRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServiceActivateRateVersionResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -4013,8 +4458,10 @@ type ModelPlatformServiceActivateRateVersionResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceActivateRateVersionResponse) Reset() {
@@ -4138,6 +4585,13 @@ func (x *ModelPlatformServiceActivateRateVersionResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServiceActivateRateVersionResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceEnableRateRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -4147,8 +4601,14 @@ type ModelPlatformServiceEnableRateRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceEnableRateRequest) Reset() {
@@ -4230,6 +4690,27 @@ func (x *ModelPlatformServiceEnableRateRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelPlatformServiceEnableRateRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServiceEnableRateRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServiceEnableRateRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServiceEnableRateResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -4245,8 +4726,10 @@ type ModelPlatformServiceEnableRateResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceEnableRateResponse) Reset() {
@@ -4370,6 +4853,13 @@ func (x *ModelPlatformServiceEnableRateResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServiceEnableRateResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelPlatformServiceDisableRateRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -4379,8 +4869,14 @@ type ModelPlatformServiceDisableRateRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceDisableRateRequest) Reset() {
@@ -4462,6 +4958,27 @@ func (x *ModelPlatformServiceDisableRateRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelPlatformServiceDisableRateRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelPlatformServiceDisableRateRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelPlatformServiceDisableRateRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelPlatformServiceDisableRateResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -4477,8 +4994,10 @@ type ModelPlatformServiceDisableRateResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelPlatformServiceDisableRateResponse) Reset() {
@@ -4602,6 +5121,13 @@ func (x *ModelPlatformServiceDisableRateResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelPlatformServiceDisableRateResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelTenantServiceArchiveConnectionRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -4611,8 +5137,14 @@ type ModelTenantServiceArchiveConnectionRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceArchiveConnectionRequest) Reset() {
@@ -4694,6 +5226,27 @@ func (x *ModelTenantServiceArchiveConnectionRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelTenantServiceArchiveConnectionRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelTenantServiceArchiveConnectionRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelTenantServiceArchiveConnectionRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelTenantServiceArchiveConnectionResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -4709,8 +5262,10 @@ type ModelTenantServiceArchiveConnectionResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceArchiveConnectionResponse) Reset() {
@@ -4834,6 +5389,13 @@ func (x *ModelTenantServiceArchiveConnectionResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelTenantServiceArchiveConnectionResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelTenantServiceRestoreConnectionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RecordId      string                 `protobuf:"bytes,1,opt,name=record_id,json=recordId,proto3" json:"record_id,omitempty"`
@@ -4901,8 +5463,10 @@ type ModelTenantServiceRestoreConnectionResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceRestoreConnectionResponse) Reset() {
@@ -5024,6 +5588,13 @@ func (x *ModelTenantServiceRestoreConnectionResponse) GetSource() string {
 		return x.Source
 	}
 	return ""
+}
+
+func (x *ModelTenantServiceRestoreConnectionResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 type ModelTenantServiceListResourcesRequest struct {
@@ -5221,8 +5792,10 @@ type ModelTenantServiceGetResourceResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceGetResourceResponse) Reset() {
@@ -5346,15 +5919,25 @@ func (x *ModelTenantServiceGetResourceResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelTenantServiceGetResourceResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelTenantServiceSaveResourceDraftRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	VersionId     string                 `protobuf:"bytes,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
-	ExpectedHash  string                 `protobuf:"bytes,4,opt,name=expected_hash,json=expectedHash,proto3" json:"expected_hash,omitempty"`
-	Spec          *ResourceSpec          `protobuf:"bytes,5,opt,name=spec,proto3" json:"spec,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Type         string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Id           string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	VersionId    string                 `protobuf:"bytes,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	ExpectedHash string                 `protobuf:"bytes,4,opt,name=expected_hash,json=expectedHash,proto3" json:"expected_hash,omitempty"`
+	Spec         *ResourceSpec          `protobuf:"bytes,5,opt,name=spec,proto3" json:"spec,omitempty"`
+	// 仅首次建档传 true。已有资源保存草稿时必须传当前头修订。
+	CreateOnly           bool  `protobuf:"varint,6,opt,name=create_only,json=createOnly,proto3" json:"create_only,omitempty"`
+	ExpectedHeadRevision int64 `protobuf:"varint,7,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceSaveResourceDraftRequest) Reset() {
@@ -5422,6 +6005,20 @@ func (x *ModelTenantServiceSaveResourceDraftRequest) GetSpec() *ResourceSpec {
 	return nil
 }
 
+func (x *ModelTenantServiceSaveResourceDraftRequest) GetCreateOnly() bool {
+	if x != nil {
+		return x.CreateOnly
+	}
+	return false
+}
+
+func (x *ModelTenantServiceSaveResourceDraftRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
 type ModelTenantServiceSaveResourceDraftResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -5437,8 +6034,10 @@ type ModelTenantServiceSaveResourceDraftResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceSaveResourceDraftResponse) Reset() {
@@ -5562,6 +6161,13 @@ func (x *ModelTenantServiceSaveResourceDraftResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelTenantServiceSaveResourceDraftResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelTenantServicePublishResourceRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -5571,8 +6177,14 @@ type ModelTenantServicePublishResourceRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServicePublishResourceRequest) Reset() {
@@ -5654,6 +6266,27 @@ func (x *ModelTenantServicePublishResourceRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelTenantServicePublishResourceRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelTenantServicePublishResourceRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelTenantServicePublishResourceRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelTenantServicePublishResourceResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -5669,8 +6302,10 @@ type ModelTenantServicePublishResourceResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServicePublishResourceResponse) Reset() {
@@ -5794,6 +6429,13 @@ func (x *ModelTenantServicePublishResourceResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelTenantServicePublishResourceResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelTenantServiceActivateResourceVersionRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -5803,8 +6445,14 @@ type ModelTenantServiceActivateResourceVersionRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceActivateResourceVersionRequest) Reset() {
@@ -5886,6 +6534,27 @@ func (x *ModelTenantServiceActivateResourceVersionRequest) GetConfirmPlatform() 
 	return false
 }
 
+func (x *ModelTenantServiceActivateResourceVersionRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelTenantServiceActivateResourceVersionRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelTenantServiceActivateResourceVersionRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelTenantServiceActivateResourceVersionResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -5901,8 +6570,10 @@ type ModelTenantServiceActivateResourceVersionResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceActivateResourceVersionResponse) Reset() {
@@ -6026,6 +6697,13 @@ func (x *ModelTenantServiceActivateResourceVersionResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelTenantServiceActivateResourceVersionResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelTenantServiceEnableResourceRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -6035,8 +6713,14 @@ type ModelTenantServiceEnableResourceRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceEnableResourceRequest) Reset() {
@@ -6118,6 +6802,27 @@ func (x *ModelTenantServiceEnableResourceRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelTenantServiceEnableResourceRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelTenantServiceEnableResourceRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelTenantServiceEnableResourceRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelTenantServiceEnableResourceResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -6133,8 +6838,10 @@ type ModelTenantServiceEnableResourceResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceEnableResourceResponse) Reset() {
@@ -6258,6 +6965,13 @@ func (x *ModelTenantServiceEnableResourceResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelTenantServiceEnableResourceResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelTenantServiceDisableResourceRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -6267,8 +6981,14 @@ type ModelTenantServiceDisableResourceRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceDisableResourceRequest) Reset() {
@@ -6350,6 +7070,27 @@ func (x *ModelTenantServiceDisableResourceRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelTenantServiceDisableResourceRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelTenantServiceDisableResourceRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelTenantServiceDisableResourceRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelTenantServiceDisableResourceResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -6365,8 +7106,10 @@ type ModelTenantServiceDisableResourceResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceDisableResourceResponse) Reset() {
@@ -6490,14 +7233,22 @@ func (x *ModelTenantServiceDisableResourceResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelTenantServiceDisableResourceResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelTenantServiceRotateConnectionCredentialRequest struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedGeneration int64                  `protobuf:"varint,2,opt,name=expected_generation,json=expectedGeneration,proto3" json:"expected_generation,omitempty"`
-	Credential         string                 `protobuf:"bytes,3,opt,name=credential,proto3" json:"credential,omitempty"`
-	CredentialRef      string                 `protobuf:"bytes,4,opt,name=credential_ref,json=credentialRef,proto3" json:"credential_ref,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	Id                   string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExpectedGeneration   int64                  `protobuf:"varint,2,opt,name=expected_generation,json=expectedGeneration,proto3" json:"expected_generation,omitempty"`
+	Credential           string                 `protobuf:"bytes,3,opt,name=credential,proto3" json:"credential,omitempty"`
+	CredentialRef        string                 `protobuf:"bytes,4,opt,name=credential_ref,json=credentialRef,proto3" json:"credential_ref,omitempty"`
+	ExpectedHeadRevision int64                  `protobuf:"varint,5,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceRotateConnectionCredentialRequest) Reset() {
@@ -6558,6 +7309,13 @@ func (x *ModelTenantServiceRotateConnectionCredentialRequest) GetCredentialRef()
 	return ""
 }
 
+func (x *ModelTenantServiceRotateConnectionCredentialRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
 type ModelTenantServiceRotateConnectionCredentialResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -6573,8 +7331,10 @@ type ModelTenantServiceRotateConnectionCredentialResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceRotateConnectionCredentialResponse) Reset() {
@@ -6696,6 +7456,13 @@ func (x *ModelTenantServiceRotateConnectionCredentialResponse) GetSource() strin
 		return x.Source
 	}
 	return ""
+}
+
+func (x *ModelTenantServiceRotateConnectionCredentialResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 type ModelTenantServiceCheckConnectionRequest struct {
@@ -6894,7 +7661,8 @@ type ModelTenantServiceListOptionsResponse struct {
 	Models    []*ResourceView        `protobuf:"bytes,4,rep,name=models,proto3" json:"models,omitempty"`
 	Purposes  []*Purpose             `protobuf:"bytes,5,rep,name=purposes,proto3" json:"purposes,omitempty"`
 	// 资源所有者配置允许自管，实际动作另需员工权限。
-	CanManageSupply bool `protobuf:"varint,6,opt,name=can_manage_supply,json=canManageSupply,proto3" json:"can_manage_supply,omitempty"`
+	CanManageSupply bool             `protobuf:"varint,6,opt,name=can_manage_supply,json=canManageSupply,proto3" json:"can_manage_supply,omitempty"`
+	EditCandidates  []*EditCandidate `protobuf:"bytes,7,rep,name=edit_candidates,json=editCandidates,proto3" json:"edit_candidates,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -6971,6 +7739,13 @@ func (x *ModelTenantServiceListOptionsResponse) GetCanManageSupply() bool {
 	return false
 }
 
+func (x *ModelTenantServiceListOptionsResponse) GetEditCandidates() []*EditCandidate {
+	if x != nil {
+		return x.EditCandidates
+	}
+	return nil
+}
+
 type ModelTenantServicePreviewRouteRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -6980,8 +7755,14 @@ type ModelTenantServicePreviewRouteRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServicePreviewRouteRequest) Reset() {
@@ -7063,11 +7844,33 @@ func (x *ModelTenantServicePreviewRouteRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelTenantServicePreviewRouteRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelTenantServicePreviewRouteRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelTenantServicePreviewRouteRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelTenantServicePreviewRouteResponse struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	PreviewDigest   string                 `protobuf:"bytes,1,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform bool                   `protobuf:"varint,2,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
 	Changes         []string               `protobuf:"bytes,3,rep,name=changes,proto3" json:"changes,omitempty"`
+	Effects         []*RouteEffect         `protobuf:"bytes,4,rep,name=effects,proto3" json:"effects,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -7123,6 +7926,13 @@ func (x *ModelTenantServicePreviewRouteResponse) GetChanges() []string {
 	return nil
 }
 
+func (x *ModelTenantServicePreviewRouteResponse) GetEffects() []*RouteEffect {
+	if x != nil {
+		return x.Effects
+	}
+	return nil
+}
+
 type ModelTenantServicePublishRouteRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -7132,8 +7942,14 @@ type ModelTenantServicePublishRouteRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServicePublishRouteRequest) Reset() {
@@ -7215,6 +8031,27 @@ func (x *ModelTenantServicePublishRouteRequest) GetConfirmPlatform() bool {
 	return false
 }
 
+func (x *ModelTenantServicePublishRouteRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelTenantServicePublishRouteRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelTenantServicePublishRouteRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelTenantServicePublishRouteResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -7230,8 +8067,10 @@ type ModelTenantServicePublishRouteResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServicePublishRouteResponse) Reset() {
@@ -7355,6 +8194,13 @@ func (x *ModelTenantServicePublishRouteResponse) GetSource() string {
 	return ""
 }
 
+func (x *ModelTenantServicePublishRouteResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type ModelTenantServiceActivateRouteVersionRequest struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	Type                       string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -7364,8 +8210,14 @@ type ModelTenantServiceActivateRouteVersionRequest struct {
 	ExpectedPublishedVersionId string                 `protobuf:"bytes,5,opt,name=expected_published_version_id,json=expectedPublishedVersionId,proto3" json:"expected_published_version_id,omitempty"`
 	PreviewDigest              string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
 	ConfirmPlatform            bool                   `protobuf:"varint,7,opt,name=confirm_platform,json=confirmPlatform,proto3" json:"confirm_platform,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	ExpectedHeadRevision       int64                  `protobuf:"varint,8,opt,name=expected_head_revision,json=expectedHeadRevision,proto3" json:"expected_head_revision,omitempty"`
+	// 预演时明确 publish、activate 或 enable。执行时以所调用操作为准。
+	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	// 仅停用时可选。批次退场必须传 true，要求无草稿、可派发引用及未决调用。
+	// 常规紧急停用仍校验头修订，但不能当作安全退场的证明。
+	Retire        bool `protobuf:"varint,10,opt,name=retire,proto3" json:"retire,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceActivateRouteVersionRequest) Reset() {
@@ -7447,6 +8299,27 @@ func (x *ModelTenantServiceActivateRouteVersionRequest) GetConfirmPlatform() boo
 	return false
 }
 
+func (x *ModelTenantServiceActivateRouteVersionRequest) GetExpectedHeadRevision() int64 {
+	if x != nil {
+		return x.ExpectedHeadRevision
+	}
+	return 0
+}
+
+func (x *ModelTenantServiceActivateRouteVersionRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ModelTenantServiceActivateRouteVersionRequest) GetRetire() bool {
+	if x != nil {
+		return x.Retire
+	}
+	return false
+}
+
 type ModelTenantServiceActivateRouteVersionResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Type               string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -7462,8 +8335,10 @@ type ModelTenantServiceActivateRouteVersionResponse struct {
 	Generation         int64                  `protobuf:"varint,11,opt,name=generation,proto3" json:"generation,omitempty"`
 	Spec               *ResourceSpec          `protobuf:"bytes,12,opt,name=spec,proto3" json:"spec,omitempty"`
 	Source             string                 `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 同一配置的草稿、发布、开关和凭据共用单调头修订。
+	HeadRevision  int64 `protobuf:"varint,14,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModelTenantServiceActivateRouteVersionResponse) Reset() {
@@ -7585,6 +8460,13 @@ func (x *ModelTenantServiceActivateRouteVersionResponse) GetSource() string {
 		return x.Source
 	}
 	return ""
+}
+
+func (x *ModelTenantServiceActivateRouteVersionResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 type ModelTenantServiceTestDeploymentRequest struct {
@@ -8039,7 +8921,7 @@ var File_base_model_v1_message_command_auto_proto protoreflect.FileDescriptor
 
 const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
-	"(base/model/v1/message_command_auto.proto\x12\rbase.model.v1\x1a!base/model/v1/message_model.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe1\x02\n" +
+	"(base/model/v1/message_command_auto.proto\x12\rbase.model.v1\x1a!base/model/v1/message_model.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd9\x03\n" +
 	",ModelPlatformServiceArchiveConnectionRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8048,7 +8930,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc8\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xed\x03\n" +
 	"-ModelPlatformServiceArchiveConnectionResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8068,11 +8954,12 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"|\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"|\n" +
 	",ModelPlatformServiceRestoreConnectionRequest\x12&\n" +
 	"\trecord_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\brecordId\x12$\n" +
 	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x04R\apurpose\"\xc8\x03\n" +
+	"\xbaH\ar\x05 \x01(\x80\x04R\apurpose\"\xed\x03\n" +
 	"-ModelPlatformServiceRestoreConnectionResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8092,7 +8979,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xa9\x01\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xa9\x01\n" +
 	"(ModelPlatformServiceListResourcesRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12\x1f\n" +
@@ -8105,7 +8993,7 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
 	"\n" +
-	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\"\xc2\x03\n" +
+	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\"\xe7\x03\n" +
 	"'ModelPlatformServiceGetResourceResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8125,14 +9013,18 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xf3\x01\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd3\x02\n" +
 	",ModelPlatformServiceSaveResourceDraftRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12,\n" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x127\n" +
-	"\x04spec\x18\x05 \x01(\v2\x1b.base.model.v1.ResourceSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xc8\x03\n" +
+	"\x04spec\x18\x05 \x01(\v2\x1b.base.model.v1.ResourceSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1f\n" +
+	"\vcreate_only\x18\x06 \x01(\bR\n" +
+	"createOnly\x12=\n" +
+	"\x16expected_head_revision\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x14expectedHeadRevision\"\xed\x03\n" +
 	"-ModelPlatformServiceSaveResourceDraftResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8152,7 +9044,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xdf\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd7\x03\n" +
 	"*ModelPlatformServicePublishResourceRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8161,7 +9054,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc6\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xeb\x03\n" +
 	"+ModelPlatformServicePublishResourceResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8181,7 +9078,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xe7\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xdf\x03\n" +
 	"2ModelPlatformServiceActivateResourceVersionRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8190,7 +9088,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xce\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xf3\x03\n" +
 	"3ModelPlatformServiceActivateResourceVersionResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8210,7 +9112,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xde\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd6\x03\n" +
 	")ModelPlatformServiceEnableResourceRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8219,7 +9122,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc5\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xea\x03\n" +
 	"*ModelPlatformServiceEnableResourceResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8239,7 +9146,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xdf\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd7\x03\n" +
 	"*ModelPlatformServiceDisableResourceRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8248,7 +9156,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc6\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xeb\x03\n" +
 	"+ModelPlatformServiceDisableResourceResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8268,14 +9180,16 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xe4\x01\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xa3\x02\n" +
 	"5ModelPlatformServiceRotateConnectionCredentialRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x128\n" +
 	"\x13expected_generation\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x12expectedGeneration\x12(\n" +
 	"\n" +
 	"credential\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80@R\n" +
 	"credential\x12.\n" +
-	"\x0ecredential_ref\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rcredentialRef\"\xd1\x03\n" +
+	"\x0ecredential_ref\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rcredentialRef\x12=\n" +
+	"\x16expected_head_revision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\"\xf6\x03\n" +
 	"6ModelPlatformServiceRotateConnectionCredentialResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8295,7 +9209,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\x8a\x01\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\x8a\x01\n" +
 	"*ModelPlatformServiceCheckConnectionRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8311,14 +9226,15 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\x06action\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\x06action\x12'\n" +
 	"\n" +
 	"capability\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
-	"capability\"\xbe\x02\n" +
+	"capability\"\x85\x03\n" +
 	"'ModelPlatformServiceListOptionsResponse\x12'\n" +
 	"\x04data\x18\x01 \x03(\v2\x13.base.model.v1.PlanR\x04data\x12;\n" +
 	"\tendpoints\x18\x02 \x03(\v2\x1d.base.model.v1.EndpointOptionR\tendpoints\x12\x18\n" +
 	"\aactions\x18\x03 \x03(\tR\aactions\x123\n" +
 	"\x06models\x18\x04 \x03(\v2\x1b.base.model.v1.ResourceViewR\x06models\x122\n" +
 	"\bpurposes\x18\x05 \x03(\v2\x16.base.model.v1.PurposeR\bpurposes\x12*\n" +
-	"\x11can_manage_supply\x18\x06 \x01(\bR\x0fcanManageSupply\"\xdc\x02\n" +
+	"\x11can_manage_supply\x18\x06 \x01(\bR\x0fcanManageSupply\x12E\n" +
+	"\x0fedit_candidates\x18\a \x03(\v2\x1c.base.model.v1.EditCandidateR\x0eeditCandidates\"\xd4\x03\n" +
 	"'ModelPlatformServicePreviewRouteRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8327,11 +9243,16 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\x96\x01\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xcc\x01\n" +
 	"(ModelPlatformServicePreviewRouteResponse\x12%\n" +
 	"\x0epreview_digest\x18\x01 \x01(\tR\rpreviewDigest\x12)\n" +
 	"\x10confirm_platform\x18\x02 \x01(\bR\x0fconfirmPlatform\x12\x18\n" +
-	"\achanges\x18\x03 \x03(\tR\achanges\"\xdc\x02\n" +
+	"\achanges\x18\x03 \x03(\tR\achanges\x124\n" +
+	"\aeffects\x18\x04 \x03(\v2\x1a.base.model.v1.RouteEffectR\aeffects\"\xd4\x03\n" +
 	"'ModelPlatformServicePublishRouteRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8340,7 +9261,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc3\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xe8\x03\n" +
 	"(ModelPlatformServicePublishRouteResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8360,7 +9285,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xe4\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xdc\x03\n" +
 	"/ModelPlatformServiceActivateRouteVersionRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8369,7 +9295,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xcb\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xf0\x03\n" +
 	"0ModelPlatformServiceActivateRouteVersionResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8389,7 +9319,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xfa\x01\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xfa\x01\n" +
 	")ModelPlatformServiceTestDeploymentRequest\x12;\n" +
 	"\x15deployment_version_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x13deploymentVersionId\x12*\n" +
 	"\foperation_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\voperationId\x129\n" +
@@ -8425,14 +9356,17 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12.\n" +
 	"\x05items\x18\x05 \x03(\v2\x18.base.model.v1.UsageItemR\x05items\x12(\n" +
 	"\x10price_version_id\x18\x06 \x01(\tR\x0epriceVersionId\x12%\n" +
-	"\x0ereservation_id\x18\a \x01(\tR\rreservationId\"\xef\x01\n" +
+	"\x0ereservation_id\x18\a \x01(\tR\rreservationId\"\xcf\x02\n" +
 	"(ModelPlatformServiceSaveRateDraftRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12,\n" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x127\n" +
-	"\x04spec\x18\x05 \x01(\v2\x1b.base.model.v1.ResourceSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xc4\x03\n" +
+	"\x04spec\x18\x05 \x01(\v2\x1b.base.model.v1.ResourceSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1f\n" +
+	"\vcreate_only\x18\x06 \x01(\bR\n" +
+	"createOnly\x12=\n" +
+	"\x16expected_head_revision\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x14expectedHeadRevision\"\xe9\x03\n" +
 	")ModelPlatformServiceSaveRateDraftResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8452,7 +9386,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xdb\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd3\x03\n" +
 	"&ModelPlatformServicePublishRateRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8461,7 +9396,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc2\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xe7\x03\n" +
 	"'ModelPlatformServicePublishRateResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8481,7 +9420,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xe3\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xdb\x03\n" +
 	".ModelPlatformServiceActivateRateVersionRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8490,7 +9430,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xca\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xef\x03\n" +
 	"/ModelPlatformServiceActivateRateVersionResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8510,7 +9454,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xda\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd2\x03\n" +
 	"%ModelPlatformServiceEnableRateRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8519,7 +9464,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc1\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xe6\x03\n" +
 	"&ModelPlatformServiceEnableRateResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8539,7 +9488,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xdb\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd3\x03\n" +
 	"&ModelPlatformServiceDisableRateRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8548,7 +9498,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc2\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xe7\x03\n" +
 	"'ModelPlatformServiceDisableRateResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8568,7 +9522,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xdf\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd7\x03\n" +
 	"*ModelTenantServiceArchiveConnectionRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8577,7 +9532,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc6\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xeb\x03\n" +
 	"+ModelTenantServiceArchiveConnectionResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8597,11 +9556,12 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"z\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"z\n" +
 	"*ModelTenantServiceRestoreConnectionRequest\x12&\n" +
 	"\trecord_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\brecordId\x12$\n" +
 	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x04R\apurpose\"\xc6\x03\n" +
+	"\xbaH\ar\x05 \x01(\x80\x04R\apurpose\"\xeb\x03\n" +
 	"+ModelTenantServiceRestoreConnectionResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8621,7 +9581,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xa7\x01\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xa7\x01\n" +
 	"&ModelTenantServiceListResourcesRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12\x1f\n" +
@@ -8634,7 +9595,7 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
 	"\n" +
-	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\"\xc0\x03\n" +
+	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\"\xe5\x03\n" +
 	"%ModelTenantServiceGetResourceResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8654,14 +9615,18 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xf1\x01\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd1\x02\n" +
 	"*ModelTenantServiceSaveResourceDraftRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12,\n" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x127\n" +
-	"\x04spec\x18\x05 \x01(\v2\x1b.base.model.v1.ResourceSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xc6\x03\n" +
+	"\x04spec\x18\x05 \x01(\v2\x1b.base.model.v1.ResourceSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1f\n" +
+	"\vcreate_only\x18\x06 \x01(\bR\n" +
+	"createOnly\x12=\n" +
+	"\x16expected_head_revision\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x14expectedHeadRevision\"\xeb\x03\n" +
 	"+ModelTenantServiceSaveResourceDraftResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8681,7 +9646,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xdd\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd5\x03\n" +
 	"(ModelTenantServicePublishResourceRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8690,7 +9656,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc4\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xe9\x03\n" +
 	")ModelTenantServicePublishResourceResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8710,7 +9680,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xe5\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xdd\x03\n" +
 	"0ModelTenantServiceActivateResourceVersionRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8719,7 +9690,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xcc\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xf1\x03\n" +
 	"1ModelTenantServiceActivateResourceVersionResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8739,7 +9714,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xdc\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd4\x03\n" +
 	"'ModelTenantServiceEnableResourceRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8748,7 +9724,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc3\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xe8\x03\n" +
 	"(ModelTenantServiceEnableResourceResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8768,7 +9748,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xdd\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xd5\x03\n" +
 	"(ModelTenantServiceDisableResourceRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8777,7 +9758,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc4\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xe9\x03\n" +
 	")ModelTenantServiceDisableResourceResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8797,14 +9782,16 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xe2\x01\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xa1\x02\n" +
 	"3ModelTenantServiceRotateConnectionCredentialRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x128\n" +
 	"\x13expected_generation\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x12expectedGeneration\x12(\n" +
 	"\n" +
 	"credential\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80@R\n" +
 	"credential\x12.\n" +
-	"\x0ecredential_ref\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rcredentialRef\"\xcf\x03\n" +
+	"\x0ecredential_ref\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rcredentialRef\x12=\n" +
+	"\x16expected_head_revision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\"\xf4\x03\n" +
 	"4ModelTenantServiceRotateConnectionCredentialResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8824,7 +9811,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\x88\x01\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\x88\x01\n" +
 	"(ModelTenantServiceCheckConnectionRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8840,14 +9828,15 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\x06action\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\x06action\x12'\n" +
 	"\n" +
 	"capability\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
-	"capability\"\xbc\x02\n" +
+	"capability\"\x83\x03\n" +
 	"%ModelTenantServiceListOptionsResponse\x12'\n" +
 	"\x04data\x18\x01 \x03(\v2\x13.base.model.v1.PlanR\x04data\x12;\n" +
 	"\tendpoints\x18\x02 \x03(\v2\x1d.base.model.v1.EndpointOptionR\tendpoints\x12\x18\n" +
 	"\aactions\x18\x03 \x03(\tR\aactions\x123\n" +
 	"\x06models\x18\x04 \x03(\v2\x1b.base.model.v1.ResourceViewR\x06models\x122\n" +
 	"\bpurposes\x18\x05 \x03(\v2\x16.base.model.v1.PurposeR\bpurposes\x12*\n" +
-	"\x11can_manage_supply\x18\x06 \x01(\bR\x0fcanManageSupply\"\xda\x02\n" +
+	"\x11can_manage_supply\x18\x06 \x01(\bR\x0fcanManageSupply\x12E\n" +
+	"\x0fedit_candidates\x18\a \x03(\v2\x1c.base.model.v1.EditCandidateR\x0eeditCandidates\"\xd2\x03\n" +
 	"%ModelTenantServicePreviewRouteRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8856,11 +9845,16 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\x94\x01\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xca\x01\n" +
 	"&ModelTenantServicePreviewRouteResponse\x12%\n" +
 	"\x0epreview_digest\x18\x01 \x01(\tR\rpreviewDigest\x12)\n" +
 	"\x10confirm_platform\x18\x02 \x01(\bR\x0fconfirmPlatform\x12\x18\n" +
-	"\achanges\x18\x03 \x03(\tR\achanges\"\xda\x02\n" +
+	"\achanges\x18\x03 \x03(\tR\achanges\x124\n" +
+	"\aeffects\x18\x04 \x03(\v2\x1a.base.model.v1.RouteEffectR\aeffects\"\xd2\x03\n" +
 	"%ModelTenantServicePublishRouteRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8869,7 +9863,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc1\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xe6\x03\n" +
 	"&ModelTenantServicePublishRouteResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8889,7 +9887,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xe2\x02\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xda\x03\n" +
 	"-ModelTenantServiceActivateRouteVersionRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
@@ -8898,7 +9897,11 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"\rexpected_hash\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x12J\n" +
 	"\x1dexpected_published_version_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x1aexpectedPublishedVersionId\x12.\n" +
 	"\x0epreview_digest\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@R\rpreviewDigest\x12)\n" +
-	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\"\xc9\x03\n" +
+	"\x10confirm_platform\x18\a \x01(\bR\x0fconfirmPlatform\x12=\n" +
+	"\x16expected_head_revision\x18\b \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x14expectedHeadRevision\x12\x1f\n" +
+	"\x06action\x18\t \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12\x16\n" +
+	"\x06retire\x18\n" +
+	" \x01(\bR\x06retire\"\xee\x03\n" +
 	".ModelTenantServiceActivateRouteVersionResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1d\n" +
@@ -8918,7 +9921,8 @@ const file_base_model_v1_message_command_auto_proto_rawDesc = "" +
 	"generation\x18\v \x01(\x03R\n" +
 	"generation\x12/\n" +
 	"\x04spec\x18\f \x01(\v2\x1b.base.model.v1.ResourceSpecR\x04spec\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\"\xf8\x01\n" +
+	"\x06source\x18\r \x01(\tR\x06source\x12#\n" +
+	"\rhead_revision\x18\x0e \x01(\x03R\fheadRevision\"\xf8\x01\n" +
 	"'ModelTenantServiceTestDeploymentRequest\x12;\n" +
 	"\x15deployment_version_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x13deploymentVersionId\x12*\n" +
 	"\foperation_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\voperationId\x129\n" +
@@ -9058,9 +10062,11 @@ var file_base_model_v1_message_command_auto_proto_goTypes = []any{
 	(*Plan)(nil),                                                   // 85: base.model.v1.Plan
 	(*EndpointOption)(nil),                                         // 86: base.model.v1.EndpointOption
 	(*Purpose)(nil),                                                // 87: base.model.v1.Purpose
-	(*timestamppb.Timestamp)(nil),                                  // 88: google.protobuf.Timestamp
-	(*CallDetail)(nil),                                             // 89: base.model.v1.CallDetail
-	(*UsageItem)(nil),                                              // 90: base.model.v1.UsageItem
+	(*EditCandidate)(nil),                                          // 88: base.model.v1.EditCandidate
+	(*RouteEffect)(nil),                                            // 89: base.model.v1.RouteEffect
+	(*timestamppb.Timestamp)(nil),                                  // 90: google.protobuf.Timestamp
+	(*CallDetail)(nil),                                             // 91: base.model.v1.CallDetail
+	(*UsageItem)(nil),                                              // 92: base.model.v1.UsageItem
 }
 var file_base_model_v1_message_command_auto_proto_depIdxs = []int32{
 	82, // 0: base.model.v1.ModelPlatformServiceArchiveConnectionResponse.spec:type_name -> base.model.v1.ResourceSpec
@@ -9079,55 +10085,59 @@ var file_base_model_v1_message_command_auto_proto_depIdxs = []int32{
 	86, // 13: base.model.v1.ModelPlatformServiceListOptionsResponse.endpoints:type_name -> base.model.v1.EndpointOption
 	83, // 14: base.model.v1.ModelPlatformServiceListOptionsResponse.models:type_name -> base.model.v1.ResourceView
 	87, // 15: base.model.v1.ModelPlatformServiceListOptionsResponse.purposes:type_name -> base.model.v1.Purpose
-	82, // 16: base.model.v1.ModelPlatformServicePublishRouteResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 17: base.model.v1.ModelPlatformServiceActivateRouteVersionResponse.spec:type_name -> base.model.v1.ResourceSpec
-	84, // 18: base.model.v1.ModelPlatformServiceTestDeploymentResponse.receipt:type_name -> base.model.v1.Receipt
-	88, // 19: base.model.v1.ModelPlatformServiceListUsageRequest.from:type_name -> google.protobuf.Timestamp
-	88, // 20: base.model.v1.ModelPlatformServiceListUsageRequest.until:type_name -> google.protobuf.Timestamp
-	89, // 21: base.model.v1.ModelPlatformServiceListUsageResponse.data:type_name -> base.model.v1.CallDetail
-	88, // 22: base.model.v1.ModelPlatformServiceGetCallRequest.from:type_name -> google.protobuf.Timestamp
-	88, // 23: base.model.v1.ModelPlatformServiceGetCallRequest.until:type_name -> google.protobuf.Timestamp
-	84, // 24: base.model.v1.ModelPlatformServiceGetCallResponse.receipt:type_name -> base.model.v1.Receipt
-	88, // 25: base.model.v1.ModelPlatformServiceGetCallResponse.created_at:type_name -> google.protobuf.Timestamp
-	90, // 26: base.model.v1.ModelPlatformServiceGetCallResponse.items:type_name -> base.model.v1.UsageItem
-	82, // 27: base.model.v1.ModelPlatformServiceSaveRateDraftRequest.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 28: base.model.v1.ModelPlatformServiceSaveRateDraftResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 29: base.model.v1.ModelPlatformServicePublishRateResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 30: base.model.v1.ModelPlatformServiceActivateRateVersionResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 31: base.model.v1.ModelPlatformServiceEnableRateResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 32: base.model.v1.ModelPlatformServiceDisableRateResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 33: base.model.v1.ModelTenantServiceArchiveConnectionResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 34: base.model.v1.ModelTenantServiceRestoreConnectionResponse.spec:type_name -> base.model.v1.ResourceSpec
-	83, // 35: base.model.v1.ModelTenantServiceListResourcesResponse.data:type_name -> base.model.v1.ResourceView
-	82, // 36: base.model.v1.ModelTenantServiceGetResourceResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 37: base.model.v1.ModelTenantServiceSaveResourceDraftRequest.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 38: base.model.v1.ModelTenantServiceSaveResourceDraftResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 39: base.model.v1.ModelTenantServicePublishResourceResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 40: base.model.v1.ModelTenantServiceActivateResourceVersionResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 41: base.model.v1.ModelTenantServiceEnableResourceResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 42: base.model.v1.ModelTenantServiceDisableResourceResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 43: base.model.v1.ModelTenantServiceRotateConnectionCredentialResponse.spec:type_name -> base.model.v1.ResourceSpec
-	84, // 44: base.model.v1.ModelTenantServiceCheckConnectionResponse.receipt:type_name -> base.model.v1.Receipt
-	85, // 45: base.model.v1.ModelTenantServiceListOptionsResponse.data:type_name -> base.model.v1.Plan
-	86, // 46: base.model.v1.ModelTenantServiceListOptionsResponse.endpoints:type_name -> base.model.v1.EndpointOption
-	83, // 47: base.model.v1.ModelTenantServiceListOptionsResponse.models:type_name -> base.model.v1.ResourceView
-	87, // 48: base.model.v1.ModelTenantServiceListOptionsResponse.purposes:type_name -> base.model.v1.Purpose
-	82, // 49: base.model.v1.ModelTenantServicePublishRouteResponse.spec:type_name -> base.model.v1.ResourceSpec
-	82, // 50: base.model.v1.ModelTenantServiceActivateRouteVersionResponse.spec:type_name -> base.model.v1.ResourceSpec
-	84, // 51: base.model.v1.ModelTenantServiceTestDeploymentResponse.receipt:type_name -> base.model.v1.Receipt
-	88, // 52: base.model.v1.ModelTenantServiceListUsageRequest.from:type_name -> google.protobuf.Timestamp
-	88, // 53: base.model.v1.ModelTenantServiceListUsageRequest.until:type_name -> google.protobuf.Timestamp
-	89, // 54: base.model.v1.ModelTenantServiceListUsageResponse.data:type_name -> base.model.v1.CallDetail
-	88, // 55: base.model.v1.ModelTenantServiceGetCallRequest.from:type_name -> google.protobuf.Timestamp
-	88, // 56: base.model.v1.ModelTenantServiceGetCallRequest.until:type_name -> google.protobuf.Timestamp
-	84, // 57: base.model.v1.ModelTenantServiceGetCallResponse.receipt:type_name -> base.model.v1.Receipt
-	88, // 58: base.model.v1.ModelTenantServiceGetCallResponse.created_at:type_name -> google.protobuf.Timestamp
-	90, // 59: base.model.v1.ModelTenantServiceGetCallResponse.items:type_name -> base.model.v1.UsageItem
-	60, // [60:60] is the sub-list for method output_type
-	60, // [60:60] is the sub-list for method input_type
-	60, // [60:60] is the sub-list for extension type_name
-	60, // [60:60] is the sub-list for extension extendee
-	0,  // [0:60] is the sub-list for field type_name
+	88, // 16: base.model.v1.ModelPlatformServiceListOptionsResponse.edit_candidates:type_name -> base.model.v1.EditCandidate
+	89, // 17: base.model.v1.ModelPlatformServicePreviewRouteResponse.effects:type_name -> base.model.v1.RouteEffect
+	82, // 18: base.model.v1.ModelPlatformServicePublishRouteResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 19: base.model.v1.ModelPlatformServiceActivateRouteVersionResponse.spec:type_name -> base.model.v1.ResourceSpec
+	84, // 20: base.model.v1.ModelPlatformServiceTestDeploymentResponse.receipt:type_name -> base.model.v1.Receipt
+	90, // 21: base.model.v1.ModelPlatformServiceListUsageRequest.from:type_name -> google.protobuf.Timestamp
+	90, // 22: base.model.v1.ModelPlatformServiceListUsageRequest.until:type_name -> google.protobuf.Timestamp
+	91, // 23: base.model.v1.ModelPlatformServiceListUsageResponse.data:type_name -> base.model.v1.CallDetail
+	90, // 24: base.model.v1.ModelPlatformServiceGetCallRequest.from:type_name -> google.protobuf.Timestamp
+	90, // 25: base.model.v1.ModelPlatformServiceGetCallRequest.until:type_name -> google.protobuf.Timestamp
+	84, // 26: base.model.v1.ModelPlatformServiceGetCallResponse.receipt:type_name -> base.model.v1.Receipt
+	90, // 27: base.model.v1.ModelPlatformServiceGetCallResponse.created_at:type_name -> google.protobuf.Timestamp
+	92, // 28: base.model.v1.ModelPlatformServiceGetCallResponse.items:type_name -> base.model.v1.UsageItem
+	82, // 29: base.model.v1.ModelPlatformServiceSaveRateDraftRequest.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 30: base.model.v1.ModelPlatformServiceSaveRateDraftResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 31: base.model.v1.ModelPlatformServicePublishRateResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 32: base.model.v1.ModelPlatformServiceActivateRateVersionResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 33: base.model.v1.ModelPlatformServiceEnableRateResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 34: base.model.v1.ModelPlatformServiceDisableRateResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 35: base.model.v1.ModelTenantServiceArchiveConnectionResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 36: base.model.v1.ModelTenantServiceRestoreConnectionResponse.spec:type_name -> base.model.v1.ResourceSpec
+	83, // 37: base.model.v1.ModelTenantServiceListResourcesResponse.data:type_name -> base.model.v1.ResourceView
+	82, // 38: base.model.v1.ModelTenantServiceGetResourceResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 39: base.model.v1.ModelTenantServiceSaveResourceDraftRequest.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 40: base.model.v1.ModelTenantServiceSaveResourceDraftResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 41: base.model.v1.ModelTenantServicePublishResourceResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 42: base.model.v1.ModelTenantServiceActivateResourceVersionResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 43: base.model.v1.ModelTenantServiceEnableResourceResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 44: base.model.v1.ModelTenantServiceDisableResourceResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 45: base.model.v1.ModelTenantServiceRotateConnectionCredentialResponse.spec:type_name -> base.model.v1.ResourceSpec
+	84, // 46: base.model.v1.ModelTenantServiceCheckConnectionResponse.receipt:type_name -> base.model.v1.Receipt
+	85, // 47: base.model.v1.ModelTenantServiceListOptionsResponse.data:type_name -> base.model.v1.Plan
+	86, // 48: base.model.v1.ModelTenantServiceListOptionsResponse.endpoints:type_name -> base.model.v1.EndpointOption
+	83, // 49: base.model.v1.ModelTenantServiceListOptionsResponse.models:type_name -> base.model.v1.ResourceView
+	87, // 50: base.model.v1.ModelTenantServiceListOptionsResponse.purposes:type_name -> base.model.v1.Purpose
+	88, // 51: base.model.v1.ModelTenantServiceListOptionsResponse.edit_candidates:type_name -> base.model.v1.EditCandidate
+	89, // 52: base.model.v1.ModelTenantServicePreviewRouteResponse.effects:type_name -> base.model.v1.RouteEffect
+	82, // 53: base.model.v1.ModelTenantServicePublishRouteResponse.spec:type_name -> base.model.v1.ResourceSpec
+	82, // 54: base.model.v1.ModelTenantServiceActivateRouteVersionResponse.spec:type_name -> base.model.v1.ResourceSpec
+	84, // 55: base.model.v1.ModelTenantServiceTestDeploymentResponse.receipt:type_name -> base.model.v1.Receipt
+	90, // 56: base.model.v1.ModelTenantServiceListUsageRequest.from:type_name -> google.protobuf.Timestamp
+	90, // 57: base.model.v1.ModelTenantServiceListUsageRequest.until:type_name -> google.protobuf.Timestamp
+	91, // 58: base.model.v1.ModelTenantServiceListUsageResponse.data:type_name -> base.model.v1.CallDetail
+	90, // 59: base.model.v1.ModelTenantServiceGetCallRequest.from:type_name -> google.protobuf.Timestamp
+	90, // 60: base.model.v1.ModelTenantServiceGetCallRequest.until:type_name -> google.protobuf.Timestamp
+	84, // 61: base.model.v1.ModelTenantServiceGetCallResponse.receipt:type_name -> base.model.v1.Receipt
+	90, // 62: base.model.v1.ModelTenantServiceGetCallResponse.created_at:type_name -> google.protobuf.Timestamp
+	92, // 63: base.model.v1.ModelTenantServiceGetCallResponse.items:type_name -> base.model.v1.UsageItem
+	64, // [64:64] is the sub-list for method output_type
+	64, // [64:64] is the sub-list for method input_type
+	64, // [64:64] is the sub-list for extension type_name
+	64, // [64:64] is the sub-list for extension extendee
+	0,  // [0:64] is the sub-list for field type_name
 }
 
 func init() { file_base_model_v1_message_command_auto_proto_init() }

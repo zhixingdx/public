@@ -20,9 +20,11 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationKnowledgePlatformServiceActivateStrategyVersion = "/base.knowledge.v1.KnowledgePlatformService/ActivateStrategyVersion"
 const OperationKnowledgePlatformServiceCancelTenantJob = "/base.knowledge.v1.KnowledgePlatformService/CancelTenantJob"
+const OperationKnowledgePlatformServiceGetStrategyChange = "/base.knowledge.v1.KnowledgePlatformService/GetStrategyChange"
 const OperationKnowledgePlatformServiceHealth = "/base.knowledge.v1.KnowledgePlatformService/Health"
 const OperationKnowledgePlatformServiceListStrategies = "/base.knowledge.v1.KnowledgePlatformService/ListStrategies"
 const OperationKnowledgePlatformServiceListTenantJobs = "/base.knowledge.v1.KnowledgePlatformService/ListTenantJobs"
+const OperationKnowledgePlatformServicePreviewStrategyChange = "/base.knowledge.v1.KnowledgePlatformService/PreviewStrategyChange"
 const OperationKnowledgePlatformServicePublishStrategy = "/base.knowledge.v1.KnowledgePlatformService/PublishStrategy"
 const OperationKnowledgePlatformServiceRetryTenantJob = "/base.knowledge.v1.KnowledgePlatformService/RetryTenantJob"
 const OperationKnowledgePlatformServiceSaveStrategyDraft = "/base.knowledge.v1.KnowledgePlatformService/SaveStrategyDraft"
@@ -36,6 +38,9 @@ type KnowledgePlatformServiceHTTPServer interface {
 	// CancelTenantJob 核验专门授权后取消指定租户任务。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	CancelTenantJob(context.Context, *KnowledgePlatformServiceCancelTenantJobRequest) (*KnowledgePlatformServiceCancelTenantJobResponse, error)
+	// GetStrategyChange 根据当前授权查询本人已提交的策略启停回执。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetStrategyChange(context.Context, *KnowledgePlatformServiceGetStrategyChangeRequest) (*KnowledgePlatformServiceGetStrategyChangeResponse, error)
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(context.Context, *KnowledgePlatformServiceHealthRequest) (*KnowledgePlatformServiceHealthResponse, error)
@@ -45,6 +50,9 @@ type KnowledgePlatformServiceHTTPServer interface {
 	// ListTenantJobs 查看指定租户的脱敏任务诊断。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListTenantJobs(context.Context, *KnowledgePlatformServiceListTenantJobsRequest) (*KnowledgePlatformServiceListTenantJobsResponse, error)
+	// PreviewStrategyChange 只读汇总此策略所有版本的影响，不返回单位或库的标识。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	PreviewStrategyChange(context.Context, *KnowledgePlatformServicePreviewStrategyChangeRequest) (*KnowledgePlatformServicePreviewStrategyChangeResponse, error)
 	// PublishStrategy 按策略类型独立发布。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	PublishStrategy(context.Context, *KnowledgePlatformServicePublishStrategyRequest) (*KnowledgePlatformServicePublishStrategyResponse, error)
@@ -57,7 +65,7 @@ type KnowledgePlatformServiceHTTPServer interface {
 	// SetDefaultStrategy 设置指定类型的默认策略。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	SetDefaultStrategy(context.Context, *KnowledgePlatformServiceSetDefaultStrategyRequest) (*KnowledgePlatformServiceSetDefaultStrategyResponse, error)
-	// SetStrategyEnabled 切换策略可用状态。
+	// SetStrategyEnabled 按头修订、发布版、草稿和预览摘要复核并切换策略。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	SetStrategyEnabled(context.Context, *KnowledgePlatformServiceSetStrategyEnabledRequest) (*KnowledgePlatformServiceSetStrategyEnabledResponse, error)
 }
@@ -71,6 +79,8 @@ func RegisterKnowledgePlatformServiceHTTPServer(s *http.Server, srv KnowledgePla
 	r.Handle("POST", "/api/platform/v1/base/knowledge/strategies/{id}:publish", _KnowledgePlatformService_PublishStrategy0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/knowledge/strategies/{id}:activateVersion", _KnowledgePlatformService_ActivateStrategyVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/knowledge/strategies/{id}:setDefault", _KnowledgePlatformService_SetDefaultStrategy0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/knowledge/strategies/{id}:previewChange", _KnowledgePlatformService_PreviewStrategyChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/platform/v1/base/knowledge/strategyChanges:lookup", _KnowledgePlatformService_GetStrategyChange0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/knowledge/strategies/{id}:setEnabled", _KnowledgePlatformService_SetStrategyEnabled0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/knowledge/jobs:list", _KnowledgePlatformService_ListTenantJobs0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/platform/v1/base/knowledge/jobs:retry", _KnowledgePlatformService_RetryTenantJob0_HTTP_Handler(srv))
@@ -219,6 +229,47 @@ func _KnowledgePlatformService_SetDefaultStrategy0_HTTP_Handler(srv KnowledgePla
 	}
 }
 
+func _KnowledgePlatformService_PreviewStrategyChange0_HTTP_Handler(srv KnowledgePlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in KnowledgePlatformServicePreviewStrategyChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationKnowledgePlatformServicePreviewStrategyChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewStrategyChange(ctx, req.(*KnowledgePlatformServicePreviewStrategyChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*KnowledgePlatformServicePreviewStrategyChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _KnowledgePlatformService_GetStrategyChange0_HTTP_Handler(srv KnowledgePlatformServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in KnowledgePlatformServiceGetStrategyChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationKnowledgePlatformServiceGetStrategyChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetStrategyChange(ctx, req.(*KnowledgePlatformServiceGetStrategyChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*KnowledgePlatformServiceGetStrategyChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _KnowledgePlatformService_SetStrategyEnabled0_HTTP_Handler(srv KnowledgePlatformServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in KnowledgePlatformServiceSetStrategyEnabledRequest
@@ -305,6 +356,9 @@ type KnowledgePlatformServiceHTTPClient interface {
 	// CancelTenantJob 核验专门授权后取消指定租户任务。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	CancelTenantJob(ctx context.Context, req *KnowledgePlatformServiceCancelTenantJobRequest, opts ...http.CallOption) (rsp *KnowledgePlatformServiceCancelTenantJobResponse, err error)
+	// GetStrategyChange 根据当前授权查询本人已提交的策略启停回执。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	GetStrategyChange(ctx context.Context, req *KnowledgePlatformServiceGetStrategyChangeRequest, opts ...http.CallOption) (rsp *KnowledgePlatformServiceGetStrategyChangeResponse, err error)
 	// Health 健康检查
 	// 免登录，无需 IAM 权限或租户 ID。GET 返回探活结果，HEAD 仅返回状态和响应头。
 	Health(ctx context.Context, req *KnowledgePlatformServiceHealthRequest, opts ...http.CallOption) (rsp *KnowledgePlatformServiceHealthResponse, err error)
@@ -314,6 +368,9 @@ type KnowledgePlatformServiceHTTPClient interface {
 	// ListTenantJobs 查看指定租户的脱敏任务诊断。
 	// [自定义] 需登录并具备对应的 IAM 权限。须指定目标租户。
 	ListTenantJobs(ctx context.Context, req *KnowledgePlatformServiceListTenantJobsRequest, opts ...http.CallOption) (rsp *KnowledgePlatformServiceListTenantJobsResponse, err error)
+	// PreviewStrategyChange 只读汇总此策略所有版本的影响，不返回单位或库的标识。
+	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+	PreviewStrategyChange(ctx context.Context, req *KnowledgePlatformServicePreviewStrategyChangeRequest, opts ...http.CallOption) (rsp *KnowledgePlatformServicePreviewStrategyChangeResponse, err error)
 	// PublishStrategy 按策略类型独立发布。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	PublishStrategy(ctx context.Context, req *KnowledgePlatformServicePublishStrategyRequest, opts ...http.CallOption) (rsp *KnowledgePlatformServicePublishStrategyResponse, err error)
@@ -326,7 +383,7 @@ type KnowledgePlatformServiceHTTPClient interface {
 	// SetDefaultStrategy 设置指定类型的默认策略。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	SetDefaultStrategy(ctx context.Context, req *KnowledgePlatformServiceSetDefaultStrategyRequest, opts ...http.CallOption) (rsp *KnowledgePlatformServiceSetDefaultStrategyResponse, err error)
-	// SetStrategyEnabled 切换策略可用状态。
+	// SetStrategyEnabled 按头修订、发布版、草稿和预览摘要复核并切换策略。
 	// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 	SetStrategyEnabled(ctx context.Context, req *KnowledgePlatformServiceSetStrategyEnabledRequest, opts ...http.CallOption) (rsp *KnowledgePlatformServiceSetStrategyEnabledResponse, err error)
 }
@@ -368,6 +425,25 @@ func (c *KnowledgePlatformServiceHTTPClientImpl) CancelTenantJob(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationKnowledgePlatformServiceCancelTenantJob),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetStrategyChange 根据当前授权查询本人已提交的策略启停回执。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *KnowledgePlatformServiceHTTPClientImpl) GetStrategyChange(ctx context.Context, in *KnowledgePlatformServiceGetStrategyChangeRequest, opts ...http.CallOption) (*KnowledgePlatformServiceGetStrategyChangeResponse, error) {
+	var out KnowledgePlatformServiceGetStrategyChangeResponse
+	pattern := "/api/platform/v1/base/knowledge/strategyChanges:lookup"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationKnowledgePlatformServiceGetStrategyChange),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -424,6 +500,25 @@ func (c *KnowledgePlatformServiceHTTPClientImpl) ListTenantJobs(ctx context.Cont
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationKnowledgePlatformServiceListTenantJobs),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewStrategyChange 只读汇总此策略所有版本的影响，不返回单位或库的标识。
+// [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+func (c *KnowledgePlatformServiceHTTPClientImpl) PreviewStrategyChange(ctx context.Context, in *KnowledgePlatformServicePreviewStrategyChangeRequest, opts ...http.CallOption) (*KnowledgePlatformServicePreviewStrategyChangeResponse, error) {
+	var out KnowledgePlatformServicePreviewStrategyChangeResponse
+	pattern := "/api/platform/v1/base/knowledge/strategies/{id}:previewChange"
+	path := "/api/platform/v1/base/knowledge/strategies/" + url.PathEscape(in.GetId()) + ":previewChange"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationKnowledgePlatformServicePreviewStrategyChange),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -509,7 +604,7 @@ func (c *KnowledgePlatformServiceHTTPClientImpl) SetDefaultStrategy(ctx context.
 	return &out, nil
 }
 
-// SetStrategyEnabled 切换策略可用状态。
+// SetStrategyEnabled 按头修订、发布版、草稿和预览摘要复核并切换策略。
 // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
 func (c *KnowledgePlatformServiceHTTPClientImpl) SetStrategyEnabled(ctx context.Context, in *KnowledgePlatformServiceSetStrategyEnabledRequest, opts ...http.CallOption) (*KnowledgePlatformServiceSetStrategyEnabledResponse, error) {
 	var out KnowledgePlatformServiceSetStrategyEnabledResponse

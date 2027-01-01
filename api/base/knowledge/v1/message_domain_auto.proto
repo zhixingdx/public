@@ -1730,6 +1730,8 @@ message StrategyDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针、默认项与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -1763,6 +1765,8 @@ message StrategyRowsItem {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针、默认项与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -1832,6 +1836,8 @@ message AddStrategyRequest {
     min_bytes: 1
     max_bytes: 16
   }];
+  // 配置头修订，覆盖内容、指针、默认项与启停变更
+  int64 head_revision = 33 [(buf.validate.field).int64 = {gt: 0}];
   // 开关
   bool switch = 213;
 
@@ -1861,6 +1867,53 @@ message ActivateStrategyVersionRequest {
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
   // 操作开始时观察到的生效版本，防止并发覆盖。
   string expected_published_version_id = 2 [(buf.validate.field).string = {min_len: 1}];
+}
+message StrategyReceiptDetailReply {
+  // ID
+  string id = 1;
+  // 平台员工所属单位
+  string actor_tenant_id = 2;
+  // 平台员工标识
+  string actor_id = 3;
+  // 本人策略启停命令号
+  string command_id = 4;
+  // 命令意图摘要
+  string intent_hash = 5;
+  // 策略头标识
+  string strategy_id = 6;
+  // 策略类型
+  string kind = 7;
+  // 变更后的启用状态
+  bool enabled = 8;
+  // 命令提交前的头修订
+  int64 previous_revision = 9;
+  // 命令提交后的头修订
+  int64 head_revision = 10;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 边
+}
+message StrategyReceiptMultiReply {
+  repeated StrategyReceiptDetailReply data = 1;
+}
+message StrategyReceiptListReply {
+  // 数据
+  repeated StrategyReceiptDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OneStrategyReceiptRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiStrategyReceiptRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 message StrategyVersionDetailReply {
   // ID
@@ -2787,6 +2840,8 @@ message StrategyPortalDetailReply {
   optional string draft_version_id = 30;
   // 当前发布版本 ID
   optional string published_version_id = 31;
+  // 配置头修订，覆盖内容、指针、默认项与启停变更
+  int64 head_revision = 33;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -2803,6 +2858,8 @@ message StrategyPortalListReply {
   int64 count = 4;
   int32 total_pages = 5;
 }
+// 查询字段相同 使用 StrategyReceiptQueryRequest
+// 查询字段相同 使用 ListStrategyReceiptRequest
 message StrategyVersionPortalDetailReply {
   // ID
   string id = 1;

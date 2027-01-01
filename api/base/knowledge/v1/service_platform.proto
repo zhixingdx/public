@@ -88,7 +88,33 @@ service KnowledgePlatformService {
       body: "*"
     };
   }
-  // 切换策略可用状态。
+  // 只读汇总此策略所有版本的影响，不返回单位或库的标识。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc PreviewStrategyChange(KnowledgePlatformServicePreviewStrategyChangeRequest) returns (KnowledgePlatformServicePreviewStrategyChangeResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/knowledge/strategies/{id}:previewChange"
+      body: "*"
+    };
+  }
+  // 根据当前授权查询本人已提交的策略启停回执。
+  // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
+  rpc GetStrategyChange(KnowledgePlatformServiceGetStrategyChangeRequest) returns (KnowledgePlatformServiceGetStrategyChangeResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_NONE
+    };
+    option (google.api.http) = {
+      post: "/api/platform/v1/base/knowledge/strategyChanges:lookup"
+      body: "*"
+    };
+  }
+  // 按头修订、发布版、草稿和预览摘要复核并切换策略。
   // [自定义] 需登录并具备对应的 IAM 权限。操作项目级数据，无需指定目标租户。
   rpc SetStrategyEnabled(KnowledgePlatformServiceSetStrategyEnabledRequest) returns (KnowledgePlatformServiceSetStrategyEnabledResponse) {
     option (apicommon.v1.access) = {

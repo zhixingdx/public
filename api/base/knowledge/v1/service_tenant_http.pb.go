@@ -46,6 +46,7 @@ const OperationKnowledgeTenantServiceListGrants = "/base.knowledge.v1.KnowledgeT
 const OperationKnowledgeTenantServiceListJobs = "/base.knowledge.v1.KnowledgeTenantService/ListJobs"
 const OperationKnowledgeTenantServiceListLibraries = "/base.knowledge.v1.KnowledgeTenantService/ListLibraries"
 const OperationKnowledgeTenantServiceListOptions = "/base.knowledge.v1.KnowledgeTenantService/ListOptions"
+const OperationKnowledgeTenantServiceListStrategyUses = "/base.knowledge.v1.KnowledgeTenantService/ListStrategyUses"
 const OperationKnowledgeTenantServiceListTemplates = "/base.knowledge.v1.KnowledgeTenantService/ListTemplates"
 const OperationKnowledgeTenantServicePrepareBinding = "/base.knowledge.v1.KnowledgeTenantService/PrepareBinding"
 const OperationKnowledgeTenantServicePrepareDocument = "/base.knowledge.v1.KnowledgeTenantService/PrepareDocument"
@@ -165,6 +166,9 @@ type KnowledgeTenantServiceHTTPServer interface {
 	// ListOptions 列出可用的策略与能力。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListOptions(context.Context, *KnowledgeTenantServiceListOptionsRequest) (*KnowledgeTenantServiceListOptionsResponse, error)
+	// ListStrategyUses 仅在本单位可管理的库中查看策略引用，历史绑定另需清退权。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListStrategyUses(context.Context, *KnowledgeTenantServiceListStrategyUsesRequest) (*KnowledgeTenantServiceListStrategyUsesResponse, error)
 	// ListTemplates 列出本单位和获准使用的官方规范。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListTemplates(context.Context, *KnowledgeTenantServiceListTemplatesRequest) (*KnowledgeTenantServiceListTemplatesResponse, error)
@@ -273,6 +277,7 @@ func RegisterKnowledgeTenantServiceHTTPServer(s *http.Server, srv KnowledgeTenan
 	r.Handle("POST", "/api/tenant/v1/base/knowledge/libraries:list", _KnowledgeTenantService_ListLibraries0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/knowledge/accessibleLibraries:list", _KnowledgeTenantService_ListAccessibleLibraries0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/knowledge/libraries/{id}/settings", _KnowledgeTenantService_GetLibrarySettings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/base/knowledge/strategyUses:list", _KnowledgeTenantService_ListStrategyUses0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/knowledge/libraries:saveDraft", _KnowledgeTenantService_SaveLibraryDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/knowledge/libraries:publish", _KnowledgeTenantService_PublishLibrary0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/knowledge/libraries:activateVersion", _KnowledgeTenantService_ActivateLibraryVersion0_HTTP_Handler(srv))
@@ -426,6 +431,25 @@ func _KnowledgeTenantService_GetLibrarySettings0_HTTP_Handler(srv KnowledgeTenan
 			return err
 		}
 		reply := out.(*KnowledgeTenantServiceGetLibrarySettingsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _KnowledgeTenantService_ListStrategyUses0_HTTP_Handler(srv KnowledgeTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in KnowledgeTenantServiceListStrategyUsesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationKnowledgeTenantServiceListStrategyUses)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListStrategyUses(ctx, req.(*KnowledgeTenantServiceListStrategyUsesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*KnowledgeTenantServiceListStrategyUsesResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1610,6 +1634,9 @@ type KnowledgeTenantServiceHTTPClient interface {
 	// ListOptions 列出可用的策略与能力。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListOptions(ctx context.Context, req *KnowledgeTenantServiceListOptionsRequest, opts ...http.CallOption) (rsp *KnowledgeTenantServiceListOptionsResponse, err error)
+	// ListStrategyUses 仅在本单位可管理的库中查看策略引用，历史绑定另需清退权。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListStrategyUses(ctx context.Context, req *KnowledgeTenantServiceListStrategyUsesRequest, opts ...http.CallOption) (rsp *KnowledgeTenantServiceListStrategyUsesResponse, err error)
 	// ListTemplates 列出本单位和获准使用的官方规范。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListTemplates(ctx context.Context, req *KnowledgeTenantServiceListTemplatesRequest, opts ...http.CallOption) (rsp *KnowledgeTenantServiceListTemplatesResponse, err error)
@@ -2239,6 +2266,25 @@ func (c *KnowledgeTenantServiceHTTPClientImpl) ListOptions(ctx context.Context, 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationKnowledgeTenantServiceListOptions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListStrategyUses 仅在本单位可管理的库中查看策略引用，历史绑定另需清退权。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *KnowledgeTenantServiceHTTPClientImpl) ListStrategyUses(ctx context.Context, in *KnowledgeTenantServiceListStrategyUsesRequest, opts ...http.CallOption) (*KnowledgeTenantServiceListStrategyUsesResponse, error) {
+	var out KnowledgeTenantServiceListStrategyUsesResponse
+	pattern := "/api/tenant/v1/base/knowledge/strategyUses:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationKnowledgeTenantServiceListStrategyUses),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

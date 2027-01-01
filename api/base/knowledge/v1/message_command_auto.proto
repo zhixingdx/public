@@ -29,6 +29,7 @@ message KnowledgePlatformServiceSaveStrategyDraftResponse {
   bool enabled = 4;
   bool is_default = 5;
   repeated EditionRef history = 6;
+  int64 head_revision = 7;
 }
 message KnowledgePlatformServicePublishStrategyRequest {
   string id = 1 [(buf.validate.field).string.min_bytes = 1];
@@ -43,6 +44,7 @@ message KnowledgePlatformServicePublishStrategyResponse {
   bool enabled = 4;
   bool is_default = 5;
   repeated EditionRef history = 6;
+  int64 head_revision = 7;
 }
 message KnowledgePlatformServiceActivateStrategyVersionRequest {
   string id = 1 [(buf.validate.field).string.min_bytes = 1];
@@ -57,6 +59,7 @@ message KnowledgePlatformServiceActivateStrategyVersionResponse {
   bool enabled = 4;
   bool is_default = 5;
   repeated EditionRef history = 6;
+  int64 head_revision = 7;
 }
 message KnowledgePlatformServiceSetDefaultStrategyRequest {
   string kind = 1 [(buf.validate.field).string.max_bytes = 63];
@@ -65,23 +68,80 @@ message KnowledgePlatformServiceSetDefaultStrategyRequest {
     max_bytes: 15
   }];
   string expected_id = 3 [(buf.validate.field).string.max_bytes = 15];
+  int64 head_revision = 4 [(buf.validate.field).int64.gt = 0];
+  int64 previous_revision = 5 [(buf.validate.field).int64.gte = 0];
 }
 message KnowledgePlatformServiceSetDefaultStrategyResponse {}
+message KnowledgePlatformServicePreviewStrategyChangeRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string kind = 2 [(buf.validate.field).string = {
+    in: [
+      "build",
+      "query"
+    ]
+  }];
+  optional bool desired_enabled = 3 [(buf.validate.field).required = true];
+  int64 head_revision = 4 [(buf.validate.field).int64.gt = 0];
+}
+message KnowledgePlatformServicePreviewStrategyChangeResponse {
+  string id = 1;
+  string kind = 2;
+  bool desired_enabled = 3;
+  int64 head_revision = 4;
+  string published_id = 5;
+  bool enabled = 6;
+  bool is_default = 7;
+  string coverage = 8;
+  string decision = 9;
+  repeated StrategyImpactReason blocking = 10;
+  repeated StrategyImpactReason warnings = 11;
+  int64 affected_libraries = 12;
+  int64 affected_tenants = 13;
+  google.protobuf.Timestamp observed_at = 14;
+  string preview_digest = 15;
+}
+message KnowledgePlatformServiceGetStrategyChangeRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 96
+  }];
+}
+message KnowledgePlatformServiceGetStrategyChangeResponse {
+  string id = 1;
+  string kind = 2;
+  string command_id = 3;
+  bool enabled = 4;
+  int64 previous_revision = 5;
+  int64 head_revision = 6;
+  google.protobuf.Timestamp committed_at = 7;
+}
 message KnowledgePlatformServiceSetStrategyEnabledRequest {
   string id = 1 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 15
   }];
-  bool enabled = 2;
-  string kind = 3 [(buf.validate.field).string.max_bytes = 63];
+  string kind = 2 [(buf.validate.field).string = {
+    in: [
+      "build",
+      "query"
+    ]
+  }];
+  optional bool desired_enabled = 3 [(buf.validate.field).required = true];
+  int64 head_revision = 4 [(buf.validate.field).int64.gt = 0];
+  WriteGuard guard = 5 [(buf.validate.field).required = true];
+  string preview_digest = 6 [(buf.validate.field).string.len = 64];
 }
 message KnowledgePlatformServiceSetStrategyEnabledResponse {
-  StrategySpec spec = 1;
-  EditionRef draft = 2;
-  EditionRef published = 3;
+  string id = 1;
+  string kind = 2;
+  string command_id = 3;
   bool enabled = 4;
-  bool is_default = 5;
-  repeated EditionRef history = 6;
+  int64 previous_revision = 5;
+  int64 head_revision = 6;
+  google.protobuf.Timestamp committed_at = 7;
 }
 message KnowledgePlatformServiceListTenantJobsRequest {
   string tenant_id = 1 [(buf.validate.field).string.max_bytes = 15];
@@ -176,6 +236,22 @@ message KnowledgeTenantServiceGetLibrarySettingsResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
+}
+message KnowledgeTenantServiceListStrategyUsesRequest {
+  string library_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string binding_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  uint32 limit = 3 [(buf.validate.field).uint32.lte = 100];
+  string cursor = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+message KnowledgeTenantServiceListStrategyUsesResponse {
+  repeated StrategyUse data = 1;
+  string next = 2;
+  string query_version_id = 3;
 }
 message KnowledgeTenantServiceSaveLibraryDraftRequest {
   string library_id = 1;
@@ -205,6 +281,8 @@ message KnowledgeTenantServiceSaveLibraryDraftResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServicePublishLibraryRequest {
   string library_id = 1 [(buf.validate.field).string = {
@@ -238,6 +316,8 @@ message KnowledgeTenantServicePublishLibraryResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceActivateLibraryVersionRequest {
   string library_id = 1 [(buf.validate.field).string = {
@@ -271,6 +351,8 @@ message KnowledgeTenantServiceActivateLibraryVersionResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceShowLibraryRequest {
   string library_id = 1 [(buf.validate.field).string = {
@@ -304,6 +386,8 @@ message KnowledgeTenantServiceShowLibraryResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceHideLibraryRequest {
   string library_id = 1 [(buf.validate.field).string = {
@@ -337,6 +421,8 @@ message KnowledgeTenantServiceHideLibraryResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceEnableLibraryRequest {
   string library_id = 1 [(buf.validate.field).string = {
@@ -370,6 +456,8 @@ message KnowledgeTenantServiceEnableLibraryResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceDisableLibraryRequest {
   string library_id = 1 [(buf.validate.field).string = {
@@ -403,6 +491,8 @@ message KnowledgeTenantServiceDisableLibraryResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceArchiveLibraryRequest {
   string library_id = 1 [(buf.validate.field).string = {
@@ -444,6 +534,8 @@ message KnowledgeTenantServiceRestoreLibraryResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceSetLibraryAudienceRequest {
   LibraryCommand library = 1 [(buf.validate.field).required = true];
@@ -470,6 +562,8 @@ message KnowledgeTenantServiceSetLibraryAudienceResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceTransferLibraryOwnershipRequest {
   LibraryCommand library = 1 [(buf.validate.field).required = true];
@@ -501,6 +595,8 @@ message KnowledgeTenantServiceTransferLibraryOwnershipResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceTakeLibraryOwnershipRequest {
   LibraryCommand library = 1 [(buf.validate.field).required = true];
@@ -532,6 +628,8 @@ message KnowledgeTenantServiceTakeLibraryOwnershipResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceSetLibraryOptionsRequest {
   LibraryCommand library = 1 [(buf.validate.field).required = true];
@@ -559,6 +657,8 @@ message KnowledgeTenantServiceSetLibraryOptionsResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceListGrantsRequest {
   GrantTarget target = 1 [(buf.validate.field).required = true];
@@ -1167,6 +1267,8 @@ message KnowledgeTenantServiceActivateBindingResponse {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 message KnowledgeTenantServiceRetireBindingRequest {
   string library_id = 1 [(buf.validate.field).string = {

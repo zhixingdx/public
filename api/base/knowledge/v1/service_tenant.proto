@@ -63,6 +63,19 @@ service KnowledgeTenantService {
     };
     option (google.api.http) = {get: "/api/tenant/v1/base/knowledge/libraries/{id}/settings"};
   }
+  // 仅在本单位可管理的库中查看策略引用，历史绑定另需清退权。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ListStrategyUses(KnowledgeTenantServiceListStrategyUsesRequest) returns (KnowledgeTenantServiceListStrategyUsesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/base/knowledge/strategyUses:list"
+      body: "*"
+    };
+  }
   // 新建库或保存库说明草稿。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc SaveLibraryDraft(KnowledgeTenantServiceSaveLibraryDraftRequest) returns (KnowledgeTenantServiceSaveLibraryDraftResponse) {

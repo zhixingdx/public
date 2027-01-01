@@ -206,6 +206,7 @@ type KnowledgePlatformServiceSaveStrategyDraftResponse struct {
 	Enabled       bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
 	IsDefault     bool                   `protobuf:"varint,5,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
 	History       []*EditionRef          `protobuf:"bytes,6,rep,name=history,proto3" json:"history,omitempty"`
+	HeadRevision  int64                  `protobuf:"varint,7,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -280,6 +281,13 @@ func (x *KnowledgePlatformServiceSaveStrategyDraftResponse) GetHistory() []*Edit
 		return x.History
 	}
 	return nil
+}
+
+func (x *KnowledgePlatformServiceSaveStrategyDraftResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 type KnowledgePlatformServicePublishStrategyRequest struct {
@@ -358,6 +366,7 @@ type KnowledgePlatformServicePublishStrategyResponse struct {
 	Enabled       bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
 	IsDefault     bool                   `protobuf:"varint,5,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
 	History       []*EditionRef          `protobuf:"bytes,6,rep,name=history,proto3" json:"history,omitempty"`
+	HeadRevision  int64                  `protobuf:"varint,7,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -432,6 +441,13 @@ func (x *KnowledgePlatformServicePublishStrategyResponse) GetHistory() []*Editio
 		return x.History
 	}
 	return nil
+}
+
+func (x *KnowledgePlatformServicePublishStrategyResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
 }
 
 type KnowledgePlatformServiceActivateStrategyVersionRequest struct {
@@ -510,6 +526,7 @@ type KnowledgePlatformServiceActivateStrategyVersionResponse struct {
 	Enabled       bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
 	IsDefault     bool                   `protobuf:"varint,5,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
 	History       []*EditionRef          `protobuf:"bytes,6,rep,name=history,proto3" json:"history,omitempty"`
+	HeadRevision  int64                  `protobuf:"varint,7,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -586,13 +603,22 @@ func (x *KnowledgePlatformServiceActivateStrategyVersionResponse) GetHistory() [
 	return nil
 }
 
+func (x *KnowledgePlatformServiceActivateStrategyVersionResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
 type KnowledgePlatformServiceSetDefaultStrategyRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	ExpectedId    string                 `protobuf:"bytes,3,opt,name=expected_id,json=expectedId,proto3" json:"expected_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Kind             string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	Id               string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	ExpectedId       string                 `protobuf:"bytes,3,opt,name=expected_id,json=expectedId,proto3" json:"expected_id,omitempty"`
+	HeadRevision     int64                  `protobuf:"varint,4,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	PreviousRevision int64                  `protobuf:"varint,5,opt,name=previous_revision,json=previousRevision,proto3" json:"previous_revision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *KnowledgePlatformServiceSetDefaultStrategyRequest) Reset() {
@@ -646,6 +672,20 @@ func (x *KnowledgePlatformServiceSetDefaultStrategyRequest) GetExpectedId() stri
 	return ""
 }
 
+func (x *KnowledgePlatformServiceSetDefaultStrategyRequest) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
+func (x *KnowledgePlatformServiceSetDefaultStrategyRequest) GetPreviousRevision() int64 {
+	if x != nil {
+		return x.PreviousRevision
+	}
+	return 0
+}
+
 type KnowledgePlatformServiceSetDefaultStrategyResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -682,18 +722,381 @@ func (*KnowledgePlatformServiceSetDefaultStrategyResponse) Descriptor() ([]byte,
 	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{9}
 }
 
-type KnowledgePlatformServiceSetStrategyEnabledRequest struct {
+type KnowledgePlatformServicePreviewStrategyChangeRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Kind           string                 `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"`
+	DesiredEnabled *bool                  `protobuf:"varint,3,opt,name=desired_enabled,json=desiredEnabled,proto3,oneof" json:"desired_enabled,omitempty"`
+	HeadRevision   int64                  `protobuf:"varint,4,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeRequest) Reset() {
+	*x = KnowledgePlatformServicePreviewStrategyChangeRequest{}
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgePlatformServicePreviewStrategyChangeRequest) ProtoMessage() {}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgePlatformServicePreviewStrategyChangeRequest.ProtoReflect.Descriptor instead.
+func (*KnowledgePlatformServicePreviewStrategyChangeRequest) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeRequest) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeRequest) GetDesiredEnabled() bool {
+	if x != nil && x.DesiredEnabled != nil {
+		return *x.DesiredEnabled
+	}
+	return false
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeRequest) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
+type KnowledgePlatformServicePreviewStrategyChangeResponse struct {
+	state             protoimpl.MessageState  `protogen:"open.v1"`
+	Id                string                  `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Kind              string                  `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"`
+	DesiredEnabled    bool                    `protobuf:"varint,3,opt,name=desired_enabled,json=desiredEnabled,proto3" json:"desired_enabled,omitempty"`
+	HeadRevision      int64                   `protobuf:"varint,4,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	PublishedId       string                  `protobuf:"bytes,5,opt,name=published_id,json=publishedId,proto3" json:"published_id,omitempty"`
+	Enabled           bool                    `protobuf:"varint,6,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	IsDefault         bool                    `protobuf:"varint,7,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
+	Coverage          string                  `protobuf:"bytes,8,opt,name=coverage,proto3" json:"coverage,omitempty"`
+	Decision          string                  `protobuf:"bytes,9,opt,name=decision,proto3" json:"decision,omitempty"`
+	Blocking          []*StrategyImpactReason `protobuf:"bytes,10,rep,name=blocking,proto3" json:"blocking,omitempty"`
+	Warnings          []*StrategyImpactReason `protobuf:"bytes,11,rep,name=warnings,proto3" json:"warnings,omitempty"`
+	AffectedLibraries int64                   `protobuf:"varint,12,opt,name=affected_libraries,json=affectedLibraries,proto3" json:"affected_libraries,omitempty"`
+	AffectedTenants   int64                   `protobuf:"varint,13,opt,name=affected_tenants,json=affectedTenants,proto3" json:"affected_tenants,omitempty"`
+	ObservedAt        *timestamppb.Timestamp  `protobuf:"bytes,14,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
+	PreviewDigest     string                  `protobuf:"bytes,15,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) Reset() {
+	*x = KnowledgePlatformServicePreviewStrategyChangeResponse{}
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgePlatformServicePreviewStrategyChangeResponse) ProtoMessage() {}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgePlatformServicePreviewStrategyChangeResponse.ProtoReflect.Descriptor instead.
+func (*KnowledgePlatformServicePreviewStrategyChangeResponse) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetDesiredEnabled() bool {
+	if x != nil {
+		return x.DesiredEnabled
+	}
+	return false
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetPublishedId() string {
+	if x != nil {
+		return x.PublishedId
+	}
+	return ""
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetIsDefault() bool {
+	if x != nil {
+		return x.IsDefault
+	}
+	return false
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetCoverage() string {
+	if x != nil {
+		return x.Coverage
+	}
+	return ""
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetDecision() string {
+	if x != nil {
+		return x.Decision
+	}
+	return ""
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetBlocking() []*StrategyImpactReason {
+	if x != nil {
+		return x.Blocking
+	}
+	return nil
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetWarnings() []*StrategyImpactReason {
+	if x != nil {
+		return x.Warnings
+	}
+	return nil
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetAffectedLibraries() int64 {
+	if x != nil {
+		return x.AffectedLibraries
+	}
+	return 0
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetAffectedTenants() int64 {
+	if x != nil {
+		return x.AffectedTenants
+	}
+	return 0
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return nil
+}
+
+func (x *KnowledgePlatformServicePreviewStrategyChangeResponse) GetPreviewDigest() string {
+	if x != nil {
+		return x.PreviewDigest
+	}
+	return ""
+}
+
+type KnowledgePlatformServiceGetStrategyChangeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Enabled       bool                   `protobuf:"varint,2,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Kind          string                 `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
+func (x *KnowledgePlatformServiceGetStrategyChangeRequest) Reset() {
+	*x = KnowledgePlatformServiceGetStrategyChangeRequest{}
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgePlatformServiceGetStrategyChangeRequest) ProtoMessage() {}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgePlatformServiceGetStrategyChangeRequest.ProtoReflect.Descriptor instead.
+func (*KnowledgePlatformServiceGetStrategyChangeRequest) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeRequest) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+type KnowledgePlatformServiceGetStrategyChangeResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Kind             string                 `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"`
+	CommandId        string                 `protobuf:"bytes,3,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	Enabled          bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	PreviousRevision int64                  `protobuf:"varint,5,opt,name=previous_revision,json=previousRevision,proto3" json:"previous_revision,omitempty"`
+	HeadRevision     int64                  `protobuf:"varint,6,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	CommittedAt      *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=committed_at,json=committedAt,proto3" json:"committed_at,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeResponse) Reset() {
+	*x = KnowledgePlatformServiceGetStrategyChangeResponse{}
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgePlatformServiceGetStrategyChangeResponse) ProtoMessage() {}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgePlatformServiceGetStrategyChangeResponse.ProtoReflect.Descriptor instead.
+func (*KnowledgePlatformServiceGetStrategyChangeResponse) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeResponse) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeResponse) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeResponse) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeResponse) GetPreviousRevision() int64 {
+	if x != nil {
+		return x.PreviousRevision
+	}
+	return 0
+}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeResponse) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
+func (x *KnowledgePlatformServiceGetStrategyChangeResponse) GetCommittedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CommittedAt
+	}
+	return nil
+}
+
+type KnowledgePlatformServiceSetStrategyEnabledRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Kind           string                 `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"`
+	DesiredEnabled *bool                  `protobuf:"varint,3,opt,name=desired_enabled,json=desiredEnabled,proto3,oneof" json:"desired_enabled,omitempty"`
+	HeadRevision   int64                  `protobuf:"varint,4,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	Guard          *WriteGuard            `protobuf:"bytes,5,opt,name=guard,proto3" json:"guard,omitempty"`
+	PreviewDigest  string                 `protobuf:"bytes,6,opt,name=preview_digest,json=previewDigest,proto3" json:"preview_digest,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
 func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) Reset() {
 	*x = KnowledgePlatformServiceSetStrategyEnabledRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -705,7 +1108,7 @@ func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) String() string {
 func (*KnowledgePlatformServiceSetStrategyEnabledRequest) ProtoMessage() {}
 
 func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[10]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -718,7 +1121,7 @@ func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) ProtoReflect() proto
 
 // Deprecated: Use KnowledgePlatformServiceSetStrategyEnabledRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgePlatformServiceSetStrategyEnabledRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{10}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) GetId() string {
@@ -728,13 +1131,6 @@ func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) GetId() string {
 	return ""
 }
 
-func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
 func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) GetKind() string {
 	if x != nil {
 		return x.Kind
@@ -742,21 +1138,50 @@ func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) GetKind() string {
 	return ""
 }
 
+func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) GetDesiredEnabled() bool {
+	if x != nil && x.DesiredEnabled != nil {
+		return *x.DesiredEnabled
+	}
+	return false
+}
+
+func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) GetHeadRevision() int64 {
+	if x != nil {
+		return x.HeadRevision
+	}
+	return 0
+}
+
+func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) GetGuard() *WriteGuard {
+	if x != nil {
+		return x.Guard
+	}
+	return nil
+}
+
+func (x *KnowledgePlatformServiceSetStrategyEnabledRequest) GetPreviewDigest() string {
+	if x != nil {
+		return x.PreviewDigest
+	}
+	return ""
+}
+
 type KnowledgePlatformServiceSetStrategyEnabledResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Spec          *StrategySpec          `protobuf:"bytes,1,opt,name=spec,proto3" json:"spec,omitempty"`
-	Draft         *EditionRef            `protobuf:"bytes,2,opt,name=draft,proto3" json:"draft,omitempty"`
-	Published     *EditionRef            `protobuf:"bytes,3,opt,name=published,proto3" json:"published,omitempty"`
-	Enabled       bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	IsDefault     bool                   `protobuf:"varint,5,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
-	History       []*EditionRef          `protobuf:"bytes,6,rep,name=history,proto3" json:"history,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Kind             string                 `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"`
+	CommandId        string                 `protobuf:"bytes,3,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	Enabled          bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	PreviousRevision int64                  `protobuf:"varint,5,opt,name=previous_revision,json=previousRevision,proto3" json:"previous_revision,omitempty"`
+	HeadRevision     int64                  `protobuf:"varint,6,opt,name=head_revision,json=headRevision,proto3" json:"head_revision,omitempty"`
+	CommittedAt      *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=committed_at,json=committedAt,proto3" json:"committed_at,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) Reset() {
 	*x = KnowledgePlatformServiceSetStrategyEnabledResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -768,7 +1193,7 @@ func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) String() string {
 func (*KnowledgePlatformServiceSetStrategyEnabledResponse) ProtoMessage() {}
 
 func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[11]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -781,28 +1206,28 @@ func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) ProtoReflect() prot
 
 // Deprecated: Use KnowledgePlatformServiceSetStrategyEnabledResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgePlatformServiceSetStrategyEnabledResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{11}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
 }
 
-func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetSpec() *StrategySpec {
+func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetId() string {
 	if x != nil {
-		return x.Spec
+		return x.Id
 	}
-	return nil
+	return ""
 }
 
-func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetDraft() *EditionRef {
+func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetKind() string {
 	if x != nil {
-		return x.Draft
+		return x.Kind
 	}
-	return nil
+	return ""
 }
 
-func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetPublished() *EditionRef {
+func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetCommandId() string {
 	if x != nil {
-		return x.Published
+		return x.CommandId
 	}
-	return nil
+	return ""
 }
 
 func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetEnabled() bool {
@@ -812,16 +1237,23 @@ func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetEnabled() bool {
 	return false
 }
 
-func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetIsDefault() bool {
+func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetPreviousRevision() int64 {
 	if x != nil {
-		return x.IsDefault
+		return x.PreviousRevision
 	}
-	return false
+	return 0
 }
 
-func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetHistory() []*EditionRef {
+func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetHeadRevision() int64 {
 	if x != nil {
-		return x.History
+		return x.HeadRevision
+	}
+	return 0
+}
+
+func (x *KnowledgePlatformServiceSetStrategyEnabledResponse) GetCommittedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CommittedAt
 	}
 	return nil
 }
@@ -839,7 +1271,7 @@ type KnowledgePlatformServiceListTenantJobsRequest struct {
 
 func (x *KnowledgePlatformServiceListTenantJobsRequest) Reset() {
 	*x = KnowledgePlatformServiceListTenantJobsRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -851,7 +1283,7 @@ func (x *KnowledgePlatformServiceListTenantJobsRequest) String() string {
 func (*KnowledgePlatformServiceListTenantJobsRequest) ProtoMessage() {}
 
 func (x *KnowledgePlatformServiceListTenantJobsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[12]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -864,7 +1296,7 @@ func (x *KnowledgePlatformServiceListTenantJobsRequest) ProtoReflect() protorefl
 
 // Deprecated: Use KnowledgePlatformServiceListTenantJobsRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgePlatformServiceListTenantJobsRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{12}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *KnowledgePlatformServiceListTenantJobsRequest) GetTenantId() string {
@@ -912,7 +1344,7 @@ type KnowledgePlatformServiceListTenantJobsResponse struct {
 
 func (x *KnowledgePlatformServiceListTenantJobsResponse) Reset() {
 	*x = KnowledgePlatformServiceListTenantJobsResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -924,7 +1356,7 @@ func (x *KnowledgePlatformServiceListTenantJobsResponse) String() string {
 func (*KnowledgePlatformServiceListTenantJobsResponse) ProtoMessage() {}
 
 func (x *KnowledgePlatformServiceListTenantJobsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[13]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -937,7 +1369,7 @@ func (x *KnowledgePlatformServiceListTenantJobsResponse) ProtoReflect() protoref
 
 // Deprecated: Use KnowledgePlatformServiceListTenantJobsResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgePlatformServiceListTenantJobsResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{13}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *KnowledgePlatformServiceListTenantJobsResponse) GetData() []*JobView {
@@ -967,7 +1399,7 @@ type KnowledgePlatformServiceRetryTenantJobRequest struct {
 
 func (x *KnowledgePlatformServiceRetryTenantJobRequest) Reset() {
 	*x = KnowledgePlatformServiceRetryTenantJobRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[14]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -979,7 +1411,7 @@ func (x *KnowledgePlatformServiceRetryTenantJobRequest) String() string {
 func (*KnowledgePlatformServiceRetryTenantJobRequest) ProtoMessage() {}
 
 func (x *KnowledgePlatformServiceRetryTenantJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[14]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -992,7 +1424,7 @@ func (x *KnowledgePlatformServiceRetryTenantJobRequest) ProtoReflect() protorefl
 
 // Deprecated: Use KnowledgePlatformServiceRetryTenantJobRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgePlatformServiceRetryTenantJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{14}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *KnowledgePlatformServiceRetryTenantJobRequest) GetTenantId() string {
@@ -1048,7 +1480,7 @@ type KnowledgePlatformServiceRetryTenantJobResponse struct {
 
 func (x *KnowledgePlatformServiceRetryTenantJobResponse) Reset() {
 	*x = KnowledgePlatformServiceRetryTenantJobResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[15]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1060,7 +1492,7 @@ func (x *KnowledgePlatformServiceRetryTenantJobResponse) String() string {
 func (*KnowledgePlatformServiceRetryTenantJobResponse) ProtoMessage() {}
 
 func (x *KnowledgePlatformServiceRetryTenantJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[15]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1073,7 +1505,7 @@ func (x *KnowledgePlatformServiceRetryTenantJobResponse) ProtoReflect() protoref
 
 // Deprecated: Use KnowledgePlatformServiceRetryTenantJobResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgePlatformServiceRetryTenantJobResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{15}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *KnowledgePlatformServiceRetryTenantJobResponse) GetId() string {
@@ -1159,7 +1591,7 @@ type KnowledgePlatformServiceCancelTenantJobRequest struct {
 
 func (x *KnowledgePlatformServiceCancelTenantJobRequest) Reset() {
 	*x = KnowledgePlatformServiceCancelTenantJobRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[16]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1171,7 +1603,7 @@ func (x *KnowledgePlatformServiceCancelTenantJobRequest) String() string {
 func (*KnowledgePlatformServiceCancelTenantJobRequest) ProtoMessage() {}
 
 func (x *KnowledgePlatformServiceCancelTenantJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[16]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1184,7 +1616,7 @@ func (x *KnowledgePlatformServiceCancelTenantJobRequest) ProtoReflect() protoref
 
 // Deprecated: Use KnowledgePlatformServiceCancelTenantJobRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgePlatformServiceCancelTenantJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{16}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *KnowledgePlatformServiceCancelTenantJobRequest) GetTenantId() string {
@@ -1240,7 +1672,7 @@ type KnowledgePlatformServiceCancelTenantJobResponse struct {
 
 func (x *KnowledgePlatformServiceCancelTenantJobResponse) Reset() {
 	*x = KnowledgePlatformServiceCancelTenantJobResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[17]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1252,7 +1684,7 @@ func (x *KnowledgePlatformServiceCancelTenantJobResponse) String() string {
 func (*KnowledgePlatformServiceCancelTenantJobResponse) ProtoMessage() {}
 
 func (x *KnowledgePlatformServiceCancelTenantJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[17]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1265,7 +1697,7 @@ func (x *KnowledgePlatformServiceCancelTenantJobResponse) ProtoReflect() protore
 
 // Deprecated: Use KnowledgePlatformServiceCancelTenantJobResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgePlatformServiceCancelTenantJobResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{17}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *KnowledgePlatformServiceCancelTenantJobResponse) GetId() string {
@@ -1350,7 +1782,7 @@ type KnowledgeTenantServiceListLibrariesRequest struct {
 
 func (x *KnowledgeTenantServiceListLibrariesRequest) Reset() {
 	*x = KnowledgeTenantServiceListLibrariesRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[18]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1362,7 +1794,7 @@ func (x *KnowledgeTenantServiceListLibrariesRequest) String() string {
 func (*KnowledgeTenantServiceListLibrariesRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListLibrariesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[18]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1375,7 +1807,7 @@ func (x *KnowledgeTenantServiceListLibrariesRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use KnowledgeTenantServiceListLibrariesRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListLibrariesRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{18}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *KnowledgeTenantServiceListLibrariesRequest) GetPage() *CatalogPage {
@@ -1409,7 +1841,7 @@ type KnowledgeTenantServiceListLibrariesResponse struct {
 
 func (x *KnowledgeTenantServiceListLibrariesResponse) Reset() {
 	*x = KnowledgeTenantServiceListLibrariesResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[19]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1421,7 +1853,7 @@ func (x *KnowledgeTenantServiceListLibrariesResponse) String() string {
 func (*KnowledgeTenantServiceListLibrariesResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListLibrariesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[19]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1434,7 +1866,7 @@ func (x *KnowledgeTenantServiceListLibrariesResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceListLibrariesResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListLibrariesResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{19}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *KnowledgeTenantServiceListLibrariesResponse) GetData() []*LibrarySummary {
@@ -1463,7 +1895,7 @@ type KnowledgeTenantServiceListAccessibleLibrariesRequest struct {
 
 func (x *KnowledgeTenantServiceListAccessibleLibrariesRequest) Reset() {
 	*x = KnowledgeTenantServiceListAccessibleLibrariesRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[20]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1475,7 +1907,7 @@ func (x *KnowledgeTenantServiceListAccessibleLibrariesRequest) String() string {
 func (*KnowledgeTenantServiceListAccessibleLibrariesRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListAccessibleLibrariesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[20]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1488,7 +1920,7 @@ func (x *KnowledgeTenantServiceListAccessibleLibrariesRequest) ProtoReflect() pr
 
 // Deprecated: Use KnowledgeTenantServiceListAccessibleLibrariesRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListAccessibleLibrariesRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{20}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *KnowledgeTenantServiceListAccessibleLibrariesRequest) GetPage() *CatalogPage {
@@ -1522,7 +1954,7 @@ type KnowledgeTenantServiceListAccessibleLibrariesResponse struct {
 
 func (x *KnowledgeTenantServiceListAccessibleLibrariesResponse) Reset() {
 	*x = KnowledgeTenantServiceListAccessibleLibrariesResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[21]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1534,7 +1966,7 @@ func (x *KnowledgeTenantServiceListAccessibleLibrariesResponse) String() string 
 func (*KnowledgeTenantServiceListAccessibleLibrariesResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListAccessibleLibrariesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[21]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1547,7 +1979,7 @@ func (x *KnowledgeTenantServiceListAccessibleLibrariesResponse) ProtoReflect() p
 
 // Deprecated: Use KnowledgeTenantServiceListAccessibleLibrariesResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListAccessibleLibrariesResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{21}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *KnowledgeTenantServiceListAccessibleLibrariesResponse) GetData() []*LibrarySummary {
@@ -1573,7 +2005,7 @@ type KnowledgeTenantServiceGetLibrarySettingsRequest struct {
 
 func (x *KnowledgeTenantServiceGetLibrarySettingsRequest) Reset() {
 	*x = KnowledgeTenantServiceGetLibrarySettingsRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[22]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1585,7 +2017,7 @@ func (x *KnowledgeTenantServiceGetLibrarySettingsRequest) String() string {
 func (*KnowledgeTenantServiceGetLibrarySettingsRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceGetLibrarySettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[22]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1598,7 +2030,7 @@ func (x *KnowledgeTenantServiceGetLibrarySettingsRequest) ProtoReflect() protore
 
 // Deprecated: Use KnowledgeTenantServiceGetLibrarySettingsRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceGetLibrarySettingsRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{22}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *KnowledgeTenantServiceGetLibrarySettingsRequest) GetId() string {
@@ -1609,34 +2041,36 @@ func (x *KnowledgeTenantServiceGetLibrarySettingsRequest) GetId() string {
 }
 
 type KnowledgeTenantServiceGetLibrarySettingsResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceGetLibrarySettingsResponse) Reset() {
 	*x = KnowledgeTenantServiceGetLibrarySettingsResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[23]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1648,7 +2082,7 @@ func (x *KnowledgeTenantServiceGetLibrarySettingsResponse) String() string {
 func (*KnowledgeTenantServiceGetLibrarySettingsResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceGetLibrarySettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[23]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1661,7 +2095,7 @@ func (x *KnowledgeTenantServiceGetLibrarySettingsResponse) ProtoReflect() protor
 
 // Deprecated: Use KnowledgeTenantServiceGetLibrarySettingsResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceGetLibrarySettingsResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{23}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *KnowledgeTenantServiceGetLibrarySettingsResponse) GetLibrary() *LibrarySummary {
@@ -1804,6 +2238,148 @@ func (x *KnowledgeTenantServiceGetLibrarySettingsResponse) GetEmbeddingDimension
 	return 0
 }
 
+func (x *KnowledgeTenantServiceGetLibrarySettingsResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceGetLibrarySettingsResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
+type KnowledgeTenantServiceListStrategyUsesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LibraryId     string                 `protobuf:"bytes,1,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
+	BindingId     string                 `protobuf:"bytes,2,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	Limit         uint32                 `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	Cursor        string                 `protobuf:"bytes,4,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeTenantServiceListStrategyUsesRequest) Reset() {
+	*x = KnowledgeTenantServiceListStrategyUsesRequest{}
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTenantServiceListStrategyUsesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTenantServiceListStrategyUsesRequest) ProtoMessage() {}
+
+func (x *KnowledgeTenantServiceListStrategyUsesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTenantServiceListStrategyUsesRequest.ProtoReflect.Descriptor instead.
+func (*KnowledgeTenantServiceListStrategyUsesRequest) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *KnowledgeTenantServiceListStrategyUsesRequest) GetLibraryId() string {
+	if x != nil {
+		return x.LibraryId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceListStrategyUsesRequest) GetBindingId() string {
+	if x != nil {
+		return x.BindingId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceListStrategyUsesRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *KnowledgeTenantServiceListStrategyUsesRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+type KnowledgeTenantServiceListStrategyUsesResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Data           []*StrategyUse         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next           string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	QueryVersionId string                 `protobuf:"bytes,3,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *KnowledgeTenantServiceListStrategyUsesResponse) Reset() {
+	*x = KnowledgeTenantServiceListStrategyUsesResponse{}
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeTenantServiceListStrategyUsesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeTenantServiceListStrategyUsesResponse) ProtoMessage() {}
+
+func (x *KnowledgeTenantServiceListStrategyUsesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeTenantServiceListStrategyUsesResponse.ProtoReflect.Descriptor instead.
+func (*KnowledgeTenantServiceListStrategyUsesResponse) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *KnowledgeTenantServiceListStrategyUsesResponse) GetData() []*StrategyUse {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *KnowledgeTenantServiceListStrategyUsesResponse) GetNext() string {
+	if x != nil {
+		return x.Next
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceListStrategyUsesResponse) GetQueryVersionId() string {
+	if x != nil {
+		return x.QueryVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceSaveLibraryDraftRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	LibraryId     string                 `protobuf:"bytes,1,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
@@ -1817,7 +2393,7 @@ type KnowledgeTenantServiceSaveLibraryDraftRequest struct {
 
 func (x *KnowledgeTenantServiceSaveLibraryDraftRequest) Reset() {
 	*x = KnowledgeTenantServiceSaveLibraryDraftRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[24]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1829,7 +2405,7 @@ func (x *KnowledgeTenantServiceSaveLibraryDraftRequest) String() string {
 func (*KnowledgeTenantServiceSaveLibraryDraftRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSaveLibraryDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[24]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1842,7 +2418,7 @@ func (x *KnowledgeTenantServiceSaveLibraryDraftRequest) ProtoReflect() protorefl
 
 // Deprecated: Use KnowledgeTenantServiceSaveLibraryDraftRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSaveLibraryDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{24}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *KnowledgeTenantServiceSaveLibraryDraftRequest) GetLibraryId() string {
@@ -1881,34 +2457,36 @@ func (x *KnowledgeTenantServiceSaveLibraryDraftRequest) GetGuard() *WriteGuard {
 }
 
 type KnowledgeTenantServiceSaveLibraryDraftResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceSaveLibraryDraftResponse) Reset() {
 	*x = KnowledgeTenantServiceSaveLibraryDraftResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[25]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1920,7 +2498,7 @@ func (x *KnowledgeTenantServiceSaveLibraryDraftResponse) String() string {
 func (*KnowledgeTenantServiceSaveLibraryDraftResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSaveLibraryDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[25]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1933,7 +2511,7 @@ func (x *KnowledgeTenantServiceSaveLibraryDraftResponse) ProtoReflect() protoref
 
 // Deprecated: Use KnowledgeTenantServiceSaveLibraryDraftResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSaveLibraryDraftResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{25}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *KnowledgeTenantServiceSaveLibraryDraftResponse) GetLibrary() *LibrarySummary {
@@ -2076,6 +2654,20 @@ func (x *KnowledgeTenantServiceSaveLibraryDraftResponse) GetEmbeddingDimension()
 	return 0
 }
 
+func (x *KnowledgeTenantServiceSaveLibraryDraftResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceSaveLibraryDraftResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServicePublishLibraryRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	LibraryId string                 `protobuf:"bytes,1,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
@@ -2090,7 +2682,7 @@ type KnowledgeTenantServicePublishLibraryRequest struct {
 
 func (x *KnowledgeTenantServicePublishLibraryRequest) Reset() {
 	*x = KnowledgeTenantServicePublishLibraryRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[26]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2102,7 +2694,7 @@ func (x *KnowledgeTenantServicePublishLibraryRequest) String() string {
 func (*KnowledgeTenantServicePublishLibraryRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePublishLibraryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[26]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2115,7 +2707,7 @@ func (x *KnowledgeTenantServicePublishLibraryRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServicePublishLibraryRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePublishLibraryRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{26}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *KnowledgeTenantServicePublishLibraryRequest) GetLibraryId() string {
@@ -2154,34 +2746,36 @@ func (x *KnowledgeTenantServicePublishLibraryRequest) GetRetirementReceipt() str
 }
 
 type KnowledgeTenantServicePublishLibraryResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServicePublishLibraryResponse) Reset() {
 	*x = KnowledgeTenantServicePublishLibraryResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[27]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2193,7 +2787,7 @@ func (x *KnowledgeTenantServicePublishLibraryResponse) String() string {
 func (*KnowledgeTenantServicePublishLibraryResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePublishLibraryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[27]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2206,7 +2800,7 @@ func (x *KnowledgeTenantServicePublishLibraryResponse) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServicePublishLibraryResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePublishLibraryResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{27}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *KnowledgeTenantServicePublishLibraryResponse) GetLibrary() *LibrarySummary {
@@ -2349,6 +2943,20 @@ func (x *KnowledgeTenantServicePublishLibraryResponse) GetEmbeddingDimension() i
 	return 0
 }
 
+func (x *KnowledgeTenantServicePublishLibraryResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServicePublishLibraryResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceActivateLibraryVersionRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	LibraryId string                 `protobuf:"bytes,1,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
@@ -2363,7 +2971,7 @@ type KnowledgeTenantServiceActivateLibraryVersionRequest struct {
 
 func (x *KnowledgeTenantServiceActivateLibraryVersionRequest) Reset() {
 	*x = KnowledgeTenantServiceActivateLibraryVersionRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[28]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2375,7 +2983,7 @@ func (x *KnowledgeTenantServiceActivateLibraryVersionRequest) String() string {
 func (*KnowledgeTenantServiceActivateLibraryVersionRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceActivateLibraryVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[28]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2388,7 +2996,7 @@ func (x *KnowledgeTenantServiceActivateLibraryVersionRequest) ProtoReflect() pro
 
 // Deprecated: Use KnowledgeTenantServiceActivateLibraryVersionRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceActivateLibraryVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{28}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *KnowledgeTenantServiceActivateLibraryVersionRequest) GetLibraryId() string {
@@ -2427,34 +3035,36 @@ func (x *KnowledgeTenantServiceActivateLibraryVersionRequest) GetRetirementRecei
 }
 
 type KnowledgeTenantServiceActivateLibraryVersionResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceActivateLibraryVersionResponse) Reset() {
 	*x = KnowledgeTenantServiceActivateLibraryVersionResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[29]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2466,7 +3076,7 @@ func (x *KnowledgeTenantServiceActivateLibraryVersionResponse) String() string {
 func (*KnowledgeTenantServiceActivateLibraryVersionResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceActivateLibraryVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[29]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2479,7 +3089,7 @@ func (x *KnowledgeTenantServiceActivateLibraryVersionResponse) ProtoReflect() pr
 
 // Deprecated: Use KnowledgeTenantServiceActivateLibraryVersionResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceActivateLibraryVersionResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{29}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *KnowledgeTenantServiceActivateLibraryVersionResponse) GetLibrary() *LibrarySummary {
@@ -2622,6 +3232,20 @@ func (x *KnowledgeTenantServiceActivateLibraryVersionResponse) GetEmbeddingDimen
 	return 0
 }
 
+func (x *KnowledgeTenantServiceActivateLibraryVersionResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceActivateLibraryVersionResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceShowLibraryRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	LibraryId string                 `protobuf:"bytes,1,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
@@ -2636,7 +3260,7 @@ type KnowledgeTenantServiceShowLibraryRequest struct {
 
 func (x *KnowledgeTenantServiceShowLibraryRequest) Reset() {
 	*x = KnowledgeTenantServiceShowLibraryRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[30]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2648,7 +3272,7 @@ func (x *KnowledgeTenantServiceShowLibraryRequest) String() string {
 func (*KnowledgeTenantServiceShowLibraryRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceShowLibraryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[30]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2661,7 +3285,7 @@ func (x *KnowledgeTenantServiceShowLibraryRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use KnowledgeTenantServiceShowLibraryRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceShowLibraryRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{30}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *KnowledgeTenantServiceShowLibraryRequest) GetLibraryId() string {
@@ -2700,34 +3324,36 @@ func (x *KnowledgeTenantServiceShowLibraryRequest) GetRetirementReceipt() string
 }
 
 type KnowledgeTenantServiceShowLibraryResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceShowLibraryResponse) Reset() {
 	*x = KnowledgeTenantServiceShowLibraryResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[31]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2739,7 +3365,7 @@ func (x *KnowledgeTenantServiceShowLibraryResponse) String() string {
 func (*KnowledgeTenantServiceShowLibraryResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceShowLibraryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[31]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2752,7 +3378,7 @@ func (x *KnowledgeTenantServiceShowLibraryResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use KnowledgeTenantServiceShowLibraryResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceShowLibraryResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{31}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *KnowledgeTenantServiceShowLibraryResponse) GetLibrary() *LibrarySummary {
@@ -2895,6 +3521,20 @@ func (x *KnowledgeTenantServiceShowLibraryResponse) GetEmbeddingDimension() int3
 	return 0
 }
 
+func (x *KnowledgeTenantServiceShowLibraryResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceShowLibraryResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceHideLibraryRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	LibraryId string                 `protobuf:"bytes,1,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
@@ -2909,7 +3549,7 @@ type KnowledgeTenantServiceHideLibraryRequest struct {
 
 func (x *KnowledgeTenantServiceHideLibraryRequest) Reset() {
 	*x = KnowledgeTenantServiceHideLibraryRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[32]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2921,7 +3561,7 @@ func (x *KnowledgeTenantServiceHideLibraryRequest) String() string {
 func (*KnowledgeTenantServiceHideLibraryRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceHideLibraryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[32]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2934,7 +3574,7 @@ func (x *KnowledgeTenantServiceHideLibraryRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use KnowledgeTenantServiceHideLibraryRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceHideLibraryRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{32}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *KnowledgeTenantServiceHideLibraryRequest) GetLibraryId() string {
@@ -2973,34 +3613,36 @@ func (x *KnowledgeTenantServiceHideLibraryRequest) GetRetirementReceipt() string
 }
 
 type KnowledgeTenantServiceHideLibraryResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceHideLibraryResponse) Reset() {
 	*x = KnowledgeTenantServiceHideLibraryResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[33]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3012,7 +3654,7 @@ func (x *KnowledgeTenantServiceHideLibraryResponse) String() string {
 func (*KnowledgeTenantServiceHideLibraryResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceHideLibraryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[33]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3025,7 +3667,7 @@ func (x *KnowledgeTenantServiceHideLibraryResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use KnowledgeTenantServiceHideLibraryResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceHideLibraryResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{33}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *KnowledgeTenantServiceHideLibraryResponse) GetLibrary() *LibrarySummary {
@@ -3168,6 +3810,20 @@ func (x *KnowledgeTenantServiceHideLibraryResponse) GetEmbeddingDimension() int3
 	return 0
 }
 
+func (x *KnowledgeTenantServiceHideLibraryResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceHideLibraryResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceEnableLibraryRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	LibraryId string                 `protobuf:"bytes,1,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
@@ -3182,7 +3838,7 @@ type KnowledgeTenantServiceEnableLibraryRequest struct {
 
 func (x *KnowledgeTenantServiceEnableLibraryRequest) Reset() {
 	*x = KnowledgeTenantServiceEnableLibraryRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[34]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3194,7 +3850,7 @@ func (x *KnowledgeTenantServiceEnableLibraryRequest) String() string {
 func (*KnowledgeTenantServiceEnableLibraryRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceEnableLibraryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[34]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3207,7 +3863,7 @@ func (x *KnowledgeTenantServiceEnableLibraryRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use KnowledgeTenantServiceEnableLibraryRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceEnableLibraryRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{34}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *KnowledgeTenantServiceEnableLibraryRequest) GetLibraryId() string {
@@ -3246,34 +3902,36 @@ func (x *KnowledgeTenantServiceEnableLibraryRequest) GetRetirementReceipt() stri
 }
 
 type KnowledgeTenantServiceEnableLibraryResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceEnableLibraryResponse) Reset() {
 	*x = KnowledgeTenantServiceEnableLibraryResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[35]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3285,7 +3943,7 @@ func (x *KnowledgeTenantServiceEnableLibraryResponse) String() string {
 func (*KnowledgeTenantServiceEnableLibraryResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceEnableLibraryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[35]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3298,7 +3956,7 @@ func (x *KnowledgeTenantServiceEnableLibraryResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceEnableLibraryResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceEnableLibraryResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{35}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *KnowledgeTenantServiceEnableLibraryResponse) GetLibrary() *LibrarySummary {
@@ -3441,6 +4099,20 @@ func (x *KnowledgeTenantServiceEnableLibraryResponse) GetEmbeddingDimension() in
 	return 0
 }
 
+func (x *KnowledgeTenantServiceEnableLibraryResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceEnableLibraryResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceDisableLibraryRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	LibraryId string                 `protobuf:"bytes,1,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
@@ -3455,7 +4127,7 @@ type KnowledgeTenantServiceDisableLibraryRequest struct {
 
 func (x *KnowledgeTenantServiceDisableLibraryRequest) Reset() {
 	*x = KnowledgeTenantServiceDisableLibraryRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[36]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3467,7 +4139,7 @@ func (x *KnowledgeTenantServiceDisableLibraryRequest) String() string {
 func (*KnowledgeTenantServiceDisableLibraryRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceDisableLibraryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[36]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3480,7 +4152,7 @@ func (x *KnowledgeTenantServiceDisableLibraryRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceDisableLibraryRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceDisableLibraryRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{36}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *KnowledgeTenantServiceDisableLibraryRequest) GetLibraryId() string {
@@ -3519,34 +4191,36 @@ func (x *KnowledgeTenantServiceDisableLibraryRequest) GetRetirementReceipt() str
 }
 
 type KnowledgeTenantServiceDisableLibraryResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceDisableLibraryResponse) Reset() {
 	*x = KnowledgeTenantServiceDisableLibraryResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[37]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3558,7 +4232,7 @@ func (x *KnowledgeTenantServiceDisableLibraryResponse) String() string {
 func (*KnowledgeTenantServiceDisableLibraryResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceDisableLibraryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[37]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3571,7 +4245,7 @@ func (x *KnowledgeTenantServiceDisableLibraryResponse) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServiceDisableLibraryResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceDisableLibraryResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{37}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *KnowledgeTenantServiceDisableLibraryResponse) GetLibrary() *LibrarySummary {
@@ -3714,6 +4388,20 @@ func (x *KnowledgeTenantServiceDisableLibraryResponse) GetEmbeddingDimension() i
 	return 0
 }
 
+func (x *KnowledgeTenantServiceDisableLibraryResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceDisableLibraryResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceArchiveLibraryRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	LibraryId string                 `protobuf:"bytes,1,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
@@ -3728,7 +4416,7 @@ type KnowledgeTenantServiceArchiveLibraryRequest struct {
 
 func (x *KnowledgeTenantServiceArchiveLibraryRequest) Reset() {
 	*x = KnowledgeTenantServiceArchiveLibraryRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[38]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3740,7 +4428,7 @@ func (x *KnowledgeTenantServiceArchiveLibraryRequest) String() string {
 func (*KnowledgeTenantServiceArchiveLibraryRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceArchiveLibraryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[38]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3753,7 +4441,7 @@ func (x *KnowledgeTenantServiceArchiveLibraryRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceArchiveLibraryRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceArchiveLibraryRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{38}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *KnowledgeTenantServiceArchiveLibraryRequest) GetLibraryId() string {
@@ -3799,7 +4487,7 @@ type KnowledgeTenantServiceArchiveLibraryResponse struct {
 
 func (x *KnowledgeTenantServiceArchiveLibraryResponse) Reset() {
 	*x = KnowledgeTenantServiceArchiveLibraryResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[39]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3811,7 +4499,7 @@ func (x *KnowledgeTenantServiceArchiveLibraryResponse) String() string {
 func (*KnowledgeTenantServiceArchiveLibraryResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceArchiveLibraryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[39]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3824,7 +4512,7 @@ func (x *KnowledgeTenantServiceArchiveLibraryResponse) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServiceArchiveLibraryResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceArchiveLibraryResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{39}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{45}
 }
 
 type KnowledgeTenantServiceRestoreLibraryRequest struct {
@@ -3837,7 +4525,7 @@ type KnowledgeTenantServiceRestoreLibraryRequest struct {
 
 func (x *KnowledgeTenantServiceRestoreLibraryRequest) Reset() {
 	*x = KnowledgeTenantServiceRestoreLibraryRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[40]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3849,7 +4537,7 @@ func (x *KnowledgeTenantServiceRestoreLibraryRequest) String() string {
 func (*KnowledgeTenantServiceRestoreLibraryRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceRestoreLibraryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[40]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3862,7 +4550,7 @@ func (x *KnowledgeTenantServiceRestoreLibraryRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceRestoreLibraryRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceRestoreLibraryRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{40}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *KnowledgeTenantServiceRestoreLibraryRequest) GetRecordId() string {
@@ -3880,34 +4568,36 @@ func (x *KnowledgeTenantServiceRestoreLibraryRequest) GetPurpose() string {
 }
 
 type KnowledgeTenantServiceRestoreLibraryResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceRestoreLibraryResponse) Reset() {
 	*x = KnowledgeTenantServiceRestoreLibraryResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[41]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3919,7 +4609,7 @@ func (x *KnowledgeTenantServiceRestoreLibraryResponse) String() string {
 func (*KnowledgeTenantServiceRestoreLibraryResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceRestoreLibraryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[41]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3932,7 +4622,7 @@ func (x *KnowledgeTenantServiceRestoreLibraryResponse) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServiceRestoreLibraryResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceRestoreLibraryResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{41}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *KnowledgeTenantServiceRestoreLibraryResponse) GetLibrary() *LibrarySummary {
@@ -4075,6 +4765,20 @@ func (x *KnowledgeTenantServiceRestoreLibraryResponse) GetEmbeddingDimension() i
 	return 0
 }
 
+func (x *KnowledgeTenantServiceRestoreLibraryResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceRestoreLibraryResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceSetLibraryAudienceRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Library       *LibraryCommand        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
@@ -4085,7 +4789,7 @@ type KnowledgeTenantServiceSetLibraryAudienceRequest struct {
 
 func (x *KnowledgeTenantServiceSetLibraryAudienceRequest) Reset() {
 	*x = KnowledgeTenantServiceSetLibraryAudienceRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[42]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4097,7 +4801,7 @@ func (x *KnowledgeTenantServiceSetLibraryAudienceRequest) String() string {
 func (*KnowledgeTenantServiceSetLibraryAudienceRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSetLibraryAudienceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[42]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4110,7 +4814,7 @@ func (x *KnowledgeTenantServiceSetLibraryAudienceRequest) ProtoReflect() protore
 
 // Deprecated: Use KnowledgeTenantServiceSetLibraryAudienceRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSetLibraryAudienceRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{42}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *KnowledgeTenantServiceSetLibraryAudienceRequest) GetLibrary() *LibraryCommand {
@@ -4128,34 +4832,36 @@ func (x *KnowledgeTenantServiceSetLibraryAudienceRequest) GetAudience() *Audienc
 }
 
 type KnowledgeTenantServiceSetLibraryAudienceResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceSetLibraryAudienceResponse) Reset() {
 	*x = KnowledgeTenantServiceSetLibraryAudienceResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[43]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4167,7 +4873,7 @@ func (x *KnowledgeTenantServiceSetLibraryAudienceResponse) String() string {
 func (*KnowledgeTenantServiceSetLibraryAudienceResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSetLibraryAudienceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[43]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4180,7 +4886,7 @@ func (x *KnowledgeTenantServiceSetLibraryAudienceResponse) ProtoReflect() protor
 
 // Deprecated: Use KnowledgeTenantServiceSetLibraryAudienceResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSetLibraryAudienceResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{43}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *KnowledgeTenantServiceSetLibraryAudienceResponse) GetLibrary() *LibrarySummary {
@@ -4323,6 +5029,20 @@ func (x *KnowledgeTenantServiceSetLibraryAudienceResponse) GetEmbeddingDimension
 	return 0
 }
 
+func (x *KnowledgeTenantServiceSetLibraryAudienceResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceSetLibraryAudienceResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceTransferLibraryOwnershipRequest struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	Library *LibraryCommand        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
@@ -4335,7 +5055,7 @@ type KnowledgeTenantServiceTransferLibraryOwnershipRequest struct {
 
 func (x *KnowledgeTenantServiceTransferLibraryOwnershipRequest) Reset() {
 	*x = KnowledgeTenantServiceTransferLibraryOwnershipRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[44]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4347,7 +5067,7 @@ func (x *KnowledgeTenantServiceTransferLibraryOwnershipRequest) String() string 
 func (*KnowledgeTenantServiceTransferLibraryOwnershipRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceTransferLibraryOwnershipRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[44]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4360,7 +5080,7 @@ func (x *KnowledgeTenantServiceTransferLibraryOwnershipRequest) ProtoReflect() p
 
 // Deprecated: Use KnowledgeTenantServiceTransferLibraryOwnershipRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceTransferLibraryOwnershipRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{44}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *KnowledgeTenantServiceTransferLibraryOwnershipRequest) GetLibrary() *LibraryCommand {
@@ -4385,34 +5105,36 @@ func (x *KnowledgeTenantServiceTransferLibraryOwnershipRequest) GetPreview() boo
 }
 
 type KnowledgeTenantServiceTransferLibraryOwnershipResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceTransferLibraryOwnershipResponse) Reset() {
 	*x = KnowledgeTenantServiceTransferLibraryOwnershipResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[45]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4424,7 +5146,7 @@ func (x *KnowledgeTenantServiceTransferLibraryOwnershipResponse) String() string
 func (*KnowledgeTenantServiceTransferLibraryOwnershipResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceTransferLibraryOwnershipResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[45]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4437,7 +5159,7 @@ func (x *KnowledgeTenantServiceTransferLibraryOwnershipResponse) ProtoReflect() 
 
 // Deprecated: Use KnowledgeTenantServiceTransferLibraryOwnershipResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceTransferLibraryOwnershipResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{45}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *KnowledgeTenantServiceTransferLibraryOwnershipResponse) GetLibrary() *LibrarySummary {
@@ -4580,6 +5302,20 @@ func (x *KnowledgeTenantServiceTransferLibraryOwnershipResponse) GetEmbeddingDim
 	return 0
 }
 
+func (x *KnowledgeTenantServiceTransferLibraryOwnershipResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceTransferLibraryOwnershipResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceTakeLibraryOwnershipRequest struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	Library *LibraryCommand        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
@@ -4592,7 +5328,7 @@ type KnowledgeTenantServiceTakeLibraryOwnershipRequest struct {
 
 func (x *KnowledgeTenantServiceTakeLibraryOwnershipRequest) Reset() {
 	*x = KnowledgeTenantServiceTakeLibraryOwnershipRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[46]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4604,7 +5340,7 @@ func (x *KnowledgeTenantServiceTakeLibraryOwnershipRequest) String() string {
 func (*KnowledgeTenantServiceTakeLibraryOwnershipRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceTakeLibraryOwnershipRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[46]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4617,7 +5353,7 @@ func (x *KnowledgeTenantServiceTakeLibraryOwnershipRequest) ProtoReflect() proto
 
 // Deprecated: Use KnowledgeTenantServiceTakeLibraryOwnershipRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceTakeLibraryOwnershipRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{46}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *KnowledgeTenantServiceTakeLibraryOwnershipRequest) GetLibrary() *LibraryCommand {
@@ -4642,34 +5378,36 @@ func (x *KnowledgeTenantServiceTakeLibraryOwnershipRequest) GetPreview() bool {
 }
 
 type KnowledgeTenantServiceTakeLibraryOwnershipResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceTakeLibraryOwnershipResponse) Reset() {
 	*x = KnowledgeTenantServiceTakeLibraryOwnershipResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[47]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4681,7 +5419,7 @@ func (x *KnowledgeTenantServiceTakeLibraryOwnershipResponse) String() string {
 func (*KnowledgeTenantServiceTakeLibraryOwnershipResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceTakeLibraryOwnershipResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[47]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4694,7 +5432,7 @@ func (x *KnowledgeTenantServiceTakeLibraryOwnershipResponse) ProtoReflect() prot
 
 // Deprecated: Use KnowledgeTenantServiceTakeLibraryOwnershipResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceTakeLibraryOwnershipResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{47}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *KnowledgeTenantServiceTakeLibraryOwnershipResponse) GetLibrary() *LibrarySummary {
@@ -4837,6 +5575,20 @@ func (x *KnowledgeTenantServiceTakeLibraryOwnershipResponse) GetEmbeddingDimensi
 	return 0
 }
 
+func (x *KnowledgeTenantServiceTakeLibraryOwnershipResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceTakeLibraryOwnershipResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceSetLibraryOptionsRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Library        *LibraryCommand        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
@@ -4848,7 +5600,7 @@ type KnowledgeTenantServiceSetLibraryOptionsRequest struct {
 
 func (x *KnowledgeTenantServiceSetLibraryOptionsRequest) Reset() {
 	*x = KnowledgeTenantServiceSetLibraryOptionsRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[48]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4860,7 +5612,7 @@ func (x *KnowledgeTenantServiceSetLibraryOptionsRequest) String() string {
 func (*KnowledgeTenantServiceSetLibraryOptionsRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSetLibraryOptionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[48]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4873,7 +5625,7 @@ func (x *KnowledgeTenantServiceSetLibraryOptionsRequest) ProtoReflect() protoref
 
 // Deprecated: Use KnowledgeTenantServiceSetLibraryOptionsRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSetLibraryOptionsRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{48}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *KnowledgeTenantServiceSetLibraryOptionsRequest) GetLibrary() *LibraryCommand {
@@ -4898,34 +5650,36 @@ func (x *KnowledgeTenantServiceSetLibraryOptionsRequest) GetQueryVersionId() str
 }
 
 type KnowledgeTenantServiceSetLibraryOptionsResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceSetLibraryOptionsResponse) Reset() {
 	*x = KnowledgeTenantServiceSetLibraryOptionsResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[49]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4937,7 +5691,7 @@ func (x *KnowledgeTenantServiceSetLibraryOptionsResponse) String() string {
 func (*KnowledgeTenantServiceSetLibraryOptionsResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSetLibraryOptionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[49]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4950,7 +5704,7 @@ func (x *KnowledgeTenantServiceSetLibraryOptionsResponse) ProtoReflect() protore
 
 // Deprecated: Use KnowledgeTenantServiceSetLibraryOptionsResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSetLibraryOptionsResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{49}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *KnowledgeTenantServiceSetLibraryOptionsResponse) GetLibrary() *LibrarySummary {
@@ -5093,6 +5847,20 @@ func (x *KnowledgeTenantServiceSetLibraryOptionsResponse) GetEmbeddingDimension(
 	return 0
 }
 
+func (x *KnowledgeTenantServiceSetLibraryOptionsResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceSetLibraryOptionsResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceListGrantsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Target        *GrantTarget           `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
@@ -5103,7 +5871,7 @@ type KnowledgeTenantServiceListGrantsRequest struct {
 
 func (x *KnowledgeTenantServiceListGrantsRequest) Reset() {
 	*x = KnowledgeTenantServiceListGrantsRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[50]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5115,7 +5883,7 @@ func (x *KnowledgeTenantServiceListGrantsRequest) String() string {
 func (*KnowledgeTenantServiceListGrantsRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListGrantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[50]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5128,7 +5896,7 @@ func (x *KnowledgeTenantServiceListGrantsRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use KnowledgeTenantServiceListGrantsRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListGrantsRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{50}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *KnowledgeTenantServiceListGrantsRequest) GetTarget() *GrantTarget {
@@ -5156,7 +5924,7 @@ type KnowledgeTenantServiceListGrantsResponse struct {
 
 func (x *KnowledgeTenantServiceListGrantsResponse) Reset() {
 	*x = KnowledgeTenantServiceListGrantsResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[51]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5168,7 +5936,7 @@ func (x *KnowledgeTenantServiceListGrantsResponse) String() string {
 func (*KnowledgeTenantServiceListGrantsResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListGrantsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[51]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5181,7 +5949,7 @@ func (x *KnowledgeTenantServiceListGrantsResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use KnowledgeTenantServiceListGrantsResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListGrantsResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{51}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *KnowledgeTenantServiceListGrantsResponse) GetData() []*GrantItem {
@@ -5216,7 +5984,7 @@ type KnowledgeTenantServiceGrantAccessRequest struct {
 
 func (x *KnowledgeTenantServiceGrantAccessRequest) Reset() {
 	*x = KnowledgeTenantServiceGrantAccessRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[52]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5228,7 +5996,7 @@ func (x *KnowledgeTenantServiceGrantAccessRequest) String() string {
 func (*KnowledgeTenantServiceGrantAccessRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceGrantAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[52]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5241,7 +6009,7 @@ func (x *KnowledgeTenantServiceGrantAccessRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use KnowledgeTenantServiceGrantAccessRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceGrantAccessRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{52}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *KnowledgeTenantServiceGrantAccessRequest) GetTarget() *GrantTarget {
@@ -5281,7 +6049,7 @@ type KnowledgeTenantServiceGrantAccessResponse struct {
 
 func (x *KnowledgeTenantServiceGrantAccessResponse) Reset() {
 	*x = KnowledgeTenantServiceGrantAccessResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[53]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5293,7 +6061,7 @@ func (x *KnowledgeTenantServiceGrantAccessResponse) String() string {
 func (*KnowledgeTenantServiceGrantAccessResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceGrantAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[53]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5306,7 +6074,7 @@ func (x *KnowledgeTenantServiceGrantAccessResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use KnowledgeTenantServiceGrantAccessResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceGrantAccessResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{53}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *KnowledgeTenantServiceGrantAccessResponse) GetId() string {
@@ -5376,7 +6144,7 @@ type KnowledgeTenantServiceRevokeAccessRequest struct {
 
 func (x *KnowledgeTenantServiceRevokeAccessRequest) Reset() {
 	*x = KnowledgeTenantServiceRevokeAccessRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[54]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5388,7 +6156,7 @@ func (x *KnowledgeTenantServiceRevokeAccessRequest) String() string {
 func (*KnowledgeTenantServiceRevokeAccessRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceRevokeAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[54]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5401,7 +6169,7 @@ func (x *KnowledgeTenantServiceRevokeAccessRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use KnowledgeTenantServiceRevokeAccessRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceRevokeAccessRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{54}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *KnowledgeTenantServiceRevokeAccessRequest) GetTarget() *GrantTarget {
@@ -5433,7 +6201,7 @@ type KnowledgeTenantServiceRevokeAccessResponse struct {
 
 func (x *KnowledgeTenantServiceRevokeAccessResponse) Reset() {
 	*x = KnowledgeTenantServiceRevokeAccessResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[55]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5445,7 +6213,7 @@ func (x *KnowledgeTenantServiceRevokeAccessResponse) String() string {
 func (*KnowledgeTenantServiceRevokeAccessResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceRevokeAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[55]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5458,7 +6226,7 @@ func (x *KnowledgeTenantServiceRevokeAccessResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use KnowledgeTenantServiceRevokeAccessResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceRevokeAccessResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{55}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{61}
 }
 
 type KnowledgeTenantServiceListCategoriesRequest struct {
@@ -5473,7 +6241,7 @@ type KnowledgeTenantServiceListCategoriesRequest struct {
 
 func (x *KnowledgeTenantServiceListCategoriesRequest) Reset() {
 	*x = KnowledgeTenantServiceListCategoriesRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[56]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5485,7 +6253,7 @@ func (x *KnowledgeTenantServiceListCategoriesRequest) String() string {
 func (*KnowledgeTenantServiceListCategoriesRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListCategoriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[56]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5498,7 +6266,7 @@ func (x *KnowledgeTenantServiceListCategoriesRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceListCategoriesRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListCategoriesRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{56}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *KnowledgeTenantServiceListCategoriesRequest) GetKeyword() string {
@@ -5539,7 +6307,7 @@ type KnowledgeTenantServiceListCategoriesResponse struct {
 
 func (x *KnowledgeTenantServiceListCategoriesResponse) Reset() {
 	*x = KnowledgeTenantServiceListCategoriesResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[57]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5551,7 +6319,7 @@ func (x *KnowledgeTenantServiceListCategoriesResponse) String() string {
 func (*KnowledgeTenantServiceListCategoriesResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListCategoriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[57]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5564,7 +6332,7 @@ func (x *KnowledgeTenantServiceListCategoriesResponse) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServiceListCategoriesResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListCategoriesResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{57}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *KnowledgeTenantServiceListCategoriesResponse) GetData() []*CategoryEntry {
@@ -5594,7 +6362,7 @@ type KnowledgeTenantServiceSaveCategoryRequest struct {
 
 func (x *KnowledgeTenantServiceSaveCategoryRequest) Reset() {
 	*x = KnowledgeTenantServiceSaveCategoryRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[58]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5606,7 +6374,7 @@ func (x *KnowledgeTenantServiceSaveCategoryRequest) String() string {
 func (*KnowledgeTenantServiceSaveCategoryRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSaveCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[58]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5619,7 +6387,7 @@ func (x *KnowledgeTenantServiceSaveCategoryRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use KnowledgeTenantServiceSaveCategoryRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSaveCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{58}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *KnowledgeTenantServiceSaveCategoryRequest) GetId() string {
@@ -5670,7 +6438,7 @@ type KnowledgeTenantServiceSaveCategoryResponse struct {
 
 func (x *KnowledgeTenantServiceSaveCategoryResponse) Reset() {
 	*x = KnowledgeTenantServiceSaveCategoryResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[59]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5682,7 +6450,7 @@ func (x *KnowledgeTenantServiceSaveCategoryResponse) String() string {
 func (*KnowledgeTenantServiceSaveCategoryResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSaveCategoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[59]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5695,7 +6463,7 @@ func (x *KnowledgeTenantServiceSaveCategoryResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use KnowledgeTenantServiceSaveCategoryResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSaveCategoryResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{59}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *KnowledgeTenantServiceSaveCategoryResponse) GetId() string {
@@ -5742,7 +6510,7 @@ type KnowledgeTenantServiceDeleteCategoryRequest struct {
 
 func (x *KnowledgeTenantServiceDeleteCategoryRequest) Reset() {
 	*x = KnowledgeTenantServiceDeleteCategoryRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[60]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5754,7 +6522,7 @@ func (x *KnowledgeTenantServiceDeleteCategoryRequest) String() string {
 func (*KnowledgeTenantServiceDeleteCategoryRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceDeleteCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[60]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5767,7 +6535,7 @@ func (x *KnowledgeTenantServiceDeleteCategoryRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceDeleteCategoryRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceDeleteCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{60}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *KnowledgeTenantServiceDeleteCategoryRequest) GetId() string {
@@ -5785,7 +6553,7 @@ type KnowledgeTenantServiceDeleteCategoryResponse struct {
 
 func (x *KnowledgeTenantServiceDeleteCategoryResponse) Reset() {
 	*x = KnowledgeTenantServiceDeleteCategoryResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[61]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5797,7 +6565,7 @@ func (x *KnowledgeTenantServiceDeleteCategoryResponse) String() string {
 func (*KnowledgeTenantServiceDeleteCategoryResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceDeleteCategoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[61]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5810,7 +6578,7 @@ func (x *KnowledgeTenantServiceDeleteCategoryResponse) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServiceDeleteCategoryResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceDeleteCategoryResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{61}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{67}
 }
 
 type KnowledgeTenantServiceListTemplatesRequest struct {
@@ -5825,7 +6593,7 @@ type KnowledgeTenantServiceListTemplatesRequest struct {
 
 func (x *KnowledgeTenantServiceListTemplatesRequest) Reset() {
 	*x = KnowledgeTenantServiceListTemplatesRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[62]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5837,7 +6605,7 @@ func (x *KnowledgeTenantServiceListTemplatesRequest) String() string {
 func (*KnowledgeTenantServiceListTemplatesRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListTemplatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[62]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5850,7 +6618,7 @@ func (x *KnowledgeTenantServiceListTemplatesRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use KnowledgeTenantServiceListTemplatesRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListTemplatesRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{62}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *KnowledgeTenantServiceListTemplatesRequest) GetKeyword() string {
@@ -5891,7 +6659,7 @@ type KnowledgeTenantServiceListTemplatesResponse struct {
 
 func (x *KnowledgeTenantServiceListTemplatesResponse) Reset() {
 	*x = KnowledgeTenantServiceListTemplatesResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[63]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5903,7 +6671,7 @@ func (x *KnowledgeTenantServiceListTemplatesResponse) String() string {
 func (*KnowledgeTenantServiceListTemplatesResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListTemplatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[63]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5916,7 +6684,7 @@ func (x *KnowledgeTenantServiceListTemplatesResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceListTemplatesResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListTemplatesResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{63}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *KnowledgeTenantServiceListTemplatesResponse) GetData() []*TemplateView {
@@ -5945,7 +6713,7 @@ type KnowledgeTenantServiceSaveTemplateDraftRequest struct {
 
 func (x *KnowledgeTenantServiceSaveTemplateDraftRequest) Reset() {
 	*x = KnowledgeTenantServiceSaveTemplateDraftRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[64]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5957,7 +6725,7 @@ func (x *KnowledgeTenantServiceSaveTemplateDraftRequest) String() string {
 func (*KnowledgeTenantServiceSaveTemplateDraftRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSaveTemplateDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[64]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5970,7 +6738,7 @@ func (x *KnowledgeTenantServiceSaveTemplateDraftRequest) ProtoReflect() protoref
 
 // Deprecated: Use KnowledgeTenantServiceSaveTemplateDraftRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSaveTemplateDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{64}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *KnowledgeTenantServiceSaveTemplateDraftRequest) GetSchemaId() string {
@@ -6017,7 +6785,7 @@ type KnowledgeTenantServiceSaveTemplateDraftResponse struct {
 
 func (x *KnowledgeTenantServiceSaveTemplateDraftResponse) Reset() {
 	*x = KnowledgeTenantServiceSaveTemplateDraftResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[65]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6029,7 +6797,7 @@ func (x *KnowledgeTenantServiceSaveTemplateDraftResponse) String() string {
 func (*KnowledgeTenantServiceSaveTemplateDraftResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSaveTemplateDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[65]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6042,7 +6810,7 @@ func (x *KnowledgeTenantServiceSaveTemplateDraftResponse) ProtoReflect() protore
 
 // Deprecated: Use KnowledgeTenantServiceSaveTemplateDraftResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSaveTemplateDraftResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{65}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *KnowledgeTenantServiceSaveTemplateDraftResponse) GetTenantId() string {
@@ -6113,7 +6881,7 @@ type KnowledgeTenantServicePublishTemplateRequest struct {
 
 func (x *KnowledgeTenantServicePublishTemplateRequest) Reset() {
 	*x = KnowledgeTenantServicePublishTemplateRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[66]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6125,7 +6893,7 @@ func (x *KnowledgeTenantServicePublishTemplateRequest) String() string {
 func (*KnowledgeTenantServicePublishTemplateRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePublishTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[66]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6138,7 +6906,7 @@ func (x *KnowledgeTenantServicePublishTemplateRequest) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServicePublishTemplateRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePublishTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{66}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *KnowledgeTenantServicePublishTemplateRequest) GetId() string {
@@ -6185,7 +6953,7 @@ type KnowledgeTenantServicePublishTemplateResponse struct {
 
 func (x *KnowledgeTenantServicePublishTemplateResponse) Reset() {
 	*x = KnowledgeTenantServicePublishTemplateResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[67]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6197,7 +6965,7 @@ func (x *KnowledgeTenantServicePublishTemplateResponse) String() string {
 func (*KnowledgeTenantServicePublishTemplateResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePublishTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[67]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6210,7 +6978,7 @@ func (x *KnowledgeTenantServicePublishTemplateResponse) ProtoReflect() protorefl
 
 // Deprecated: Use KnowledgeTenantServicePublishTemplateResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePublishTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{67}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *KnowledgeTenantServicePublishTemplateResponse) GetTenantId() string {
@@ -6280,7 +7048,7 @@ type KnowledgeTenantServiceSetTemplateAudienceRequest struct {
 
 func (x *KnowledgeTenantServiceSetTemplateAudienceRequest) Reset() {
 	*x = KnowledgeTenantServiceSetTemplateAudienceRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[68]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6292,7 +7060,7 @@ func (x *KnowledgeTenantServiceSetTemplateAudienceRequest) String() string {
 func (*KnowledgeTenantServiceSetTemplateAudienceRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSetTemplateAudienceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[68]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6305,7 +7073,7 @@ func (x *KnowledgeTenantServiceSetTemplateAudienceRequest) ProtoReflect() protor
 
 // Deprecated: Use KnowledgeTenantServiceSetTemplateAudienceRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSetTemplateAudienceRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{68}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *KnowledgeTenantServiceSetTemplateAudienceRequest) GetSchemaId() string {
@@ -6345,7 +7113,7 @@ type KnowledgeTenantServiceSetTemplateAudienceResponse struct {
 
 func (x *KnowledgeTenantServiceSetTemplateAudienceResponse) Reset() {
 	*x = KnowledgeTenantServiceSetTemplateAudienceResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[69]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6357,7 +7125,7 @@ func (x *KnowledgeTenantServiceSetTemplateAudienceResponse) String() string {
 func (*KnowledgeTenantServiceSetTemplateAudienceResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSetTemplateAudienceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[69]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6370,7 +7138,7 @@ func (x *KnowledgeTenantServiceSetTemplateAudienceResponse) ProtoReflect() proto
 
 // Deprecated: Use KnowledgeTenantServiceSetTemplateAudienceResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSetTemplateAudienceResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{69}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *KnowledgeTenantServiceSetTemplateAudienceResponse) GetTenantId() string {
@@ -6440,7 +7208,7 @@ type KnowledgeTenantServiceListDocumentsRequest struct {
 
 func (x *KnowledgeTenantServiceListDocumentsRequest) Reset() {
 	*x = KnowledgeTenantServiceListDocumentsRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[70]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6452,7 +7220,7 @@ func (x *KnowledgeTenantServiceListDocumentsRequest) String() string {
 func (*KnowledgeTenantServiceListDocumentsRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListDocumentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[70]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6465,7 +7233,7 @@ func (x *KnowledgeTenantServiceListDocumentsRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use KnowledgeTenantServiceListDocumentsRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListDocumentsRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{70}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *KnowledgeTenantServiceListDocumentsRequest) GetLibraryId() string {
@@ -6499,7 +7267,7 @@ type KnowledgeTenantServiceListDocumentsResponse struct {
 
 func (x *KnowledgeTenantServiceListDocumentsResponse) Reset() {
 	*x = KnowledgeTenantServiceListDocumentsResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[71]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6511,7 +7279,7 @@ func (x *KnowledgeTenantServiceListDocumentsResponse) String() string {
 func (*KnowledgeTenantServiceListDocumentsResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListDocumentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[71]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6524,7 +7292,7 @@ func (x *KnowledgeTenantServiceListDocumentsResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceListDocumentsResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListDocumentsResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{71}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *KnowledgeTenantServiceListDocumentsResponse) GetData() []*DocView {
@@ -6552,7 +7320,7 @@ type KnowledgeTenantServiceListDocumentVersionsRequest struct {
 
 func (x *KnowledgeTenantServiceListDocumentVersionsRequest) Reset() {
 	*x = KnowledgeTenantServiceListDocumentVersionsRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[72]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6564,7 +7332,7 @@ func (x *KnowledgeTenantServiceListDocumentVersionsRequest) String() string {
 func (*KnowledgeTenantServiceListDocumentVersionsRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListDocumentVersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[72]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6577,7 +7345,7 @@ func (x *KnowledgeTenantServiceListDocumentVersionsRequest) ProtoReflect() proto
 
 // Deprecated: Use KnowledgeTenantServiceListDocumentVersionsRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListDocumentVersionsRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{72}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *KnowledgeTenantServiceListDocumentVersionsRequest) GetLibraryId() string {
@@ -6611,7 +7379,7 @@ type KnowledgeTenantServiceListDocumentVersionsResponse struct {
 
 func (x *KnowledgeTenantServiceListDocumentVersionsResponse) Reset() {
 	*x = KnowledgeTenantServiceListDocumentVersionsResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[73]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6623,7 +7391,7 @@ func (x *KnowledgeTenantServiceListDocumentVersionsResponse) String() string {
 func (*KnowledgeTenantServiceListDocumentVersionsResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListDocumentVersionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[73]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6636,7 +7404,7 @@ func (x *KnowledgeTenantServiceListDocumentVersionsResponse) ProtoReflect() prot
 
 // Deprecated: Use KnowledgeTenantServiceListDocumentVersionsResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListDocumentVersionsResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{73}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *KnowledgeTenantServiceListDocumentVersionsResponse) GetData() []*DocView {
@@ -6665,7 +7433,7 @@ type KnowledgeTenantServiceReadDocumentDraftRequest struct {
 
 func (x *KnowledgeTenantServiceReadDocumentDraftRequest) Reset() {
 	*x = KnowledgeTenantServiceReadDocumentDraftRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[74]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6677,7 +7445,7 @@ func (x *KnowledgeTenantServiceReadDocumentDraftRequest) String() string {
 func (*KnowledgeTenantServiceReadDocumentDraftRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceReadDocumentDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[74]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6690,7 +7458,7 @@ func (x *KnowledgeTenantServiceReadDocumentDraftRequest) ProtoReflect() protoref
 
 // Deprecated: Use KnowledgeTenantServiceReadDocumentDraftRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceReadDocumentDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{74}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *KnowledgeTenantServiceReadDocumentDraftRequest) GetLibrary() *LibraryRef {
@@ -6738,7 +7506,7 @@ type KnowledgeTenantServiceReadDocumentDraftResponse struct {
 
 func (x *KnowledgeTenantServiceReadDocumentDraftResponse) Reset() {
 	*x = KnowledgeTenantServiceReadDocumentDraftResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[75]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6750,7 +7518,7 @@ func (x *KnowledgeTenantServiceReadDocumentDraftResponse) String() string {
 func (*KnowledgeTenantServiceReadDocumentDraftResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceReadDocumentDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[75]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6763,7 +7531,7 @@ func (x *KnowledgeTenantServiceReadDocumentDraftResponse) ProtoReflect() protore
 
 // Deprecated: Use KnowledgeTenantServiceReadDocumentDraftResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceReadDocumentDraftResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{75}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *KnowledgeTenantServiceReadDocumentDraftResponse) GetTitle() string {
@@ -6862,7 +7630,7 @@ type KnowledgeTenantServiceSaveDocumentDraftRequest struct {
 
 func (x *KnowledgeTenantServiceSaveDocumentDraftRequest) Reset() {
 	*x = KnowledgeTenantServiceSaveDocumentDraftRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[76]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6874,7 +7642,7 @@ func (x *KnowledgeTenantServiceSaveDocumentDraftRequest) String() string {
 func (*KnowledgeTenantServiceSaveDocumentDraftRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSaveDocumentDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[76]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6887,7 +7655,7 @@ func (x *KnowledgeTenantServiceSaveDocumentDraftRequest) ProtoReflect() protoref
 
 // Deprecated: Use KnowledgeTenantServiceSaveDocumentDraftRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSaveDocumentDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{76}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *KnowledgeTenantServiceSaveDocumentDraftRequest) GetLibraryId() string {
@@ -7044,7 +7812,7 @@ type KnowledgeTenantServiceSaveDocumentDraftResponse struct {
 
 func (x *KnowledgeTenantServiceSaveDocumentDraftResponse) Reset() {
 	*x = KnowledgeTenantServiceSaveDocumentDraftResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[77]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7056,7 +7824,7 @@ func (x *KnowledgeTenantServiceSaveDocumentDraftResponse) String() string {
 func (*KnowledgeTenantServiceSaveDocumentDraftResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSaveDocumentDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[77]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7069,7 +7837,7 @@ func (x *KnowledgeTenantServiceSaveDocumentDraftResponse) ProtoReflect() protore
 
 // Deprecated: Use KnowledgeTenantServiceSaveDocumentDraftResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSaveDocumentDraftResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{77}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *KnowledgeTenantServiceSaveDocumentDraftResponse) GetLibraryId() string {
@@ -7221,7 +7989,7 @@ type KnowledgeTenantServicePrepareDocumentRequest struct {
 
 func (x *KnowledgeTenantServicePrepareDocumentRequest) Reset() {
 	*x = KnowledgeTenantServicePrepareDocumentRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[78]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7233,7 +8001,7 @@ func (x *KnowledgeTenantServicePrepareDocumentRequest) String() string {
 func (*KnowledgeTenantServicePrepareDocumentRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePrepareDocumentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[78]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7246,7 +8014,7 @@ func (x *KnowledgeTenantServicePrepareDocumentRequest) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServicePrepareDocumentRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePrepareDocumentRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{78}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *KnowledgeTenantServicePrepareDocumentRequest) GetLibraryId() string {
@@ -7323,7 +8091,7 @@ type KnowledgeTenantServicePrepareDocumentResponse struct {
 
 func (x *KnowledgeTenantServicePrepareDocumentResponse) Reset() {
 	*x = KnowledgeTenantServicePrepareDocumentResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[79]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7335,7 +8103,7 @@ func (x *KnowledgeTenantServicePrepareDocumentResponse) String() string {
 func (*KnowledgeTenantServicePrepareDocumentResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePrepareDocumentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[79]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7348,7 +8116,7 @@ func (x *KnowledgeTenantServicePrepareDocumentResponse) ProtoReflect() protorefl
 
 // Deprecated: Use KnowledgeTenantServicePrepareDocumentResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePrepareDocumentResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{79}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *KnowledgeTenantServicePrepareDocumentResponse) GetId() string {
@@ -7437,7 +8205,7 @@ type KnowledgeTenantServicePublishDocumentRequest struct {
 
 func (x *KnowledgeTenantServicePublishDocumentRequest) Reset() {
 	*x = KnowledgeTenantServicePublishDocumentRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[80]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7449,7 +8217,7 @@ func (x *KnowledgeTenantServicePublishDocumentRequest) String() string {
 func (*KnowledgeTenantServicePublishDocumentRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePublishDocumentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[80]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7462,7 +8230,7 @@ func (x *KnowledgeTenantServicePublishDocumentRequest) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServicePublishDocumentRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePublishDocumentRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{80}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *KnowledgeTenantServicePublishDocumentRequest) GetLibraryId() string {
@@ -7539,7 +8307,7 @@ type KnowledgeTenantServicePublishDocumentResponse struct {
 
 func (x *KnowledgeTenantServicePublishDocumentResponse) Reset() {
 	*x = KnowledgeTenantServicePublishDocumentResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[81]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7551,7 +8319,7 @@ func (x *KnowledgeTenantServicePublishDocumentResponse) String() string {
 func (*KnowledgeTenantServicePublishDocumentResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePublishDocumentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[81]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7564,7 +8332,7 @@ func (x *KnowledgeTenantServicePublishDocumentResponse) ProtoReflect() protorefl
 
 // Deprecated: Use KnowledgeTenantServicePublishDocumentResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePublishDocumentResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{81}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *KnowledgeTenantServicePublishDocumentResponse) GetId() string {
@@ -7653,7 +8421,7 @@ type KnowledgeTenantServiceWithdrawDocumentRequest struct {
 
 func (x *KnowledgeTenantServiceWithdrawDocumentRequest) Reset() {
 	*x = KnowledgeTenantServiceWithdrawDocumentRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[82]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7665,7 +8433,7 @@ func (x *KnowledgeTenantServiceWithdrawDocumentRequest) String() string {
 func (*KnowledgeTenantServiceWithdrawDocumentRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceWithdrawDocumentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[82]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7678,7 +8446,7 @@ func (x *KnowledgeTenantServiceWithdrawDocumentRequest) ProtoReflect() protorefl
 
 // Deprecated: Use KnowledgeTenantServiceWithdrawDocumentRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceWithdrawDocumentRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{82}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *KnowledgeTenantServiceWithdrawDocumentRequest) GetLibraryId() string {
@@ -7764,7 +8532,7 @@ type KnowledgeTenantServiceWithdrawDocumentResponse struct {
 
 func (x *KnowledgeTenantServiceWithdrawDocumentResponse) Reset() {
 	*x = KnowledgeTenantServiceWithdrawDocumentResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[83]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7776,7 +8544,7 @@ func (x *KnowledgeTenantServiceWithdrawDocumentResponse) String() string {
 func (*KnowledgeTenantServiceWithdrawDocumentResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceWithdrawDocumentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[83]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7789,7 +8557,7 @@ func (x *KnowledgeTenantServiceWithdrawDocumentResponse) ProtoReflect() protoref
 
 // Deprecated: Use KnowledgeTenantServiceWithdrawDocumentResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceWithdrawDocumentResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{83}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *KnowledgeTenantServiceWithdrawDocumentResponse) GetLibraryId() string {
@@ -7941,7 +8709,7 @@ type KnowledgeTenantServiceDiscardDocumentDraftRequest struct {
 
 func (x *KnowledgeTenantServiceDiscardDocumentDraftRequest) Reset() {
 	*x = KnowledgeTenantServiceDiscardDocumentDraftRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[84]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7953,7 +8721,7 @@ func (x *KnowledgeTenantServiceDiscardDocumentDraftRequest) String() string {
 func (*KnowledgeTenantServiceDiscardDocumentDraftRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceDiscardDocumentDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[84]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7966,7 +8734,7 @@ func (x *KnowledgeTenantServiceDiscardDocumentDraftRequest) ProtoReflect() proto
 
 // Deprecated: Use KnowledgeTenantServiceDiscardDocumentDraftRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceDiscardDocumentDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{84}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *KnowledgeTenantServiceDiscardDocumentDraftRequest) GetLibraryId() string {
@@ -8052,7 +8820,7 @@ type KnowledgeTenantServiceDiscardDocumentDraftResponse struct {
 
 func (x *KnowledgeTenantServiceDiscardDocumentDraftResponse) Reset() {
 	*x = KnowledgeTenantServiceDiscardDocumentDraftResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[85]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8064,7 +8832,7 @@ func (x *KnowledgeTenantServiceDiscardDocumentDraftResponse) String() string {
 func (*KnowledgeTenantServiceDiscardDocumentDraftResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceDiscardDocumentDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[85]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8077,7 +8845,7 @@ func (x *KnowledgeTenantServiceDiscardDocumentDraftResponse) ProtoReflect() prot
 
 // Deprecated: Use KnowledgeTenantServiceDiscardDocumentDraftResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceDiscardDocumentDraftResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{85}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *KnowledgeTenantServiceDiscardDocumentDraftResponse) GetLibraryId() string {
@@ -8229,7 +8997,7 @@ type KnowledgeTenantServiceActivateDocumentVersionRequest struct {
 
 func (x *KnowledgeTenantServiceActivateDocumentVersionRequest) Reset() {
 	*x = KnowledgeTenantServiceActivateDocumentVersionRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[86]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8241,7 +9009,7 @@ func (x *KnowledgeTenantServiceActivateDocumentVersionRequest) String() string {
 func (*KnowledgeTenantServiceActivateDocumentVersionRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceActivateDocumentVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[86]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8254,7 +9022,7 @@ func (x *KnowledgeTenantServiceActivateDocumentVersionRequest) ProtoReflect() pr
 
 // Deprecated: Use KnowledgeTenantServiceActivateDocumentVersionRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceActivateDocumentVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{86}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *KnowledgeTenantServiceActivateDocumentVersionRequest) GetLibraryId() string {
@@ -8331,7 +9099,7 @@ type KnowledgeTenantServiceActivateDocumentVersionResponse struct {
 
 func (x *KnowledgeTenantServiceActivateDocumentVersionResponse) Reset() {
 	*x = KnowledgeTenantServiceActivateDocumentVersionResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[87]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8343,7 +9111,7 @@ func (x *KnowledgeTenantServiceActivateDocumentVersionResponse) String() string 
 func (*KnowledgeTenantServiceActivateDocumentVersionResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceActivateDocumentVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[87]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8356,7 +9124,7 @@ func (x *KnowledgeTenantServiceActivateDocumentVersionResponse) ProtoReflect() p
 
 // Deprecated: Use KnowledgeTenantServiceActivateDocumentVersionResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceActivateDocumentVersionResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{87}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *KnowledgeTenantServiceActivateDocumentVersionResponse) GetId() string {
@@ -8445,7 +9213,7 @@ type KnowledgeTenantServiceDeleteDocumentRequest struct {
 
 func (x *KnowledgeTenantServiceDeleteDocumentRequest) Reset() {
 	*x = KnowledgeTenantServiceDeleteDocumentRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[88]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8457,7 +9225,7 @@ func (x *KnowledgeTenantServiceDeleteDocumentRequest) String() string {
 func (*KnowledgeTenantServiceDeleteDocumentRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceDeleteDocumentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[88]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8470,7 +9238,7 @@ func (x *KnowledgeTenantServiceDeleteDocumentRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceDeleteDocumentRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceDeleteDocumentRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{88}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *KnowledgeTenantServiceDeleteDocumentRequest) GetLibraryId() string {
@@ -8547,7 +9315,7 @@ type KnowledgeTenantServiceDeleteDocumentResponse struct {
 
 func (x *KnowledgeTenantServiceDeleteDocumentResponse) Reset() {
 	*x = KnowledgeTenantServiceDeleteDocumentResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[89]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8559,7 +9327,7 @@ func (x *KnowledgeTenantServiceDeleteDocumentResponse) String() string {
 func (*KnowledgeTenantServiceDeleteDocumentResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceDeleteDocumentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[89]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8572,7 +9340,7 @@ func (x *KnowledgeTenantServiceDeleteDocumentResponse) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServiceDeleteDocumentResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceDeleteDocumentResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{89}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *KnowledgeTenantServiceDeleteDocumentResponse) GetId() string {
@@ -8657,7 +9425,7 @@ type KnowledgeTenantServiceReadDocumentOriginalRequest struct {
 
 func (x *KnowledgeTenantServiceReadDocumentOriginalRequest) Reset() {
 	*x = KnowledgeTenantServiceReadDocumentOriginalRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[90]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8669,7 +9437,7 @@ func (x *KnowledgeTenantServiceReadDocumentOriginalRequest) String() string {
 func (*KnowledgeTenantServiceReadDocumentOriginalRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceReadDocumentOriginalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[90]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8682,7 +9450,7 @@ func (x *KnowledgeTenantServiceReadDocumentOriginalRequest) ProtoReflect() proto
 
 // Deprecated: Use KnowledgeTenantServiceReadDocumentOriginalRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceReadDocumentOriginalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{90}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *KnowledgeTenantServiceReadDocumentOriginalRequest) GetLibrary() *LibraryRef {
@@ -8730,7 +9498,7 @@ type KnowledgeTenantServiceReadDocumentOriginalResponse struct {
 
 func (x *KnowledgeTenantServiceReadDocumentOriginalResponse) Reset() {
 	*x = KnowledgeTenantServiceReadDocumentOriginalResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[91]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8742,7 +9510,7 @@ func (x *KnowledgeTenantServiceReadDocumentOriginalResponse) String() string {
 func (*KnowledgeTenantServiceReadDocumentOriginalResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceReadDocumentOriginalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[91]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8755,7 +9523,7 @@ func (x *KnowledgeTenantServiceReadDocumentOriginalResponse) ProtoReflect() prot
 
 // Deprecated: Use KnowledgeTenantServiceReadDocumentOriginalResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceReadDocumentOriginalResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{91}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *KnowledgeTenantServiceReadDocumentOriginalResponse) GetTitle() string {
@@ -8841,7 +9609,7 @@ type KnowledgeTenantServiceDownloadDocumentOriginalRequest struct {
 
 func (x *KnowledgeTenantServiceDownloadDocumentOriginalRequest) Reset() {
 	*x = KnowledgeTenantServiceDownloadDocumentOriginalRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[92]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8853,7 +9621,7 @@ func (x *KnowledgeTenantServiceDownloadDocumentOriginalRequest) String() string 
 func (*KnowledgeTenantServiceDownloadDocumentOriginalRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceDownloadDocumentOriginalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[92]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8866,7 +9634,7 @@ func (x *KnowledgeTenantServiceDownloadDocumentOriginalRequest) ProtoReflect() p
 
 // Deprecated: Use KnowledgeTenantServiceDownloadDocumentOriginalRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceDownloadDocumentOriginalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{92}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *KnowledgeTenantServiceDownloadDocumentOriginalRequest) GetLibrary() *LibraryRef {
@@ -8914,7 +9682,7 @@ type KnowledgeTenantServiceDownloadDocumentOriginalResponse struct {
 
 func (x *KnowledgeTenantServiceDownloadDocumentOriginalResponse) Reset() {
 	*x = KnowledgeTenantServiceDownloadDocumentOriginalResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[93]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8926,7 +9694,7 @@ func (x *KnowledgeTenantServiceDownloadDocumentOriginalResponse) String() string
 func (*KnowledgeTenantServiceDownloadDocumentOriginalResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceDownloadDocumentOriginalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[93]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8939,7 +9707,7 @@ func (x *KnowledgeTenantServiceDownloadDocumentOriginalResponse) ProtoReflect() 
 
 // Deprecated: Use KnowledgeTenantServiceDownloadDocumentOriginalResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceDownloadDocumentOriginalResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{93}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *KnowledgeTenantServiceDownloadDocumentOriginalResponse) GetTitle() string {
@@ -9024,7 +9792,7 @@ type KnowledgeTenantServiceImportPackageRequest struct {
 
 func (x *KnowledgeTenantServiceImportPackageRequest) Reset() {
 	*x = KnowledgeTenantServiceImportPackageRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[94]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9036,7 +9804,7 @@ func (x *KnowledgeTenantServiceImportPackageRequest) String() string {
 func (*KnowledgeTenantServiceImportPackageRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceImportPackageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[94]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9049,7 +9817,7 @@ func (x *KnowledgeTenantServiceImportPackageRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use KnowledgeTenantServiceImportPackageRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceImportPackageRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{94}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *KnowledgeTenantServiceImportPackageRequest) GetLibraryId() string {
@@ -9083,7 +9851,7 @@ type KnowledgeTenantServiceImportPackageResponse struct {
 
 func (x *KnowledgeTenantServiceImportPackageResponse) Reset() {
 	*x = KnowledgeTenantServiceImportPackageResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[95]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9095,7 +9863,7 @@ func (x *KnowledgeTenantServiceImportPackageResponse) String() string {
 func (*KnowledgeTenantServiceImportPackageResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceImportPackageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[95]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9108,7 +9876,7 @@ func (x *KnowledgeTenantServiceImportPackageResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceImportPackageResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceImportPackageResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{95}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *KnowledgeTenantServiceImportPackageResponse) GetData() []*DocView {
@@ -9136,7 +9904,7 @@ type KnowledgeTenantServiceExportPackageRequest struct {
 
 func (x *KnowledgeTenantServiceExportPackageRequest) Reset() {
 	*x = KnowledgeTenantServiceExportPackageRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[96]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9148,7 +9916,7 @@ func (x *KnowledgeTenantServiceExportPackageRequest) String() string {
 func (*KnowledgeTenantServiceExportPackageRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceExportPackageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[96]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9161,7 +9929,7 @@ func (x *KnowledgeTenantServiceExportPackageRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use KnowledgeTenantServiceExportPackageRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceExportPackageRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{96}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *KnowledgeTenantServiceExportPackageRequest) GetLibraryId() string {
@@ -9196,7 +9964,7 @@ type KnowledgeTenantServiceExportPackageResponse struct {
 
 func (x *KnowledgeTenantServiceExportPackageResponse) Reset() {
 	*x = KnowledgeTenantServiceExportPackageResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[97]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9208,7 +9976,7 @@ func (x *KnowledgeTenantServiceExportPackageResponse) String() string {
 func (*KnowledgeTenantServiceExportPackageResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceExportPackageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[97]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9221,7 +9989,7 @@ func (x *KnowledgeTenantServiceExportPackageResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceExportPackageResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceExportPackageResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{97}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *KnowledgeTenantServiceExportPackageResponse) GetLibraryId() string {
@@ -9257,7 +10025,7 @@ type KnowledgeTenantServiceListConnectionsRequest struct {
 
 func (x *KnowledgeTenantServiceListConnectionsRequest) Reset() {
 	*x = KnowledgeTenantServiceListConnectionsRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[98]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9269,7 +10037,7 @@ func (x *KnowledgeTenantServiceListConnectionsRequest) String() string {
 func (*KnowledgeTenantServiceListConnectionsRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListConnectionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[98]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9282,7 +10050,7 @@ func (x *KnowledgeTenantServiceListConnectionsRequest) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServiceListConnectionsRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListConnectionsRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{98}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *KnowledgeTenantServiceListConnectionsRequest) GetKeyword() string {
@@ -9323,7 +10091,7 @@ type KnowledgeTenantServiceListConnectionsResponse struct {
 
 func (x *KnowledgeTenantServiceListConnectionsResponse) Reset() {
 	*x = KnowledgeTenantServiceListConnectionsResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[99]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9335,7 +10103,7 @@ func (x *KnowledgeTenantServiceListConnectionsResponse) String() string {
 func (*KnowledgeTenantServiceListConnectionsResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListConnectionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[99]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9348,7 +10116,7 @@ func (x *KnowledgeTenantServiceListConnectionsResponse) ProtoReflect() protorefl
 
 // Deprecated: Use KnowledgeTenantServiceListConnectionsResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListConnectionsResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{99}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *KnowledgeTenantServiceListConnectionsResponse) GetData() []*ConnectionView {
@@ -9379,7 +10147,7 @@ type KnowledgeTenantServiceSaveConnectionDraftRequest struct {
 
 func (x *KnowledgeTenantServiceSaveConnectionDraftRequest) Reset() {
 	*x = KnowledgeTenantServiceSaveConnectionDraftRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[100]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9391,7 +10159,7 @@ func (x *KnowledgeTenantServiceSaveConnectionDraftRequest) String() string {
 func (*KnowledgeTenantServiceSaveConnectionDraftRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSaveConnectionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[100]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9404,7 +10172,7 @@ func (x *KnowledgeTenantServiceSaveConnectionDraftRequest) ProtoReflect() protor
 
 // Deprecated: Use KnowledgeTenantServiceSaveConnectionDraftRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSaveConnectionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{100}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *KnowledgeTenantServiceSaveConnectionDraftRequest) GetConnectionId() string {
@@ -9465,7 +10233,7 @@ type KnowledgeTenantServiceSaveConnectionDraftResponse struct {
 
 func (x *KnowledgeTenantServiceSaveConnectionDraftResponse) Reset() {
 	*x = KnowledgeTenantServiceSaveConnectionDraftResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[101]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9477,7 +10245,7 @@ func (x *KnowledgeTenantServiceSaveConnectionDraftResponse) String() string {
 func (*KnowledgeTenantServiceSaveConnectionDraftResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSaveConnectionDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[101]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9490,7 +10258,7 @@ func (x *KnowledgeTenantServiceSaveConnectionDraftResponse) ProtoReflect() proto
 
 // Deprecated: Use KnowledgeTenantServiceSaveConnectionDraftResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSaveConnectionDraftResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{101}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *KnowledgeTenantServiceSaveConnectionDraftResponse) GetRef() *ConnectionRef {
@@ -9561,7 +10329,7 @@ type KnowledgeTenantServicePublishConnectionRequest struct {
 
 func (x *KnowledgeTenantServicePublishConnectionRequest) Reset() {
 	*x = KnowledgeTenantServicePublishConnectionRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[102]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9573,7 +10341,7 @@ func (x *KnowledgeTenantServicePublishConnectionRequest) String() string {
 func (*KnowledgeTenantServicePublishConnectionRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePublishConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[102]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9586,7 +10354,7 @@ func (x *KnowledgeTenantServicePublishConnectionRequest) ProtoReflect() protoref
 
 // Deprecated: Use KnowledgeTenantServicePublishConnectionRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePublishConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{102}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *KnowledgeTenantServicePublishConnectionRequest) GetId() string {
@@ -9633,7 +10401,7 @@ type KnowledgeTenantServicePublishConnectionResponse struct {
 
 func (x *KnowledgeTenantServicePublishConnectionResponse) Reset() {
 	*x = KnowledgeTenantServicePublishConnectionResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[103]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9645,7 +10413,7 @@ func (x *KnowledgeTenantServicePublishConnectionResponse) String() string {
 func (*KnowledgeTenantServicePublishConnectionResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePublishConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[103]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9658,7 +10426,7 @@ func (x *KnowledgeTenantServicePublishConnectionResponse) ProtoReflect() protore
 
 // Deprecated: Use KnowledgeTenantServicePublishConnectionResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePublishConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{103}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *KnowledgeTenantServicePublishConnectionResponse) GetRef() *ConnectionRef {
@@ -9730,7 +10498,7 @@ type KnowledgeTenantServiceTransferConnectionOwnershipRequest struct {
 
 func (x *KnowledgeTenantServiceTransferConnectionOwnershipRequest) Reset() {
 	*x = KnowledgeTenantServiceTransferConnectionOwnershipRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[104]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9742,7 +10510,7 @@ func (x *KnowledgeTenantServiceTransferConnectionOwnershipRequest) String() stri
 func (*KnowledgeTenantServiceTransferConnectionOwnershipRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceTransferConnectionOwnershipRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[104]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9755,7 +10523,7 @@ func (x *KnowledgeTenantServiceTransferConnectionOwnershipRequest) ProtoReflect(
 
 // Deprecated: Use KnowledgeTenantServiceTransferConnectionOwnershipRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceTransferConnectionOwnershipRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{104}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *KnowledgeTenantServiceTransferConnectionOwnershipRequest) GetConnectionId() string {
@@ -9804,7 +10572,7 @@ type KnowledgeTenantServiceTransferConnectionOwnershipResponse struct {
 
 func (x *KnowledgeTenantServiceTransferConnectionOwnershipResponse) Reset() {
 	*x = KnowledgeTenantServiceTransferConnectionOwnershipResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[105]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9816,7 +10584,7 @@ func (x *KnowledgeTenantServiceTransferConnectionOwnershipResponse) String() str
 func (*KnowledgeTenantServiceTransferConnectionOwnershipResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceTransferConnectionOwnershipResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[105]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9829,7 +10597,7 @@ func (x *KnowledgeTenantServiceTransferConnectionOwnershipResponse) ProtoReflect
 
 // Deprecated: Use KnowledgeTenantServiceTransferConnectionOwnershipResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceTransferConnectionOwnershipResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{105}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *KnowledgeTenantServiceTransferConnectionOwnershipResponse) GetConnectionId() string {
@@ -9866,7 +10634,7 @@ type KnowledgeTenantServiceTakeConnectionOwnershipRequest struct {
 
 func (x *KnowledgeTenantServiceTakeConnectionOwnershipRequest) Reset() {
 	*x = KnowledgeTenantServiceTakeConnectionOwnershipRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[106]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9878,7 +10646,7 @@ func (x *KnowledgeTenantServiceTakeConnectionOwnershipRequest) String() string {
 func (*KnowledgeTenantServiceTakeConnectionOwnershipRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceTakeConnectionOwnershipRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[106]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9891,7 +10659,7 @@ func (x *KnowledgeTenantServiceTakeConnectionOwnershipRequest) ProtoReflect() pr
 
 // Deprecated: Use KnowledgeTenantServiceTakeConnectionOwnershipRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceTakeConnectionOwnershipRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{106}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *KnowledgeTenantServiceTakeConnectionOwnershipRequest) GetConnectionId() string {
@@ -9940,7 +10708,7 @@ type KnowledgeTenantServiceTakeConnectionOwnershipResponse struct {
 
 func (x *KnowledgeTenantServiceTakeConnectionOwnershipResponse) Reset() {
 	*x = KnowledgeTenantServiceTakeConnectionOwnershipResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[107]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9952,7 +10720,7 @@ func (x *KnowledgeTenantServiceTakeConnectionOwnershipResponse) String() string 
 func (*KnowledgeTenantServiceTakeConnectionOwnershipResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceTakeConnectionOwnershipResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[107]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9965,7 +10733,7 @@ func (x *KnowledgeTenantServiceTakeConnectionOwnershipResponse) ProtoReflect() p
 
 // Deprecated: Use KnowledgeTenantServiceTakeConnectionOwnershipResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceTakeConnectionOwnershipResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{107}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *KnowledgeTenantServiceTakeConnectionOwnershipResponse) GetConnectionId() string {
@@ -9999,7 +10767,7 @@ type KnowledgeTenantServiceRotateConnectionCredentialRequest struct {
 
 func (x *KnowledgeTenantServiceRotateConnectionCredentialRequest) Reset() {
 	*x = KnowledgeTenantServiceRotateConnectionCredentialRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[108]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10011,7 +10779,7 @@ func (x *KnowledgeTenantServiceRotateConnectionCredentialRequest) String() strin
 func (*KnowledgeTenantServiceRotateConnectionCredentialRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceRotateConnectionCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[108]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10024,7 +10792,7 @@ func (x *KnowledgeTenantServiceRotateConnectionCredentialRequest) ProtoReflect()
 
 // Deprecated: Use KnowledgeTenantServiceRotateConnectionCredentialRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceRotateConnectionCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{108}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *KnowledgeTenantServiceRotateConnectionCredentialRequest) GetConnectionId() string {
@@ -10057,7 +10825,7 @@ type KnowledgeTenantServiceRotateConnectionCredentialResponse struct {
 
 func (x *KnowledgeTenantServiceRotateConnectionCredentialResponse) Reset() {
 	*x = KnowledgeTenantServiceRotateConnectionCredentialResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[109]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10069,7 +10837,7 @@ func (x *KnowledgeTenantServiceRotateConnectionCredentialResponse) String() stri
 func (*KnowledgeTenantServiceRotateConnectionCredentialResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceRotateConnectionCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[109]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10082,7 +10850,7 @@ func (x *KnowledgeTenantServiceRotateConnectionCredentialResponse) ProtoReflect(
 
 // Deprecated: Use KnowledgeTenantServiceRotateConnectionCredentialResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceRotateConnectionCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{109}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *KnowledgeTenantServiceRotateConnectionCredentialResponse) GetRef() *ConnectionRef {
@@ -10152,7 +10920,7 @@ type KnowledgeTenantServiceSetConnectionEnabledRequest struct {
 
 func (x *KnowledgeTenantServiceSetConnectionEnabledRequest) Reset() {
 	*x = KnowledgeTenantServiceSetConnectionEnabledRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[110]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10164,7 +10932,7 @@ func (x *KnowledgeTenantServiceSetConnectionEnabledRequest) String() string {
 func (*KnowledgeTenantServiceSetConnectionEnabledRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSetConnectionEnabledRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[110]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10177,7 +10945,7 @@ func (x *KnowledgeTenantServiceSetConnectionEnabledRequest) ProtoReflect() proto
 
 // Deprecated: Use KnowledgeTenantServiceSetConnectionEnabledRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSetConnectionEnabledRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{110}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *KnowledgeTenantServiceSetConnectionEnabledRequest) GetId() string {
@@ -10217,7 +10985,7 @@ type KnowledgeTenantServiceSetConnectionEnabledResponse struct {
 
 func (x *KnowledgeTenantServiceSetConnectionEnabledResponse) Reset() {
 	*x = KnowledgeTenantServiceSetConnectionEnabledResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[111]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10229,7 +10997,7 @@ func (x *KnowledgeTenantServiceSetConnectionEnabledResponse) String() string {
 func (*KnowledgeTenantServiceSetConnectionEnabledResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSetConnectionEnabledResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[111]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10242,7 +11010,7 @@ func (x *KnowledgeTenantServiceSetConnectionEnabledResponse) ProtoReflect() prot
 
 // Deprecated: Use KnowledgeTenantServiceSetConnectionEnabledResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSetConnectionEnabledResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{111}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *KnowledgeTenantServiceSetConnectionEnabledResponse) GetRef() *ConnectionRef {
@@ -10313,7 +11081,7 @@ type KnowledgeTenantServiceProbeTargetRequest struct {
 
 func (x *KnowledgeTenantServiceProbeTargetRequest) Reset() {
 	*x = KnowledgeTenantServiceProbeTargetRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[112]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10325,7 +11093,7 @@ func (x *KnowledgeTenantServiceProbeTargetRequest) String() string {
 func (*KnowledgeTenantServiceProbeTargetRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceProbeTargetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[112]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10338,7 +11106,7 @@ func (x *KnowledgeTenantServiceProbeTargetRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use KnowledgeTenantServiceProbeTargetRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceProbeTargetRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{112}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *KnowledgeTenantServiceProbeTargetRequest) GetTarget() *Destination {
@@ -10381,7 +11149,7 @@ type KnowledgeTenantServiceProbeTargetResponse struct {
 
 func (x *KnowledgeTenantServiceProbeTargetResponse) Reset() {
 	*x = KnowledgeTenantServiceProbeTargetResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[113]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10393,7 +11161,7 @@ func (x *KnowledgeTenantServiceProbeTargetResponse) String() string {
 func (*KnowledgeTenantServiceProbeTargetResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceProbeTargetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[113]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10406,7 +11174,7 @@ func (x *KnowledgeTenantServiceProbeTargetResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use KnowledgeTenantServiceProbeTargetResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceProbeTargetResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{113}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *KnowledgeTenantServiceProbeTargetResponse) GetData() []*Capability {
@@ -10453,7 +11221,7 @@ type KnowledgeTenantServicePrepareBindingRequest struct {
 
 func (x *KnowledgeTenantServicePrepareBindingRequest) Reset() {
 	*x = KnowledgeTenantServicePrepareBindingRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[114]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10465,7 +11233,7 @@ func (x *KnowledgeTenantServicePrepareBindingRequest) String() string {
 func (*KnowledgeTenantServicePrepareBindingRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePrepareBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[114]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10478,7 +11246,7 @@ func (x *KnowledgeTenantServicePrepareBindingRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServicePrepareBindingRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePrepareBindingRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{114}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *KnowledgeTenantServicePrepareBindingRequest) GetLibrary() *LibraryCommand {
@@ -10548,7 +11316,7 @@ type KnowledgeTenantServicePrepareBindingResponse struct {
 
 func (x *KnowledgeTenantServicePrepareBindingResponse) Reset() {
 	*x = KnowledgeTenantServicePrepareBindingResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[115]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10560,7 +11328,7 @@ func (x *KnowledgeTenantServicePrepareBindingResponse) String() string {
 func (*KnowledgeTenantServicePrepareBindingResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServicePrepareBindingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[115]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10573,7 +11341,7 @@ func (x *KnowledgeTenantServicePrepareBindingResponse) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServicePrepareBindingResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServicePrepareBindingResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{115}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *KnowledgeTenantServicePrepareBindingResponse) GetId() string {
@@ -10660,7 +11428,7 @@ type KnowledgeTenantServiceActivateBindingRequest struct {
 
 func (x *KnowledgeTenantServiceActivateBindingRequest) Reset() {
 	*x = KnowledgeTenantServiceActivateBindingRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[116]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10672,7 +11440,7 @@ func (x *KnowledgeTenantServiceActivateBindingRequest) String() string {
 func (*KnowledgeTenantServiceActivateBindingRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceActivateBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[116]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10685,7 +11453,7 @@ func (x *KnowledgeTenantServiceActivateBindingRequest) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServiceActivateBindingRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceActivateBindingRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{116}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *KnowledgeTenantServiceActivateBindingRequest) GetLibraryId() string {
@@ -10724,34 +11492,36 @@ func (x *KnowledgeTenantServiceActivateBindingRequest) GetRetirementReceipt() st
 }
 
 type KnowledgeTenantServiceActivateBindingResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Library            *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
-	DraftInfo          *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
-	Draft              *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
-	Enabled            bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Listed             bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	AccessRevision     int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
-	ConfigRevision     int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
-	OwnerStaffId       string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
-	Audience           *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
-	Schema             *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
-	QueryVersionId     string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
-	BindingId          string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
-	PendingBindingId   string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
-	Targets            []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
-	SchemaFields       []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
-	History            []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
-	Retirements        []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
-	ModelSource        string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
-	ModelBudgetMicros  int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
-	EmbeddingDimension int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Library                  *LibrarySummary        `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	DraftInfo                *LibraryInfo           `protobuf:"bytes,2,opt,name=draft_info,json=draftInfo,proto3" json:"draft_info,omitempty"`
+	Draft                    *EditionRef            `protobuf:"bytes,3,opt,name=draft,proto3" json:"draft,omitempty"`
+	Enabled                  bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Listed                   bool                   `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	AccessRevision           int64                  `protobuf:"varint,6,opt,name=access_revision,json=accessRevision,proto3" json:"access_revision,omitempty"`
+	ConfigRevision           int64                  `protobuf:"varint,7,opt,name=config_revision,json=configRevision,proto3" json:"config_revision,omitempty"`
+	OwnerStaffId             string                 `protobuf:"bytes,8,opt,name=owner_staff_id,json=ownerStaffId,proto3" json:"owner_staff_id,omitempty"`
+	Audience                 *Audience              `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
+	Schema                   *SchemaRef             `protobuf:"bytes,10,opt,name=schema,proto3" json:"schema,omitempty"`
+	QueryVersionId           string                 `protobuf:"bytes,11,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	BindingId                string                 `protobuf:"bytes,12,opt,name=binding_id,json=bindingId,proto3" json:"binding_id,omitempty"`
+	PendingBindingId         string                 `protobuf:"bytes,13,opt,name=pending_binding_id,json=pendingBindingId,proto3" json:"pending_binding_id,omitempty"`
+	Targets                  []*Destination         `protobuf:"bytes,14,rep,name=targets,proto3" json:"targets,omitempty"`
+	SchemaFields             []*SchemaField         `protobuf:"bytes,15,rep,name=schema_fields,json=schemaFields,proto3" json:"schema_fields,omitempty"`
+	History                  []*EditionRef          `protobuf:"bytes,16,rep,name=history,proto3" json:"history,omitempty"`
+	Retirements              []*RetiringBinding     `protobuf:"bytes,17,rep,name=retirements,proto3" json:"retirements,omitempty"`
+	ModelSource              string                 `protobuf:"bytes,18,opt,name=model_source,json=modelSource,proto3" json:"model_source,omitempty"`
+	ModelBudgetMicros        int64                  `protobuf:"varint,19,opt,name=model_budget_micros,json=modelBudgetMicros,proto3" json:"model_budget_micros,omitempty"`
+	EmbeddingDimension       int32                  `protobuf:"varint,20,opt,name=embedding_dimension,json=embeddingDimension,proto3" json:"embedding_dimension,omitempty"`
+	StrategyVersionId        string                 `protobuf:"bytes,21,opt,name=strategy_version_id,json=strategyVersionId,proto3" json:"strategy_version_id,omitempty"`
+	PendingStrategyVersionId string                 `protobuf:"bytes,22,opt,name=pending_strategy_version_id,json=pendingStrategyVersionId,proto3" json:"pending_strategy_version_id,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *KnowledgeTenantServiceActivateBindingResponse) Reset() {
 	*x = KnowledgeTenantServiceActivateBindingResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[117]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10763,7 +11533,7 @@ func (x *KnowledgeTenantServiceActivateBindingResponse) String() string {
 func (*KnowledgeTenantServiceActivateBindingResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceActivateBindingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[117]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10776,7 +11546,7 @@ func (x *KnowledgeTenantServiceActivateBindingResponse) ProtoReflect() protorefl
 
 // Deprecated: Use KnowledgeTenantServiceActivateBindingResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceActivateBindingResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{117}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *KnowledgeTenantServiceActivateBindingResponse) GetLibrary() *LibrarySummary {
@@ -10919,6 +11689,20 @@ func (x *KnowledgeTenantServiceActivateBindingResponse) GetEmbeddingDimension() 
 	return 0
 }
 
+func (x *KnowledgeTenantServiceActivateBindingResponse) GetStrategyVersionId() string {
+	if x != nil {
+		return x.StrategyVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeTenantServiceActivateBindingResponse) GetPendingStrategyVersionId() string {
+	if x != nil {
+		return x.PendingStrategyVersionId
+	}
+	return ""
+}
+
 type KnowledgeTenantServiceRetireBindingRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	LibraryId string                 `protobuf:"bytes,1,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
@@ -10933,7 +11717,7 @@ type KnowledgeTenantServiceRetireBindingRequest struct {
 
 func (x *KnowledgeTenantServiceRetireBindingRequest) Reset() {
 	*x = KnowledgeTenantServiceRetireBindingRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[118]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10945,7 +11729,7 @@ func (x *KnowledgeTenantServiceRetireBindingRequest) String() string {
 func (*KnowledgeTenantServiceRetireBindingRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceRetireBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[118]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10958,7 +11742,7 @@ func (x *KnowledgeTenantServiceRetireBindingRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use KnowledgeTenantServiceRetireBindingRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceRetireBindingRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{118}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *KnowledgeTenantServiceRetireBindingRequest) GetLibraryId() string {
@@ -11014,7 +11798,7 @@ type KnowledgeTenantServiceRetireBindingResponse struct {
 
 func (x *KnowledgeTenantServiceRetireBindingResponse) Reset() {
 	*x = KnowledgeTenantServiceRetireBindingResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[119]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11026,7 +11810,7 @@ func (x *KnowledgeTenantServiceRetireBindingResponse) String() string {
 func (*KnowledgeTenantServiceRetireBindingResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceRetireBindingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[119]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11039,7 +11823,7 @@ func (x *KnowledgeTenantServiceRetireBindingResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceRetireBindingResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceRetireBindingResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{119}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *KnowledgeTenantServiceRetireBindingResponse) GetId() string {
@@ -11124,7 +11908,7 @@ type KnowledgeTenantServiceListOptionsRequest struct {
 
 func (x *KnowledgeTenantServiceListOptionsRequest) Reset() {
 	*x = KnowledgeTenantServiceListOptionsRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[120]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11136,7 +11920,7 @@ func (x *KnowledgeTenantServiceListOptionsRequest) String() string {
 func (*KnowledgeTenantServiceListOptionsRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListOptionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[120]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11149,7 +11933,7 @@ func (x *KnowledgeTenantServiceListOptionsRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use KnowledgeTenantServiceListOptionsRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListOptionsRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{120}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *KnowledgeTenantServiceListOptionsRequest) GetKeyword() string {
@@ -11190,7 +11974,7 @@ type KnowledgeTenantServiceListOptionsResponse struct {
 
 func (x *KnowledgeTenantServiceListOptionsResponse) Reset() {
 	*x = KnowledgeTenantServiceListOptionsResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[121]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11202,7 +11986,7 @@ func (x *KnowledgeTenantServiceListOptionsResponse) String() string {
 func (*KnowledgeTenantServiceListOptionsResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListOptionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[121]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11215,7 +11999,7 @@ func (x *KnowledgeTenantServiceListOptionsResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use KnowledgeTenantServiceListOptionsResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListOptionsResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{121}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *KnowledgeTenantServiceListOptionsResponse) GetData() []*CatalogOption {
@@ -11245,7 +12029,7 @@ type KnowledgeTenantServiceListJobsRequest struct {
 
 func (x *KnowledgeTenantServiceListJobsRequest) Reset() {
 	*x = KnowledgeTenantServiceListJobsRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[122]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11257,7 +12041,7 @@ func (x *KnowledgeTenantServiceListJobsRequest) String() string {
 func (*KnowledgeTenantServiceListJobsRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListJobsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[122]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11270,7 +12054,7 @@ func (x *KnowledgeTenantServiceListJobsRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use KnowledgeTenantServiceListJobsRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListJobsRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{122}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *KnowledgeTenantServiceListJobsRequest) GetTenantId() string {
@@ -11318,7 +12102,7 @@ type KnowledgeTenantServiceListJobsResponse struct {
 
 func (x *KnowledgeTenantServiceListJobsResponse) Reset() {
 	*x = KnowledgeTenantServiceListJobsResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[123]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11330,7 +12114,7 @@ func (x *KnowledgeTenantServiceListJobsResponse) String() string {
 func (*KnowledgeTenantServiceListJobsResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceListJobsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[123]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11343,7 +12127,7 @@ func (x *KnowledgeTenantServiceListJobsResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use KnowledgeTenantServiceListJobsResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceListJobsResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{123}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *KnowledgeTenantServiceListJobsResponse) GetData() []*JobView {
@@ -11373,7 +12157,7 @@ type KnowledgeTenantServiceRetryJobRequest struct {
 
 func (x *KnowledgeTenantServiceRetryJobRequest) Reset() {
 	*x = KnowledgeTenantServiceRetryJobRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[124]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11385,7 +12169,7 @@ func (x *KnowledgeTenantServiceRetryJobRequest) String() string {
 func (*KnowledgeTenantServiceRetryJobRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceRetryJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[124]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11398,7 +12182,7 @@ func (x *KnowledgeTenantServiceRetryJobRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use KnowledgeTenantServiceRetryJobRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceRetryJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{124}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *KnowledgeTenantServiceRetryJobRequest) GetTenantId() string {
@@ -11454,7 +12238,7 @@ type KnowledgeTenantServiceRetryJobResponse struct {
 
 func (x *KnowledgeTenantServiceRetryJobResponse) Reset() {
 	*x = KnowledgeTenantServiceRetryJobResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[125]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11466,7 +12250,7 @@ func (x *KnowledgeTenantServiceRetryJobResponse) String() string {
 func (*KnowledgeTenantServiceRetryJobResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceRetryJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[125]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11479,7 +12263,7 @@ func (x *KnowledgeTenantServiceRetryJobResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use KnowledgeTenantServiceRetryJobResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceRetryJobResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{125}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *KnowledgeTenantServiceRetryJobResponse) GetId() string {
@@ -11565,7 +12349,7 @@ type KnowledgeTenantServiceCancelJobRequest struct {
 
 func (x *KnowledgeTenantServiceCancelJobRequest) Reset() {
 	*x = KnowledgeTenantServiceCancelJobRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[126]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11577,7 +12361,7 @@ func (x *KnowledgeTenantServiceCancelJobRequest) String() string {
 func (*KnowledgeTenantServiceCancelJobRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceCancelJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[126]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11590,7 +12374,7 @@ func (x *KnowledgeTenantServiceCancelJobRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use KnowledgeTenantServiceCancelJobRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceCancelJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{126}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *KnowledgeTenantServiceCancelJobRequest) GetTenantId() string {
@@ -11646,7 +12430,7 @@ type KnowledgeTenantServiceCancelJobResponse struct {
 
 func (x *KnowledgeTenantServiceCancelJobResponse) Reset() {
 	*x = KnowledgeTenantServiceCancelJobResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[127]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11658,7 +12442,7 @@ func (x *KnowledgeTenantServiceCancelJobResponse) String() string {
 func (*KnowledgeTenantServiceCancelJobResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceCancelJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[127]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11671,7 +12455,7 @@ func (x *KnowledgeTenantServiceCancelJobResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use KnowledgeTenantServiceCancelJobResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceCancelJobResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{127}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *KnowledgeTenantServiceCancelJobResponse) GetId() string {
@@ -11765,7 +12549,7 @@ type KnowledgeTenantServiceSearchEvidenceRequest struct {
 
 func (x *KnowledgeTenantServiceSearchEvidenceRequest) Reset() {
 	*x = KnowledgeTenantServiceSearchEvidenceRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[128]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11777,7 +12561,7 @@ func (x *KnowledgeTenantServiceSearchEvidenceRequest) String() string {
 func (*KnowledgeTenantServiceSearchEvidenceRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSearchEvidenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[128]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11790,7 +12574,7 @@ func (x *KnowledgeTenantServiceSearchEvidenceRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use KnowledgeTenantServiceSearchEvidenceRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSearchEvidenceRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{128}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *KnowledgeTenantServiceSearchEvidenceRequest) GetSelections() []*LibrarySelection {
@@ -11891,7 +12675,7 @@ type KnowledgeTenantServiceSearchEvidenceResponse struct {
 
 func (x *KnowledgeTenantServiceSearchEvidenceResponse) Reset() {
 	*x = KnowledgeTenantServiceSearchEvidenceResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[129]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11903,7 +12687,7 @@ func (x *KnowledgeTenantServiceSearchEvidenceResponse) String() string {
 func (*KnowledgeTenantServiceSearchEvidenceResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceSearchEvidenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[129]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11916,7 +12700,7 @@ func (x *KnowledgeTenantServiceSearchEvidenceResponse) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServiceSearchEvidenceResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceSearchEvidenceResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{129}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *KnowledgeTenantServiceSearchEvidenceResponse) GetData() []*Evidence {
@@ -11974,7 +12758,7 @@ type KnowledgeTenantServiceCreateUploadCredentialRequest struct {
 
 func (x *KnowledgeTenantServiceCreateUploadCredentialRequest) Reset() {
 	*x = KnowledgeTenantServiceCreateUploadCredentialRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[130]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11986,7 +12770,7 @@ func (x *KnowledgeTenantServiceCreateUploadCredentialRequest) String() string {
 func (*KnowledgeTenantServiceCreateUploadCredentialRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceCreateUploadCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[130]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11999,7 +12783,7 @@ func (x *KnowledgeTenantServiceCreateUploadCredentialRequest) ProtoReflect() pro
 
 // Deprecated: Use KnowledgeTenantServiceCreateUploadCredentialRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceCreateUploadCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{130}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *KnowledgeTenantServiceCreateUploadCredentialRequest) GetLibraryId() string {
@@ -12040,7 +12824,7 @@ type KnowledgeTenantServiceCreateUploadCredentialResponse struct {
 
 func (x *KnowledgeTenantServiceCreateUploadCredentialResponse) Reset() {
 	*x = KnowledgeTenantServiceCreateUploadCredentialResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[131]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12052,7 +12836,7 @@ func (x *KnowledgeTenantServiceCreateUploadCredentialResponse) String() string {
 func (*KnowledgeTenantServiceCreateUploadCredentialResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceCreateUploadCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[131]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12065,7 +12849,7 @@ func (x *KnowledgeTenantServiceCreateUploadCredentialResponse) ProtoReflect() pr
 
 // Deprecated: Use KnowledgeTenantServiceCreateUploadCredentialResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceCreateUploadCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{131}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *KnowledgeTenantServiceCreateUploadCredentialResponse) GetUploadUrl() string {
@@ -12103,7 +12887,7 @@ type KnowledgeTenantServiceGetOutlineRequest struct {
 
 func (x *KnowledgeTenantServiceGetOutlineRequest) Reset() {
 	*x = KnowledgeTenantServiceGetOutlineRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[132]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12115,7 +12899,7 @@ func (x *KnowledgeTenantServiceGetOutlineRequest) String() string {
 func (*KnowledgeTenantServiceGetOutlineRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceGetOutlineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[132]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12128,7 +12912,7 @@ func (x *KnowledgeTenantServiceGetOutlineRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use KnowledgeTenantServiceGetOutlineRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceGetOutlineRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{132}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *KnowledgeTenantServiceGetOutlineRequest) GetSelections() []*LibrarySelection {
@@ -12229,7 +13013,7 @@ type KnowledgeTenantServiceGetOutlineResponse struct {
 
 func (x *KnowledgeTenantServiceGetOutlineResponse) Reset() {
 	*x = KnowledgeTenantServiceGetOutlineResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[133]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12241,7 +13025,7 @@ func (x *KnowledgeTenantServiceGetOutlineResponse) String() string {
 func (*KnowledgeTenantServiceGetOutlineResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceGetOutlineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[133]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12254,7 +13038,7 @@ func (x *KnowledgeTenantServiceGetOutlineResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use KnowledgeTenantServiceGetOutlineResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceGetOutlineResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{133}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *KnowledgeTenantServiceGetOutlineResponse) GetData() []*Evidence {
@@ -12320,7 +13104,7 @@ type KnowledgeTenantServiceReadNodesRequest struct {
 
 func (x *KnowledgeTenantServiceReadNodesRequest) Reset() {
 	*x = KnowledgeTenantServiceReadNodesRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[134]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12332,7 +13116,7 @@ func (x *KnowledgeTenantServiceReadNodesRequest) String() string {
 func (*KnowledgeTenantServiceReadNodesRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceReadNodesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[134]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12345,7 +13129,7 @@ func (x *KnowledgeTenantServiceReadNodesRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use KnowledgeTenantServiceReadNodesRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceReadNodesRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{134}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *KnowledgeTenantServiceReadNodesRequest) GetSelections() []*LibrarySelection {
@@ -12446,7 +13230,7 @@ type KnowledgeTenantServiceReadNodesResponse struct {
 
 func (x *KnowledgeTenantServiceReadNodesResponse) Reset() {
 	*x = KnowledgeTenantServiceReadNodesResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[135]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12458,7 +13242,7 @@ func (x *KnowledgeTenantServiceReadNodesResponse) String() string {
 func (*KnowledgeTenantServiceReadNodesResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceReadNodesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[135]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12471,7 +13255,7 @@ func (x *KnowledgeTenantServiceReadNodesResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use KnowledgeTenantServiceReadNodesResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceReadNodesResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{135}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *KnowledgeTenantServiceReadNodesResponse) GetData() []*Evidence {
@@ -12537,7 +13321,7 @@ type KnowledgeTenantServiceResolveCitationRequest struct {
 
 func (x *KnowledgeTenantServiceResolveCitationRequest) Reset() {
 	*x = KnowledgeTenantServiceResolveCitationRequest{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[136]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12549,7 +13333,7 @@ func (x *KnowledgeTenantServiceResolveCitationRequest) String() string {
 func (*KnowledgeTenantServiceResolveCitationRequest) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceResolveCitationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[136]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12562,7 +13346,7 @@ func (x *KnowledgeTenantServiceResolveCitationRequest) ProtoReflect() protorefle
 
 // Deprecated: Use KnowledgeTenantServiceResolveCitationRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceResolveCitationRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{136}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *KnowledgeTenantServiceResolveCitationRequest) GetSelections() []*LibrarySelection {
@@ -12663,7 +13447,7 @@ type KnowledgeTenantServiceResolveCitationResponse struct {
 
 func (x *KnowledgeTenantServiceResolveCitationResponse) Reset() {
 	*x = KnowledgeTenantServiceResolveCitationResponse{}
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[137]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12675,7 +13459,7 @@ func (x *KnowledgeTenantServiceResolveCitationResponse) String() string {
 func (*KnowledgeTenantServiceResolveCitationResponse) ProtoMessage() {}
 
 func (x *KnowledgeTenantServiceResolveCitationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[137]
+	mi := &file_base_knowledge_v1_message_command_auto_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12688,7 +13472,7 @@ func (x *KnowledgeTenantServiceResolveCitationResponse) ProtoReflect() protorefl
 
 // Deprecated: Use KnowledgeTenantServiceResolveCitationResponse.ProtoReflect.Descriptor instead.
 func (*KnowledgeTenantServiceResolveCitationResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{137}
+	return file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *KnowledgeTenantServiceResolveCitationResponse) GetData() []*Evidence {
@@ -12748,7 +13532,7 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\x04next\x18\x02 \x01(\tR\x04next\"\xac\x01\n" +
 	"0KnowledgePlatformServiceSaveStrategyDraftRequest\x12;\n" +
 	"\x04spec\x18\x01 \x01(\v2\x1f.base.knowledge.v1.StrategySpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12;\n" +
-	"\x05guard\x18\x02 \x01(\v2\x1d.base.knowledge.v1.WriteGuardB\x06\xbaH\x03\xc8\x01\x01R\x05guard\"\xcc\x02\n" +
+	"\x05guard\x18\x02 \x01(\v2\x1d.base.knowledge.v1.WriteGuardB\x06\xbaH\x03\xc8\x01\x01R\x05guard\"\xf1\x02\n" +
 	"1KnowledgePlatformServiceSaveStrategyDraftResponse\x123\n" +
 	"\x04spec\x18\x01 \x01(\v2\x1f.base.knowledge.v1.StrategySpecR\x04spec\x123\n" +
 	"\x05draft\x18\x02 \x01(\v2\x1d.base.knowledge.v1.EditionRefR\x05draft\x12;\n" +
@@ -12756,13 +13540,14 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\aenabled\x18\x04 \x01(\bR\aenabled\x12\x1d\n" +
 	"\n" +
 	"is_default\x18\x05 \x01(\bR\tisDefault\x127\n" +
-	"\ahistory\x18\x06 \x03(\v2\x1d.base.knowledge.v1.EditionRefR\ahistory\"\xb9\x01\n" +
+	"\ahistory\x18\x06 \x03(\v2\x1d.base.knowledge.v1.EditionRefR\ahistory\x12#\n" +
+	"\rhead_revision\x18\a \x01(\x03R\fheadRevision\"\xb9\x01\n" +
 	".KnowledgePlatformServicePublishStrategyRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02 \x01R\x02id\x12;\n" +
 	"\x05guard\x18\x02 \x01(\v2\x1d.base.knowledge.v1.WriteGuardB\x06\xbaH\x03\xc8\x01\x01R\x05guard\x12\x1d\n" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tR\tversionId\x12\x12\n" +
-	"\x04kind\x18\x04 \x01(\tR\x04kind\"\xca\x02\n" +
+	"\x04kind\x18\x04 \x01(\tR\x04kind\"\xef\x02\n" +
 	"/KnowledgePlatformServicePublishStrategyResponse\x123\n" +
 	"\x04spec\x18\x01 \x01(\v2\x1f.base.knowledge.v1.StrategySpecR\x04spec\x123\n" +
 	"\x05draft\x18\x02 \x01(\v2\x1d.base.knowledge.v1.EditionRefR\x05draft\x12;\n" +
@@ -12770,13 +13555,14 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\aenabled\x18\x04 \x01(\bR\aenabled\x12\x1d\n" +
 	"\n" +
 	"is_default\x18\x05 \x01(\bR\tisDefault\x127\n" +
-	"\ahistory\x18\x06 \x03(\v2\x1d.base.knowledge.v1.EditionRefR\ahistory\"\xc1\x01\n" +
+	"\ahistory\x18\x06 \x03(\v2\x1d.base.knowledge.v1.EditionRefR\ahistory\x12#\n" +
+	"\rhead_revision\x18\a \x01(\x03R\fheadRevision\"\xc1\x01\n" +
 	"6KnowledgePlatformServiceActivateStrategyVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02 \x01R\x02id\x12;\n" +
 	"\x05guard\x18\x02 \x01(\v2\x1d.base.knowledge.v1.WriteGuardB\x06\xbaH\x03\xc8\x01\x01R\x05guard\x12\x1d\n" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tR\tversionId\x12\x12\n" +
-	"\x04kind\x18\x04 \x01(\tR\x04kind\"\xd2\x02\n" +
+	"\x04kind\x18\x04 \x01(\tR\x04kind\"\xf7\x02\n" +
 	"7KnowledgePlatformServiceActivateStrategyVersionResponse\x123\n" +
 	"\x04spec\x18\x01 \x01(\v2\x1f.base.knowledge.v1.StrategySpecR\x04spec\x123\n" +
 	"\x05draft\x18\x02 \x01(\v2\x1d.base.knowledge.v1.EditionRefR\x05draft\x12;\n" +
@@ -12784,25 +13570,70 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\aenabled\x18\x04 \x01(\bR\aenabled\x12\x1d\n" +
 	"\n" +
 	"is_default\x18\x05 \x01(\bR\tisDefault\x127\n" +
-	"\ahistory\x18\x06 \x03(\v2\x1d.base.knowledge.v1.EditionRefR\ahistory\"\x95\x01\n" +
+	"\ahistory\x18\x06 \x03(\v2\x1d.base.knowledge.v1.EditionRefR\ahistory\x12#\n" +
+	"\rhead_revision\x18\a \x01(\x03R\fheadRevision\"\xf9\x01\n" +
 	"1KnowledgePlatformServiceSetDefaultStrategyRequest\x12\x1b\n" +
 	"\x04kind\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x04kind\x12\x19\n" +
 	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12(\n" +
 	"\vexpected_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
-	"expectedId\"4\n" +
-	"2KnowledgePlatformServiceSetDefaultStrategyResponse\"\x85\x01\n" +
-	"1KnowledgePlatformServiceSetStrategyEnabledRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12\x18\n" +
-	"\aenabled\x18\x02 \x01(\bR\aenabled\x12\x1b\n" +
-	"\x04kind\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\x04kind\"\xcd\x02\n" +
-	"2KnowledgePlatformServiceSetStrategyEnabledResponse\x123\n" +
-	"\x04spec\x18\x01 \x01(\v2\x1f.base.knowledge.v1.StrategySpecR\x04spec\x123\n" +
-	"\x05draft\x18\x02 \x01(\v2\x1d.base.knowledge.v1.EditionRefR\x05draft\x12;\n" +
-	"\tpublished\x18\x03 \x01(\v2\x1d.base.knowledge.v1.EditionRefR\tpublished\x12\x18\n" +
-	"\aenabled\x18\x04 \x01(\bR\aenabled\x12\x1d\n" +
+	"expectedId\x12,\n" +
+	"\rhead_revision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fheadRevision\x124\n" +
+	"\x11previous_revision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10previousRevision\"4\n" +
+	"2KnowledgePlatformServiceSetDefaultStrategyResponse\"\xf2\x01\n" +
+	"4KnowledgePlatformServicePreviewStrategyChangeRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12'\n" +
+	"\x04kind\x18\x02 \x01(\tB\x13\xbaH\x10r\x0eR\x05buildR\x05queryR\x04kind\x124\n" +
+	"\x0fdesired_enabled\x18\x03 \x01(\bB\x06\xbaH\x03\xc8\x01\x01H\x00R\x0edesiredEnabled\x88\x01\x01\x12,\n" +
+	"\rhead_revision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fheadRevisionB\x12\n" +
+	"\x10_desired_enabled\"\x85\x05\n" +
+	"5KnowledgePlatformServicePreviewStrategyChangeResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04kind\x18\x02 \x01(\tR\x04kind\x12'\n" +
+	"\x0fdesired_enabled\x18\x03 \x01(\bR\x0edesiredEnabled\x12#\n" +
+	"\rhead_revision\x18\x04 \x01(\x03R\fheadRevision\x12!\n" +
+	"\fpublished_id\x18\x05 \x01(\tR\vpublishedId\x12\x18\n" +
+	"\aenabled\x18\x06 \x01(\bR\aenabled\x12\x1d\n" +
 	"\n" +
-	"is_default\x18\x05 \x01(\bR\tisDefault\x127\n" +
-	"\ahistory\x18\x06 \x03(\v2\x1d.base.knowledge.v1.EditionRefR\ahistory\"\xf9\x01\n" +
+	"is_default\x18\a \x01(\bR\tisDefault\x12\x1a\n" +
+	"\bcoverage\x18\b \x01(\tR\bcoverage\x12\x1a\n" +
+	"\bdecision\x18\t \x01(\tR\bdecision\x12C\n" +
+	"\bblocking\x18\n" +
+	" \x03(\v2'.base.knowledge.v1.StrategyImpactReasonR\bblocking\x12C\n" +
+	"\bwarnings\x18\v \x03(\v2'.base.knowledge.v1.StrategyImpactReasonR\bwarnings\x12-\n" +
+	"\x12affected_libraries\x18\f \x01(\x03R\x11affectedLibraries\x12)\n" +
+	"\x10affected_tenants\x18\r \x01(\x03R\x0faffectedTenants\x12;\n" +
+	"\vobserved_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"observedAt\x12%\n" +
+	"\x0epreview_digest\x18\x0f \x01(\tR\rpreviewDigest\"\\\n" +
+	"0KnowledgePlatformServiceGetStrategyChangeRequest\x12(\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(`R\tcommandId\"\xa1\x02\n" +
+	"1KnowledgePlatformServiceGetStrategyChangeResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x1d\n" +
+	"\n" +
+	"command_id\x18\x03 \x01(\tR\tcommandId\x12\x18\n" +
+	"\aenabled\x18\x04 \x01(\bR\aenabled\x12+\n" +
+	"\x11previous_revision\x18\x05 \x01(\x03R\x10previousRevision\x12#\n" +
+	"\rhead_revision\x18\x06 \x01(\x03R\fheadRevision\x12=\n" +
+	"\fcommitted_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\vcommittedAt\"\xdd\x02\n" +
+	"1KnowledgePlatformServiceSetStrategyEnabledRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12'\n" +
+	"\x04kind\x18\x02 \x01(\tB\x13\xbaH\x10r\x0eR\x05buildR\x05queryR\x04kind\x124\n" +
+	"\x0fdesired_enabled\x18\x03 \x01(\bB\x06\xbaH\x03\xc8\x01\x01H\x00R\x0edesiredEnabled\x88\x01\x01\x12,\n" +
+	"\rhead_revision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fheadRevision\x12;\n" +
+	"\x05guard\x18\x05 \x01(\v2\x1d.base.knowledge.v1.WriteGuardB\x06\xbaH\x03\xc8\x01\x01R\x05guard\x12/\n" +
+	"\x0epreview_digest\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\rpreviewDigestB\x12\n" +
+	"\x10_desired_enabled\"\xa2\x02\n" +
+	"2KnowledgePlatformServiceSetStrategyEnabledResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x1d\n" +
+	"\n" +
+	"command_id\x18\x03 \x01(\tR\tcommandId\x12\x18\n" +
+	"\aenabled\x18\x04 \x01(\bR\aenabled\x12+\n" +
+	"\x11previous_revision\x18\x05 \x01(\x03R\x10previousRevision\x12#\n" +
+	"\rhead_revision\x18\x06 \x01(\x03R\fheadRevision\x12=\n" +
+	"\fcommitted_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\vcommittedAt\"\xf9\x01\n" +
 	"-KnowledgePlatformServiceListTenantJobsRequest\x12$\n" +
 	"\ttenant_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\btenantId\x12&\n" +
 	"\n" +
@@ -12877,7 +13708,7 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2!.base.knowledge.v1.LibrarySummaryR\x04data\x12\x12\n" +
 	"\x04next\x18\x02 \x01(\tR\x04next\"J\n" +
 	"/KnowledgeTenantServiceGetLibrarySettingsRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02 \x01R\x02id\"\xf5\a\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02 \x01R\x02id\"\xe4\b\n" +
 	"0KnowledgeTenantServiceGetLibrarySettingsResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -12901,14 +13732,27 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\xf3\x01\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\xc1\x01\n" +
+	"-KnowledgeTenantServiceListStrategyUsesRequest\x12(\n" +
+	"\n" +
+	"library_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tlibraryId\x12&\n" +
+	"\n" +
+	"binding_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tbindingId\x12\x1d\n" +
+	"\x05limit\x18\x03 \x01(\rB\a\xbaH\x04*\x02\x18dR\x05limit\x12\x1f\n" +
+	"\x06cursor\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06cursor\"\xa2\x01\n" +
+	".KnowledgeTenantServiceListStrategyUsesResponse\x122\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.base.knowledge.v1.StrategyUseR\x04data\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\x12(\n" +
+	"\x10query_version_id\x18\x03 \x01(\tR\x0equeryVersionId\"\xf3\x01\n" +
 	"-KnowledgeTenantServiceSaveLibraryDraftRequest\x12\x1d\n" +
 	"\n" +
 	"library_id\x18\x01 \x01(\tR\tlibraryId\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x16\n" +
 	"\x06origin\x18\x03 \x01(\tR\x06origin\x12:\n" +
 	"\x04info\x18\x04 \x01(\v2\x1e.base.knowledge.v1.LibraryInfoB\x06\xbaH\x03\xc8\x01\x01R\x04info\x12;\n" +
-	"\x05guard\x18\x05 \x01(\v2\x1d.base.knowledge.v1.WriteGuardB\x06\xbaH\x03\xc8\x01\x01R\x05guard\"\xf3\a\n" +
+	"\x05guard\x18\x05 \x01(\v2\x1d.base.knowledge.v1.WriteGuardB\x06\xbaH\x03\xc8\x01\x01R\x05guard\"\xe2\b\n" +
 	".KnowledgeTenantServiceSaveLibraryDraftResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -12932,7 +13776,9 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\x96\x02\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\x96\x02\n" +
 	"+KnowledgeTenantServicePublishLibraryRequest\x12(\n" +
 	"\n" +
 	"library_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tlibraryId\x12;\n" +
@@ -12940,7 +13786,7 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12 \n" +
 	"\x06reason\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06reason\x126\n" +
-	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xf1\a\n" +
+	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xe0\b\n" +
 	",KnowledgeTenantServicePublishLibraryResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -12964,7 +13810,9 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\x9e\x02\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\x9e\x02\n" +
 	"3KnowledgeTenantServiceActivateLibraryVersionRequest\x12(\n" +
 	"\n" +
 	"library_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tlibraryId\x12;\n" +
@@ -12972,7 +13820,7 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12 \n" +
 	"\x06reason\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06reason\x126\n" +
-	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xf9\a\n" +
+	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xe8\b\n" +
 	"4KnowledgeTenantServiceActivateLibraryVersionResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -12996,7 +13844,9 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\x93\x02\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\x93\x02\n" +
 	"(KnowledgeTenantServiceShowLibraryRequest\x12(\n" +
 	"\n" +
 	"library_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tlibraryId\x12;\n" +
@@ -13004,7 +13854,7 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12 \n" +
 	"\x06reason\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06reason\x126\n" +
-	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xee\a\n" +
+	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xdd\b\n" +
 	")KnowledgeTenantServiceShowLibraryResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -13028,7 +13878,9 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\x93\x02\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\x93\x02\n" +
 	"(KnowledgeTenantServiceHideLibraryRequest\x12(\n" +
 	"\n" +
 	"library_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tlibraryId\x12;\n" +
@@ -13036,7 +13888,7 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12 \n" +
 	"\x06reason\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06reason\x126\n" +
-	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xee\a\n" +
+	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xdd\b\n" +
 	")KnowledgeTenantServiceHideLibraryResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -13060,7 +13912,9 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\x95\x02\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\x95\x02\n" +
 	"*KnowledgeTenantServiceEnableLibraryRequest\x12(\n" +
 	"\n" +
 	"library_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tlibraryId\x12;\n" +
@@ -13068,7 +13922,7 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12 \n" +
 	"\x06reason\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06reason\x126\n" +
-	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xf0\a\n" +
+	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xdf\b\n" +
 	"+KnowledgeTenantServiceEnableLibraryResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -13092,7 +13946,9 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\x96\x02\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\x96\x02\n" +
 	"+KnowledgeTenantServiceDisableLibraryRequest\x12(\n" +
 	"\n" +
 	"library_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tlibraryId\x12;\n" +
@@ -13100,7 +13956,7 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12 \n" +
 	"\x06reason\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06reason\x126\n" +
-	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xf1\a\n" +
+	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xe0\b\n" +
 	",KnowledgeTenantServiceDisableLibraryResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -13124,7 +13980,9 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\x96\x02\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\x96\x02\n" +
 	"+KnowledgeTenantServiceArchiveLibraryRequest\x12(\n" +
 	"\n" +
 	"library_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tlibraryId\x12;\n" +
@@ -13137,7 +13995,7 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"+KnowledgeTenantServiceRestoreLibraryRequest\x12$\n" +
 	"\trecord_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02 \x01R\brecordId\x12$\n" +
 	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x04R\apurpose\"\xf1\a\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x04R\apurpose\"\xe0\b\n" +
 	",KnowledgeTenantServiceRestoreLibraryResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -13161,10 +14019,12 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\xb7\x01\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\xb7\x01\n" +
 	"/KnowledgeTenantServiceSetLibraryAudienceRequest\x12C\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibraryCommandB\x06\xbaH\x03\xc8\x01\x01R\alibrary\x12?\n" +
-	"\baudience\x18\x02 \x01(\v2\x1b.base.knowledge.v1.AudienceB\x06\xbaH\x03\xc8\x01\x01R\baudience\"\xf5\a\n" +
+	"\baudience\x18\x02 \x01(\v2\x1b.base.knowledge.v1.AudienceB\x06\xbaH\x03\xc8\x01\x01R\baudience\"\xe4\b\n" +
 	"0KnowledgeTenantServiceSetLibraryAudienceResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -13188,11 +14048,13 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\xbc\x01\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\xbc\x01\n" +
 	"5KnowledgeTenantServiceTransferLibraryOwnershipRequest\x12C\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibraryCommandB\x06\xbaH\x03\xc8\x01\x01R\alibrary\x12$\n" +
 	"\bstaff_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\astaffId\x12\x18\n" +
-	"\apreview\x18\x03 \x01(\bR\apreview\"\xfb\a\n" +
+	"\apreview\x18\x03 \x01(\bR\apreview\"\xea\b\n" +
 	"6KnowledgeTenantServiceTransferLibraryOwnershipResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -13216,11 +14078,13 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\xb8\x01\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\xb8\x01\n" +
 	"1KnowledgeTenantServiceTakeLibraryOwnershipRequest\x12C\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibraryCommandB\x06\xbaH\x03\xc8\x01\x01R\alibrary\x12$\n" +
 	"\bstaff_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\astaffId\x12\x18\n" +
-	"\apreview\x18\x03 \x01(\bR\apreview\"\xf7\a\n" +
+	"\apreview\x18\x03 \x01(\bR\apreview\"\xe6\b\n" +
 	"2KnowledgeTenantServiceTakeLibraryOwnershipResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -13244,11 +14108,13 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\xd5\x01\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\xd5\x01\n" +
 	".KnowledgeTenantServiceSetLibraryOptionsRequest\x12C\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibraryCommandB\x06\xbaH\x03\xc8\x01\x01R\alibrary\x124\n" +
 	"\x06schema\x18\x02 \x01(\v2\x1c.base.knowledge.v1.SchemaRefR\x06schema\x12(\n" +
-	"\x10query_version_id\x18\x03 \x01(\tR\x0equeryVersionId\"\xf4\a\n" +
+	"\x10query_version_id\x18\x03 \x01(\tR\x0equeryVersionId\"\xe3\b\n" +
 	"/KnowledgeTenantServiceSetLibraryOptionsResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -13272,7 +14138,9 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\x9d\x01\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\x9d\x01\n" +
 	"'KnowledgeTenantServiceListGrantsRequest\x12>\n" +
 	"\x06target\x18\x01 \x01(\v2\x1e.base.knowledge.v1.GrantTargetB\x06\xbaH\x03\xc8\x01\x01R\x06target\x122\n" +
 	"\x04page\x18\x02 \x01(\v2\x1e.base.knowledge.v1.CatalogPageR\x04page\"\x99\x01\n" +
@@ -13807,7 +14675,7 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12 \n" +
 	"\x06reason\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06reason\x126\n" +
-	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xf2\a\n" +
+	"\x12retirement_receipt\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x11retirementReceipt\"\xe1\b\n" +
 	"-KnowledgeTenantServiceActivateBindingResponse\x12;\n" +
 	"\alibrary\x18\x01 \x01(\v2!.base.knowledge.v1.LibrarySummaryR\alibrary\x12=\n" +
 	"\n" +
@@ -13831,7 +14699,9 @@ const file_base_knowledge_v1_message_command_auto_proto_rawDesc = "" +
 	"\vretirements\x18\x11 \x03(\v2\".base.knowledge.v1.RetiringBindingR\vretirements\x12!\n" +
 	"\fmodel_source\x18\x12 \x01(\tR\vmodelSource\x12.\n" +
 	"\x13model_budget_micros\x18\x13 \x01(\x03R\x11modelBudgetMicros\x12/\n" +
-	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\"\x95\x02\n" +
+	"\x13embedding_dimension\x18\x14 \x01(\x05R\x12embeddingDimension\x12.\n" +
+	"\x13strategy_version_id\x18\x15 \x01(\tR\x11strategyVersionId\x12=\n" +
+	"\x1bpending_strategy_version_id\x18\x16 \x01(\tR\x18pendingStrategyVersionId\"\x95\x02\n" +
 	"*KnowledgeTenantServiceRetireBindingRequest\x12(\n" +
 	"\n" +
 	"library_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\tlibraryId\x12;\n" +
@@ -14045,7 +14915,7 @@ func file_base_knowledge_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_base_knowledge_v1_message_command_auto_proto_rawDescData
 }
 
-var file_base_knowledge_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 138)
+var file_base_knowledge_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 144)
 var file_base_knowledge_v1_message_command_auto_proto_goTypes = []any{
 	(*KnowledgePlatformServiceListStrategiesRequest)(nil),             // 0: base.knowledge.v1.KnowledgePlatformServiceListStrategiesRequest
 	(*KnowledgePlatformServiceListStrategiesResponse)(nil),            // 1: base.knowledge.v1.KnowledgePlatformServiceListStrategiesResponse
@@ -14057,505 +14927,516 @@ var file_base_knowledge_v1_message_command_auto_proto_goTypes = []any{
 	(*KnowledgePlatformServiceActivateStrategyVersionResponse)(nil),   // 7: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse
 	(*KnowledgePlatformServiceSetDefaultStrategyRequest)(nil),         // 8: base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyRequest
 	(*KnowledgePlatformServiceSetDefaultStrategyResponse)(nil),        // 9: base.knowledge.v1.KnowledgePlatformServiceSetDefaultStrategyResponse
-	(*KnowledgePlatformServiceSetStrategyEnabledRequest)(nil),         // 10: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledRequest
-	(*KnowledgePlatformServiceSetStrategyEnabledResponse)(nil),        // 11: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse
-	(*KnowledgePlatformServiceListTenantJobsRequest)(nil),             // 12: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsRequest
-	(*KnowledgePlatformServiceListTenantJobsResponse)(nil),            // 13: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsResponse
-	(*KnowledgePlatformServiceRetryTenantJobRequest)(nil),             // 14: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobRequest
-	(*KnowledgePlatformServiceRetryTenantJobResponse)(nil),            // 15: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse
-	(*KnowledgePlatformServiceCancelTenantJobRequest)(nil),            // 16: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobRequest
-	(*KnowledgePlatformServiceCancelTenantJobResponse)(nil),           // 17: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse
-	(*KnowledgeTenantServiceListLibrariesRequest)(nil),                // 18: base.knowledge.v1.KnowledgeTenantServiceListLibrariesRequest
-	(*KnowledgeTenantServiceListLibrariesResponse)(nil),               // 19: base.knowledge.v1.KnowledgeTenantServiceListLibrariesResponse
-	(*KnowledgeTenantServiceListAccessibleLibrariesRequest)(nil),      // 20: base.knowledge.v1.KnowledgeTenantServiceListAccessibleLibrariesRequest
-	(*KnowledgeTenantServiceListAccessibleLibrariesResponse)(nil),     // 21: base.knowledge.v1.KnowledgeTenantServiceListAccessibleLibrariesResponse
-	(*KnowledgeTenantServiceGetLibrarySettingsRequest)(nil),           // 22: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsRequest
-	(*KnowledgeTenantServiceGetLibrarySettingsResponse)(nil),          // 23: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse
-	(*KnowledgeTenantServiceSaveLibraryDraftRequest)(nil),             // 24: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftRequest
-	(*KnowledgeTenantServiceSaveLibraryDraftResponse)(nil),            // 25: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse
-	(*KnowledgeTenantServicePublishLibraryRequest)(nil),               // 26: base.knowledge.v1.KnowledgeTenantServicePublishLibraryRequest
-	(*KnowledgeTenantServicePublishLibraryResponse)(nil),              // 27: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse
-	(*KnowledgeTenantServiceActivateLibraryVersionRequest)(nil),       // 28: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionRequest
-	(*KnowledgeTenantServiceActivateLibraryVersionResponse)(nil),      // 29: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse
-	(*KnowledgeTenantServiceShowLibraryRequest)(nil),                  // 30: base.knowledge.v1.KnowledgeTenantServiceShowLibraryRequest
-	(*KnowledgeTenantServiceShowLibraryResponse)(nil),                 // 31: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse
-	(*KnowledgeTenantServiceHideLibraryRequest)(nil),                  // 32: base.knowledge.v1.KnowledgeTenantServiceHideLibraryRequest
-	(*KnowledgeTenantServiceHideLibraryResponse)(nil),                 // 33: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse
-	(*KnowledgeTenantServiceEnableLibraryRequest)(nil),                // 34: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryRequest
-	(*KnowledgeTenantServiceEnableLibraryResponse)(nil),               // 35: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse
-	(*KnowledgeTenantServiceDisableLibraryRequest)(nil),               // 36: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryRequest
-	(*KnowledgeTenantServiceDisableLibraryResponse)(nil),              // 37: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse
-	(*KnowledgeTenantServiceArchiveLibraryRequest)(nil),               // 38: base.knowledge.v1.KnowledgeTenantServiceArchiveLibraryRequest
-	(*KnowledgeTenantServiceArchiveLibraryResponse)(nil),              // 39: base.knowledge.v1.KnowledgeTenantServiceArchiveLibraryResponse
-	(*KnowledgeTenantServiceRestoreLibraryRequest)(nil),               // 40: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryRequest
-	(*KnowledgeTenantServiceRestoreLibraryResponse)(nil),              // 41: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse
-	(*KnowledgeTenantServiceSetLibraryAudienceRequest)(nil),           // 42: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceRequest
-	(*KnowledgeTenantServiceSetLibraryAudienceResponse)(nil),          // 43: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse
-	(*KnowledgeTenantServiceTransferLibraryOwnershipRequest)(nil),     // 44: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipRequest
-	(*KnowledgeTenantServiceTransferLibraryOwnershipResponse)(nil),    // 45: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse
-	(*KnowledgeTenantServiceTakeLibraryOwnershipRequest)(nil),         // 46: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipRequest
-	(*KnowledgeTenantServiceTakeLibraryOwnershipResponse)(nil),        // 47: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse
-	(*KnowledgeTenantServiceSetLibraryOptionsRequest)(nil),            // 48: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsRequest
-	(*KnowledgeTenantServiceSetLibraryOptionsResponse)(nil),           // 49: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse
-	(*KnowledgeTenantServiceListGrantsRequest)(nil),                   // 50: base.knowledge.v1.KnowledgeTenantServiceListGrantsRequest
-	(*KnowledgeTenantServiceListGrantsResponse)(nil),                  // 51: base.knowledge.v1.KnowledgeTenantServiceListGrantsResponse
-	(*KnowledgeTenantServiceGrantAccessRequest)(nil),                  // 52: base.knowledge.v1.KnowledgeTenantServiceGrantAccessRequest
-	(*KnowledgeTenantServiceGrantAccessResponse)(nil),                 // 53: base.knowledge.v1.KnowledgeTenantServiceGrantAccessResponse
-	(*KnowledgeTenantServiceRevokeAccessRequest)(nil),                 // 54: base.knowledge.v1.KnowledgeTenantServiceRevokeAccessRequest
-	(*KnowledgeTenantServiceRevokeAccessResponse)(nil),                // 55: base.knowledge.v1.KnowledgeTenantServiceRevokeAccessResponse
-	(*KnowledgeTenantServiceListCategoriesRequest)(nil),               // 56: base.knowledge.v1.KnowledgeTenantServiceListCategoriesRequest
-	(*KnowledgeTenantServiceListCategoriesResponse)(nil),              // 57: base.knowledge.v1.KnowledgeTenantServiceListCategoriesResponse
-	(*KnowledgeTenantServiceSaveCategoryRequest)(nil),                 // 58: base.knowledge.v1.KnowledgeTenantServiceSaveCategoryRequest
-	(*KnowledgeTenantServiceSaveCategoryResponse)(nil),                // 59: base.knowledge.v1.KnowledgeTenantServiceSaveCategoryResponse
-	(*KnowledgeTenantServiceDeleteCategoryRequest)(nil),               // 60: base.knowledge.v1.KnowledgeTenantServiceDeleteCategoryRequest
-	(*KnowledgeTenantServiceDeleteCategoryResponse)(nil),              // 61: base.knowledge.v1.KnowledgeTenantServiceDeleteCategoryResponse
-	(*KnowledgeTenantServiceListTemplatesRequest)(nil),                // 62: base.knowledge.v1.KnowledgeTenantServiceListTemplatesRequest
-	(*KnowledgeTenantServiceListTemplatesResponse)(nil),               // 63: base.knowledge.v1.KnowledgeTenantServiceListTemplatesResponse
-	(*KnowledgeTenantServiceSaveTemplateDraftRequest)(nil),            // 64: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftRequest
-	(*KnowledgeTenantServiceSaveTemplateDraftResponse)(nil),           // 65: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftResponse
-	(*KnowledgeTenantServicePublishTemplateRequest)(nil),              // 66: base.knowledge.v1.KnowledgeTenantServicePublishTemplateRequest
-	(*KnowledgeTenantServicePublishTemplateResponse)(nil),             // 67: base.knowledge.v1.KnowledgeTenantServicePublishTemplateResponse
-	(*KnowledgeTenantServiceSetTemplateAudienceRequest)(nil),          // 68: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceRequest
-	(*KnowledgeTenantServiceSetTemplateAudienceResponse)(nil),         // 69: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceResponse
-	(*KnowledgeTenantServiceListDocumentsRequest)(nil),                // 70: base.knowledge.v1.KnowledgeTenantServiceListDocumentsRequest
-	(*KnowledgeTenantServiceListDocumentsResponse)(nil),               // 71: base.knowledge.v1.KnowledgeTenantServiceListDocumentsResponse
-	(*KnowledgeTenantServiceListDocumentVersionsRequest)(nil),         // 72: base.knowledge.v1.KnowledgeTenantServiceListDocumentVersionsRequest
-	(*KnowledgeTenantServiceListDocumentVersionsResponse)(nil),        // 73: base.knowledge.v1.KnowledgeTenantServiceListDocumentVersionsResponse
-	(*KnowledgeTenantServiceReadDocumentDraftRequest)(nil),            // 74: base.knowledge.v1.KnowledgeTenantServiceReadDocumentDraftRequest
-	(*KnowledgeTenantServiceReadDocumentDraftResponse)(nil),           // 75: base.knowledge.v1.KnowledgeTenantServiceReadDocumentDraftResponse
-	(*KnowledgeTenantServiceSaveDocumentDraftRequest)(nil),            // 76: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest
-	(*KnowledgeTenantServiceSaveDocumentDraftResponse)(nil),           // 77: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse
-	(*KnowledgeTenantServicePrepareDocumentRequest)(nil),              // 78: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentRequest
-	(*KnowledgeTenantServicePrepareDocumentResponse)(nil),             // 79: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentResponse
-	(*KnowledgeTenantServicePublishDocumentRequest)(nil),              // 80: base.knowledge.v1.KnowledgeTenantServicePublishDocumentRequest
-	(*KnowledgeTenantServicePublishDocumentResponse)(nil),             // 81: base.knowledge.v1.KnowledgeTenantServicePublishDocumentResponse
-	(*KnowledgeTenantServiceWithdrawDocumentRequest)(nil),             // 82: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentRequest
-	(*KnowledgeTenantServiceWithdrawDocumentResponse)(nil),            // 83: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse
-	(*KnowledgeTenantServiceDiscardDocumentDraftRequest)(nil),         // 84: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftRequest
-	(*KnowledgeTenantServiceDiscardDocumentDraftResponse)(nil),        // 85: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse
-	(*KnowledgeTenantServiceActivateDocumentVersionRequest)(nil),      // 86: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionRequest
-	(*KnowledgeTenantServiceActivateDocumentVersionResponse)(nil),     // 87: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionResponse
-	(*KnowledgeTenantServiceDeleteDocumentRequest)(nil),               // 88: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentRequest
-	(*KnowledgeTenantServiceDeleteDocumentResponse)(nil),              // 89: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentResponse
-	(*KnowledgeTenantServiceReadDocumentOriginalRequest)(nil),         // 90: base.knowledge.v1.KnowledgeTenantServiceReadDocumentOriginalRequest
-	(*KnowledgeTenantServiceReadDocumentOriginalResponse)(nil),        // 91: base.knowledge.v1.KnowledgeTenantServiceReadDocumentOriginalResponse
-	(*KnowledgeTenantServiceDownloadDocumentOriginalRequest)(nil),     // 92: base.knowledge.v1.KnowledgeTenantServiceDownloadDocumentOriginalRequest
-	(*KnowledgeTenantServiceDownloadDocumentOriginalResponse)(nil),    // 93: base.knowledge.v1.KnowledgeTenantServiceDownloadDocumentOriginalResponse
-	(*KnowledgeTenantServiceImportPackageRequest)(nil),                // 94: base.knowledge.v1.KnowledgeTenantServiceImportPackageRequest
-	(*KnowledgeTenantServiceImportPackageResponse)(nil),               // 95: base.knowledge.v1.KnowledgeTenantServiceImportPackageResponse
-	(*KnowledgeTenantServiceExportPackageRequest)(nil),                // 96: base.knowledge.v1.KnowledgeTenantServiceExportPackageRequest
-	(*KnowledgeTenantServiceExportPackageResponse)(nil),               // 97: base.knowledge.v1.KnowledgeTenantServiceExportPackageResponse
-	(*KnowledgeTenantServiceListConnectionsRequest)(nil),              // 98: base.knowledge.v1.KnowledgeTenantServiceListConnectionsRequest
-	(*KnowledgeTenantServiceListConnectionsResponse)(nil),             // 99: base.knowledge.v1.KnowledgeTenantServiceListConnectionsResponse
-	(*KnowledgeTenantServiceSaveConnectionDraftRequest)(nil),          // 100: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftRequest
-	(*KnowledgeTenantServiceSaveConnectionDraftResponse)(nil),         // 101: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse
-	(*KnowledgeTenantServicePublishConnectionRequest)(nil),            // 102: base.knowledge.v1.KnowledgeTenantServicePublishConnectionRequest
-	(*KnowledgeTenantServicePublishConnectionResponse)(nil),           // 103: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse
-	(*KnowledgeTenantServiceTransferConnectionOwnershipRequest)(nil),  // 104: base.knowledge.v1.KnowledgeTenantServiceTransferConnectionOwnershipRequest
-	(*KnowledgeTenantServiceTransferConnectionOwnershipResponse)(nil), // 105: base.knowledge.v1.KnowledgeTenantServiceTransferConnectionOwnershipResponse
-	(*KnowledgeTenantServiceTakeConnectionOwnershipRequest)(nil),      // 106: base.knowledge.v1.KnowledgeTenantServiceTakeConnectionOwnershipRequest
-	(*KnowledgeTenantServiceTakeConnectionOwnershipResponse)(nil),     // 107: base.knowledge.v1.KnowledgeTenantServiceTakeConnectionOwnershipResponse
-	(*KnowledgeTenantServiceRotateConnectionCredentialRequest)(nil),   // 108: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialRequest
-	(*KnowledgeTenantServiceRotateConnectionCredentialResponse)(nil),  // 109: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse
-	(*KnowledgeTenantServiceSetConnectionEnabledRequest)(nil),         // 110: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledRequest
-	(*KnowledgeTenantServiceSetConnectionEnabledResponse)(nil),        // 111: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse
-	(*KnowledgeTenantServiceProbeTargetRequest)(nil),                  // 112: base.knowledge.v1.KnowledgeTenantServiceProbeTargetRequest
-	(*KnowledgeTenantServiceProbeTargetResponse)(nil),                 // 113: base.knowledge.v1.KnowledgeTenantServiceProbeTargetResponse
-	(*KnowledgeTenantServicePrepareBindingRequest)(nil),               // 114: base.knowledge.v1.KnowledgeTenantServicePrepareBindingRequest
-	(*KnowledgeTenantServicePrepareBindingResponse)(nil),              // 115: base.knowledge.v1.KnowledgeTenantServicePrepareBindingResponse
-	(*KnowledgeTenantServiceActivateBindingRequest)(nil),              // 116: base.knowledge.v1.KnowledgeTenantServiceActivateBindingRequest
-	(*KnowledgeTenantServiceActivateBindingResponse)(nil),             // 117: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse
-	(*KnowledgeTenantServiceRetireBindingRequest)(nil),                // 118: base.knowledge.v1.KnowledgeTenantServiceRetireBindingRequest
-	(*KnowledgeTenantServiceRetireBindingResponse)(nil),               // 119: base.knowledge.v1.KnowledgeTenantServiceRetireBindingResponse
-	(*KnowledgeTenantServiceListOptionsRequest)(nil),                  // 120: base.knowledge.v1.KnowledgeTenantServiceListOptionsRequest
-	(*KnowledgeTenantServiceListOptionsResponse)(nil),                 // 121: base.knowledge.v1.KnowledgeTenantServiceListOptionsResponse
-	(*KnowledgeTenantServiceListJobsRequest)(nil),                     // 122: base.knowledge.v1.KnowledgeTenantServiceListJobsRequest
-	(*KnowledgeTenantServiceListJobsResponse)(nil),                    // 123: base.knowledge.v1.KnowledgeTenantServiceListJobsResponse
-	(*KnowledgeTenantServiceRetryJobRequest)(nil),                     // 124: base.knowledge.v1.KnowledgeTenantServiceRetryJobRequest
-	(*KnowledgeTenantServiceRetryJobResponse)(nil),                    // 125: base.knowledge.v1.KnowledgeTenantServiceRetryJobResponse
-	(*KnowledgeTenantServiceCancelJobRequest)(nil),                    // 126: base.knowledge.v1.KnowledgeTenantServiceCancelJobRequest
-	(*KnowledgeTenantServiceCancelJobResponse)(nil),                   // 127: base.knowledge.v1.KnowledgeTenantServiceCancelJobResponse
-	(*KnowledgeTenantServiceSearchEvidenceRequest)(nil),               // 128: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceRequest
-	(*KnowledgeTenantServiceSearchEvidenceResponse)(nil),              // 129: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceResponse
-	(*KnowledgeTenantServiceCreateUploadCredentialRequest)(nil),       // 130: base.knowledge.v1.KnowledgeTenantServiceCreateUploadCredentialRequest
-	(*KnowledgeTenantServiceCreateUploadCredentialResponse)(nil),      // 131: base.knowledge.v1.KnowledgeTenantServiceCreateUploadCredentialResponse
-	(*KnowledgeTenantServiceGetOutlineRequest)(nil),                   // 132: base.knowledge.v1.KnowledgeTenantServiceGetOutlineRequest
-	(*KnowledgeTenantServiceGetOutlineResponse)(nil),                  // 133: base.knowledge.v1.KnowledgeTenantServiceGetOutlineResponse
-	(*KnowledgeTenantServiceReadNodesRequest)(nil),                    // 134: base.knowledge.v1.KnowledgeTenantServiceReadNodesRequest
-	(*KnowledgeTenantServiceReadNodesResponse)(nil),                   // 135: base.knowledge.v1.KnowledgeTenantServiceReadNodesResponse
-	(*KnowledgeTenantServiceResolveCitationRequest)(nil),              // 136: base.knowledge.v1.KnowledgeTenantServiceResolveCitationRequest
-	(*KnowledgeTenantServiceResolveCitationResponse)(nil),             // 137: base.knowledge.v1.KnowledgeTenantServiceResolveCitationResponse
-	(*StrategyView)(nil),          // 138: base.knowledge.v1.StrategyView
-	(*StrategySpec)(nil),          // 139: base.knowledge.v1.StrategySpec
-	(*WriteGuard)(nil),            // 140: base.knowledge.v1.WriteGuard
-	(*EditionRef)(nil),            // 141: base.knowledge.v1.EditionRef
-	(*CatalogPage)(nil),           // 142: base.knowledge.v1.CatalogPage
-	(*JobView)(nil),               // 143: base.knowledge.v1.JobView
-	(*timestamppb.Timestamp)(nil), // 144: google.protobuf.Timestamp
-	(*StageView)(nil),             // 145: base.knowledge.v1.StageView
-	(*LibrarySummary)(nil),        // 146: base.knowledge.v1.LibrarySummary
-	(*LibraryInfo)(nil),           // 147: base.knowledge.v1.LibraryInfo
-	(*Audience)(nil),              // 148: base.knowledge.v1.Audience
-	(*SchemaRef)(nil),             // 149: base.knowledge.v1.SchemaRef
-	(*Destination)(nil),           // 150: base.knowledge.v1.Destination
-	(*SchemaField)(nil),           // 151: base.knowledge.v1.SchemaField
-	(*RetiringBinding)(nil),       // 152: base.knowledge.v1.RetiringBinding
-	(*LibraryCommand)(nil),        // 153: base.knowledge.v1.LibraryCommand
-	(*GrantTarget)(nil),           // 154: base.knowledge.v1.GrantTarget
-	(*GrantItem)(nil),             // 155: base.knowledge.v1.GrantItem
-	(*CategoryEntry)(nil),         // 156: base.knowledge.v1.CategoryEntry
-	(*TemplateView)(nil),          // 157: base.knowledge.v1.TemplateView
-	(*DocView)(nil),               // 158: base.knowledge.v1.DocView
-	(*LibraryRef)(nil),            // 159: base.knowledge.v1.LibraryRef
-	(*structpb.Struct)(nil),       // 160: google.protobuf.Struct
-	(*ProcessingOptions)(nil),     // 161: base.knowledge.v1.ProcessingOptions
-	(*ConnectionView)(nil),        // 162: base.knowledge.v1.ConnectionView
-	(*ProviderAccount)(nil),       // 163: base.knowledge.v1.ProviderAccount
-	(*ConnectionPolicy)(nil),      // 164: base.knowledge.v1.ConnectionPolicy
-	(*ConnectionRef)(nil),         // 165: base.knowledge.v1.ConnectionRef
-	(*Capability)(nil),            // 166: base.knowledge.v1.Capability
-	(*CatalogOption)(nil),         // 167: base.knowledge.v1.CatalogOption
-	(*LibrarySelection)(nil),      // 168: base.knowledge.v1.LibrarySelection
-	(*Citation)(nil),              // 169: base.knowledge.v1.Citation
-	(*Evidence)(nil),              // 170: base.knowledge.v1.Evidence
+	(*KnowledgePlatformServicePreviewStrategyChangeRequest)(nil),      // 10: base.knowledge.v1.KnowledgePlatformServicePreviewStrategyChangeRequest
+	(*KnowledgePlatformServicePreviewStrategyChangeResponse)(nil),     // 11: base.knowledge.v1.KnowledgePlatformServicePreviewStrategyChangeResponse
+	(*KnowledgePlatformServiceGetStrategyChangeRequest)(nil),          // 12: base.knowledge.v1.KnowledgePlatformServiceGetStrategyChangeRequest
+	(*KnowledgePlatformServiceGetStrategyChangeResponse)(nil),         // 13: base.knowledge.v1.KnowledgePlatformServiceGetStrategyChangeResponse
+	(*KnowledgePlatformServiceSetStrategyEnabledRequest)(nil),         // 14: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledRequest
+	(*KnowledgePlatformServiceSetStrategyEnabledResponse)(nil),        // 15: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse
+	(*KnowledgePlatformServiceListTenantJobsRequest)(nil),             // 16: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsRequest
+	(*KnowledgePlatformServiceListTenantJobsResponse)(nil),            // 17: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsResponse
+	(*KnowledgePlatformServiceRetryTenantJobRequest)(nil),             // 18: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobRequest
+	(*KnowledgePlatformServiceRetryTenantJobResponse)(nil),            // 19: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse
+	(*KnowledgePlatformServiceCancelTenantJobRequest)(nil),            // 20: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobRequest
+	(*KnowledgePlatformServiceCancelTenantJobResponse)(nil),           // 21: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse
+	(*KnowledgeTenantServiceListLibrariesRequest)(nil),                // 22: base.knowledge.v1.KnowledgeTenantServiceListLibrariesRequest
+	(*KnowledgeTenantServiceListLibrariesResponse)(nil),               // 23: base.knowledge.v1.KnowledgeTenantServiceListLibrariesResponse
+	(*KnowledgeTenantServiceListAccessibleLibrariesRequest)(nil),      // 24: base.knowledge.v1.KnowledgeTenantServiceListAccessibleLibrariesRequest
+	(*KnowledgeTenantServiceListAccessibleLibrariesResponse)(nil),     // 25: base.knowledge.v1.KnowledgeTenantServiceListAccessibleLibrariesResponse
+	(*KnowledgeTenantServiceGetLibrarySettingsRequest)(nil),           // 26: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsRequest
+	(*KnowledgeTenantServiceGetLibrarySettingsResponse)(nil),          // 27: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse
+	(*KnowledgeTenantServiceListStrategyUsesRequest)(nil),             // 28: base.knowledge.v1.KnowledgeTenantServiceListStrategyUsesRequest
+	(*KnowledgeTenantServiceListStrategyUsesResponse)(nil),            // 29: base.knowledge.v1.KnowledgeTenantServiceListStrategyUsesResponse
+	(*KnowledgeTenantServiceSaveLibraryDraftRequest)(nil),             // 30: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftRequest
+	(*KnowledgeTenantServiceSaveLibraryDraftResponse)(nil),            // 31: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse
+	(*KnowledgeTenantServicePublishLibraryRequest)(nil),               // 32: base.knowledge.v1.KnowledgeTenantServicePublishLibraryRequest
+	(*KnowledgeTenantServicePublishLibraryResponse)(nil),              // 33: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse
+	(*KnowledgeTenantServiceActivateLibraryVersionRequest)(nil),       // 34: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionRequest
+	(*KnowledgeTenantServiceActivateLibraryVersionResponse)(nil),      // 35: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse
+	(*KnowledgeTenantServiceShowLibraryRequest)(nil),                  // 36: base.knowledge.v1.KnowledgeTenantServiceShowLibraryRequest
+	(*KnowledgeTenantServiceShowLibraryResponse)(nil),                 // 37: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse
+	(*KnowledgeTenantServiceHideLibraryRequest)(nil),                  // 38: base.knowledge.v1.KnowledgeTenantServiceHideLibraryRequest
+	(*KnowledgeTenantServiceHideLibraryResponse)(nil),                 // 39: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse
+	(*KnowledgeTenantServiceEnableLibraryRequest)(nil),                // 40: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryRequest
+	(*KnowledgeTenantServiceEnableLibraryResponse)(nil),               // 41: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse
+	(*KnowledgeTenantServiceDisableLibraryRequest)(nil),               // 42: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryRequest
+	(*KnowledgeTenantServiceDisableLibraryResponse)(nil),              // 43: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse
+	(*KnowledgeTenantServiceArchiveLibraryRequest)(nil),               // 44: base.knowledge.v1.KnowledgeTenantServiceArchiveLibraryRequest
+	(*KnowledgeTenantServiceArchiveLibraryResponse)(nil),              // 45: base.knowledge.v1.KnowledgeTenantServiceArchiveLibraryResponse
+	(*KnowledgeTenantServiceRestoreLibraryRequest)(nil),               // 46: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryRequest
+	(*KnowledgeTenantServiceRestoreLibraryResponse)(nil),              // 47: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse
+	(*KnowledgeTenantServiceSetLibraryAudienceRequest)(nil),           // 48: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceRequest
+	(*KnowledgeTenantServiceSetLibraryAudienceResponse)(nil),          // 49: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse
+	(*KnowledgeTenantServiceTransferLibraryOwnershipRequest)(nil),     // 50: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipRequest
+	(*KnowledgeTenantServiceTransferLibraryOwnershipResponse)(nil),    // 51: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse
+	(*KnowledgeTenantServiceTakeLibraryOwnershipRequest)(nil),         // 52: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipRequest
+	(*KnowledgeTenantServiceTakeLibraryOwnershipResponse)(nil),        // 53: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse
+	(*KnowledgeTenantServiceSetLibraryOptionsRequest)(nil),            // 54: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsRequest
+	(*KnowledgeTenantServiceSetLibraryOptionsResponse)(nil),           // 55: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse
+	(*KnowledgeTenantServiceListGrantsRequest)(nil),                   // 56: base.knowledge.v1.KnowledgeTenantServiceListGrantsRequest
+	(*KnowledgeTenantServiceListGrantsResponse)(nil),                  // 57: base.knowledge.v1.KnowledgeTenantServiceListGrantsResponse
+	(*KnowledgeTenantServiceGrantAccessRequest)(nil),                  // 58: base.knowledge.v1.KnowledgeTenantServiceGrantAccessRequest
+	(*KnowledgeTenantServiceGrantAccessResponse)(nil),                 // 59: base.knowledge.v1.KnowledgeTenantServiceGrantAccessResponse
+	(*KnowledgeTenantServiceRevokeAccessRequest)(nil),                 // 60: base.knowledge.v1.KnowledgeTenantServiceRevokeAccessRequest
+	(*KnowledgeTenantServiceRevokeAccessResponse)(nil),                // 61: base.knowledge.v1.KnowledgeTenantServiceRevokeAccessResponse
+	(*KnowledgeTenantServiceListCategoriesRequest)(nil),               // 62: base.knowledge.v1.KnowledgeTenantServiceListCategoriesRequest
+	(*KnowledgeTenantServiceListCategoriesResponse)(nil),              // 63: base.knowledge.v1.KnowledgeTenantServiceListCategoriesResponse
+	(*KnowledgeTenantServiceSaveCategoryRequest)(nil),                 // 64: base.knowledge.v1.KnowledgeTenantServiceSaveCategoryRequest
+	(*KnowledgeTenantServiceSaveCategoryResponse)(nil),                // 65: base.knowledge.v1.KnowledgeTenantServiceSaveCategoryResponse
+	(*KnowledgeTenantServiceDeleteCategoryRequest)(nil),               // 66: base.knowledge.v1.KnowledgeTenantServiceDeleteCategoryRequest
+	(*KnowledgeTenantServiceDeleteCategoryResponse)(nil),              // 67: base.knowledge.v1.KnowledgeTenantServiceDeleteCategoryResponse
+	(*KnowledgeTenantServiceListTemplatesRequest)(nil),                // 68: base.knowledge.v1.KnowledgeTenantServiceListTemplatesRequest
+	(*KnowledgeTenantServiceListTemplatesResponse)(nil),               // 69: base.knowledge.v1.KnowledgeTenantServiceListTemplatesResponse
+	(*KnowledgeTenantServiceSaveTemplateDraftRequest)(nil),            // 70: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftRequest
+	(*KnowledgeTenantServiceSaveTemplateDraftResponse)(nil),           // 71: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftResponse
+	(*KnowledgeTenantServicePublishTemplateRequest)(nil),              // 72: base.knowledge.v1.KnowledgeTenantServicePublishTemplateRequest
+	(*KnowledgeTenantServicePublishTemplateResponse)(nil),             // 73: base.knowledge.v1.KnowledgeTenantServicePublishTemplateResponse
+	(*KnowledgeTenantServiceSetTemplateAudienceRequest)(nil),          // 74: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceRequest
+	(*KnowledgeTenantServiceSetTemplateAudienceResponse)(nil),         // 75: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceResponse
+	(*KnowledgeTenantServiceListDocumentsRequest)(nil),                // 76: base.knowledge.v1.KnowledgeTenantServiceListDocumentsRequest
+	(*KnowledgeTenantServiceListDocumentsResponse)(nil),               // 77: base.knowledge.v1.KnowledgeTenantServiceListDocumentsResponse
+	(*KnowledgeTenantServiceListDocumentVersionsRequest)(nil),         // 78: base.knowledge.v1.KnowledgeTenantServiceListDocumentVersionsRequest
+	(*KnowledgeTenantServiceListDocumentVersionsResponse)(nil),        // 79: base.knowledge.v1.KnowledgeTenantServiceListDocumentVersionsResponse
+	(*KnowledgeTenantServiceReadDocumentDraftRequest)(nil),            // 80: base.knowledge.v1.KnowledgeTenantServiceReadDocumentDraftRequest
+	(*KnowledgeTenantServiceReadDocumentDraftResponse)(nil),           // 81: base.knowledge.v1.KnowledgeTenantServiceReadDocumentDraftResponse
+	(*KnowledgeTenantServiceSaveDocumentDraftRequest)(nil),            // 82: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest
+	(*KnowledgeTenantServiceSaveDocumentDraftResponse)(nil),           // 83: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse
+	(*KnowledgeTenantServicePrepareDocumentRequest)(nil),              // 84: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentRequest
+	(*KnowledgeTenantServicePrepareDocumentResponse)(nil),             // 85: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentResponse
+	(*KnowledgeTenantServicePublishDocumentRequest)(nil),              // 86: base.knowledge.v1.KnowledgeTenantServicePublishDocumentRequest
+	(*KnowledgeTenantServicePublishDocumentResponse)(nil),             // 87: base.knowledge.v1.KnowledgeTenantServicePublishDocumentResponse
+	(*KnowledgeTenantServiceWithdrawDocumentRequest)(nil),             // 88: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentRequest
+	(*KnowledgeTenantServiceWithdrawDocumentResponse)(nil),            // 89: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse
+	(*KnowledgeTenantServiceDiscardDocumentDraftRequest)(nil),         // 90: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftRequest
+	(*KnowledgeTenantServiceDiscardDocumentDraftResponse)(nil),        // 91: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse
+	(*KnowledgeTenantServiceActivateDocumentVersionRequest)(nil),      // 92: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionRequest
+	(*KnowledgeTenantServiceActivateDocumentVersionResponse)(nil),     // 93: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionResponse
+	(*KnowledgeTenantServiceDeleteDocumentRequest)(nil),               // 94: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentRequest
+	(*KnowledgeTenantServiceDeleteDocumentResponse)(nil),              // 95: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentResponse
+	(*KnowledgeTenantServiceReadDocumentOriginalRequest)(nil),         // 96: base.knowledge.v1.KnowledgeTenantServiceReadDocumentOriginalRequest
+	(*KnowledgeTenantServiceReadDocumentOriginalResponse)(nil),        // 97: base.knowledge.v1.KnowledgeTenantServiceReadDocumentOriginalResponse
+	(*KnowledgeTenantServiceDownloadDocumentOriginalRequest)(nil),     // 98: base.knowledge.v1.KnowledgeTenantServiceDownloadDocumentOriginalRequest
+	(*KnowledgeTenantServiceDownloadDocumentOriginalResponse)(nil),    // 99: base.knowledge.v1.KnowledgeTenantServiceDownloadDocumentOriginalResponse
+	(*KnowledgeTenantServiceImportPackageRequest)(nil),                // 100: base.knowledge.v1.KnowledgeTenantServiceImportPackageRequest
+	(*KnowledgeTenantServiceImportPackageResponse)(nil),               // 101: base.knowledge.v1.KnowledgeTenantServiceImportPackageResponse
+	(*KnowledgeTenantServiceExportPackageRequest)(nil),                // 102: base.knowledge.v1.KnowledgeTenantServiceExportPackageRequest
+	(*KnowledgeTenantServiceExportPackageResponse)(nil),               // 103: base.knowledge.v1.KnowledgeTenantServiceExportPackageResponse
+	(*KnowledgeTenantServiceListConnectionsRequest)(nil),              // 104: base.knowledge.v1.KnowledgeTenantServiceListConnectionsRequest
+	(*KnowledgeTenantServiceListConnectionsResponse)(nil),             // 105: base.knowledge.v1.KnowledgeTenantServiceListConnectionsResponse
+	(*KnowledgeTenantServiceSaveConnectionDraftRequest)(nil),          // 106: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftRequest
+	(*KnowledgeTenantServiceSaveConnectionDraftResponse)(nil),         // 107: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse
+	(*KnowledgeTenantServicePublishConnectionRequest)(nil),            // 108: base.knowledge.v1.KnowledgeTenantServicePublishConnectionRequest
+	(*KnowledgeTenantServicePublishConnectionResponse)(nil),           // 109: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse
+	(*KnowledgeTenantServiceTransferConnectionOwnershipRequest)(nil),  // 110: base.knowledge.v1.KnowledgeTenantServiceTransferConnectionOwnershipRequest
+	(*KnowledgeTenantServiceTransferConnectionOwnershipResponse)(nil), // 111: base.knowledge.v1.KnowledgeTenantServiceTransferConnectionOwnershipResponse
+	(*KnowledgeTenantServiceTakeConnectionOwnershipRequest)(nil),      // 112: base.knowledge.v1.KnowledgeTenantServiceTakeConnectionOwnershipRequest
+	(*KnowledgeTenantServiceTakeConnectionOwnershipResponse)(nil),     // 113: base.knowledge.v1.KnowledgeTenantServiceTakeConnectionOwnershipResponse
+	(*KnowledgeTenantServiceRotateConnectionCredentialRequest)(nil),   // 114: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialRequest
+	(*KnowledgeTenantServiceRotateConnectionCredentialResponse)(nil),  // 115: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse
+	(*KnowledgeTenantServiceSetConnectionEnabledRequest)(nil),         // 116: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledRequest
+	(*KnowledgeTenantServiceSetConnectionEnabledResponse)(nil),        // 117: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse
+	(*KnowledgeTenantServiceProbeTargetRequest)(nil),                  // 118: base.knowledge.v1.KnowledgeTenantServiceProbeTargetRequest
+	(*KnowledgeTenantServiceProbeTargetResponse)(nil),                 // 119: base.knowledge.v1.KnowledgeTenantServiceProbeTargetResponse
+	(*KnowledgeTenantServicePrepareBindingRequest)(nil),               // 120: base.knowledge.v1.KnowledgeTenantServicePrepareBindingRequest
+	(*KnowledgeTenantServicePrepareBindingResponse)(nil),              // 121: base.knowledge.v1.KnowledgeTenantServicePrepareBindingResponse
+	(*KnowledgeTenantServiceActivateBindingRequest)(nil),              // 122: base.knowledge.v1.KnowledgeTenantServiceActivateBindingRequest
+	(*KnowledgeTenantServiceActivateBindingResponse)(nil),             // 123: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse
+	(*KnowledgeTenantServiceRetireBindingRequest)(nil),                // 124: base.knowledge.v1.KnowledgeTenantServiceRetireBindingRequest
+	(*KnowledgeTenantServiceRetireBindingResponse)(nil),               // 125: base.knowledge.v1.KnowledgeTenantServiceRetireBindingResponse
+	(*KnowledgeTenantServiceListOptionsRequest)(nil),                  // 126: base.knowledge.v1.KnowledgeTenantServiceListOptionsRequest
+	(*KnowledgeTenantServiceListOptionsResponse)(nil),                 // 127: base.knowledge.v1.KnowledgeTenantServiceListOptionsResponse
+	(*KnowledgeTenantServiceListJobsRequest)(nil),                     // 128: base.knowledge.v1.KnowledgeTenantServiceListJobsRequest
+	(*KnowledgeTenantServiceListJobsResponse)(nil),                    // 129: base.knowledge.v1.KnowledgeTenantServiceListJobsResponse
+	(*KnowledgeTenantServiceRetryJobRequest)(nil),                     // 130: base.knowledge.v1.KnowledgeTenantServiceRetryJobRequest
+	(*KnowledgeTenantServiceRetryJobResponse)(nil),                    // 131: base.knowledge.v1.KnowledgeTenantServiceRetryJobResponse
+	(*KnowledgeTenantServiceCancelJobRequest)(nil),                    // 132: base.knowledge.v1.KnowledgeTenantServiceCancelJobRequest
+	(*KnowledgeTenantServiceCancelJobResponse)(nil),                   // 133: base.knowledge.v1.KnowledgeTenantServiceCancelJobResponse
+	(*KnowledgeTenantServiceSearchEvidenceRequest)(nil),               // 134: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceRequest
+	(*KnowledgeTenantServiceSearchEvidenceResponse)(nil),              // 135: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceResponse
+	(*KnowledgeTenantServiceCreateUploadCredentialRequest)(nil),       // 136: base.knowledge.v1.KnowledgeTenantServiceCreateUploadCredentialRequest
+	(*KnowledgeTenantServiceCreateUploadCredentialResponse)(nil),      // 137: base.knowledge.v1.KnowledgeTenantServiceCreateUploadCredentialResponse
+	(*KnowledgeTenantServiceGetOutlineRequest)(nil),                   // 138: base.knowledge.v1.KnowledgeTenantServiceGetOutlineRequest
+	(*KnowledgeTenantServiceGetOutlineResponse)(nil),                  // 139: base.knowledge.v1.KnowledgeTenantServiceGetOutlineResponse
+	(*KnowledgeTenantServiceReadNodesRequest)(nil),                    // 140: base.knowledge.v1.KnowledgeTenantServiceReadNodesRequest
+	(*KnowledgeTenantServiceReadNodesResponse)(nil),                   // 141: base.knowledge.v1.KnowledgeTenantServiceReadNodesResponse
+	(*KnowledgeTenantServiceResolveCitationRequest)(nil),              // 142: base.knowledge.v1.KnowledgeTenantServiceResolveCitationRequest
+	(*KnowledgeTenantServiceResolveCitationResponse)(nil),             // 143: base.knowledge.v1.KnowledgeTenantServiceResolveCitationResponse
+	(*StrategyView)(nil),          // 144: base.knowledge.v1.StrategyView
+	(*StrategySpec)(nil),          // 145: base.knowledge.v1.StrategySpec
+	(*WriteGuard)(nil),            // 146: base.knowledge.v1.WriteGuard
+	(*EditionRef)(nil),            // 147: base.knowledge.v1.EditionRef
+	(*StrategyImpactReason)(nil),  // 148: base.knowledge.v1.StrategyImpactReason
+	(*timestamppb.Timestamp)(nil), // 149: google.protobuf.Timestamp
+	(*CatalogPage)(nil),           // 150: base.knowledge.v1.CatalogPage
+	(*JobView)(nil),               // 151: base.knowledge.v1.JobView
+	(*StageView)(nil),             // 152: base.knowledge.v1.StageView
+	(*LibrarySummary)(nil),        // 153: base.knowledge.v1.LibrarySummary
+	(*LibraryInfo)(nil),           // 154: base.knowledge.v1.LibraryInfo
+	(*Audience)(nil),              // 155: base.knowledge.v1.Audience
+	(*SchemaRef)(nil),             // 156: base.knowledge.v1.SchemaRef
+	(*Destination)(nil),           // 157: base.knowledge.v1.Destination
+	(*SchemaField)(nil),           // 158: base.knowledge.v1.SchemaField
+	(*RetiringBinding)(nil),       // 159: base.knowledge.v1.RetiringBinding
+	(*StrategyUse)(nil),           // 160: base.knowledge.v1.StrategyUse
+	(*LibraryCommand)(nil),        // 161: base.knowledge.v1.LibraryCommand
+	(*GrantTarget)(nil),           // 162: base.knowledge.v1.GrantTarget
+	(*GrantItem)(nil),             // 163: base.knowledge.v1.GrantItem
+	(*CategoryEntry)(nil),         // 164: base.knowledge.v1.CategoryEntry
+	(*TemplateView)(nil),          // 165: base.knowledge.v1.TemplateView
+	(*DocView)(nil),               // 166: base.knowledge.v1.DocView
+	(*LibraryRef)(nil),            // 167: base.knowledge.v1.LibraryRef
+	(*structpb.Struct)(nil),       // 168: google.protobuf.Struct
+	(*ProcessingOptions)(nil),     // 169: base.knowledge.v1.ProcessingOptions
+	(*ConnectionView)(nil),        // 170: base.knowledge.v1.ConnectionView
+	(*ProviderAccount)(nil),       // 171: base.knowledge.v1.ProviderAccount
+	(*ConnectionPolicy)(nil),      // 172: base.knowledge.v1.ConnectionPolicy
+	(*ConnectionRef)(nil),         // 173: base.knowledge.v1.ConnectionRef
+	(*Capability)(nil),            // 174: base.knowledge.v1.Capability
+	(*CatalogOption)(nil),         // 175: base.knowledge.v1.CatalogOption
+	(*LibrarySelection)(nil),      // 176: base.knowledge.v1.LibrarySelection
+	(*Citation)(nil),              // 177: base.knowledge.v1.Citation
+	(*Evidence)(nil),              // 178: base.knowledge.v1.Evidence
 }
 var file_base_knowledge_v1_message_command_auto_proto_depIdxs = []int32{
-	138, // 0: base.knowledge.v1.KnowledgePlatformServiceListStrategiesResponse.data:type_name -> base.knowledge.v1.StrategyView
-	139, // 1: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftRequest.spec:type_name -> base.knowledge.v1.StrategySpec
-	140, // 2: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	139, // 3: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse.spec:type_name -> base.knowledge.v1.StrategySpec
-	141, // 4: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	141, // 5: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse.published:type_name -> base.knowledge.v1.EditionRef
-	141, // 6: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse.history:type_name -> base.knowledge.v1.EditionRef
-	140, // 7: base.knowledge.v1.KnowledgePlatformServicePublishStrategyRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	139, // 8: base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse.spec:type_name -> base.knowledge.v1.StrategySpec
-	141, // 9: base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	141, // 10: base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse.published:type_name -> base.knowledge.v1.EditionRef
-	141, // 11: base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse.history:type_name -> base.knowledge.v1.EditionRef
-	140, // 12: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	139, // 13: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse.spec:type_name -> base.knowledge.v1.StrategySpec
-	141, // 14: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	141, // 15: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse.published:type_name -> base.knowledge.v1.EditionRef
-	141, // 16: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse.history:type_name -> base.knowledge.v1.EditionRef
-	139, // 17: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse.spec:type_name -> base.knowledge.v1.StrategySpec
-	141, // 18: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	141, // 19: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse.published:type_name -> base.knowledge.v1.EditionRef
-	141, // 20: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse.history:type_name -> base.knowledge.v1.EditionRef
-	142, // 21: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsRequest.page:type_name -> base.knowledge.v1.CatalogPage
-	143, // 22: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsResponse.data:type_name -> base.knowledge.v1.JobView
-	142, // 23: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobRequest.page:type_name -> base.knowledge.v1.CatalogPage
-	144, // 24: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse.run_at:type_name -> google.protobuf.Timestamp
-	144, // 25: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
-	145, // 26: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse.stages:type_name -> base.knowledge.v1.StageView
-	142, // 27: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobRequest.page:type_name -> base.knowledge.v1.CatalogPage
-	144, // 28: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse.run_at:type_name -> google.protobuf.Timestamp
-	144, // 29: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
-	145, // 30: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse.stages:type_name -> base.knowledge.v1.StageView
-	142, // 31: base.knowledge.v1.KnowledgeTenantServiceListLibrariesRequest.page:type_name -> base.knowledge.v1.CatalogPage
-	146, // 32: base.knowledge.v1.KnowledgeTenantServiceListLibrariesResponse.data:type_name -> base.knowledge.v1.LibrarySummary
-	142, // 33: base.knowledge.v1.KnowledgeTenantServiceListAccessibleLibrariesRequest.page:type_name -> base.knowledge.v1.CatalogPage
-	146, // 34: base.knowledge.v1.KnowledgeTenantServiceListAccessibleLibrariesResponse.data:type_name -> base.knowledge.v1.LibrarySummary
-	146, // 35: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 36: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 37: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 38: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 39: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 40: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 41: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 42: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 43: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	147, // 44: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftRequest.info:type_name -> base.knowledge.v1.LibraryInfo
-	140, // 45: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	146, // 46: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 47: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 48: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 49: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 50: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 51: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 52: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 53: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 54: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	140, // 55: base.knowledge.v1.KnowledgeTenantServicePublishLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	146, // 56: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 57: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 58: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 59: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 60: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 61: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 62: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 63: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 64: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	140, // 65: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	146, // 66: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 67: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 68: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 69: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 70: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 71: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 72: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 73: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 74: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	140, // 75: base.knowledge.v1.KnowledgeTenantServiceShowLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	146, // 76: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 77: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 78: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 79: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 80: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 81: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 82: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 83: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 84: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	140, // 85: base.knowledge.v1.KnowledgeTenantServiceHideLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	146, // 86: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 87: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 88: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 89: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 90: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 91: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 92: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 93: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 94: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	140, // 95: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	146, // 96: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 97: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 98: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 99: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 100: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 101: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 102: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 103: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 104: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	140, // 105: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	146, // 106: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 107: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 108: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 109: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 110: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 111: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 112: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 113: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 114: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	140, // 115: base.knowledge.v1.KnowledgeTenantServiceArchiveLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	146, // 116: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 117: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 118: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 119: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 120: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 121: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 122: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 123: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 124: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	153, // 125: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceRequest.library:type_name -> base.knowledge.v1.LibraryCommand
-	148, // 126: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceRequest.audience:type_name -> base.knowledge.v1.Audience
-	146, // 127: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 128: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 129: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 130: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 131: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 132: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 133: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 134: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 135: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	153, // 136: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipRequest.library:type_name -> base.knowledge.v1.LibraryCommand
-	146, // 137: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 138: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 139: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 140: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 141: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 142: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 143: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 144: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 145: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	153, // 146: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipRequest.library:type_name -> base.knowledge.v1.LibraryCommand
-	146, // 147: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 148: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 149: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 150: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 151: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 152: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 153: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 154: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 155: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	153, // 156: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsRequest.library:type_name -> base.knowledge.v1.LibraryCommand
-	149, // 157: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsRequest.schema:type_name -> base.knowledge.v1.SchemaRef
-	146, // 158: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 159: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 160: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 161: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 162: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 163: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 164: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 165: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 166: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	154, // 167: base.knowledge.v1.KnowledgeTenantServiceListGrantsRequest.target:type_name -> base.knowledge.v1.GrantTarget
-	142, // 168: base.knowledge.v1.KnowledgeTenantServiceListGrantsRequest.page:type_name -> base.knowledge.v1.CatalogPage
-	155, // 169: base.knowledge.v1.KnowledgeTenantServiceListGrantsResponse.data:type_name -> base.knowledge.v1.GrantItem
-	154, // 170: base.knowledge.v1.KnowledgeTenantServiceGrantAccessRequest.target:type_name -> base.knowledge.v1.GrantTarget
-	155, // 171: base.knowledge.v1.KnowledgeTenantServiceGrantAccessRequest.grant:type_name -> base.knowledge.v1.GrantItem
-	144, // 172: base.knowledge.v1.KnowledgeTenantServiceGrantAccessResponse.valid_from:type_name -> google.protobuf.Timestamp
-	144, // 173: base.knowledge.v1.KnowledgeTenantServiceGrantAccessResponse.valid_until:type_name -> google.protobuf.Timestamp
-	154, // 174: base.knowledge.v1.KnowledgeTenantServiceRevokeAccessRequest.target:type_name -> base.knowledge.v1.GrantTarget
-	155, // 175: base.knowledge.v1.KnowledgeTenantServiceRevokeAccessRequest.grant:type_name -> base.knowledge.v1.GrantItem
-	156, // 176: base.knowledge.v1.KnowledgeTenantServiceListCategoriesResponse.data:type_name -> base.knowledge.v1.CategoryEntry
-	157, // 177: base.knowledge.v1.KnowledgeTenantServiceListTemplatesResponse.data:type_name -> base.knowledge.v1.TemplateView
-	151, // 178: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftRequest.fields:type_name -> base.knowledge.v1.SchemaField
-	140, // 179: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	151, // 180: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftResponse.fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 181: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftResponse.edition:type_name -> base.knowledge.v1.EditionRef
-	141, // 182: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftResponse.published:type_name -> base.knowledge.v1.EditionRef
-	148, // 183: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftResponse.audience:type_name -> base.knowledge.v1.Audience
-	140, // 184: base.knowledge.v1.KnowledgeTenantServicePublishTemplateRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	151, // 185: base.knowledge.v1.KnowledgeTenantServicePublishTemplateResponse.fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 186: base.knowledge.v1.KnowledgeTenantServicePublishTemplateResponse.edition:type_name -> base.knowledge.v1.EditionRef
-	141, // 187: base.knowledge.v1.KnowledgeTenantServicePublishTemplateResponse.published:type_name -> base.knowledge.v1.EditionRef
-	148, // 188: base.knowledge.v1.KnowledgeTenantServicePublishTemplateResponse.audience:type_name -> base.knowledge.v1.Audience
-	151, // 189: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceResponse.fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 190: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceResponse.edition:type_name -> base.knowledge.v1.EditionRef
-	141, // 191: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceResponse.published:type_name -> base.knowledge.v1.EditionRef
-	148, // 192: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceResponse.audience:type_name -> base.knowledge.v1.Audience
-	142, // 193: base.knowledge.v1.KnowledgeTenantServiceListDocumentsRequest.page:type_name -> base.knowledge.v1.CatalogPage
-	158, // 194: base.knowledge.v1.KnowledgeTenantServiceListDocumentsResponse.data:type_name -> base.knowledge.v1.DocView
-	142, // 195: base.knowledge.v1.KnowledgeTenantServiceListDocumentVersionsRequest.page:type_name -> base.knowledge.v1.CatalogPage
-	158, // 196: base.knowledge.v1.KnowledgeTenantServiceListDocumentVersionsResponse.data:type_name -> base.knowledge.v1.DocView
-	159, // 197: base.knowledge.v1.KnowledgeTenantServiceReadDocumentDraftRequest.library:type_name -> base.knowledge.v1.LibraryRef
-	160, // 198: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest.metadata:type_name -> google.protobuf.Struct
-	144, // 199: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest.effective_from:type_name -> google.protobuf.Timestamp
-	144, // 200: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest.effective_until:type_name -> google.protobuf.Timestamp
-	161, // 201: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest.override:type_name -> base.knowledge.v1.ProcessingOptions
-	140, // 202: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	141, // 203: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	141, // 204: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.published:type_name -> base.knowledge.v1.EditionRef
-	149, // 205: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	144, // 206: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.effective_from:type_name -> google.protobuf.Timestamp
-	144, // 207: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.effective_until:type_name -> google.protobuf.Timestamp
-	160, // 208: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.metadata:type_name -> google.protobuf.Struct
-	161, // 209: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.override:type_name -> base.knowledge.v1.ProcessingOptions
-	140, // 210: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	144, // 211: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentRequest.run_at:type_name -> google.protobuf.Timestamp
-	144, // 212: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentResponse.run_at:type_name -> google.protobuf.Timestamp
-	144, // 213: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
-	145, // 214: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentResponse.stages:type_name -> base.knowledge.v1.StageView
-	140, // 215: base.knowledge.v1.KnowledgeTenantServicePublishDocumentRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	144, // 216: base.knowledge.v1.KnowledgeTenantServicePublishDocumentRequest.run_at:type_name -> google.protobuf.Timestamp
-	144, // 217: base.knowledge.v1.KnowledgeTenantServicePublishDocumentResponse.run_at:type_name -> google.protobuf.Timestamp
-	144, // 218: base.knowledge.v1.KnowledgeTenantServicePublishDocumentResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
-	145, // 219: base.knowledge.v1.KnowledgeTenantServicePublishDocumentResponse.stages:type_name -> base.knowledge.v1.StageView
-	140, // 220: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	144, // 221: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentRequest.run_at:type_name -> google.protobuf.Timestamp
-	141, // 222: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	141, // 223: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.published:type_name -> base.knowledge.v1.EditionRef
-	149, // 224: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	144, // 225: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.effective_from:type_name -> google.protobuf.Timestamp
-	144, // 226: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.effective_until:type_name -> google.protobuf.Timestamp
-	160, // 227: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.metadata:type_name -> google.protobuf.Struct
-	161, // 228: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.override:type_name -> base.knowledge.v1.ProcessingOptions
-	140, // 229: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	144, // 230: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftRequest.run_at:type_name -> google.protobuf.Timestamp
-	141, // 231: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	141, // 232: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.published:type_name -> base.knowledge.v1.EditionRef
-	149, // 233: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	144, // 234: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.effective_from:type_name -> google.protobuf.Timestamp
-	144, // 235: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.effective_until:type_name -> google.protobuf.Timestamp
-	160, // 236: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.metadata:type_name -> google.protobuf.Struct
-	161, // 237: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.override:type_name -> base.knowledge.v1.ProcessingOptions
-	140, // 238: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	144, // 239: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionRequest.run_at:type_name -> google.protobuf.Timestamp
-	144, // 240: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionResponse.run_at:type_name -> google.protobuf.Timestamp
-	144, // 241: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
-	145, // 242: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionResponse.stages:type_name -> base.knowledge.v1.StageView
-	140, // 243: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	144, // 244: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentRequest.run_at:type_name -> google.protobuf.Timestamp
-	144, // 245: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentResponse.run_at:type_name -> google.protobuf.Timestamp
-	144, // 246: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
-	145, // 247: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentResponse.stages:type_name -> base.knowledge.v1.StageView
-	159, // 248: base.knowledge.v1.KnowledgeTenantServiceReadDocumentOriginalRequest.library:type_name -> base.knowledge.v1.LibraryRef
-	159, // 249: base.knowledge.v1.KnowledgeTenantServiceDownloadDocumentOriginalRequest.library:type_name -> base.knowledge.v1.LibraryRef
-	140, // 250: base.knowledge.v1.KnowledgeTenantServiceImportPackageRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	158, // 251: base.knowledge.v1.KnowledgeTenantServiceImportPackageResponse.data:type_name -> base.knowledge.v1.DocView
-	140, // 252: base.knowledge.v1.KnowledgeTenantServiceExportPackageResponse.guard:type_name -> base.knowledge.v1.WriteGuard
-	162, // 253: base.knowledge.v1.KnowledgeTenantServiceListConnectionsResponse.data:type_name -> base.knowledge.v1.ConnectionView
-	163, // 254: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftRequest.account:type_name -> base.knowledge.v1.ProviderAccount
-	164, // 255: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftRequest.policy:type_name -> base.knowledge.v1.ConnectionPolicy
-	140, // 256: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	165, // 257: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse.ref:type_name -> base.knowledge.v1.ConnectionRef
-	163, // 258: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse.account:type_name -> base.knowledge.v1.ProviderAccount
-	164, // 259: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse.policy:type_name -> base.knowledge.v1.ConnectionPolicy
-	141, // 260: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	141, // 261: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse.published:type_name -> base.knowledge.v1.EditionRef
-	140, // 262: base.knowledge.v1.KnowledgeTenantServicePublishConnectionRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	165, // 263: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse.ref:type_name -> base.knowledge.v1.ConnectionRef
-	163, // 264: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse.account:type_name -> base.knowledge.v1.ProviderAccount
-	164, // 265: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse.policy:type_name -> base.knowledge.v1.ConnectionPolicy
-	141, // 266: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	141, // 267: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse.published:type_name -> base.knowledge.v1.EditionRef
-	165, // 268: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse.ref:type_name -> base.knowledge.v1.ConnectionRef
-	163, // 269: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse.account:type_name -> base.knowledge.v1.ProviderAccount
-	164, // 270: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse.policy:type_name -> base.knowledge.v1.ConnectionPolicy
-	141, // 271: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	141, // 272: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse.published:type_name -> base.knowledge.v1.EditionRef
-	165, // 273: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse.ref:type_name -> base.knowledge.v1.ConnectionRef
-	163, // 274: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse.account:type_name -> base.knowledge.v1.ProviderAccount
-	164, // 275: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse.policy:type_name -> base.knowledge.v1.ConnectionPolicy
-	141, // 276: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	141, // 277: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse.published:type_name -> base.knowledge.v1.EditionRef
-	150, // 278: base.knowledge.v1.KnowledgeTenantServiceProbeTargetRequest.target:type_name -> base.knowledge.v1.Destination
-	163, // 279: base.knowledge.v1.KnowledgeTenantServiceProbeTargetRequest.account:type_name -> base.knowledge.v1.ProviderAccount
-	166, // 280: base.knowledge.v1.KnowledgeTenantServiceProbeTargetResponse.data:type_name -> base.knowledge.v1.Capability
-	153, // 281: base.knowledge.v1.KnowledgeTenantServicePrepareBindingRequest.library:type_name -> base.knowledge.v1.LibraryCommand
-	150, // 282: base.knowledge.v1.KnowledgeTenantServicePrepareBindingRequest.targets:type_name -> base.knowledge.v1.Destination
-	144, // 283: base.knowledge.v1.KnowledgeTenantServicePrepareBindingResponse.run_at:type_name -> google.protobuf.Timestamp
-	144, // 284: base.knowledge.v1.KnowledgeTenantServicePrepareBindingResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
-	145, // 285: base.knowledge.v1.KnowledgeTenantServicePrepareBindingResponse.stages:type_name -> base.knowledge.v1.StageView
-	140, // 286: base.knowledge.v1.KnowledgeTenantServiceActivateBindingRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	146, // 287: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.library:type_name -> base.knowledge.v1.LibrarySummary
-	147, // 288: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
-	141, // 289: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.draft:type_name -> base.knowledge.v1.EditionRef
-	148, // 290: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.audience:type_name -> base.knowledge.v1.Audience
-	149, // 291: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.schema:type_name -> base.knowledge.v1.SchemaRef
-	150, // 292: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.targets:type_name -> base.knowledge.v1.Destination
-	151, // 293: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
-	141, // 294: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.history:type_name -> base.knowledge.v1.EditionRef
-	152, // 295: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
-	140, // 296: base.knowledge.v1.KnowledgeTenantServiceRetireBindingRequest.guard:type_name -> base.knowledge.v1.WriteGuard
-	144, // 297: base.knowledge.v1.KnowledgeTenantServiceRetireBindingResponse.run_at:type_name -> google.protobuf.Timestamp
-	144, // 298: base.knowledge.v1.KnowledgeTenantServiceRetireBindingResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
-	145, // 299: base.knowledge.v1.KnowledgeTenantServiceRetireBindingResponse.stages:type_name -> base.knowledge.v1.StageView
-	167, // 300: base.knowledge.v1.KnowledgeTenantServiceListOptionsResponse.data:type_name -> base.knowledge.v1.CatalogOption
-	142, // 301: base.knowledge.v1.KnowledgeTenantServiceListJobsRequest.page:type_name -> base.knowledge.v1.CatalogPage
-	143, // 302: base.knowledge.v1.KnowledgeTenantServiceListJobsResponse.data:type_name -> base.knowledge.v1.JobView
-	142, // 303: base.knowledge.v1.KnowledgeTenantServiceRetryJobRequest.page:type_name -> base.knowledge.v1.CatalogPage
-	144, // 304: base.knowledge.v1.KnowledgeTenantServiceRetryJobResponse.run_at:type_name -> google.protobuf.Timestamp
-	144, // 305: base.knowledge.v1.KnowledgeTenantServiceRetryJobResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
-	145, // 306: base.knowledge.v1.KnowledgeTenantServiceRetryJobResponse.stages:type_name -> base.knowledge.v1.StageView
-	142, // 307: base.knowledge.v1.KnowledgeTenantServiceCancelJobRequest.page:type_name -> base.knowledge.v1.CatalogPage
-	144, // 308: base.knowledge.v1.KnowledgeTenantServiceCancelJobResponse.run_at:type_name -> google.protobuf.Timestamp
-	144, // 309: base.knowledge.v1.KnowledgeTenantServiceCancelJobResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
-	145, // 310: base.knowledge.v1.KnowledgeTenantServiceCancelJobResponse.stages:type_name -> base.knowledge.v1.StageView
-	168, // 311: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceRequest.selections:type_name -> base.knowledge.v1.LibrarySelection
-	169, // 312: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceRequest.citations:type_name -> base.knowledge.v1.Citation
-	160, // 313: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceRequest.metadata_filter:type_name -> google.protobuf.Struct
-	144, // 314: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceRequest.as_of:type_name -> google.protobuf.Timestamp
-	170, // 315: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceResponse.data:type_name -> base.knowledge.v1.Evidence
-	168, // 316: base.knowledge.v1.KnowledgeTenantServiceGetOutlineRequest.selections:type_name -> base.knowledge.v1.LibrarySelection
-	169, // 317: base.knowledge.v1.KnowledgeTenantServiceGetOutlineRequest.citations:type_name -> base.knowledge.v1.Citation
-	160, // 318: base.knowledge.v1.KnowledgeTenantServiceGetOutlineRequest.metadata_filter:type_name -> google.protobuf.Struct
-	144, // 319: base.knowledge.v1.KnowledgeTenantServiceGetOutlineRequest.as_of:type_name -> google.protobuf.Timestamp
-	170, // 320: base.knowledge.v1.KnowledgeTenantServiceGetOutlineResponse.data:type_name -> base.knowledge.v1.Evidence
-	168, // 321: base.knowledge.v1.KnowledgeTenantServiceReadNodesRequest.selections:type_name -> base.knowledge.v1.LibrarySelection
-	169, // 322: base.knowledge.v1.KnowledgeTenantServiceReadNodesRequest.citations:type_name -> base.knowledge.v1.Citation
-	160, // 323: base.knowledge.v1.KnowledgeTenantServiceReadNodesRequest.metadata_filter:type_name -> google.protobuf.Struct
-	144, // 324: base.knowledge.v1.KnowledgeTenantServiceReadNodesRequest.as_of:type_name -> google.protobuf.Timestamp
-	170, // 325: base.knowledge.v1.KnowledgeTenantServiceReadNodesResponse.data:type_name -> base.knowledge.v1.Evidence
-	168, // 326: base.knowledge.v1.KnowledgeTenantServiceResolveCitationRequest.selections:type_name -> base.knowledge.v1.LibrarySelection
-	169, // 327: base.knowledge.v1.KnowledgeTenantServiceResolveCitationRequest.citations:type_name -> base.knowledge.v1.Citation
-	160, // 328: base.knowledge.v1.KnowledgeTenantServiceResolveCitationRequest.metadata_filter:type_name -> google.protobuf.Struct
-	144, // 329: base.knowledge.v1.KnowledgeTenantServiceResolveCitationRequest.as_of:type_name -> google.protobuf.Timestamp
-	170, // 330: base.knowledge.v1.KnowledgeTenantServiceResolveCitationResponse.data:type_name -> base.knowledge.v1.Evidence
-	331, // [331:331] is the sub-list for method output_type
-	331, // [331:331] is the sub-list for method input_type
-	331, // [331:331] is the sub-list for extension type_name
-	331, // [331:331] is the sub-list for extension extendee
-	0,   // [0:331] is the sub-list for field type_name
+	144, // 0: base.knowledge.v1.KnowledgePlatformServiceListStrategiesResponse.data:type_name -> base.knowledge.v1.StrategyView
+	145, // 1: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftRequest.spec:type_name -> base.knowledge.v1.StrategySpec
+	146, // 2: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	145, // 3: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse.spec:type_name -> base.knowledge.v1.StrategySpec
+	147, // 4: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	147, // 5: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse.published:type_name -> base.knowledge.v1.EditionRef
+	147, // 6: base.knowledge.v1.KnowledgePlatformServiceSaveStrategyDraftResponse.history:type_name -> base.knowledge.v1.EditionRef
+	146, // 7: base.knowledge.v1.KnowledgePlatformServicePublishStrategyRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	145, // 8: base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse.spec:type_name -> base.knowledge.v1.StrategySpec
+	147, // 9: base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	147, // 10: base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse.published:type_name -> base.knowledge.v1.EditionRef
+	147, // 11: base.knowledge.v1.KnowledgePlatformServicePublishStrategyResponse.history:type_name -> base.knowledge.v1.EditionRef
+	146, // 12: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	145, // 13: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse.spec:type_name -> base.knowledge.v1.StrategySpec
+	147, // 14: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	147, // 15: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse.published:type_name -> base.knowledge.v1.EditionRef
+	147, // 16: base.knowledge.v1.KnowledgePlatformServiceActivateStrategyVersionResponse.history:type_name -> base.knowledge.v1.EditionRef
+	148, // 17: base.knowledge.v1.KnowledgePlatformServicePreviewStrategyChangeResponse.blocking:type_name -> base.knowledge.v1.StrategyImpactReason
+	148, // 18: base.knowledge.v1.KnowledgePlatformServicePreviewStrategyChangeResponse.warnings:type_name -> base.knowledge.v1.StrategyImpactReason
+	149, // 19: base.knowledge.v1.KnowledgePlatformServicePreviewStrategyChangeResponse.observed_at:type_name -> google.protobuf.Timestamp
+	149, // 20: base.knowledge.v1.KnowledgePlatformServiceGetStrategyChangeResponse.committed_at:type_name -> google.protobuf.Timestamp
+	146, // 21: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	149, // 22: base.knowledge.v1.KnowledgePlatformServiceSetStrategyEnabledResponse.committed_at:type_name -> google.protobuf.Timestamp
+	150, // 23: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsRequest.page:type_name -> base.knowledge.v1.CatalogPage
+	151, // 24: base.knowledge.v1.KnowledgePlatformServiceListTenantJobsResponse.data:type_name -> base.knowledge.v1.JobView
+	150, // 25: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobRequest.page:type_name -> base.knowledge.v1.CatalogPage
+	149, // 26: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse.run_at:type_name -> google.protobuf.Timestamp
+	149, // 27: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
+	152, // 28: base.knowledge.v1.KnowledgePlatformServiceRetryTenantJobResponse.stages:type_name -> base.knowledge.v1.StageView
+	150, // 29: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobRequest.page:type_name -> base.knowledge.v1.CatalogPage
+	149, // 30: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse.run_at:type_name -> google.protobuf.Timestamp
+	149, // 31: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
+	152, // 32: base.knowledge.v1.KnowledgePlatformServiceCancelTenantJobResponse.stages:type_name -> base.knowledge.v1.StageView
+	150, // 33: base.knowledge.v1.KnowledgeTenantServiceListLibrariesRequest.page:type_name -> base.knowledge.v1.CatalogPage
+	153, // 34: base.knowledge.v1.KnowledgeTenantServiceListLibrariesResponse.data:type_name -> base.knowledge.v1.LibrarySummary
+	150, // 35: base.knowledge.v1.KnowledgeTenantServiceListAccessibleLibrariesRequest.page:type_name -> base.knowledge.v1.CatalogPage
+	153, // 36: base.knowledge.v1.KnowledgeTenantServiceListAccessibleLibrariesResponse.data:type_name -> base.knowledge.v1.LibrarySummary
+	153, // 37: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 38: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 39: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 40: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 41: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 42: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 43: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 44: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 45: base.knowledge.v1.KnowledgeTenantServiceGetLibrarySettingsResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	160, // 46: base.knowledge.v1.KnowledgeTenantServiceListStrategyUsesResponse.data:type_name -> base.knowledge.v1.StrategyUse
+	154, // 47: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftRequest.info:type_name -> base.knowledge.v1.LibraryInfo
+	146, // 48: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	153, // 49: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 50: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 51: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 52: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 53: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 54: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 55: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 56: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 57: base.knowledge.v1.KnowledgeTenantServiceSaveLibraryDraftResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	146, // 58: base.knowledge.v1.KnowledgeTenantServicePublishLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	153, // 59: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 60: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 61: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 62: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 63: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 64: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 65: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 66: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 67: base.knowledge.v1.KnowledgeTenantServicePublishLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	146, // 68: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	153, // 69: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 70: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 71: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 72: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 73: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 74: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 75: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 76: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 77: base.knowledge.v1.KnowledgeTenantServiceActivateLibraryVersionResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	146, // 78: base.knowledge.v1.KnowledgeTenantServiceShowLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	153, // 79: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 80: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 81: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 82: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 83: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 84: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 85: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 86: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 87: base.knowledge.v1.KnowledgeTenantServiceShowLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	146, // 88: base.knowledge.v1.KnowledgeTenantServiceHideLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	153, // 89: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 90: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 91: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 92: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 93: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 94: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 95: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 96: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 97: base.knowledge.v1.KnowledgeTenantServiceHideLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	146, // 98: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	153, // 99: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 100: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 101: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 102: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 103: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 104: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 105: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 106: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 107: base.knowledge.v1.KnowledgeTenantServiceEnableLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	146, // 108: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	153, // 109: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 110: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 111: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 112: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 113: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 114: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 115: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 116: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 117: base.knowledge.v1.KnowledgeTenantServiceDisableLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	146, // 118: base.knowledge.v1.KnowledgeTenantServiceArchiveLibraryRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	153, // 119: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 120: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 121: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 122: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 123: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 124: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 125: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 126: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 127: base.knowledge.v1.KnowledgeTenantServiceRestoreLibraryResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	161, // 128: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceRequest.library:type_name -> base.knowledge.v1.LibraryCommand
+	155, // 129: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceRequest.audience:type_name -> base.knowledge.v1.Audience
+	153, // 130: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 131: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 132: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 133: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 134: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 135: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 136: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 137: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 138: base.knowledge.v1.KnowledgeTenantServiceSetLibraryAudienceResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	161, // 139: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipRequest.library:type_name -> base.knowledge.v1.LibraryCommand
+	153, // 140: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 141: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 142: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 143: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 144: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 145: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 146: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 147: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 148: base.knowledge.v1.KnowledgeTenantServiceTransferLibraryOwnershipResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	161, // 149: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipRequest.library:type_name -> base.knowledge.v1.LibraryCommand
+	153, // 150: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 151: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 152: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 153: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 154: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 155: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 156: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 157: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 158: base.knowledge.v1.KnowledgeTenantServiceTakeLibraryOwnershipResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	161, // 159: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsRequest.library:type_name -> base.knowledge.v1.LibraryCommand
+	156, // 160: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsRequest.schema:type_name -> base.knowledge.v1.SchemaRef
+	153, // 161: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 162: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 163: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 164: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 165: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 166: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 167: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 168: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 169: base.knowledge.v1.KnowledgeTenantServiceSetLibraryOptionsResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	162, // 170: base.knowledge.v1.KnowledgeTenantServiceListGrantsRequest.target:type_name -> base.knowledge.v1.GrantTarget
+	150, // 171: base.knowledge.v1.KnowledgeTenantServiceListGrantsRequest.page:type_name -> base.knowledge.v1.CatalogPage
+	163, // 172: base.knowledge.v1.KnowledgeTenantServiceListGrantsResponse.data:type_name -> base.knowledge.v1.GrantItem
+	162, // 173: base.knowledge.v1.KnowledgeTenantServiceGrantAccessRequest.target:type_name -> base.knowledge.v1.GrantTarget
+	163, // 174: base.knowledge.v1.KnowledgeTenantServiceGrantAccessRequest.grant:type_name -> base.knowledge.v1.GrantItem
+	149, // 175: base.knowledge.v1.KnowledgeTenantServiceGrantAccessResponse.valid_from:type_name -> google.protobuf.Timestamp
+	149, // 176: base.knowledge.v1.KnowledgeTenantServiceGrantAccessResponse.valid_until:type_name -> google.protobuf.Timestamp
+	162, // 177: base.knowledge.v1.KnowledgeTenantServiceRevokeAccessRequest.target:type_name -> base.knowledge.v1.GrantTarget
+	163, // 178: base.knowledge.v1.KnowledgeTenantServiceRevokeAccessRequest.grant:type_name -> base.knowledge.v1.GrantItem
+	164, // 179: base.knowledge.v1.KnowledgeTenantServiceListCategoriesResponse.data:type_name -> base.knowledge.v1.CategoryEntry
+	165, // 180: base.knowledge.v1.KnowledgeTenantServiceListTemplatesResponse.data:type_name -> base.knowledge.v1.TemplateView
+	158, // 181: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftRequest.fields:type_name -> base.knowledge.v1.SchemaField
+	146, // 182: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	158, // 183: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftResponse.fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 184: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftResponse.edition:type_name -> base.knowledge.v1.EditionRef
+	147, // 185: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftResponse.published:type_name -> base.knowledge.v1.EditionRef
+	155, // 186: base.knowledge.v1.KnowledgeTenantServiceSaveTemplateDraftResponse.audience:type_name -> base.knowledge.v1.Audience
+	146, // 187: base.knowledge.v1.KnowledgeTenantServicePublishTemplateRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	158, // 188: base.knowledge.v1.KnowledgeTenantServicePublishTemplateResponse.fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 189: base.knowledge.v1.KnowledgeTenantServicePublishTemplateResponse.edition:type_name -> base.knowledge.v1.EditionRef
+	147, // 190: base.knowledge.v1.KnowledgeTenantServicePublishTemplateResponse.published:type_name -> base.knowledge.v1.EditionRef
+	155, // 191: base.knowledge.v1.KnowledgeTenantServicePublishTemplateResponse.audience:type_name -> base.knowledge.v1.Audience
+	158, // 192: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceResponse.fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 193: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceResponse.edition:type_name -> base.knowledge.v1.EditionRef
+	147, // 194: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceResponse.published:type_name -> base.knowledge.v1.EditionRef
+	155, // 195: base.knowledge.v1.KnowledgeTenantServiceSetTemplateAudienceResponse.audience:type_name -> base.knowledge.v1.Audience
+	150, // 196: base.knowledge.v1.KnowledgeTenantServiceListDocumentsRequest.page:type_name -> base.knowledge.v1.CatalogPage
+	166, // 197: base.knowledge.v1.KnowledgeTenantServiceListDocumentsResponse.data:type_name -> base.knowledge.v1.DocView
+	150, // 198: base.knowledge.v1.KnowledgeTenantServiceListDocumentVersionsRequest.page:type_name -> base.knowledge.v1.CatalogPage
+	166, // 199: base.knowledge.v1.KnowledgeTenantServiceListDocumentVersionsResponse.data:type_name -> base.knowledge.v1.DocView
+	167, // 200: base.knowledge.v1.KnowledgeTenantServiceReadDocumentDraftRequest.library:type_name -> base.knowledge.v1.LibraryRef
+	168, // 201: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest.metadata:type_name -> google.protobuf.Struct
+	149, // 202: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest.effective_from:type_name -> google.protobuf.Timestamp
+	149, // 203: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest.effective_until:type_name -> google.protobuf.Timestamp
+	169, // 204: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest.override:type_name -> base.knowledge.v1.ProcessingOptions
+	146, // 205: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	147, // 206: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	147, // 207: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.published:type_name -> base.knowledge.v1.EditionRef
+	156, // 208: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	149, // 209: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.effective_from:type_name -> google.protobuf.Timestamp
+	149, // 210: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.effective_until:type_name -> google.protobuf.Timestamp
+	168, // 211: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.metadata:type_name -> google.protobuf.Struct
+	169, // 212: base.knowledge.v1.KnowledgeTenantServiceSaveDocumentDraftResponse.override:type_name -> base.knowledge.v1.ProcessingOptions
+	146, // 213: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	149, // 214: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentRequest.run_at:type_name -> google.protobuf.Timestamp
+	149, // 215: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentResponse.run_at:type_name -> google.protobuf.Timestamp
+	149, // 216: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
+	152, // 217: base.knowledge.v1.KnowledgeTenantServicePrepareDocumentResponse.stages:type_name -> base.knowledge.v1.StageView
+	146, // 218: base.knowledge.v1.KnowledgeTenantServicePublishDocumentRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	149, // 219: base.knowledge.v1.KnowledgeTenantServicePublishDocumentRequest.run_at:type_name -> google.protobuf.Timestamp
+	149, // 220: base.knowledge.v1.KnowledgeTenantServicePublishDocumentResponse.run_at:type_name -> google.protobuf.Timestamp
+	149, // 221: base.knowledge.v1.KnowledgeTenantServicePublishDocumentResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
+	152, // 222: base.knowledge.v1.KnowledgeTenantServicePublishDocumentResponse.stages:type_name -> base.knowledge.v1.StageView
+	146, // 223: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	149, // 224: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentRequest.run_at:type_name -> google.protobuf.Timestamp
+	147, // 225: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	147, // 226: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.published:type_name -> base.knowledge.v1.EditionRef
+	156, // 227: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	149, // 228: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.effective_from:type_name -> google.protobuf.Timestamp
+	149, // 229: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.effective_until:type_name -> google.protobuf.Timestamp
+	168, // 230: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.metadata:type_name -> google.protobuf.Struct
+	169, // 231: base.knowledge.v1.KnowledgeTenantServiceWithdrawDocumentResponse.override:type_name -> base.knowledge.v1.ProcessingOptions
+	146, // 232: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	149, // 233: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftRequest.run_at:type_name -> google.protobuf.Timestamp
+	147, // 234: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	147, // 235: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.published:type_name -> base.knowledge.v1.EditionRef
+	156, // 236: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	149, // 237: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.effective_from:type_name -> google.protobuf.Timestamp
+	149, // 238: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.effective_until:type_name -> google.protobuf.Timestamp
+	168, // 239: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.metadata:type_name -> google.protobuf.Struct
+	169, // 240: base.knowledge.v1.KnowledgeTenantServiceDiscardDocumentDraftResponse.override:type_name -> base.knowledge.v1.ProcessingOptions
+	146, // 241: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	149, // 242: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionRequest.run_at:type_name -> google.protobuf.Timestamp
+	149, // 243: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionResponse.run_at:type_name -> google.protobuf.Timestamp
+	149, // 244: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
+	152, // 245: base.knowledge.v1.KnowledgeTenantServiceActivateDocumentVersionResponse.stages:type_name -> base.knowledge.v1.StageView
+	146, // 246: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	149, // 247: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentRequest.run_at:type_name -> google.protobuf.Timestamp
+	149, // 248: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentResponse.run_at:type_name -> google.protobuf.Timestamp
+	149, // 249: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
+	152, // 250: base.knowledge.v1.KnowledgeTenantServiceDeleteDocumentResponse.stages:type_name -> base.knowledge.v1.StageView
+	167, // 251: base.knowledge.v1.KnowledgeTenantServiceReadDocumentOriginalRequest.library:type_name -> base.knowledge.v1.LibraryRef
+	167, // 252: base.knowledge.v1.KnowledgeTenantServiceDownloadDocumentOriginalRequest.library:type_name -> base.knowledge.v1.LibraryRef
+	146, // 253: base.knowledge.v1.KnowledgeTenantServiceImportPackageRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	166, // 254: base.knowledge.v1.KnowledgeTenantServiceImportPackageResponse.data:type_name -> base.knowledge.v1.DocView
+	146, // 255: base.knowledge.v1.KnowledgeTenantServiceExportPackageResponse.guard:type_name -> base.knowledge.v1.WriteGuard
+	170, // 256: base.knowledge.v1.KnowledgeTenantServiceListConnectionsResponse.data:type_name -> base.knowledge.v1.ConnectionView
+	171, // 257: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftRequest.account:type_name -> base.knowledge.v1.ProviderAccount
+	172, // 258: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftRequest.policy:type_name -> base.knowledge.v1.ConnectionPolicy
+	146, // 259: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	173, // 260: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse.ref:type_name -> base.knowledge.v1.ConnectionRef
+	171, // 261: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse.account:type_name -> base.knowledge.v1.ProviderAccount
+	172, // 262: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse.policy:type_name -> base.knowledge.v1.ConnectionPolicy
+	147, // 263: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	147, // 264: base.knowledge.v1.KnowledgeTenantServiceSaveConnectionDraftResponse.published:type_name -> base.knowledge.v1.EditionRef
+	146, // 265: base.knowledge.v1.KnowledgeTenantServicePublishConnectionRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	173, // 266: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse.ref:type_name -> base.knowledge.v1.ConnectionRef
+	171, // 267: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse.account:type_name -> base.knowledge.v1.ProviderAccount
+	172, // 268: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse.policy:type_name -> base.knowledge.v1.ConnectionPolicy
+	147, // 269: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	147, // 270: base.knowledge.v1.KnowledgeTenantServicePublishConnectionResponse.published:type_name -> base.knowledge.v1.EditionRef
+	173, // 271: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse.ref:type_name -> base.knowledge.v1.ConnectionRef
+	171, // 272: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse.account:type_name -> base.knowledge.v1.ProviderAccount
+	172, // 273: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse.policy:type_name -> base.knowledge.v1.ConnectionPolicy
+	147, // 274: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	147, // 275: base.knowledge.v1.KnowledgeTenantServiceRotateConnectionCredentialResponse.published:type_name -> base.knowledge.v1.EditionRef
+	173, // 276: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse.ref:type_name -> base.knowledge.v1.ConnectionRef
+	171, // 277: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse.account:type_name -> base.knowledge.v1.ProviderAccount
+	172, // 278: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse.policy:type_name -> base.knowledge.v1.ConnectionPolicy
+	147, // 279: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	147, // 280: base.knowledge.v1.KnowledgeTenantServiceSetConnectionEnabledResponse.published:type_name -> base.knowledge.v1.EditionRef
+	157, // 281: base.knowledge.v1.KnowledgeTenantServiceProbeTargetRequest.target:type_name -> base.knowledge.v1.Destination
+	171, // 282: base.knowledge.v1.KnowledgeTenantServiceProbeTargetRequest.account:type_name -> base.knowledge.v1.ProviderAccount
+	174, // 283: base.knowledge.v1.KnowledgeTenantServiceProbeTargetResponse.data:type_name -> base.knowledge.v1.Capability
+	161, // 284: base.knowledge.v1.KnowledgeTenantServicePrepareBindingRequest.library:type_name -> base.knowledge.v1.LibraryCommand
+	157, // 285: base.knowledge.v1.KnowledgeTenantServicePrepareBindingRequest.targets:type_name -> base.knowledge.v1.Destination
+	149, // 286: base.knowledge.v1.KnowledgeTenantServicePrepareBindingResponse.run_at:type_name -> google.protobuf.Timestamp
+	149, // 287: base.knowledge.v1.KnowledgeTenantServicePrepareBindingResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
+	152, // 288: base.knowledge.v1.KnowledgeTenantServicePrepareBindingResponse.stages:type_name -> base.knowledge.v1.StageView
+	146, // 289: base.knowledge.v1.KnowledgeTenantServiceActivateBindingRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	153, // 290: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.library:type_name -> base.knowledge.v1.LibrarySummary
+	154, // 291: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.draft_info:type_name -> base.knowledge.v1.LibraryInfo
+	147, // 292: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.draft:type_name -> base.knowledge.v1.EditionRef
+	155, // 293: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.audience:type_name -> base.knowledge.v1.Audience
+	156, // 294: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.schema:type_name -> base.knowledge.v1.SchemaRef
+	157, // 295: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.targets:type_name -> base.knowledge.v1.Destination
+	158, // 296: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.schema_fields:type_name -> base.knowledge.v1.SchemaField
+	147, // 297: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.history:type_name -> base.knowledge.v1.EditionRef
+	159, // 298: base.knowledge.v1.KnowledgeTenantServiceActivateBindingResponse.retirements:type_name -> base.knowledge.v1.RetiringBinding
+	146, // 299: base.knowledge.v1.KnowledgeTenantServiceRetireBindingRequest.guard:type_name -> base.knowledge.v1.WriteGuard
+	149, // 300: base.knowledge.v1.KnowledgeTenantServiceRetireBindingResponse.run_at:type_name -> google.protobuf.Timestamp
+	149, // 301: base.knowledge.v1.KnowledgeTenantServiceRetireBindingResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
+	152, // 302: base.knowledge.v1.KnowledgeTenantServiceRetireBindingResponse.stages:type_name -> base.knowledge.v1.StageView
+	175, // 303: base.knowledge.v1.KnowledgeTenantServiceListOptionsResponse.data:type_name -> base.knowledge.v1.CatalogOption
+	150, // 304: base.knowledge.v1.KnowledgeTenantServiceListJobsRequest.page:type_name -> base.knowledge.v1.CatalogPage
+	151, // 305: base.knowledge.v1.KnowledgeTenantServiceListJobsResponse.data:type_name -> base.knowledge.v1.JobView
+	150, // 306: base.knowledge.v1.KnowledgeTenantServiceRetryJobRequest.page:type_name -> base.knowledge.v1.CatalogPage
+	149, // 307: base.knowledge.v1.KnowledgeTenantServiceRetryJobResponse.run_at:type_name -> google.protobuf.Timestamp
+	149, // 308: base.knowledge.v1.KnowledgeTenantServiceRetryJobResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
+	152, // 309: base.knowledge.v1.KnowledgeTenantServiceRetryJobResponse.stages:type_name -> base.knowledge.v1.StageView
+	150, // 310: base.knowledge.v1.KnowledgeTenantServiceCancelJobRequest.page:type_name -> base.knowledge.v1.CatalogPage
+	149, // 311: base.knowledge.v1.KnowledgeTenantServiceCancelJobResponse.run_at:type_name -> google.protobuf.Timestamp
+	149, // 312: base.knowledge.v1.KnowledgeTenantServiceCancelJobResponse.next_attempt_at:type_name -> google.protobuf.Timestamp
+	152, // 313: base.knowledge.v1.KnowledgeTenantServiceCancelJobResponse.stages:type_name -> base.knowledge.v1.StageView
+	176, // 314: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceRequest.selections:type_name -> base.knowledge.v1.LibrarySelection
+	177, // 315: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceRequest.citations:type_name -> base.knowledge.v1.Citation
+	168, // 316: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceRequest.metadata_filter:type_name -> google.protobuf.Struct
+	149, // 317: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceRequest.as_of:type_name -> google.protobuf.Timestamp
+	178, // 318: base.knowledge.v1.KnowledgeTenantServiceSearchEvidenceResponse.data:type_name -> base.knowledge.v1.Evidence
+	176, // 319: base.knowledge.v1.KnowledgeTenantServiceGetOutlineRequest.selections:type_name -> base.knowledge.v1.LibrarySelection
+	177, // 320: base.knowledge.v1.KnowledgeTenantServiceGetOutlineRequest.citations:type_name -> base.knowledge.v1.Citation
+	168, // 321: base.knowledge.v1.KnowledgeTenantServiceGetOutlineRequest.metadata_filter:type_name -> google.protobuf.Struct
+	149, // 322: base.knowledge.v1.KnowledgeTenantServiceGetOutlineRequest.as_of:type_name -> google.protobuf.Timestamp
+	178, // 323: base.knowledge.v1.KnowledgeTenantServiceGetOutlineResponse.data:type_name -> base.knowledge.v1.Evidence
+	176, // 324: base.knowledge.v1.KnowledgeTenantServiceReadNodesRequest.selections:type_name -> base.knowledge.v1.LibrarySelection
+	177, // 325: base.knowledge.v1.KnowledgeTenantServiceReadNodesRequest.citations:type_name -> base.knowledge.v1.Citation
+	168, // 326: base.knowledge.v1.KnowledgeTenantServiceReadNodesRequest.metadata_filter:type_name -> google.protobuf.Struct
+	149, // 327: base.knowledge.v1.KnowledgeTenantServiceReadNodesRequest.as_of:type_name -> google.protobuf.Timestamp
+	178, // 328: base.knowledge.v1.KnowledgeTenantServiceReadNodesResponse.data:type_name -> base.knowledge.v1.Evidence
+	176, // 329: base.knowledge.v1.KnowledgeTenantServiceResolveCitationRequest.selections:type_name -> base.knowledge.v1.LibrarySelection
+	177, // 330: base.knowledge.v1.KnowledgeTenantServiceResolveCitationRequest.citations:type_name -> base.knowledge.v1.Citation
+	168, // 331: base.knowledge.v1.KnowledgeTenantServiceResolveCitationRequest.metadata_filter:type_name -> google.protobuf.Struct
+	149, // 332: base.knowledge.v1.KnowledgeTenantServiceResolveCitationRequest.as_of:type_name -> google.protobuf.Timestamp
+	178, // 333: base.knowledge.v1.KnowledgeTenantServiceResolveCitationResponse.data:type_name -> base.knowledge.v1.Evidence
+	334, // [334:334] is the sub-list for method output_type
+	334, // [334:334] is the sub-list for method input_type
+	334, // [334:334] is the sub-list for extension type_name
+	334, // [334:334] is the sub-list for extension extendee
+	0,   // [0:334] is the sub-list for field type_name
 }
 
 func init() { file_base_knowledge_v1_message_command_auto_proto_init() }
@@ -14564,33 +15445,35 @@ func file_base_knowledge_v1_message_command_auto_proto_init() {
 		return
 	}
 	file_base_knowledge_v1_message_knowledge_proto_init()
-	file_base_knowledge_v1_message_command_auto_proto_msgTypes[75].OneofWrappers = []any{
+	file_base_knowledge_v1_message_command_auto_proto_msgTypes[10].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_command_auto_proto_msgTypes[14].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_command_auto_proto_msgTypes[81].OneofWrappers = []any{
 		(*KnowledgeTenantServiceReadDocumentDraftResponse_Text)(nil),
 		(*KnowledgeTenantServiceReadDocumentDraftResponse_DownloadUrl)(nil),
 	}
-	file_base_knowledge_v1_message_command_auto_proto_msgTypes[76].OneofWrappers = []any{
+	file_base_knowledge_v1_message_command_auto_proto_msgTypes[82].OneofWrappers = []any{
 		(*KnowledgeTenantServiceSaveDocumentDraftRequest_Text)(nil),
 		(*KnowledgeTenantServiceSaveDocumentDraftRequest_ObjectId)(nil),
 	}
-	file_base_knowledge_v1_message_command_auto_proto_msgTypes[91].OneofWrappers = []any{
+	file_base_knowledge_v1_message_command_auto_proto_msgTypes[97].OneofWrappers = []any{
 		(*KnowledgeTenantServiceReadDocumentOriginalResponse_Text)(nil),
 		(*KnowledgeTenantServiceReadDocumentOriginalResponse_DownloadUrl)(nil),
 	}
-	file_base_knowledge_v1_message_command_auto_proto_msgTypes[93].OneofWrappers = []any{
+	file_base_knowledge_v1_message_command_auto_proto_msgTypes[99].OneofWrappers = []any{
 		(*KnowledgeTenantServiceDownloadDocumentOriginalResponse_Text)(nil),
 		(*KnowledgeTenantServiceDownloadDocumentOriginalResponse_DownloadUrl)(nil),
 	}
-	file_base_knowledge_v1_message_command_auto_proto_msgTypes[128].OneofWrappers = []any{}
-	file_base_knowledge_v1_message_command_auto_proto_msgTypes[132].OneofWrappers = []any{}
 	file_base_knowledge_v1_message_command_auto_proto_msgTypes[134].OneofWrappers = []any{}
-	file_base_knowledge_v1_message_command_auto_proto_msgTypes[136].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_command_auto_proto_msgTypes[138].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_command_auto_proto_msgTypes[140].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_command_auto_proto_msgTypes[142].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_knowledge_v1_message_command_auto_proto_rawDesc), len(file_base_knowledge_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   138,
+			NumMessages:   144,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

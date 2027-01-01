@@ -131,6 +131,8 @@ message LibrarySettings {
   string model_source = 18;
   int64 model_budget_micros = 19;
   int32 embedding_dimension = 20;
+  string strategy_version_id = 21;
+  string pending_strategy_version_id = 22;
 }
 
 // 仅持有清理权限的治理员工可见，去除账号、连接详情和凭据。
@@ -900,6 +902,7 @@ message StrategyView {
   bool enabled = 4;
   bool is_default = 5;
   repeated EditionRef history = 6;
+  int64 head_revision = 7;
 }
 
 message StrategyRows {
@@ -911,6 +914,8 @@ message SetDefaultRequest {
   string kind = 1 [(buf.validate.field).string.max_bytes = 63];
   string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   string expected_id = 3 [(buf.validate.field).string.max_bytes = 15];
+  int64 head_revision = 4 [(buf.validate.field).int64.gt = 0];
+  int64 previous_revision = 5 [(buf.validate.field).int64.gte = 0];
 }
 
 message ConfigSwitchRequest {
@@ -947,6 +952,85 @@ message BusinessDownload {
   string download_url = 2;
   google.protobuf.Timestamp expires_at = 3;
   SourceRevision source = 4;
+}
+
+// 目标开关必须明确提供，省略字段不能触发停用。
+message StrategyPreviewRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string kind = 2 [(buf.validate.field).string = {in: ["build","query"]}];
+  optional bool desired_enabled = 3 [(buf.validate.field).required = true];
+  int64 head_revision = 4 [(buf.validate.field).int64.gt = 0];
+}
+
+message StrategyImpactReason {
+  string reason = 1;
+  int64 count = 2;
+}
+
+// 只返回聚合影响，UNKNOWN 时无摘要且计数不可用。
+message StrategyImpact {
+  string id = 1;
+  string kind = 2;
+  bool desired_enabled = 3;
+  int64 head_revision = 4;
+  string published_id = 5;
+  bool enabled = 6;
+  bool is_default = 7;
+  string coverage = 8;
+  string decision = 9;
+  repeated StrategyImpactReason blocking = 10;
+  repeated StrategyImpactReason warnings = 11;
+  int64 affected_libraries = 12;
+  int64 affected_tenants = 13;
+  google.protobuf.Timestamp observed_at = 14;
+  string preview_digest = 15;
+}
+
+message StrategySwitchRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string kind = 2 [(buf.validate.field).string = {in: ["build","query"]}];
+  optional bool desired_enabled = 3 [(buf.validate.field).required = true];
+  int64 head_revision = 4 [(buf.validate.field).int64.gt = 0];
+  WriteGuard guard = 5 [(buf.validate.field).required = true];
+  string preview_digest = 6 [(buf.validate.field).string.len = 64];
+}
+
+message StrategyReceiptRequest {
+  string command_id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 96}];
+}
+
+// 已提交命令的不可变回执。当前状态另行查询。
+message StrategyChangeReceipt {
+  string id = 1;
+  string kind = 2;
+  string command_id = 3;
+  bool enabled = 4;
+  int64 previous_revision = 5;
+  int64 head_revision = 6;
+  google.protobuf.Timestamp committed_at = 7;
+}
+
+message StrategyUseRequest {
+  string library_id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string binding_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  uint32 limit = 3 [(buf.validate.field).uint32.lte = 100];
+  string cursor = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+
+// 仅含本库索引状态与冻结的版本标识，不含执行配置。
+message StrategyUse {
+  string binding_id = 1;
+  string strategy_version_id = 2;
+  string state = 3;
+  string mode = 4;
+  bool current = 5;
+  bool pending = 6;
+}
+
+message StrategyUseRows {
+  repeated StrategyUse data = 1;
+  string next = 2;
+  string query_version_id = 3;
 }
 
 // 由 BrowseLibrariesReply 派生，供 ListServiceLibraries 使用。
