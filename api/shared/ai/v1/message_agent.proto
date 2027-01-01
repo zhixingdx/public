@@ -961,6 +961,8 @@ message ListAgentLibrariesRequest {
 }
 
 message AgentLibrarySummary {
+  // 仅回显当前仍可见并已确认的挂载修订。用于核对试跑目标，不构成授权。
+  int64 reference_revision = 14;
   string id = 1;
   string agent_id = 2;
   string library_id = 3;

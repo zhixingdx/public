@@ -5347,20 +5347,22 @@ func (x *ListAgentLibrariesRequest) GetAgentId() string {
 }
 
 type AgentLibrarySummary struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	AgentId          string                 `protobuf:"bytes,2,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
-	LibraryId        string                 `protobuf:"bytes,3,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
-	LibraryCode      string                 `protobuf:"bytes,4,opt,name=library_code,json=libraryCode,proto3" json:"library_code,omitempty"`
-	LibraryTitle     string                 `protobuf:"bytes,5,opt,name=library_title,json=libraryTitle,proto3" json:"library_title,omitempty"`
-	Official         bool                   `protobuf:"varint,6,opt,name=official,proto3" json:"official,omitempty"`
-	LibraryEnabled   bool                   `protobuf:"varint,7,opt,name=library_enabled,json=libraryEnabled,proto3" json:"library_enabled,omitempty"`
-	TopK             int32                  `protobuf:"varint,9,opt,name=top_k,json=topK,proto3" json:"top_k,omitempty"`
-	ResourceTenantId string                 `protobuf:"bytes,12,opt,name=resource_tenant_id,json=resourceTenantId,proto3" json:"resource_tenant_id,omitempty"`
-	State            string                 `protobuf:"bytes,13,opt,name=state,proto3" json:"state,omitempty"`
-	UpdatedAt        *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 仅回显当前仍可见并已确认的挂载修订。用于核对试跑目标，不构成授权。
+	ReferenceRevision int64                  `protobuf:"varint,14,opt,name=reference_revision,json=referenceRevision,proto3" json:"reference_revision,omitempty"`
+	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	AgentId           string                 `protobuf:"bytes,2,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
+	LibraryId         string                 `protobuf:"bytes,3,opt,name=library_id,json=libraryId,proto3" json:"library_id,omitempty"`
+	LibraryCode       string                 `protobuf:"bytes,4,opt,name=library_code,json=libraryCode,proto3" json:"library_code,omitempty"`
+	LibraryTitle      string                 `protobuf:"bytes,5,opt,name=library_title,json=libraryTitle,proto3" json:"library_title,omitempty"`
+	Official          bool                   `protobuf:"varint,6,opt,name=official,proto3" json:"official,omitempty"`
+	LibraryEnabled    bool                   `protobuf:"varint,7,opt,name=library_enabled,json=libraryEnabled,proto3" json:"library_enabled,omitempty"`
+	TopK              int32                  `protobuf:"varint,9,opt,name=top_k,json=topK,proto3" json:"top_k,omitempty"`
+	ResourceTenantId  string                 `protobuf:"bytes,12,opt,name=resource_tenant_id,json=resourceTenantId,proto3" json:"resource_tenant_id,omitempty"`
+	State             string                 `protobuf:"bytes,13,opt,name=state,proto3" json:"state,omitempty"`
+	UpdatedAt         *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *AgentLibrarySummary) Reset() {
@@ -5391,6 +5393,13 @@ func (x *AgentLibrarySummary) ProtoReflect() protoreflect.Message {
 // Deprecated: Use AgentLibrarySummary.ProtoReflect.Descriptor instead.
 func (*AgentLibrarySummary) Descriptor() ([]byte, []int) {
 	return file_shared_ai_v1_message_agent_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *AgentLibrarySummary) GetReferenceRevision() int64 {
+	if x != nil {
+		return x.ReferenceRevision
+	}
+	return 0
 }
 
 func (x *AgentLibrarySummary) GetId() string {
@@ -24706,8 +24715,9 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"\n" +
 	"library_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tlibraryId\"A\n" +
 	"\x19ListAgentLibrariesRequest\x12$\n" +
-	"\bagent_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aagentId\"\xa0\x03\n" +
-	"\x13AgentLibrarySummary\x12\x0e\n" +
+	"\bagent_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aagentId\"\xcf\x03\n" +
+	"\x13AgentLibrarySummary\x12-\n" +
+	"\x12reference_revision\x18\x0e \x01(\x03R\x11referenceRevision\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\bagent_id\x18\x02 \x01(\tR\aagentId\x12\x1d\n" +
 	"\n" +
