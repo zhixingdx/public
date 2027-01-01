@@ -926,6 +926,110 @@ service AiTenantService {
       body: "*"
     };
   }
+  // 按本人单一定位条件读取同一任务的受理轮次。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc GetMyTaskTimeline(AiTenantServiceGetMyTaskTimelineRequest) returns (AiTenantServiceGetMyTaskTimelineResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/tasks:timeline"
+      body: "*"
+    };
+  }
+  // 从当前可诊断的运行查获权的直接关联。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ListRunRelations(AiTenantServiceListRunRelationsRequest) returns (AiTenantServiceListRunRelationsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/runs/{run_id}/relations:list"
+      body: "*"
+    };
+  }
+  // 诊断员按员工主动提供的受理号精确查找可诊断的运行。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ResolveReportedSubmission(AiTenantServiceResolveReportedSubmissionRequest) returns (AiTenantServiceResolveReportedSubmissionResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/runs:resolveReportedSubmission"
+      body: "*"
+    };
+  }
+  // 列出获准的模拟样本、单步与只读路径。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ListTrialOptions(AiTenantServiceListTrialOptionsRequest) returns (AiTenantServiceListTrialOptionsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/trialOptions:list"
+      body: "*"
+    };
+  }
+  // 列出当前员工本人可见的隔离试验。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ListMyTrials(AiTenantServiceListMyTrialsRequest) returns (AiTenantServiceListMyTrialsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/trials:list"
+      body: "*"
+    };
+  }
+  // 列出当前员工本人发起的实验执行进度。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc ListMyEvalBatches(AiTenantServiceListMyEvalBatchesRequest) returns (AiTenantServiceListMyEvalBatchesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/evalBatches:list"
+      body: "*"
+    };
+  }
+  // 按获权单位助手版本汇总有限时间内的交付、运行与费用。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc GetRunMetrics(AiTenantServiceGetRunMetricsRequest) returns (AiTenantServiceGetRunMetricsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/runs:metrics"
+      body: "*"
+    };
+  }
+  // 按当前版本和本人有效证据提示就绪状态，不代替审批或发布条件。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc GetAgentReadiness(AiTenantServiceGetAgentReadinessRequest) returns (AiTenantServiceGetAgentReadinessResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/agentVersions:readiness"
+      body: "*"
+    };
+  }
   // 查询本单位本渠道员工工作台媒体设置。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc GetMediaPolicy(AiTenantServiceGetMediaPolicyRequest) returns (AiTenantServiceGetMediaPolicyResponse) {
@@ -1176,7 +1280,10 @@ service AiTenantService {
       auth: AUTH_MODE_RBAC
       tenant_scope: TENANT_SCOPE_SESSION
     };
-    option (google.api.http) = {get: "/api/tenant/v1/shared/ai/agentTrials:lookup"};
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/agentTrials:lookup"
+      body: "*"
+    };
   }
   // 打开本人获派的合成盲评材料
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -1222,7 +1329,10 @@ service AiTenantService {
       auth: AUTH_MODE_RBAC
       tenant_scope: TENANT_SCOPE_SESSION
     };
-    option (google.api.http) = {get: "/api/tenant/v1/shared/ai/evalBatches/{batch_id}"};
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/evalBatches:lookup"
+      body: "*"
+    };
   }
   // 撤销本人批次授权，已派发的原单仍须核对。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -1232,7 +1342,7 @@ service AiTenantService {
       tenant_scope: TENANT_SCOPE_SESSION
     };
     option (google.api.http) = {
-      post: "/api/tenant/v1/shared/ai/evalBatches/{batch_id}:stop"
+      post: "/api/tenant/v1/shared/ai/evalBatches:stop"
       body: "*"
     };
   }
@@ -1268,7 +1378,10 @@ service AiTenantService {
       auth: AUTH_MODE_RBAC
       tenant_scope: TENANT_SCOPE_SESSION
     };
-    option (google.api.http) = {get: "/api/tenant/v1/shared/ai/liveSteps/{command_id}"};
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/liveSteps:lookup"
+      body: "*"
+    };
   }
   // 取消本人真实单步。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -1327,7 +1440,10 @@ service AiTenantService {
       auth: AUTH_MODE_RBAC
       tenant_scope: TENANT_SCOPE_SESSION
     };
-    option (google.api.http) = {get: "/api/tenant/v1/shared/ai/stepTrials/{command_id}"};
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/stepTrials:lookup"
+      body: "*"
+    };
   }
   // 取消本人隔离单步。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -1420,7 +1536,10 @@ service AiTenantService {
       auth: AUTH_MODE_RBAC
       tenant_scope: TENANT_SCOPE_SESSION
     };
-    option (google.api.http) = {get: "/api/tenant/v1/shared/ai/readonlyTrials:lookup"};
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/readonlyTrials:lookup"
+      body: "*"
+    };
   }
   // 准备本人一次受限的单库检索或列出已获准目标。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -1454,7 +1573,10 @@ service AiTenantService {
       auth: AUTH_MODE_RBAC
       tenant_scope: TENANT_SCOPE_SESSION
     };
-    option (google.api.http) = {get: "/api/tenant/v1/shared/ai/knowledgeTrials:lookup"};
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/knowledgeTrials:lookup"
+      body: "*"
+    };
   }
   // 预览本人检索后生成的范围、接收方和最高费用。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -1488,7 +1610,10 @@ service AiTenantService {
       auth: AUTH_MODE_RBAC
       tenant_scope: TENANT_SCOPE_SESSION
     };
-    option (google.api.http) = {get: "/api/tenant/v1/shared/ai/groundedTrials:lookup"};
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/groundedTrials:lookup"
+      body: "*"
+    };
   }
   // 按预期修订取消本人隔离试验或已授权的真实试跑。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
@@ -1616,7 +1741,10 @@ service AiTenantService {
       auth: AUTH_MODE_RBAC
       tenant_scope: TENANT_SCOPE_SESSION
     };
-    option (google.api.http) = {get: "/api/tenant/v1/shared/ai/runs/{run_id}/evidence"};
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/runs/{run_id}/evidence:list"
+      body: "*"
+    };
   }
   // 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。

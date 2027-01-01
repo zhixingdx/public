@@ -7,9 +7,146 @@ import "google/protobuf/field_mask.proto";
 import "google/protobuf/timestamp.proto";
 import "shared/ai/v1/message_agent.proto";
 import "shared/ai/v1/message_binding.proto";
+import "shared/ai/v1/message_diagnostics.proto";
 import "shared/ai/v1/message_speech.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;aiv1";
+message AiTenantServiceGetMyTaskTimelineRequest {
+  string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string client_message_id = 2 [(buf.validate.field).string = {max_bytes: 191}];
+  string message_id = 3 [(buf.validate.field).string = {max_bytes: 191}];
+  string task_id = 4 [(buf.validate.field).string = {max_bytes: 191}];
+  string submission_id = 5 [(buf.validate.field).string = {max_bytes: 64}];
+  string personal_agent_id = 6 [(buf.validate.field).string = {max_bytes: 63}];
+}
+message AiTenantServiceGetMyTaskTimelineResponse {
+  repeated MyTaskRound data = 1;
+  string latest_submission_id = 2;
+  bool complete = 3;
+  optional int64 confirmed_micros = 4;
+  optional int64 total_micros = 5;
+  string settlement = 6; // settled、pending、unresolved、unknown、not_applicable、external。
+}
+message AiTenantServiceListRunRelationsRequest {
+  string run_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  int64 view_rev = 2 [(buf.validate.field).int64.gt = 0];
+  string after = 3 [(buf.validate.field).string.max_bytes = 512];
+  int32 limit = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+}
+message AiTenantServiceListRunRelationsResponse {
+  repeated RunRelation data = 1;
+  string next = 2;
+  int64 view_rev = 3;
+}
+message AiTenantServiceResolveReportedSubmissionRequest {
+  string submission_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AiTenantServiceResolveReportedSubmissionResponse {
+  string run_id = 1;
+  int64 view_rev = 2;
+}
+message AiTenantServiceListTrialOptionsRequest {
+  string kind = 1 [(buf.validate.field).string = {
+    in: [
+      "simulation",
+      "step",
+      "live_step",
+      "readonly"
+    ]
+  }];
+  string agent_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  string version_id = 3 [(buf.validate.field).string.max_bytes = 15];
+  string after = 4 [(buf.validate.field).string.max_bytes = 512];
+  int32 limit = 5 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+}
+message AiTenantServiceListTrialOptionsResponse {
+  repeated TrialOption data = 1;
+  string next = 2;
+}
+message AiTenantServiceListMyTrialsRequest {
+  string kind = 1 [(buf.validate.field).string = {
+    in: [
+      "",
+      "simulation",
+      "step",
+      "live_step",
+      "readonly",
+      "knowledge",
+      "grounded",
+      "agent"
+    ]
+  }];
+  string agent_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  string after = 3 [(buf.validate.field).string.max_bytes = 512];
+  int32 limit = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+  string command_id = 5 [(buf.validate.field).string.max_bytes = 15]; // 仅限 simulation 首帧丢失后的原命令精确查询。
+}
+message AiTenantServiceListMyTrialsResponse {
+  repeated MyTrialSummary data = 1;
+  string next = 2;
+}
+message AiTenantServiceListMyEvalBatchesRequest {
+  string after = 1 [(buf.validate.field).string.max_bytes = 512];
+  int32 limit = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+}
+message AiTenantServiceListMyEvalBatchesResponse {
+  repeated EvalProgress data = 1;
+  string next = 2;
+}
+message AiTenantServiceGetRunMetricsRequest {
+  string agent_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string version_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  google.protobuf.Timestamp from_at = 3 [(buf.validate.field).required = true];
+  google.protobuf.Timestamp until_at = 4 [(buf.validate.field).required = true];
+}
+message AiTenantServiceGetRunMetricsResponse {
+  google.protobuf.Timestamp as_of = 1;
+  string coverage = 2; // sufficient、insufficient、limit，低样本或超出统计上限时无明细。
+  int32 minimum_tasks = 3;
+  RunMetrics metrics = 4;
+}
+message AiTenantServiceGetAgentReadinessRequest {
+  string agent_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string version_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AiTenantServiceGetAgentReadinessResponse {
+  google.protobuf.Timestamp as_of = 1;
+  string state = 2; // untested、simulation、real、stale。
+  string version_state = 3; // draft、published。
+  string proof = 4; // not_applicable、requires_review。
+  repeated string reasons = 5;
+  google.protobuf.Timestamp evidence_until = 6;
+}
 message AiTenantServiceGetMediaPolicyRequest {}
 message AiTenantServiceGetMediaPolicyResponse {
   int64 revision = 1;

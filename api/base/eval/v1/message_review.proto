@@ -11,6 +11,19 @@ import "base/eval/v1/message_eval.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/eval/v1;evalv1";
 
+// 仅从当前会话取得单位、渠道和评阅员工。此操作不领卷、不续期、不签发票据。
+message ReviewQueueRequest {}
+// 按显式领取的顺序提示本人下一项。未领取前不披露任务代号、数量或匿名材料。
+message ReviewQueue {
+  // none 无可处理事项，claim 可领取，resume 重开独立评阅，decide 重开仲裁。
+  string next_action = 1;
+  // 仅本人已领取且租约有效时返回。用于跨设备重开和检查本机阅卷是否已失效。
+  string task = 2;
+  int64 revision = 3;
+  google.protobuf.Timestamp lease_until = 4;
+  bool opened = 5;
+}
+
 // 不指定任务时优先重开本人已领席位。代号仅在本人授权范围内有效。
 message ReviewClaimRequest {
   string task = 1 [(buf.validate.field).string.max_bytes = 64];
@@ -30,6 +43,8 @@ message ReviewTask {
   string audience = 9;
   // 已分配任务的评阅格式，不要求独立评阅人另有目录权限。
   string profile = 10;
+  // 票据过期后需显式重开，不影响已开卷的评阅租约。
+  google.protobuf.Timestamp ticket_until = 11;
 }
 message ReviewSubmission {
   string task = 1 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];

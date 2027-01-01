@@ -98,6 +98,14 @@ const (
 	AiTenantService_ListVoiceTones_FullMethodName                  = "/shared.ai.v1.AiTenantService/ListVoiceTones"
 	AiTenantService_EnableVoiceTones_FullMethodName                = "/shared.ai.v1.AiTenantService/EnableVoiceTones"
 	AiTenantService_DisableVoiceTones_FullMethodName               = "/shared.ai.v1.AiTenantService/DisableVoiceTones"
+	AiTenantService_GetMyTaskTimeline_FullMethodName               = "/shared.ai.v1.AiTenantService/GetMyTaskTimeline"
+	AiTenantService_ListRunRelations_FullMethodName                = "/shared.ai.v1.AiTenantService/ListRunRelations"
+	AiTenantService_ResolveReportedSubmission_FullMethodName       = "/shared.ai.v1.AiTenantService/ResolveReportedSubmission"
+	AiTenantService_ListTrialOptions_FullMethodName                = "/shared.ai.v1.AiTenantService/ListTrialOptions"
+	AiTenantService_ListMyTrials_FullMethodName                    = "/shared.ai.v1.AiTenantService/ListMyTrials"
+	AiTenantService_ListMyEvalBatches_FullMethodName               = "/shared.ai.v1.AiTenantService/ListMyEvalBatches"
+	AiTenantService_GetRunMetrics_FullMethodName                   = "/shared.ai.v1.AiTenantService/GetRunMetrics"
+	AiTenantService_GetAgentReadiness_FullMethodName               = "/shared.ai.v1.AiTenantService/GetAgentReadiness"
 	AiTenantService_GetMediaPolicy_FullMethodName                  = "/shared.ai.v1.AiTenantService/GetMediaPolicy"
 	AiTenantService_UpdateMediaPolicy_FullMethodName               = "/shared.ai.v1.AiTenantService/UpdateMediaPolicy"
 	AiTenantService_GetMySpeechReceipt_FullMethodName              = "/shared.ai.v1.AiTenantService/GetMySpeechReceipt"
@@ -473,6 +481,30 @@ type AiTenantServiceClient interface {
 	// 批量禁用语音音色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableVoiceTones(ctx context.Context, in *AiTenantServiceDisableVoiceTonesRequest, opts ...grpc.CallOption) (*AiTenantServiceDisableVoiceTonesResponse, error)
+	// 按本人单一定位条件读取同一任务的受理轮次。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyTaskTimeline(ctx context.Context, in *AiTenantServiceGetMyTaskTimelineRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyTaskTimelineResponse, error)
+	// 从当前可诊断的运行查获权的直接关联。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListRunRelations(ctx context.Context, in *AiTenantServiceListRunRelationsRequest, opts ...grpc.CallOption) (*AiTenantServiceListRunRelationsResponse, error)
+	// 诊断员按员工主动提供的受理号精确查找可诊断的运行。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ResolveReportedSubmission(ctx context.Context, in *AiTenantServiceResolveReportedSubmissionRequest, opts ...grpc.CallOption) (*AiTenantServiceResolveReportedSubmissionResponse, error)
+	// 列出获准的模拟样本、单步与只读路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListTrialOptions(ctx context.Context, in *AiTenantServiceListTrialOptionsRequest, opts ...grpc.CallOption) (*AiTenantServiceListTrialOptionsResponse, error)
+	// 列出当前员工本人可见的隔离试验。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListMyTrials(ctx context.Context, in *AiTenantServiceListMyTrialsRequest, opts ...grpc.CallOption) (*AiTenantServiceListMyTrialsResponse, error)
+	// 列出当前员工本人发起的实验执行进度。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListMyEvalBatches(ctx context.Context, in *AiTenantServiceListMyEvalBatchesRequest, opts ...grpc.CallOption) (*AiTenantServiceListMyEvalBatchesResponse, error)
+	// 按获权单位助手版本汇总有限时间内的交付、运行与费用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetRunMetrics(ctx context.Context, in *AiTenantServiceGetRunMetricsRequest, opts ...grpc.CallOption) (*AiTenantServiceGetRunMetricsResponse, error)
+	// 按当前版本和本人有效证据提示就绪状态，不代替审批或发布条件。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetAgentReadiness(ctx context.Context, in *AiTenantServiceGetAgentReadinessRequest, opts ...grpc.CallOption) (*AiTenantServiceGetAgentReadinessResponse, error)
 	// 查询本单位本渠道员工工作台媒体设置。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetMediaPolicy(ctx context.Context, in *AiTenantServiceGetMediaPolicyRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMediaPolicyResponse, error)
@@ -1655,6 +1687,86 @@ func (c *aiTenantServiceClient) DisableVoiceTones(ctx context.Context, in *AiTen
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AiTenantServiceDisableVoiceTonesResponse)
 	err := c.cc.Invoke(ctx, AiTenantService_DisableVoiceTones_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) GetMyTaskTimeline(ctx context.Context, in *AiTenantServiceGetMyTaskTimelineRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyTaskTimelineResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceGetMyTaskTimelineResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_GetMyTaskTimeline_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) ListRunRelations(ctx context.Context, in *AiTenantServiceListRunRelationsRequest, opts ...grpc.CallOption) (*AiTenantServiceListRunRelationsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceListRunRelationsResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_ListRunRelations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) ResolveReportedSubmission(ctx context.Context, in *AiTenantServiceResolveReportedSubmissionRequest, opts ...grpc.CallOption) (*AiTenantServiceResolveReportedSubmissionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceResolveReportedSubmissionResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_ResolveReportedSubmission_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) ListTrialOptions(ctx context.Context, in *AiTenantServiceListTrialOptionsRequest, opts ...grpc.CallOption) (*AiTenantServiceListTrialOptionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceListTrialOptionsResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_ListTrialOptions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) ListMyTrials(ctx context.Context, in *AiTenantServiceListMyTrialsRequest, opts ...grpc.CallOption) (*AiTenantServiceListMyTrialsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceListMyTrialsResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_ListMyTrials_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) ListMyEvalBatches(ctx context.Context, in *AiTenantServiceListMyEvalBatchesRequest, opts ...grpc.CallOption) (*AiTenantServiceListMyEvalBatchesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceListMyEvalBatchesResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_ListMyEvalBatches_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) GetRunMetrics(ctx context.Context, in *AiTenantServiceGetRunMetricsRequest, opts ...grpc.CallOption) (*AiTenantServiceGetRunMetricsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceGetRunMetricsResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_GetRunMetrics_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) GetAgentReadiness(ctx context.Context, in *AiTenantServiceGetAgentReadinessRequest, opts ...grpc.CallOption) (*AiTenantServiceGetAgentReadinessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceGetAgentReadinessResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_GetAgentReadiness_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3258,6 +3370,30 @@ type AiTenantServiceServer interface {
 	// 批量禁用语音音色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableVoiceTones(context.Context, *AiTenantServiceDisableVoiceTonesRequest) (*AiTenantServiceDisableVoiceTonesResponse, error)
+	// 按本人单一定位条件读取同一任务的受理轮次。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyTaskTimeline(context.Context, *AiTenantServiceGetMyTaskTimelineRequest) (*AiTenantServiceGetMyTaskTimelineResponse, error)
+	// 从当前可诊断的运行查获权的直接关联。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListRunRelations(context.Context, *AiTenantServiceListRunRelationsRequest) (*AiTenantServiceListRunRelationsResponse, error)
+	// 诊断员按员工主动提供的受理号精确查找可诊断的运行。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ResolveReportedSubmission(context.Context, *AiTenantServiceResolveReportedSubmissionRequest) (*AiTenantServiceResolveReportedSubmissionResponse, error)
+	// 列出获准的模拟样本、单步与只读路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListTrialOptions(context.Context, *AiTenantServiceListTrialOptionsRequest) (*AiTenantServiceListTrialOptionsResponse, error)
+	// 列出当前员工本人可见的隔离试验。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListMyTrials(context.Context, *AiTenantServiceListMyTrialsRequest) (*AiTenantServiceListMyTrialsResponse, error)
+	// 列出当前员工本人发起的实验执行进度。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListMyEvalBatches(context.Context, *AiTenantServiceListMyEvalBatchesRequest) (*AiTenantServiceListMyEvalBatchesResponse, error)
+	// 按获权单位助手版本汇总有限时间内的交付、运行与费用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetRunMetrics(context.Context, *AiTenantServiceGetRunMetricsRequest) (*AiTenantServiceGetRunMetricsResponse, error)
+	// 按当前版本和本人有效证据提示就绪状态，不代替审批或发布条件。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetAgentReadiness(context.Context, *AiTenantServiceGetAgentReadinessRequest) (*AiTenantServiceGetAgentReadinessResponse, error)
 	// 查询本单位本渠道员工工作台媒体设置。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetMediaPolicy(context.Context, *AiTenantServiceGetMediaPolicyRequest) (*AiTenantServiceGetMediaPolicyResponse, error)
@@ -3906,6 +4042,30 @@ func (UnimplementedAiTenantServiceServer) EnableVoiceTones(context.Context, *AiT
 }
 func (UnimplementedAiTenantServiceServer) DisableVoiceTones(context.Context, *AiTenantServiceDisableVoiceTonesRequest) (*AiTenantServiceDisableVoiceTonesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableVoiceTones not implemented")
+}
+func (UnimplementedAiTenantServiceServer) GetMyTaskTimeline(context.Context, *AiTenantServiceGetMyTaskTimelineRequest) (*AiTenantServiceGetMyTaskTimelineResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyTaskTimeline not implemented")
+}
+func (UnimplementedAiTenantServiceServer) ListRunRelations(context.Context, *AiTenantServiceListRunRelationsRequest) (*AiTenantServiceListRunRelationsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRunRelations not implemented")
+}
+func (UnimplementedAiTenantServiceServer) ResolveReportedSubmission(context.Context, *AiTenantServiceResolveReportedSubmissionRequest) (*AiTenantServiceResolveReportedSubmissionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveReportedSubmission not implemented")
+}
+func (UnimplementedAiTenantServiceServer) ListTrialOptions(context.Context, *AiTenantServiceListTrialOptionsRequest) (*AiTenantServiceListTrialOptionsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTrialOptions not implemented")
+}
+func (UnimplementedAiTenantServiceServer) ListMyTrials(context.Context, *AiTenantServiceListMyTrialsRequest) (*AiTenantServiceListMyTrialsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyTrials not implemented")
+}
+func (UnimplementedAiTenantServiceServer) ListMyEvalBatches(context.Context, *AiTenantServiceListMyEvalBatchesRequest) (*AiTenantServiceListMyEvalBatchesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyEvalBatches not implemented")
+}
+func (UnimplementedAiTenantServiceServer) GetRunMetrics(context.Context, *AiTenantServiceGetRunMetricsRequest) (*AiTenantServiceGetRunMetricsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetRunMetrics not implemented")
+}
+func (UnimplementedAiTenantServiceServer) GetAgentReadiness(context.Context, *AiTenantServiceGetAgentReadinessRequest) (*AiTenantServiceGetAgentReadinessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAgentReadiness not implemented")
 }
 func (UnimplementedAiTenantServiceServer) GetMediaPolicy(context.Context, *AiTenantServiceGetMediaPolicyRequest) (*AiTenantServiceGetMediaPolicyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetMediaPolicy not implemented")
@@ -5718,6 +5878,150 @@ func _AiTenantService_DisableVoiceTones_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AiTenantServiceServer).DisableVoiceTones(ctx, req.(*AiTenantServiceDisableVoiceTonesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_GetMyTaskTimeline_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceGetMyTaskTimelineRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).GetMyTaskTimeline(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_GetMyTaskTimeline_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).GetMyTaskTimeline(ctx, req.(*AiTenantServiceGetMyTaskTimelineRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_ListRunRelations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceListRunRelationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).ListRunRelations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_ListRunRelations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).ListRunRelations(ctx, req.(*AiTenantServiceListRunRelationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_ResolveReportedSubmission_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceResolveReportedSubmissionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).ResolveReportedSubmission(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_ResolveReportedSubmission_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).ResolveReportedSubmission(ctx, req.(*AiTenantServiceResolveReportedSubmissionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_ListTrialOptions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceListTrialOptionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).ListTrialOptions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_ListTrialOptions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).ListTrialOptions(ctx, req.(*AiTenantServiceListTrialOptionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_ListMyTrials_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceListMyTrialsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).ListMyTrials(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_ListMyTrials_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).ListMyTrials(ctx, req.(*AiTenantServiceListMyTrialsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_ListMyEvalBatches_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceListMyEvalBatchesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).ListMyEvalBatches(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_ListMyEvalBatches_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).ListMyEvalBatches(ctx, req.(*AiTenantServiceListMyEvalBatchesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_GetRunMetrics_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceGetRunMetricsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).GetRunMetrics(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_GetRunMetrics_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).GetRunMetrics(ctx, req.(*AiTenantServiceGetRunMetricsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_GetAgentReadiness_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceGetAgentReadinessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).GetAgentReadiness(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_GetAgentReadiness_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).GetAgentReadiness(ctx, req.(*AiTenantServiceGetAgentReadinessRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -8484,6 +8788,38 @@ var AiTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DisableVoiceTones",
 			Handler:    _AiTenantService_DisableVoiceTones_Handler,
+		},
+		{
+			MethodName: "GetMyTaskTimeline",
+			Handler:    _AiTenantService_GetMyTaskTimeline_Handler,
+		},
+		{
+			MethodName: "ListRunRelations",
+			Handler:    _AiTenantService_ListRunRelations_Handler,
+		},
+		{
+			MethodName: "ResolveReportedSubmission",
+			Handler:    _AiTenantService_ResolveReportedSubmission_Handler,
+		},
+		{
+			MethodName: "ListTrialOptions",
+			Handler:    _AiTenantService_ListTrialOptions_Handler,
+		},
+		{
+			MethodName: "ListMyTrials",
+			Handler:    _AiTenantService_ListMyTrials_Handler,
+		},
+		{
+			MethodName: "ListMyEvalBatches",
+			Handler:    _AiTenantService_ListMyEvalBatches_Handler,
+		},
+		{
+			MethodName: "GetRunMetrics",
+			Handler:    _AiTenantService_GetRunMetrics_Handler,
+		},
+		{
+			MethodName: "GetAgentReadiness",
+			Handler:    _AiTenantService_GetAgentReadiness_Handler,
 		},
 		{
 			MethodName: "GetMediaPolicy",

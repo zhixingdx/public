@@ -509,6 +509,16 @@ message EvalTenantServiceRevokeAttestationResponse {
   string status = 4;
   google.protobuf.Timestamp valid_until = 5;
 }
+message EvalTenantServiceGetMyReviewQueueRequest {}
+message EvalTenantServiceGetMyReviewQueueResponse {
+  // none 无可处理事项，claim 可领取，resume 重开独立评阅，decide 重开仲裁。
+  string next_action = 1;
+  // 仅本人已领取且租约有效时返回。用于跨设备重开和检查本机阅卷是否已失效。
+  string task = 2;
+  int64 revision = 3;
+  google.protobuf.Timestamp lease_until = 4;
+  bool opened = 5;
+}
 message EvalTenantServiceClaimReviewRequest {
   string task = 1 [(buf.validate.field).string.max_bytes = 64];
 }
@@ -526,6 +536,8 @@ message EvalTenantServiceClaimReviewResponse {
   string audience = 9;
   // 已分配任务的评阅格式，不要求独立评阅人另有目录权限。
   string profile = 10;
+  // 票据过期后需显式重开，不影响已开卷的评阅租约。
+  google.protobuf.Timestamp ticket_until = 11;
 }
 message EvalTenantServiceSubmitReviewRequest {
   string task = 1 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];

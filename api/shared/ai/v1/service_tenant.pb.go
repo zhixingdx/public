@@ -28,7 +28,7 @@ var File_shared_ai_v1_service_tenant_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_service_tenant_proto_rawDesc = "" +
 	"\n" +
-	"!shared/ai/v1/service_tenant.proto\x12\fshared.ai.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fshared/ai/v1/message_auto.proto\x1a'shared/ai/v1/message_command_auto.proto2\xc6\xce\x02\n" +
+	"!shared/ai/v1/service_tenant.proto\x12\fshared.ai.v1\x1a\x19apicommon/v1/access.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fshared/ai/v1/message_auto.proto\x1a'shared/ai/v1/message_command_auto.proto2\x8f\xdb\x02\n" +
 	"\x0fAiTenantService\x12\xc0\x01\n" +
 	"\x06Health\x12*.shared.ai.v1.AiTenantServiceHealthRequest\x1a+.shared.ai.v1.AiTenantServiceHealthResponse\"]\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02LZ)B'\n" +
 	"\x04HEAD\x12\x1f/api/tenant/v1/shared/ai/health\x12\x1f/api/tenant/v1/shared/ai/health\x12\xaf\x01\n" +
@@ -108,7 +108,15 @@ const file_shared_ai_v1_service_tenant_proto_rawDesc = "" +
 	"\x10DeleteVoiceTones\x124.shared.ai.v1.AiTenantServiceDeleteVoiceTonesRequest\x1a5.shared.ai.v1.AiTenantServiceDeleteVoiceTonesResponse\"=\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/voiceTones:delete\x12\xb9\x01\n" +
 	"\x0eListVoiceTones\x122.shared.ai.v1.AiTenantServiceListVoiceTonesRequest\x1a3.shared.ai.v1.AiTenantServiceListVoiceTonesResponse\">\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02-:\x01*\"(/api/tenant/v1/shared/ai/voiceTones:list\x12\xbe\x01\n" +
 	"\x10EnableVoiceTones\x124.shared.ai.v1.AiTenantServiceEnableVoiceTonesRequest\x1a5.shared.ai.v1.AiTenantServiceEnableVoiceTonesResponse\"=\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/voiceTones:enable\x12\xc2\x01\n" +
-	"\x11DisableVoiceTones\x125.shared.ai.v1.AiTenantServiceDisableVoiceTonesRequest\x1a6.shared.ai.v1.AiTenantServiceDisableVoiceTonesResponse\">\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x020:\x01*\"+/api/tenant/v1/shared/ai/voiceTones:disable\x12\xb2\x01\n" +
+	"\x11DisableVoiceTones\x125.shared.ai.v1.AiTenantServiceDisableVoiceTonesRequest\x1a6.shared.ai.v1.AiTenantServiceDisableVoiceTonesResponse\">\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x020:\x01*\"+/api/tenant/v1/shared/ai/voiceTones:disable\x12\xc4\x01\n" +
+	"\x11GetMyTaskTimeline\x125.shared.ai.v1.AiTenantServiceGetMyTaskTimelineRequest\x1a6.shared.ai.v1.AiTenantServiceGetMyTaskTimelineResponse\"@\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/me/tasks:timeline\x12\xcc\x01\n" +
+	"\x10ListRunRelations\x124.shared.ai.v1.AiTenantServiceListRunRelationsRequest\x1a5.shared.ai.v1.AiTenantServiceListRunRelationsResponse\"K\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/ai/runs/{run_id}/relations:list\x12\xe9\x01\n" +
+	"\x19ResolveReportedSubmission\x12=.shared.ai.v1.AiTenantServiceResolveReportedSubmissionRequest\x1a>.shared.ai.v1.AiTenantServiceResolveReportedSubmissionResponse\"M\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02<:\x01*\"7/api/tenant/v1/shared/ai/runs:resolveReportedSubmission\x12\xc1\x01\n" +
+	"\x10ListTrialOptions\x124.shared.ai.v1.AiTenantServiceListTrialOptionsRequest\x1a5.shared.ai.v1.AiTenantServiceListTrialOptionsResponse\"@\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/trialOptions:list\x12\xb2\x01\n" +
+	"\fListMyTrials\x120.shared.ai.v1.AiTenantServiceListMyTrialsRequest\x1a1.shared.ai.v1.AiTenantServiceListMyTrialsResponse\"=\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02,:\x01*\"'/api/tenant/v1/shared/ai/me/trials:list\x12\xc6\x01\n" +
+	"\x11ListMyEvalBatches\x125.shared.ai.v1.AiTenantServiceListMyEvalBatchesRequest\x1a6.shared.ai.v1.AiTenantServiceListMyEvalBatchesResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021:\x01*\",/api/tenant/v1/shared/ai/me/evalBatches:list\x12\xb3\x01\n" +
+	"\rGetRunMetrics\x121.shared.ai.v1.AiTenantServiceGetRunMetricsRequest\x1a2.shared.ai.v1.AiTenantServiceGetRunMetricsResponse\";\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02*:\x01*\"%/api/tenant/v1/shared/ai/runs:metrics\x12\xca\x01\n" +
+	"\x11GetAgentReadiness\x125.shared.ai.v1.AiTenantServiceGetAgentReadinessRequest\x1a6.shared.ai.v1.AiTenantServiceGetAgentReadinessResponse\"F\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x025:\x01*\"0/api/tenant/v1/shared/ai/agentVersions:readiness\x12\xb2\x01\n" +
 	"\x0eGetMediaPolicy\x122.shared.ai.v1.AiTenantServiceGetMediaPolicyRequest\x1a3.shared.ai.v1.AiTenantServiceGetMediaPolicyResponse\"7\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02&\x12$/api/tenant/v1/shared/ai/mediaPolicy\x12\xc2\x01\n" +
 	"\x11UpdateMediaPolicy\x125.shared.ai.v1.AiTenantServiceUpdateMediaPolicyRequest\x1a6.shared.ai.v1.AiTenantServiceUpdateMediaPolicyResponse\">\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x020:\x01*\"+/api/tenant/v1/shared/ai/mediaPolicy:update\x12\xcd\x01\n" +
 	"\x12GetMySpeechReceipt\x126.shared.ai.v1.AiTenantServiceGetMySpeechReceiptRequest\x1a7.shared.ai.v1.AiTenantServiceGetMySpeechReceiptResponse\"F\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x025\x123/api/tenant/v1/shared/ai/me/speechReceipts/{req_id}\x12\xd2\x01\n" +
@@ -128,21 +136,21 @@ const file_shared_ai_v1_service_tenant_proto_rawDesc = "" +
 	"\x12ManageAgentBinding\x126.shared.ai.v1.AiTenantServiceManageAgentBindingRequest\x1a7.shared.ai.v1.AiTenantServiceManageAgentBindingResponse\"@\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/tenant/v1/shared/ai/agentBindings:manage\x12\x85\x02\n" +
 	"\x1bSetAgentBusinessEligibility\x12?.shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityRequest\x1a@.shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityResponse\"c\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02U:\x01*\"P/api/tenant/v1/shared/ai/agentVersions/{agent_version_id}:setBusinessEligibility\x12\xc3\x01\n" +
 	"\x11PrepareAgentTrial\x125.shared.ai.v1.AiTenantServicePrepareAgentTrialRequest\x1a6.shared.ai.v1.AiTenantServicePrepareAgentTrialResponse\"?\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021:\x01*\",/api/tenant/v1/shared/ai/agentTrials:prepare\x12\xbb\x01\n" +
-	"\x0fStartAgentTrial\x123.shared.ai.v1.AiTenantServiceStartAgentTrialRequest\x1a4.shared.ai.v1.AiTenantServiceStartAgentTrialResponse\"=\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/agentTrials:start\x12\xb6\x01\n" +
-	"\rGetAgentTrial\x121.shared.ai.v1.AiTenantServiceGetAgentTrialRequest\x1a2.shared.ai.v1.AiTenantServiceGetAgentTrialResponse\">\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02-\x12+/api/tenant/v1/shared/ai/agentTrials:lookup\x12\xc7\x01\n" +
+	"\x0fStartAgentTrial\x123.shared.ai.v1.AiTenantServiceStartAgentTrialRequest\x1a4.shared.ai.v1.AiTenantServiceStartAgentTrialResponse\"=\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/agentTrials:start\x12\xb9\x01\n" +
+	"\rGetAgentTrial\x121.shared.ai.v1.AiTenantServiceGetAgentTrialRequest\x1a2.shared.ai.v1.AiTenantServiceGetAgentTrialResponse\"A\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x020:\x01*\"+/api/tenant/v1/shared/ai/agentTrials:lookup\x12\xc7\x01\n" +
 	"\x12OpenReviewMaterial\x126.shared.ai.v1.AiTenantServiceOpenReviewMaterialRequest\x1a7.shared.ai.v1.AiTenantServiceOpenReviewMaterialResponse\"@\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/tenant/v1/shared/ai/reviewMaterials:open\x12\xc0\x01\n" +
 	"\x10PrepareEvalBatch\x124.shared.ai.v1.AiTenantServicePrepareEvalBatchRequest\x1a5.shared.ai.v1.AiTenantServicePrepareEvalBatchResponse\"?\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021:\x01*\",/api/tenant/v1/shared/ai/evalBatches:prepare\x12\xb8\x01\n" +
-	"\x0eStartEvalBatch\x122.shared.ai.v1.AiTenantServiceStartEvalBatchRequest\x1a3.shared.ai.v1.AiTenantServiceStartEvalBatchResponse\"=\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/evalBatches:start\x12\xb7\x01\n" +
-	"\fGetEvalBatch\x120.shared.ai.v1.AiTenantServiceGetEvalBatchRequest\x1a1.shared.ai.v1.AiTenantServiceGetEvalBatchResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021\x12//api/tenant/v1/shared/ai/evalBatches/{batch_id}\x12\xbf\x01\n" +
-	"\rStopEvalBatch\x121.shared.ai.v1.AiTenantServiceStopEvalBatchRequest\x1a2.shared.ai.v1.AiTenantServiceStopEvalBatchResponse\"G\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x029:\x01*\"4/api/tenant/v1/shared/ai/evalBatches/{batch_id}:stop\x12\xbb\x01\n" +
+	"\x0eStartEvalBatch\x122.shared.ai.v1.AiTenantServiceStartEvalBatchRequest\x1a3.shared.ai.v1.AiTenantServiceStartEvalBatchResponse\"=\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/evalBatches:start\x12\xb6\x01\n" +
+	"\fGetEvalBatch\x120.shared.ai.v1.AiTenantServiceGetEvalBatchRequest\x1a1.shared.ai.v1.AiTenantServiceGetEvalBatchResponse\"A\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x020:\x01*\"+/api/tenant/v1/shared/ai/evalBatches:lookup\x12\xb4\x01\n" +
+	"\rStopEvalBatch\x121.shared.ai.v1.AiTenantServiceStopEvalBatchRequest\x1a2.shared.ai.v1.AiTenantServiceStopEvalBatchResponse\"<\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.:\x01*\")/api/tenant/v1/shared/ai/evalBatches:stop\x12\xbb\x01\n" +
 	"\x0fPrepareLiveStep\x123.shared.ai.v1.AiTenantServicePrepareLiveStepRequest\x1a4.shared.ai.v1.AiTenantServicePrepareLiveStepResponse\"=\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/liveSteps:prepare\x12\xb3\x01\n" +
-	"\rStartLiveStep\x121.shared.ai.v1.AiTenantServiceStartLiveStepRequest\x1a2.shared.ai.v1.AiTenantServiceStartLiveStepResponse\";\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02-:\x01*\"(/api/tenant/v1/shared/ai/liveSteps:start\x12\xb4\x01\n" +
-	"\vGetLiveStep\x12/.shared.ai.v1.AiTenantServiceGetLiveStepRequest\x1a0.shared.ai.v1.AiTenantServiceGetLiveStepResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021\x12//api/tenant/v1/shared/ai/liveSteps/{command_id}\x12\xb7\x01\n" +
+	"\rStartLiveStep\x121.shared.ai.v1.AiTenantServiceStartLiveStepRequest\x1a2.shared.ai.v1.AiTenantServiceStartLiveStepResponse\";\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02-:\x01*\"(/api/tenant/v1/shared/ai/liveSteps:start\x12\xb1\x01\n" +
+	"\vGetLiveStep\x12/.shared.ai.v1.AiTenantServiceGetLiveStepRequest\x1a0.shared.ai.v1.AiTenantServiceGetLiveStepResponse\"?\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.:\x01*\")/api/tenant/v1/shared/ai/liveSteps:lookup\x12\xb7\x01\n" +
 	"\x0eCancelLiveStep\x122.shared.ai.v1.AiTenantServiceCancelLiveStepRequest\x1a3.shared.ai.v1.AiTenantServiceCancelLiveStepResponse\"<\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.:\x01*\")/api/tenant/v1/shared/ai/liveSteps:cancel\x12\xc1\x01\n" +
 	"\x10CompareLiveSteps\x124.shared.ai.v1.AiTenantServiceCompareLiveStepsRequest\x1a5.shared.ai.v1.AiTenantServiceCompareLiveStepsResponse\"@\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/liveSteps:compare\x12\xbf\x01\n" +
 	"\x10PrepareStepTrial\x124.shared.ai.v1.AiTenantServicePrepareStepTrialRequest\x1a5.shared.ai.v1.AiTenantServicePrepareStepTrialResponse\">\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x020:\x01*\"+/api/tenant/v1/shared/ai/stepTrials:prepare\x12\xb7\x01\n" +
-	"\x0eStartStepTrial\x122.shared.ai.v1.AiTenantServiceStartStepTrialRequest\x1a3.shared.ai.v1.AiTenantServiceStartStepTrialResponse\"<\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.:\x01*\")/api/tenant/v1/shared/ai/stepTrials:start\x12\xb8\x01\n" +
-	"\fGetStepTrial\x120.shared.ai.v1.AiTenantServiceGetStepTrialRequest\x1a1.shared.ai.v1.AiTenantServiceGetStepTrialResponse\"C\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022\x120/api/tenant/v1/shared/ai/stepTrials/{command_id}\x12\xbb\x01\n" +
+	"\x0eStartStepTrial\x122.shared.ai.v1.AiTenantServiceStartStepTrialRequest\x1a3.shared.ai.v1.AiTenantServiceStartStepTrialResponse\"<\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.:\x01*\")/api/tenant/v1/shared/ai/stepTrials:start\x12\xb5\x01\n" +
+	"\fGetStepTrial\x120.shared.ai.v1.AiTenantServiceGetStepTrialRequest\x1a1.shared.ai.v1.AiTenantServiceGetStepTrialResponse\"@\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/stepTrials:lookup\x12\xbb\x01\n" +
 	"\x0fCancelStepTrial\x123.shared.ai.v1.AiTenantServiceCancelStepTrialRequest\x1a4.shared.ai.v1.AiTenantServiceCancelStepTrialResponse\"=\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/stepTrials:cancel\x12\xc5\x01\n" +
 	"\x11CompareStepTrials\x125.shared.ai.v1.AiTenantServiceCompareStepTrialsRequest\x1a6.shared.ai.v1.AiTenantServiceCompareStepTrialsResponse\"A\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x020:\x01*\"+/api/tenant/v1/shared/ai/stepTrials:compare\x12\xaf\x01\n" +
 	"\fPrepareTrial\x120.shared.ai.v1.AiTenantServicePrepareTrialRequest\x1a1.shared.ai.v1.AiTenantServicePrepareTrialResponse\":\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02,:\x01*\"'/api/tenant/v1/shared/ai/trials:prepare\x12\xa7\x01\n" +
@@ -150,14 +158,14 @@ const file_shared_ai_v1_service_tenant_proto_rawDesc = "" +
 	"StartTrial\x12..shared.ai.v1.AiTenantServiceStartTrialRequest\x1a/.shared.ai.v1.AiTenantServiceStartTrialResponse\"8\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02*:\x01*\"%/api/tenant/v1/shared/ai/trials:start\x12\xa4\x01\n" +
 	"\bGetTrial\x12,.shared.ai.v1.AiTenantServiceGetTrialRequest\x1a-.shared.ai.v1.AiTenantServiceGetTrialResponse\";\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02*\x12(/api/tenant/v1/shared/ai/trials/{run_id}\x12\xcf\x01\n" +
 	"\x14PrepareReadonlyTrial\x128.shared.ai.v1.AiTenantServicePrepareReadonlyTrialRequest\x1a9.shared.ai.v1.AiTenantServicePrepareReadonlyTrialResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x024:\x01*\"//api/tenant/v1/shared/ai/readonlyTrials:prepare\x12\xc7\x01\n" +
-	"\x12StartReadonlyTrial\x126.shared.ai.v1.AiTenantServiceStartReadonlyTrialRequest\x1a7.shared.ai.v1.AiTenantServiceStartReadonlyTrialResponse\"@\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/tenant/v1/shared/ai/readonlyTrials:start\x12\xc2\x01\n" +
-	"\x10GetReadonlyTrial\x124.shared.ai.v1.AiTenantServiceGetReadonlyTrialRequest\x1a5.shared.ai.v1.AiTenantServiceGetReadonlyTrialResponse\"A\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x020\x12./api/tenant/v1/shared/ai/readonlyTrials:lookup\x12\xd3\x01\n" +
+	"\x12StartReadonlyTrial\x126.shared.ai.v1.AiTenantServiceStartReadonlyTrialRequest\x1a7.shared.ai.v1.AiTenantServiceStartReadonlyTrialResponse\"@\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/tenant/v1/shared/ai/readonlyTrials:start\x12\xc5\x01\n" +
+	"\x10GetReadonlyTrial\x124.shared.ai.v1.AiTenantServiceGetReadonlyTrialRequest\x1a5.shared.ai.v1.AiTenantServiceGetReadonlyTrialResponse\"D\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x023:\x01*\"./api/tenant/v1/shared/ai/readonlyTrials:lookup\x12\xd3\x01\n" +
 	"\x15PrepareKnowledgeTrial\x129.shared.ai.v1.AiTenantServicePrepareKnowledgeTrialRequest\x1a:.shared.ai.v1.AiTenantServicePrepareKnowledgeTrialResponse\"C\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x025:\x01*\"0/api/tenant/v1/shared/ai/knowledgeTrials:prepare\x12\xcb\x01\n" +
-	"\x13StartKnowledgeTrial\x127.shared.ai.v1.AiTenantServiceStartKnowledgeTrialRequest\x1a8.shared.ai.v1.AiTenantServiceStartKnowledgeTrialResponse\"A\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x023:\x01*\"./api/tenant/v1/shared/ai/knowledgeTrials:start\x12\xc6\x01\n" +
-	"\x11GetKnowledgeTrial\x125.shared.ai.v1.AiTenantServiceGetKnowledgeTrialRequest\x1a6.shared.ai.v1.AiTenantServiceGetKnowledgeTrialResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021\x12//api/tenant/v1/shared/ai/knowledgeTrials:lookup\x12\xcf\x01\n" +
+	"\x13StartKnowledgeTrial\x127.shared.ai.v1.AiTenantServiceStartKnowledgeTrialRequest\x1a8.shared.ai.v1.AiTenantServiceStartKnowledgeTrialResponse\"A\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x023:\x01*\"./api/tenant/v1/shared/ai/knowledgeTrials:start\x12\xc9\x01\n" +
+	"\x11GetKnowledgeTrial\x125.shared.ai.v1.AiTenantServiceGetKnowledgeTrialRequest\x1a6.shared.ai.v1.AiTenantServiceGetKnowledgeTrialResponse\"E\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x024:\x01*\"//api/tenant/v1/shared/ai/knowledgeTrials:lookup\x12\xcf\x01\n" +
 	"\x14PrepareGroundedTrial\x128.shared.ai.v1.AiTenantServicePrepareGroundedTrialRequest\x1a9.shared.ai.v1.AiTenantServicePrepareGroundedTrialResponse\"B\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x024:\x01*\"//api/tenant/v1/shared/ai/groundedTrials:prepare\x12\xc7\x01\n" +
-	"\x12StartGroundedTrial\x126.shared.ai.v1.AiTenantServiceStartGroundedTrialRequest\x1a7.shared.ai.v1.AiTenantServiceStartGroundedTrialResponse\"@\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/tenant/v1/shared/ai/groundedTrials:start\x12\xc2\x01\n" +
-	"\x10GetGroundedTrial\x124.shared.ai.v1.AiTenantServiceGetGroundedTrialRequest\x1a5.shared.ai.v1.AiTenantServiceGetGroundedTrialResponse\"A\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x020\x12./api/tenant/v1/shared/ai/groundedTrials:lookup\x12\xac\x01\n" +
+	"\x12StartGroundedTrial\x126.shared.ai.v1.AiTenantServiceStartGroundedTrialRequest\x1a7.shared.ai.v1.AiTenantServiceStartGroundedTrialResponse\"@\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/tenant/v1/shared/ai/groundedTrials:start\x12\xc5\x01\n" +
+	"\x10GetGroundedTrial\x124.shared.ai.v1.AiTenantServiceGetGroundedTrialRequest\x1a5.shared.ai.v1.AiTenantServiceGetGroundedTrialResponse\"D\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x023:\x01*\"./api/tenant/v1/shared/ai/groundedTrials:lookup\x12\xac\x01\n" +
 	"\tCancelRun\x12-.shared.ai.v1.AiTenantServiceCancelRunRequest\x1a..shared.ai.v1.AiTenantServiceCancelRunResponse\"@\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/tenant/v1/shared/ai/runs/{run_id}:cancel\x12\xad\x01\n" +
 	"\vCompareRuns\x12/.shared.ai.v1.AiTenantServiceCompareRunsRequest\x1a0.shared.ai.v1.AiTenantServiceCompareRunsResponse\";\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02*:\x01*\"%/api/tenant/v1/shared/ai/runs:compare\x12\xc3\x01\n" +
 	"\x0eNominateSample\x122.shared.ai.v1.AiTenantServiceNominateSampleRequest\x1a3.shared.ai.v1.AiTenantServiceNominateSampleResponse\"H\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/ai/runs/{run_id}:nominateSample\x12\xc3\x01\n" +
@@ -167,8 +175,8 @@ const file_shared_ai_v1_service_tenant_proto_rawDesc = "" +
 	"\x10GetMyInteraction\x124.shared.ai.v1.AiTenantServiceGetMyInteractionRequest\x1a5.shared.ai.v1.AiTenantServiceGetMyInteractionResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x021\x12//api/tenant/v1/shared/ai/me/interactions:lookup\x12\xa1\x01\n" +
 	"\bListRuns\x12,.shared.ai.v1.AiTenantServiceListRunsRequest\x1a-.shared.ai.v1.AiTenantServiceListRunsResponse\"8\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02':\x01*\"\"/api/tenant/v1/shared/ai/runs:list\x12\x9c\x01\n" +
 	"\x06GetRun\x12*.shared.ai.v1.AiTenantServiceGetRunRequest\x1a+.shared.ai.v1.AiTenantServiceGetRunResponse\"9\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02(\x12&/api/tenant/v1/shared/ai/runs/{run_id}\x12\xb3\x01\n" +
-	"\tListSteps\x12-.shared.ai.v1.AiTenantServiceListStepsRequest\x1a..shared.ai.v1.AiTenantServiceListStepsResponse\"G\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x026:\x01*\"1/api/tenant/v1/shared/ai/runs/{run_id}/steps:list\x12\xb4\x01\n" +
-	"\vGetEvidence\x12/.shared.ai.v1.AiTenantServiceGetEvidenceRequest\x1a0.shared.ai.v1.AiTenantServiceGetEvidenceResponse\"B\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021\x12//api/tenant/v1/shared/ai/runs/{run_id}/evidence\x12\xd0\x01\n" +
+	"\tListSteps\x12-.shared.ai.v1.AiTenantServiceListStepsRequest\x1a..shared.ai.v1.AiTenantServiceListStepsResponse\"G\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x026:\x01*\"1/api/tenant/v1/shared/ai/runs/{run_id}/steps:list\x12\xbc\x01\n" +
+	"\vGetEvidence\x12/.shared.ai.v1.AiTenantServiceGetEvidenceRequest\x1a0.shared.ai.v1.AiTenantServiceGetEvidenceResponse\"J\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x029:\x01*\"4/api/tenant/v1/shared/ai/runs/{run_id}/evidence:list\x12\xd0\x01\n" +
 	"\x16CreateUploadCredential\x12:.shared.ai.v1.AiTenantServiceCreateUploadCredentialRequest\x1a;.shared.ai.v1.AiTenantServiceCreateUploadCredentialResponse\"=\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02/:\x01*\"*/api/tenant/v1/shared/ai/uploadCredentials\x12\xd5\x01\n" +
 	"\x14RenameMyConversation\x128.shared.ai.v1.AiTenantServiceRenameMyConversationRequest\x1a9.shared.ai.v1.AiTenantServiceRenameMyConversationResponse\"H\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02::\x01*\"5/api/tenant/v1/shared/ai/me/conversations/{id}:rename\x12\xe9\x01\n" +
 	"\x19SetMyConversationFavorite\x12=.shared.ai.v1.AiTenantServiceSetMyConversationFavoriteRequest\x1a>.shared.ai.v1.AiTenantServiceSetMyConversationFavoriteResponse\"M\x8a\xb5\x18\x04\b\x02\x10\x02\x82\xd3\xe4\x93\x02?:\x01*\":/api/tenant/v1/shared/ai/me/conversations/{id}:setFavorite\x12\xcb\x01\n" +
@@ -329,355 +337,371 @@ var file_shared_ai_v1_service_tenant_proto_goTypes = []any{
 	(*AiTenantServiceListVoiceTonesRequest)(nil),                   // 74: shared.ai.v1.AiTenantServiceListVoiceTonesRequest
 	(*AiTenantServiceEnableVoiceTonesRequest)(nil),                 // 75: shared.ai.v1.AiTenantServiceEnableVoiceTonesRequest
 	(*AiTenantServiceDisableVoiceTonesRequest)(nil),                // 76: shared.ai.v1.AiTenantServiceDisableVoiceTonesRequest
-	(*AiTenantServiceGetMediaPolicyRequest)(nil),                   // 77: shared.ai.v1.AiTenantServiceGetMediaPolicyRequest
-	(*AiTenantServiceUpdateMediaPolicyRequest)(nil),                // 78: shared.ai.v1.AiTenantServiceUpdateMediaPolicyRequest
-	(*AiTenantServiceGetMySpeechReceiptRequest)(nil),               // 79: shared.ai.v1.AiTenantServiceGetMySpeechReceiptRequest
-	(*AiTenantServiceListMySpeechReceiptsRequest)(nil),             // 80: shared.ai.v1.AiTenantServiceListMySpeechReceiptsRequest
-	(*AiTenantServiceCancelMySpeechRequest)(nil),                   // 81: shared.ai.v1.AiTenantServiceCancelMySpeechRequest
-	(*AiTenantServicePrepareMyAttachmentRequest)(nil),              // 82: shared.ai.v1.AiTenantServicePrepareMyAttachmentRequest
-	(*AiTenantServiceConfirmMyAttachmentRequest)(nil),              // 83: shared.ai.v1.AiTenantServiceConfirmMyAttachmentRequest
-	(*AiTenantServiceGetMyAttachmentRequest)(nil),                  // 84: shared.ai.v1.AiTenantServiceGetMyAttachmentRequest
-	(*AiTenantServiceRemoveMyAttachmentRequest)(nil),               // 85: shared.ai.v1.AiTenantServiceRemoveMyAttachmentRequest
-	(*AiTenantServiceListAgentOperationsRequest)(nil),              // 86: shared.ai.v1.AiTenantServiceListAgentOperationsRequest
-	(*AiTenantServiceListManagedAgentBindingsRequest)(nil),         // 87: shared.ai.v1.AiTenantServiceListManagedAgentBindingsRequest
-	(*AiTenantServiceListAgentBindingVersionsRequest)(nil),         // 88: shared.ai.v1.AiTenantServiceListAgentBindingVersionsRequest
-	(*AiTenantServiceListAgentBindingAssetsRequest)(nil),           // 89: shared.ai.v1.AiTenantServiceListAgentBindingAssetsRequest
-	(*AiTenantServiceSaveAgentBindingDraftRequest)(nil),            // 90: shared.ai.v1.AiTenantServiceSaveAgentBindingDraftRequest
-	(*AiTenantServicePreviewAgentBindingRequest)(nil),              // 91: shared.ai.v1.AiTenantServicePreviewAgentBindingRequest
-	(*AiTenantServicePublishAgentBindingRequest)(nil),              // 92: shared.ai.v1.AiTenantServicePublishAgentBindingRequest
-	(*AiTenantServiceManageAgentBindingRequest)(nil),               // 93: shared.ai.v1.AiTenantServiceManageAgentBindingRequest
-	(*AiTenantServiceSetAgentBusinessEligibilityRequest)(nil),      // 94: shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityRequest
-	(*AiTenantServicePrepareAgentTrialRequest)(nil),                // 95: shared.ai.v1.AiTenantServicePrepareAgentTrialRequest
-	(*AiTenantServiceStartAgentTrialRequest)(nil),                  // 96: shared.ai.v1.AiTenantServiceStartAgentTrialRequest
-	(*AiTenantServiceGetAgentTrialRequest)(nil),                    // 97: shared.ai.v1.AiTenantServiceGetAgentTrialRequest
-	(*AiTenantServiceOpenReviewMaterialRequest)(nil),               // 98: shared.ai.v1.AiTenantServiceOpenReviewMaterialRequest
-	(*AiTenantServicePrepareEvalBatchRequest)(nil),                 // 99: shared.ai.v1.AiTenantServicePrepareEvalBatchRequest
-	(*AiTenantServiceStartEvalBatchRequest)(nil),                   // 100: shared.ai.v1.AiTenantServiceStartEvalBatchRequest
-	(*AiTenantServiceGetEvalBatchRequest)(nil),                     // 101: shared.ai.v1.AiTenantServiceGetEvalBatchRequest
-	(*AiTenantServiceStopEvalBatchRequest)(nil),                    // 102: shared.ai.v1.AiTenantServiceStopEvalBatchRequest
-	(*AiTenantServicePrepareLiveStepRequest)(nil),                  // 103: shared.ai.v1.AiTenantServicePrepareLiveStepRequest
-	(*AiTenantServiceStartLiveStepRequest)(nil),                    // 104: shared.ai.v1.AiTenantServiceStartLiveStepRequest
-	(*AiTenantServiceGetLiveStepRequest)(nil),                      // 105: shared.ai.v1.AiTenantServiceGetLiveStepRequest
-	(*AiTenantServiceCancelLiveStepRequest)(nil),                   // 106: shared.ai.v1.AiTenantServiceCancelLiveStepRequest
-	(*AiTenantServiceCompareLiveStepsRequest)(nil),                 // 107: shared.ai.v1.AiTenantServiceCompareLiveStepsRequest
-	(*AiTenantServicePrepareStepTrialRequest)(nil),                 // 108: shared.ai.v1.AiTenantServicePrepareStepTrialRequest
-	(*AiTenantServiceStartStepTrialRequest)(nil),                   // 109: shared.ai.v1.AiTenantServiceStartStepTrialRequest
-	(*AiTenantServiceGetStepTrialRequest)(nil),                     // 110: shared.ai.v1.AiTenantServiceGetStepTrialRequest
-	(*AiTenantServiceCancelStepTrialRequest)(nil),                  // 111: shared.ai.v1.AiTenantServiceCancelStepTrialRequest
-	(*AiTenantServiceCompareStepTrialsRequest)(nil),                // 112: shared.ai.v1.AiTenantServiceCompareStepTrialsRequest
-	(*AiTenantServicePrepareTrialRequest)(nil),                     // 113: shared.ai.v1.AiTenantServicePrepareTrialRequest
-	(*AiTenantServiceStartTrialRequest)(nil),                       // 114: shared.ai.v1.AiTenantServiceStartTrialRequest
-	(*AiTenantServiceGetTrialRequest)(nil),                         // 115: shared.ai.v1.AiTenantServiceGetTrialRequest
-	(*AiTenantServicePrepareReadonlyTrialRequest)(nil),             // 116: shared.ai.v1.AiTenantServicePrepareReadonlyTrialRequest
-	(*AiTenantServiceStartReadonlyTrialRequest)(nil),               // 117: shared.ai.v1.AiTenantServiceStartReadonlyTrialRequest
-	(*AiTenantServiceGetReadonlyTrialRequest)(nil),                 // 118: shared.ai.v1.AiTenantServiceGetReadonlyTrialRequest
-	(*AiTenantServicePrepareKnowledgeTrialRequest)(nil),            // 119: shared.ai.v1.AiTenantServicePrepareKnowledgeTrialRequest
-	(*AiTenantServiceStartKnowledgeTrialRequest)(nil),              // 120: shared.ai.v1.AiTenantServiceStartKnowledgeTrialRequest
-	(*AiTenantServiceGetKnowledgeTrialRequest)(nil),                // 121: shared.ai.v1.AiTenantServiceGetKnowledgeTrialRequest
-	(*AiTenantServicePrepareGroundedTrialRequest)(nil),             // 122: shared.ai.v1.AiTenantServicePrepareGroundedTrialRequest
-	(*AiTenantServiceStartGroundedTrialRequest)(nil),               // 123: shared.ai.v1.AiTenantServiceStartGroundedTrialRequest
-	(*AiTenantServiceGetGroundedTrialRequest)(nil),                 // 124: shared.ai.v1.AiTenantServiceGetGroundedTrialRequest
-	(*AiTenantServiceCancelRunRequest)(nil),                        // 125: shared.ai.v1.AiTenantServiceCancelRunRequest
-	(*AiTenantServiceCompareRunsRequest)(nil),                      // 126: shared.ai.v1.AiTenantServiceCompareRunsRequest
-	(*AiTenantServiceNominateSampleRequest)(nil),                   // 127: shared.ai.v1.AiTenantServiceNominateSampleRequest
-	(*AiTenantServiceApplyCandidateRequest)(nil),                   // 128: shared.ai.v1.AiTenantServiceApplyCandidateRequest
-	(*AiTenantServiceGetMyTaskRequest)(nil),                        // 129: shared.ai.v1.AiTenantServiceGetMyTaskRequest
-	(*AiTenantServiceListMyTasksRequest)(nil),                      // 130: shared.ai.v1.AiTenantServiceListMyTasksRequest
-	(*AiTenantServiceGetMyInteractionRequest)(nil),                 // 131: shared.ai.v1.AiTenantServiceGetMyInteractionRequest
-	(*AiTenantServiceListRunsRequest)(nil),                         // 132: shared.ai.v1.AiTenantServiceListRunsRequest
-	(*AiTenantServiceGetRunRequest)(nil),                           // 133: shared.ai.v1.AiTenantServiceGetRunRequest
-	(*AiTenantServiceListStepsRequest)(nil),                        // 134: shared.ai.v1.AiTenantServiceListStepsRequest
-	(*AiTenantServiceGetEvidenceRequest)(nil),                      // 135: shared.ai.v1.AiTenantServiceGetEvidenceRequest
-	(*AiTenantServiceCreateUploadCredentialRequest)(nil),           // 136: shared.ai.v1.AiTenantServiceCreateUploadCredentialRequest
-	(*AiTenantServiceRenameMyConversationRequest)(nil),             // 137: shared.ai.v1.AiTenantServiceRenameMyConversationRequest
-	(*AiTenantServiceSetMyConversationFavoriteRequest)(nil),        // 138: shared.ai.v1.AiTenantServiceSetMyConversationFavoriteRequest
-	(*AiTenantServiceDeleteMyConversationRequest)(nil),             // 139: shared.ai.v1.AiTenantServiceDeleteMyConversationRequest
-	(*AiTenantServiceSubmitMyMessageFeedbackRequest)(nil),          // 140: shared.ai.v1.AiTenantServiceSubmitMyMessageFeedbackRequest
-	(*AiTenantServiceListMyConversationsRequest)(nil),              // 141: shared.ai.v1.AiTenantServiceListMyConversationsRequest
-	(*AiTenantServiceGetMyConversationRequest)(nil),                // 142: shared.ai.v1.AiTenantServiceGetMyConversationRequest
-	(*AiTenantServiceListMyMessagesRequest)(nil),                   // 143: shared.ai.v1.AiTenantServiceListMyMessagesRequest
-	(*AiTenantServiceListAgentGrantsRequest)(nil),                  // 144: shared.ai.v1.AiTenantServiceListAgentGrantsRequest
-	(*AiTenantServiceUpsertAgentGrantRequest)(nil),                 // 145: shared.ai.v1.AiTenantServiceUpsertAgentGrantRequest
-	(*AiTenantServiceListProvidersRequest)(nil),                    // 146: shared.ai.v1.AiTenantServiceListProvidersRequest
-	(*AiTenantServiceListAgentsRequest)(nil),                       // 147: shared.ai.v1.AiTenantServiceListAgentsRequest
-	(*AiTenantServiceListConfigSharesRequest)(nil),                 // 148: shared.ai.v1.AiTenantServiceListConfigSharesRequest
-	(*AiTenantServiceDiscoverApplicationsRequest)(nil),             // 149: shared.ai.v1.AiTenantServiceDiscoverApplicationsRequest
-	(*AiTenantServiceTestProviderRequest)(nil),                     // 150: shared.ai.v1.AiTenantServiceTestProviderRequest
-	(*AiTenantServiceListAvailableConfigsRequest)(nil),             // 151: shared.ai.v1.AiTenantServiceListAvailableConfigsRequest
-	(*AiTenantServicePublishConfigShareRequest)(nil),               // 152: shared.ai.v1.AiTenantServicePublishConfigShareRequest
-	(*AiTenantServiceRevokeConfigShareRequest)(nil),                // 153: shared.ai.v1.AiTenantServiceRevokeConfigShareRequest
-	(*AiTenantServiceControlConfigRequest)(nil),                    // 154: shared.ai.v1.AiTenantServiceControlConfigRequest
-	(*AiTenantServiceRunAgentRequest)(nil),                         // 155: shared.ai.v1.AiTenantServiceRunAgentRequest
-	(*AiTenantServiceCreateAccessTokenRequest)(nil),                // 156: shared.ai.v1.AiTenantServiceCreateAccessTokenRequest
-	(*AiTenantServiceTranslateTextRequest)(nil),                    // 157: shared.ai.v1.AiTenantServiceTranslateTextRequest
-	(*AiTenantServiceSetConfigShareQuotaRequest)(nil),              // 158: shared.ai.v1.AiTenantServiceSetConfigShareQuotaRequest
-	(*AiTenantServiceGetUsageSummaryRequest)(nil),                  // 159: shared.ai.v1.AiTenantServiceGetUsageSummaryRequest
-	(*AiTenantServiceDebugAgentRequest)(nil),                       // 160: shared.ai.v1.AiTenantServiceDebugAgentRequest
-	(*AiTenantServiceGetAgentDebugReportRequest)(nil),              // 161: shared.ai.v1.AiTenantServiceGetAgentDebugReportRequest
-	(*AiTenantServicePublishAgentPublicationRequest)(nil),          // 162: shared.ai.v1.AiTenantServicePublishAgentPublicationRequest
-	(*AiTenantServiceUnpublishAgentPublicationRequest)(nil),        // 163: shared.ai.v1.AiTenantServiceUnpublishAgentPublicationRequest
-	(*AiTenantServiceListAgentPublicationsRequest)(nil),            // 164: shared.ai.v1.AiTenantServiceListAgentPublicationsRequest
-	(*AiTenantServiceListPlazaAgentsRequest)(nil),                  // 165: shared.ai.v1.AiTenantServiceListPlazaAgentsRequest
-	(*AiTenantServiceGetPlazaAgentRequest)(nil),                    // 166: shared.ai.v1.AiTenantServiceGetPlazaAgentRequest
-	(*AiTenantServiceSetMyAgentFavoriteRequest)(nil),               // 167: shared.ai.v1.AiTenantServiceSetMyAgentFavoriteRequest
-	(*AiTenantServiceRunMyAgentRequest)(nil),                       // 168: shared.ai.v1.AiTenantServiceRunMyAgentRequest
-	(*AiTenantServiceRunPlazaAgentRequest)(nil),                    // 169: shared.ai.v1.AiTenantServiceRunPlazaAgentRequest
-	(*AiTenantServicePublishMyMessageArtifactRequest)(nil),         // 170: shared.ai.v1.AiTenantServicePublishMyMessageArtifactRequest
-	(*AiTenantServiceListMyArtifactsRequest)(nil),                  // 171: shared.ai.v1.AiTenantServiceListMyArtifactsRequest
-	(*AiTenantServiceGetMyArtifactRequest)(nil),                    // 172: shared.ai.v1.AiTenantServiceGetMyArtifactRequest
-	(*AiTenantServiceSaveMyArtifactRequest)(nil),                   // 173: shared.ai.v1.AiTenantServiceSaveMyArtifactRequest
-	(*AiTenantServiceDownloadMyArtifactRequest)(nil),               // 174: shared.ai.v1.AiTenantServiceDownloadMyArtifactRequest
-	(*AiTenantServiceListAccessibleLibrariesRequest)(nil),          // 175: shared.ai.v1.AiTenantServiceListAccessibleLibrariesRequest
-	(*AiTenantServiceBindAgentLibraryRequest)(nil),                 // 176: shared.ai.v1.AiTenantServiceBindAgentLibraryRequest
-	(*AiTenantServiceUnbindAgentLibraryRequest)(nil),               // 177: shared.ai.v1.AiTenantServiceUnbindAgentLibraryRequest
-	(*AiTenantServiceListAgentLibrariesRequest)(nil),               // 178: shared.ai.v1.AiTenantServiceListAgentLibrariesRequest
-	(*AiTenantServiceRetrieveAccessibleLibraryChunksRequest)(nil),  // 179: shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksRequest
-	(*AiTenantServiceSetSkillVisibilityRequest)(nil),               // 180: shared.ai.v1.AiTenantServiceSetSkillVisibilityRequest
-	(*AiTenantServiceListAccessibleSkillsRequest)(nil),             // 181: shared.ai.v1.AiTenantServiceListAccessibleSkillsRequest
-	(*AiTenantServiceBindAgentSkillRequest)(nil),                   // 182: shared.ai.v1.AiTenantServiceBindAgentSkillRequest
-	(*AiTenantServiceUnbindAgentSkillRequest)(nil),                 // 183: shared.ai.v1.AiTenantServiceUnbindAgentSkillRequest
-	(*AiTenantServiceListAgentSkillsRequest)(nil),                  // 184: shared.ai.v1.AiTenantServiceListAgentSkillsRequest
-	(*AiTenantServiceUpsertOntologyAgentBindingRequest)(nil),       // 185: shared.ai.v1.AiTenantServiceUpsertOntologyAgentBindingRequest
-	(*AiTenantServiceListOntologyAgentBindingsRequest)(nil),        // 186: shared.ai.v1.AiTenantServiceListOntologyAgentBindingsRequest
-	(*AiTenantServiceListMyAgentCatalogRequest)(nil),               // 187: shared.ai.v1.AiTenantServiceListMyAgentCatalogRequest
-	(*AiTenantServiceListMyAgentsRequest)(nil),                     // 188: shared.ai.v1.AiTenantServiceListMyAgentsRequest
-	(*AiTenantServiceGetMyAgentRequest)(nil),                       // 189: shared.ai.v1.AiTenantServiceGetMyAgentRequest
-	(*AiTenantServiceSaveMyAgentRequest)(nil),                      // 190: shared.ai.v1.AiTenantServiceSaveMyAgentRequest
-	(*AiTenantServiceGetMyAgentChangeRequest)(nil),                 // 191: shared.ai.v1.AiTenantServiceGetMyAgentChangeRequest
-	(*AiTenantServiceSetMyAgentEnabledRequest)(nil),                // 192: shared.ai.v1.AiTenantServiceSetMyAgentEnabledRequest
-	(*AiTenantServiceDeleteMyAgentRequest)(nil),                    // 193: shared.ai.v1.AiTenantServiceDeleteMyAgentRequest
-	(*AiTenantServiceListSpeechDeploymentsRequest)(nil),            // 194: shared.ai.v1.AiTenantServiceListSpeechDeploymentsRequest
-	(*AiTenantServiceSetVoiceToneVisibilityRequest)(nil),           // 195: shared.ai.v1.AiTenantServiceSetVoiceToneVisibilityRequest
-	(*AiTenantServiceListAccessibleVoiceTonesRequest)(nil),         // 196: shared.ai.v1.AiTenantServiceListAccessibleVoiceTonesRequest
-	(*AiTenantServiceBindAgentVoiceToneRequest)(nil),               // 197: shared.ai.v1.AiTenantServiceBindAgentVoiceToneRequest
-	(*AiTenantServiceUnbindAgentVoiceToneRequest)(nil),             // 198: shared.ai.v1.AiTenantServiceUnbindAgentVoiceToneRequest
-	(*AiTenantServiceListAgentVoiceTonesRequest)(nil),              // 199: shared.ai.v1.AiTenantServiceListAgentVoiceTonesRequest
-	(*AiTenantServiceSetDigitalHumanVisibilityRequest)(nil),        // 200: shared.ai.v1.AiTenantServiceSetDigitalHumanVisibilityRequest
-	(*AiTenantServiceListAccessibleDigitalHumansRequest)(nil),      // 201: shared.ai.v1.AiTenantServiceListAccessibleDigitalHumansRequest
-	(*AiTenantServiceBindAgentDigitalHumanRequest)(nil),            // 202: shared.ai.v1.AiTenantServiceBindAgentDigitalHumanRequest
-	(*AiTenantServiceUnbindAgentDigitalHumanRequest)(nil),          // 203: shared.ai.v1.AiTenantServiceUnbindAgentDigitalHumanRequest
-	(*AiTenantServiceListAgentDigitalHumansRequest)(nil),           // 204: shared.ai.v1.AiTenantServiceListAgentDigitalHumansRequest
-	(*AiTenantServiceSynthesizeSpeechRequest)(nil),                 // 205: shared.ai.v1.AiTenantServiceSynthesizeSpeechRequest
-	(*AiTenantServiceStreamSpeechTTSRequest)(nil),                  // 206: shared.ai.v1.AiTenantServiceStreamSpeechTTSRequest
-	(*AiTenantServiceStreamSpeechASRRequest)(nil),                  // 207: shared.ai.v1.AiTenantServiceStreamSpeechASRRequest
-	(*AiTenantServiceStreamSpeechRealtimeRequest)(nil),             // 208: shared.ai.v1.AiTenantServiceStreamSpeechRealtimeRequest
-	(*AiTenantServiceGetMySpeechProfileRequest)(nil),               // 209: shared.ai.v1.AiTenantServiceGetMySpeechProfileRequest
-	(*AiTenantServiceGetMyAnswerSpeechOfferRequest)(nil),           // 210: shared.ai.v1.AiTenantServiceGetMyAnswerSpeechOfferRequest
-	(*AiTenantServiceSynthesizeMySpeechRequest)(nil),               // 211: shared.ai.v1.AiTenantServiceSynthesizeMySpeechRequest
-	(*AiTenantServiceCreateMySpeechSessionRequest)(nil),            // 212: shared.ai.v1.AiTenantServiceCreateMySpeechSessionRequest
-	(*AiTenantServiceHealthResponse)(nil),                          // 213: shared.ai.v1.AiTenantServiceHealthResponse
-	(*AiTenantServiceRestoreAgentResponse)(nil),                    // 214: shared.ai.v1.AiTenantServiceRestoreAgentResponse
-	(*AiTenantServiceCreateAgentResponse)(nil),                     // 215: shared.ai.v1.AiTenantServiceCreateAgentResponse
-	(*AiTenantServiceGetAgentResponse)(nil),                        // 216: shared.ai.v1.AiTenantServiceGetAgentResponse
-	(*AiTenantServiceDeleteAgentsResponse)(nil),                    // 217: shared.ai.v1.AiTenantServiceDeleteAgentsResponse
-	(*AiTenantServiceEnableAgentsResponse)(nil),                    // 218: shared.ai.v1.AiTenantServiceEnableAgentsResponse
-	(*AiTenantServiceDisableAgentsResponse)(nil),                   // 219: shared.ai.v1.AiTenantServiceDisableAgentsResponse
-	(*AiTenantServiceCreateAgentDraftResponse)(nil),                // 220: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse
-	(*AiTenantServiceReviseAgentDraftResponse)(nil),                // 221: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse
-	(*AiTenantServicePublishAgentDraftResponse)(nil),               // 222: shared.ai.v1.AiTenantServicePublishAgentDraftResponse
-	(*AiTenantServiceDiscardAgentDraftResponse)(nil),               // 223: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse
-	(*AiTenantServiceDeprecateAgentVersionResponse)(nil),           // 224: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse
-	(*AiTenantServiceActivateAgentVersionResponse)(nil),            // 225: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse
-	(*AiTenantServiceGetAgentVersionResponse)(nil),                 // 226: shared.ai.v1.AiTenantServiceGetAgentVersionResponse
-	(*AiTenantServiceListAgentVersionsResponse)(nil),               // 227: shared.ai.v1.AiTenantServiceListAgentVersionsResponse
-	(*AiTenantServiceRestoreAiWorkflowResponse)(nil),               // 228: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse
-	(*AiTenantServiceCreateAiWorkflowResponse)(nil),                // 229: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse
-	(*AiTenantServiceGetAiWorkflowResponse)(nil),                   // 230: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse
-	(*AiTenantServiceDeleteAiWorkflowsResponse)(nil),               // 231: shared.ai.v1.AiTenantServiceDeleteAiWorkflowsResponse
-	(*AiTenantServiceListAiWorkflowsResponse)(nil),                 // 232: shared.ai.v1.AiTenantServiceListAiWorkflowsResponse
-	(*AiTenantServiceEnableAiWorkflowsResponse)(nil),               // 233: shared.ai.v1.AiTenantServiceEnableAiWorkflowsResponse
-	(*AiTenantServiceDisableAiWorkflowsResponse)(nil),              // 234: shared.ai.v1.AiTenantServiceDisableAiWorkflowsResponse
-	(*AiTenantServiceCreateAiWorkflowDraftResponse)(nil),           // 235: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse
-	(*AiTenantServiceReplaceAiWorkflowDraftContentResponse)(nil),   // 236: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse
-	(*AiTenantServicePublishAiWorkflowDraftResponse)(nil),          // 237: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse
-	(*AiTenantServiceDiscardAiWorkflowDraftResponse)(nil),          // 238: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse
-	(*AiTenantServiceDeprecateAiWorkflowVersionResponse)(nil),      // 239: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse
-	(*AiTenantServiceActivateAiWorkflowVersionResponse)(nil),       // 240: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse
-	(*AiTenantServiceGetAiWorkflowVersionResponse)(nil),            // 241: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse
-	(*AiTenantServiceListAiWorkflowVersionsResponse)(nil),          // 242: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsResponse
-	(*AiTenantServiceRestoreDigitalHumanResponse)(nil),             // 243: shared.ai.v1.AiTenantServiceRestoreDigitalHumanResponse
-	(*AiTenantServiceCreateDigitalHumanResponse)(nil),              // 244: shared.ai.v1.AiTenantServiceCreateDigitalHumanResponse
-	(*AiTenantServiceUpdateDigitalHumanResponse)(nil),              // 245: shared.ai.v1.AiTenantServiceUpdateDigitalHumanResponse
-	(*AiTenantServiceGetDigitalHumanResponse)(nil),                 // 246: shared.ai.v1.AiTenantServiceGetDigitalHumanResponse
-	(*AiTenantServiceDeleteDigitalHumansResponse)(nil),             // 247: shared.ai.v1.AiTenantServiceDeleteDigitalHumansResponse
-	(*AiTenantServiceListDigitalHumansResponse)(nil),               // 248: shared.ai.v1.AiTenantServiceListDigitalHumansResponse
-	(*AiTenantServiceEnableDigitalHumansResponse)(nil),             // 249: shared.ai.v1.AiTenantServiceEnableDigitalHumansResponse
-	(*AiTenantServiceDisableDigitalHumansResponse)(nil),            // 250: shared.ai.v1.AiTenantServiceDisableDigitalHumansResponse
-	(*AiTenantServiceGetOntologyAgentBindingResponse)(nil),         // 251: shared.ai.v1.AiTenantServiceGetOntologyAgentBindingResponse
-	(*AiTenantServiceDeleteOntologyAgentBindingsResponse)(nil),     // 252: shared.ai.v1.AiTenantServiceDeleteOntologyAgentBindingsResponse
-	(*AiTenantServiceEnableOntologyAgentBindingsResponse)(nil),     // 253: shared.ai.v1.AiTenantServiceEnableOntologyAgentBindingsResponse
-	(*AiTenantServiceDisableOntologyAgentBindingsResponse)(nil),    // 254: shared.ai.v1.AiTenantServiceDisableOntologyAgentBindingsResponse
-	(*AiTenantServiceRestoreProviderResponse)(nil),                 // 255: shared.ai.v1.AiTenantServiceRestoreProviderResponse
-	(*AiTenantServiceCreateProviderResponse)(nil),                  // 256: shared.ai.v1.AiTenantServiceCreateProviderResponse
-	(*AiTenantServiceGetProviderResponse)(nil),                     // 257: shared.ai.v1.AiTenantServiceGetProviderResponse
-	(*AiTenantServiceDeleteProvidersResponse)(nil),                 // 258: shared.ai.v1.AiTenantServiceDeleteProvidersResponse
-	(*AiTenantServiceCreateProviderDraftResponse)(nil),             // 259: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse
-	(*AiTenantServiceReplaceProviderDraftContentResponse)(nil),     // 260: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse
-	(*AiTenantServicePublishProviderDraftResponse)(nil),            // 261: shared.ai.v1.AiTenantServicePublishProviderDraftResponse
-	(*AiTenantServiceDiscardProviderDraftResponse)(nil),            // 262: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse
-	(*AiTenantServiceDeprecateProviderVersionResponse)(nil),        // 263: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse
-	(*AiTenantServiceActivateProviderVersionResponse)(nil),         // 264: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse
-	(*AiTenantServiceGetProviderVersionResponse)(nil),              // 265: shared.ai.v1.AiTenantServiceGetProviderVersionResponse
-	(*AiTenantServiceListProviderVersionsResponse)(nil),            // 266: shared.ai.v1.AiTenantServiceListProviderVersionsResponse
-	(*AiTenantServiceRestoreSkillResponse)(nil),                    // 267: shared.ai.v1.AiTenantServiceRestoreSkillResponse
-	(*AiTenantServiceCreateSkillResponse)(nil),                     // 268: shared.ai.v1.AiTenantServiceCreateSkillResponse
-	(*AiTenantServiceGetSkillResponse)(nil),                        // 269: shared.ai.v1.AiTenantServiceGetSkillResponse
-	(*AiTenantServiceDeleteSkillsResponse)(nil),                    // 270: shared.ai.v1.AiTenantServiceDeleteSkillsResponse
-	(*AiTenantServiceListSkillsResponse)(nil),                      // 271: shared.ai.v1.AiTenantServiceListSkillsResponse
-	(*AiTenantServiceEnableSkillsResponse)(nil),                    // 272: shared.ai.v1.AiTenantServiceEnableSkillsResponse
-	(*AiTenantServiceDisableSkillsResponse)(nil),                   // 273: shared.ai.v1.AiTenantServiceDisableSkillsResponse
-	(*AiTenantServiceCreateSkillDraftResponse)(nil),                // 274: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse
-	(*AiTenantServiceReplaceSkillDraftContentResponse)(nil),        // 275: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse
-	(*AiTenantServicePublishSkillDraftResponse)(nil),               // 276: shared.ai.v1.AiTenantServicePublishSkillDraftResponse
-	(*AiTenantServiceDiscardSkillDraftResponse)(nil),               // 277: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse
-	(*AiTenantServiceDeprecateSkillVersionResponse)(nil),           // 278: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse
-	(*AiTenantServiceActivateSkillVersionResponse)(nil),            // 279: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse
-	(*AiTenantServiceGetSkillVersionResponse)(nil),                 // 280: shared.ai.v1.AiTenantServiceGetSkillVersionResponse
-	(*AiTenantServiceListSkillVersionsResponse)(nil),               // 281: shared.ai.v1.AiTenantServiceListSkillVersionsResponse
-	(*AiTenantServiceRestoreVoiceToneResponse)(nil),                // 282: shared.ai.v1.AiTenantServiceRestoreVoiceToneResponse
-	(*AiTenantServiceCreateVoiceToneResponse)(nil),                 // 283: shared.ai.v1.AiTenantServiceCreateVoiceToneResponse
-	(*AiTenantServiceUpdateVoiceToneResponse)(nil),                 // 284: shared.ai.v1.AiTenantServiceUpdateVoiceToneResponse
-	(*AiTenantServiceGetVoiceToneResponse)(nil),                    // 285: shared.ai.v1.AiTenantServiceGetVoiceToneResponse
-	(*AiTenantServiceDeleteVoiceTonesResponse)(nil),                // 286: shared.ai.v1.AiTenantServiceDeleteVoiceTonesResponse
-	(*AiTenantServiceListVoiceTonesResponse)(nil),                  // 287: shared.ai.v1.AiTenantServiceListVoiceTonesResponse
-	(*AiTenantServiceEnableVoiceTonesResponse)(nil),                // 288: shared.ai.v1.AiTenantServiceEnableVoiceTonesResponse
-	(*AiTenantServiceDisableVoiceTonesResponse)(nil),               // 289: shared.ai.v1.AiTenantServiceDisableVoiceTonesResponse
-	(*AiTenantServiceGetMediaPolicyResponse)(nil),                  // 290: shared.ai.v1.AiTenantServiceGetMediaPolicyResponse
-	(*AiTenantServiceUpdateMediaPolicyResponse)(nil),               // 291: shared.ai.v1.AiTenantServiceUpdateMediaPolicyResponse
-	(*AiTenantServiceGetMySpeechReceiptResponse)(nil),              // 292: shared.ai.v1.AiTenantServiceGetMySpeechReceiptResponse
-	(*AiTenantServiceListMySpeechReceiptsResponse)(nil),            // 293: shared.ai.v1.AiTenantServiceListMySpeechReceiptsResponse
-	(*AiTenantServiceCancelMySpeechResponse)(nil),                  // 294: shared.ai.v1.AiTenantServiceCancelMySpeechResponse
-	(*AiTenantServicePrepareMyAttachmentResponse)(nil),             // 295: shared.ai.v1.AiTenantServicePrepareMyAttachmentResponse
-	(*AiTenantServiceConfirmMyAttachmentResponse)(nil),             // 296: shared.ai.v1.AiTenantServiceConfirmMyAttachmentResponse
-	(*AiTenantServiceGetMyAttachmentResponse)(nil),                 // 297: shared.ai.v1.AiTenantServiceGetMyAttachmentResponse
-	(*AiTenantServiceRemoveMyAttachmentResponse)(nil),              // 298: shared.ai.v1.AiTenantServiceRemoveMyAttachmentResponse
-	(*AiTenantServiceListAgentOperationsResponse)(nil),             // 299: shared.ai.v1.AiTenantServiceListAgentOperationsResponse
-	(*AiTenantServiceListManagedAgentBindingsResponse)(nil),        // 300: shared.ai.v1.AiTenantServiceListManagedAgentBindingsResponse
-	(*AiTenantServiceListAgentBindingVersionsResponse)(nil),        // 301: shared.ai.v1.AiTenantServiceListAgentBindingVersionsResponse
-	(*AiTenantServiceListAgentBindingAssetsResponse)(nil),          // 302: shared.ai.v1.AiTenantServiceListAgentBindingAssetsResponse
-	(*AiTenantServiceSaveAgentBindingDraftResponse)(nil),           // 303: shared.ai.v1.AiTenantServiceSaveAgentBindingDraftResponse
-	(*AiTenantServicePreviewAgentBindingResponse)(nil),             // 304: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse
-	(*AiTenantServicePublishAgentBindingResponse)(nil),             // 305: shared.ai.v1.AiTenantServicePublishAgentBindingResponse
-	(*AiTenantServiceManageAgentBindingResponse)(nil),              // 306: shared.ai.v1.AiTenantServiceManageAgentBindingResponse
-	(*AiTenantServiceSetAgentBusinessEligibilityResponse)(nil),     // 307: shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityResponse
-	(*AiTenantServicePrepareAgentTrialResponse)(nil),               // 308: shared.ai.v1.AiTenantServicePrepareAgentTrialResponse
-	(*AiTenantServiceStartAgentTrialResponse)(nil),                 // 309: shared.ai.v1.AiTenantServiceStartAgentTrialResponse
-	(*AiTenantServiceGetAgentTrialResponse)(nil),                   // 310: shared.ai.v1.AiTenantServiceGetAgentTrialResponse
-	(*AiTenantServiceOpenReviewMaterialResponse)(nil),              // 311: shared.ai.v1.AiTenantServiceOpenReviewMaterialResponse
-	(*AiTenantServicePrepareEvalBatchResponse)(nil),                // 312: shared.ai.v1.AiTenantServicePrepareEvalBatchResponse
-	(*AiTenantServiceStartEvalBatchResponse)(nil),                  // 313: shared.ai.v1.AiTenantServiceStartEvalBatchResponse
-	(*AiTenantServiceGetEvalBatchResponse)(nil),                    // 314: shared.ai.v1.AiTenantServiceGetEvalBatchResponse
-	(*AiTenantServiceStopEvalBatchResponse)(nil),                   // 315: shared.ai.v1.AiTenantServiceStopEvalBatchResponse
-	(*AiTenantServicePrepareLiveStepResponse)(nil),                 // 316: shared.ai.v1.AiTenantServicePrepareLiveStepResponse
-	(*AiTenantServiceStartLiveStepResponse)(nil),                   // 317: shared.ai.v1.AiTenantServiceStartLiveStepResponse
-	(*AiTenantServiceGetLiveStepResponse)(nil),                     // 318: shared.ai.v1.AiTenantServiceGetLiveStepResponse
-	(*AiTenantServiceCancelLiveStepResponse)(nil),                  // 319: shared.ai.v1.AiTenantServiceCancelLiveStepResponse
-	(*AiTenantServiceCompareLiveStepsResponse)(nil),                // 320: shared.ai.v1.AiTenantServiceCompareLiveStepsResponse
-	(*AiTenantServicePrepareStepTrialResponse)(nil),                // 321: shared.ai.v1.AiTenantServicePrepareStepTrialResponse
-	(*AiTenantServiceStartStepTrialResponse)(nil),                  // 322: shared.ai.v1.AiTenantServiceStartStepTrialResponse
-	(*AiTenantServiceGetStepTrialResponse)(nil),                    // 323: shared.ai.v1.AiTenantServiceGetStepTrialResponse
-	(*AiTenantServiceCancelStepTrialResponse)(nil),                 // 324: shared.ai.v1.AiTenantServiceCancelStepTrialResponse
-	(*AiTenantServiceCompareStepTrialsResponse)(nil),               // 325: shared.ai.v1.AiTenantServiceCompareStepTrialsResponse
-	(*AiTenantServicePrepareTrialResponse)(nil),                    // 326: shared.ai.v1.AiTenantServicePrepareTrialResponse
-	(*AiTenantServiceStartTrialResponse)(nil),                      // 327: shared.ai.v1.AiTenantServiceStartTrialResponse
-	(*AiTenantServiceGetTrialResponse)(nil),                        // 328: shared.ai.v1.AiTenantServiceGetTrialResponse
-	(*AiTenantServicePrepareReadonlyTrialResponse)(nil),            // 329: shared.ai.v1.AiTenantServicePrepareReadonlyTrialResponse
-	(*AiTenantServiceStartReadonlyTrialResponse)(nil),              // 330: shared.ai.v1.AiTenantServiceStartReadonlyTrialResponse
-	(*AiTenantServiceGetReadonlyTrialResponse)(nil),                // 331: shared.ai.v1.AiTenantServiceGetReadonlyTrialResponse
-	(*AiTenantServicePrepareKnowledgeTrialResponse)(nil),           // 332: shared.ai.v1.AiTenantServicePrepareKnowledgeTrialResponse
-	(*AiTenantServiceStartKnowledgeTrialResponse)(nil),             // 333: shared.ai.v1.AiTenantServiceStartKnowledgeTrialResponse
-	(*AiTenantServiceGetKnowledgeTrialResponse)(nil),               // 334: shared.ai.v1.AiTenantServiceGetKnowledgeTrialResponse
-	(*AiTenantServicePrepareGroundedTrialResponse)(nil),            // 335: shared.ai.v1.AiTenantServicePrepareGroundedTrialResponse
-	(*AiTenantServiceStartGroundedTrialResponse)(nil),              // 336: shared.ai.v1.AiTenantServiceStartGroundedTrialResponse
-	(*AiTenantServiceGetGroundedTrialResponse)(nil),                // 337: shared.ai.v1.AiTenantServiceGetGroundedTrialResponse
-	(*AiTenantServiceCancelRunResponse)(nil),                       // 338: shared.ai.v1.AiTenantServiceCancelRunResponse
-	(*AiTenantServiceCompareRunsResponse)(nil),                     // 339: shared.ai.v1.AiTenantServiceCompareRunsResponse
-	(*AiTenantServiceNominateSampleResponse)(nil),                  // 340: shared.ai.v1.AiTenantServiceNominateSampleResponse
-	(*AiTenantServiceApplyCandidateResponse)(nil),                  // 341: shared.ai.v1.AiTenantServiceApplyCandidateResponse
-	(*AiTenantServiceGetMyTaskResponse)(nil),                       // 342: shared.ai.v1.AiTenantServiceGetMyTaskResponse
-	(*AiTenantServiceListMyTasksResponse)(nil),                     // 343: shared.ai.v1.AiTenantServiceListMyTasksResponse
-	(*AiTenantServiceGetMyInteractionResponse)(nil),                // 344: shared.ai.v1.AiTenantServiceGetMyInteractionResponse
-	(*AiTenantServiceListRunsResponse)(nil),                        // 345: shared.ai.v1.AiTenantServiceListRunsResponse
-	(*AiTenantServiceGetRunResponse)(nil),                          // 346: shared.ai.v1.AiTenantServiceGetRunResponse
-	(*AiTenantServiceListStepsResponse)(nil),                       // 347: shared.ai.v1.AiTenantServiceListStepsResponse
-	(*AiTenantServiceGetEvidenceResponse)(nil),                     // 348: shared.ai.v1.AiTenantServiceGetEvidenceResponse
-	(*AiTenantServiceCreateUploadCredentialResponse)(nil),          // 349: shared.ai.v1.AiTenantServiceCreateUploadCredentialResponse
-	(*AiTenantServiceRenameMyConversationResponse)(nil),            // 350: shared.ai.v1.AiTenantServiceRenameMyConversationResponse
-	(*AiTenantServiceSetMyConversationFavoriteResponse)(nil),       // 351: shared.ai.v1.AiTenantServiceSetMyConversationFavoriteResponse
-	(*AiTenantServiceDeleteMyConversationResponse)(nil),            // 352: shared.ai.v1.AiTenantServiceDeleteMyConversationResponse
-	(*AiTenantServiceSubmitMyMessageFeedbackResponse)(nil),         // 353: shared.ai.v1.AiTenantServiceSubmitMyMessageFeedbackResponse
-	(*AiTenantServiceListMyConversationsResponse)(nil),             // 354: shared.ai.v1.AiTenantServiceListMyConversationsResponse
-	(*AiTenantServiceGetMyConversationResponse)(nil),               // 355: shared.ai.v1.AiTenantServiceGetMyConversationResponse
-	(*AiTenantServiceListMyMessagesResponse)(nil),                  // 356: shared.ai.v1.AiTenantServiceListMyMessagesResponse
-	(*AiTenantServiceListAgentGrantsResponse)(nil),                 // 357: shared.ai.v1.AiTenantServiceListAgentGrantsResponse
-	(*AiTenantServiceUpsertAgentGrantResponse)(nil),                // 358: shared.ai.v1.AiTenantServiceUpsertAgentGrantResponse
-	(*AiTenantServiceListProvidersResponse)(nil),                   // 359: shared.ai.v1.AiTenantServiceListProvidersResponse
-	(*AiTenantServiceListAgentsResponse)(nil),                      // 360: shared.ai.v1.AiTenantServiceListAgentsResponse
-	(*AiTenantServiceListConfigSharesResponse)(nil),                // 361: shared.ai.v1.AiTenantServiceListConfigSharesResponse
-	(*AiTenantServiceDiscoverApplicationsResponse)(nil),            // 362: shared.ai.v1.AiTenantServiceDiscoverApplicationsResponse
-	(*AiTenantServiceTestProviderResponse)(nil),                    // 363: shared.ai.v1.AiTenantServiceTestProviderResponse
-	(*AiTenantServiceListAvailableConfigsResponse)(nil),            // 364: shared.ai.v1.AiTenantServiceListAvailableConfigsResponse
-	(*AiTenantServicePublishConfigShareResponse)(nil),              // 365: shared.ai.v1.AiTenantServicePublishConfigShareResponse
-	(*AiTenantServiceRevokeConfigShareResponse)(nil),               // 366: shared.ai.v1.AiTenantServiceRevokeConfigShareResponse
-	(*AiTenantServiceControlConfigResponse)(nil),                   // 367: shared.ai.v1.AiTenantServiceControlConfigResponse
-	(*AiTenantServiceRunAgentResponse)(nil),                        // 368: shared.ai.v1.AiTenantServiceRunAgentResponse
-	(*AiTenantServiceCreateAccessTokenResponse)(nil),               // 369: shared.ai.v1.AiTenantServiceCreateAccessTokenResponse
-	(*AiTenantServiceTranslateTextResponse)(nil),                   // 370: shared.ai.v1.AiTenantServiceTranslateTextResponse
-	(*AiTenantServiceSetConfigShareQuotaResponse)(nil),             // 371: shared.ai.v1.AiTenantServiceSetConfigShareQuotaResponse
-	(*AiTenantServiceGetUsageSummaryResponse)(nil),                 // 372: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse
-	(*AiTenantServiceDebugAgentResponse)(nil),                      // 373: shared.ai.v1.AiTenantServiceDebugAgentResponse
-	(*AiTenantServiceGetAgentDebugReportResponse)(nil),             // 374: shared.ai.v1.AiTenantServiceGetAgentDebugReportResponse
-	(*AiTenantServicePublishAgentPublicationResponse)(nil),         // 375: shared.ai.v1.AiTenantServicePublishAgentPublicationResponse
-	(*AiTenantServiceUnpublishAgentPublicationResponse)(nil),       // 376: shared.ai.v1.AiTenantServiceUnpublishAgentPublicationResponse
-	(*AiTenantServiceListAgentPublicationsResponse)(nil),           // 377: shared.ai.v1.AiTenantServiceListAgentPublicationsResponse
-	(*AiTenantServiceListPlazaAgentsResponse)(nil),                 // 378: shared.ai.v1.AiTenantServiceListPlazaAgentsResponse
-	(*AiTenantServiceGetPlazaAgentResponse)(nil),                   // 379: shared.ai.v1.AiTenantServiceGetPlazaAgentResponse
-	(*AiTenantServiceSetMyAgentFavoriteResponse)(nil),              // 380: shared.ai.v1.AiTenantServiceSetMyAgentFavoriteResponse
-	(*AiTenantServiceRunMyAgentResponse)(nil),                      // 381: shared.ai.v1.AiTenantServiceRunMyAgentResponse
-	(*AiTenantServiceRunPlazaAgentResponse)(nil),                   // 382: shared.ai.v1.AiTenantServiceRunPlazaAgentResponse
-	(*AiTenantServicePublishMyMessageArtifactResponse)(nil),        // 383: shared.ai.v1.AiTenantServicePublishMyMessageArtifactResponse
-	(*AiTenantServiceListMyArtifactsResponse)(nil),                 // 384: shared.ai.v1.AiTenantServiceListMyArtifactsResponse
-	(*AiTenantServiceGetMyArtifactResponse)(nil),                   // 385: shared.ai.v1.AiTenantServiceGetMyArtifactResponse
-	(*AiTenantServiceSaveMyArtifactResponse)(nil),                  // 386: shared.ai.v1.AiTenantServiceSaveMyArtifactResponse
-	(*AiTenantServiceDownloadMyArtifactResponse)(nil),              // 387: shared.ai.v1.AiTenantServiceDownloadMyArtifactResponse
-	(*AiTenantServiceListAccessibleLibrariesResponse)(nil),         // 388: shared.ai.v1.AiTenantServiceListAccessibleLibrariesResponse
-	(*AiTenantServiceBindAgentLibraryResponse)(nil),                // 389: shared.ai.v1.AiTenantServiceBindAgentLibraryResponse
-	(*AiTenantServiceUnbindAgentLibraryResponse)(nil),              // 390: shared.ai.v1.AiTenantServiceUnbindAgentLibraryResponse
-	(*AiTenantServiceListAgentLibrariesResponse)(nil),              // 391: shared.ai.v1.AiTenantServiceListAgentLibrariesResponse
-	(*AiTenantServiceRetrieveAccessibleLibraryChunksResponse)(nil), // 392: shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksResponse
-	(*AiTenantServiceSetSkillVisibilityResponse)(nil),              // 393: shared.ai.v1.AiTenantServiceSetSkillVisibilityResponse
-	(*AiTenantServiceListAccessibleSkillsResponse)(nil),            // 394: shared.ai.v1.AiTenantServiceListAccessibleSkillsResponse
-	(*AiTenantServiceBindAgentSkillResponse)(nil),                  // 395: shared.ai.v1.AiTenantServiceBindAgentSkillResponse
-	(*AiTenantServiceUnbindAgentSkillResponse)(nil),                // 396: shared.ai.v1.AiTenantServiceUnbindAgentSkillResponse
-	(*AiTenantServiceListAgentSkillsResponse)(nil),                 // 397: shared.ai.v1.AiTenantServiceListAgentSkillsResponse
-	(*AiTenantServiceUpsertOntologyAgentBindingResponse)(nil),      // 398: shared.ai.v1.AiTenantServiceUpsertOntologyAgentBindingResponse
-	(*AiTenantServiceListOntologyAgentBindingsResponse)(nil),       // 399: shared.ai.v1.AiTenantServiceListOntologyAgentBindingsResponse
-	(*AiTenantServiceListMyAgentCatalogResponse)(nil),              // 400: shared.ai.v1.AiTenantServiceListMyAgentCatalogResponse
-	(*AiTenantServiceListMyAgentsResponse)(nil),                    // 401: shared.ai.v1.AiTenantServiceListMyAgentsResponse
-	(*AiTenantServiceGetMyAgentResponse)(nil),                      // 402: shared.ai.v1.AiTenantServiceGetMyAgentResponse
-	(*AiTenantServiceSaveMyAgentResponse)(nil),                     // 403: shared.ai.v1.AiTenantServiceSaveMyAgentResponse
-	(*AiTenantServiceGetMyAgentChangeResponse)(nil),                // 404: shared.ai.v1.AiTenantServiceGetMyAgentChangeResponse
-	(*AiTenantServiceSetMyAgentEnabledResponse)(nil),               // 405: shared.ai.v1.AiTenantServiceSetMyAgentEnabledResponse
-	(*AiTenantServiceDeleteMyAgentResponse)(nil),                   // 406: shared.ai.v1.AiTenantServiceDeleteMyAgentResponse
-	(*AiTenantServiceListSpeechDeploymentsResponse)(nil),           // 407: shared.ai.v1.AiTenantServiceListSpeechDeploymentsResponse
-	(*AiTenantServiceSetVoiceToneVisibilityResponse)(nil),          // 408: shared.ai.v1.AiTenantServiceSetVoiceToneVisibilityResponse
-	(*AiTenantServiceListAccessibleVoiceTonesResponse)(nil),        // 409: shared.ai.v1.AiTenantServiceListAccessibleVoiceTonesResponse
-	(*AiTenantServiceBindAgentVoiceToneResponse)(nil),              // 410: shared.ai.v1.AiTenantServiceBindAgentVoiceToneResponse
-	(*AiTenantServiceUnbindAgentVoiceToneResponse)(nil),            // 411: shared.ai.v1.AiTenantServiceUnbindAgentVoiceToneResponse
-	(*AiTenantServiceListAgentVoiceTonesResponse)(nil),             // 412: shared.ai.v1.AiTenantServiceListAgentVoiceTonesResponse
-	(*AiTenantServiceSetDigitalHumanVisibilityResponse)(nil),       // 413: shared.ai.v1.AiTenantServiceSetDigitalHumanVisibilityResponse
-	(*AiTenantServiceListAccessibleDigitalHumansResponse)(nil),     // 414: shared.ai.v1.AiTenantServiceListAccessibleDigitalHumansResponse
-	(*AiTenantServiceBindAgentDigitalHumanResponse)(nil),           // 415: shared.ai.v1.AiTenantServiceBindAgentDigitalHumanResponse
-	(*AiTenantServiceUnbindAgentDigitalHumanResponse)(nil),         // 416: shared.ai.v1.AiTenantServiceUnbindAgentDigitalHumanResponse
-	(*AiTenantServiceListAgentDigitalHumansResponse)(nil),          // 417: shared.ai.v1.AiTenantServiceListAgentDigitalHumansResponse
-	(*AiTenantServiceSynthesizeSpeechResponse)(nil),                // 418: shared.ai.v1.AiTenantServiceSynthesizeSpeechResponse
-	(*AiTenantServiceStreamSpeechTTSResponse)(nil),                 // 419: shared.ai.v1.AiTenantServiceStreamSpeechTTSResponse
-	(*AiTenantServiceStreamSpeechASRResponse)(nil),                 // 420: shared.ai.v1.AiTenantServiceStreamSpeechASRResponse
-	(*AiTenantServiceStreamSpeechRealtimeResponse)(nil),            // 421: shared.ai.v1.AiTenantServiceStreamSpeechRealtimeResponse
-	(*AiTenantServiceGetMySpeechProfileResponse)(nil),              // 422: shared.ai.v1.AiTenantServiceGetMySpeechProfileResponse
-	(*AiTenantServiceGetMyAnswerSpeechOfferResponse)(nil),          // 423: shared.ai.v1.AiTenantServiceGetMyAnswerSpeechOfferResponse
-	(*AiTenantServiceSynthesizeMySpeechResponse)(nil),              // 424: shared.ai.v1.AiTenantServiceSynthesizeMySpeechResponse
-	(*AiTenantServiceCreateMySpeechSessionResponse)(nil),           // 425: shared.ai.v1.AiTenantServiceCreateMySpeechSessionResponse
+	(*AiTenantServiceGetMyTaskTimelineRequest)(nil),                // 77: shared.ai.v1.AiTenantServiceGetMyTaskTimelineRequest
+	(*AiTenantServiceListRunRelationsRequest)(nil),                 // 78: shared.ai.v1.AiTenantServiceListRunRelationsRequest
+	(*AiTenantServiceResolveReportedSubmissionRequest)(nil),        // 79: shared.ai.v1.AiTenantServiceResolveReportedSubmissionRequest
+	(*AiTenantServiceListTrialOptionsRequest)(nil),                 // 80: shared.ai.v1.AiTenantServiceListTrialOptionsRequest
+	(*AiTenantServiceListMyTrialsRequest)(nil),                     // 81: shared.ai.v1.AiTenantServiceListMyTrialsRequest
+	(*AiTenantServiceListMyEvalBatchesRequest)(nil),                // 82: shared.ai.v1.AiTenantServiceListMyEvalBatchesRequest
+	(*AiTenantServiceGetRunMetricsRequest)(nil),                    // 83: shared.ai.v1.AiTenantServiceGetRunMetricsRequest
+	(*AiTenantServiceGetAgentReadinessRequest)(nil),                // 84: shared.ai.v1.AiTenantServiceGetAgentReadinessRequest
+	(*AiTenantServiceGetMediaPolicyRequest)(nil),                   // 85: shared.ai.v1.AiTenantServiceGetMediaPolicyRequest
+	(*AiTenantServiceUpdateMediaPolicyRequest)(nil),                // 86: shared.ai.v1.AiTenantServiceUpdateMediaPolicyRequest
+	(*AiTenantServiceGetMySpeechReceiptRequest)(nil),               // 87: shared.ai.v1.AiTenantServiceGetMySpeechReceiptRequest
+	(*AiTenantServiceListMySpeechReceiptsRequest)(nil),             // 88: shared.ai.v1.AiTenantServiceListMySpeechReceiptsRequest
+	(*AiTenantServiceCancelMySpeechRequest)(nil),                   // 89: shared.ai.v1.AiTenantServiceCancelMySpeechRequest
+	(*AiTenantServicePrepareMyAttachmentRequest)(nil),              // 90: shared.ai.v1.AiTenantServicePrepareMyAttachmentRequest
+	(*AiTenantServiceConfirmMyAttachmentRequest)(nil),              // 91: shared.ai.v1.AiTenantServiceConfirmMyAttachmentRequest
+	(*AiTenantServiceGetMyAttachmentRequest)(nil),                  // 92: shared.ai.v1.AiTenantServiceGetMyAttachmentRequest
+	(*AiTenantServiceRemoveMyAttachmentRequest)(nil),               // 93: shared.ai.v1.AiTenantServiceRemoveMyAttachmentRequest
+	(*AiTenantServiceListAgentOperationsRequest)(nil),              // 94: shared.ai.v1.AiTenantServiceListAgentOperationsRequest
+	(*AiTenantServiceListManagedAgentBindingsRequest)(nil),         // 95: shared.ai.v1.AiTenantServiceListManagedAgentBindingsRequest
+	(*AiTenantServiceListAgentBindingVersionsRequest)(nil),         // 96: shared.ai.v1.AiTenantServiceListAgentBindingVersionsRequest
+	(*AiTenantServiceListAgentBindingAssetsRequest)(nil),           // 97: shared.ai.v1.AiTenantServiceListAgentBindingAssetsRequest
+	(*AiTenantServiceSaveAgentBindingDraftRequest)(nil),            // 98: shared.ai.v1.AiTenantServiceSaveAgentBindingDraftRequest
+	(*AiTenantServicePreviewAgentBindingRequest)(nil),              // 99: shared.ai.v1.AiTenantServicePreviewAgentBindingRequest
+	(*AiTenantServicePublishAgentBindingRequest)(nil),              // 100: shared.ai.v1.AiTenantServicePublishAgentBindingRequest
+	(*AiTenantServiceManageAgentBindingRequest)(nil),               // 101: shared.ai.v1.AiTenantServiceManageAgentBindingRequest
+	(*AiTenantServiceSetAgentBusinessEligibilityRequest)(nil),      // 102: shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityRequest
+	(*AiTenantServicePrepareAgentTrialRequest)(nil),                // 103: shared.ai.v1.AiTenantServicePrepareAgentTrialRequest
+	(*AiTenantServiceStartAgentTrialRequest)(nil),                  // 104: shared.ai.v1.AiTenantServiceStartAgentTrialRequest
+	(*AiTenantServiceGetAgentTrialRequest)(nil),                    // 105: shared.ai.v1.AiTenantServiceGetAgentTrialRequest
+	(*AiTenantServiceOpenReviewMaterialRequest)(nil),               // 106: shared.ai.v1.AiTenantServiceOpenReviewMaterialRequest
+	(*AiTenantServicePrepareEvalBatchRequest)(nil),                 // 107: shared.ai.v1.AiTenantServicePrepareEvalBatchRequest
+	(*AiTenantServiceStartEvalBatchRequest)(nil),                   // 108: shared.ai.v1.AiTenantServiceStartEvalBatchRequest
+	(*AiTenantServiceGetEvalBatchRequest)(nil),                     // 109: shared.ai.v1.AiTenantServiceGetEvalBatchRequest
+	(*AiTenantServiceStopEvalBatchRequest)(nil),                    // 110: shared.ai.v1.AiTenantServiceStopEvalBatchRequest
+	(*AiTenantServicePrepareLiveStepRequest)(nil),                  // 111: shared.ai.v1.AiTenantServicePrepareLiveStepRequest
+	(*AiTenantServiceStartLiveStepRequest)(nil),                    // 112: shared.ai.v1.AiTenantServiceStartLiveStepRequest
+	(*AiTenantServiceGetLiveStepRequest)(nil),                      // 113: shared.ai.v1.AiTenantServiceGetLiveStepRequest
+	(*AiTenantServiceCancelLiveStepRequest)(nil),                   // 114: shared.ai.v1.AiTenantServiceCancelLiveStepRequest
+	(*AiTenantServiceCompareLiveStepsRequest)(nil),                 // 115: shared.ai.v1.AiTenantServiceCompareLiveStepsRequest
+	(*AiTenantServicePrepareStepTrialRequest)(nil),                 // 116: shared.ai.v1.AiTenantServicePrepareStepTrialRequest
+	(*AiTenantServiceStartStepTrialRequest)(nil),                   // 117: shared.ai.v1.AiTenantServiceStartStepTrialRequest
+	(*AiTenantServiceGetStepTrialRequest)(nil),                     // 118: shared.ai.v1.AiTenantServiceGetStepTrialRequest
+	(*AiTenantServiceCancelStepTrialRequest)(nil),                  // 119: shared.ai.v1.AiTenantServiceCancelStepTrialRequest
+	(*AiTenantServiceCompareStepTrialsRequest)(nil),                // 120: shared.ai.v1.AiTenantServiceCompareStepTrialsRequest
+	(*AiTenantServicePrepareTrialRequest)(nil),                     // 121: shared.ai.v1.AiTenantServicePrepareTrialRequest
+	(*AiTenantServiceStartTrialRequest)(nil),                       // 122: shared.ai.v1.AiTenantServiceStartTrialRequest
+	(*AiTenantServiceGetTrialRequest)(nil),                         // 123: shared.ai.v1.AiTenantServiceGetTrialRequest
+	(*AiTenantServicePrepareReadonlyTrialRequest)(nil),             // 124: shared.ai.v1.AiTenantServicePrepareReadonlyTrialRequest
+	(*AiTenantServiceStartReadonlyTrialRequest)(nil),               // 125: shared.ai.v1.AiTenantServiceStartReadonlyTrialRequest
+	(*AiTenantServiceGetReadonlyTrialRequest)(nil),                 // 126: shared.ai.v1.AiTenantServiceGetReadonlyTrialRequest
+	(*AiTenantServicePrepareKnowledgeTrialRequest)(nil),            // 127: shared.ai.v1.AiTenantServicePrepareKnowledgeTrialRequest
+	(*AiTenantServiceStartKnowledgeTrialRequest)(nil),              // 128: shared.ai.v1.AiTenantServiceStartKnowledgeTrialRequest
+	(*AiTenantServiceGetKnowledgeTrialRequest)(nil),                // 129: shared.ai.v1.AiTenantServiceGetKnowledgeTrialRequest
+	(*AiTenantServicePrepareGroundedTrialRequest)(nil),             // 130: shared.ai.v1.AiTenantServicePrepareGroundedTrialRequest
+	(*AiTenantServiceStartGroundedTrialRequest)(nil),               // 131: shared.ai.v1.AiTenantServiceStartGroundedTrialRequest
+	(*AiTenantServiceGetGroundedTrialRequest)(nil),                 // 132: shared.ai.v1.AiTenantServiceGetGroundedTrialRequest
+	(*AiTenantServiceCancelRunRequest)(nil),                        // 133: shared.ai.v1.AiTenantServiceCancelRunRequest
+	(*AiTenantServiceCompareRunsRequest)(nil),                      // 134: shared.ai.v1.AiTenantServiceCompareRunsRequest
+	(*AiTenantServiceNominateSampleRequest)(nil),                   // 135: shared.ai.v1.AiTenantServiceNominateSampleRequest
+	(*AiTenantServiceApplyCandidateRequest)(nil),                   // 136: shared.ai.v1.AiTenantServiceApplyCandidateRequest
+	(*AiTenantServiceGetMyTaskRequest)(nil),                        // 137: shared.ai.v1.AiTenantServiceGetMyTaskRequest
+	(*AiTenantServiceListMyTasksRequest)(nil),                      // 138: shared.ai.v1.AiTenantServiceListMyTasksRequest
+	(*AiTenantServiceGetMyInteractionRequest)(nil),                 // 139: shared.ai.v1.AiTenantServiceGetMyInteractionRequest
+	(*AiTenantServiceListRunsRequest)(nil),                         // 140: shared.ai.v1.AiTenantServiceListRunsRequest
+	(*AiTenantServiceGetRunRequest)(nil),                           // 141: shared.ai.v1.AiTenantServiceGetRunRequest
+	(*AiTenantServiceListStepsRequest)(nil),                        // 142: shared.ai.v1.AiTenantServiceListStepsRequest
+	(*AiTenantServiceGetEvidenceRequest)(nil),                      // 143: shared.ai.v1.AiTenantServiceGetEvidenceRequest
+	(*AiTenantServiceCreateUploadCredentialRequest)(nil),           // 144: shared.ai.v1.AiTenantServiceCreateUploadCredentialRequest
+	(*AiTenantServiceRenameMyConversationRequest)(nil),             // 145: shared.ai.v1.AiTenantServiceRenameMyConversationRequest
+	(*AiTenantServiceSetMyConversationFavoriteRequest)(nil),        // 146: shared.ai.v1.AiTenantServiceSetMyConversationFavoriteRequest
+	(*AiTenantServiceDeleteMyConversationRequest)(nil),             // 147: shared.ai.v1.AiTenantServiceDeleteMyConversationRequest
+	(*AiTenantServiceSubmitMyMessageFeedbackRequest)(nil),          // 148: shared.ai.v1.AiTenantServiceSubmitMyMessageFeedbackRequest
+	(*AiTenantServiceListMyConversationsRequest)(nil),              // 149: shared.ai.v1.AiTenantServiceListMyConversationsRequest
+	(*AiTenantServiceGetMyConversationRequest)(nil),                // 150: shared.ai.v1.AiTenantServiceGetMyConversationRequest
+	(*AiTenantServiceListMyMessagesRequest)(nil),                   // 151: shared.ai.v1.AiTenantServiceListMyMessagesRequest
+	(*AiTenantServiceListAgentGrantsRequest)(nil),                  // 152: shared.ai.v1.AiTenantServiceListAgentGrantsRequest
+	(*AiTenantServiceUpsertAgentGrantRequest)(nil),                 // 153: shared.ai.v1.AiTenantServiceUpsertAgentGrantRequest
+	(*AiTenantServiceListProvidersRequest)(nil),                    // 154: shared.ai.v1.AiTenantServiceListProvidersRequest
+	(*AiTenantServiceListAgentsRequest)(nil),                       // 155: shared.ai.v1.AiTenantServiceListAgentsRequest
+	(*AiTenantServiceListConfigSharesRequest)(nil),                 // 156: shared.ai.v1.AiTenantServiceListConfigSharesRequest
+	(*AiTenantServiceDiscoverApplicationsRequest)(nil),             // 157: shared.ai.v1.AiTenantServiceDiscoverApplicationsRequest
+	(*AiTenantServiceTestProviderRequest)(nil),                     // 158: shared.ai.v1.AiTenantServiceTestProviderRequest
+	(*AiTenantServiceListAvailableConfigsRequest)(nil),             // 159: shared.ai.v1.AiTenantServiceListAvailableConfigsRequest
+	(*AiTenantServicePublishConfigShareRequest)(nil),               // 160: shared.ai.v1.AiTenantServicePublishConfigShareRequest
+	(*AiTenantServiceRevokeConfigShareRequest)(nil),                // 161: shared.ai.v1.AiTenantServiceRevokeConfigShareRequest
+	(*AiTenantServiceControlConfigRequest)(nil),                    // 162: shared.ai.v1.AiTenantServiceControlConfigRequest
+	(*AiTenantServiceRunAgentRequest)(nil),                         // 163: shared.ai.v1.AiTenantServiceRunAgentRequest
+	(*AiTenantServiceCreateAccessTokenRequest)(nil),                // 164: shared.ai.v1.AiTenantServiceCreateAccessTokenRequest
+	(*AiTenantServiceTranslateTextRequest)(nil),                    // 165: shared.ai.v1.AiTenantServiceTranslateTextRequest
+	(*AiTenantServiceSetConfigShareQuotaRequest)(nil),              // 166: shared.ai.v1.AiTenantServiceSetConfigShareQuotaRequest
+	(*AiTenantServiceGetUsageSummaryRequest)(nil),                  // 167: shared.ai.v1.AiTenantServiceGetUsageSummaryRequest
+	(*AiTenantServiceDebugAgentRequest)(nil),                       // 168: shared.ai.v1.AiTenantServiceDebugAgentRequest
+	(*AiTenantServiceGetAgentDebugReportRequest)(nil),              // 169: shared.ai.v1.AiTenantServiceGetAgentDebugReportRequest
+	(*AiTenantServicePublishAgentPublicationRequest)(nil),          // 170: shared.ai.v1.AiTenantServicePublishAgentPublicationRequest
+	(*AiTenantServiceUnpublishAgentPublicationRequest)(nil),        // 171: shared.ai.v1.AiTenantServiceUnpublishAgentPublicationRequest
+	(*AiTenantServiceListAgentPublicationsRequest)(nil),            // 172: shared.ai.v1.AiTenantServiceListAgentPublicationsRequest
+	(*AiTenantServiceListPlazaAgentsRequest)(nil),                  // 173: shared.ai.v1.AiTenantServiceListPlazaAgentsRequest
+	(*AiTenantServiceGetPlazaAgentRequest)(nil),                    // 174: shared.ai.v1.AiTenantServiceGetPlazaAgentRequest
+	(*AiTenantServiceSetMyAgentFavoriteRequest)(nil),               // 175: shared.ai.v1.AiTenantServiceSetMyAgentFavoriteRequest
+	(*AiTenantServiceRunMyAgentRequest)(nil),                       // 176: shared.ai.v1.AiTenantServiceRunMyAgentRequest
+	(*AiTenantServiceRunPlazaAgentRequest)(nil),                    // 177: shared.ai.v1.AiTenantServiceRunPlazaAgentRequest
+	(*AiTenantServicePublishMyMessageArtifactRequest)(nil),         // 178: shared.ai.v1.AiTenantServicePublishMyMessageArtifactRequest
+	(*AiTenantServiceListMyArtifactsRequest)(nil),                  // 179: shared.ai.v1.AiTenantServiceListMyArtifactsRequest
+	(*AiTenantServiceGetMyArtifactRequest)(nil),                    // 180: shared.ai.v1.AiTenantServiceGetMyArtifactRequest
+	(*AiTenantServiceSaveMyArtifactRequest)(nil),                   // 181: shared.ai.v1.AiTenantServiceSaveMyArtifactRequest
+	(*AiTenantServiceDownloadMyArtifactRequest)(nil),               // 182: shared.ai.v1.AiTenantServiceDownloadMyArtifactRequest
+	(*AiTenantServiceListAccessibleLibrariesRequest)(nil),          // 183: shared.ai.v1.AiTenantServiceListAccessibleLibrariesRequest
+	(*AiTenantServiceBindAgentLibraryRequest)(nil),                 // 184: shared.ai.v1.AiTenantServiceBindAgentLibraryRequest
+	(*AiTenantServiceUnbindAgentLibraryRequest)(nil),               // 185: shared.ai.v1.AiTenantServiceUnbindAgentLibraryRequest
+	(*AiTenantServiceListAgentLibrariesRequest)(nil),               // 186: shared.ai.v1.AiTenantServiceListAgentLibrariesRequest
+	(*AiTenantServiceRetrieveAccessibleLibraryChunksRequest)(nil),  // 187: shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksRequest
+	(*AiTenantServiceSetSkillVisibilityRequest)(nil),               // 188: shared.ai.v1.AiTenantServiceSetSkillVisibilityRequest
+	(*AiTenantServiceListAccessibleSkillsRequest)(nil),             // 189: shared.ai.v1.AiTenantServiceListAccessibleSkillsRequest
+	(*AiTenantServiceBindAgentSkillRequest)(nil),                   // 190: shared.ai.v1.AiTenantServiceBindAgentSkillRequest
+	(*AiTenantServiceUnbindAgentSkillRequest)(nil),                 // 191: shared.ai.v1.AiTenantServiceUnbindAgentSkillRequest
+	(*AiTenantServiceListAgentSkillsRequest)(nil),                  // 192: shared.ai.v1.AiTenantServiceListAgentSkillsRequest
+	(*AiTenantServiceUpsertOntologyAgentBindingRequest)(nil),       // 193: shared.ai.v1.AiTenantServiceUpsertOntologyAgentBindingRequest
+	(*AiTenantServiceListOntologyAgentBindingsRequest)(nil),        // 194: shared.ai.v1.AiTenantServiceListOntologyAgentBindingsRequest
+	(*AiTenantServiceListMyAgentCatalogRequest)(nil),               // 195: shared.ai.v1.AiTenantServiceListMyAgentCatalogRequest
+	(*AiTenantServiceListMyAgentsRequest)(nil),                     // 196: shared.ai.v1.AiTenantServiceListMyAgentsRequest
+	(*AiTenantServiceGetMyAgentRequest)(nil),                       // 197: shared.ai.v1.AiTenantServiceGetMyAgentRequest
+	(*AiTenantServiceSaveMyAgentRequest)(nil),                      // 198: shared.ai.v1.AiTenantServiceSaveMyAgentRequest
+	(*AiTenantServiceGetMyAgentChangeRequest)(nil),                 // 199: shared.ai.v1.AiTenantServiceGetMyAgentChangeRequest
+	(*AiTenantServiceSetMyAgentEnabledRequest)(nil),                // 200: shared.ai.v1.AiTenantServiceSetMyAgentEnabledRequest
+	(*AiTenantServiceDeleteMyAgentRequest)(nil),                    // 201: shared.ai.v1.AiTenantServiceDeleteMyAgentRequest
+	(*AiTenantServiceListSpeechDeploymentsRequest)(nil),            // 202: shared.ai.v1.AiTenantServiceListSpeechDeploymentsRequest
+	(*AiTenantServiceSetVoiceToneVisibilityRequest)(nil),           // 203: shared.ai.v1.AiTenantServiceSetVoiceToneVisibilityRequest
+	(*AiTenantServiceListAccessibleVoiceTonesRequest)(nil),         // 204: shared.ai.v1.AiTenantServiceListAccessibleVoiceTonesRequest
+	(*AiTenantServiceBindAgentVoiceToneRequest)(nil),               // 205: shared.ai.v1.AiTenantServiceBindAgentVoiceToneRequest
+	(*AiTenantServiceUnbindAgentVoiceToneRequest)(nil),             // 206: shared.ai.v1.AiTenantServiceUnbindAgentVoiceToneRequest
+	(*AiTenantServiceListAgentVoiceTonesRequest)(nil),              // 207: shared.ai.v1.AiTenantServiceListAgentVoiceTonesRequest
+	(*AiTenantServiceSetDigitalHumanVisibilityRequest)(nil),        // 208: shared.ai.v1.AiTenantServiceSetDigitalHumanVisibilityRequest
+	(*AiTenantServiceListAccessibleDigitalHumansRequest)(nil),      // 209: shared.ai.v1.AiTenantServiceListAccessibleDigitalHumansRequest
+	(*AiTenantServiceBindAgentDigitalHumanRequest)(nil),            // 210: shared.ai.v1.AiTenantServiceBindAgentDigitalHumanRequest
+	(*AiTenantServiceUnbindAgentDigitalHumanRequest)(nil),          // 211: shared.ai.v1.AiTenantServiceUnbindAgentDigitalHumanRequest
+	(*AiTenantServiceListAgentDigitalHumansRequest)(nil),           // 212: shared.ai.v1.AiTenantServiceListAgentDigitalHumansRequest
+	(*AiTenantServiceSynthesizeSpeechRequest)(nil),                 // 213: shared.ai.v1.AiTenantServiceSynthesizeSpeechRequest
+	(*AiTenantServiceStreamSpeechTTSRequest)(nil),                  // 214: shared.ai.v1.AiTenantServiceStreamSpeechTTSRequest
+	(*AiTenantServiceStreamSpeechASRRequest)(nil),                  // 215: shared.ai.v1.AiTenantServiceStreamSpeechASRRequest
+	(*AiTenantServiceStreamSpeechRealtimeRequest)(nil),             // 216: shared.ai.v1.AiTenantServiceStreamSpeechRealtimeRequest
+	(*AiTenantServiceGetMySpeechProfileRequest)(nil),               // 217: shared.ai.v1.AiTenantServiceGetMySpeechProfileRequest
+	(*AiTenantServiceGetMyAnswerSpeechOfferRequest)(nil),           // 218: shared.ai.v1.AiTenantServiceGetMyAnswerSpeechOfferRequest
+	(*AiTenantServiceSynthesizeMySpeechRequest)(nil),               // 219: shared.ai.v1.AiTenantServiceSynthesizeMySpeechRequest
+	(*AiTenantServiceCreateMySpeechSessionRequest)(nil),            // 220: shared.ai.v1.AiTenantServiceCreateMySpeechSessionRequest
+	(*AiTenantServiceHealthResponse)(nil),                          // 221: shared.ai.v1.AiTenantServiceHealthResponse
+	(*AiTenantServiceRestoreAgentResponse)(nil),                    // 222: shared.ai.v1.AiTenantServiceRestoreAgentResponse
+	(*AiTenantServiceCreateAgentResponse)(nil),                     // 223: shared.ai.v1.AiTenantServiceCreateAgentResponse
+	(*AiTenantServiceGetAgentResponse)(nil),                        // 224: shared.ai.v1.AiTenantServiceGetAgentResponse
+	(*AiTenantServiceDeleteAgentsResponse)(nil),                    // 225: shared.ai.v1.AiTenantServiceDeleteAgentsResponse
+	(*AiTenantServiceEnableAgentsResponse)(nil),                    // 226: shared.ai.v1.AiTenantServiceEnableAgentsResponse
+	(*AiTenantServiceDisableAgentsResponse)(nil),                   // 227: shared.ai.v1.AiTenantServiceDisableAgentsResponse
+	(*AiTenantServiceCreateAgentDraftResponse)(nil),                // 228: shared.ai.v1.AiTenantServiceCreateAgentDraftResponse
+	(*AiTenantServiceReviseAgentDraftResponse)(nil),                // 229: shared.ai.v1.AiTenantServiceReviseAgentDraftResponse
+	(*AiTenantServicePublishAgentDraftResponse)(nil),               // 230: shared.ai.v1.AiTenantServicePublishAgentDraftResponse
+	(*AiTenantServiceDiscardAgentDraftResponse)(nil),               // 231: shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse
+	(*AiTenantServiceDeprecateAgentVersionResponse)(nil),           // 232: shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse
+	(*AiTenantServiceActivateAgentVersionResponse)(nil),            // 233: shared.ai.v1.AiTenantServiceActivateAgentVersionResponse
+	(*AiTenantServiceGetAgentVersionResponse)(nil),                 // 234: shared.ai.v1.AiTenantServiceGetAgentVersionResponse
+	(*AiTenantServiceListAgentVersionsResponse)(nil),               // 235: shared.ai.v1.AiTenantServiceListAgentVersionsResponse
+	(*AiTenantServiceRestoreAiWorkflowResponse)(nil),               // 236: shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse
+	(*AiTenantServiceCreateAiWorkflowResponse)(nil),                // 237: shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse
+	(*AiTenantServiceGetAiWorkflowResponse)(nil),                   // 238: shared.ai.v1.AiTenantServiceGetAiWorkflowResponse
+	(*AiTenantServiceDeleteAiWorkflowsResponse)(nil),               // 239: shared.ai.v1.AiTenantServiceDeleteAiWorkflowsResponse
+	(*AiTenantServiceListAiWorkflowsResponse)(nil),                 // 240: shared.ai.v1.AiTenantServiceListAiWorkflowsResponse
+	(*AiTenantServiceEnableAiWorkflowsResponse)(nil),               // 241: shared.ai.v1.AiTenantServiceEnableAiWorkflowsResponse
+	(*AiTenantServiceDisableAiWorkflowsResponse)(nil),              // 242: shared.ai.v1.AiTenantServiceDisableAiWorkflowsResponse
+	(*AiTenantServiceCreateAiWorkflowDraftResponse)(nil),           // 243: shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse
+	(*AiTenantServiceReplaceAiWorkflowDraftContentResponse)(nil),   // 244: shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse
+	(*AiTenantServicePublishAiWorkflowDraftResponse)(nil),          // 245: shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse
+	(*AiTenantServiceDiscardAiWorkflowDraftResponse)(nil),          // 246: shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse
+	(*AiTenantServiceDeprecateAiWorkflowVersionResponse)(nil),      // 247: shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse
+	(*AiTenantServiceActivateAiWorkflowVersionResponse)(nil),       // 248: shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse
+	(*AiTenantServiceGetAiWorkflowVersionResponse)(nil),            // 249: shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse
+	(*AiTenantServiceListAiWorkflowVersionsResponse)(nil),          // 250: shared.ai.v1.AiTenantServiceListAiWorkflowVersionsResponse
+	(*AiTenantServiceRestoreDigitalHumanResponse)(nil),             // 251: shared.ai.v1.AiTenantServiceRestoreDigitalHumanResponse
+	(*AiTenantServiceCreateDigitalHumanResponse)(nil),              // 252: shared.ai.v1.AiTenantServiceCreateDigitalHumanResponse
+	(*AiTenantServiceUpdateDigitalHumanResponse)(nil),              // 253: shared.ai.v1.AiTenantServiceUpdateDigitalHumanResponse
+	(*AiTenantServiceGetDigitalHumanResponse)(nil),                 // 254: shared.ai.v1.AiTenantServiceGetDigitalHumanResponse
+	(*AiTenantServiceDeleteDigitalHumansResponse)(nil),             // 255: shared.ai.v1.AiTenantServiceDeleteDigitalHumansResponse
+	(*AiTenantServiceListDigitalHumansResponse)(nil),               // 256: shared.ai.v1.AiTenantServiceListDigitalHumansResponse
+	(*AiTenantServiceEnableDigitalHumansResponse)(nil),             // 257: shared.ai.v1.AiTenantServiceEnableDigitalHumansResponse
+	(*AiTenantServiceDisableDigitalHumansResponse)(nil),            // 258: shared.ai.v1.AiTenantServiceDisableDigitalHumansResponse
+	(*AiTenantServiceGetOntologyAgentBindingResponse)(nil),         // 259: shared.ai.v1.AiTenantServiceGetOntologyAgentBindingResponse
+	(*AiTenantServiceDeleteOntologyAgentBindingsResponse)(nil),     // 260: shared.ai.v1.AiTenantServiceDeleteOntologyAgentBindingsResponse
+	(*AiTenantServiceEnableOntologyAgentBindingsResponse)(nil),     // 261: shared.ai.v1.AiTenantServiceEnableOntologyAgentBindingsResponse
+	(*AiTenantServiceDisableOntologyAgentBindingsResponse)(nil),    // 262: shared.ai.v1.AiTenantServiceDisableOntologyAgentBindingsResponse
+	(*AiTenantServiceRestoreProviderResponse)(nil),                 // 263: shared.ai.v1.AiTenantServiceRestoreProviderResponse
+	(*AiTenantServiceCreateProviderResponse)(nil),                  // 264: shared.ai.v1.AiTenantServiceCreateProviderResponse
+	(*AiTenantServiceGetProviderResponse)(nil),                     // 265: shared.ai.v1.AiTenantServiceGetProviderResponse
+	(*AiTenantServiceDeleteProvidersResponse)(nil),                 // 266: shared.ai.v1.AiTenantServiceDeleteProvidersResponse
+	(*AiTenantServiceCreateProviderDraftResponse)(nil),             // 267: shared.ai.v1.AiTenantServiceCreateProviderDraftResponse
+	(*AiTenantServiceReplaceProviderDraftContentResponse)(nil),     // 268: shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse
+	(*AiTenantServicePublishProviderDraftResponse)(nil),            // 269: shared.ai.v1.AiTenantServicePublishProviderDraftResponse
+	(*AiTenantServiceDiscardProviderDraftResponse)(nil),            // 270: shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse
+	(*AiTenantServiceDeprecateProviderVersionResponse)(nil),        // 271: shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse
+	(*AiTenantServiceActivateProviderVersionResponse)(nil),         // 272: shared.ai.v1.AiTenantServiceActivateProviderVersionResponse
+	(*AiTenantServiceGetProviderVersionResponse)(nil),              // 273: shared.ai.v1.AiTenantServiceGetProviderVersionResponse
+	(*AiTenantServiceListProviderVersionsResponse)(nil),            // 274: shared.ai.v1.AiTenantServiceListProviderVersionsResponse
+	(*AiTenantServiceRestoreSkillResponse)(nil),                    // 275: shared.ai.v1.AiTenantServiceRestoreSkillResponse
+	(*AiTenantServiceCreateSkillResponse)(nil),                     // 276: shared.ai.v1.AiTenantServiceCreateSkillResponse
+	(*AiTenantServiceGetSkillResponse)(nil),                        // 277: shared.ai.v1.AiTenantServiceGetSkillResponse
+	(*AiTenantServiceDeleteSkillsResponse)(nil),                    // 278: shared.ai.v1.AiTenantServiceDeleteSkillsResponse
+	(*AiTenantServiceListSkillsResponse)(nil),                      // 279: shared.ai.v1.AiTenantServiceListSkillsResponse
+	(*AiTenantServiceEnableSkillsResponse)(nil),                    // 280: shared.ai.v1.AiTenantServiceEnableSkillsResponse
+	(*AiTenantServiceDisableSkillsResponse)(nil),                   // 281: shared.ai.v1.AiTenantServiceDisableSkillsResponse
+	(*AiTenantServiceCreateSkillDraftResponse)(nil),                // 282: shared.ai.v1.AiTenantServiceCreateSkillDraftResponse
+	(*AiTenantServiceReplaceSkillDraftContentResponse)(nil),        // 283: shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse
+	(*AiTenantServicePublishSkillDraftResponse)(nil),               // 284: shared.ai.v1.AiTenantServicePublishSkillDraftResponse
+	(*AiTenantServiceDiscardSkillDraftResponse)(nil),               // 285: shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse
+	(*AiTenantServiceDeprecateSkillVersionResponse)(nil),           // 286: shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse
+	(*AiTenantServiceActivateSkillVersionResponse)(nil),            // 287: shared.ai.v1.AiTenantServiceActivateSkillVersionResponse
+	(*AiTenantServiceGetSkillVersionResponse)(nil),                 // 288: shared.ai.v1.AiTenantServiceGetSkillVersionResponse
+	(*AiTenantServiceListSkillVersionsResponse)(nil),               // 289: shared.ai.v1.AiTenantServiceListSkillVersionsResponse
+	(*AiTenantServiceRestoreVoiceToneResponse)(nil),                // 290: shared.ai.v1.AiTenantServiceRestoreVoiceToneResponse
+	(*AiTenantServiceCreateVoiceToneResponse)(nil),                 // 291: shared.ai.v1.AiTenantServiceCreateVoiceToneResponse
+	(*AiTenantServiceUpdateVoiceToneResponse)(nil),                 // 292: shared.ai.v1.AiTenantServiceUpdateVoiceToneResponse
+	(*AiTenantServiceGetVoiceToneResponse)(nil),                    // 293: shared.ai.v1.AiTenantServiceGetVoiceToneResponse
+	(*AiTenantServiceDeleteVoiceTonesResponse)(nil),                // 294: shared.ai.v1.AiTenantServiceDeleteVoiceTonesResponse
+	(*AiTenantServiceListVoiceTonesResponse)(nil),                  // 295: shared.ai.v1.AiTenantServiceListVoiceTonesResponse
+	(*AiTenantServiceEnableVoiceTonesResponse)(nil),                // 296: shared.ai.v1.AiTenantServiceEnableVoiceTonesResponse
+	(*AiTenantServiceDisableVoiceTonesResponse)(nil),               // 297: shared.ai.v1.AiTenantServiceDisableVoiceTonesResponse
+	(*AiTenantServiceGetMyTaskTimelineResponse)(nil),               // 298: shared.ai.v1.AiTenantServiceGetMyTaskTimelineResponse
+	(*AiTenantServiceListRunRelationsResponse)(nil),                // 299: shared.ai.v1.AiTenantServiceListRunRelationsResponse
+	(*AiTenantServiceResolveReportedSubmissionResponse)(nil),       // 300: shared.ai.v1.AiTenantServiceResolveReportedSubmissionResponse
+	(*AiTenantServiceListTrialOptionsResponse)(nil),                // 301: shared.ai.v1.AiTenantServiceListTrialOptionsResponse
+	(*AiTenantServiceListMyTrialsResponse)(nil),                    // 302: shared.ai.v1.AiTenantServiceListMyTrialsResponse
+	(*AiTenantServiceListMyEvalBatchesResponse)(nil),               // 303: shared.ai.v1.AiTenantServiceListMyEvalBatchesResponse
+	(*AiTenantServiceGetRunMetricsResponse)(nil),                   // 304: shared.ai.v1.AiTenantServiceGetRunMetricsResponse
+	(*AiTenantServiceGetAgentReadinessResponse)(nil),               // 305: shared.ai.v1.AiTenantServiceGetAgentReadinessResponse
+	(*AiTenantServiceGetMediaPolicyResponse)(nil),                  // 306: shared.ai.v1.AiTenantServiceGetMediaPolicyResponse
+	(*AiTenantServiceUpdateMediaPolicyResponse)(nil),               // 307: shared.ai.v1.AiTenantServiceUpdateMediaPolicyResponse
+	(*AiTenantServiceGetMySpeechReceiptResponse)(nil),              // 308: shared.ai.v1.AiTenantServiceGetMySpeechReceiptResponse
+	(*AiTenantServiceListMySpeechReceiptsResponse)(nil),            // 309: shared.ai.v1.AiTenantServiceListMySpeechReceiptsResponse
+	(*AiTenantServiceCancelMySpeechResponse)(nil),                  // 310: shared.ai.v1.AiTenantServiceCancelMySpeechResponse
+	(*AiTenantServicePrepareMyAttachmentResponse)(nil),             // 311: shared.ai.v1.AiTenantServicePrepareMyAttachmentResponse
+	(*AiTenantServiceConfirmMyAttachmentResponse)(nil),             // 312: shared.ai.v1.AiTenantServiceConfirmMyAttachmentResponse
+	(*AiTenantServiceGetMyAttachmentResponse)(nil),                 // 313: shared.ai.v1.AiTenantServiceGetMyAttachmentResponse
+	(*AiTenantServiceRemoveMyAttachmentResponse)(nil),              // 314: shared.ai.v1.AiTenantServiceRemoveMyAttachmentResponse
+	(*AiTenantServiceListAgentOperationsResponse)(nil),             // 315: shared.ai.v1.AiTenantServiceListAgentOperationsResponse
+	(*AiTenantServiceListManagedAgentBindingsResponse)(nil),        // 316: shared.ai.v1.AiTenantServiceListManagedAgentBindingsResponse
+	(*AiTenantServiceListAgentBindingVersionsResponse)(nil),        // 317: shared.ai.v1.AiTenantServiceListAgentBindingVersionsResponse
+	(*AiTenantServiceListAgentBindingAssetsResponse)(nil),          // 318: shared.ai.v1.AiTenantServiceListAgentBindingAssetsResponse
+	(*AiTenantServiceSaveAgentBindingDraftResponse)(nil),           // 319: shared.ai.v1.AiTenantServiceSaveAgentBindingDraftResponse
+	(*AiTenantServicePreviewAgentBindingResponse)(nil),             // 320: shared.ai.v1.AiTenantServicePreviewAgentBindingResponse
+	(*AiTenantServicePublishAgentBindingResponse)(nil),             // 321: shared.ai.v1.AiTenantServicePublishAgentBindingResponse
+	(*AiTenantServiceManageAgentBindingResponse)(nil),              // 322: shared.ai.v1.AiTenantServiceManageAgentBindingResponse
+	(*AiTenantServiceSetAgentBusinessEligibilityResponse)(nil),     // 323: shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityResponse
+	(*AiTenantServicePrepareAgentTrialResponse)(nil),               // 324: shared.ai.v1.AiTenantServicePrepareAgentTrialResponse
+	(*AiTenantServiceStartAgentTrialResponse)(nil),                 // 325: shared.ai.v1.AiTenantServiceStartAgentTrialResponse
+	(*AiTenantServiceGetAgentTrialResponse)(nil),                   // 326: shared.ai.v1.AiTenantServiceGetAgentTrialResponse
+	(*AiTenantServiceOpenReviewMaterialResponse)(nil),              // 327: shared.ai.v1.AiTenantServiceOpenReviewMaterialResponse
+	(*AiTenantServicePrepareEvalBatchResponse)(nil),                // 328: shared.ai.v1.AiTenantServicePrepareEvalBatchResponse
+	(*AiTenantServiceStartEvalBatchResponse)(nil),                  // 329: shared.ai.v1.AiTenantServiceStartEvalBatchResponse
+	(*AiTenantServiceGetEvalBatchResponse)(nil),                    // 330: shared.ai.v1.AiTenantServiceGetEvalBatchResponse
+	(*AiTenantServiceStopEvalBatchResponse)(nil),                   // 331: shared.ai.v1.AiTenantServiceStopEvalBatchResponse
+	(*AiTenantServicePrepareLiveStepResponse)(nil),                 // 332: shared.ai.v1.AiTenantServicePrepareLiveStepResponse
+	(*AiTenantServiceStartLiveStepResponse)(nil),                   // 333: shared.ai.v1.AiTenantServiceStartLiveStepResponse
+	(*AiTenantServiceGetLiveStepResponse)(nil),                     // 334: shared.ai.v1.AiTenantServiceGetLiveStepResponse
+	(*AiTenantServiceCancelLiveStepResponse)(nil),                  // 335: shared.ai.v1.AiTenantServiceCancelLiveStepResponse
+	(*AiTenantServiceCompareLiveStepsResponse)(nil),                // 336: shared.ai.v1.AiTenantServiceCompareLiveStepsResponse
+	(*AiTenantServicePrepareStepTrialResponse)(nil),                // 337: shared.ai.v1.AiTenantServicePrepareStepTrialResponse
+	(*AiTenantServiceStartStepTrialResponse)(nil),                  // 338: shared.ai.v1.AiTenantServiceStartStepTrialResponse
+	(*AiTenantServiceGetStepTrialResponse)(nil),                    // 339: shared.ai.v1.AiTenantServiceGetStepTrialResponse
+	(*AiTenantServiceCancelStepTrialResponse)(nil),                 // 340: shared.ai.v1.AiTenantServiceCancelStepTrialResponse
+	(*AiTenantServiceCompareStepTrialsResponse)(nil),               // 341: shared.ai.v1.AiTenantServiceCompareStepTrialsResponse
+	(*AiTenantServicePrepareTrialResponse)(nil),                    // 342: shared.ai.v1.AiTenantServicePrepareTrialResponse
+	(*AiTenantServiceStartTrialResponse)(nil),                      // 343: shared.ai.v1.AiTenantServiceStartTrialResponse
+	(*AiTenantServiceGetTrialResponse)(nil),                        // 344: shared.ai.v1.AiTenantServiceGetTrialResponse
+	(*AiTenantServicePrepareReadonlyTrialResponse)(nil),            // 345: shared.ai.v1.AiTenantServicePrepareReadonlyTrialResponse
+	(*AiTenantServiceStartReadonlyTrialResponse)(nil),              // 346: shared.ai.v1.AiTenantServiceStartReadonlyTrialResponse
+	(*AiTenantServiceGetReadonlyTrialResponse)(nil),                // 347: shared.ai.v1.AiTenantServiceGetReadonlyTrialResponse
+	(*AiTenantServicePrepareKnowledgeTrialResponse)(nil),           // 348: shared.ai.v1.AiTenantServicePrepareKnowledgeTrialResponse
+	(*AiTenantServiceStartKnowledgeTrialResponse)(nil),             // 349: shared.ai.v1.AiTenantServiceStartKnowledgeTrialResponse
+	(*AiTenantServiceGetKnowledgeTrialResponse)(nil),               // 350: shared.ai.v1.AiTenantServiceGetKnowledgeTrialResponse
+	(*AiTenantServicePrepareGroundedTrialResponse)(nil),            // 351: shared.ai.v1.AiTenantServicePrepareGroundedTrialResponse
+	(*AiTenantServiceStartGroundedTrialResponse)(nil),              // 352: shared.ai.v1.AiTenantServiceStartGroundedTrialResponse
+	(*AiTenantServiceGetGroundedTrialResponse)(nil),                // 353: shared.ai.v1.AiTenantServiceGetGroundedTrialResponse
+	(*AiTenantServiceCancelRunResponse)(nil),                       // 354: shared.ai.v1.AiTenantServiceCancelRunResponse
+	(*AiTenantServiceCompareRunsResponse)(nil),                     // 355: shared.ai.v1.AiTenantServiceCompareRunsResponse
+	(*AiTenantServiceNominateSampleResponse)(nil),                  // 356: shared.ai.v1.AiTenantServiceNominateSampleResponse
+	(*AiTenantServiceApplyCandidateResponse)(nil),                  // 357: shared.ai.v1.AiTenantServiceApplyCandidateResponse
+	(*AiTenantServiceGetMyTaskResponse)(nil),                       // 358: shared.ai.v1.AiTenantServiceGetMyTaskResponse
+	(*AiTenantServiceListMyTasksResponse)(nil),                     // 359: shared.ai.v1.AiTenantServiceListMyTasksResponse
+	(*AiTenantServiceGetMyInteractionResponse)(nil),                // 360: shared.ai.v1.AiTenantServiceGetMyInteractionResponse
+	(*AiTenantServiceListRunsResponse)(nil),                        // 361: shared.ai.v1.AiTenantServiceListRunsResponse
+	(*AiTenantServiceGetRunResponse)(nil),                          // 362: shared.ai.v1.AiTenantServiceGetRunResponse
+	(*AiTenantServiceListStepsResponse)(nil),                       // 363: shared.ai.v1.AiTenantServiceListStepsResponse
+	(*AiTenantServiceGetEvidenceResponse)(nil),                     // 364: shared.ai.v1.AiTenantServiceGetEvidenceResponse
+	(*AiTenantServiceCreateUploadCredentialResponse)(nil),          // 365: shared.ai.v1.AiTenantServiceCreateUploadCredentialResponse
+	(*AiTenantServiceRenameMyConversationResponse)(nil),            // 366: shared.ai.v1.AiTenantServiceRenameMyConversationResponse
+	(*AiTenantServiceSetMyConversationFavoriteResponse)(nil),       // 367: shared.ai.v1.AiTenantServiceSetMyConversationFavoriteResponse
+	(*AiTenantServiceDeleteMyConversationResponse)(nil),            // 368: shared.ai.v1.AiTenantServiceDeleteMyConversationResponse
+	(*AiTenantServiceSubmitMyMessageFeedbackResponse)(nil),         // 369: shared.ai.v1.AiTenantServiceSubmitMyMessageFeedbackResponse
+	(*AiTenantServiceListMyConversationsResponse)(nil),             // 370: shared.ai.v1.AiTenantServiceListMyConversationsResponse
+	(*AiTenantServiceGetMyConversationResponse)(nil),               // 371: shared.ai.v1.AiTenantServiceGetMyConversationResponse
+	(*AiTenantServiceListMyMessagesResponse)(nil),                  // 372: shared.ai.v1.AiTenantServiceListMyMessagesResponse
+	(*AiTenantServiceListAgentGrantsResponse)(nil),                 // 373: shared.ai.v1.AiTenantServiceListAgentGrantsResponse
+	(*AiTenantServiceUpsertAgentGrantResponse)(nil),                // 374: shared.ai.v1.AiTenantServiceUpsertAgentGrantResponse
+	(*AiTenantServiceListProvidersResponse)(nil),                   // 375: shared.ai.v1.AiTenantServiceListProvidersResponse
+	(*AiTenantServiceListAgentsResponse)(nil),                      // 376: shared.ai.v1.AiTenantServiceListAgentsResponse
+	(*AiTenantServiceListConfigSharesResponse)(nil),                // 377: shared.ai.v1.AiTenantServiceListConfigSharesResponse
+	(*AiTenantServiceDiscoverApplicationsResponse)(nil),            // 378: shared.ai.v1.AiTenantServiceDiscoverApplicationsResponse
+	(*AiTenantServiceTestProviderResponse)(nil),                    // 379: shared.ai.v1.AiTenantServiceTestProviderResponse
+	(*AiTenantServiceListAvailableConfigsResponse)(nil),            // 380: shared.ai.v1.AiTenantServiceListAvailableConfigsResponse
+	(*AiTenantServicePublishConfigShareResponse)(nil),              // 381: shared.ai.v1.AiTenantServicePublishConfigShareResponse
+	(*AiTenantServiceRevokeConfigShareResponse)(nil),               // 382: shared.ai.v1.AiTenantServiceRevokeConfigShareResponse
+	(*AiTenantServiceControlConfigResponse)(nil),                   // 383: shared.ai.v1.AiTenantServiceControlConfigResponse
+	(*AiTenantServiceRunAgentResponse)(nil),                        // 384: shared.ai.v1.AiTenantServiceRunAgentResponse
+	(*AiTenantServiceCreateAccessTokenResponse)(nil),               // 385: shared.ai.v1.AiTenantServiceCreateAccessTokenResponse
+	(*AiTenantServiceTranslateTextResponse)(nil),                   // 386: shared.ai.v1.AiTenantServiceTranslateTextResponse
+	(*AiTenantServiceSetConfigShareQuotaResponse)(nil),             // 387: shared.ai.v1.AiTenantServiceSetConfigShareQuotaResponse
+	(*AiTenantServiceGetUsageSummaryResponse)(nil),                 // 388: shared.ai.v1.AiTenantServiceGetUsageSummaryResponse
+	(*AiTenantServiceDebugAgentResponse)(nil),                      // 389: shared.ai.v1.AiTenantServiceDebugAgentResponse
+	(*AiTenantServiceGetAgentDebugReportResponse)(nil),             // 390: shared.ai.v1.AiTenantServiceGetAgentDebugReportResponse
+	(*AiTenantServicePublishAgentPublicationResponse)(nil),         // 391: shared.ai.v1.AiTenantServicePublishAgentPublicationResponse
+	(*AiTenantServiceUnpublishAgentPublicationResponse)(nil),       // 392: shared.ai.v1.AiTenantServiceUnpublishAgentPublicationResponse
+	(*AiTenantServiceListAgentPublicationsResponse)(nil),           // 393: shared.ai.v1.AiTenantServiceListAgentPublicationsResponse
+	(*AiTenantServiceListPlazaAgentsResponse)(nil),                 // 394: shared.ai.v1.AiTenantServiceListPlazaAgentsResponse
+	(*AiTenantServiceGetPlazaAgentResponse)(nil),                   // 395: shared.ai.v1.AiTenantServiceGetPlazaAgentResponse
+	(*AiTenantServiceSetMyAgentFavoriteResponse)(nil),              // 396: shared.ai.v1.AiTenantServiceSetMyAgentFavoriteResponse
+	(*AiTenantServiceRunMyAgentResponse)(nil),                      // 397: shared.ai.v1.AiTenantServiceRunMyAgentResponse
+	(*AiTenantServiceRunPlazaAgentResponse)(nil),                   // 398: shared.ai.v1.AiTenantServiceRunPlazaAgentResponse
+	(*AiTenantServicePublishMyMessageArtifactResponse)(nil),        // 399: shared.ai.v1.AiTenantServicePublishMyMessageArtifactResponse
+	(*AiTenantServiceListMyArtifactsResponse)(nil),                 // 400: shared.ai.v1.AiTenantServiceListMyArtifactsResponse
+	(*AiTenantServiceGetMyArtifactResponse)(nil),                   // 401: shared.ai.v1.AiTenantServiceGetMyArtifactResponse
+	(*AiTenantServiceSaveMyArtifactResponse)(nil),                  // 402: shared.ai.v1.AiTenantServiceSaveMyArtifactResponse
+	(*AiTenantServiceDownloadMyArtifactResponse)(nil),              // 403: shared.ai.v1.AiTenantServiceDownloadMyArtifactResponse
+	(*AiTenantServiceListAccessibleLibrariesResponse)(nil),         // 404: shared.ai.v1.AiTenantServiceListAccessibleLibrariesResponse
+	(*AiTenantServiceBindAgentLibraryResponse)(nil),                // 405: shared.ai.v1.AiTenantServiceBindAgentLibraryResponse
+	(*AiTenantServiceUnbindAgentLibraryResponse)(nil),              // 406: shared.ai.v1.AiTenantServiceUnbindAgentLibraryResponse
+	(*AiTenantServiceListAgentLibrariesResponse)(nil),              // 407: shared.ai.v1.AiTenantServiceListAgentLibrariesResponse
+	(*AiTenantServiceRetrieveAccessibleLibraryChunksResponse)(nil), // 408: shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksResponse
+	(*AiTenantServiceSetSkillVisibilityResponse)(nil),              // 409: shared.ai.v1.AiTenantServiceSetSkillVisibilityResponse
+	(*AiTenantServiceListAccessibleSkillsResponse)(nil),            // 410: shared.ai.v1.AiTenantServiceListAccessibleSkillsResponse
+	(*AiTenantServiceBindAgentSkillResponse)(nil),                  // 411: shared.ai.v1.AiTenantServiceBindAgentSkillResponse
+	(*AiTenantServiceUnbindAgentSkillResponse)(nil),                // 412: shared.ai.v1.AiTenantServiceUnbindAgentSkillResponse
+	(*AiTenantServiceListAgentSkillsResponse)(nil),                 // 413: shared.ai.v1.AiTenantServiceListAgentSkillsResponse
+	(*AiTenantServiceUpsertOntologyAgentBindingResponse)(nil),      // 414: shared.ai.v1.AiTenantServiceUpsertOntologyAgentBindingResponse
+	(*AiTenantServiceListOntologyAgentBindingsResponse)(nil),       // 415: shared.ai.v1.AiTenantServiceListOntologyAgentBindingsResponse
+	(*AiTenantServiceListMyAgentCatalogResponse)(nil),              // 416: shared.ai.v1.AiTenantServiceListMyAgentCatalogResponse
+	(*AiTenantServiceListMyAgentsResponse)(nil),                    // 417: shared.ai.v1.AiTenantServiceListMyAgentsResponse
+	(*AiTenantServiceGetMyAgentResponse)(nil),                      // 418: shared.ai.v1.AiTenantServiceGetMyAgentResponse
+	(*AiTenantServiceSaveMyAgentResponse)(nil),                     // 419: shared.ai.v1.AiTenantServiceSaveMyAgentResponse
+	(*AiTenantServiceGetMyAgentChangeResponse)(nil),                // 420: shared.ai.v1.AiTenantServiceGetMyAgentChangeResponse
+	(*AiTenantServiceSetMyAgentEnabledResponse)(nil),               // 421: shared.ai.v1.AiTenantServiceSetMyAgentEnabledResponse
+	(*AiTenantServiceDeleteMyAgentResponse)(nil),                   // 422: shared.ai.v1.AiTenantServiceDeleteMyAgentResponse
+	(*AiTenantServiceListSpeechDeploymentsResponse)(nil),           // 423: shared.ai.v1.AiTenantServiceListSpeechDeploymentsResponse
+	(*AiTenantServiceSetVoiceToneVisibilityResponse)(nil),          // 424: shared.ai.v1.AiTenantServiceSetVoiceToneVisibilityResponse
+	(*AiTenantServiceListAccessibleVoiceTonesResponse)(nil),        // 425: shared.ai.v1.AiTenantServiceListAccessibleVoiceTonesResponse
+	(*AiTenantServiceBindAgentVoiceToneResponse)(nil),              // 426: shared.ai.v1.AiTenantServiceBindAgentVoiceToneResponse
+	(*AiTenantServiceUnbindAgentVoiceToneResponse)(nil),            // 427: shared.ai.v1.AiTenantServiceUnbindAgentVoiceToneResponse
+	(*AiTenantServiceListAgentVoiceTonesResponse)(nil),             // 428: shared.ai.v1.AiTenantServiceListAgentVoiceTonesResponse
+	(*AiTenantServiceSetDigitalHumanVisibilityResponse)(nil),       // 429: shared.ai.v1.AiTenantServiceSetDigitalHumanVisibilityResponse
+	(*AiTenantServiceListAccessibleDigitalHumansResponse)(nil),     // 430: shared.ai.v1.AiTenantServiceListAccessibleDigitalHumansResponse
+	(*AiTenantServiceBindAgentDigitalHumanResponse)(nil),           // 431: shared.ai.v1.AiTenantServiceBindAgentDigitalHumanResponse
+	(*AiTenantServiceUnbindAgentDigitalHumanResponse)(nil),         // 432: shared.ai.v1.AiTenantServiceUnbindAgentDigitalHumanResponse
+	(*AiTenantServiceListAgentDigitalHumansResponse)(nil),          // 433: shared.ai.v1.AiTenantServiceListAgentDigitalHumansResponse
+	(*AiTenantServiceSynthesizeSpeechResponse)(nil),                // 434: shared.ai.v1.AiTenantServiceSynthesizeSpeechResponse
+	(*AiTenantServiceStreamSpeechTTSResponse)(nil),                 // 435: shared.ai.v1.AiTenantServiceStreamSpeechTTSResponse
+	(*AiTenantServiceStreamSpeechASRResponse)(nil),                 // 436: shared.ai.v1.AiTenantServiceStreamSpeechASRResponse
+	(*AiTenantServiceStreamSpeechRealtimeResponse)(nil),            // 437: shared.ai.v1.AiTenantServiceStreamSpeechRealtimeResponse
+	(*AiTenantServiceGetMySpeechProfileResponse)(nil),              // 438: shared.ai.v1.AiTenantServiceGetMySpeechProfileResponse
+	(*AiTenantServiceGetMyAnswerSpeechOfferResponse)(nil),          // 439: shared.ai.v1.AiTenantServiceGetMyAnswerSpeechOfferResponse
+	(*AiTenantServiceSynthesizeMySpeechResponse)(nil),              // 440: shared.ai.v1.AiTenantServiceSynthesizeMySpeechResponse
+	(*AiTenantServiceCreateMySpeechSessionResponse)(nil),           // 441: shared.ai.v1.AiTenantServiceCreateMySpeechSessionResponse
 }
 var file_shared_ai_v1_service_tenant_proto_depIdxs = []int32{
 	0,   // 0: shared.ai.v1.AiTenantService.Health:input_type -> shared.ai.v1.AiTenantServiceHealthRequest
@@ -757,357 +781,373 @@ var file_shared_ai_v1_service_tenant_proto_depIdxs = []int32{
 	74,  // 74: shared.ai.v1.AiTenantService.ListVoiceTones:input_type -> shared.ai.v1.AiTenantServiceListVoiceTonesRequest
 	75,  // 75: shared.ai.v1.AiTenantService.EnableVoiceTones:input_type -> shared.ai.v1.AiTenantServiceEnableVoiceTonesRequest
 	76,  // 76: shared.ai.v1.AiTenantService.DisableVoiceTones:input_type -> shared.ai.v1.AiTenantServiceDisableVoiceTonesRequest
-	77,  // 77: shared.ai.v1.AiTenantService.GetMediaPolicy:input_type -> shared.ai.v1.AiTenantServiceGetMediaPolicyRequest
-	78,  // 78: shared.ai.v1.AiTenantService.UpdateMediaPolicy:input_type -> shared.ai.v1.AiTenantServiceUpdateMediaPolicyRequest
-	79,  // 79: shared.ai.v1.AiTenantService.GetMySpeechReceipt:input_type -> shared.ai.v1.AiTenantServiceGetMySpeechReceiptRequest
-	80,  // 80: shared.ai.v1.AiTenantService.ListMySpeechReceipts:input_type -> shared.ai.v1.AiTenantServiceListMySpeechReceiptsRequest
-	81,  // 81: shared.ai.v1.AiTenantService.CancelMySpeech:input_type -> shared.ai.v1.AiTenantServiceCancelMySpeechRequest
-	82,  // 82: shared.ai.v1.AiTenantService.PrepareMyAttachment:input_type -> shared.ai.v1.AiTenantServicePrepareMyAttachmentRequest
-	83,  // 83: shared.ai.v1.AiTenantService.ConfirmMyAttachment:input_type -> shared.ai.v1.AiTenantServiceConfirmMyAttachmentRequest
-	84,  // 84: shared.ai.v1.AiTenantService.GetMyAttachment:input_type -> shared.ai.v1.AiTenantServiceGetMyAttachmentRequest
-	85,  // 85: shared.ai.v1.AiTenantService.RemoveMyAttachment:input_type -> shared.ai.v1.AiTenantServiceRemoveMyAttachmentRequest
-	86,  // 86: shared.ai.v1.AiTenantService.ListAgentOperations:input_type -> shared.ai.v1.AiTenantServiceListAgentOperationsRequest
-	87,  // 87: shared.ai.v1.AiTenantService.ListManagedAgentBindings:input_type -> shared.ai.v1.AiTenantServiceListManagedAgentBindingsRequest
-	88,  // 88: shared.ai.v1.AiTenantService.ListAgentBindingVersions:input_type -> shared.ai.v1.AiTenantServiceListAgentBindingVersionsRequest
-	89,  // 89: shared.ai.v1.AiTenantService.ListAgentBindingAssets:input_type -> shared.ai.v1.AiTenantServiceListAgentBindingAssetsRequest
-	90,  // 90: shared.ai.v1.AiTenantService.SaveAgentBindingDraft:input_type -> shared.ai.v1.AiTenantServiceSaveAgentBindingDraftRequest
-	91,  // 91: shared.ai.v1.AiTenantService.PreviewAgentBinding:input_type -> shared.ai.v1.AiTenantServicePreviewAgentBindingRequest
-	92,  // 92: shared.ai.v1.AiTenantService.PublishAgentBinding:input_type -> shared.ai.v1.AiTenantServicePublishAgentBindingRequest
-	93,  // 93: shared.ai.v1.AiTenantService.ManageAgentBinding:input_type -> shared.ai.v1.AiTenantServiceManageAgentBindingRequest
-	94,  // 94: shared.ai.v1.AiTenantService.SetAgentBusinessEligibility:input_type -> shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityRequest
-	95,  // 95: shared.ai.v1.AiTenantService.PrepareAgentTrial:input_type -> shared.ai.v1.AiTenantServicePrepareAgentTrialRequest
-	96,  // 96: shared.ai.v1.AiTenantService.StartAgentTrial:input_type -> shared.ai.v1.AiTenantServiceStartAgentTrialRequest
-	97,  // 97: shared.ai.v1.AiTenantService.GetAgentTrial:input_type -> shared.ai.v1.AiTenantServiceGetAgentTrialRequest
-	98,  // 98: shared.ai.v1.AiTenantService.OpenReviewMaterial:input_type -> shared.ai.v1.AiTenantServiceOpenReviewMaterialRequest
-	99,  // 99: shared.ai.v1.AiTenantService.PrepareEvalBatch:input_type -> shared.ai.v1.AiTenantServicePrepareEvalBatchRequest
-	100, // 100: shared.ai.v1.AiTenantService.StartEvalBatch:input_type -> shared.ai.v1.AiTenantServiceStartEvalBatchRequest
-	101, // 101: shared.ai.v1.AiTenantService.GetEvalBatch:input_type -> shared.ai.v1.AiTenantServiceGetEvalBatchRequest
-	102, // 102: shared.ai.v1.AiTenantService.StopEvalBatch:input_type -> shared.ai.v1.AiTenantServiceStopEvalBatchRequest
-	103, // 103: shared.ai.v1.AiTenantService.PrepareLiveStep:input_type -> shared.ai.v1.AiTenantServicePrepareLiveStepRequest
-	104, // 104: shared.ai.v1.AiTenantService.StartLiveStep:input_type -> shared.ai.v1.AiTenantServiceStartLiveStepRequest
-	105, // 105: shared.ai.v1.AiTenantService.GetLiveStep:input_type -> shared.ai.v1.AiTenantServiceGetLiveStepRequest
-	106, // 106: shared.ai.v1.AiTenantService.CancelLiveStep:input_type -> shared.ai.v1.AiTenantServiceCancelLiveStepRequest
-	107, // 107: shared.ai.v1.AiTenantService.CompareLiveSteps:input_type -> shared.ai.v1.AiTenantServiceCompareLiveStepsRequest
-	108, // 108: shared.ai.v1.AiTenantService.PrepareStepTrial:input_type -> shared.ai.v1.AiTenantServicePrepareStepTrialRequest
-	109, // 109: shared.ai.v1.AiTenantService.StartStepTrial:input_type -> shared.ai.v1.AiTenantServiceStartStepTrialRequest
-	110, // 110: shared.ai.v1.AiTenantService.GetStepTrial:input_type -> shared.ai.v1.AiTenantServiceGetStepTrialRequest
-	111, // 111: shared.ai.v1.AiTenantService.CancelStepTrial:input_type -> shared.ai.v1.AiTenantServiceCancelStepTrialRequest
-	112, // 112: shared.ai.v1.AiTenantService.CompareStepTrials:input_type -> shared.ai.v1.AiTenantServiceCompareStepTrialsRequest
-	113, // 113: shared.ai.v1.AiTenantService.PrepareTrial:input_type -> shared.ai.v1.AiTenantServicePrepareTrialRequest
-	114, // 114: shared.ai.v1.AiTenantService.StartTrial:input_type -> shared.ai.v1.AiTenantServiceStartTrialRequest
-	115, // 115: shared.ai.v1.AiTenantService.GetTrial:input_type -> shared.ai.v1.AiTenantServiceGetTrialRequest
-	116, // 116: shared.ai.v1.AiTenantService.PrepareReadonlyTrial:input_type -> shared.ai.v1.AiTenantServicePrepareReadonlyTrialRequest
-	117, // 117: shared.ai.v1.AiTenantService.StartReadonlyTrial:input_type -> shared.ai.v1.AiTenantServiceStartReadonlyTrialRequest
-	118, // 118: shared.ai.v1.AiTenantService.GetReadonlyTrial:input_type -> shared.ai.v1.AiTenantServiceGetReadonlyTrialRequest
-	119, // 119: shared.ai.v1.AiTenantService.PrepareKnowledgeTrial:input_type -> shared.ai.v1.AiTenantServicePrepareKnowledgeTrialRequest
-	120, // 120: shared.ai.v1.AiTenantService.StartKnowledgeTrial:input_type -> shared.ai.v1.AiTenantServiceStartKnowledgeTrialRequest
-	121, // 121: shared.ai.v1.AiTenantService.GetKnowledgeTrial:input_type -> shared.ai.v1.AiTenantServiceGetKnowledgeTrialRequest
-	122, // 122: shared.ai.v1.AiTenantService.PrepareGroundedTrial:input_type -> shared.ai.v1.AiTenantServicePrepareGroundedTrialRequest
-	123, // 123: shared.ai.v1.AiTenantService.StartGroundedTrial:input_type -> shared.ai.v1.AiTenantServiceStartGroundedTrialRequest
-	124, // 124: shared.ai.v1.AiTenantService.GetGroundedTrial:input_type -> shared.ai.v1.AiTenantServiceGetGroundedTrialRequest
-	125, // 125: shared.ai.v1.AiTenantService.CancelRun:input_type -> shared.ai.v1.AiTenantServiceCancelRunRequest
-	126, // 126: shared.ai.v1.AiTenantService.CompareRuns:input_type -> shared.ai.v1.AiTenantServiceCompareRunsRequest
-	127, // 127: shared.ai.v1.AiTenantService.NominateSample:input_type -> shared.ai.v1.AiTenantServiceNominateSampleRequest
-	128, // 128: shared.ai.v1.AiTenantService.ApplyCandidate:input_type -> shared.ai.v1.AiTenantServiceApplyCandidateRequest
-	129, // 129: shared.ai.v1.AiTenantService.GetMyTask:input_type -> shared.ai.v1.AiTenantServiceGetMyTaskRequest
-	130, // 130: shared.ai.v1.AiTenantService.ListMyTasks:input_type -> shared.ai.v1.AiTenantServiceListMyTasksRequest
-	131, // 131: shared.ai.v1.AiTenantService.GetMyInteraction:input_type -> shared.ai.v1.AiTenantServiceGetMyInteractionRequest
-	132, // 132: shared.ai.v1.AiTenantService.ListRuns:input_type -> shared.ai.v1.AiTenantServiceListRunsRequest
-	133, // 133: shared.ai.v1.AiTenantService.GetRun:input_type -> shared.ai.v1.AiTenantServiceGetRunRequest
-	134, // 134: shared.ai.v1.AiTenantService.ListSteps:input_type -> shared.ai.v1.AiTenantServiceListStepsRequest
-	135, // 135: shared.ai.v1.AiTenantService.GetEvidence:input_type -> shared.ai.v1.AiTenantServiceGetEvidenceRequest
-	136, // 136: shared.ai.v1.AiTenantService.CreateUploadCredential:input_type -> shared.ai.v1.AiTenantServiceCreateUploadCredentialRequest
-	137, // 137: shared.ai.v1.AiTenantService.RenameMyConversation:input_type -> shared.ai.v1.AiTenantServiceRenameMyConversationRequest
-	138, // 138: shared.ai.v1.AiTenantService.SetMyConversationFavorite:input_type -> shared.ai.v1.AiTenantServiceSetMyConversationFavoriteRequest
-	139, // 139: shared.ai.v1.AiTenantService.DeleteMyConversation:input_type -> shared.ai.v1.AiTenantServiceDeleteMyConversationRequest
-	140, // 140: shared.ai.v1.AiTenantService.SubmitMyMessageFeedback:input_type -> shared.ai.v1.AiTenantServiceSubmitMyMessageFeedbackRequest
-	141, // 141: shared.ai.v1.AiTenantService.ListMyConversations:input_type -> shared.ai.v1.AiTenantServiceListMyConversationsRequest
-	142, // 142: shared.ai.v1.AiTenantService.GetMyConversation:input_type -> shared.ai.v1.AiTenantServiceGetMyConversationRequest
-	143, // 143: shared.ai.v1.AiTenantService.ListMyMessages:input_type -> shared.ai.v1.AiTenantServiceListMyMessagesRequest
-	144, // 144: shared.ai.v1.AiTenantService.ListAgentGrants:input_type -> shared.ai.v1.AiTenantServiceListAgentGrantsRequest
-	145, // 145: shared.ai.v1.AiTenantService.UpsertAgentGrant:input_type -> shared.ai.v1.AiTenantServiceUpsertAgentGrantRequest
-	146, // 146: shared.ai.v1.AiTenantService.ListProviders:input_type -> shared.ai.v1.AiTenantServiceListProvidersRequest
-	147, // 147: shared.ai.v1.AiTenantService.ListAgents:input_type -> shared.ai.v1.AiTenantServiceListAgentsRequest
-	148, // 148: shared.ai.v1.AiTenantService.ListConfigShares:input_type -> shared.ai.v1.AiTenantServiceListConfigSharesRequest
-	149, // 149: shared.ai.v1.AiTenantService.DiscoverApplications:input_type -> shared.ai.v1.AiTenantServiceDiscoverApplicationsRequest
-	150, // 150: shared.ai.v1.AiTenantService.TestProvider:input_type -> shared.ai.v1.AiTenantServiceTestProviderRequest
-	151, // 151: shared.ai.v1.AiTenantService.ListAvailableConfigs:input_type -> shared.ai.v1.AiTenantServiceListAvailableConfigsRequest
-	152, // 152: shared.ai.v1.AiTenantService.PublishConfigShare:input_type -> shared.ai.v1.AiTenantServicePublishConfigShareRequest
-	153, // 153: shared.ai.v1.AiTenantService.RevokeConfigShare:input_type -> shared.ai.v1.AiTenantServiceRevokeConfigShareRequest
-	154, // 154: shared.ai.v1.AiTenantService.ControlConfig:input_type -> shared.ai.v1.AiTenantServiceControlConfigRequest
-	155, // 155: shared.ai.v1.AiTenantService.RunAgent:input_type -> shared.ai.v1.AiTenantServiceRunAgentRequest
-	156, // 156: shared.ai.v1.AiTenantService.CreateAccessToken:input_type -> shared.ai.v1.AiTenantServiceCreateAccessTokenRequest
-	157, // 157: shared.ai.v1.AiTenantService.TranslateText:input_type -> shared.ai.v1.AiTenantServiceTranslateTextRequest
-	158, // 158: shared.ai.v1.AiTenantService.SetConfigShareQuota:input_type -> shared.ai.v1.AiTenantServiceSetConfigShareQuotaRequest
-	159, // 159: shared.ai.v1.AiTenantService.GetUsageSummary:input_type -> shared.ai.v1.AiTenantServiceGetUsageSummaryRequest
-	160, // 160: shared.ai.v1.AiTenantService.DebugAgent:input_type -> shared.ai.v1.AiTenantServiceDebugAgentRequest
-	161, // 161: shared.ai.v1.AiTenantService.GetAgentDebugReport:input_type -> shared.ai.v1.AiTenantServiceGetAgentDebugReportRequest
-	162, // 162: shared.ai.v1.AiTenantService.PublishAgentPublication:input_type -> shared.ai.v1.AiTenantServicePublishAgentPublicationRequest
-	163, // 163: shared.ai.v1.AiTenantService.UnpublishAgentPublication:input_type -> shared.ai.v1.AiTenantServiceUnpublishAgentPublicationRequest
-	164, // 164: shared.ai.v1.AiTenantService.ListAgentPublications:input_type -> shared.ai.v1.AiTenantServiceListAgentPublicationsRequest
-	165, // 165: shared.ai.v1.AiTenantService.ListPlazaAgents:input_type -> shared.ai.v1.AiTenantServiceListPlazaAgentsRequest
-	166, // 166: shared.ai.v1.AiTenantService.GetPlazaAgent:input_type -> shared.ai.v1.AiTenantServiceGetPlazaAgentRequest
-	167, // 167: shared.ai.v1.AiTenantService.SetMyAgentFavorite:input_type -> shared.ai.v1.AiTenantServiceSetMyAgentFavoriteRequest
-	168, // 168: shared.ai.v1.AiTenantService.RunMyAgent:input_type -> shared.ai.v1.AiTenantServiceRunMyAgentRequest
-	169, // 169: shared.ai.v1.AiTenantService.RunPlazaAgent:input_type -> shared.ai.v1.AiTenantServiceRunPlazaAgentRequest
-	170, // 170: shared.ai.v1.AiTenantService.PublishMyMessageArtifact:input_type -> shared.ai.v1.AiTenantServicePublishMyMessageArtifactRequest
-	171, // 171: shared.ai.v1.AiTenantService.ListMyArtifacts:input_type -> shared.ai.v1.AiTenantServiceListMyArtifactsRequest
-	172, // 172: shared.ai.v1.AiTenantService.GetMyArtifact:input_type -> shared.ai.v1.AiTenantServiceGetMyArtifactRequest
-	173, // 173: shared.ai.v1.AiTenantService.SaveMyArtifact:input_type -> shared.ai.v1.AiTenantServiceSaveMyArtifactRequest
-	174, // 174: shared.ai.v1.AiTenantService.DownloadMyArtifact:input_type -> shared.ai.v1.AiTenantServiceDownloadMyArtifactRequest
-	175, // 175: shared.ai.v1.AiTenantService.ListAccessibleLibraries:input_type -> shared.ai.v1.AiTenantServiceListAccessibleLibrariesRequest
-	176, // 176: shared.ai.v1.AiTenantService.BindAgentLibrary:input_type -> shared.ai.v1.AiTenantServiceBindAgentLibraryRequest
-	177, // 177: shared.ai.v1.AiTenantService.UnbindAgentLibrary:input_type -> shared.ai.v1.AiTenantServiceUnbindAgentLibraryRequest
-	178, // 178: shared.ai.v1.AiTenantService.ListAgentLibraries:input_type -> shared.ai.v1.AiTenantServiceListAgentLibrariesRequest
-	179, // 179: shared.ai.v1.AiTenantService.RetrieveAccessibleLibraryChunks:input_type -> shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksRequest
-	180, // 180: shared.ai.v1.AiTenantService.SetSkillVisibility:input_type -> shared.ai.v1.AiTenantServiceSetSkillVisibilityRequest
-	181, // 181: shared.ai.v1.AiTenantService.ListAccessibleSkills:input_type -> shared.ai.v1.AiTenantServiceListAccessibleSkillsRequest
-	182, // 182: shared.ai.v1.AiTenantService.BindAgentSkill:input_type -> shared.ai.v1.AiTenantServiceBindAgentSkillRequest
-	183, // 183: shared.ai.v1.AiTenantService.UnbindAgentSkill:input_type -> shared.ai.v1.AiTenantServiceUnbindAgentSkillRequest
-	184, // 184: shared.ai.v1.AiTenantService.ListAgentSkills:input_type -> shared.ai.v1.AiTenantServiceListAgentSkillsRequest
-	185, // 185: shared.ai.v1.AiTenantService.UpsertOntologyAgentBinding:input_type -> shared.ai.v1.AiTenantServiceUpsertOntologyAgentBindingRequest
-	186, // 186: shared.ai.v1.AiTenantService.ListOntologyAgentBindings:input_type -> shared.ai.v1.AiTenantServiceListOntologyAgentBindingsRequest
-	187, // 187: shared.ai.v1.AiTenantService.ListMyAgentCatalog:input_type -> shared.ai.v1.AiTenantServiceListMyAgentCatalogRequest
-	188, // 188: shared.ai.v1.AiTenantService.ListMyAgents:input_type -> shared.ai.v1.AiTenantServiceListMyAgentsRequest
-	189, // 189: shared.ai.v1.AiTenantService.GetMyAgent:input_type -> shared.ai.v1.AiTenantServiceGetMyAgentRequest
-	190, // 190: shared.ai.v1.AiTenantService.SaveMyAgent:input_type -> shared.ai.v1.AiTenantServiceSaveMyAgentRequest
-	191, // 191: shared.ai.v1.AiTenantService.GetMyAgentChange:input_type -> shared.ai.v1.AiTenantServiceGetMyAgentChangeRequest
-	192, // 192: shared.ai.v1.AiTenantService.SetMyAgentEnabled:input_type -> shared.ai.v1.AiTenantServiceSetMyAgentEnabledRequest
-	193, // 193: shared.ai.v1.AiTenantService.DeleteMyAgent:input_type -> shared.ai.v1.AiTenantServiceDeleteMyAgentRequest
-	194, // 194: shared.ai.v1.AiTenantService.ListSpeechDeployments:input_type -> shared.ai.v1.AiTenantServiceListSpeechDeploymentsRequest
-	195, // 195: shared.ai.v1.AiTenantService.SetVoiceToneVisibility:input_type -> shared.ai.v1.AiTenantServiceSetVoiceToneVisibilityRequest
-	196, // 196: shared.ai.v1.AiTenantService.ListAccessibleVoiceTones:input_type -> shared.ai.v1.AiTenantServiceListAccessibleVoiceTonesRequest
-	197, // 197: shared.ai.v1.AiTenantService.BindAgentVoiceTone:input_type -> shared.ai.v1.AiTenantServiceBindAgentVoiceToneRequest
-	198, // 198: shared.ai.v1.AiTenantService.UnbindAgentVoiceTone:input_type -> shared.ai.v1.AiTenantServiceUnbindAgentVoiceToneRequest
-	199, // 199: shared.ai.v1.AiTenantService.ListAgentVoiceTones:input_type -> shared.ai.v1.AiTenantServiceListAgentVoiceTonesRequest
-	200, // 200: shared.ai.v1.AiTenantService.SetDigitalHumanVisibility:input_type -> shared.ai.v1.AiTenantServiceSetDigitalHumanVisibilityRequest
-	201, // 201: shared.ai.v1.AiTenantService.ListAccessibleDigitalHumans:input_type -> shared.ai.v1.AiTenantServiceListAccessibleDigitalHumansRequest
-	202, // 202: shared.ai.v1.AiTenantService.BindAgentDigitalHuman:input_type -> shared.ai.v1.AiTenantServiceBindAgentDigitalHumanRequest
-	203, // 203: shared.ai.v1.AiTenantService.UnbindAgentDigitalHuman:input_type -> shared.ai.v1.AiTenantServiceUnbindAgentDigitalHumanRequest
-	204, // 204: shared.ai.v1.AiTenantService.ListAgentDigitalHumans:input_type -> shared.ai.v1.AiTenantServiceListAgentDigitalHumansRequest
-	205, // 205: shared.ai.v1.AiTenantService.SynthesizeSpeech:input_type -> shared.ai.v1.AiTenantServiceSynthesizeSpeechRequest
-	206, // 206: shared.ai.v1.AiTenantService.StreamSpeechTTS:input_type -> shared.ai.v1.AiTenantServiceStreamSpeechTTSRequest
-	207, // 207: shared.ai.v1.AiTenantService.StreamSpeechASR:input_type -> shared.ai.v1.AiTenantServiceStreamSpeechASRRequest
-	208, // 208: shared.ai.v1.AiTenantService.StreamSpeechRealtime:input_type -> shared.ai.v1.AiTenantServiceStreamSpeechRealtimeRequest
-	209, // 209: shared.ai.v1.AiTenantService.GetMySpeechProfile:input_type -> shared.ai.v1.AiTenantServiceGetMySpeechProfileRequest
-	210, // 210: shared.ai.v1.AiTenantService.GetMyAnswerSpeechOffer:input_type -> shared.ai.v1.AiTenantServiceGetMyAnswerSpeechOfferRequest
-	211, // 211: shared.ai.v1.AiTenantService.SynthesizeMySpeech:input_type -> shared.ai.v1.AiTenantServiceSynthesizeMySpeechRequest
-	212, // 212: shared.ai.v1.AiTenantService.CreateMySpeechSession:input_type -> shared.ai.v1.AiTenantServiceCreateMySpeechSessionRequest
-	213, // 213: shared.ai.v1.AiTenantService.Health:output_type -> shared.ai.v1.AiTenantServiceHealthResponse
-	214, // 214: shared.ai.v1.AiTenantService.RestoreAgent:output_type -> shared.ai.v1.AiTenantServiceRestoreAgentResponse
-	215, // 215: shared.ai.v1.AiTenantService.CreateAgent:output_type -> shared.ai.v1.AiTenantServiceCreateAgentResponse
-	216, // 216: shared.ai.v1.AiTenantService.GetAgent:output_type -> shared.ai.v1.AiTenantServiceGetAgentResponse
-	217, // 217: shared.ai.v1.AiTenantService.DeleteAgents:output_type -> shared.ai.v1.AiTenantServiceDeleteAgentsResponse
-	218, // 218: shared.ai.v1.AiTenantService.EnableAgents:output_type -> shared.ai.v1.AiTenantServiceEnableAgentsResponse
-	219, // 219: shared.ai.v1.AiTenantService.DisableAgents:output_type -> shared.ai.v1.AiTenantServiceDisableAgentsResponse
-	220, // 220: shared.ai.v1.AiTenantService.CreateAgentDraft:output_type -> shared.ai.v1.AiTenantServiceCreateAgentDraftResponse
-	221, // 221: shared.ai.v1.AiTenantService.ReviseAgentDraft:output_type -> shared.ai.v1.AiTenantServiceReviseAgentDraftResponse
-	222, // 222: shared.ai.v1.AiTenantService.PublishAgentDraft:output_type -> shared.ai.v1.AiTenantServicePublishAgentDraftResponse
-	223, // 223: shared.ai.v1.AiTenantService.DiscardAgentDraft:output_type -> shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse
-	224, // 224: shared.ai.v1.AiTenantService.DeprecateAgentVersion:output_type -> shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse
-	225, // 225: shared.ai.v1.AiTenantService.ActivateAgentVersion:output_type -> shared.ai.v1.AiTenantServiceActivateAgentVersionResponse
-	226, // 226: shared.ai.v1.AiTenantService.GetAgentVersion:output_type -> shared.ai.v1.AiTenantServiceGetAgentVersionResponse
-	227, // 227: shared.ai.v1.AiTenantService.ListAgentVersions:output_type -> shared.ai.v1.AiTenantServiceListAgentVersionsResponse
-	228, // 228: shared.ai.v1.AiTenantService.RestoreAiWorkflow:output_type -> shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse
-	229, // 229: shared.ai.v1.AiTenantService.CreateAiWorkflow:output_type -> shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse
-	230, // 230: shared.ai.v1.AiTenantService.GetAiWorkflow:output_type -> shared.ai.v1.AiTenantServiceGetAiWorkflowResponse
-	231, // 231: shared.ai.v1.AiTenantService.DeleteAiWorkflows:output_type -> shared.ai.v1.AiTenantServiceDeleteAiWorkflowsResponse
-	232, // 232: shared.ai.v1.AiTenantService.ListAiWorkflows:output_type -> shared.ai.v1.AiTenantServiceListAiWorkflowsResponse
-	233, // 233: shared.ai.v1.AiTenantService.EnableAiWorkflows:output_type -> shared.ai.v1.AiTenantServiceEnableAiWorkflowsResponse
-	234, // 234: shared.ai.v1.AiTenantService.DisableAiWorkflows:output_type -> shared.ai.v1.AiTenantServiceDisableAiWorkflowsResponse
-	235, // 235: shared.ai.v1.AiTenantService.CreateAiWorkflowDraft:output_type -> shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse
-	236, // 236: shared.ai.v1.AiTenantService.ReplaceAiWorkflowDraftContent:output_type -> shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse
-	237, // 237: shared.ai.v1.AiTenantService.PublishAiWorkflowDraft:output_type -> shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse
-	238, // 238: shared.ai.v1.AiTenantService.DiscardAiWorkflowDraft:output_type -> shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse
-	239, // 239: shared.ai.v1.AiTenantService.DeprecateAiWorkflowVersion:output_type -> shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse
-	240, // 240: shared.ai.v1.AiTenantService.ActivateAiWorkflowVersion:output_type -> shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse
-	241, // 241: shared.ai.v1.AiTenantService.GetAiWorkflowVersion:output_type -> shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse
-	242, // 242: shared.ai.v1.AiTenantService.ListAiWorkflowVersions:output_type -> shared.ai.v1.AiTenantServiceListAiWorkflowVersionsResponse
-	243, // 243: shared.ai.v1.AiTenantService.RestoreDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceRestoreDigitalHumanResponse
-	244, // 244: shared.ai.v1.AiTenantService.CreateDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceCreateDigitalHumanResponse
-	245, // 245: shared.ai.v1.AiTenantService.UpdateDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceUpdateDigitalHumanResponse
-	246, // 246: shared.ai.v1.AiTenantService.GetDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceGetDigitalHumanResponse
-	247, // 247: shared.ai.v1.AiTenantService.DeleteDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceDeleteDigitalHumansResponse
-	248, // 248: shared.ai.v1.AiTenantService.ListDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceListDigitalHumansResponse
-	249, // 249: shared.ai.v1.AiTenantService.EnableDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceEnableDigitalHumansResponse
-	250, // 250: shared.ai.v1.AiTenantService.DisableDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceDisableDigitalHumansResponse
-	251, // 251: shared.ai.v1.AiTenantService.GetOntologyAgentBinding:output_type -> shared.ai.v1.AiTenantServiceGetOntologyAgentBindingResponse
-	252, // 252: shared.ai.v1.AiTenantService.DeleteOntologyAgentBindings:output_type -> shared.ai.v1.AiTenantServiceDeleteOntologyAgentBindingsResponse
-	253, // 253: shared.ai.v1.AiTenantService.EnableOntologyAgentBindings:output_type -> shared.ai.v1.AiTenantServiceEnableOntologyAgentBindingsResponse
-	254, // 254: shared.ai.v1.AiTenantService.DisableOntologyAgentBindings:output_type -> shared.ai.v1.AiTenantServiceDisableOntologyAgentBindingsResponse
-	255, // 255: shared.ai.v1.AiTenantService.RestoreProvider:output_type -> shared.ai.v1.AiTenantServiceRestoreProviderResponse
-	256, // 256: shared.ai.v1.AiTenantService.CreateProvider:output_type -> shared.ai.v1.AiTenantServiceCreateProviderResponse
-	257, // 257: shared.ai.v1.AiTenantService.GetProvider:output_type -> shared.ai.v1.AiTenantServiceGetProviderResponse
-	258, // 258: shared.ai.v1.AiTenantService.DeleteProviders:output_type -> shared.ai.v1.AiTenantServiceDeleteProvidersResponse
-	259, // 259: shared.ai.v1.AiTenantService.CreateProviderDraft:output_type -> shared.ai.v1.AiTenantServiceCreateProviderDraftResponse
-	260, // 260: shared.ai.v1.AiTenantService.ReplaceProviderDraftContent:output_type -> shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse
-	261, // 261: shared.ai.v1.AiTenantService.PublishProviderDraft:output_type -> shared.ai.v1.AiTenantServicePublishProviderDraftResponse
-	262, // 262: shared.ai.v1.AiTenantService.DiscardProviderDraft:output_type -> shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse
-	263, // 263: shared.ai.v1.AiTenantService.DeprecateProviderVersion:output_type -> shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse
-	264, // 264: shared.ai.v1.AiTenantService.ActivateProviderVersion:output_type -> shared.ai.v1.AiTenantServiceActivateProviderVersionResponse
-	265, // 265: shared.ai.v1.AiTenantService.GetProviderVersion:output_type -> shared.ai.v1.AiTenantServiceGetProviderVersionResponse
-	266, // 266: shared.ai.v1.AiTenantService.ListProviderVersions:output_type -> shared.ai.v1.AiTenantServiceListProviderVersionsResponse
-	267, // 267: shared.ai.v1.AiTenantService.RestoreSkill:output_type -> shared.ai.v1.AiTenantServiceRestoreSkillResponse
-	268, // 268: shared.ai.v1.AiTenantService.CreateSkill:output_type -> shared.ai.v1.AiTenantServiceCreateSkillResponse
-	269, // 269: shared.ai.v1.AiTenantService.GetSkill:output_type -> shared.ai.v1.AiTenantServiceGetSkillResponse
-	270, // 270: shared.ai.v1.AiTenantService.DeleteSkills:output_type -> shared.ai.v1.AiTenantServiceDeleteSkillsResponse
-	271, // 271: shared.ai.v1.AiTenantService.ListSkills:output_type -> shared.ai.v1.AiTenantServiceListSkillsResponse
-	272, // 272: shared.ai.v1.AiTenantService.EnableSkills:output_type -> shared.ai.v1.AiTenantServiceEnableSkillsResponse
-	273, // 273: shared.ai.v1.AiTenantService.DisableSkills:output_type -> shared.ai.v1.AiTenantServiceDisableSkillsResponse
-	274, // 274: shared.ai.v1.AiTenantService.CreateSkillDraft:output_type -> shared.ai.v1.AiTenantServiceCreateSkillDraftResponse
-	275, // 275: shared.ai.v1.AiTenantService.ReplaceSkillDraftContent:output_type -> shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse
-	276, // 276: shared.ai.v1.AiTenantService.PublishSkillDraft:output_type -> shared.ai.v1.AiTenantServicePublishSkillDraftResponse
-	277, // 277: shared.ai.v1.AiTenantService.DiscardSkillDraft:output_type -> shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse
-	278, // 278: shared.ai.v1.AiTenantService.DeprecateSkillVersion:output_type -> shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse
-	279, // 279: shared.ai.v1.AiTenantService.ActivateSkillVersion:output_type -> shared.ai.v1.AiTenantServiceActivateSkillVersionResponse
-	280, // 280: shared.ai.v1.AiTenantService.GetSkillVersion:output_type -> shared.ai.v1.AiTenantServiceGetSkillVersionResponse
-	281, // 281: shared.ai.v1.AiTenantService.ListSkillVersions:output_type -> shared.ai.v1.AiTenantServiceListSkillVersionsResponse
-	282, // 282: shared.ai.v1.AiTenantService.RestoreVoiceTone:output_type -> shared.ai.v1.AiTenantServiceRestoreVoiceToneResponse
-	283, // 283: shared.ai.v1.AiTenantService.CreateVoiceTone:output_type -> shared.ai.v1.AiTenantServiceCreateVoiceToneResponse
-	284, // 284: shared.ai.v1.AiTenantService.UpdateVoiceTone:output_type -> shared.ai.v1.AiTenantServiceUpdateVoiceToneResponse
-	285, // 285: shared.ai.v1.AiTenantService.GetVoiceTone:output_type -> shared.ai.v1.AiTenantServiceGetVoiceToneResponse
-	286, // 286: shared.ai.v1.AiTenantService.DeleteVoiceTones:output_type -> shared.ai.v1.AiTenantServiceDeleteVoiceTonesResponse
-	287, // 287: shared.ai.v1.AiTenantService.ListVoiceTones:output_type -> shared.ai.v1.AiTenantServiceListVoiceTonesResponse
-	288, // 288: shared.ai.v1.AiTenantService.EnableVoiceTones:output_type -> shared.ai.v1.AiTenantServiceEnableVoiceTonesResponse
-	289, // 289: shared.ai.v1.AiTenantService.DisableVoiceTones:output_type -> shared.ai.v1.AiTenantServiceDisableVoiceTonesResponse
-	290, // 290: shared.ai.v1.AiTenantService.GetMediaPolicy:output_type -> shared.ai.v1.AiTenantServiceGetMediaPolicyResponse
-	291, // 291: shared.ai.v1.AiTenantService.UpdateMediaPolicy:output_type -> shared.ai.v1.AiTenantServiceUpdateMediaPolicyResponse
-	292, // 292: shared.ai.v1.AiTenantService.GetMySpeechReceipt:output_type -> shared.ai.v1.AiTenantServiceGetMySpeechReceiptResponse
-	293, // 293: shared.ai.v1.AiTenantService.ListMySpeechReceipts:output_type -> shared.ai.v1.AiTenantServiceListMySpeechReceiptsResponse
-	294, // 294: shared.ai.v1.AiTenantService.CancelMySpeech:output_type -> shared.ai.v1.AiTenantServiceCancelMySpeechResponse
-	295, // 295: shared.ai.v1.AiTenantService.PrepareMyAttachment:output_type -> shared.ai.v1.AiTenantServicePrepareMyAttachmentResponse
-	296, // 296: shared.ai.v1.AiTenantService.ConfirmMyAttachment:output_type -> shared.ai.v1.AiTenantServiceConfirmMyAttachmentResponse
-	297, // 297: shared.ai.v1.AiTenantService.GetMyAttachment:output_type -> shared.ai.v1.AiTenantServiceGetMyAttachmentResponse
-	298, // 298: shared.ai.v1.AiTenantService.RemoveMyAttachment:output_type -> shared.ai.v1.AiTenantServiceRemoveMyAttachmentResponse
-	299, // 299: shared.ai.v1.AiTenantService.ListAgentOperations:output_type -> shared.ai.v1.AiTenantServiceListAgentOperationsResponse
-	300, // 300: shared.ai.v1.AiTenantService.ListManagedAgentBindings:output_type -> shared.ai.v1.AiTenantServiceListManagedAgentBindingsResponse
-	301, // 301: shared.ai.v1.AiTenantService.ListAgentBindingVersions:output_type -> shared.ai.v1.AiTenantServiceListAgentBindingVersionsResponse
-	302, // 302: shared.ai.v1.AiTenantService.ListAgentBindingAssets:output_type -> shared.ai.v1.AiTenantServiceListAgentBindingAssetsResponse
-	303, // 303: shared.ai.v1.AiTenantService.SaveAgentBindingDraft:output_type -> shared.ai.v1.AiTenantServiceSaveAgentBindingDraftResponse
-	304, // 304: shared.ai.v1.AiTenantService.PreviewAgentBinding:output_type -> shared.ai.v1.AiTenantServicePreviewAgentBindingResponse
-	305, // 305: shared.ai.v1.AiTenantService.PublishAgentBinding:output_type -> shared.ai.v1.AiTenantServicePublishAgentBindingResponse
-	306, // 306: shared.ai.v1.AiTenantService.ManageAgentBinding:output_type -> shared.ai.v1.AiTenantServiceManageAgentBindingResponse
-	307, // 307: shared.ai.v1.AiTenantService.SetAgentBusinessEligibility:output_type -> shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityResponse
-	308, // 308: shared.ai.v1.AiTenantService.PrepareAgentTrial:output_type -> shared.ai.v1.AiTenantServicePrepareAgentTrialResponse
-	309, // 309: shared.ai.v1.AiTenantService.StartAgentTrial:output_type -> shared.ai.v1.AiTenantServiceStartAgentTrialResponse
-	310, // 310: shared.ai.v1.AiTenantService.GetAgentTrial:output_type -> shared.ai.v1.AiTenantServiceGetAgentTrialResponse
-	311, // 311: shared.ai.v1.AiTenantService.OpenReviewMaterial:output_type -> shared.ai.v1.AiTenantServiceOpenReviewMaterialResponse
-	312, // 312: shared.ai.v1.AiTenantService.PrepareEvalBatch:output_type -> shared.ai.v1.AiTenantServicePrepareEvalBatchResponse
-	313, // 313: shared.ai.v1.AiTenantService.StartEvalBatch:output_type -> shared.ai.v1.AiTenantServiceStartEvalBatchResponse
-	314, // 314: shared.ai.v1.AiTenantService.GetEvalBatch:output_type -> shared.ai.v1.AiTenantServiceGetEvalBatchResponse
-	315, // 315: shared.ai.v1.AiTenantService.StopEvalBatch:output_type -> shared.ai.v1.AiTenantServiceStopEvalBatchResponse
-	316, // 316: shared.ai.v1.AiTenantService.PrepareLiveStep:output_type -> shared.ai.v1.AiTenantServicePrepareLiveStepResponse
-	317, // 317: shared.ai.v1.AiTenantService.StartLiveStep:output_type -> shared.ai.v1.AiTenantServiceStartLiveStepResponse
-	318, // 318: shared.ai.v1.AiTenantService.GetLiveStep:output_type -> shared.ai.v1.AiTenantServiceGetLiveStepResponse
-	319, // 319: shared.ai.v1.AiTenantService.CancelLiveStep:output_type -> shared.ai.v1.AiTenantServiceCancelLiveStepResponse
-	320, // 320: shared.ai.v1.AiTenantService.CompareLiveSteps:output_type -> shared.ai.v1.AiTenantServiceCompareLiveStepsResponse
-	321, // 321: shared.ai.v1.AiTenantService.PrepareStepTrial:output_type -> shared.ai.v1.AiTenantServicePrepareStepTrialResponse
-	322, // 322: shared.ai.v1.AiTenantService.StartStepTrial:output_type -> shared.ai.v1.AiTenantServiceStartStepTrialResponse
-	323, // 323: shared.ai.v1.AiTenantService.GetStepTrial:output_type -> shared.ai.v1.AiTenantServiceGetStepTrialResponse
-	324, // 324: shared.ai.v1.AiTenantService.CancelStepTrial:output_type -> shared.ai.v1.AiTenantServiceCancelStepTrialResponse
-	325, // 325: shared.ai.v1.AiTenantService.CompareStepTrials:output_type -> shared.ai.v1.AiTenantServiceCompareStepTrialsResponse
-	326, // 326: shared.ai.v1.AiTenantService.PrepareTrial:output_type -> shared.ai.v1.AiTenantServicePrepareTrialResponse
-	327, // 327: shared.ai.v1.AiTenantService.StartTrial:output_type -> shared.ai.v1.AiTenantServiceStartTrialResponse
-	328, // 328: shared.ai.v1.AiTenantService.GetTrial:output_type -> shared.ai.v1.AiTenantServiceGetTrialResponse
-	329, // 329: shared.ai.v1.AiTenantService.PrepareReadonlyTrial:output_type -> shared.ai.v1.AiTenantServicePrepareReadonlyTrialResponse
-	330, // 330: shared.ai.v1.AiTenantService.StartReadonlyTrial:output_type -> shared.ai.v1.AiTenantServiceStartReadonlyTrialResponse
-	331, // 331: shared.ai.v1.AiTenantService.GetReadonlyTrial:output_type -> shared.ai.v1.AiTenantServiceGetReadonlyTrialResponse
-	332, // 332: shared.ai.v1.AiTenantService.PrepareKnowledgeTrial:output_type -> shared.ai.v1.AiTenantServicePrepareKnowledgeTrialResponse
-	333, // 333: shared.ai.v1.AiTenantService.StartKnowledgeTrial:output_type -> shared.ai.v1.AiTenantServiceStartKnowledgeTrialResponse
-	334, // 334: shared.ai.v1.AiTenantService.GetKnowledgeTrial:output_type -> shared.ai.v1.AiTenantServiceGetKnowledgeTrialResponse
-	335, // 335: shared.ai.v1.AiTenantService.PrepareGroundedTrial:output_type -> shared.ai.v1.AiTenantServicePrepareGroundedTrialResponse
-	336, // 336: shared.ai.v1.AiTenantService.StartGroundedTrial:output_type -> shared.ai.v1.AiTenantServiceStartGroundedTrialResponse
-	337, // 337: shared.ai.v1.AiTenantService.GetGroundedTrial:output_type -> shared.ai.v1.AiTenantServiceGetGroundedTrialResponse
-	338, // 338: shared.ai.v1.AiTenantService.CancelRun:output_type -> shared.ai.v1.AiTenantServiceCancelRunResponse
-	339, // 339: shared.ai.v1.AiTenantService.CompareRuns:output_type -> shared.ai.v1.AiTenantServiceCompareRunsResponse
-	340, // 340: shared.ai.v1.AiTenantService.NominateSample:output_type -> shared.ai.v1.AiTenantServiceNominateSampleResponse
-	341, // 341: shared.ai.v1.AiTenantService.ApplyCandidate:output_type -> shared.ai.v1.AiTenantServiceApplyCandidateResponse
-	342, // 342: shared.ai.v1.AiTenantService.GetMyTask:output_type -> shared.ai.v1.AiTenantServiceGetMyTaskResponse
-	343, // 343: shared.ai.v1.AiTenantService.ListMyTasks:output_type -> shared.ai.v1.AiTenantServiceListMyTasksResponse
-	344, // 344: shared.ai.v1.AiTenantService.GetMyInteraction:output_type -> shared.ai.v1.AiTenantServiceGetMyInteractionResponse
-	345, // 345: shared.ai.v1.AiTenantService.ListRuns:output_type -> shared.ai.v1.AiTenantServiceListRunsResponse
-	346, // 346: shared.ai.v1.AiTenantService.GetRun:output_type -> shared.ai.v1.AiTenantServiceGetRunResponse
-	347, // 347: shared.ai.v1.AiTenantService.ListSteps:output_type -> shared.ai.v1.AiTenantServiceListStepsResponse
-	348, // 348: shared.ai.v1.AiTenantService.GetEvidence:output_type -> shared.ai.v1.AiTenantServiceGetEvidenceResponse
-	349, // 349: shared.ai.v1.AiTenantService.CreateUploadCredential:output_type -> shared.ai.v1.AiTenantServiceCreateUploadCredentialResponse
-	350, // 350: shared.ai.v1.AiTenantService.RenameMyConversation:output_type -> shared.ai.v1.AiTenantServiceRenameMyConversationResponse
-	351, // 351: shared.ai.v1.AiTenantService.SetMyConversationFavorite:output_type -> shared.ai.v1.AiTenantServiceSetMyConversationFavoriteResponse
-	352, // 352: shared.ai.v1.AiTenantService.DeleteMyConversation:output_type -> shared.ai.v1.AiTenantServiceDeleteMyConversationResponse
-	353, // 353: shared.ai.v1.AiTenantService.SubmitMyMessageFeedback:output_type -> shared.ai.v1.AiTenantServiceSubmitMyMessageFeedbackResponse
-	354, // 354: shared.ai.v1.AiTenantService.ListMyConversations:output_type -> shared.ai.v1.AiTenantServiceListMyConversationsResponse
-	355, // 355: shared.ai.v1.AiTenantService.GetMyConversation:output_type -> shared.ai.v1.AiTenantServiceGetMyConversationResponse
-	356, // 356: shared.ai.v1.AiTenantService.ListMyMessages:output_type -> shared.ai.v1.AiTenantServiceListMyMessagesResponse
-	357, // 357: shared.ai.v1.AiTenantService.ListAgentGrants:output_type -> shared.ai.v1.AiTenantServiceListAgentGrantsResponse
-	358, // 358: shared.ai.v1.AiTenantService.UpsertAgentGrant:output_type -> shared.ai.v1.AiTenantServiceUpsertAgentGrantResponse
-	359, // 359: shared.ai.v1.AiTenantService.ListProviders:output_type -> shared.ai.v1.AiTenantServiceListProvidersResponse
-	360, // 360: shared.ai.v1.AiTenantService.ListAgents:output_type -> shared.ai.v1.AiTenantServiceListAgentsResponse
-	361, // 361: shared.ai.v1.AiTenantService.ListConfigShares:output_type -> shared.ai.v1.AiTenantServiceListConfigSharesResponse
-	362, // 362: shared.ai.v1.AiTenantService.DiscoverApplications:output_type -> shared.ai.v1.AiTenantServiceDiscoverApplicationsResponse
-	363, // 363: shared.ai.v1.AiTenantService.TestProvider:output_type -> shared.ai.v1.AiTenantServiceTestProviderResponse
-	364, // 364: shared.ai.v1.AiTenantService.ListAvailableConfigs:output_type -> shared.ai.v1.AiTenantServiceListAvailableConfigsResponse
-	365, // 365: shared.ai.v1.AiTenantService.PublishConfigShare:output_type -> shared.ai.v1.AiTenantServicePublishConfigShareResponse
-	366, // 366: shared.ai.v1.AiTenantService.RevokeConfigShare:output_type -> shared.ai.v1.AiTenantServiceRevokeConfigShareResponse
-	367, // 367: shared.ai.v1.AiTenantService.ControlConfig:output_type -> shared.ai.v1.AiTenantServiceControlConfigResponse
-	368, // 368: shared.ai.v1.AiTenantService.RunAgent:output_type -> shared.ai.v1.AiTenantServiceRunAgentResponse
-	369, // 369: shared.ai.v1.AiTenantService.CreateAccessToken:output_type -> shared.ai.v1.AiTenantServiceCreateAccessTokenResponse
-	370, // 370: shared.ai.v1.AiTenantService.TranslateText:output_type -> shared.ai.v1.AiTenantServiceTranslateTextResponse
-	371, // 371: shared.ai.v1.AiTenantService.SetConfigShareQuota:output_type -> shared.ai.v1.AiTenantServiceSetConfigShareQuotaResponse
-	372, // 372: shared.ai.v1.AiTenantService.GetUsageSummary:output_type -> shared.ai.v1.AiTenantServiceGetUsageSummaryResponse
-	373, // 373: shared.ai.v1.AiTenantService.DebugAgent:output_type -> shared.ai.v1.AiTenantServiceDebugAgentResponse
-	374, // 374: shared.ai.v1.AiTenantService.GetAgentDebugReport:output_type -> shared.ai.v1.AiTenantServiceGetAgentDebugReportResponse
-	375, // 375: shared.ai.v1.AiTenantService.PublishAgentPublication:output_type -> shared.ai.v1.AiTenantServicePublishAgentPublicationResponse
-	376, // 376: shared.ai.v1.AiTenantService.UnpublishAgentPublication:output_type -> shared.ai.v1.AiTenantServiceUnpublishAgentPublicationResponse
-	377, // 377: shared.ai.v1.AiTenantService.ListAgentPublications:output_type -> shared.ai.v1.AiTenantServiceListAgentPublicationsResponse
-	378, // 378: shared.ai.v1.AiTenantService.ListPlazaAgents:output_type -> shared.ai.v1.AiTenantServiceListPlazaAgentsResponse
-	379, // 379: shared.ai.v1.AiTenantService.GetPlazaAgent:output_type -> shared.ai.v1.AiTenantServiceGetPlazaAgentResponse
-	380, // 380: shared.ai.v1.AiTenantService.SetMyAgentFavorite:output_type -> shared.ai.v1.AiTenantServiceSetMyAgentFavoriteResponse
-	381, // 381: shared.ai.v1.AiTenantService.RunMyAgent:output_type -> shared.ai.v1.AiTenantServiceRunMyAgentResponse
-	382, // 382: shared.ai.v1.AiTenantService.RunPlazaAgent:output_type -> shared.ai.v1.AiTenantServiceRunPlazaAgentResponse
-	383, // 383: shared.ai.v1.AiTenantService.PublishMyMessageArtifact:output_type -> shared.ai.v1.AiTenantServicePublishMyMessageArtifactResponse
-	384, // 384: shared.ai.v1.AiTenantService.ListMyArtifacts:output_type -> shared.ai.v1.AiTenantServiceListMyArtifactsResponse
-	385, // 385: shared.ai.v1.AiTenantService.GetMyArtifact:output_type -> shared.ai.v1.AiTenantServiceGetMyArtifactResponse
-	386, // 386: shared.ai.v1.AiTenantService.SaveMyArtifact:output_type -> shared.ai.v1.AiTenantServiceSaveMyArtifactResponse
-	387, // 387: shared.ai.v1.AiTenantService.DownloadMyArtifact:output_type -> shared.ai.v1.AiTenantServiceDownloadMyArtifactResponse
-	388, // 388: shared.ai.v1.AiTenantService.ListAccessibleLibraries:output_type -> shared.ai.v1.AiTenantServiceListAccessibleLibrariesResponse
-	389, // 389: shared.ai.v1.AiTenantService.BindAgentLibrary:output_type -> shared.ai.v1.AiTenantServiceBindAgentLibraryResponse
-	390, // 390: shared.ai.v1.AiTenantService.UnbindAgentLibrary:output_type -> shared.ai.v1.AiTenantServiceUnbindAgentLibraryResponse
-	391, // 391: shared.ai.v1.AiTenantService.ListAgentLibraries:output_type -> shared.ai.v1.AiTenantServiceListAgentLibrariesResponse
-	392, // 392: shared.ai.v1.AiTenantService.RetrieveAccessibleLibraryChunks:output_type -> shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksResponse
-	393, // 393: shared.ai.v1.AiTenantService.SetSkillVisibility:output_type -> shared.ai.v1.AiTenantServiceSetSkillVisibilityResponse
-	394, // 394: shared.ai.v1.AiTenantService.ListAccessibleSkills:output_type -> shared.ai.v1.AiTenantServiceListAccessibleSkillsResponse
-	395, // 395: shared.ai.v1.AiTenantService.BindAgentSkill:output_type -> shared.ai.v1.AiTenantServiceBindAgentSkillResponse
-	396, // 396: shared.ai.v1.AiTenantService.UnbindAgentSkill:output_type -> shared.ai.v1.AiTenantServiceUnbindAgentSkillResponse
-	397, // 397: shared.ai.v1.AiTenantService.ListAgentSkills:output_type -> shared.ai.v1.AiTenantServiceListAgentSkillsResponse
-	398, // 398: shared.ai.v1.AiTenantService.UpsertOntologyAgentBinding:output_type -> shared.ai.v1.AiTenantServiceUpsertOntologyAgentBindingResponse
-	399, // 399: shared.ai.v1.AiTenantService.ListOntologyAgentBindings:output_type -> shared.ai.v1.AiTenantServiceListOntologyAgentBindingsResponse
-	400, // 400: shared.ai.v1.AiTenantService.ListMyAgentCatalog:output_type -> shared.ai.v1.AiTenantServiceListMyAgentCatalogResponse
-	401, // 401: shared.ai.v1.AiTenantService.ListMyAgents:output_type -> shared.ai.v1.AiTenantServiceListMyAgentsResponse
-	402, // 402: shared.ai.v1.AiTenantService.GetMyAgent:output_type -> shared.ai.v1.AiTenantServiceGetMyAgentResponse
-	403, // 403: shared.ai.v1.AiTenantService.SaveMyAgent:output_type -> shared.ai.v1.AiTenantServiceSaveMyAgentResponse
-	404, // 404: shared.ai.v1.AiTenantService.GetMyAgentChange:output_type -> shared.ai.v1.AiTenantServiceGetMyAgentChangeResponse
-	405, // 405: shared.ai.v1.AiTenantService.SetMyAgentEnabled:output_type -> shared.ai.v1.AiTenantServiceSetMyAgentEnabledResponse
-	406, // 406: shared.ai.v1.AiTenantService.DeleteMyAgent:output_type -> shared.ai.v1.AiTenantServiceDeleteMyAgentResponse
-	407, // 407: shared.ai.v1.AiTenantService.ListSpeechDeployments:output_type -> shared.ai.v1.AiTenantServiceListSpeechDeploymentsResponse
-	408, // 408: shared.ai.v1.AiTenantService.SetVoiceToneVisibility:output_type -> shared.ai.v1.AiTenantServiceSetVoiceToneVisibilityResponse
-	409, // 409: shared.ai.v1.AiTenantService.ListAccessibleVoiceTones:output_type -> shared.ai.v1.AiTenantServiceListAccessibleVoiceTonesResponse
-	410, // 410: shared.ai.v1.AiTenantService.BindAgentVoiceTone:output_type -> shared.ai.v1.AiTenantServiceBindAgentVoiceToneResponse
-	411, // 411: shared.ai.v1.AiTenantService.UnbindAgentVoiceTone:output_type -> shared.ai.v1.AiTenantServiceUnbindAgentVoiceToneResponse
-	412, // 412: shared.ai.v1.AiTenantService.ListAgentVoiceTones:output_type -> shared.ai.v1.AiTenantServiceListAgentVoiceTonesResponse
-	413, // 413: shared.ai.v1.AiTenantService.SetDigitalHumanVisibility:output_type -> shared.ai.v1.AiTenantServiceSetDigitalHumanVisibilityResponse
-	414, // 414: shared.ai.v1.AiTenantService.ListAccessibleDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceListAccessibleDigitalHumansResponse
-	415, // 415: shared.ai.v1.AiTenantService.BindAgentDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceBindAgentDigitalHumanResponse
-	416, // 416: shared.ai.v1.AiTenantService.UnbindAgentDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceUnbindAgentDigitalHumanResponse
-	417, // 417: shared.ai.v1.AiTenantService.ListAgentDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceListAgentDigitalHumansResponse
-	418, // 418: shared.ai.v1.AiTenantService.SynthesizeSpeech:output_type -> shared.ai.v1.AiTenantServiceSynthesizeSpeechResponse
-	419, // 419: shared.ai.v1.AiTenantService.StreamSpeechTTS:output_type -> shared.ai.v1.AiTenantServiceStreamSpeechTTSResponse
-	420, // 420: shared.ai.v1.AiTenantService.StreamSpeechASR:output_type -> shared.ai.v1.AiTenantServiceStreamSpeechASRResponse
-	421, // 421: shared.ai.v1.AiTenantService.StreamSpeechRealtime:output_type -> shared.ai.v1.AiTenantServiceStreamSpeechRealtimeResponse
-	422, // 422: shared.ai.v1.AiTenantService.GetMySpeechProfile:output_type -> shared.ai.v1.AiTenantServiceGetMySpeechProfileResponse
-	423, // 423: shared.ai.v1.AiTenantService.GetMyAnswerSpeechOffer:output_type -> shared.ai.v1.AiTenantServiceGetMyAnswerSpeechOfferResponse
-	424, // 424: shared.ai.v1.AiTenantService.SynthesizeMySpeech:output_type -> shared.ai.v1.AiTenantServiceSynthesizeMySpeechResponse
-	425, // 425: shared.ai.v1.AiTenantService.CreateMySpeechSession:output_type -> shared.ai.v1.AiTenantServiceCreateMySpeechSessionResponse
-	213, // [213:426] is the sub-list for method output_type
-	0,   // [0:213] is the sub-list for method input_type
+	77,  // 77: shared.ai.v1.AiTenantService.GetMyTaskTimeline:input_type -> shared.ai.v1.AiTenantServiceGetMyTaskTimelineRequest
+	78,  // 78: shared.ai.v1.AiTenantService.ListRunRelations:input_type -> shared.ai.v1.AiTenantServiceListRunRelationsRequest
+	79,  // 79: shared.ai.v1.AiTenantService.ResolveReportedSubmission:input_type -> shared.ai.v1.AiTenantServiceResolveReportedSubmissionRequest
+	80,  // 80: shared.ai.v1.AiTenantService.ListTrialOptions:input_type -> shared.ai.v1.AiTenantServiceListTrialOptionsRequest
+	81,  // 81: shared.ai.v1.AiTenantService.ListMyTrials:input_type -> shared.ai.v1.AiTenantServiceListMyTrialsRequest
+	82,  // 82: shared.ai.v1.AiTenantService.ListMyEvalBatches:input_type -> shared.ai.v1.AiTenantServiceListMyEvalBatchesRequest
+	83,  // 83: shared.ai.v1.AiTenantService.GetRunMetrics:input_type -> shared.ai.v1.AiTenantServiceGetRunMetricsRequest
+	84,  // 84: shared.ai.v1.AiTenantService.GetAgentReadiness:input_type -> shared.ai.v1.AiTenantServiceGetAgentReadinessRequest
+	85,  // 85: shared.ai.v1.AiTenantService.GetMediaPolicy:input_type -> shared.ai.v1.AiTenantServiceGetMediaPolicyRequest
+	86,  // 86: shared.ai.v1.AiTenantService.UpdateMediaPolicy:input_type -> shared.ai.v1.AiTenantServiceUpdateMediaPolicyRequest
+	87,  // 87: shared.ai.v1.AiTenantService.GetMySpeechReceipt:input_type -> shared.ai.v1.AiTenantServiceGetMySpeechReceiptRequest
+	88,  // 88: shared.ai.v1.AiTenantService.ListMySpeechReceipts:input_type -> shared.ai.v1.AiTenantServiceListMySpeechReceiptsRequest
+	89,  // 89: shared.ai.v1.AiTenantService.CancelMySpeech:input_type -> shared.ai.v1.AiTenantServiceCancelMySpeechRequest
+	90,  // 90: shared.ai.v1.AiTenantService.PrepareMyAttachment:input_type -> shared.ai.v1.AiTenantServicePrepareMyAttachmentRequest
+	91,  // 91: shared.ai.v1.AiTenantService.ConfirmMyAttachment:input_type -> shared.ai.v1.AiTenantServiceConfirmMyAttachmentRequest
+	92,  // 92: shared.ai.v1.AiTenantService.GetMyAttachment:input_type -> shared.ai.v1.AiTenantServiceGetMyAttachmentRequest
+	93,  // 93: shared.ai.v1.AiTenantService.RemoveMyAttachment:input_type -> shared.ai.v1.AiTenantServiceRemoveMyAttachmentRequest
+	94,  // 94: shared.ai.v1.AiTenantService.ListAgentOperations:input_type -> shared.ai.v1.AiTenantServiceListAgentOperationsRequest
+	95,  // 95: shared.ai.v1.AiTenantService.ListManagedAgentBindings:input_type -> shared.ai.v1.AiTenantServiceListManagedAgentBindingsRequest
+	96,  // 96: shared.ai.v1.AiTenantService.ListAgentBindingVersions:input_type -> shared.ai.v1.AiTenantServiceListAgentBindingVersionsRequest
+	97,  // 97: shared.ai.v1.AiTenantService.ListAgentBindingAssets:input_type -> shared.ai.v1.AiTenantServiceListAgentBindingAssetsRequest
+	98,  // 98: shared.ai.v1.AiTenantService.SaveAgentBindingDraft:input_type -> shared.ai.v1.AiTenantServiceSaveAgentBindingDraftRequest
+	99,  // 99: shared.ai.v1.AiTenantService.PreviewAgentBinding:input_type -> shared.ai.v1.AiTenantServicePreviewAgentBindingRequest
+	100, // 100: shared.ai.v1.AiTenantService.PublishAgentBinding:input_type -> shared.ai.v1.AiTenantServicePublishAgentBindingRequest
+	101, // 101: shared.ai.v1.AiTenantService.ManageAgentBinding:input_type -> shared.ai.v1.AiTenantServiceManageAgentBindingRequest
+	102, // 102: shared.ai.v1.AiTenantService.SetAgentBusinessEligibility:input_type -> shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityRequest
+	103, // 103: shared.ai.v1.AiTenantService.PrepareAgentTrial:input_type -> shared.ai.v1.AiTenantServicePrepareAgentTrialRequest
+	104, // 104: shared.ai.v1.AiTenantService.StartAgentTrial:input_type -> shared.ai.v1.AiTenantServiceStartAgentTrialRequest
+	105, // 105: shared.ai.v1.AiTenantService.GetAgentTrial:input_type -> shared.ai.v1.AiTenantServiceGetAgentTrialRequest
+	106, // 106: shared.ai.v1.AiTenantService.OpenReviewMaterial:input_type -> shared.ai.v1.AiTenantServiceOpenReviewMaterialRequest
+	107, // 107: shared.ai.v1.AiTenantService.PrepareEvalBatch:input_type -> shared.ai.v1.AiTenantServicePrepareEvalBatchRequest
+	108, // 108: shared.ai.v1.AiTenantService.StartEvalBatch:input_type -> shared.ai.v1.AiTenantServiceStartEvalBatchRequest
+	109, // 109: shared.ai.v1.AiTenantService.GetEvalBatch:input_type -> shared.ai.v1.AiTenantServiceGetEvalBatchRequest
+	110, // 110: shared.ai.v1.AiTenantService.StopEvalBatch:input_type -> shared.ai.v1.AiTenantServiceStopEvalBatchRequest
+	111, // 111: shared.ai.v1.AiTenantService.PrepareLiveStep:input_type -> shared.ai.v1.AiTenantServicePrepareLiveStepRequest
+	112, // 112: shared.ai.v1.AiTenantService.StartLiveStep:input_type -> shared.ai.v1.AiTenantServiceStartLiveStepRequest
+	113, // 113: shared.ai.v1.AiTenantService.GetLiveStep:input_type -> shared.ai.v1.AiTenantServiceGetLiveStepRequest
+	114, // 114: shared.ai.v1.AiTenantService.CancelLiveStep:input_type -> shared.ai.v1.AiTenantServiceCancelLiveStepRequest
+	115, // 115: shared.ai.v1.AiTenantService.CompareLiveSteps:input_type -> shared.ai.v1.AiTenantServiceCompareLiveStepsRequest
+	116, // 116: shared.ai.v1.AiTenantService.PrepareStepTrial:input_type -> shared.ai.v1.AiTenantServicePrepareStepTrialRequest
+	117, // 117: shared.ai.v1.AiTenantService.StartStepTrial:input_type -> shared.ai.v1.AiTenantServiceStartStepTrialRequest
+	118, // 118: shared.ai.v1.AiTenantService.GetStepTrial:input_type -> shared.ai.v1.AiTenantServiceGetStepTrialRequest
+	119, // 119: shared.ai.v1.AiTenantService.CancelStepTrial:input_type -> shared.ai.v1.AiTenantServiceCancelStepTrialRequest
+	120, // 120: shared.ai.v1.AiTenantService.CompareStepTrials:input_type -> shared.ai.v1.AiTenantServiceCompareStepTrialsRequest
+	121, // 121: shared.ai.v1.AiTenantService.PrepareTrial:input_type -> shared.ai.v1.AiTenantServicePrepareTrialRequest
+	122, // 122: shared.ai.v1.AiTenantService.StartTrial:input_type -> shared.ai.v1.AiTenantServiceStartTrialRequest
+	123, // 123: shared.ai.v1.AiTenantService.GetTrial:input_type -> shared.ai.v1.AiTenantServiceGetTrialRequest
+	124, // 124: shared.ai.v1.AiTenantService.PrepareReadonlyTrial:input_type -> shared.ai.v1.AiTenantServicePrepareReadonlyTrialRequest
+	125, // 125: shared.ai.v1.AiTenantService.StartReadonlyTrial:input_type -> shared.ai.v1.AiTenantServiceStartReadonlyTrialRequest
+	126, // 126: shared.ai.v1.AiTenantService.GetReadonlyTrial:input_type -> shared.ai.v1.AiTenantServiceGetReadonlyTrialRequest
+	127, // 127: shared.ai.v1.AiTenantService.PrepareKnowledgeTrial:input_type -> shared.ai.v1.AiTenantServicePrepareKnowledgeTrialRequest
+	128, // 128: shared.ai.v1.AiTenantService.StartKnowledgeTrial:input_type -> shared.ai.v1.AiTenantServiceStartKnowledgeTrialRequest
+	129, // 129: shared.ai.v1.AiTenantService.GetKnowledgeTrial:input_type -> shared.ai.v1.AiTenantServiceGetKnowledgeTrialRequest
+	130, // 130: shared.ai.v1.AiTenantService.PrepareGroundedTrial:input_type -> shared.ai.v1.AiTenantServicePrepareGroundedTrialRequest
+	131, // 131: shared.ai.v1.AiTenantService.StartGroundedTrial:input_type -> shared.ai.v1.AiTenantServiceStartGroundedTrialRequest
+	132, // 132: shared.ai.v1.AiTenantService.GetGroundedTrial:input_type -> shared.ai.v1.AiTenantServiceGetGroundedTrialRequest
+	133, // 133: shared.ai.v1.AiTenantService.CancelRun:input_type -> shared.ai.v1.AiTenantServiceCancelRunRequest
+	134, // 134: shared.ai.v1.AiTenantService.CompareRuns:input_type -> shared.ai.v1.AiTenantServiceCompareRunsRequest
+	135, // 135: shared.ai.v1.AiTenantService.NominateSample:input_type -> shared.ai.v1.AiTenantServiceNominateSampleRequest
+	136, // 136: shared.ai.v1.AiTenantService.ApplyCandidate:input_type -> shared.ai.v1.AiTenantServiceApplyCandidateRequest
+	137, // 137: shared.ai.v1.AiTenantService.GetMyTask:input_type -> shared.ai.v1.AiTenantServiceGetMyTaskRequest
+	138, // 138: shared.ai.v1.AiTenantService.ListMyTasks:input_type -> shared.ai.v1.AiTenantServiceListMyTasksRequest
+	139, // 139: shared.ai.v1.AiTenantService.GetMyInteraction:input_type -> shared.ai.v1.AiTenantServiceGetMyInteractionRequest
+	140, // 140: shared.ai.v1.AiTenantService.ListRuns:input_type -> shared.ai.v1.AiTenantServiceListRunsRequest
+	141, // 141: shared.ai.v1.AiTenantService.GetRun:input_type -> shared.ai.v1.AiTenantServiceGetRunRequest
+	142, // 142: shared.ai.v1.AiTenantService.ListSteps:input_type -> shared.ai.v1.AiTenantServiceListStepsRequest
+	143, // 143: shared.ai.v1.AiTenantService.GetEvidence:input_type -> shared.ai.v1.AiTenantServiceGetEvidenceRequest
+	144, // 144: shared.ai.v1.AiTenantService.CreateUploadCredential:input_type -> shared.ai.v1.AiTenantServiceCreateUploadCredentialRequest
+	145, // 145: shared.ai.v1.AiTenantService.RenameMyConversation:input_type -> shared.ai.v1.AiTenantServiceRenameMyConversationRequest
+	146, // 146: shared.ai.v1.AiTenantService.SetMyConversationFavorite:input_type -> shared.ai.v1.AiTenantServiceSetMyConversationFavoriteRequest
+	147, // 147: shared.ai.v1.AiTenantService.DeleteMyConversation:input_type -> shared.ai.v1.AiTenantServiceDeleteMyConversationRequest
+	148, // 148: shared.ai.v1.AiTenantService.SubmitMyMessageFeedback:input_type -> shared.ai.v1.AiTenantServiceSubmitMyMessageFeedbackRequest
+	149, // 149: shared.ai.v1.AiTenantService.ListMyConversations:input_type -> shared.ai.v1.AiTenantServiceListMyConversationsRequest
+	150, // 150: shared.ai.v1.AiTenantService.GetMyConversation:input_type -> shared.ai.v1.AiTenantServiceGetMyConversationRequest
+	151, // 151: shared.ai.v1.AiTenantService.ListMyMessages:input_type -> shared.ai.v1.AiTenantServiceListMyMessagesRequest
+	152, // 152: shared.ai.v1.AiTenantService.ListAgentGrants:input_type -> shared.ai.v1.AiTenantServiceListAgentGrantsRequest
+	153, // 153: shared.ai.v1.AiTenantService.UpsertAgentGrant:input_type -> shared.ai.v1.AiTenantServiceUpsertAgentGrantRequest
+	154, // 154: shared.ai.v1.AiTenantService.ListProviders:input_type -> shared.ai.v1.AiTenantServiceListProvidersRequest
+	155, // 155: shared.ai.v1.AiTenantService.ListAgents:input_type -> shared.ai.v1.AiTenantServiceListAgentsRequest
+	156, // 156: shared.ai.v1.AiTenantService.ListConfigShares:input_type -> shared.ai.v1.AiTenantServiceListConfigSharesRequest
+	157, // 157: shared.ai.v1.AiTenantService.DiscoverApplications:input_type -> shared.ai.v1.AiTenantServiceDiscoverApplicationsRequest
+	158, // 158: shared.ai.v1.AiTenantService.TestProvider:input_type -> shared.ai.v1.AiTenantServiceTestProviderRequest
+	159, // 159: shared.ai.v1.AiTenantService.ListAvailableConfigs:input_type -> shared.ai.v1.AiTenantServiceListAvailableConfigsRequest
+	160, // 160: shared.ai.v1.AiTenantService.PublishConfigShare:input_type -> shared.ai.v1.AiTenantServicePublishConfigShareRequest
+	161, // 161: shared.ai.v1.AiTenantService.RevokeConfigShare:input_type -> shared.ai.v1.AiTenantServiceRevokeConfigShareRequest
+	162, // 162: shared.ai.v1.AiTenantService.ControlConfig:input_type -> shared.ai.v1.AiTenantServiceControlConfigRequest
+	163, // 163: shared.ai.v1.AiTenantService.RunAgent:input_type -> shared.ai.v1.AiTenantServiceRunAgentRequest
+	164, // 164: shared.ai.v1.AiTenantService.CreateAccessToken:input_type -> shared.ai.v1.AiTenantServiceCreateAccessTokenRequest
+	165, // 165: shared.ai.v1.AiTenantService.TranslateText:input_type -> shared.ai.v1.AiTenantServiceTranslateTextRequest
+	166, // 166: shared.ai.v1.AiTenantService.SetConfigShareQuota:input_type -> shared.ai.v1.AiTenantServiceSetConfigShareQuotaRequest
+	167, // 167: shared.ai.v1.AiTenantService.GetUsageSummary:input_type -> shared.ai.v1.AiTenantServiceGetUsageSummaryRequest
+	168, // 168: shared.ai.v1.AiTenantService.DebugAgent:input_type -> shared.ai.v1.AiTenantServiceDebugAgentRequest
+	169, // 169: shared.ai.v1.AiTenantService.GetAgentDebugReport:input_type -> shared.ai.v1.AiTenantServiceGetAgentDebugReportRequest
+	170, // 170: shared.ai.v1.AiTenantService.PublishAgentPublication:input_type -> shared.ai.v1.AiTenantServicePublishAgentPublicationRequest
+	171, // 171: shared.ai.v1.AiTenantService.UnpublishAgentPublication:input_type -> shared.ai.v1.AiTenantServiceUnpublishAgentPublicationRequest
+	172, // 172: shared.ai.v1.AiTenantService.ListAgentPublications:input_type -> shared.ai.v1.AiTenantServiceListAgentPublicationsRequest
+	173, // 173: shared.ai.v1.AiTenantService.ListPlazaAgents:input_type -> shared.ai.v1.AiTenantServiceListPlazaAgentsRequest
+	174, // 174: shared.ai.v1.AiTenantService.GetPlazaAgent:input_type -> shared.ai.v1.AiTenantServiceGetPlazaAgentRequest
+	175, // 175: shared.ai.v1.AiTenantService.SetMyAgentFavorite:input_type -> shared.ai.v1.AiTenantServiceSetMyAgentFavoriteRequest
+	176, // 176: shared.ai.v1.AiTenantService.RunMyAgent:input_type -> shared.ai.v1.AiTenantServiceRunMyAgentRequest
+	177, // 177: shared.ai.v1.AiTenantService.RunPlazaAgent:input_type -> shared.ai.v1.AiTenantServiceRunPlazaAgentRequest
+	178, // 178: shared.ai.v1.AiTenantService.PublishMyMessageArtifact:input_type -> shared.ai.v1.AiTenantServicePublishMyMessageArtifactRequest
+	179, // 179: shared.ai.v1.AiTenantService.ListMyArtifacts:input_type -> shared.ai.v1.AiTenantServiceListMyArtifactsRequest
+	180, // 180: shared.ai.v1.AiTenantService.GetMyArtifact:input_type -> shared.ai.v1.AiTenantServiceGetMyArtifactRequest
+	181, // 181: shared.ai.v1.AiTenantService.SaveMyArtifact:input_type -> shared.ai.v1.AiTenantServiceSaveMyArtifactRequest
+	182, // 182: shared.ai.v1.AiTenantService.DownloadMyArtifact:input_type -> shared.ai.v1.AiTenantServiceDownloadMyArtifactRequest
+	183, // 183: shared.ai.v1.AiTenantService.ListAccessibleLibraries:input_type -> shared.ai.v1.AiTenantServiceListAccessibleLibrariesRequest
+	184, // 184: shared.ai.v1.AiTenantService.BindAgentLibrary:input_type -> shared.ai.v1.AiTenantServiceBindAgentLibraryRequest
+	185, // 185: shared.ai.v1.AiTenantService.UnbindAgentLibrary:input_type -> shared.ai.v1.AiTenantServiceUnbindAgentLibraryRequest
+	186, // 186: shared.ai.v1.AiTenantService.ListAgentLibraries:input_type -> shared.ai.v1.AiTenantServiceListAgentLibrariesRequest
+	187, // 187: shared.ai.v1.AiTenantService.RetrieveAccessibleLibraryChunks:input_type -> shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksRequest
+	188, // 188: shared.ai.v1.AiTenantService.SetSkillVisibility:input_type -> shared.ai.v1.AiTenantServiceSetSkillVisibilityRequest
+	189, // 189: shared.ai.v1.AiTenantService.ListAccessibleSkills:input_type -> shared.ai.v1.AiTenantServiceListAccessibleSkillsRequest
+	190, // 190: shared.ai.v1.AiTenantService.BindAgentSkill:input_type -> shared.ai.v1.AiTenantServiceBindAgentSkillRequest
+	191, // 191: shared.ai.v1.AiTenantService.UnbindAgentSkill:input_type -> shared.ai.v1.AiTenantServiceUnbindAgentSkillRequest
+	192, // 192: shared.ai.v1.AiTenantService.ListAgentSkills:input_type -> shared.ai.v1.AiTenantServiceListAgentSkillsRequest
+	193, // 193: shared.ai.v1.AiTenantService.UpsertOntologyAgentBinding:input_type -> shared.ai.v1.AiTenantServiceUpsertOntologyAgentBindingRequest
+	194, // 194: shared.ai.v1.AiTenantService.ListOntologyAgentBindings:input_type -> shared.ai.v1.AiTenantServiceListOntologyAgentBindingsRequest
+	195, // 195: shared.ai.v1.AiTenantService.ListMyAgentCatalog:input_type -> shared.ai.v1.AiTenantServiceListMyAgentCatalogRequest
+	196, // 196: shared.ai.v1.AiTenantService.ListMyAgents:input_type -> shared.ai.v1.AiTenantServiceListMyAgentsRequest
+	197, // 197: shared.ai.v1.AiTenantService.GetMyAgent:input_type -> shared.ai.v1.AiTenantServiceGetMyAgentRequest
+	198, // 198: shared.ai.v1.AiTenantService.SaveMyAgent:input_type -> shared.ai.v1.AiTenantServiceSaveMyAgentRequest
+	199, // 199: shared.ai.v1.AiTenantService.GetMyAgentChange:input_type -> shared.ai.v1.AiTenantServiceGetMyAgentChangeRequest
+	200, // 200: shared.ai.v1.AiTenantService.SetMyAgentEnabled:input_type -> shared.ai.v1.AiTenantServiceSetMyAgentEnabledRequest
+	201, // 201: shared.ai.v1.AiTenantService.DeleteMyAgent:input_type -> shared.ai.v1.AiTenantServiceDeleteMyAgentRequest
+	202, // 202: shared.ai.v1.AiTenantService.ListSpeechDeployments:input_type -> shared.ai.v1.AiTenantServiceListSpeechDeploymentsRequest
+	203, // 203: shared.ai.v1.AiTenantService.SetVoiceToneVisibility:input_type -> shared.ai.v1.AiTenantServiceSetVoiceToneVisibilityRequest
+	204, // 204: shared.ai.v1.AiTenantService.ListAccessibleVoiceTones:input_type -> shared.ai.v1.AiTenantServiceListAccessibleVoiceTonesRequest
+	205, // 205: shared.ai.v1.AiTenantService.BindAgentVoiceTone:input_type -> shared.ai.v1.AiTenantServiceBindAgentVoiceToneRequest
+	206, // 206: shared.ai.v1.AiTenantService.UnbindAgentVoiceTone:input_type -> shared.ai.v1.AiTenantServiceUnbindAgentVoiceToneRequest
+	207, // 207: shared.ai.v1.AiTenantService.ListAgentVoiceTones:input_type -> shared.ai.v1.AiTenantServiceListAgentVoiceTonesRequest
+	208, // 208: shared.ai.v1.AiTenantService.SetDigitalHumanVisibility:input_type -> shared.ai.v1.AiTenantServiceSetDigitalHumanVisibilityRequest
+	209, // 209: shared.ai.v1.AiTenantService.ListAccessibleDigitalHumans:input_type -> shared.ai.v1.AiTenantServiceListAccessibleDigitalHumansRequest
+	210, // 210: shared.ai.v1.AiTenantService.BindAgentDigitalHuman:input_type -> shared.ai.v1.AiTenantServiceBindAgentDigitalHumanRequest
+	211, // 211: shared.ai.v1.AiTenantService.UnbindAgentDigitalHuman:input_type -> shared.ai.v1.AiTenantServiceUnbindAgentDigitalHumanRequest
+	212, // 212: shared.ai.v1.AiTenantService.ListAgentDigitalHumans:input_type -> shared.ai.v1.AiTenantServiceListAgentDigitalHumansRequest
+	213, // 213: shared.ai.v1.AiTenantService.SynthesizeSpeech:input_type -> shared.ai.v1.AiTenantServiceSynthesizeSpeechRequest
+	214, // 214: shared.ai.v1.AiTenantService.StreamSpeechTTS:input_type -> shared.ai.v1.AiTenantServiceStreamSpeechTTSRequest
+	215, // 215: shared.ai.v1.AiTenantService.StreamSpeechASR:input_type -> shared.ai.v1.AiTenantServiceStreamSpeechASRRequest
+	216, // 216: shared.ai.v1.AiTenantService.StreamSpeechRealtime:input_type -> shared.ai.v1.AiTenantServiceStreamSpeechRealtimeRequest
+	217, // 217: shared.ai.v1.AiTenantService.GetMySpeechProfile:input_type -> shared.ai.v1.AiTenantServiceGetMySpeechProfileRequest
+	218, // 218: shared.ai.v1.AiTenantService.GetMyAnswerSpeechOffer:input_type -> shared.ai.v1.AiTenantServiceGetMyAnswerSpeechOfferRequest
+	219, // 219: shared.ai.v1.AiTenantService.SynthesizeMySpeech:input_type -> shared.ai.v1.AiTenantServiceSynthesizeMySpeechRequest
+	220, // 220: shared.ai.v1.AiTenantService.CreateMySpeechSession:input_type -> shared.ai.v1.AiTenantServiceCreateMySpeechSessionRequest
+	221, // 221: shared.ai.v1.AiTenantService.Health:output_type -> shared.ai.v1.AiTenantServiceHealthResponse
+	222, // 222: shared.ai.v1.AiTenantService.RestoreAgent:output_type -> shared.ai.v1.AiTenantServiceRestoreAgentResponse
+	223, // 223: shared.ai.v1.AiTenantService.CreateAgent:output_type -> shared.ai.v1.AiTenantServiceCreateAgentResponse
+	224, // 224: shared.ai.v1.AiTenantService.GetAgent:output_type -> shared.ai.v1.AiTenantServiceGetAgentResponse
+	225, // 225: shared.ai.v1.AiTenantService.DeleteAgents:output_type -> shared.ai.v1.AiTenantServiceDeleteAgentsResponse
+	226, // 226: shared.ai.v1.AiTenantService.EnableAgents:output_type -> shared.ai.v1.AiTenantServiceEnableAgentsResponse
+	227, // 227: shared.ai.v1.AiTenantService.DisableAgents:output_type -> shared.ai.v1.AiTenantServiceDisableAgentsResponse
+	228, // 228: shared.ai.v1.AiTenantService.CreateAgentDraft:output_type -> shared.ai.v1.AiTenantServiceCreateAgentDraftResponse
+	229, // 229: shared.ai.v1.AiTenantService.ReviseAgentDraft:output_type -> shared.ai.v1.AiTenantServiceReviseAgentDraftResponse
+	230, // 230: shared.ai.v1.AiTenantService.PublishAgentDraft:output_type -> shared.ai.v1.AiTenantServicePublishAgentDraftResponse
+	231, // 231: shared.ai.v1.AiTenantService.DiscardAgentDraft:output_type -> shared.ai.v1.AiTenantServiceDiscardAgentDraftResponse
+	232, // 232: shared.ai.v1.AiTenantService.DeprecateAgentVersion:output_type -> shared.ai.v1.AiTenantServiceDeprecateAgentVersionResponse
+	233, // 233: shared.ai.v1.AiTenantService.ActivateAgentVersion:output_type -> shared.ai.v1.AiTenantServiceActivateAgentVersionResponse
+	234, // 234: shared.ai.v1.AiTenantService.GetAgentVersion:output_type -> shared.ai.v1.AiTenantServiceGetAgentVersionResponse
+	235, // 235: shared.ai.v1.AiTenantService.ListAgentVersions:output_type -> shared.ai.v1.AiTenantServiceListAgentVersionsResponse
+	236, // 236: shared.ai.v1.AiTenantService.RestoreAiWorkflow:output_type -> shared.ai.v1.AiTenantServiceRestoreAiWorkflowResponse
+	237, // 237: shared.ai.v1.AiTenantService.CreateAiWorkflow:output_type -> shared.ai.v1.AiTenantServiceCreateAiWorkflowResponse
+	238, // 238: shared.ai.v1.AiTenantService.GetAiWorkflow:output_type -> shared.ai.v1.AiTenantServiceGetAiWorkflowResponse
+	239, // 239: shared.ai.v1.AiTenantService.DeleteAiWorkflows:output_type -> shared.ai.v1.AiTenantServiceDeleteAiWorkflowsResponse
+	240, // 240: shared.ai.v1.AiTenantService.ListAiWorkflows:output_type -> shared.ai.v1.AiTenantServiceListAiWorkflowsResponse
+	241, // 241: shared.ai.v1.AiTenantService.EnableAiWorkflows:output_type -> shared.ai.v1.AiTenantServiceEnableAiWorkflowsResponse
+	242, // 242: shared.ai.v1.AiTenantService.DisableAiWorkflows:output_type -> shared.ai.v1.AiTenantServiceDisableAiWorkflowsResponse
+	243, // 243: shared.ai.v1.AiTenantService.CreateAiWorkflowDraft:output_type -> shared.ai.v1.AiTenantServiceCreateAiWorkflowDraftResponse
+	244, // 244: shared.ai.v1.AiTenantService.ReplaceAiWorkflowDraftContent:output_type -> shared.ai.v1.AiTenantServiceReplaceAiWorkflowDraftContentResponse
+	245, // 245: shared.ai.v1.AiTenantService.PublishAiWorkflowDraft:output_type -> shared.ai.v1.AiTenantServicePublishAiWorkflowDraftResponse
+	246, // 246: shared.ai.v1.AiTenantService.DiscardAiWorkflowDraft:output_type -> shared.ai.v1.AiTenantServiceDiscardAiWorkflowDraftResponse
+	247, // 247: shared.ai.v1.AiTenantService.DeprecateAiWorkflowVersion:output_type -> shared.ai.v1.AiTenantServiceDeprecateAiWorkflowVersionResponse
+	248, // 248: shared.ai.v1.AiTenantService.ActivateAiWorkflowVersion:output_type -> shared.ai.v1.AiTenantServiceActivateAiWorkflowVersionResponse
+	249, // 249: shared.ai.v1.AiTenantService.GetAiWorkflowVersion:output_type -> shared.ai.v1.AiTenantServiceGetAiWorkflowVersionResponse
+	250, // 250: shared.ai.v1.AiTenantService.ListAiWorkflowVersions:output_type -> shared.ai.v1.AiTenantServiceListAiWorkflowVersionsResponse
+	251, // 251: shared.ai.v1.AiTenantService.RestoreDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceRestoreDigitalHumanResponse
+	252, // 252: shared.ai.v1.AiTenantService.CreateDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceCreateDigitalHumanResponse
+	253, // 253: shared.ai.v1.AiTenantService.UpdateDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceUpdateDigitalHumanResponse
+	254, // 254: shared.ai.v1.AiTenantService.GetDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceGetDigitalHumanResponse
+	255, // 255: shared.ai.v1.AiTenantService.DeleteDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceDeleteDigitalHumansResponse
+	256, // 256: shared.ai.v1.AiTenantService.ListDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceListDigitalHumansResponse
+	257, // 257: shared.ai.v1.AiTenantService.EnableDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceEnableDigitalHumansResponse
+	258, // 258: shared.ai.v1.AiTenantService.DisableDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceDisableDigitalHumansResponse
+	259, // 259: shared.ai.v1.AiTenantService.GetOntologyAgentBinding:output_type -> shared.ai.v1.AiTenantServiceGetOntologyAgentBindingResponse
+	260, // 260: shared.ai.v1.AiTenantService.DeleteOntologyAgentBindings:output_type -> shared.ai.v1.AiTenantServiceDeleteOntologyAgentBindingsResponse
+	261, // 261: shared.ai.v1.AiTenantService.EnableOntologyAgentBindings:output_type -> shared.ai.v1.AiTenantServiceEnableOntologyAgentBindingsResponse
+	262, // 262: shared.ai.v1.AiTenantService.DisableOntologyAgentBindings:output_type -> shared.ai.v1.AiTenantServiceDisableOntologyAgentBindingsResponse
+	263, // 263: shared.ai.v1.AiTenantService.RestoreProvider:output_type -> shared.ai.v1.AiTenantServiceRestoreProviderResponse
+	264, // 264: shared.ai.v1.AiTenantService.CreateProvider:output_type -> shared.ai.v1.AiTenantServiceCreateProviderResponse
+	265, // 265: shared.ai.v1.AiTenantService.GetProvider:output_type -> shared.ai.v1.AiTenantServiceGetProviderResponse
+	266, // 266: shared.ai.v1.AiTenantService.DeleteProviders:output_type -> shared.ai.v1.AiTenantServiceDeleteProvidersResponse
+	267, // 267: shared.ai.v1.AiTenantService.CreateProviderDraft:output_type -> shared.ai.v1.AiTenantServiceCreateProviderDraftResponse
+	268, // 268: shared.ai.v1.AiTenantService.ReplaceProviderDraftContent:output_type -> shared.ai.v1.AiTenantServiceReplaceProviderDraftContentResponse
+	269, // 269: shared.ai.v1.AiTenantService.PublishProviderDraft:output_type -> shared.ai.v1.AiTenantServicePublishProviderDraftResponse
+	270, // 270: shared.ai.v1.AiTenantService.DiscardProviderDraft:output_type -> shared.ai.v1.AiTenantServiceDiscardProviderDraftResponse
+	271, // 271: shared.ai.v1.AiTenantService.DeprecateProviderVersion:output_type -> shared.ai.v1.AiTenantServiceDeprecateProviderVersionResponse
+	272, // 272: shared.ai.v1.AiTenantService.ActivateProviderVersion:output_type -> shared.ai.v1.AiTenantServiceActivateProviderVersionResponse
+	273, // 273: shared.ai.v1.AiTenantService.GetProviderVersion:output_type -> shared.ai.v1.AiTenantServiceGetProviderVersionResponse
+	274, // 274: shared.ai.v1.AiTenantService.ListProviderVersions:output_type -> shared.ai.v1.AiTenantServiceListProviderVersionsResponse
+	275, // 275: shared.ai.v1.AiTenantService.RestoreSkill:output_type -> shared.ai.v1.AiTenantServiceRestoreSkillResponse
+	276, // 276: shared.ai.v1.AiTenantService.CreateSkill:output_type -> shared.ai.v1.AiTenantServiceCreateSkillResponse
+	277, // 277: shared.ai.v1.AiTenantService.GetSkill:output_type -> shared.ai.v1.AiTenantServiceGetSkillResponse
+	278, // 278: shared.ai.v1.AiTenantService.DeleteSkills:output_type -> shared.ai.v1.AiTenantServiceDeleteSkillsResponse
+	279, // 279: shared.ai.v1.AiTenantService.ListSkills:output_type -> shared.ai.v1.AiTenantServiceListSkillsResponse
+	280, // 280: shared.ai.v1.AiTenantService.EnableSkills:output_type -> shared.ai.v1.AiTenantServiceEnableSkillsResponse
+	281, // 281: shared.ai.v1.AiTenantService.DisableSkills:output_type -> shared.ai.v1.AiTenantServiceDisableSkillsResponse
+	282, // 282: shared.ai.v1.AiTenantService.CreateSkillDraft:output_type -> shared.ai.v1.AiTenantServiceCreateSkillDraftResponse
+	283, // 283: shared.ai.v1.AiTenantService.ReplaceSkillDraftContent:output_type -> shared.ai.v1.AiTenantServiceReplaceSkillDraftContentResponse
+	284, // 284: shared.ai.v1.AiTenantService.PublishSkillDraft:output_type -> shared.ai.v1.AiTenantServicePublishSkillDraftResponse
+	285, // 285: shared.ai.v1.AiTenantService.DiscardSkillDraft:output_type -> shared.ai.v1.AiTenantServiceDiscardSkillDraftResponse
+	286, // 286: shared.ai.v1.AiTenantService.DeprecateSkillVersion:output_type -> shared.ai.v1.AiTenantServiceDeprecateSkillVersionResponse
+	287, // 287: shared.ai.v1.AiTenantService.ActivateSkillVersion:output_type -> shared.ai.v1.AiTenantServiceActivateSkillVersionResponse
+	288, // 288: shared.ai.v1.AiTenantService.GetSkillVersion:output_type -> shared.ai.v1.AiTenantServiceGetSkillVersionResponse
+	289, // 289: shared.ai.v1.AiTenantService.ListSkillVersions:output_type -> shared.ai.v1.AiTenantServiceListSkillVersionsResponse
+	290, // 290: shared.ai.v1.AiTenantService.RestoreVoiceTone:output_type -> shared.ai.v1.AiTenantServiceRestoreVoiceToneResponse
+	291, // 291: shared.ai.v1.AiTenantService.CreateVoiceTone:output_type -> shared.ai.v1.AiTenantServiceCreateVoiceToneResponse
+	292, // 292: shared.ai.v1.AiTenantService.UpdateVoiceTone:output_type -> shared.ai.v1.AiTenantServiceUpdateVoiceToneResponse
+	293, // 293: shared.ai.v1.AiTenantService.GetVoiceTone:output_type -> shared.ai.v1.AiTenantServiceGetVoiceToneResponse
+	294, // 294: shared.ai.v1.AiTenantService.DeleteVoiceTones:output_type -> shared.ai.v1.AiTenantServiceDeleteVoiceTonesResponse
+	295, // 295: shared.ai.v1.AiTenantService.ListVoiceTones:output_type -> shared.ai.v1.AiTenantServiceListVoiceTonesResponse
+	296, // 296: shared.ai.v1.AiTenantService.EnableVoiceTones:output_type -> shared.ai.v1.AiTenantServiceEnableVoiceTonesResponse
+	297, // 297: shared.ai.v1.AiTenantService.DisableVoiceTones:output_type -> shared.ai.v1.AiTenantServiceDisableVoiceTonesResponse
+	298, // 298: shared.ai.v1.AiTenantService.GetMyTaskTimeline:output_type -> shared.ai.v1.AiTenantServiceGetMyTaskTimelineResponse
+	299, // 299: shared.ai.v1.AiTenantService.ListRunRelations:output_type -> shared.ai.v1.AiTenantServiceListRunRelationsResponse
+	300, // 300: shared.ai.v1.AiTenantService.ResolveReportedSubmission:output_type -> shared.ai.v1.AiTenantServiceResolveReportedSubmissionResponse
+	301, // 301: shared.ai.v1.AiTenantService.ListTrialOptions:output_type -> shared.ai.v1.AiTenantServiceListTrialOptionsResponse
+	302, // 302: shared.ai.v1.AiTenantService.ListMyTrials:output_type -> shared.ai.v1.AiTenantServiceListMyTrialsResponse
+	303, // 303: shared.ai.v1.AiTenantService.ListMyEvalBatches:output_type -> shared.ai.v1.AiTenantServiceListMyEvalBatchesResponse
+	304, // 304: shared.ai.v1.AiTenantService.GetRunMetrics:output_type -> shared.ai.v1.AiTenantServiceGetRunMetricsResponse
+	305, // 305: shared.ai.v1.AiTenantService.GetAgentReadiness:output_type -> shared.ai.v1.AiTenantServiceGetAgentReadinessResponse
+	306, // 306: shared.ai.v1.AiTenantService.GetMediaPolicy:output_type -> shared.ai.v1.AiTenantServiceGetMediaPolicyResponse
+	307, // 307: shared.ai.v1.AiTenantService.UpdateMediaPolicy:output_type -> shared.ai.v1.AiTenantServiceUpdateMediaPolicyResponse
+	308, // 308: shared.ai.v1.AiTenantService.GetMySpeechReceipt:output_type -> shared.ai.v1.AiTenantServiceGetMySpeechReceiptResponse
+	309, // 309: shared.ai.v1.AiTenantService.ListMySpeechReceipts:output_type -> shared.ai.v1.AiTenantServiceListMySpeechReceiptsResponse
+	310, // 310: shared.ai.v1.AiTenantService.CancelMySpeech:output_type -> shared.ai.v1.AiTenantServiceCancelMySpeechResponse
+	311, // 311: shared.ai.v1.AiTenantService.PrepareMyAttachment:output_type -> shared.ai.v1.AiTenantServicePrepareMyAttachmentResponse
+	312, // 312: shared.ai.v1.AiTenantService.ConfirmMyAttachment:output_type -> shared.ai.v1.AiTenantServiceConfirmMyAttachmentResponse
+	313, // 313: shared.ai.v1.AiTenantService.GetMyAttachment:output_type -> shared.ai.v1.AiTenantServiceGetMyAttachmentResponse
+	314, // 314: shared.ai.v1.AiTenantService.RemoveMyAttachment:output_type -> shared.ai.v1.AiTenantServiceRemoveMyAttachmentResponse
+	315, // 315: shared.ai.v1.AiTenantService.ListAgentOperations:output_type -> shared.ai.v1.AiTenantServiceListAgentOperationsResponse
+	316, // 316: shared.ai.v1.AiTenantService.ListManagedAgentBindings:output_type -> shared.ai.v1.AiTenantServiceListManagedAgentBindingsResponse
+	317, // 317: shared.ai.v1.AiTenantService.ListAgentBindingVersions:output_type -> shared.ai.v1.AiTenantServiceListAgentBindingVersionsResponse
+	318, // 318: shared.ai.v1.AiTenantService.ListAgentBindingAssets:output_type -> shared.ai.v1.AiTenantServiceListAgentBindingAssetsResponse
+	319, // 319: shared.ai.v1.AiTenantService.SaveAgentBindingDraft:output_type -> shared.ai.v1.AiTenantServiceSaveAgentBindingDraftResponse
+	320, // 320: shared.ai.v1.AiTenantService.PreviewAgentBinding:output_type -> shared.ai.v1.AiTenantServicePreviewAgentBindingResponse
+	321, // 321: shared.ai.v1.AiTenantService.PublishAgentBinding:output_type -> shared.ai.v1.AiTenantServicePublishAgentBindingResponse
+	322, // 322: shared.ai.v1.AiTenantService.ManageAgentBinding:output_type -> shared.ai.v1.AiTenantServiceManageAgentBindingResponse
+	323, // 323: shared.ai.v1.AiTenantService.SetAgentBusinessEligibility:output_type -> shared.ai.v1.AiTenantServiceSetAgentBusinessEligibilityResponse
+	324, // 324: shared.ai.v1.AiTenantService.PrepareAgentTrial:output_type -> shared.ai.v1.AiTenantServicePrepareAgentTrialResponse
+	325, // 325: shared.ai.v1.AiTenantService.StartAgentTrial:output_type -> shared.ai.v1.AiTenantServiceStartAgentTrialResponse
+	326, // 326: shared.ai.v1.AiTenantService.GetAgentTrial:output_type -> shared.ai.v1.AiTenantServiceGetAgentTrialResponse
+	327, // 327: shared.ai.v1.AiTenantService.OpenReviewMaterial:output_type -> shared.ai.v1.AiTenantServiceOpenReviewMaterialResponse
+	328, // 328: shared.ai.v1.AiTenantService.PrepareEvalBatch:output_type -> shared.ai.v1.AiTenantServicePrepareEvalBatchResponse
+	329, // 329: shared.ai.v1.AiTenantService.StartEvalBatch:output_type -> shared.ai.v1.AiTenantServiceStartEvalBatchResponse
+	330, // 330: shared.ai.v1.AiTenantService.GetEvalBatch:output_type -> shared.ai.v1.AiTenantServiceGetEvalBatchResponse
+	331, // 331: shared.ai.v1.AiTenantService.StopEvalBatch:output_type -> shared.ai.v1.AiTenantServiceStopEvalBatchResponse
+	332, // 332: shared.ai.v1.AiTenantService.PrepareLiveStep:output_type -> shared.ai.v1.AiTenantServicePrepareLiveStepResponse
+	333, // 333: shared.ai.v1.AiTenantService.StartLiveStep:output_type -> shared.ai.v1.AiTenantServiceStartLiveStepResponse
+	334, // 334: shared.ai.v1.AiTenantService.GetLiveStep:output_type -> shared.ai.v1.AiTenantServiceGetLiveStepResponse
+	335, // 335: shared.ai.v1.AiTenantService.CancelLiveStep:output_type -> shared.ai.v1.AiTenantServiceCancelLiveStepResponse
+	336, // 336: shared.ai.v1.AiTenantService.CompareLiveSteps:output_type -> shared.ai.v1.AiTenantServiceCompareLiveStepsResponse
+	337, // 337: shared.ai.v1.AiTenantService.PrepareStepTrial:output_type -> shared.ai.v1.AiTenantServicePrepareStepTrialResponse
+	338, // 338: shared.ai.v1.AiTenantService.StartStepTrial:output_type -> shared.ai.v1.AiTenantServiceStartStepTrialResponse
+	339, // 339: shared.ai.v1.AiTenantService.GetStepTrial:output_type -> shared.ai.v1.AiTenantServiceGetStepTrialResponse
+	340, // 340: shared.ai.v1.AiTenantService.CancelStepTrial:output_type -> shared.ai.v1.AiTenantServiceCancelStepTrialResponse
+	341, // 341: shared.ai.v1.AiTenantService.CompareStepTrials:output_type -> shared.ai.v1.AiTenantServiceCompareStepTrialsResponse
+	342, // 342: shared.ai.v1.AiTenantService.PrepareTrial:output_type -> shared.ai.v1.AiTenantServicePrepareTrialResponse
+	343, // 343: shared.ai.v1.AiTenantService.StartTrial:output_type -> shared.ai.v1.AiTenantServiceStartTrialResponse
+	344, // 344: shared.ai.v1.AiTenantService.GetTrial:output_type -> shared.ai.v1.AiTenantServiceGetTrialResponse
+	345, // 345: shared.ai.v1.AiTenantService.PrepareReadonlyTrial:output_type -> shared.ai.v1.AiTenantServicePrepareReadonlyTrialResponse
+	346, // 346: shared.ai.v1.AiTenantService.StartReadonlyTrial:output_type -> shared.ai.v1.AiTenantServiceStartReadonlyTrialResponse
+	347, // 347: shared.ai.v1.AiTenantService.GetReadonlyTrial:output_type -> shared.ai.v1.AiTenantServiceGetReadonlyTrialResponse
+	348, // 348: shared.ai.v1.AiTenantService.PrepareKnowledgeTrial:output_type -> shared.ai.v1.AiTenantServicePrepareKnowledgeTrialResponse
+	349, // 349: shared.ai.v1.AiTenantService.StartKnowledgeTrial:output_type -> shared.ai.v1.AiTenantServiceStartKnowledgeTrialResponse
+	350, // 350: shared.ai.v1.AiTenantService.GetKnowledgeTrial:output_type -> shared.ai.v1.AiTenantServiceGetKnowledgeTrialResponse
+	351, // 351: shared.ai.v1.AiTenantService.PrepareGroundedTrial:output_type -> shared.ai.v1.AiTenantServicePrepareGroundedTrialResponse
+	352, // 352: shared.ai.v1.AiTenantService.StartGroundedTrial:output_type -> shared.ai.v1.AiTenantServiceStartGroundedTrialResponse
+	353, // 353: shared.ai.v1.AiTenantService.GetGroundedTrial:output_type -> shared.ai.v1.AiTenantServiceGetGroundedTrialResponse
+	354, // 354: shared.ai.v1.AiTenantService.CancelRun:output_type -> shared.ai.v1.AiTenantServiceCancelRunResponse
+	355, // 355: shared.ai.v1.AiTenantService.CompareRuns:output_type -> shared.ai.v1.AiTenantServiceCompareRunsResponse
+	356, // 356: shared.ai.v1.AiTenantService.NominateSample:output_type -> shared.ai.v1.AiTenantServiceNominateSampleResponse
+	357, // 357: shared.ai.v1.AiTenantService.ApplyCandidate:output_type -> shared.ai.v1.AiTenantServiceApplyCandidateResponse
+	358, // 358: shared.ai.v1.AiTenantService.GetMyTask:output_type -> shared.ai.v1.AiTenantServiceGetMyTaskResponse
+	359, // 359: shared.ai.v1.AiTenantService.ListMyTasks:output_type -> shared.ai.v1.AiTenantServiceListMyTasksResponse
+	360, // 360: shared.ai.v1.AiTenantService.GetMyInteraction:output_type -> shared.ai.v1.AiTenantServiceGetMyInteractionResponse
+	361, // 361: shared.ai.v1.AiTenantService.ListRuns:output_type -> shared.ai.v1.AiTenantServiceListRunsResponse
+	362, // 362: shared.ai.v1.AiTenantService.GetRun:output_type -> shared.ai.v1.AiTenantServiceGetRunResponse
+	363, // 363: shared.ai.v1.AiTenantService.ListSteps:output_type -> shared.ai.v1.AiTenantServiceListStepsResponse
+	364, // 364: shared.ai.v1.AiTenantService.GetEvidence:output_type -> shared.ai.v1.AiTenantServiceGetEvidenceResponse
+	365, // 365: shared.ai.v1.AiTenantService.CreateUploadCredential:output_type -> shared.ai.v1.AiTenantServiceCreateUploadCredentialResponse
+	366, // 366: shared.ai.v1.AiTenantService.RenameMyConversation:output_type -> shared.ai.v1.AiTenantServiceRenameMyConversationResponse
+	367, // 367: shared.ai.v1.AiTenantService.SetMyConversationFavorite:output_type -> shared.ai.v1.AiTenantServiceSetMyConversationFavoriteResponse
+	368, // 368: shared.ai.v1.AiTenantService.DeleteMyConversation:output_type -> shared.ai.v1.AiTenantServiceDeleteMyConversationResponse
+	369, // 369: shared.ai.v1.AiTenantService.SubmitMyMessageFeedback:output_type -> shared.ai.v1.AiTenantServiceSubmitMyMessageFeedbackResponse
+	370, // 370: shared.ai.v1.AiTenantService.ListMyConversations:output_type -> shared.ai.v1.AiTenantServiceListMyConversationsResponse
+	371, // 371: shared.ai.v1.AiTenantService.GetMyConversation:output_type -> shared.ai.v1.AiTenantServiceGetMyConversationResponse
+	372, // 372: shared.ai.v1.AiTenantService.ListMyMessages:output_type -> shared.ai.v1.AiTenantServiceListMyMessagesResponse
+	373, // 373: shared.ai.v1.AiTenantService.ListAgentGrants:output_type -> shared.ai.v1.AiTenantServiceListAgentGrantsResponse
+	374, // 374: shared.ai.v1.AiTenantService.UpsertAgentGrant:output_type -> shared.ai.v1.AiTenantServiceUpsertAgentGrantResponse
+	375, // 375: shared.ai.v1.AiTenantService.ListProviders:output_type -> shared.ai.v1.AiTenantServiceListProvidersResponse
+	376, // 376: shared.ai.v1.AiTenantService.ListAgents:output_type -> shared.ai.v1.AiTenantServiceListAgentsResponse
+	377, // 377: shared.ai.v1.AiTenantService.ListConfigShares:output_type -> shared.ai.v1.AiTenantServiceListConfigSharesResponse
+	378, // 378: shared.ai.v1.AiTenantService.DiscoverApplications:output_type -> shared.ai.v1.AiTenantServiceDiscoverApplicationsResponse
+	379, // 379: shared.ai.v1.AiTenantService.TestProvider:output_type -> shared.ai.v1.AiTenantServiceTestProviderResponse
+	380, // 380: shared.ai.v1.AiTenantService.ListAvailableConfigs:output_type -> shared.ai.v1.AiTenantServiceListAvailableConfigsResponse
+	381, // 381: shared.ai.v1.AiTenantService.PublishConfigShare:output_type -> shared.ai.v1.AiTenantServicePublishConfigShareResponse
+	382, // 382: shared.ai.v1.AiTenantService.RevokeConfigShare:output_type -> shared.ai.v1.AiTenantServiceRevokeConfigShareResponse
+	383, // 383: shared.ai.v1.AiTenantService.ControlConfig:output_type -> shared.ai.v1.AiTenantServiceControlConfigResponse
+	384, // 384: shared.ai.v1.AiTenantService.RunAgent:output_type -> shared.ai.v1.AiTenantServiceRunAgentResponse
+	385, // 385: shared.ai.v1.AiTenantService.CreateAccessToken:output_type -> shared.ai.v1.AiTenantServiceCreateAccessTokenResponse
+	386, // 386: shared.ai.v1.AiTenantService.TranslateText:output_type -> shared.ai.v1.AiTenantServiceTranslateTextResponse
+	387, // 387: shared.ai.v1.AiTenantService.SetConfigShareQuota:output_type -> shared.ai.v1.AiTenantServiceSetConfigShareQuotaResponse
+	388, // 388: shared.ai.v1.AiTenantService.GetUsageSummary:output_type -> shared.ai.v1.AiTenantServiceGetUsageSummaryResponse
+	389, // 389: shared.ai.v1.AiTenantService.DebugAgent:output_type -> shared.ai.v1.AiTenantServiceDebugAgentResponse
+	390, // 390: shared.ai.v1.AiTenantService.GetAgentDebugReport:output_type -> shared.ai.v1.AiTenantServiceGetAgentDebugReportResponse
+	391, // 391: shared.ai.v1.AiTenantService.PublishAgentPublication:output_type -> shared.ai.v1.AiTenantServicePublishAgentPublicationResponse
+	392, // 392: shared.ai.v1.AiTenantService.UnpublishAgentPublication:output_type -> shared.ai.v1.AiTenantServiceUnpublishAgentPublicationResponse
+	393, // 393: shared.ai.v1.AiTenantService.ListAgentPublications:output_type -> shared.ai.v1.AiTenantServiceListAgentPublicationsResponse
+	394, // 394: shared.ai.v1.AiTenantService.ListPlazaAgents:output_type -> shared.ai.v1.AiTenantServiceListPlazaAgentsResponse
+	395, // 395: shared.ai.v1.AiTenantService.GetPlazaAgent:output_type -> shared.ai.v1.AiTenantServiceGetPlazaAgentResponse
+	396, // 396: shared.ai.v1.AiTenantService.SetMyAgentFavorite:output_type -> shared.ai.v1.AiTenantServiceSetMyAgentFavoriteResponse
+	397, // 397: shared.ai.v1.AiTenantService.RunMyAgent:output_type -> shared.ai.v1.AiTenantServiceRunMyAgentResponse
+	398, // 398: shared.ai.v1.AiTenantService.RunPlazaAgent:output_type -> shared.ai.v1.AiTenantServiceRunPlazaAgentResponse
+	399, // 399: shared.ai.v1.AiTenantService.PublishMyMessageArtifact:output_type -> shared.ai.v1.AiTenantServicePublishMyMessageArtifactResponse
+	400, // 400: shared.ai.v1.AiTenantService.ListMyArtifacts:output_type -> shared.ai.v1.AiTenantServiceListMyArtifactsResponse
+	401, // 401: shared.ai.v1.AiTenantService.GetMyArtifact:output_type -> shared.ai.v1.AiTenantServiceGetMyArtifactResponse
+	402, // 402: shared.ai.v1.AiTenantService.SaveMyArtifact:output_type -> shared.ai.v1.AiTenantServiceSaveMyArtifactResponse
+	403, // 403: shared.ai.v1.AiTenantService.DownloadMyArtifact:output_type -> shared.ai.v1.AiTenantServiceDownloadMyArtifactResponse
+	404, // 404: shared.ai.v1.AiTenantService.ListAccessibleLibraries:output_type -> shared.ai.v1.AiTenantServiceListAccessibleLibrariesResponse
+	405, // 405: shared.ai.v1.AiTenantService.BindAgentLibrary:output_type -> shared.ai.v1.AiTenantServiceBindAgentLibraryResponse
+	406, // 406: shared.ai.v1.AiTenantService.UnbindAgentLibrary:output_type -> shared.ai.v1.AiTenantServiceUnbindAgentLibraryResponse
+	407, // 407: shared.ai.v1.AiTenantService.ListAgentLibraries:output_type -> shared.ai.v1.AiTenantServiceListAgentLibrariesResponse
+	408, // 408: shared.ai.v1.AiTenantService.RetrieveAccessibleLibraryChunks:output_type -> shared.ai.v1.AiTenantServiceRetrieveAccessibleLibraryChunksResponse
+	409, // 409: shared.ai.v1.AiTenantService.SetSkillVisibility:output_type -> shared.ai.v1.AiTenantServiceSetSkillVisibilityResponse
+	410, // 410: shared.ai.v1.AiTenantService.ListAccessibleSkills:output_type -> shared.ai.v1.AiTenantServiceListAccessibleSkillsResponse
+	411, // 411: shared.ai.v1.AiTenantService.BindAgentSkill:output_type -> shared.ai.v1.AiTenantServiceBindAgentSkillResponse
+	412, // 412: shared.ai.v1.AiTenantService.UnbindAgentSkill:output_type -> shared.ai.v1.AiTenantServiceUnbindAgentSkillResponse
+	413, // 413: shared.ai.v1.AiTenantService.ListAgentSkills:output_type -> shared.ai.v1.AiTenantServiceListAgentSkillsResponse
+	414, // 414: shared.ai.v1.AiTenantService.UpsertOntologyAgentBinding:output_type -> shared.ai.v1.AiTenantServiceUpsertOntologyAgentBindingResponse
+	415, // 415: shared.ai.v1.AiTenantService.ListOntologyAgentBindings:output_type -> shared.ai.v1.AiTenantServiceListOntologyAgentBindingsResponse
+	416, // 416: shared.ai.v1.AiTenantService.ListMyAgentCatalog:output_type -> shared.ai.v1.AiTenantServiceListMyAgentCatalogResponse
+	417, // 417: shared.ai.v1.AiTenantService.ListMyAgents:output_type -> shared.ai.v1.AiTenantServiceListMyAgentsResponse
+	418, // 418: shared.ai.v1.AiTenantService.GetMyAgent:output_type -> shared.ai.v1.AiTenantServiceGetMyAgentResponse
+	419, // 419: shared.ai.v1.AiTenantService.SaveMyAgent:output_type -> shared.ai.v1.AiTenantServiceSaveMyAgentResponse
+	420, // 420: shared.ai.v1.AiTenantService.GetMyAgentChange:output_type -> shared.ai.v1.AiTenantServiceGetMyAgentChangeResponse
+	421, // 421: shared.ai.v1.AiTenantService.SetMyAgentEnabled:output_type -> shared.ai.v1.AiTenantServiceSetMyAgentEnabledResponse
+	422, // 422: shared.ai.v1.AiTenantService.DeleteMyAgent:output_type -> shared.ai.v1.AiTenantServiceDeleteMyAgentResponse
+	423, // 423: shared.ai.v1.AiTenantService.ListSpeechDeployments:output_type -> shared.ai.v1.AiTenantServiceListSpeechDeploymentsResponse
+	424, // 424: shared.ai.v1.AiTenantService.SetVoiceToneVisibility:output_type -> shared.ai.v1.AiTenantServiceSetVoiceToneVisibilityResponse
+	425, // 425: shared.ai.v1.AiTenantService.ListAccessibleVoiceTones:output_type -> shared.ai.v1.AiTenantServiceListAccessibleVoiceTonesResponse
+	426, // 426: shared.ai.v1.AiTenantService.BindAgentVoiceTone:output_type -> shared.ai.v1.AiTenantServiceBindAgentVoiceToneResponse
+	427, // 427: shared.ai.v1.AiTenantService.UnbindAgentVoiceTone:output_type -> shared.ai.v1.AiTenantServiceUnbindAgentVoiceToneResponse
+	428, // 428: shared.ai.v1.AiTenantService.ListAgentVoiceTones:output_type -> shared.ai.v1.AiTenantServiceListAgentVoiceTonesResponse
+	429, // 429: shared.ai.v1.AiTenantService.SetDigitalHumanVisibility:output_type -> shared.ai.v1.AiTenantServiceSetDigitalHumanVisibilityResponse
+	430, // 430: shared.ai.v1.AiTenantService.ListAccessibleDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceListAccessibleDigitalHumansResponse
+	431, // 431: shared.ai.v1.AiTenantService.BindAgentDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceBindAgentDigitalHumanResponse
+	432, // 432: shared.ai.v1.AiTenantService.UnbindAgentDigitalHuman:output_type -> shared.ai.v1.AiTenantServiceUnbindAgentDigitalHumanResponse
+	433, // 433: shared.ai.v1.AiTenantService.ListAgentDigitalHumans:output_type -> shared.ai.v1.AiTenantServiceListAgentDigitalHumansResponse
+	434, // 434: shared.ai.v1.AiTenantService.SynthesizeSpeech:output_type -> shared.ai.v1.AiTenantServiceSynthesizeSpeechResponse
+	435, // 435: shared.ai.v1.AiTenantService.StreamSpeechTTS:output_type -> shared.ai.v1.AiTenantServiceStreamSpeechTTSResponse
+	436, // 436: shared.ai.v1.AiTenantService.StreamSpeechASR:output_type -> shared.ai.v1.AiTenantServiceStreamSpeechASRResponse
+	437, // 437: shared.ai.v1.AiTenantService.StreamSpeechRealtime:output_type -> shared.ai.v1.AiTenantServiceStreamSpeechRealtimeResponse
+	438, // 438: shared.ai.v1.AiTenantService.GetMySpeechProfile:output_type -> shared.ai.v1.AiTenantServiceGetMySpeechProfileResponse
+	439, // 439: shared.ai.v1.AiTenantService.GetMyAnswerSpeechOffer:output_type -> shared.ai.v1.AiTenantServiceGetMyAnswerSpeechOfferResponse
+	440, // 440: shared.ai.v1.AiTenantService.SynthesizeMySpeech:output_type -> shared.ai.v1.AiTenantServiceSynthesizeMySpeechResponse
+	441, // 441: shared.ai.v1.AiTenantService.CreateMySpeechSession:output_type -> shared.ai.v1.AiTenantServiceCreateMySpeechSessionResponse
+	221, // [221:442] is the sub-list for method output_type
+	0,   // [0:221] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

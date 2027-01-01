@@ -41,6 +41,7 @@ const (
 	EvalTenantService_NominateAttestation_FullMethodName    = "/base.eval.v1.EvalTenantService/NominateAttestation"
 	EvalTenantService_GetAttestation_FullMethodName         = "/base.eval.v1.EvalTenantService/GetAttestation"
 	EvalTenantService_RevokeAttestation_FullMethodName      = "/base.eval.v1.EvalTenantService/RevokeAttestation"
+	EvalTenantService_GetMyReviewQueue_FullMethodName       = "/base.eval.v1.EvalTenantService/GetMyReviewQueue"
 	EvalTenantService_ClaimReview_FullMethodName            = "/base.eval.v1.EvalTenantService/ClaimReview"
 	EvalTenantService_SubmitReview_FullMethodName           = "/base.eval.v1.EvalTenantService/SubmitReview"
 	EvalTenantService_DecideReview_FullMethodName           = "/base.eval.v1.EvalTenantService/DecideReview"
@@ -111,6 +112,9 @@ type EvalTenantServiceClient interface {
 	// 追加本人提名的证明撤销修订。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RevokeAttestation(ctx context.Context, in *EvalTenantServiceRevokeAttestationRequest, opts ...grpc.CallOption) (*EvalTenantServiceRevokeAttestationResponse, error)
+	// 只读检查本人的盲评待办，不领取任务或签发票据。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetMyReviewQueue(ctx context.Context, in *EvalTenantServiceGetMyReviewQueueRequest, opts ...grpc.CallOption) (*EvalTenantServiceGetMyReviewQueueResponse, error)
 	// 领取或重开本人受派的匿名任务，签发短期单次票据。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ClaimReview(ctx context.Context, in *EvalTenantServiceClaimReviewRequest, opts ...grpc.CallOption) (*EvalTenantServiceClaimReviewResponse, error)
@@ -333,6 +337,16 @@ func (c *evalTenantServiceClient) RevokeAttestation(ctx context.Context, in *Eva
 	return out, nil
 }
 
+func (c *evalTenantServiceClient) GetMyReviewQueue(ctx context.Context, in *EvalTenantServiceGetMyReviewQueueRequest, opts ...grpc.CallOption) (*EvalTenantServiceGetMyReviewQueueResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvalTenantServiceGetMyReviewQueueResponse)
+	err := c.cc.Invoke(ctx, EvalTenantService_GetMyReviewQueue_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *evalTenantServiceClient) ClaimReview(ctx context.Context, in *EvalTenantServiceClaimReviewRequest, opts ...grpc.CallOption) (*EvalTenantServiceClaimReviewResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(EvalTenantServiceClaimReviewResponse)
@@ -437,6 +451,9 @@ type EvalTenantServiceServer interface {
 	// 追加本人提名的证明撤销修订。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RevokeAttestation(context.Context, *EvalTenantServiceRevokeAttestationRequest) (*EvalTenantServiceRevokeAttestationResponse, error)
+	// 只读检查本人的盲评待办，不领取任务或签发票据。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetMyReviewQueue(context.Context, *EvalTenantServiceGetMyReviewQueueRequest) (*EvalTenantServiceGetMyReviewQueueResponse, error)
 	// 领取或重开本人受派的匿名任务，签发短期单次票据。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ClaimReview(context.Context, *EvalTenantServiceClaimReviewRequest) (*EvalTenantServiceClaimReviewResponse, error)
@@ -518,6 +535,9 @@ func (UnimplementedEvalTenantServiceServer) GetAttestation(context.Context, *Eva
 }
 func (UnimplementedEvalTenantServiceServer) RevokeAttestation(context.Context, *EvalTenantServiceRevokeAttestationRequest) (*EvalTenantServiceRevokeAttestationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RevokeAttestation not implemented")
+}
+func (UnimplementedEvalTenantServiceServer) GetMyReviewQueue(context.Context, *EvalTenantServiceGetMyReviewQueueRequest) (*EvalTenantServiceGetMyReviewQueueResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyReviewQueue not implemented")
 }
 func (UnimplementedEvalTenantServiceServer) ClaimReview(context.Context, *EvalTenantServiceClaimReviewRequest) (*EvalTenantServiceClaimReviewResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ClaimReview not implemented")
@@ -912,6 +932,24 @@ func _EvalTenantService_RevokeAttestation_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _EvalTenantService_GetMyReviewQueue_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvalTenantServiceGetMyReviewQueueRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EvalTenantServiceServer).GetMyReviewQueue(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EvalTenantService_GetMyReviewQueue_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EvalTenantServiceServer).GetMyReviewQueue(ctx, req.(*EvalTenantServiceGetMyReviewQueueRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _EvalTenantService_ClaimReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EvalTenantServiceClaimReviewRequest)
 	if err := dec(in); err != nil {
@@ -1070,6 +1108,10 @@ var EvalTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RevokeAttestation",
 			Handler:    _EvalTenantService_RevokeAttestation_Handler,
+		},
+		{
+			MethodName: "GetMyReviewQueue",
+			Handler:    _EvalTenantService_GetMyReviewQueue_Handler,
 		},
 		{
 			MethodName: "ClaimReview",

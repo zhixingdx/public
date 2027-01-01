@@ -254,6 +254,16 @@ service EvalTenantService {
       body: "*"
     };
   }
+  // 只读检查本人的盲评待办，不领取任务或签发票据。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc GetMyReviewQueue(EvalTenantServiceGetMyReviewQueueRequest) returns (EvalTenantServiceGetMyReviewQueueResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {get: "/api/tenant/v1/base/eval/reviews/queue"};
+  }
   // 领取或重开本人受派的匿名任务，签发短期单次票据。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc ClaimReview(EvalTenantServiceClaimReviewRequest) returns (EvalTenantServiceClaimReviewResponse) {

@@ -25,6 +25,7 @@ const OperationEvalTenantServiceDisableAsset = "/base.eval.v1.EvalTenantService/
 const OperationEvalTenantServiceEnableAsset = "/base.eval.v1.EvalTenantService/EnableAsset"
 const OperationEvalTenantServiceGetAsset = "/base.eval.v1.EvalTenantService/GetAsset"
 const OperationEvalTenantServiceGetAttestation = "/base.eval.v1.EvalTenantService/GetAttestation"
+const OperationEvalTenantServiceGetMyReviewQueue = "/base.eval.v1.EvalTenantService/GetMyReviewQueue"
 const OperationEvalTenantServiceGetPolicy = "/base.eval.v1.EvalTenantService/GetPolicy"
 const OperationEvalTenantServiceHealth = "/base.eval.v1.EvalTenantService/Health"
 const OperationEvalTenantServiceListAssets = "/base.eval.v1.EvalTenantService/ListAssets"
@@ -67,6 +68,9 @@ type EvalTenantServiceHTTPServer interface {
 	// GetAttestation 按报告修订和候选重开本人提名的证明。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetAttestation(context.Context, *EvalTenantServiceGetAttestationRequest) (*EvalTenantServiceGetAttestationResponse, error)
+	// GetMyReviewQueue 只读检查本人的盲评待办，不领取任务或签发票据。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetMyReviewQueue(context.Context, *EvalTenantServiceGetMyReviewQueueRequest) (*EvalTenantServiceGetMyReviewQueueResponse, error)
 	// GetPolicy 查看本单位正式方案。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetPolicy(context.Context, *EvalTenantServiceGetPolicyRequest) (*EvalTenantServiceGetPolicyResponse, error)
@@ -140,6 +144,7 @@ func RegisterEvalTenantServiceHTTPServer(s *http.Server, srv EvalTenantServiceHT
 	r.Handle("POST", "/api/tenant/v1/base/eval/attestations:nominate", _EvalTenantService_NominateAttestation0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/base/eval/attestations:lookup", _EvalTenantService_GetAttestation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/eval/attestations:revoke", _EvalTenantService_RevokeAttestation0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/tenant/v1/base/eval/reviews/queue", _EvalTenantService_GetMyReviewQueue0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/eval/reviews:claim", _EvalTenantService_ClaimReview0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/eval/reviews:submit", _EvalTenantService_SubmitReview0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/base/eval/reviews:decide", _EvalTenantService_DecideReview0_HTTP_Handler(srv))
@@ -548,6 +553,25 @@ func _EvalTenantService_RevokeAttestation0_HTTP_Handler(srv EvalTenantServiceHTT
 	}
 }
 
+func _EvalTenantService_GetMyReviewQueue0_HTTP_Handler(srv EvalTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EvalTenantServiceGetMyReviewQueueRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationEvalTenantServiceGetMyReviewQueue)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyReviewQueue(ctx, req.(*EvalTenantServiceGetMyReviewQueueRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EvalTenantServiceGetMyReviewQueueResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _EvalTenantService_ClaimReview0_HTTP_Handler(srv EvalTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EvalTenantServiceClaimReviewRequest
@@ -649,6 +673,9 @@ type EvalTenantServiceHTTPClient interface {
 	// GetAttestation 按报告修订和候选重开本人提名的证明。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetAttestation(ctx context.Context, req *EvalTenantServiceGetAttestationRequest, opts ...http.CallOption) (rsp *EvalTenantServiceGetAttestationResponse, err error)
+	// GetMyReviewQueue 只读检查本人的盲评待办，不领取任务或签发票据。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetMyReviewQueue(ctx context.Context, req *EvalTenantServiceGetMyReviewQueueRequest, opts ...http.CallOption) (rsp *EvalTenantServiceGetMyReviewQueueResponse, err error)
 	// GetPolicy 查看本单位正式方案。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetPolicy(ctx context.Context, req *EvalTenantServiceGetPolicyRequest, opts ...http.CallOption) (rsp *EvalTenantServiceGetPolicyResponse, err error)
@@ -848,6 +875,24 @@ func (c *EvalTenantServiceHTTPClientImpl) GetAttestation(ctx context.Context, in
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationEvalTenantServiceGetAttestation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMyReviewQueue 只读检查本人的盲评待办，不领取任务或签发票据。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *EvalTenantServiceHTTPClientImpl) GetMyReviewQueue(ctx context.Context, in *EvalTenantServiceGetMyReviewQueueRequest, opts ...http.CallOption) (*EvalTenantServiceGetMyReviewQueueResponse, error) {
+	var out EvalTenantServiceGetMyReviewQueueResponse
+	pattern := "/api/tenant/v1/base/eval/reviews/queue"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationEvalTenantServiceGetMyReviewQueue),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)

@@ -5181,6 +5181,120 @@ func (x *EvalTenantServiceRevokeAttestationResponse) GetValidUntil() *timestampp
 	return nil
 }
 
+type EvalTenantServiceGetMyReviewQueueRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvalTenantServiceGetMyReviewQueueRequest) Reset() {
+	*x = EvalTenantServiceGetMyReviewQueueRequest{}
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvalTenantServiceGetMyReviewQueueRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvalTenantServiceGetMyReviewQueueRequest) ProtoMessage() {}
+
+func (x *EvalTenantServiceGetMyReviewQueueRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvalTenantServiceGetMyReviewQueueRequest.ProtoReflect.Descriptor instead.
+func (*EvalTenantServiceGetMyReviewQueueRequest) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{60}
+}
+
+type EvalTenantServiceGetMyReviewQueueResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// none 无可处理事项，claim 可领取，resume 重开独立评阅，decide 重开仲裁。
+	NextAction string `protobuf:"bytes,1,opt,name=next_action,json=nextAction,proto3" json:"next_action,omitempty"`
+	// 仅本人已领取且租约有效时返回。用于跨设备重开和检查本机阅卷是否已失效。
+	Task          string                 `protobuf:"bytes,2,opt,name=task,proto3" json:"task,omitempty"`
+	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	LeaseUntil    *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=lease_until,json=leaseUntil,proto3" json:"lease_until,omitempty"`
+	Opened        bool                   `protobuf:"varint,5,opt,name=opened,proto3" json:"opened,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvalTenantServiceGetMyReviewQueueResponse) Reset() {
+	*x = EvalTenantServiceGetMyReviewQueueResponse{}
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvalTenantServiceGetMyReviewQueueResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvalTenantServiceGetMyReviewQueueResponse) ProtoMessage() {}
+
+func (x *EvalTenantServiceGetMyReviewQueueResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvalTenantServiceGetMyReviewQueueResponse.ProtoReflect.Descriptor instead.
+func (*EvalTenantServiceGetMyReviewQueueResponse) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *EvalTenantServiceGetMyReviewQueueResponse) GetNextAction() string {
+	if x != nil {
+		return x.NextAction
+	}
+	return ""
+}
+
+func (x *EvalTenantServiceGetMyReviewQueueResponse) GetTask() string {
+	if x != nil {
+		return x.Task
+	}
+	return ""
+}
+
+func (x *EvalTenantServiceGetMyReviewQueueResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *EvalTenantServiceGetMyReviewQueueResponse) GetLeaseUntil() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LeaseUntil
+	}
+	return nil
+}
+
+func (x *EvalTenantServiceGetMyReviewQueueResponse) GetOpened() bool {
+	if x != nil {
+		return x.Opened
+	}
+	return false
+}
+
 type EvalTenantServiceClaimReviewRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Task          string                 `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
@@ -5190,7 +5304,7 @@ type EvalTenantServiceClaimReviewRequest struct {
 
 func (x *EvalTenantServiceClaimReviewRequest) Reset() {
 	*x = EvalTenantServiceClaimReviewRequest{}
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[60]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5202,7 +5316,7 @@ func (x *EvalTenantServiceClaimReviewRequest) String() string {
 func (*EvalTenantServiceClaimReviewRequest) ProtoMessage() {}
 
 func (x *EvalTenantServiceClaimReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[60]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5215,7 +5329,7 @@ func (x *EvalTenantServiceClaimReviewRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use EvalTenantServiceClaimReviewRequest.ProtoReflect.Descriptor instead.
 func (*EvalTenantServiceClaimReviewRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{60}
+	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *EvalTenantServiceClaimReviewRequest) GetTask() string {
@@ -5239,14 +5353,16 @@ type EvalTenantServiceClaimReviewResponse struct {
 	Contract string       `protobuf:"bytes,8,opt,name=contract,proto3" json:"contract,omitempty"`
 	Audience string       `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
 	// 已分配任务的评阅格式，不要求独立评阅人另有目录权限。
-	Profile       string `protobuf:"bytes,10,opt,name=profile,proto3" json:"profile,omitempty"`
+	Profile string `protobuf:"bytes,10,opt,name=profile,proto3" json:"profile,omitempty"`
+	// 票据过期后需显式重开，不影响已开卷的评阅租约。
+	TicketUntil   *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=ticket_until,json=ticketUntil,proto3" json:"ticket_until,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *EvalTenantServiceClaimReviewResponse) Reset() {
 	*x = EvalTenantServiceClaimReviewResponse{}
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[61]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5258,7 +5374,7 @@ func (x *EvalTenantServiceClaimReviewResponse) String() string {
 func (*EvalTenantServiceClaimReviewResponse) ProtoMessage() {}
 
 func (x *EvalTenantServiceClaimReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[61]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5271,7 +5387,7 @@ func (x *EvalTenantServiceClaimReviewResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use EvalTenantServiceClaimReviewResponse.ProtoReflect.Descriptor instead.
 func (*EvalTenantServiceClaimReviewResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{61}
+	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *EvalTenantServiceClaimReviewResponse) GetTask() string {
@@ -5344,6 +5460,13 @@ func (x *EvalTenantServiceClaimReviewResponse) GetProfile() string {
 	return ""
 }
 
+func (x *EvalTenantServiceClaimReviewResponse) GetTicketUntil() *timestamppb.Timestamp {
+	if x != nil {
+		return x.TicketUntil
+	}
+	return nil
+}
+
 type EvalTenantServiceSubmitReviewRequest struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
 	Task     string                 `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
@@ -5357,7 +5480,7 @@ type EvalTenantServiceSubmitReviewRequest struct {
 
 func (x *EvalTenantServiceSubmitReviewRequest) Reset() {
 	*x = EvalTenantServiceSubmitReviewRequest{}
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[62]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5369,7 +5492,7 @@ func (x *EvalTenantServiceSubmitReviewRequest) String() string {
 func (*EvalTenantServiceSubmitReviewRequest) ProtoMessage() {}
 
 func (x *EvalTenantServiceSubmitReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[62]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5382,7 +5505,7 @@ func (x *EvalTenantServiceSubmitReviewRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use EvalTenantServiceSubmitReviewRequest.ProtoReflect.Descriptor instead.
 func (*EvalTenantServiceSubmitReviewRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{62}
+	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *EvalTenantServiceSubmitReviewRequest) GetTask() string {
@@ -5422,7 +5545,7 @@ type EvalTenantServiceSubmitReviewResponse struct {
 
 func (x *EvalTenantServiceSubmitReviewResponse) Reset() {
 	*x = EvalTenantServiceSubmitReviewResponse{}
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[63]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5434,7 +5557,7 @@ func (x *EvalTenantServiceSubmitReviewResponse) String() string {
 func (*EvalTenantServiceSubmitReviewResponse) ProtoMessage() {}
 
 func (x *EvalTenantServiceSubmitReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[63]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5447,7 +5570,7 @@ func (x *EvalTenantServiceSubmitReviewResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use EvalTenantServiceSubmitReviewResponse.ProtoReflect.Descriptor instead.
 func (*EvalTenantServiceSubmitReviewResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{63}
+	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *EvalTenantServiceSubmitReviewResponse) GetReceived() bool {
@@ -5470,7 +5593,7 @@ type EvalTenantServiceDecideReviewRequest struct {
 
 func (x *EvalTenantServiceDecideReviewRequest) Reset() {
 	*x = EvalTenantServiceDecideReviewRequest{}
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[64]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5482,7 +5605,7 @@ func (x *EvalTenantServiceDecideReviewRequest) String() string {
 func (*EvalTenantServiceDecideReviewRequest) ProtoMessage() {}
 
 func (x *EvalTenantServiceDecideReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[64]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5495,7 +5618,7 @@ func (x *EvalTenantServiceDecideReviewRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use EvalTenantServiceDecideReviewRequest.ProtoReflect.Descriptor instead.
 func (*EvalTenantServiceDecideReviewRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{64}
+	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *EvalTenantServiceDecideReviewRequest) GetTask() string {
@@ -5535,7 +5658,7 @@ type EvalTenantServiceDecideReviewResponse struct {
 
 func (x *EvalTenantServiceDecideReviewResponse) Reset() {
 	*x = EvalTenantServiceDecideReviewResponse{}
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[65]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5547,7 +5670,7 @@ func (x *EvalTenantServiceDecideReviewResponse) String() string {
 func (*EvalTenantServiceDecideReviewResponse) ProtoMessage() {}
 
 func (x *EvalTenantServiceDecideReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[65]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5560,7 +5683,7 @@ func (x *EvalTenantServiceDecideReviewResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use EvalTenantServiceDecideReviewResponse.ProtoReflect.Descriptor instead.
 func (*EvalTenantServiceDecideReviewResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{65}
+	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *EvalTenantServiceDecideReviewResponse) GetReceived() bool {
@@ -5581,7 +5704,7 @@ type EvalTenantServiceWithdrawReviewRequest struct {
 
 func (x *EvalTenantServiceWithdrawReviewRequest) Reset() {
 	*x = EvalTenantServiceWithdrawReviewRequest{}
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[66]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5593,7 +5716,7 @@ func (x *EvalTenantServiceWithdrawReviewRequest) String() string {
 func (*EvalTenantServiceWithdrawReviewRequest) ProtoMessage() {}
 
 func (x *EvalTenantServiceWithdrawReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[66]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5606,7 +5729,7 @@ func (x *EvalTenantServiceWithdrawReviewRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use EvalTenantServiceWithdrawReviewRequest.ProtoReflect.Descriptor instead.
 func (*EvalTenantServiceWithdrawReviewRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{66}
+	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *EvalTenantServiceWithdrawReviewRequest) GetTask() string {
@@ -5639,7 +5762,7 @@ type EvalTenantServiceWithdrawReviewResponse struct {
 
 func (x *EvalTenantServiceWithdrawReviewResponse) Reset() {
 	*x = EvalTenantServiceWithdrawReviewResponse{}
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[67]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5651,7 +5774,7 @@ func (x *EvalTenantServiceWithdrawReviewResponse) String() string {
 func (*EvalTenantServiceWithdrawReviewResponse) ProtoMessage() {}
 
 func (x *EvalTenantServiceWithdrawReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[67]
+	mi := &file_base_eval_v1_message_command_auto_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5664,7 +5787,7 @@ func (x *EvalTenantServiceWithdrawReviewResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use EvalTenantServiceWithdrawReviewResponse.ProtoReflect.Descriptor instead.
 func (*EvalTenantServiceWithdrawReviewResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{67}
+	return file_base_eval_v1_message_command_auto_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *EvalTenantServiceWithdrawReviewResponse) GetReceived() bool {
@@ -6172,9 +6295,18 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\x06digest\x18\x03 \x01(\tR\x06digest\x12\x16\n" +
 	"\x06status\x18\x04 \x01(\tR\x06status\x12;\n" +
 	"\vvalid_until\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"validUntil\"B\n" +
+	"validUntil\"*\n" +
+	"(EvalTenantServiceGetMyReviewQueueRequest\"\xd1\x01\n" +
+	")EvalTenantServiceGetMyReviewQueueResponse\x12\x1f\n" +
+	"\vnext_action\x18\x01 \x01(\tR\n" +
+	"nextAction\x12\x12\n" +
+	"\x04task\x18\x02 \x01(\tR\x04task\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12;\n" +
+	"\vlease_until\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"leaseUntil\x12\x16\n" +
+	"\x06opened\x18\x05 \x01(\bR\x06opened\"B\n" +
 	"#EvalTenantServiceClaimReviewRequest\x12\x1b\n" +
-	"\x04task\x18\x01 \x01(\tB\a\xbaH\x04r\x02(@R\x04task\"\x95\x03\n" +
+	"\x04task\x18\x01 \x01(\tB\a\xbaH\x04r\x02(@R\x04task\"\xd4\x03\n" +
 	"$EvalTenantServiceClaimReviewResponse\x12\x12\n" +
 	"\x04task\x18\x01 \x01(\tR\x04task\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\x12\x16\n" +
@@ -6187,7 +6319,8 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\bcontract\x18\b \x01(\tR\bcontract\x12\x1a\n" +
 	"\baudience\x18\t \x01(\tR\baudience\x12\x18\n" +
 	"\aprofile\x18\n" +
-	" \x01(\tR\aprofile\"\xee\x01\n" +
+	" \x01(\tR\aprofile\x12=\n" +
+	"\fticket_until\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vticketUntil\"\xee\x01\n" +
 	"$EvalTenantServiceSubmitReviewRequest\x12)\n" +
 	"\x04task\x18\x01 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x04task\x12#\n" +
 	"\brevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\brevision\x127\n" +
@@ -6223,7 +6356,7 @@ func file_base_eval_v1_message_command_auto_proto_rawDescGZIP() []byte {
 	return file_base_eval_v1_message_command_auto_proto_rawDescData
 }
 
-var file_base_eval_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 68)
+var file_base_eval_v1_message_command_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 70)
 var file_base_eval_v1_message_command_auto_proto_goTypes = []any{
 	(*EvalPlatformServiceListEvaluationPurposesRequest)(nil),  // 0: base.eval.v1.EvalPlatformServiceListEvaluationPurposesRequest
 	(*EvalPlatformServiceListEvaluationPurposesResponse)(nil), // 1: base.eval.v1.EvalPlatformServiceListEvaluationPurposesResponse
@@ -6285,140 +6418,144 @@ var file_base_eval_v1_message_command_auto_proto_goTypes = []any{
 	(*EvalTenantServiceGetAttestationResponse)(nil),           // 57: base.eval.v1.EvalTenantServiceGetAttestationResponse
 	(*EvalTenantServiceRevokeAttestationRequest)(nil),         // 58: base.eval.v1.EvalTenantServiceRevokeAttestationRequest
 	(*EvalTenantServiceRevokeAttestationResponse)(nil),        // 59: base.eval.v1.EvalTenantServiceRevokeAttestationResponse
-	(*EvalTenantServiceClaimReviewRequest)(nil),               // 60: base.eval.v1.EvalTenantServiceClaimReviewRequest
-	(*EvalTenantServiceClaimReviewResponse)(nil),              // 61: base.eval.v1.EvalTenantServiceClaimReviewResponse
-	(*EvalTenantServiceSubmitReviewRequest)(nil),              // 62: base.eval.v1.EvalTenantServiceSubmitReviewRequest
-	(*EvalTenantServiceSubmitReviewResponse)(nil),             // 63: base.eval.v1.EvalTenantServiceSubmitReviewResponse
-	(*EvalTenantServiceDecideReviewRequest)(nil),              // 64: base.eval.v1.EvalTenantServiceDecideReviewRequest
-	(*EvalTenantServiceDecideReviewResponse)(nil),             // 65: base.eval.v1.EvalTenantServiceDecideReviewResponse
-	(*EvalTenantServiceWithdrawReviewRequest)(nil),            // 66: base.eval.v1.EvalTenantServiceWithdrawReviewRequest
-	(*EvalTenantServiceWithdrawReviewResponse)(nil),           // 67: base.eval.v1.EvalTenantServiceWithdrawReviewResponse
-	(*EvaluationPurpose)(nil),                                 // 68: base.eval.v1.EvaluationPurpose
-	(*AssetView)(nil),                                         // 69: base.eval.v1.AssetView
-	(*Rule)(nil),                                              // 70: base.eval.v1.Rule
-	(*AssetKey)(nil),                                          // 71: base.eval.v1.AssetKey
-	(*AssetSpec)(nil),                                         // 72: base.eval.v1.AssetSpec
-	(*MetricDefinition)(nil),                                  // 73: base.eval.v1.MetricDefinition
-	(*AssetCommand)(nil),                                      // 74: base.eval.v1.AssetCommand
-	(*GoldSpec)(nil),                                          // 75: base.eval.v1.GoldSpec
-	(*SampleView)(nil),                                        // 76: base.eval.v1.SampleView
-	(*GoldFact)(nil),                                          // 77: base.eval.v1.GoldFact
-	(*AgentGold)(nil),                                         // 78: base.eval.v1.AgentGold
-	(*ExpertComparison)(nil),                                  // 79: base.eval.v1.ExpertComparison
-	(*ExperimentState)(nil),                                   // 80: base.eval.v1.ExperimentState
-	(*Indicator)(nil),                                         // 81: base.eval.v1.Indicator
-	(*timestamppb.Timestamp)(nil),                             // 82: google.protobuf.Timestamp
-	(*CandidateResult)(nil),                                   // 83: base.eval.v1.CandidateResult
-	(*PairResult)(nil),                                        // 84: base.eval.v1.PairResult
-	(*ReviewRubric)(nil),                                      // 85: base.eval.v1.ReviewRubric
-	(*ReviewMarks)(nil),                                       // 86: base.eval.v1.ReviewMarks
+	(*EvalTenantServiceGetMyReviewQueueRequest)(nil),          // 60: base.eval.v1.EvalTenantServiceGetMyReviewQueueRequest
+	(*EvalTenantServiceGetMyReviewQueueResponse)(nil),         // 61: base.eval.v1.EvalTenantServiceGetMyReviewQueueResponse
+	(*EvalTenantServiceClaimReviewRequest)(nil),               // 62: base.eval.v1.EvalTenantServiceClaimReviewRequest
+	(*EvalTenantServiceClaimReviewResponse)(nil),              // 63: base.eval.v1.EvalTenantServiceClaimReviewResponse
+	(*EvalTenantServiceSubmitReviewRequest)(nil),              // 64: base.eval.v1.EvalTenantServiceSubmitReviewRequest
+	(*EvalTenantServiceSubmitReviewResponse)(nil),             // 65: base.eval.v1.EvalTenantServiceSubmitReviewResponse
+	(*EvalTenantServiceDecideReviewRequest)(nil),              // 66: base.eval.v1.EvalTenantServiceDecideReviewRequest
+	(*EvalTenantServiceDecideReviewResponse)(nil),             // 67: base.eval.v1.EvalTenantServiceDecideReviewResponse
+	(*EvalTenantServiceWithdrawReviewRequest)(nil),            // 68: base.eval.v1.EvalTenantServiceWithdrawReviewRequest
+	(*EvalTenantServiceWithdrawReviewResponse)(nil),           // 69: base.eval.v1.EvalTenantServiceWithdrawReviewResponse
+	(*EvaluationPurpose)(nil),                                 // 70: base.eval.v1.EvaluationPurpose
+	(*AssetView)(nil),                                         // 71: base.eval.v1.AssetView
+	(*Rule)(nil),                                              // 72: base.eval.v1.Rule
+	(*AssetKey)(nil),                                          // 73: base.eval.v1.AssetKey
+	(*AssetSpec)(nil),                                         // 74: base.eval.v1.AssetSpec
+	(*MetricDefinition)(nil),                                  // 75: base.eval.v1.MetricDefinition
+	(*AssetCommand)(nil),                                      // 76: base.eval.v1.AssetCommand
+	(*GoldSpec)(nil),                                          // 77: base.eval.v1.GoldSpec
+	(*SampleView)(nil),                                        // 78: base.eval.v1.SampleView
+	(*GoldFact)(nil),                                          // 79: base.eval.v1.GoldFact
+	(*AgentGold)(nil),                                         // 80: base.eval.v1.AgentGold
+	(*ExpertComparison)(nil),                                  // 81: base.eval.v1.ExpertComparison
+	(*ExperimentState)(nil),                                   // 82: base.eval.v1.ExperimentState
+	(*Indicator)(nil),                                         // 83: base.eval.v1.Indicator
+	(*timestamppb.Timestamp)(nil),                             // 84: google.protobuf.Timestamp
+	(*CandidateResult)(nil),                                   // 85: base.eval.v1.CandidateResult
+	(*PairResult)(nil),                                        // 86: base.eval.v1.PairResult
+	(*ReviewRubric)(nil),                                      // 87: base.eval.v1.ReviewRubric
+	(*ReviewMarks)(nil),                                       // 88: base.eval.v1.ReviewMarks
 }
 var file_base_eval_v1_message_command_auto_proto_depIdxs = []int32{
-	68,  // 0: base.eval.v1.EvalPlatformServiceListEvaluationPurposesResponse.data:type_name -> base.eval.v1.EvaluationPurpose
-	69,  // 1: base.eval.v1.EvalPlatformServiceGetPolicyResponse.floor:type_name -> base.eval.v1.AssetView
-	69,  // 2: base.eval.v1.EvalPlatformServiceGetPolicyResponse.current:type_name -> base.eval.v1.AssetView
-	69,  // 3: base.eval.v1.EvalPlatformServiceGetPolicyResponse.draft:type_name -> base.eval.v1.AssetView
-	69,  // 4: base.eval.v1.EvalPlatformServiceGetPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
-	70,  // 5: base.eval.v1.EvalPlatformServicePreviewPolicyRequest.rules:type_name -> base.eval.v1.Rule
-	69,  // 6: base.eval.v1.EvalPlatformServicePreviewPolicyResponse.floor:type_name -> base.eval.v1.AssetView
-	69,  // 7: base.eval.v1.EvalPlatformServicePreviewPolicyResponse.current:type_name -> base.eval.v1.AssetView
-	69,  // 8: base.eval.v1.EvalPlatformServicePreviewPolicyResponse.draft:type_name -> base.eval.v1.AssetView
-	69,  // 9: base.eval.v1.EvalPlatformServicePreviewPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
-	70,  // 10: base.eval.v1.EvalPlatformServiceApplyPolicyRequest.rules:type_name -> base.eval.v1.Rule
-	69,  // 11: base.eval.v1.EvalPlatformServiceApplyPolicyResponse.floor:type_name -> base.eval.v1.AssetView
-	69,  // 12: base.eval.v1.EvalPlatformServiceApplyPolicyResponse.current:type_name -> base.eval.v1.AssetView
-	69,  // 13: base.eval.v1.EvalPlatformServiceApplyPolicyResponse.draft:type_name -> base.eval.v1.AssetView
-	69,  // 14: base.eval.v1.EvalPlatformServiceApplyPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
-	69,  // 15: base.eval.v1.EvalPlatformServiceListAssetsResponse.data:type_name -> base.eval.v1.AssetView
-	71,  // 16: base.eval.v1.EvalPlatformServiceGetAssetResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 17: base.eval.v1.EvalPlatformServiceGetAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 18: base.eval.v1.EvalPlatformServiceGetAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	74,  // 19: base.eval.v1.EvalPlatformServiceSaveAssetDraftRequest.guard:type_name -> base.eval.v1.AssetCommand
-	72,  // 20: base.eval.v1.EvalPlatformServiceSaveAssetDraftRequest.spec:type_name -> base.eval.v1.AssetSpec
-	71,  // 21: base.eval.v1.EvalPlatformServiceSaveAssetDraftResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 22: base.eval.v1.EvalPlatformServiceSaveAssetDraftResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 23: base.eval.v1.EvalPlatformServiceSaveAssetDraftResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	71,  // 24: base.eval.v1.EvalPlatformServicePublishAssetRequest.key:type_name -> base.eval.v1.AssetKey
-	71,  // 25: base.eval.v1.EvalPlatformServicePublishAssetResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 26: base.eval.v1.EvalPlatformServicePublishAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 27: base.eval.v1.EvalPlatformServicePublishAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	71,  // 28: base.eval.v1.EvalPlatformServiceActivateAssetVersionRequest.key:type_name -> base.eval.v1.AssetKey
-	71,  // 29: base.eval.v1.EvalPlatformServiceActivateAssetVersionResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 30: base.eval.v1.EvalPlatformServiceActivateAssetVersionResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 31: base.eval.v1.EvalPlatformServiceActivateAssetVersionResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	71,  // 32: base.eval.v1.EvalPlatformServiceEnableAssetRequest.key:type_name -> base.eval.v1.AssetKey
-	71,  // 33: base.eval.v1.EvalPlatformServiceEnableAssetResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 34: base.eval.v1.EvalPlatformServiceEnableAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 35: base.eval.v1.EvalPlatformServiceEnableAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	71,  // 36: base.eval.v1.EvalPlatformServiceDisableAssetRequest.key:type_name -> base.eval.v1.AssetKey
-	71,  // 37: base.eval.v1.EvalPlatformServiceDisableAssetResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 38: base.eval.v1.EvalPlatformServiceDisableAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 39: base.eval.v1.EvalPlatformServiceDisableAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	68,  // 40: base.eval.v1.EvalTenantServiceListEvaluationPurposesResponse.data:type_name -> base.eval.v1.EvaluationPurpose
-	69,  // 41: base.eval.v1.EvalTenantServiceGetPolicyResponse.floor:type_name -> base.eval.v1.AssetView
-	69,  // 42: base.eval.v1.EvalTenantServiceGetPolicyResponse.current:type_name -> base.eval.v1.AssetView
-	69,  // 43: base.eval.v1.EvalTenantServiceGetPolicyResponse.draft:type_name -> base.eval.v1.AssetView
-	69,  // 44: base.eval.v1.EvalTenantServiceGetPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
-	70,  // 45: base.eval.v1.EvalTenantServicePreviewPolicyRequest.rules:type_name -> base.eval.v1.Rule
-	69,  // 46: base.eval.v1.EvalTenantServicePreviewPolicyResponse.floor:type_name -> base.eval.v1.AssetView
-	69,  // 47: base.eval.v1.EvalTenantServicePreviewPolicyResponse.current:type_name -> base.eval.v1.AssetView
-	69,  // 48: base.eval.v1.EvalTenantServicePreviewPolicyResponse.draft:type_name -> base.eval.v1.AssetView
-	69,  // 49: base.eval.v1.EvalTenantServicePreviewPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
-	70,  // 50: base.eval.v1.EvalTenantServiceApplyPolicyRequest.rules:type_name -> base.eval.v1.Rule
-	69,  // 51: base.eval.v1.EvalTenantServiceApplyPolicyResponse.floor:type_name -> base.eval.v1.AssetView
-	69,  // 52: base.eval.v1.EvalTenantServiceApplyPolicyResponse.current:type_name -> base.eval.v1.AssetView
-	69,  // 53: base.eval.v1.EvalTenantServiceApplyPolicyResponse.draft:type_name -> base.eval.v1.AssetView
-	69,  // 54: base.eval.v1.EvalTenantServiceApplyPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
-	69,  // 55: base.eval.v1.EvalTenantServiceListAssetsResponse.data:type_name -> base.eval.v1.AssetView
-	71,  // 56: base.eval.v1.EvalTenantServiceGetAssetResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 57: base.eval.v1.EvalTenantServiceGetAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 58: base.eval.v1.EvalTenantServiceGetAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	74,  // 59: base.eval.v1.EvalTenantServiceSaveAssetDraftRequest.guard:type_name -> base.eval.v1.AssetCommand
-	72,  // 60: base.eval.v1.EvalTenantServiceSaveAssetDraftRequest.spec:type_name -> base.eval.v1.AssetSpec
-	71,  // 61: base.eval.v1.EvalTenantServiceSaveAssetDraftResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 62: base.eval.v1.EvalTenantServiceSaveAssetDraftResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 63: base.eval.v1.EvalTenantServiceSaveAssetDraftResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	71,  // 64: base.eval.v1.EvalTenantServicePublishAssetRequest.key:type_name -> base.eval.v1.AssetKey
-	71,  // 65: base.eval.v1.EvalTenantServicePublishAssetResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 66: base.eval.v1.EvalTenantServicePublishAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 67: base.eval.v1.EvalTenantServicePublishAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	71,  // 68: base.eval.v1.EvalTenantServiceActivateAssetVersionRequest.key:type_name -> base.eval.v1.AssetKey
-	71,  // 69: base.eval.v1.EvalTenantServiceActivateAssetVersionResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 70: base.eval.v1.EvalTenantServiceActivateAssetVersionResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 71: base.eval.v1.EvalTenantServiceActivateAssetVersionResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	71,  // 72: base.eval.v1.EvalTenantServiceEnableAssetRequest.key:type_name -> base.eval.v1.AssetKey
-	71,  // 73: base.eval.v1.EvalTenantServiceEnableAssetResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 74: base.eval.v1.EvalTenantServiceEnableAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 75: base.eval.v1.EvalTenantServiceEnableAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	71,  // 76: base.eval.v1.EvalTenantServiceDisableAssetRequest.key:type_name -> base.eval.v1.AssetKey
-	71,  // 77: base.eval.v1.EvalTenantServiceDisableAssetResponse.key:type_name -> base.eval.v1.AssetKey
-	72,  // 78: base.eval.v1.EvalTenantServiceDisableAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
-	73,  // 79: base.eval.v1.EvalTenantServiceDisableAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
-	69,  // 80: base.eval.v1.EvalTenantServiceListPublishedAssetsResponse.data:type_name -> base.eval.v1.AssetView
-	75,  // 81: base.eval.v1.EvalTenantServiceWriteSampleRequest.expected:type_name -> base.eval.v1.GoldSpec
-	76,  // 82: base.eval.v1.EvalTenantServiceListSamplesResponse.data:type_name -> base.eval.v1.SampleView
-	77,  // 83: base.eval.v1.EvalTenantServiceReadExpectationResponse.facts:type_name -> base.eval.v1.GoldFact
-	78,  // 84: base.eval.v1.EvalTenantServiceReadExpectationResponse.agent:type_name -> base.eval.v1.AgentGold
-	79,  // 85: base.eval.v1.EvalTenantServiceReadReportResponse.experts:type_name -> base.eval.v1.ExpertComparison
-	80,  // 86: base.eval.v1.EvalTenantServiceReadReportResponse.experiment:type_name -> base.eval.v1.ExperimentState
-	81,  // 87: base.eval.v1.EvalTenantServiceReadReportResponse.indicators:type_name -> base.eval.v1.Indicator
-	82,  // 88: base.eval.v1.EvalTenantServiceReadReportResponse.valid_until:type_name -> google.protobuf.Timestamp
-	83,  // 89: base.eval.v1.EvalTenantServiceReadReportResponse.candidates:type_name -> base.eval.v1.CandidateResult
-	84,  // 90: base.eval.v1.EvalTenantServiceReadReportResponse.pairs:type_name -> base.eval.v1.PairResult
-	82,  // 91: base.eval.v1.EvalTenantServiceNominateAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
-	82,  // 92: base.eval.v1.EvalTenantServiceGetAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
-	82,  // 93: base.eval.v1.EvalTenantServiceRevokeAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
-	82,  // 94: base.eval.v1.EvalTenantServiceClaimReviewResponse.lease_until:type_name -> google.protobuf.Timestamp
-	85,  // 95: base.eval.v1.EvalTenantServiceClaimReviewResponse.rubric:type_name -> base.eval.v1.ReviewRubric
-	86,  // 96: base.eval.v1.EvalTenantServiceClaimReviewResponse.opinions:type_name -> base.eval.v1.ReviewMarks
-	86,  // 97: base.eval.v1.EvalTenantServiceClaimReviewResponse.own:type_name -> base.eval.v1.ReviewMarks
-	86,  // 98: base.eval.v1.EvalTenantServiceSubmitReviewRequest.marks:type_name -> base.eval.v1.ReviewMarks
-	86,  // 99: base.eval.v1.EvalTenantServiceDecideReviewRequest.marks:type_name -> base.eval.v1.ReviewMarks
-	100, // [100:100] is the sub-list for method output_type
-	100, // [100:100] is the sub-list for method input_type
-	100, // [100:100] is the sub-list for extension type_name
-	100, // [100:100] is the sub-list for extension extendee
-	0,   // [0:100] is the sub-list for field type_name
+	70,  // 0: base.eval.v1.EvalPlatformServiceListEvaluationPurposesResponse.data:type_name -> base.eval.v1.EvaluationPurpose
+	71,  // 1: base.eval.v1.EvalPlatformServiceGetPolicyResponse.floor:type_name -> base.eval.v1.AssetView
+	71,  // 2: base.eval.v1.EvalPlatformServiceGetPolicyResponse.current:type_name -> base.eval.v1.AssetView
+	71,  // 3: base.eval.v1.EvalPlatformServiceGetPolicyResponse.draft:type_name -> base.eval.v1.AssetView
+	71,  // 4: base.eval.v1.EvalPlatformServiceGetPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
+	72,  // 5: base.eval.v1.EvalPlatformServicePreviewPolicyRequest.rules:type_name -> base.eval.v1.Rule
+	71,  // 6: base.eval.v1.EvalPlatformServicePreviewPolicyResponse.floor:type_name -> base.eval.v1.AssetView
+	71,  // 7: base.eval.v1.EvalPlatformServicePreviewPolicyResponse.current:type_name -> base.eval.v1.AssetView
+	71,  // 8: base.eval.v1.EvalPlatformServicePreviewPolicyResponse.draft:type_name -> base.eval.v1.AssetView
+	71,  // 9: base.eval.v1.EvalPlatformServicePreviewPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
+	72,  // 10: base.eval.v1.EvalPlatformServiceApplyPolicyRequest.rules:type_name -> base.eval.v1.Rule
+	71,  // 11: base.eval.v1.EvalPlatformServiceApplyPolicyResponse.floor:type_name -> base.eval.v1.AssetView
+	71,  // 12: base.eval.v1.EvalPlatformServiceApplyPolicyResponse.current:type_name -> base.eval.v1.AssetView
+	71,  // 13: base.eval.v1.EvalPlatformServiceApplyPolicyResponse.draft:type_name -> base.eval.v1.AssetView
+	71,  // 14: base.eval.v1.EvalPlatformServiceApplyPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
+	71,  // 15: base.eval.v1.EvalPlatformServiceListAssetsResponse.data:type_name -> base.eval.v1.AssetView
+	73,  // 16: base.eval.v1.EvalPlatformServiceGetAssetResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 17: base.eval.v1.EvalPlatformServiceGetAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 18: base.eval.v1.EvalPlatformServiceGetAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	76,  // 19: base.eval.v1.EvalPlatformServiceSaveAssetDraftRequest.guard:type_name -> base.eval.v1.AssetCommand
+	74,  // 20: base.eval.v1.EvalPlatformServiceSaveAssetDraftRequest.spec:type_name -> base.eval.v1.AssetSpec
+	73,  // 21: base.eval.v1.EvalPlatformServiceSaveAssetDraftResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 22: base.eval.v1.EvalPlatformServiceSaveAssetDraftResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 23: base.eval.v1.EvalPlatformServiceSaveAssetDraftResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	73,  // 24: base.eval.v1.EvalPlatformServicePublishAssetRequest.key:type_name -> base.eval.v1.AssetKey
+	73,  // 25: base.eval.v1.EvalPlatformServicePublishAssetResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 26: base.eval.v1.EvalPlatformServicePublishAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 27: base.eval.v1.EvalPlatformServicePublishAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	73,  // 28: base.eval.v1.EvalPlatformServiceActivateAssetVersionRequest.key:type_name -> base.eval.v1.AssetKey
+	73,  // 29: base.eval.v1.EvalPlatformServiceActivateAssetVersionResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 30: base.eval.v1.EvalPlatformServiceActivateAssetVersionResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 31: base.eval.v1.EvalPlatformServiceActivateAssetVersionResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	73,  // 32: base.eval.v1.EvalPlatformServiceEnableAssetRequest.key:type_name -> base.eval.v1.AssetKey
+	73,  // 33: base.eval.v1.EvalPlatformServiceEnableAssetResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 34: base.eval.v1.EvalPlatformServiceEnableAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 35: base.eval.v1.EvalPlatformServiceEnableAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	73,  // 36: base.eval.v1.EvalPlatformServiceDisableAssetRequest.key:type_name -> base.eval.v1.AssetKey
+	73,  // 37: base.eval.v1.EvalPlatformServiceDisableAssetResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 38: base.eval.v1.EvalPlatformServiceDisableAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 39: base.eval.v1.EvalPlatformServiceDisableAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	70,  // 40: base.eval.v1.EvalTenantServiceListEvaluationPurposesResponse.data:type_name -> base.eval.v1.EvaluationPurpose
+	71,  // 41: base.eval.v1.EvalTenantServiceGetPolicyResponse.floor:type_name -> base.eval.v1.AssetView
+	71,  // 42: base.eval.v1.EvalTenantServiceGetPolicyResponse.current:type_name -> base.eval.v1.AssetView
+	71,  // 43: base.eval.v1.EvalTenantServiceGetPolicyResponse.draft:type_name -> base.eval.v1.AssetView
+	71,  // 44: base.eval.v1.EvalTenantServiceGetPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
+	72,  // 45: base.eval.v1.EvalTenantServicePreviewPolicyRequest.rules:type_name -> base.eval.v1.Rule
+	71,  // 46: base.eval.v1.EvalTenantServicePreviewPolicyResponse.floor:type_name -> base.eval.v1.AssetView
+	71,  // 47: base.eval.v1.EvalTenantServicePreviewPolicyResponse.current:type_name -> base.eval.v1.AssetView
+	71,  // 48: base.eval.v1.EvalTenantServicePreviewPolicyResponse.draft:type_name -> base.eval.v1.AssetView
+	71,  // 49: base.eval.v1.EvalTenantServicePreviewPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
+	72,  // 50: base.eval.v1.EvalTenantServiceApplyPolicyRequest.rules:type_name -> base.eval.v1.Rule
+	71,  // 51: base.eval.v1.EvalTenantServiceApplyPolicyResponse.floor:type_name -> base.eval.v1.AssetView
+	71,  // 52: base.eval.v1.EvalTenantServiceApplyPolicyResponse.current:type_name -> base.eval.v1.AssetView
+	71,  // 53: base.eval.v1.EvalTenantServiceApplyPolicyResponse.draft:type_name -> base.eval.v1.AssetView
+	71,  // 54: base.eval.v1.EvalTenantServiceApplyPolicyResponse.proposal:type_name -> base.eval.v1.AssetView
+	71,  // 55: base.eval.v1.EvalTenantServiceListAssetsResponse.data:type_name -> base.eval.v1.AssetView
+	73,  // 56: base.eval.v1.EvalTenantServiceGetAssetResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 57: base.eval.v1.EvalTenantServiceGetAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 58: base.eval.v1.EvalTenantServiceGetAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	76,  // 59: base.eval.v1.EvalTenantServiceSaveAssetDraftRequest.guard:type_name -> base.eval.v1.AssetCommand
+	74,  // 60: base.eval.v1.EvalTenantServiceSaveAssetDraftRequest.spec:type_name -> base.eval.v1.AssetSpec
+	73,  // 61: base.eval.v1.EvalTenantServiceSaveAssetDraftResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 62: base.eval.v1.EvalTenantServiceSaveAssetDraftResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 63: base.eval.v1.EvalTenantServiceSaveAssetDraftResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	73,  // 64: base.eval.v1.EvalTenantServicePublishAssetRequest.key:type_name -> base.eval.v1.AssetKey
+	73,  // 65: base.eval.v1.EvalTenantServicePublishAssetResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 66: base.eval.v1.EvalTenantServicePublishAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 67: base.eval.v1.EvalTenantServicePublishAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	73,  // 68: base.eval.v1.EvalTenantServiceActivateAssetVersionRequest.key:type_name -> base.eval.v1.AssetKey
+	73,  // 69: base.eval.v1.EvalTenantServiceActivateAssetVersionResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 70: base.eval.v1.EvalTenantServiceActivateAssetVersionResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 71: base.eval.v1.EvalTenantServiceActivateAssetVersionResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	73,  // 72: base.eval.v1.EvalTenantServiceEnableAssetRequest.key:type_name -> base.eval.v1.AssetKey
+	73,  // 73: base.eval.v1.EvalTenantServiceEnableAssetResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 74: base.eval.v1.EvalTenantServiceEnableAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 75: base.eval.v1.EvalTenantServiceEnableAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	73,  // 76: base.eval.v1.EvalTenantServiceDisableAssetRequest.key:type_name -> base.eval.v1.AssetKey
+	73,  // 77: base.eval.v1.EvalTenantServiceDisableAssetResponse.key:type_name -> base.eval.v1.AssetKey
+	74,  // 78: base.eval.v1.EvalTenantServiceDisableAssetResponse.spec:type_name -> base.eval.v1.AssetSpec
+	75,  // 79: base.eval.v1.EvalTenantServiceDisableAssetResponse.outputs:type_name -> base.eval.v1.MetricDefinition
+	71,  // 80: base.eval.v1.EvalTenantServiceListPublishedAssetsResponse.data:type_name -> base.eval.v1.AssetView
+	77,  // 81: base.eval.v1.EvalTenantServiceWriteSampleRequest.expected:type_name -> base.eval.v1.GoldSpec
+	78,  // 82: base.eval.v1.EvalTenantServiceListSamplesResponse.data:type_name -> base.eval.v1.SampleView
+	79,  // 83: base.eval.v1.EvalTenantServiceReadExpectationResponse.facts:type_name -> base.eval.v1.GoldFact
+	80,  // 84: base.eval.v1.EvalTenantServiceReadExpectationResponse.agent:type_name -> base.eval.v1.AgentGold
+	81,  // 85: base.eval.v1.EvalTenantServiceReadReportResponse.experts:type_name -> base.eval.v1.ExpertComparison
+	82,  // 86: base.eval.v1.EvalTenantServiceReadReportResponse.experiment:type_name -> base.eval.v1.ExperimentState
+	83,  // 87: base.eval.v1.EvalTenantServiceReadReportResponse.indicators:type_name -> base.eval.v1.Indicator
+	84,  // 88: base.eval.v1.EvalTenantServiceReadReportResponse.valid_until:type_name -> google.protobuf.Timestamp
+	85,  // 89: base.eval.v1.EvalTenantServiceReadReportResponse.candidates:type_name -> base.eval.v1.CandidateResult
+	86,  // 90: base.eval.v1.EvalTenantServiceReadReportResponse.pairs:type_name -> base.eval.v1.PairResult
+	84,  // 91: base.eval.v1.EvalTenantServiceNominateAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
+	84,  // 92: base.eval.v1.EvalTenantServiceGetAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
+	84,  // 93: base.eval.v1.EvalTenantServiceRevokeAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
+	84,  // 94: base.eval.v1.EvalTenantServiceGetMyReviewQueueResponse.lease_until:type_name -> google.protobuf.Timestamp
+	84,  // 95: base.eval.v1.EvalTenantServiceClaimReviewResponse.lease_until:type_name -> google.protobuf.Timestamp
+	87,  // 96: base.eval.v1.EvalTenantServiceClaimReviewResponse.rubric:type_name -> base.eval.v1.ReviewRubric
+	88,  // 97: base.eval.v1.EvalTenantServiceClaimReviewResponse.opinions:type_name -> base.eval.v1.ReviewMarks
+	88,  // 98: base.eval.v1.EvalTenantServiceClaimReviewResponse.own:type_name -> base.eval.v1.ReviewMarks
+	84,  // 99: base.eval.v1.EvalTenantServiceClaimReviewResponse.ticket_until:type_name -> google.protobuf.Timestamp
+	88,  // 100: base.eval.v1.EvalTenantServiceSubmitReviewRequest.marks:type_name -> base.eval.v1.ReviewMarks
+	88,  // 101: base.eval.v1.EvalTenantServiceDecideReviewRequest.marks:type_name -> base.eval.v1.ReviewMarks
+	102, // [102:102] is the sub-list for method output_type
+	102, // [102:102] is the sub-list for method input_type
+	102, // [102:102] is the sub-list for extension type_name
+	102, // [102:102] is the sub-list for extension extendee
+	0,   // [0:102] is the sub-list for field type_name
 }
 
 func init() { file_base_eval_v1_message_command_auto_proto_init() }
@@ -6433,7 +6570,7 @@ func file_base_eval_v1_message_command_auto_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_eval_v1_message_command_auto_proto_rawDesc), len(file_base_eval_v1_message_command_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   68,
+			NumMessages:   70,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

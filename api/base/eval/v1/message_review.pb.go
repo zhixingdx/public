@@ -26,6 +26,122 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 仅从当前会话取得单位、渠道和评阅员工。此操作不领卷、不续期、不签发票据。
+type ReviewQueueRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReviewQueueRequest) Reset() {
+	*x = ReviewQueueRequest{}
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReviewQueueRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReviewQueueRequest) ProtoMessage() {}
+
+func (x *ReviewQueueRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReviewQueueRequest.ProtoReflect.Descriptor instead.
+func (*ReviewQueueRequest) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{0}
+}
+
+// 按显式领取的顺序提示本人下一项。未领取前不披露任务代号、数量或匿名材料。
+type ReviewQueue struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// none 无可处理事项，claim 可领取，resume 重开独立评阅，decide 重开仲裁。
+	NextAction string `protobuf:"bytes,1,opt,name=next_action,json=nextAction,proto3" json:"next_action,omitempty"`
+	// 仅本人已领取且租约有效时返回。用于跨设备重开和检查本机阅卷是否已失效。
+	Task          string                 `protobuf:"bytes,2,opt,name=task,proto3" json:"task,omitempty"`
+	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	LeaseUntil    *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=lease_until,json=leaseUntil,proto3" json:"lease_until,omitempty"`
+	Opened        bool                   `protobuf:"varint,5,opt,name=opened,proto3" json:"opened,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReviewQueue) Reset() {
+	*x = ReviewQueue{}
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReviewQueue) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReviewQueue) ProtoMessage() {}
+
+func (x *ReviewQueue) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReviewQueue.ProtoReflect.Descriptor instead.
+func (*ReviewQueue) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ReviewQueue) GetNextAction() string {
+	if x != nil {
+		return x.NextAction
+	}
+	return ""
+}
+
+func (x *ReviewQueue) GetTask() string {
+	if x != nil {
+		return x.Task
+	}
+	return ""
+}
+
+func (x *ReviewQueue) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *ReviewQueue) GetLeaseUntil() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LeaseUntil
+	}
+	return nil
+}
+
+func (x *ReviewQueue) GetOpened() bool {
+	if x != nil {
+		return x.Opened
+	}
+	return false
+}
+
 // 不指定任务时优先重开本人已领席位。代号仅在本人授权范围内有效。
 type ReviewClaimRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -36,7 +152,7 @@ type ReviewClaimRequest struct {
 
 func (x *ReviewClaimRequest) Reset() {
 	*x = ReviewClaimRequest{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[0]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -48,7 +164,7 @@ func (x *ReviewClaimRequest) String() string {
 func (*ReviewClaimRequest) ProtoMessage() {}
 
 func (x *ReviewClaimRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[0]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -61,7 +177,7 @@ func (x *ReviewClaimRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewClaimRequest.ProtoReflect.Descriptor instead.
 func (*ReviewClaimRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{0}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *ReviewClaimRequest) GetTask() string {
@@ -86,14 +202,16 @@ type ReviewTask struct {
 	Contract string       `protobuf:"bytes,8,opt,name=contract,proto3" json:"contract,omitempty"`
 	Audience string       `protobuf:"bytes,9,opt,name=audience,proto3" json:"audience,omitempty"`
 	// 已分配任务的评阅格式，不要求独立评阅人另有目录权限。
-	Profile       string `protobuf:"bytes,10,opt,name=profile,proto3" json:"profile,omitempty"`
+	Profile string `protobuf:"bytes,10,opt,name=profile,proto3" json:"profile,omitempty"`
+	// 票据过期后需显式重开，不影响已开卷的评阅租约。
+	TicketUntil   *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=ticket_until,json=ticketUntil,proto3" json:"ticket_until,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReviewTask) Reset() {
 	*x = ReviewTask{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[1]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -105,7 +223,7 @@ func (x *ReviewTask) String() string {
 func (*ReviewTask) ProtoMessage() {}
 
 func (x *ReviewTask) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[1]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -118,7 +236,7 @@ func (x *ReviewTask) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewTask.ProtoReflect.Descriptor instead.
 func (*ReviewTask) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{1}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ReviewTask) GetTask() string {
@@ -191,6 +309,13 @@ func (x *ReviewTask) GetProfile() string {
 	return ""
 }
 
+func (x *ReviewTask) GetTicketUntil() *timestamppb.Timestamp {
+	if x != nil {
+		return x.TicketUntil
+	}
+	return nil
+}
+
 type ReviewSubmission struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
 	Task     string                 `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
@@ -204,7 +329,7 @@ type ReviewSubmission struct {
 
 func (x *ReviewSubmission) Reset() {
 	*x = ReviewSubmission{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[2]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -216,7 +341,7 @@ func (x *ReviewSubmission) String() string {
 func (*ReviewSubmission) ProtoMessage() {}
 
 func (x *ReviewSubmission) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[2]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -229,7 +354,7 @@ func (x *ReviewSubmission) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewSubmission.ProtoReflect.Descriptor instead.
 func (*ReviewSubmission) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{2}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ReviewSubmission) GetTask() string {
@@ -271,7 +396,7 @@ type ReviewWithdrawal struct {
 
 func (x *ReviewWithdrawal) Reset() {
 	*x = ReviewWithdrawal{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[3]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -283,7 +408,7 @@ func (x *ReviewWithdrawal) String() string {
 func (*ReviewWithdrawal) ProtoMessage() {}
 
 func (x *ReviewWithdrawal) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[3]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -296,7 +421,7 @@ func (x *ReviewWithdrawal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewWithdrawal.ProtoReflect.Descriptor instead.
 func (*ReviewWithdrawal) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{3}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ReviewWithdrawal) GetTask() string {
@@ -331,7 +456,7 @@ type ReviewTicketRequest struct {
 
 func (x *ReviewTicketRequest) Reset() {
 	*x = ReviewTicketRequest{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[4]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -343,7 +468,7 @@ func (x *ReviewTicketRequest) String() string {
 func (*ReviewTicketRequest) ProtoMessage() {}
 
 func (x *ReviewTicketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[4]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -356,7 +481,7 @@ func (x *ReviewTicketRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewTicketRequest.ProtoReflect.Descriptor instead.
 func (*ReviewTicketRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{4}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ReviewTicketRequest) GetPrincipal() *Principal {
@@ -389,7 +514,7 @@ type ReviewGrant struct {
 
 func (x *ReviewGrant) Reset() {
 	*x = ReviewGrant{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[5]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -401,7 +526,7 @@ func (x *ReviewGrant) String() string {
 func (*ReviewGrant) ProtoMessage() {}
 
 func (x *ReviewGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[5]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -414,7 +539,7 @@ func (x *ReviewGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewGrant.ProtoReflect.Descriptor instead.
 func (*ReviewGrant) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{5}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ReviewGrant) GetExperimentId() string {
@@ -478,7 +603,7 @@ type ReviewMaterialKey struct {
 
 func (x *ReviewMaterialKey) Reset() {
 	*x = ReviewMaterialKey{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[6]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -490,7 +615,7 @@ func (x *ReviewMaterialKey) String() string {
 func (*ReviewMaterialKey) ProtoMessage() {}
 
 func (x *ReviewMaterialKey) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[6]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -503,7 +628,7 @@ func (x *ReviewMaterialKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewMaterialKey.ProtoReflect.Descriptor instead.
 func (*ReviewMaterialKey) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{6}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ReviewMaterialKey) GetExperimentId() string {
@@ -545,7 +670,7 @@ type ReviewMaterialsRequest struct {
 
 func (x *ReviewMaterialsRequest) Reset() {
 	*x = ReviewMaterialsRequest{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[7]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -557,7 +682,7 @@ func (x *ReviewMaterialsRequest) String() string {
 func (*ReviewMaterialsRequest) ProtoMessage() {}
 
 func (x *ReviewMaterialsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[7]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -570,7 +695,7 @@ func (x *ReviewMaterialsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewMaterialsRequest.ProtoReflect.Descriptor instead.
 func (*ReviewMaterialsRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{7}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ReviewMaterialsRequest) GetPrincipal() *Principal {
@@ -596,7 +721,7 @@ type ReviewMaterialsReply struct {
 
 func (x *ReviewMaterialsReply) Reset() {
 	*x = ReviewMaterialsReply{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[8]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -608,7 +733,7 @@ func (x *ReviewMaterialsReply) String() string {
 func (*ReviewMaterialsReply) ProtoMessage() {}
 
 func (x *ReviewMaterialsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[8]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -621,7 +746,7 @@ func (x *ReviewMaterialsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewMaterialsReply.ProtoReflect.Descriptor instead.
 func (*ReviewMaterialsReply) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{8}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ReviewMaterialsReply) GetClosedItemIds() []string {
@@ -647,7 +772,7 @@ type PreviewReviewTicketResponse struct {
 
 func (x *PreviewReviewTicketResponse) Reset() {
 	*x = PreviewReviewTicketResponse{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[9]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -659,7 +784,7 @@ func (x *PreviewReviewTicketResponse) String() string {
 func (*PreviewReviewTicketResponse) ProtoMessage() {}
 
 func (x *PreviewReviewTicketResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[9]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -672,7 +797,7 @@ func (x *PreviewReviewTicketResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewReviewTicketResponse.ProtoReflect.Descriptor instead.
 func (*PreviewReviewTicketResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{9}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *PreviewReviewTicketResponse) GetExperimentId() string {
@@ -735,7 +860,7 @@ type PreviewReviewTicketRequest struct {
 
 func (x *PreviewReviewTicketRequest) Reset() {
 	*x = PreviewReviewTicketRequest{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[10]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -747,7 +872,7 @@ func (x *PreviewReviewTicketRequest) String() string {
 func (*PreviewReviewTicketRequest) ProtoMessage() {}
 
 func (x *PreviewReviewTicketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[10]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -760,7 +885,7 @@ func (x *PreviewReviewTicketRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewReviewTicketRequest.ProtoReflect.Descriptor instead.
 func (*PreviewReviewTicketRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{10}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *PreviewReviewTicketRequest) GetPrincipal() *Principal {
@@ -793,7 +918,7 @@ type ConsumeReviewTicketResponse struct {
 
 func (x *ConsumeReviewTicketResponse) Reset() {
 	*x = ConsumeReviewTicketResponse{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[11]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -805,7 +930,7 @@ func (x *ConsumeReviewTicketResponse) String() string {
 func (*ConsumeReviewTicketResponse) ProtoMessage() {}
 
 func (x *ConsumeReviewTicketResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[11]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -818,7 +943,7 @@ func (x *ConsumeReviewTicketResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsumeReviewTicketResponse.ProtoReflect.Descriptor instead.
 func (*ConsumeReviewTicketResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{11}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ConsumeReviewTicketResponse) GetExperimentId() string {
@@ -881,7 +1006,7 @@ type ConsumeReviewTicketRequest struct {
 
 func (x *ConsumeReviewTicketRequest) Reset() {
 	*x = ConsumeReviewTicketRequest{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[12]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -893,7 +1018,7 @@ func (x *ConsumeReviewTicketRequest) String() string {
 func (*ConsumeReviewTicketRequest) ProtoMessage() {}
 
 func (x *ConsumeReviewTicketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[12]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -906,7 +1031,7 @@ func (x *ConsumeReviewTicketRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsumeReviewTicketRequest.ProtoReflect.Descriptor instead.
 func (*ConsumeReviewTicketRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{12}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ConsumeReviewTicketRequest) GetPrincipal() *Principal {
@@ -933,7 +1058,7 @@ type CheckReviewMaterialsResponse struct {
 
 func (x *CheckReviewMaterialsResponse) Reset() {
 	*x = CheckReviewMaterialsResponse{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[13]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -945,7 +1070,7 @@ func (x *CheckReviewMaterialsResponse) String() string {
 func (*CheckReviewMaterialsResponse) ProtoMessage() {}
 
 func (x *CheckReviewMaterialsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[13]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -958,7 +1083,7 @@ func (x *CheckReviewMaterialsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckReviewMaterialsResponse.ProtoReflect.Descriptor instead.
 func (*CheckReviewMaterialsResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{13}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CheckReviewMaterialsResponse) GetClosedItemIds() []string {
@@ -979,7 +1104,7 @@ type CheckReviewMaterialsRequest struct {
 
 func (x *CheckReviewMaterialsRequest) Reset() {
 	*x = CheckReviewMaterialsRequest{}
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[14]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -991,7 +1116,7 @@ func (x *CheckReviewMaterialsRequest) String() string {
 func (*CheckReviewMaterialsRequest) ProtoMessage() {}
 
 func (x *CheckReviewMaterialsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_review_proto_msgTypes[14]
+	mi := &file_base_eval_v1_message_review_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1004,7 +1129,7 @@ func (x *CheckReviewMaterialsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckReviewMaterialsRequest.ProtoReflect.Descriptor instead.
 func (*CheckReviewMaterialsRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{14}
+	return file_base_eval_v1_message_review_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *CheckReviewMaterialsRequest) GetPrincipal() *Principal {
@@ -1025,9 +1150,18 @@ var File_base_eval_v1_message_review_proto protoreflect.FileDescriptor
 
 const file_base_eval_v1_message_review_proto_rawDesc = "" +
 	"\n" +
-	"!base/eval/v1/message_review.proto\x12\fbase.eval.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fbase/eval/v1/message_eval.proto\"1\n" +
+	"!base/eval/v1/message_review.proto\x12\fbase.eval.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fbase/eval/v1/message_eval.proto\"\x14\n" +
+	"\x12ReviewQueueRequest\"\xb3\x01\n" +
+	"\vReviewQueue\x12\x1f\n" +
+	"\vnext_action\x18\x01 \x01(\tR\n" +
+	"nextAction\x12\x12\n" +
+	"\x04task\x18\x02 \x01(\tR\x04task\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12;\n" +
+	"\vlease_until\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"leaseUntil\x12\x16\n" +
+	"\x06opened\x18\x05 \x01(\bR\x06opened\"1\n" +
 	"\x12ReviewClaimRequest\x12\x1b\n" +
-	"\x04task\x18\x01 \x01(\tB\a\xbaH\x04r\x02(@R\x04task\"\xfb\x02\n" +
+	"\x04task\x18\x01 \x01(\tB\a\xbaH\x04r\x02(@R\x04task\"\xba\x03\n" +
 	"\n" +
 	"ReviewTask\x12\x12\n" +
 	"\x04task\x18\x01 \x01(\tR\x04task\x12\x1a\n" +
@@ -1041,7 +1175,8 @@ const file_base_eval_v1_message_review_proto_rawDesc = "" +
 	"\bcontract\x18\b \x01(\tR\bcontract\x12\x1a\n" +
 	"\baudience\x18\t \x01(\tR\baudience\x12\x18\n" +
 	"\aprofile\x18\n" +
-	" \x01(\tR\aprofile\"\xda\x01\n" +
+	" \x01(\tR\aprofile\x12=\n" +
+	"\fticket_until\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vticketUntil\"\xda\x01\n" +
 	"\x10ReviewSubmission\x12)\n" +
 	"\x04task\x18\x01 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x04task\x12#\n" +
 	"\brevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\brevision\x127\n" +
@@ -1118,49 +1253,53 @@ func file_base_eval_v1_message_review_proto_rawDescGZIP() []byte {
 	return file_base_eval_v1_message_review_proto_rawDescData
 }
 
-var file_base_eval_v1_message_review_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_base_eval_v1_message_review_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_base_eval_v1_message_review_proto_goTypes = []any{
-	(*ReviewClaimRequest)(nil),           // 0: base.eval.v1.ReviewClaimRequest
-	(*ReviewTask)(nil),                   // 1: base.eval.v1.ReviewTask
-	(*ReviewSubmission)(nil),             // 2: base.eval.v1.ReviewSubmission
-	(*ReviewWithdrawal)(nil),             // 3: base.eval.v1.ReviewWithdrawal
-	(*ReviewTicketRequest)(nil),          // 4: base.eval.v1.ReviewTicketRequest
-	(*ReviewGrant)(nil),                  // 5: base.eval.v1.ReviewGrant
-	(*ReviewMaterialKey)(nil),            // 6: base.eval.v1.ReviewMaterialKey
-	(*ReviewMaterialsRequest)(nil),       // 7: base.eval.v1.ReviewMaterialsRequest
-	(*ReviewMaterialsReply)(nil),         // 8: base.eval.v1.ReviewMaterialsReply
-	(*PreviewReviewTicketResponse)(nil),  // 9: base.eval.v1.PreviewReviewTicketResponse
-	(*PreviewReviewTicketRequest)(nil),   // 10: base.eval.v1.PreviewReviewTicketRequest
-	(*ConsumeReviewTicketResponse)(nil),  // 11: base.eval.v1.ConsumeReviewTicketResponse
-	(*ConsumeReviewTicketRequest)(nil),   // 12: base.eval.v1.ConsumeReviewTicketRequest
-	(*CheckReviewMaterialsResponse)(nil), // 13: base.eval.v1.CheckReviewMaterialsResponse
-	(*CheckReviewMaterialsRequest)(nil),  // 14: base.eval.v1.CheckReviewMaterialsRequest
-	(*timestamppb.Timestamp)(nil),        // 15: google.protobuf.Timestamp
-	(*ReviewRubric)(nil),                 // 16: base.eval.v1.ReviewRubric
-	(*ReviewMarks)(nil),                  // 17: base.eval.v1.ReviewMarks
-	(*Principal)(nil),                    // 18: base.eval.v1.Principal
+	(*ReviewQueueRequest)(nil),           // 0: base.eval.v1.ReviewQueueRequest
+	(*ReviewQueue)(nil),                  // 1: base.eval.v1.ReviewQueue
+	(*ReviewClaimRequest)(nil),           // 2: base.eval.v1.ReviewClaimRequest
+	(*ReviewTask)(nil),                   // 3: base.eval.v1.ReviewTask
+	(*ReviewSubmission)(nil),             // 4: base.eval.v1.ReviewSubmission
+	(*ReviewWithdrawal)(nil),             // 5: base.eval.v1.ReviewWithdrawal
+	(*ReviewTicketRequest)(nil),          // 6: base.eval.v1.ReviewTicketRequest
+	(*ReviewGrant)(nil),                  // 7: base.eval.v1.ReviewGrant
+	(*ReviewMaterialKey)(nil),            // 8: base.eval.v1.ReviewMaterialKey
+	(*ReviewMaterialsRequest)(nil),       // 9: base.eval.v1.ReviewMaterialsRequest
+	(*ReviewMaterialsReply)(nil),         // 10: base.eval.v1.ReviewMaterialsReply
+	(*PreviewReviewTicketResponse)(nil),  // 11: base.eval.v1.PreviewReviewTicketResponse
+	(*PreviewReviewTicketRequest)(nil),   // 12: base.eval.v1.PreviewReviewTicketRequest
+	(*ConsumeReviewTicketResponse)(nil),  // 13: base.eval.v1.ConsumeReviewTicketResponse
+	(*ConsumeReviewTicketRequest)(nil),   // 14: base.eval.v1.ConsumeReviewTicketRequest
+	(*CheckReviewMaterialsResponse)(nil), // 15: base.eval.v1.CheckReviewMaterialsResponse
+	(*CheckReviewMaterialsRequest)(nil),  // 16: base.eval.v1.CheckReviewMaterialsRequest
+	(*timestamppb.Timestamp)(nil),        // 17: google.protobuf.Timestamp
+	(*ReviewRubric)(nil),                 // 18: base.eval.v1.ReviewRubric
+	(*ReviewMarks)(nil),                  // 19: base.eval.v1.ReviewMarks
+	(*Principal)(nil),                    // 20: base.eval.v1.Principal
 }
 var file_base_eval_v1_message_review_proto_depIdxs = []int32{
-	15, // 0: base.eval.v1.ReviewTask.lease_until:type_name -> google.protobuf.Timestamp
-	16, // 1: base.eval.v1.ReviewTask.rubric:type_name -> base.eval.v1.ReviewRubric
-	17, // 2: base.eval.v1.ReviewTask.opinions:type_name -> base.eval.v1.ReviewMarks
-	17, // 3: base.eval.v1.ReviewTask.own:type_name -> base.eval.v1.ReviewMarks
-	17, // 4: base.eval.v1.ReviewSubmission.marks:type_name -> base.eval.v1.ReviewMarks
-	18, // 5: base.eval.v1.ReviewTicketRequest.principal:type_name -> base.eval.v1.Principal
-	15, // 6: base.eval.v1.ReviewGrant.expires_at:type_name -> google.protobuf.Timestamp
-	18, // 7: base.eval.v1.ReviewMaterialsRequest.principal:type_name -> base.eval.v1.Principal
-	6,  // 8: base.eval.v1.ReviewMaterialsRequest.data:type_name -> base.eval.v1.ReviewMaterialKey
-	15, // 9: base.eval.v1.PreviewReviewTicketResponse.expires_at:type_name -> google.protobuf.Timestamp
-	18, // 10: base.eval.v1.PreviewReviewTicketRequest.principal:type_name -> base.eval.v1.Principal
-	15, // 11: base.eval.v1.ConsumeReviewTicketResponse.expires_at:type_name -> google.protobuf.Timestamp
-	18, // 12: base.eval.v1.ConsumeReviewTicketRequest.principal:type_name -> base.eval.v1.Principal
-	18, // 13: base.eval.v1.CheckReviewMaterialsRequest.principal:type_name -> base.eval.v1.Principal
-	6,  // 14: base.eval.v1.CheckReviewMaterialsRequest.data:type_name -> base.eval.v1.ReviewMaterialKey
-	15, // [15:15] is the sub-list for method output_type
-	15, // [15:15] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	17, // 0: base.eval.v1.ReviewQueue.lease_until:type_name -> google.protobuf.Timestamp
+	17, // 1: base.eval.v1.ReviewTask.lease_until:type_name -> google.protobuf.Timestamp
+	18, // 2: base.eval.v1.ReviewTask.rubric:type_name -> base.eval.v1.ReviewRubric
+	19, // 3: base.eval.v1.ReviewTask.opinions:type_name -> base.eval.v1.ReviewMarks
+	19, // 4: base.eval.v1.ReviewTask.own:type_name -> base.eval.v1.ReviewMarks
+	17, // 5: base.eval.v1.ReviewTask.ticket_until:type_name -> google.protobuf.Timestamp
+	19, // 6: base.eval.v1.ReviewSubmission.marks:type_name -> base.eval.v1.ReviewMarks
+	20, // 7: base.eval.v1.ReviewTicketRequest.principal:type_name -> base.eval.v1.Principal
+	17, // 8: base.eval.v1.ReviewGrant.expires_at:type_name -> google.protobuf.Timestamp
+	20, // 9: base.eval.v1.ReviewMaterialsRequest.principal:type_name -> base.eval.v1.Principal
+	8,  // 10: base.eval.v1.ReviewMaterialsRequest.data:type_name -> base.eval.v1.ReviewMaterialKey
+	17, // 11: base.eval.v1.PreviewReviewTicketResponse.expires_at:type_name -> google.protobuf.Timestamp
+	20, // 12: base.eval.v1.PreviewReviewTicketRequest.principal:type_name -> base.eval.v1.Principal
+	17, // 13: base.eval.v1.ConsumeReviewTicketResponse.expires_at:type_name -> google.protobuf.Timestamp
+	20, // 14: base.eval.v1.ConsumeReviewTicketRequest.principal:type_name -> base.eval.v1.Principal
+	20, // 15: base.eval.v1.CheckReviewMaterialsRequest.principal:type_name -> base.eval.v1.Principal
+	8,  // 16: base.eval.v1.CheckReviewMaterialsRequest.data:type_name -> base.eval.v1.ReviewMaterialKey
+	17, // [17:17] is the sub-list for method output_type
+	17, // [17:17] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_base_eval_v1_message_review_proto_init() }
@@ -1175,7 +1314,7 @@ func file_base_eval_v1_message_review_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_eval_v1_message_review_proto_rawDesc), len(file_base_eval_v1_message_review_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   15,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

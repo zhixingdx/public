@@ -28,7 +28,7 @@ var File_base_eval_v1_service_tenant_proto protoreflect.FileDescriptor
 
 const file_base_eval_v1_service_tenant_proto_rawDesc = "" +
 	"\n" +
-	"!base/eval/v1/service_tenant.proto\x12\fbase.eval.v1\x1a\x19apicommon/v1/access.proto\x1a\x1fbase/eval/v1/message_auto.proto\x1a'base/eval/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\xc1#\n" +
+	"!base/eval/v1/service_tenant.proto\x12\fbase.eval.v1\x1a\x19apicommon/v1/access.proto\x1a\x1fbase/eval/v1/message_auto.proto\x1a'base/eval/v1/message_command_auto.proto\x1a\x1cgoogle/api/annotations.proto2\x82%\n" +
 	"\x11EvalTenantService\x12\xc4\x01\n" +
 	"\x06Health\x12,.base.eval.v1.EvalTenantServiceHealthRequest\x1a-.base.eval.v1.EvalTenantServiceHealthResponse\"]\x90\x02\x01\x8a\xb5\x18\x04\b\x03\x10\x04\x82\xd3\xe4\x93\x02LZ)B'\n" +
 	"\x04HEAD\x12\x1f/api/tenant/v1/base/eval/health\x12\x1f/api/tenant/v1/base/eval/health\x12\xd3\x01\n" +
@@ -52,7 +52,8 @@ const file_base_eval_v1_service_tenant_proto_rawDesc = "" +
 	"ReadReport\x120.base.eval.v1.EvalTenantServiceReadReportRequest\x1a1.base.eval.v1.EvalTenantServiceReadReportResponse\"8\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02*:\x01*\"%/api/tenant/v1/base/eval/reports:read\x12\xcf\x01\n" +
 	"\x13NominateAttestation\x129.base.eval.v1.EvalTenantServiceNominateAttestationRequest\x1a:.base.eval.v1.EvalTenantServiceNominateAttestationResponse\"A\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x023:\x01*\"./api/tenant/v1/base/eval/attestations:nominate\x12\xbe\x01\n" +
 	"\x0eGetAttestation\x124.base.eval.v1.EvalTenantServiceGetAttestationRequest\x1a5.base.eval.v1.EvalTenantServiceGetAttestationResponse\"?\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02.\x12,/api/tenant/v1/base/eval/attestations:lookup\x12\xc7\x01\n" +
-	"\x11RevokeAttestation\x127.base.eval.v1.EvalTenantServiceRevokeAttestationRequest\x1a8.base.eval.v1.EvalTenantServiceRevokeAttestationResponse\"?\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021:\x01*\",/api/tenant/v1/base/eval/attestations:revoke\x12\xaf\x01\n" +
+	"\x11RevokeAttestation\x127.base.eval.v1.EvalTenantServiceRevokeAttestationRequest\x1a8.base.eval.v1.EvalTenantServiceRevokeAttestationResponse\"?\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x021:\x01*\",/api/tenant/v1/base/eval/attestations:revoke\x12\xbe\x01\n" +
+	"\x10GetMyReviewQueue\x126.base.eval.v1.EvalTenantServiceGetMyReviewQueueRequest\x1a7.base.eval.v1.EvalTenantServiceGetMyReviewQueueResponse\"9\x90\x02\x01\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02(\x12&/api/tenant/v1/base/eval/reviews/queue\x12\xaf\x01\n" +
 	"\vClaimReview\x121.base.eval.v1.EvalTenantServiceClaimReviewRequest\x1a2.base.eval.v1.EvalTenantServiceClaimReviewResponse\"9\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02+:\x01*\"&/api/tenant/v1/base/eval/reviews:claim\x12\xb3\x01\n" +
 	"\fSubmitReview\x122.base.eval.v1.EvalTenantServiceSubmitReviewRequest\x1a3.base.eval.v1.EvalTenantServiceSubmitReviewResponse\":\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02,:\x01*\"'/api/tenant/v1/base/eval/reviews:submit\x12\xb3\x01\n" +
 	"\fDecideReview\x122.base.eval.v1.EvalTenantServiceDecideReviewRequest\x1a3.base.eval.v1.EvalTenantServiceDecideReviewResponse\":\x8a\xb5\x18\x04\b\x01\x10\x02\x82\xd3\xe4\x93\x02,:\x01*\"'/api/tenant/v1/base/eval/reviews:decide\x12\xbb\x01\n" +
@@ -79,34 +80,36 @@ var file_base_eval_v1_service_tenant_proto_goTypes = []any{
 	(*EvalTenantServiceNominateAttestationRequest)(nil),     // 17: base.eval.v1.EvalTenantServiceNominateAttestationRequest
 	(*EvalTenantServiceGetAttestationRequest)(nil),          // 18: base.eval.v1.EvalTenantServiceGetAttestationRequest
 	(*EvalTenantServiceRevokeAttestationRequest)(nil),       // 19: base.eval.v1.EvalTenantServiceRevokeAttestationRequest
-	(*EvalTenantServiceClaimReviewRequest)(nil),             // 20: base.eval.v1.EvalTenantServiceClaimReviewRequest
-	(*EvalTenantServiceSubmitReviewRequest)(nil),            // 21: base.eval.v1.EvalTenantServiceSubmitReviewRequest
-	(*EvalTenantServiceDecideReviewRequest)(nil),            // 22: base.eval.v1.EvalTenantServiceDecideReviewRequest
-	(*EvalTenantServiceWithdrawReviewRequest)(nil),          // 23: base.eval.v1.EvalTenantServiceWithdrawReviewRequest
-	(*EvalTenantServiceHealthResponse)(nil),                 // 24: base.eval.v1.EvalTenantServiceHealthResponse
-	(*EvalTenantServiceListEvaluationPurposesResponse)(nil), // 25: base.eval.v1.EvalTenantServiceListEvaluationPurposesResponse
-	(*EvalTenantServiceGetPolicyResponse)(nil),              // 26: base.eval.v1.EvalTenantServiceGetPolicyResponse
-	(*EvalTenantServicePreviewPolicyResponse)(nil),          // 27: base.eval.v1.EvalTenantServicePreviewPolicyResponse
-	(*EvalTenantServiceApplyPolicyResponse)(nil),            // 28: base.eval.v1.EvalTenantServiceApplyPolicyResponse
-	(*EvalTenantServiceListAssetsResponse)(nil),             // 29: base.eval.v1.EvalTenantServiceListAssetsResponse
-	(*EvalTenantServiceGetAssetResponse)(nil),               // 30: base.eval.v1.EvalTenantServiceGetAssetResponse
-	(*EvalTenantServiceSaveAssetDraftResponse)(nil),         // 31: base.eval.v1.EvalTenantServiceSaveAssetDraftResponse
-	(*EvalTenantServicePublishAssetResponse)(nil),           // 32: base.eval.v1.EvalTenantServicePublishAssetResponse
-	(*EvalTenantServiceActivateAssetVersionResponse)(nil),   // 33: base.eval.v1.EvalTenantServiceActivateAssetVersionResponse
-	(*EvalTenantServiceEnableAssetResponse)(nil),            // 34: base.eval.v1.EvalTenantServiceEnableAssetResponse
-	(*EvalTenantServiceDisableAssetResponse)(nil),           // 35: base.eval.v1.EvalTenantServiceDisableAssetResponse
-	(*EvalTenantServiceListPublishedAssetsResponse)(nil),    // 36: base.eval.v1.EvalTenantServiceListPublishedAssetsResponse
-	(*EvalTenantServiceWriteSampleResponse)(nil),            // 37: base.eval.v1.EvalTenantServiceWriteSampleResponse
-	(*EvalTenantServiceListSamplesResponse)(nil),            // 38: base.eval.v1.EvalTenantServiceListSamplesResponse
-	(*EvalTenantServiceReadExpectationResponse)(nil),        // 39: base.eval.v1.EvalTenantServiceReadExpectationResponse
-	(*EvalTenantServiceReadReportResponse)(nil),             // 40: base.eval.v1.EvalTenantServiceReadReportResponse
-	(*EvalTenantServiceNominateAttestationResponse)(nil),    // 41: base.eval.v1.EvalTenantServiceNominateAttestationResponse
-	(*EvalTenantServiceGetAttestationResponse)(nil),         // 42: base.eval.v1.EvalTenantServiceGetAttestationResponse
-	(*EvalTenantServiceRevokeAttestationResponse)(nil),      // 43: base.eval.v1.EvalTenantServiceRevokeAttestationResponse
-	(*EvalTenantServiceClaimReviewResponse)(nil),            // 44: base.eval.v1.EvalTenantServiceClaimReviewResponse
-	(*EvalTenantServiceSubmitReviewResponse)(nil),           // 45: base.eval.v1.EvalTenantServiceSubmitReviewResponse
-	(*EvalTenantServiceDecideReviewResponse)(nil),           // 46: base.eval.v1.EvalTenantServiceDecideReviewResponse
-	(*EvalTenantServiceWithdrawReviewResponse)(nil),         // 47: base.eval.v1.EvalTenantServiceWithdrawReviewResponse
+	(*EvalTenantServiceGetMyReviewQueueRequest)(nil),        // 20: base.eval.v1.EvalTenantServiceGetMyReviewQueueRequest
+	(*EvalTenantServiceClaimReviewRequest)(nil),             // 21: base.eval.v1.EvalTenantServiceClaimReviewRequest
+	(*EvalTenantServiceSubmitReviewRequest)(nil),            // 22: base.eval.v1.EvalTenantServiceSubmitReviewRequest
+	(*EvalTenantServiceDecideReviewRequest)(nil),            // 23: base.eval.v1.EvalTenantServiceDecideReviewRequest
+	(*EvalTenantServiceWithdrawReviewRequest)(nil),          // 24: base.eval.v1.EvalTenantServiceWithdrawReviewRequest
+	(*EvalTenantServiceHealthResponse)(nil),                 // 25: base.eval.v1.EvalTenantServiceHealthResponse
+	(*EvalTenantServiceListEvaluationPurposesResponse)(nil), // 26: base.eval.v1.EvalTenantServiceListEvaluationPurposesResponse
+	(*EvalTenantServiceGetPolicyResponse)(nil),              // 27: base.eval.v1.EvalTenantServiceGetPolicyResponse
+	(*EvalTenantServicePreviewPolicyResponse)(nil),          // 28: base.eval.v1.EvalTenantServicePreviewPolicyResponse
+	(*EvalTenantServiceApplyPolicyResponse)(nil),            // 29: base.eval.v1.EvalTenantServiceApplyPolicyResponse
+	(*EvalTenantServiceListAssetsResponse)(nil),             // 30: base.eval.v1.EvalTenantServiceListAssetsResponse
+	(*EvalTenantServiceGetAssetResponse)(nil),               // 31: base.eval.v1.EvalTenantServiceGetAssetResponse
+	(*EvalTenantServiceSaveAssetDraftResponse)(nil),         // 32: base.eval.v1.EvalTenantServiceSaveAssetDraftResponse
+	(*EvalTenantServicePublishAssetResponse)(nil),           // 33: base.eval.v1.EvalTenantServicePublishAssetResponse
+	(*EvalTenantServiceActivateAssetVersionResponse)(nil),   // 34: base.eval.v1.EvalTenantServiceActivateAssetVersionResponse
+	(*EvalTenantServiceEnableAssetResponse)(nil),            // 35: base.eval.v1.EvalTenantServiceEnableAssetResponse
+	(*EvalTenantServiceDisableAssetResponse)(nil),           // 36: base.eval.v1.EvalTenantServiceDisableAssetResponse
+	(*EvalTenantServiceListPublishedAssetsResponse)(nil),    // 37: base.eval.v1.EvalTenantServiceListPublishedAssetsResponse
+	(*EvalTenantServiceWriteSampleResponse)(nil),            // 38: base.eval.v1.EvalTenantServiceWriteSampleResponse
+	(*EvalTenantServiceListSamplesResponse)(nil),            // 39: base.eval.v1.EvalTenantServiceListSamplesResponse
+	(*EvalTenantServiceReadExpectationResponse)(nil),        // 40: base.eval.v1.EvalTenantServiceReadExpectationResponse
+	(*EvalTenantServiceReadReportResponse)(nil),             // 41: base.eval.v1.EvalTenantServiceReadReportResponse
+	(*EvalTenantServiceNominateAttestationResponse)(nil),    // 42: base.eval.v1.EvalTenantServiceNominateAttestationResponse
+	(*EvalTenantServiceGetAttestationResponse)(nil),         // 43: base.eval.v1.EvalTenantServiceGetAttestationResponse
+	(*EvalTenantServiceRevokeAttestationResponse)(nil),      // 44: base.eval.v1.EvalTenantServiceRevokeAttestationResponse
+	(*EvalTenantServiceGetMyReviewQueueResponse)(nil),       // 45: base.eval.v1.EvalTenantServiceGetMyReviewQueueResponse
+	(*EvalTenantServiceClaimReviewResponse)(nil),            // 46: base.eval.v1.EvalTenantServiceClaimReviewResponse
+	(*EvalTenantServiceSubmitReviewResponse)(nil),           // 47: base.eval.v1.EvalTenantServiceSubmitReviewResponse
+	(*EvalTenantServiceDecideReviewResponse)(nil),           // 48: base.eval.v1.EvalTenantServiceDecideReviewResponse
+	(*EvalTenantServiceWithdrawReviewResponse)(nil),         // 49: base.eval.v1.EvalTenantServiceWithdrawReviewResponse
 }
 var file_base_eval_v1_service_tenant_proto_depIdxs = []int32{
 	0,  // 0: base.eval.v1.EvalTenantService.Health:input_type -> base.eval.v1.EvalTenantServiceHealthRequest
@@ -129,36 +132,38 @@ var file_base_eval_v1_service_tenant_proto_depIdxs = []int32{
 	17, // 17: base.eval.v1.EvalTenantService.NominateAttestation:input_type -> base.eval.v1.EvalTenantServiceNominateAttestationRequest
 	18, // 18: base.eval.v1.EvalTenantService.GetAttestation:input_type -> base.eval.v1.EvalTenantServiceGetAttestationRequest
 	19, // 19: base.eval.v1.EvalTenantService.RevokeAttestation:input_type -> base.eval.v1.EvalTenantServiceRevokeAttestationRequest
-	20, // 20: base.eval.v1.EvalTenantService.ClaimReview:input_type -> base.eval.v1.EvalTenantServiceClaimReviewRequest
-	21, // 21: base.eval.v1.EvalTenantService.SubmitReview:input_type -> base.eval.v1.EvalTenantServiceSubmitReviewRequest
-	22, // 22: base.eval.v1.EvalTenantService.DecideReview:input_type -> base.eval.v1.EvalTenantServiceDecideReviewRequest
-	23, // 23: base.eval.v1.EvalTenantService.WithdrawReview:input_type -> base.eval.v1.EvalTenantServiceWithdrawReviewRequest
-	24, // 24: base.eval.v1.EvalTenantService.Health:output_type -> base.eval.v1.EvalTenantServiceHealthResponse
-	25, // 25: base.eval.v1.EvalTenantService.ListEvaluationPurposes:output_type -> base.eval.v1.EvalTenantServiceListEvaluationPurposesResponse
-	26, // 26: base.eval.v1.EvalTenantService.GetPolicy:output_type -> base.eval.v1.EvalTenantServiceGetPolicyResponse
-	27, // 27: base.eval.v1.EvalTenantService.PreviewPolicy:output_type -> base.eval.v1.EvalTenantServicePreviewPolicyResponse
-	28, // 28: base.eval.v1.EvalTenantService.ApplyPolicy:output_type -> base.eval.v1.EvalTenantServiceApplyPolicyResponse
-	29, // 29: base.eval.v1.EvalTenantService.ListAssets:output_type -> base.eval.v1.EvalTenantServiceListAssetsResponse
-	30, // 30: base.eval.v1.EvalTenantService.GetAsset:output_type -> base.eval.v1.EvalTenantServiceGetAssetResponse
-	31, // 31: base.eval.v1.EvalTenantService.SaveAssetDraft:output_type -> base.eval.v1.EvalTenantServiceSaveAssetDraftResponse
-	32, // 32: base.eval.v1.EvalTenantService.PublishAsset:output_type -> base.eval.v1.EvalTenantServicePublishAssetResponse
-	33, // 33: base.eval.v1.EvalTenantService.ActivateAssetVersion:output_type -> base.eval.v1.EvalTenantServiceActivateAssetVersionResponse
-	34, // 34: base.eval.v1.EvalTenantService.EnableAsset:output_type -> base.eval.v1.EvalTenantServiceEnableAssetResponse
-	35, // 35: base.eval.v1.EvalTenantService.DisableAsset:output_type -> base.eval.v1.EvalTenantServiceDisableAssetResponse
-	36, // 36: base.eval.v1.EvalTenantService.ListPublishedAssets:output_type -> base.eval.v1.EvalTenantServiceListPublishedAssetsResponse
-	37, // 37: base.eval.v1.EvalTenantService.WriteSample:output_type -> base.eval.v1.EvalTenantServiceWriteSampleResponse
-	38, // 38: base.eval.v1.EvalTenantService.ListSamples:output_type -> base.eval.v1.EvalTenantServiceListSamplesResponse
-	39, // 39: base.eval.v1.EvalTenantService.ReadExpectation:output_type -> base.eval.v1.EvalTenantServiceReadExpectationResponse
-	40, // 40: base.eval.v1.EvalTenantService.ReadReport:output_type -> base.eval.v1.EvalTenantServiceReadReportResponse
-	41, // 41: base.eval.v1.EvalTenantService.NominateAttestation:output_type -> base.eval.v1.EvalTenantServiceNominateAttestationResponse
-	42, // 42: base.eval.v1.EvalTenantService.GetAttestation:output_type -> base.eval.v1.EvalTenantServiceGetAttestationResponse
-	43, // 43: base.eval.v1.EvalTenantService.RevokeAttestation:output_type -> base.eval.v1.EvalTenantServiceRevokeAttestationResponse
-	44, // 44: base.eval.v1.EvalTenantService.ClaimReview:output_type -> base.eval.v1.EvalTenantServiceClaimReviewResponse
-	45, // 45: base.eval.v1.EvalTenantService.SubmitReview:output_type -> base.eval.v1.EvalTenantServiceSubmitReviewResponse
-	46, // 46: base.eval.v1.EvalTenantService.DecideReview:output_type -> base.eval.v1.EvalTenantServiceDecideReviewResponse
-	47, // 47: base.eval.v1.EvalTenantService.WithdrawReview:output_type -> base.eval.v1.EvalTenantServiceWithdrawReviewResponse
-	24, // [24:48] is the sub-list for method output_type
-	0,  // [0:24] is the sub-list for method input_type
+	20, // 20: base.eval.v1.EvalTenantService.GetMyReviewQueue:input_type -> base.eval.v1.EvalTenantServiceGetMyReviewQueueRequest
+	21, // 21: base.eval.v1.EvalTenantService.ClaimReview:input_type -> base.eval.v1.EvalTenantServiceClaimReviewRequest
+	22, // 22: base.eval.v1.EvalTenantService.SubmitReview:input_type -> base.eval.v1.EvalTenantServiceSubmitReviewRequest
+	23, // 23: base.eval.v1.EvalTenantService.DecideReview:input_type -> base.eval.v1.EvalTenantServiceDecideReviewRequest
+	24, // 24: base.eval.v1.EvalTenantService.WithdrawReview:input_type -> base.eval.v1.EvalTenantServiceWithdrawReviewRequest
+	25, // 25: base.eval.v1.EvalTenantService.Health:output_type -> base.eval.v1.EvalTenantServiceHealthResponse
+	26, // 26: base.eval.v1.EvalTenantService.ListEvaluationPurposes:output_type -> base.eval.v1.EvalTenantServiceListEvaluationPurposesResponse
+	27, // 27: base.eval.v1.EvalTenantService.GetPolicy:output_type -> base.eval.v1.EvalTenantServiceGetPolicyResponse
+	28, // 28: base.eval.v1.EvalTenantService.PreviewPolicy:output_type -> base.eval.v1.EvalTenantServicePreviewPolicyResponse
+	29, // 29: base.eval.v1.EvalTenantService.ApplyPolicy:output_type -> base.eval.v1.EvalTenantServiceApplyPolicyResponse
+	30, // 30: base.eval.v1.EvalTenantService.ListAssets:output_type -> base.eval.v1.EvalTenantServiceListAssetsResponse
+	31, // 31: base.eval.v1.EvalTenantService.GetAsset:output_type -> base.eval.v1.EvalTenantServiceGetAssetResponse
+	32, // 32: base.eval.v1.EvalTenantService.SaveAssetDraft:output_type -> base.eval.v1.EvalTenantServiceSaveAssetDraftResponse
+	33, // 33: base.eval.v1.EvalTenantService.PublishAsset:output_type -> base.eval.v1.EvalTenantServicePublishAssetResponse
+	34, // 34: base.eval.v1.EvalTenantService.ActivateAssetVersion:output_type -> base.eval.v1.EvalTenantServiceActivateAssetVersionResponse
+	35, // 35: base.eval.v1.EvalTenantService.EnableAsset:output_type -> base.eval.v1.EvalTenantServiceEnableAssetResponse
+	36, // 36: base.eval.v1.EvalTenantService.DisableAsset:output_type -> base.eval.v1.EvalTenantServiceDisableAssetResponse
+	37, // 37: base.eval.v1.EvalTenantService.ListPublishedAssets:output_type -> base.eval.v1.EvalTenantServiceListPublishedAssetsResponse
+	38, // 38: base.eval.v1.EvalTenantService.WriteSample:output_type -> base.eval.v1.EvalTenantServiceWriteSampleResponse
+	39, // 39: base.eval.v1.EvalTenantService.ListSamples:output_type -> base.eval.v1.EvalTenantServiceListSamplesResponse
+	40, // 40: base.eval.v1.EvalTenantService.ReadExpectation:output_type -> base.eval.v1.EvalTenantServiceReadExpectationResponse
+	41, // 41: base.eval.v1.EvalTenantService.ReadReport:output_type -> base.eval.v1.EvalTenantServiceReadReportResponse
+	42, // 42: base.eval.v1.EvalTenantService.NominateAttestation:output_type -> base.eval.v1.EvalTenantServiceNominateAttestationResponse
+	43, // 43: base.eval.v1.EvalTenantService.GetAttestation:output_type -> base.eval.v1.EvalTenantServiceGetAttestationResponse
+	44, // 44: base.eval.v1.EvalTenantService.RevokeAttestation:output_type -> base.eval.v1.EvalTenantServiceRevokeAttestationResponse
+	45, // 45: base.eval.v1.EvalTenantService.GetMyReviewQueue:output_type -> base.eval.v1.EvalTenantServiceGetMyReviewQueueResponse
+	46, // 46: base.eval.v1.EvalTenantService.ClaimReview:output_type -> base.eval.v1.EvalTenantServiceClaimReviewResponse
+	47, // 47: base.eval.v1.EvalTenantService.SubmitReview:output_type -> base.eval.v1.EvalTenantServiceSubmitReviewResponse
+	48, // 48: base.eval.v1.EvalTenantService.DecideReview:output_type -> base.eval.v1.EvalTenantServiceDecideReviewResponse
+	49, // 49: base.eval.v1.EvalTenantService.WithdrawReview:output_type -> base.eval.v1.EvalTenantServiceWithdrawReviewResponse
+	25, // [25:50] is the sub-list for method output_type
+	0,  // [0:25] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

@@ -83,6 +83,7 @@ const OperationAiTenantServiceEnableSkills = "/shared.ai.v1.AiTenantService/Enab
 const OperationAiTenantServiceEnableVoiceTones = "/shared.ai.v1.AiTenantService/EnableVoiceTones"
 const OperationAiTenantServiceGetAgent = "/shared.ai.v1.AiTenantService/GetAgent"
 const OperationAiTenantServiceGetAgentDebugReport = "/shared.ai.v1.AiTenantService/GetAgentDebugReport"
+const OperationAiTenantServiceGetAgentReadiness = "/shared.ai.v1.AiTenantService/GetAgentReadiness"
 const OperationAiTenantServiceGetAgentTrial = "/shared.ai.v1.AiTenantService/GetAgentTrial"
 const OperationAiTenantServiceGetAgentVersion = "/shared.ai.v1.AiTenantService/GetAgentVersion"
 const OperationAiTenantServiceGetAiWorkflow = "/shared.ai.v1.AiTenantService/GetAiWorkflow"
@@ -104,12 +105,14 @@ const OperationAiTenantServiceGetMyInteraction = "/shared.ai.v1.AiTenantService/
 const OperationAiTenantServiceGetMySpeechProfile = "/shared.ai.v1.AiTenantService/GetMySpeechProfile"
 const OperationAiTenantServiceGetMySpeechReceipt = "/shared.ai.v1.AiTenantService/GetMySpeechReceipt"
 const OperationAiTenantServiceGetMyTask = "/shared.ai.v1.AiTenantService/GetMyTask"
+const OperationAiTenantServiceGetMyTaskTimeline = "/shared.ai.v1.AiTenantService/GetMyTaskTimeline"
 const OperationAiTenantServiceGetOntologyAgentBinding = "/shared.ai.v1.AiTenantService/GetOntologyAgentBinding"
 const OperationAiTenantServiceGetPlazaAgent = "/shared.ai.v1.AiTenantService/GetPlazaAgent"
 const OperationAiTenantServiceGetProvider = "/shared.ai.v1.AiTenantService/GetProvider"
 const OperationAiTenantServiceGetProviderVersion = "/shared.ai.v1.AiTenantService/GetProviderVersion"
 const OperationAiTenantServiceGetReadonlyTrial = "/shared.ai.v1.AiTenantService/GetReadonlyTrial"
 const OperationAiTenantServiceGetRun = "/shared.ai.v1.AiTenantService/GetRun"
+const OperationAiTenantServiceGetRunMetrics = "/shared.ai.v1.AiTenantService/GetRunMetrics"
 const OperationAiTenantServiceGetSkill = "/shared.ai.v1.AiTenantService/GetSkill"
 const OperationAiTenantServiceGetSkillVersion = "/shared.ai.v1.AiTenantService/GetSkillVersion"
 const OperationAiTenantServiceGetStepTrial = "/shared.ai.v1.AiTenantService/GetStepTrial"
@@ -142,18 +145,22 @@ const OperationAiTenantServiceListMyAgentCatalog = "/shared.ai.v1.AiTenantServic
 const OperationAiTenantServiceListMyAgents = "/shared.ai.v1.AiTenantService/ListMyAgents"
 const OperationAiTenantServiceListMyArtifacts = "/shared.ai.v1.AiTenantService/ListMyArtifacts"
 const OperationAiTenantServiceListMyConversations = "/shared.ai.v1.AiTenantService/ListMyConversations"
+const OperationAiTenantServiceListMyEvalBatches = "/shared.ai.v1.AiTenantService/ListMyEvalBatches"
 const OperationAiTenantServiceListMyMessages = "/shared.ai.v1.AiTenantService/ListMyMessages"
 const OperationAiTenantServiceListMySpeechReceipts = "/shared.ai.v1.AiTenantService/ListMySpeechReceipts"
 const OperationAiTenantServiceListMyTasks = "/shared.ai.v1.AiTenantService/ListMyTasks"
+const OperationAiTenantServiceListMyTrials = "/shared.ai.v1.AiTenantService/ListMyTrials"
 const OperationAiTenantServiceListOntologyAgentBindings = "/shared.ai.v1.AiTenantService/ListOntologyAgentBindings"
 const OperationAiTenantServiceListPlazaAgents = "/shared.ai.v1.AiTenantService/ListPlazaAgents"
 const OperationAiTenantServiceListProviderVersions = "/shared.ai.v1.AiTenantService/ListProviderVersions"
 const OperationAiTenantServiceListProviders = "/shared.ai.v1.AiTenantService/ListProviders"
+const OperationAiTenantServiceListRunRelations = "/shared.ai.v1.AiTenantService/ListRunRelations"
 const OperationAiTenantServiceListRuns = "/shared.ai.v1.AiTenantService/ListRuns"
 const OperationAiTenantServiceListSkillVersions = "/shared.ai.v1.AiTenantService/ListSkillVersions"
 const OperationAiTenantServiceListSkills = "/shared.ai.v1.AiTenantService/ListSkills"
 const OperationAiTenantServiceListSpeechDeployments = "/shared.ai.v1.AiTenantService/ListSpeechDeployments"
 const OperationAiTenantServiceListSteps = "/shared.ai.v1.AiTenantService/ListSteps"
+const OperationAiTenantServiceListTrialOptions = "/shared.ai.v1.AiTenantService/ListTrialOptions"
 const OperationAiTenantServiceListVoiceTones = "/shared.ai.v1.AiTenantService/ListVoiceTones"
 const OperationAiTenantServiceManageAgentBinding = "/shared.ai.v1.AiTenantService/ManageAgentBinding"
 const OperationAiTenantServiceNominateSample = "/shared.ai.v1.AiTenantService/NominateSample"
@@ -181,6 +188,7 @@ const OperationAiTenantServiceRenameMyConversation = "/shared.ai.v1.AiTenantServ
 const OperationAiTenantServiceReplaceAiWorkflowDraftContent = "/shared.ai.v1.AiTenantService/ReplaceAiWorkflowDraftContent"
 const OperationAiTenantServiceReplaceProviderDraftContent = "/shared.ai.v1.AiTenantService/ReplaceProviderDraftContent"
 const OperationAiTenantServiceReplaceSkillDraftContent = "/shared.ai.v1.AiTenantService/ReplaceSkillDraftContent"
+const OperationAiTenantServiceResolveReportedSubmission = "/shared.ai.v1.AiTenantService/ResolveReportedSubmission"
 const OperationAiTenantServiceRestoreAgent = "/shared.ai.v1.AiTenantService/RestoreAgent"
 const OperationAiTenantServiceRestoreAiWorkflow = "/shared.ai.v1.AiTenantService/RestoreAiWorkflow"
 const OperationAiTenantServiceRestoreDigitalHuman = "/shared.ai.v1.AiTenantService/RestoreDigitalHuman"
@@ -428,6 +436,9 @@ type AiTenantServiceHTTPServer interface {
 	// GetAgentDebugReport 查询智能体草稿调试运行诊断报告
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetAgentDebugReport(context.Context, *AiTenantServiceGetAgentDebugReportRequest) (*AiTenantServiceGetAgentDebugReportResponse, error)
+	// GetAgentReadiness 按当前版本和本人有效证据提示就绪状态，不代替审批或发布条件。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetAgentReadiness(context.Context, *AiTenantServiceGetAgentReadinessRequest) (*AiTenantServiceGetAgentReadinessResponse, error)
 	// GetAgentTrial 复核本人真实 Agent 运行与对照证据，不恢复回答。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetAgentTrial(context.Context, *AiTenantServiceGetAgentTrialRequest) (*AiTenantServiceGetAgentTrialResponse, error)
@@ -491,6 +502,9 @@ type AiTenantServiceHTTPServer interface {
 	// GetMyTask 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyTask(context.Context, *AiTenantServiceGetMyTaskRequest) (*AiTenantServiceGetMyTaskResponse, error)
+	// GetMyTaskTimeline 按本人单一定位条件读取同一任务的受理轮次。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyTaskTimeline(context.Context, *AiTenantServiceGetMyTaskTimelineRequest) (*AiTenantServiceGetMyTaskTimelineResponse, error)
 	// GetOntologyAgentBinding 获取本体智能体绑定详情
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetOntologyAgentBinding(context.Context, *AiTenantServiceGetOntologyAgentBindingRequest) (*AiTenantServiceGetOntologyAgentBindingResponse, error)
@@ -509,6 +523,9 @@ type AiTenantServiceHTTPServer interface {
 	// GetRun 读取单次运行的诊断结论
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetRun(context.Context, *AiTenantServiceGetRunRequest) (*AiTenantServiceGetRunResponse, error)
+	// GetRunMetrics 按获权单位助手版本汇总有限时间内的交付、运行与费用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetRunMetrics(context.Context, *AiTenantServiceGetRunMetricsRequest) (*AiTenantServiceGetRunMetricsResponse, error)
 	// GetSkill 获取AI技能详情
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetSkill(context.Context, *AiTenantServiceGetSkillRequest) (*AiTenantServiceGetSkillResponse, error)
@@ -605,6 +622,9 @@ type AiTenantServiceHTTPServer interface {
 	// ListMyConversations 分页查询本人会话列表
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyConversations(context.Context, *AiTenantServiceListMyConversationsRequest) (*AiTenantServiceListMyConversationsResponse, error)
+	// ListMyEvalBatches 列出当前员工本人发起的实验执行进度。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListMyEvalBatches(context.Context, *AiTenantServiceListMyEvalBatchesRequest) (*AiTenantServiceListMyEvalBatchesResponse, error)
 	// ListMyMessages 分页查询本人会话消息
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyMessages(context.Context, *AiTenantServiceListMyMessagesRequest) (*AiTenantServiceListMyMessagesResponse, error)
@@ -614,6 +634,9 @@ type AiTenantServiceHTTPServer interface {
 	// ListMyTasks 列出本人跨助手任务
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyTasks(context.Context, *AiTenantServiceListMyTasksRequest) (*AiTenantServiceListMyTasksResponse, error)
+	// ListMyTrials 列出当前员工本人可见的隔离试验。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListMyTrials(context.Context, *AiTenantServiceListMyTrialsRequest) (*AiTenantServiceListMyTrialsResponse, error)
 	// ListOntologyAgentBindings 分页查询本租户本体作用域与委派智能体绑定列表
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListOntologyAgentBindings(context.Context, *AiTenantServiceListOntologyAgentBindingsRequest) (*AiTenantServiceListOntologyAgentBindingsResponse, error)
@@ -626,6 +649,9 @@ type AiTenantServiceHTTPServer interface {
 	// ListProviders 分页查询本租户供应商摘要
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListProviders(context.Context, *AiTenantServiceListProvidersRequest) (*AiTenantServiceListProvidersResponse, error)
+	// ListRunRelations 从当前可诊断的运行查获权的直接关联。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListRunRelations(context.Context, *AiTenantServiceListRunRelationsRequest) (*AiTenantServiceListRunRelationsResponse, error)
 	// ListRuns 分页查询有权排查的运行摘要
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListRuns(context.Context, *AiTenantServiceListRunsRequest) (*AiTenantServiceListRunsResponse, error)
@@ -641,6 +667,9 @@ type AiTenantServiceHTTPServer interface {
 	// ListSteps 分页读取有权排查的运行步骤
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListSteps(context.Context, *AiTenantServiceListStepsRequest) (*AiTenantServiceListStepsResponse, error)
+	// ListTrialOptions 列出获准的模拟样本、单步与只读路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListTrialOptions(context.Context, *AiTenantServiceListTrialOptionsRequest) (*AiTenantServiceListTrialOptionsResponse, error)
 	// ListVoiceTones 获取语音音色列表
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListVoiceTones(context.Context, *AiTenantServiceListVoiceTonesRequest) (*AiTenantServiceListVoiceTonesResponse, error)
@@ -722,6 +751,9 @@ type AiTenantServiceHTTPServer interface {
 	// ReplaceSkillDraftContent 替换AI技能草稿正文
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReplaceSkillDraftContent(context.Context, *AiTenantServiceReplaceSkillDraftContentRequest) (*AiTenantServiceReplaceSkillDraftContentResponse, error)
+	// ResolveReportedSubmission 诊断员按员工主动提供的受理号精确查找可诊断的运行。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ResolveReportedSubmission(context.Context, *AiTenantServiceResolveReportedSubmissionRequest) (*AiTenantServiceResolveReportedSubmissionResponse, error)
 	// RestoreAgent 恢复Agent归档
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestoreAgent(context.Context, *AiTenantServiceRestoreAgentRequest) (*AiTenantServiceRestoreAgentResponse, error)
@@ -954,6 +986,14 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/voiceTones:list", _AiTenantService_ListVoiceTones0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/voiceTones:enable", _AiTenantService_EnableVoiceTones0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/voiceTones:disable", _AiTenantService_DisableVoiceTones0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/tasks:timeline", _AiTenantService_GetMyTaskTimeline0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/runs/{run_id}/relations:list", _AiTenantService_ListRunRelations0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/runs:resolveReportedSubmission", _AiTenantService_ResolveReportedSubmission0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/trialOptions:list", _AiTenantService_ListTrialOptions0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/trials:list", _AiTenantService_ListMyTrials0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/evalBatches:list", _AiTenantService_ListMyEvalBatches0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/runs:metrics", _AiTenantService_GetRunMetrics0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/agentVersions:readiness", _AiTenantService_GetAgentReadiness0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/ai/mediaPolicy", _AiTenantService_GetMediaPolicy0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/mediaPolicy:update", _AiTenantService_UpdateMediaPolicy0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/ai/me/speechReceipts/{req_id}", _AiTenantService_GetMySpeechReceipt0_HTTP_Handler(srv))
@@ -974,20 +1014,20 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agentVersions/{agent_version_id}:setBusinessEligibility", _AiTenantService_SetAgentBusinessEligibility0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agentTrials:prepare", _AiTenantService_PrepareAgentTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/agentTrials:start", _AiTenantService_StartAgentTrial0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/ai/agentTrials:lookup", _AiTenantService_GetAgentTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/agentTrials:lookup", _AiTenantService_GetAgentTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/reviewMaterials:open", _AiTenantService_OpenReviewMaterial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/evalBatches:prepare", _AiTenantService_PrepareEvalBatch0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/evalBatches:start", _AiTenantService_StartEvalBatch0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/ai/evalBatches/{batch_id}", _AiTenantService_GetEvalBatch0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/tenant/v1/shared/ai/evalBatches/{batch_id}:stop", _AiTenantService_StopEvalBatch0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/evalBatches:lookup", _AiTenantService_GetEvalBatch0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/evalBatches:stop", _AiTenantService_StopEvalBatch0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/liveSteps:prepare", _AiTenantService_PrepareLiveStep0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/liveSteps:start", _AiTenantService_StartLiveStep0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/ai/liveSteps/{command_id}", _AiTenantService_GetLiveStep0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/liveSteps:lookup", _AiTenantService_GetLiveStep0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/liveSteps:cancel", _AiTenantService_CancelLiveStep0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/liveSteps:compare", _AiTenantService_CompareLiveSteps0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/stepTrials:prepare", _AiTenantService_PrepareStepTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/stepTrials:start", _AiTenantService_StartStepTrial0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/ai/stepTrials/{command_id}", _AiTenantService_GetStepTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/stepTrials:lookup", _AiTenantService_GetStepTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/stepTrials:cancel", _AiTenantService_CancelStepTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/stepTrials:compare", _AiTenantService_CompareStepTrials0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/trials:prepare", _AiTenantService_PrepareTrial0_HTTP_Handler(srv))
@@ -995,13 +1035,13 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("GET", "/api/tenant/v1/shared/ai/trials/{run_id}", _AiTenantService_GetTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/readonlyTrials:prepare", _AiTenantService_PrepareReadonlyTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/readonlyTrials:start", _AiTenantService_StartReadonlyTrial0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/ai/readonlyTrials:lookup", _AiTenantService_GetReadonlyTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/readonlyTrials:lookup", _AiTenantService_GetReadonlyTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/knowledgeTrials:prepare", _AiTenantService_PrepareKnowledgeTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/knowledgeTrials:start", _AiTenantService_StartKnowledgeTrial0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/ai/knowledgeTrials:lookup", _AiTenantService_GetKnowledgeTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/knowledgeTrials:lookup", _AiTenantService_GetKnowledgeTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/groundedTrials:prepare", _AiTenantService_PrepareGroundedTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/groundedTrials:start", _AiTenantService_StartGroundedTrial0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/ai/groundedTrials:lookup", _AiTenantService_GetGroundedTrial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/groundedTrials:lookup", _AiTenantService_GetGroundedTrial0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs/{run_id}:cancel", _AiTenantService_CancelRun0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs:compare", _AiTenantService_CompareRuns0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs/{run_id}:nominateSample", _AiTenantService_NominateSample0_HTTP_Handler(srv))
@@ -1012,7 +1052,7 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs:list", _AiTenantService_ListRuns0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/ai/runs/{run_id}", _AiTenantService_GetRun0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs/{run_id}/steps:list", _AiTenantService_ListSteps0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/tenant/v1/shared/ai/runs/{run_id}/evidence", _AiTenantService_GetEvidence0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/runs/{run_id}/evidence:list", _AiTenantService_GetEvidence0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/uploadCredentials", _AiTenantService_CreateUploadCredential0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/conversations/{id}:rename", _AiTenantService_RenameMyConversation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/conversations/{id}:setFavorite", _AiTenantService_SetMyConversationFavorite0_HTTP_Handler(srv))
@@ -2685,6 +2725,161 @@ func _AiTenantService_DisableVoiceTones0_HTTP_Handler(srv AiTenantServiceHTTPSer
 	}
 }
 
+func _AiTenantService_GetMyTaskTimeline0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceGetMyTaskTimelineRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceGetMyTaskTimeline)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyTaskTimeline(ctx, req.(*AiTenantServiceGetMyTaskTimelineRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceGetMyTaskTimelineResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_ListRunRelations0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceListRunRelationsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceListRunRelations)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListRunRelations(ctx, req.(*AiTenantServiceListRunRelationsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceListRunRelationsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_ResolveReportedSubmission0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceResolveReportedSubmissionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceResolveReportedSubmission)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResolveReportedSubmission(ctx, req.(*AiTenantServiceResolveReportedSubmissionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceResolveReportedSubmissionResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_ListTrialOptions0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceListTrialOptionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceListTrialOptions)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTrialOptions(ctx, req.(*AiTenantServiceListTrialOptionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceListTrialOptionsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_ListMyTrials0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceListMyTrialsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceListMyTrials)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyTrials(ctx, req.(*AiTenantServiceListMyTrialsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceListMyTrialsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_ListMyEvalBatches0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceListMyEvalBatchesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceListMyEvalBatches)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyEvalBatches(ctx, req.(*AiTenantServiceListMyEvalBatchesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceListMyEvalBatchesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_GetRunMetrics0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceGetRunMetricsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceGetRunMetrics)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetRunMetrics(ctx, req.(*AiTenantServiceGetRunMetricsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceGetRunMetricsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_GetAgentReadiness0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceGetAgentReadinessRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceGetAgentReadiness)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAgentReadiness(ctx, req.(*AiTenantServiceGetAgentReadinessRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceGetAgentReadinessResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _AiTenantService_GetMediaPolicy0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceGetMediaPolicyRequest
@@ -3077,7 +3272,7 @@ func _AiTenantService_StartAgentTrial0_HTTP_Handler(srv AiTenantServiceHTTPServe
 func _AiTenantService_GetAgentTrial0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceGetAgentTrialRequest
-		if err := ctx.BindQuery(&in); err != nil {
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationAiTenantServiceGetAgentTrial)
@@ -3153,10 +3348,7 @@ func _AiTenantService_StartEvalBatch0_HTTP_Handler(srv AiTenantServiceHTTPServer
 func _AiTenantService_GetEvalBatch0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceGetEvalBatchRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		if err := ctx.BindVars(&in); err != nil {
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationAiTenantServiceGetEvalBatch)
@@ -3176,9 +3368,6 @@ func _AiTenantService_StopEvalBatch0_HTTP_Handler(srv AiTenantServiceHTTPServer)
 	return func(ctx http.Context) error {
 		var in AiTenantServiceStopEvalBatchRequest
 		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		if err := ctx.BindVars(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationAiTenantServiceStopEvalBatch)
@@ -3235,10 +3424,7 @@ func _AiTenantService_StartLiveStep0_HTTP_Handler(srv AiTenantServiceHTTPServer)
 func _AiTenantService_GetLiveStep0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceGetLiveStepRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		if err := ctx.BindVars(&in); err != nil {
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationAiTenantServiceGetLiveStep)
@@ -3333,10 +3519,7 @@ func _AiTenantService_StartStepTrial0_HTTP_Handler(srv AiTenantServiceHTTPServer
 func _AiTenantService_GetStepTrial0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceGetStepTrialRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		if err := ctx.BindVars(&in); err != nil {
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationAiTenantServiceGetStepTrial)
@@ -3491,7 +3674,7 @@ func _AiTenantService_StartReadonlyTrial0_HTTP_Handler(srv AiTenantServiceHTTPSe
 func _AiTenantService_GetReadonlyTrial0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceGetReadonlyTrialRequest
-		if err := ctx.BindQuery(&in); err != nil {
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationAiTenantServiceGetReadonlyTrial)
@@ -3548,7 +3731,7 @@ func _AiTenantService_StartKnowledgeTrial0_HTTP_Handler(srv AiTenantServiceHTTPS
 func _AiTenantService_GetKnowledgeTrial0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceGetKnowledgeTrialRequest
-		if err := ctx.BindQuery(&in); err != nil {
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationAiTenantServiceGetKnowledgeTrial)
@@ -3605,7 +3788,7 @@ func _AiTenantService_StartGroundedTrial0_HTTP_Handler(srv AiTenantServiceHTTPSe
 func _AiTenantService_GetGroundedTrial0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceGetGroundedTrialRequest
-		if err := ctx.BindQuery(&in); err != nil {
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationAiTenantServiceGetGroundedTrial)
@@ -3829,7 +4012,7 @@ func _AiTenantService_ListSteps0_HTTP_Handler(srv AiTenantServiceHTTPServer) fun
 func _AiTenantService_GetEvidence0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServiceGetEvidenceRequest
-		if err := ctx.BindQuery(&in); err != nil {
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		if err := ctx.BindVars(&in); err != nil {
@@ -5609,6 +5792,9 @@ type AiTenantServiceHTTPClient interface {
 	// GetAgentDebugReport 查询智能体草稿调试运行诊断报告
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetAgentDebugReport(ctx context.Context, req *AiTenantServiceGetAgentDebugReportRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetAgentDebugReportResponse, err error)
+	// GetAgentReadiness 按当前版本和本人有效证据提示就绪状态，不代替审批或发布条件。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetAgentReadiness(ctx context.Context, req *AiTenantServiceGetAgentReadinessRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetAgentReadinessResponse, err error)
 	// GetAgentTrial 复核本人真实 Agent 运行与对照证据，不恢复回答。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetAgentTrial(ctx context.Context, req *AiTenantServiceGetAgentTrialRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetAgentTrialResponse, err error)
@@ -5672,6 +5858,9 @@ type AiTenantServiceHTTPClient interface {
 	// GetMyTask 查询本人广场问答进度。仍须有效员工会话、本人归属和当前来源授权。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyTask(ctx context.Context, req *AiTenantServiceGetMyTaskRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyTaskResponse, err error)
+	// GetMyTaskTimeline 按本人单一定位条件读取同一任务的受理轮次。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	GetMyTaskTimeline(ctx context.Context, req *AiTenantServiceGetMyTaskTimelineRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetMyTaskTimelineResponse, err error)
 	// GetOntologyAgentBinding 获取本体智能体绑定详情
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetOntologyAgentBinding(ctx context.Context, req *AiTenantServiceGetOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetOntologyAgentBindingResponse, err error)
@@ -5690,6 +5879,9 @@ type AiTenantServiceHTTPClient interface {
 	// GetRun 读取单次运行的诊断结论
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetRun(ctx context.Context, req *AiTenantServiceGetRunRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetRunResponse, err error)
+	// GetRunMetrics 按获权单位助手版本汇总有限时间内的交付、运行与费用。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetRunMetrics(ctx context.Context, req *AiTenantServiceGetRunMetricsRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetRunMetricsResponse, err error)
 	// GetSkill 获取AI技能详情
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetSkill(ctx context.Context, req *AiTenantServiceGetSkillRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetSkillResponse, err error)
@@ -5786,6 +5978,9 @@ type AiTenantServiceHTTPClient interface {
 	// ListMyConversations 分页查询本人会话列表
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyConversations(ctx context.Context, req *AiTenantServiceListMyConversationsRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMyConversationsResponse, err error)
+	// ListMyEvalBatches 列出当前员工本人发起的实验执行进度。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListMyEvalBatches(ctx context.Context, req *AiTenantServiceListMyEvalBatchesRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMyEvalBatchesResponse, err error)
 	// ListMyMessages 分页查询本人会话消息
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyMessages(ctx context.Context, req *AiTenantServiceListMyMessagesRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMyMessagesResponse, err error)
@@ -5795,6 +5990,9 @@ type AiTenantServiceHTTPClient interface {
 	// ListMyTasks 列出本人跨助手任务
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	ListMyTasks(ctx context.Context, req *AiTenantServiceListMyTasksRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMyTasksResponse, err error)
+	// ListMyTrials 列出当前员工本人可见的隔离试验。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListMyTrials(ctx context.Context, req *AiTenantServiceListMyTrialsRequest, opts ...http.CallOption) (rsp *AiTenantServiceListMyTrialsResponse, err error)
 	// ListOntologyAgentBindings 分页查询本租户本体作用域与委派智能体绑定列表
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListOntologyAgentBindings(ctx context.Context, req *AiTenantServiceListOntologyAgentBindingsRequest, opts ...http.CallOption) (rsp *AiTenantServiceListOntologyAgentBindingsResponse, err error)
@@ -5807,6 +6005,9 @@ type AiTenantServiceHTTPClient interface {
 	// ListProviders 分页查询本租户供应商摘要
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListProviders(ctx context.Context, req *AiTenantServiceListProvidersRequest, opts ...http.CallOption) (rsp *AiTenantServiceListProvidersResponse, err error)
+	// ListRunRelations 从当前可诊断的运行查获权的直接关联。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListRunRelations(ctx context.Context, req *AiTenantServiceListRunRelationsRequest, opts ...http.CallOption) (rsp *AiTenantServiceListRunRelationsResponse, err error)
 	// ListRuns 分页查询有权排查的运行摘要
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListRuns(ctx context.Context, req *AiTenantServiceListRunsRequest, opts ...http.CallOption) (rsp *AiTenantServiceListRunsResponse, err error)
@@ -5822,6 +6023,9 @@ type AiTenantServiceHTTPClient interface {
 	// ListSteps 分页读取有权排查的运行步骤
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListSteps(ctx context.Context, req *AiTenantServiceListStepsRequest, opts ...http.CallOption) (rsp *AiTenantServiceListStepsResponse, err error)
+	// ListTrialOptions 列出获准的模拟样本、单步与只读路径。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ListTrialOptions(ctx context.Context, req *AiTenantServiceListTrialOptionsRequest, opts ...http.CallOption) (rsp *AiTenantServiceListTrialOptionsResponse, err error)
 	// ListVoiceTones 获取语音音色列表
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListVoiceTones(ctx context.Context, req *AiTenantServiceListVoiceTonesRequest, opts ...http.CallOption) (rsp *AiTenantServiceListVoiceTonesResponse, err error)
@@ -5903,6 +6107,9 @@ type AiTenantServiceHTTPClient interface {
 	// ReplaceSkillDraftContent 替换AI技能草稿正文
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReplaceSkillDraftContent(ctx context.Context, req *AiTenantServiceReplaceSkillDraftContentRequest, opts ...http.CallOption) (rsp *AiTenantServiceReplaceSkillDraftContentResponse, err error)
+	// ResolveReportedSubmission 诊断员按员工主动提供的受理号精确查找可诊断的运行。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	ResolveReportedSubmission(ctx context.Context, req *AiTenantServiceResolveReportedSubmissionRequest, opts ...http.CallOption) (rsp *AiTenantServiceResolveReportedSubmissionResponse, err error)
 	// RestoreAgent 恢复Agent归档
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	RestoreAgent(ctx context.Context, req *AiTenantServiceRestoreAgentRequest, opts ...http.CallOption) (rsp *AiTenantServiceRestoreAgentResponse, err error)
@@ -7295,18 +7502,38 @@ func (c *AiTenantServiceHTTPClientImpl) GetAgentDebugReport(ctx context.Context,
 	return &out, nil
 }
 
+// GetAgentReadiness 按当前版本和本人有效证据提示就绪状态，不代替审批或发布条件。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) GetAgentReadiness(ctx context.Context, in *AiTenantServiceGetAgentReadinessRequest, opts ...http.CallOption) (*AiTenantServiceGetAgentReadinessResponse, error) {
+	var out AiTenantServiceGetAgentReadinessResponse
+	pattern := "/api/tenant/v1/shared/ai/agentVersions:readiness"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceGetAgentReadiness),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetAgentTrial 复核本人真实 Agent 运行与对照证据，不恢复回答。
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) GetAgentTrial(ctx context.Context, in *AiTenantServiceGetAgentTrialRequest, opts ...http.CallOption) (*AiTenantServiceGetAgentTrialResponse, error) {
 	var out AiTenantServiceGetAgentTrialResponse
 	pattern := "/api/tenant/v1/shared/ai/agentTrials:lookup"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceGetAgentTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -7389,14 +7616,15 @@ func (c *AiTenantServiceHTTPClientImpl) GetDigitalHuman(ctx context.Context, in 
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) GetEvalBatch(ctx context.Context, in *AiTenantServiceGetEvalBatchRequest, opts ...http.CallOption) (*AiTenantServiceGetEvalBatchResponse, error) {
 	var out AiTenantServiceGetEvalBatchResponse
-	pattern := "/api/tenant/v1/shared/ai/evalBatches/{batch_id}"
-	path := http.BuildPath("/api/tenant/v1/shared/ai/evalBatches/"+url.PathEscape(in.GetBatchId()), in, http.WithQueryParams(), http.WithOmitFields("batchId"))
+	pattern := "/api/tenant/v1/shared/ai/evalBatches:lookup"
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceGetEvalBatch),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -7407,14 +7635,15 @@ func (c *AiTenantServiceHTTPClientImpl) GetEvalBatch(ctx context.Context, in *Ai
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) GetEvidence(ctx context.Context, in *AiTenantServiceGetEvidenceRequest, opts ...http.CallOption) (*AiTenantServiceGetEvidenceResponse, error) {
 	var out AiTenantServiceGetEvidenceResponse
-	pattern := "/api/tenant/v1/shared/ai/runs/{run_id}/evidence"
-	path := http.BuildPath("/api/tenant/v1/shared/ai/runs/"+url.PathEscape(in.GetRunId())+"/evidence", in, http.WithQueryParams(), http.WithOmitFields("runId"))
+	pattern := "/api/tenant/v1/shared/ai/runs/{run_id}/evidence:list"
+	path := "/api/tenant/v1/shared/ai/runs/" + url.PathEscape(in.GetRunId()) + "/evidence:list"
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceGetEvidence),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -7426,13 +7655,14 @@ func (c *AiTenantServiceHTTPClientImpl) GetEvidence(ctx context.Context, in *AiT
 func (c *AiTenantServiceHTTPClientImpl) GetGroundedTrial(ctx context.Context, in *AiTenantServiceGetGroundedTrialRequest, opts ...http.CallOption) (*AiTenantServiceGetGroundedTrialResponse, error) {
 	var out AiTenantServiceGetGroundedTrialResponse
 	pattern := "/api/tenant/v1/shared/ai/groundedTrials:lookup"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceGetGroundedTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -7444,13 +7674,14 @@ func (c *AiTenantServiceHTTPClientImpl) GetGroundedTrial(ctx context.Context, in
 func (c *AiTenantServiceHTTPClientImpl) GetKnowledgeTrial(ctx context.Context, in *AiTenantServiceGetKnowledgeTrialRequest, opts ...http.CallOption) (*AiTenantServiceGetKnowledgeTrialResponse, error) {
 	var out AiTenantServiceGetKnowledgeTrialResponse
 	pattern := "/api/tenant/v1/shared/ai/knowledgeTrials:lookup"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceGetKnowledgeTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -7461,14 +7692,15 @@ func (c *AiTenantServiceHTTPClientImpl) GetKnowledgeTrial(ctx context.Context, i
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) GetLiveStep(ctx context.Context, in *AiTenantServiceGetLiveStepRequest, opts ...http.CallOption) (*AiTenantServiceGetLiveStepResponse, error) {
 	var out AiTenantServiceGetLiveStepResponse
-	pattern := "/api/tenant/v1/shared/ai/liveSteps/{command_id}"
-	path := http.BuildPath("/api/tenant/v1/shared/ai/liveSteps/"+url.PathEscape(in.GetCommandId()), in, http.WithQueryParams(), http.WithOmitFields("commandId"))
+	pattern := "/api/tenant/v1/shared/ai/liveSteps:lookup"
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceGetLiveStep),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -7675,6 +7907,25 @@ func (c *AiTenantServiceHTTPClientImpl) GetMyTask(ctx context.Context, in *AiTen
 	return &out, nil
 }
 
+// GetMyTaskTimeline 按本人单一定位条件读取同一任务的受理轮次。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) GetMyTaskTimeline(ctx context.Context, in *AiTenantServiceGetMyTaskTimelineRequest, opts ...http.CallOption) (*AiTenantServiceGetMyTaskTimelineResponse, error) {
+	var out AiTenantServiceGetMyTaskTimelineResponse
+	pattern := "/api/tenant/v1/shared/ai/me/tasks:timeline"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceGetMyTaskTimeline),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetOntologyAgentBinding 获取本体智能体绑定详情
 // 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) GetOntologyAgentBinding(ctx context.Context, in *AiTenantServiceGetOntologyAgentBindingRequest, opts ...http.CallOption) (*AiTenantServiceGetOntologyAgentBindingResponse, error) {
@@ -7752,13 +8003,14 @@ func (c *AiTenantServiceHTTPClientImpl) GetProviderVersion(ctx context.Context, 
 func (c *AiTenantServiceHTTPClientImpl) GetReadonlyTrial(ctx context.Context, in *AiTenantServiceGetReadonlyTrialRequest, opts ...http.CallOption) (*AiTenantServiceGetReadonlyTrialResponse, error) {
 	var out AiTenantServiceGetReadonlyTrialResponse
 	pattern := "/api/tenant/v1/shared/ai/readonlyTrials:lookup"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceGetReadonlyTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -7777,6 +8029,25 @@ func (c *AiTenantServiceHTTPClientImpl) GetRun(ctx context.Context, in *AiTenant
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetRunMetrics 按获权单位助手版本汇总有限时间内的交付、运行与费用。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) GetRunMetrics(ctx context.Context, in *AiTenantServiceGetRunMetricsRequest, opts ...http.CallOption) (*AiTenantServiceGetRunMetricsResponse, error) {
+	var out AiTenantServiceGetRunMetricsResponse
+	pattern := "/api/tenant/v1/shared/ai/runs:metrics"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceGetRunMetrics),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -7823,14 +8094,15 @@ func (c *AiTenantServiceHTTPClientImpl) GetSkillVersion(ctx context.Context, in 
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) GetStepTrial(ctx context.Context, in *AiTenantServiceGetStepTrialRequest, opts ...http.CallOption) (*AiTenantServiceGetStepTrialResponse, error) {
 	var out AiTenantServiceGetStepTrialResponse
-	pattern := "/api/tenant/v1/shared/ai/stepTrials/{command_id}"
-	path := http.BuildPath("/api/tenant/v1/shared/ai/stepTrials/"+url.PathEscape(in.GetCommandId()), in, http.WithQueryParams(), http.WithOmitFields("commandId"))
+	pattern := "/api/tenant/v1/shared/ai/stepTrials:lookup"
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceGetStepTrial),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -8384,6 +8656,25 @@ func (c *AiTenantServiceHTTPClientImpl) ListMyConversations(ctx context.Context,
 	return &out, nil
 }
 
+// ListMyEvalBatches 列出当前员工本人发起的实验执行进度。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) ListMyEvalBatches(ctx context.Context, in *AiTenantServiceListMyEvalBatchesRequest, opts ...http.CallOption) (*AiTenantServiceListMyEvalBatchesResponse, error) {
+	var out AiTenantServiceListMyEvalBatchesResponse
+	pattern := "/api/tenant/v1/shared/ai/me/evalBatches:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceListMyEvalBatches),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListMyMessages 分页查询本人会话消息
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) ListMyMessages(ctx context.Context, in *AiTenantServiceListMyMessagesRequest, opts ...http.CallOption) (*AiTenantServiceListMyMessagesResponse, error) {
@@ -8432,6 +8723,25 @@ func (c *AiTenantServiceHTTPClientImpl) ListMyTasks(ctx context.Context, in *AiT
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceListMyTasks),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMyTrials 列出当前员工本人可见的隔离试验。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) ListMyTrials(ctx context.Context, in *AiTenantServiceListMyTrialsRequest, opts ...http.CallOption) (*AiTenantServiceListMyTrialsResponse, error) {
+	var out AiTenantServiceListMyTrialsResponse
+	pattern := "/api/tenant/v1/shared/ai/me/trials:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceListMyTrials),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -8508,6 +8818,25 @@ func (c *AiTenantServiceHTTPClientImpl) ListProviders(ctx context.Context, in *A
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceListProviders),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListRunRelations 从当前可诊断的运行查获权的直接关联。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) ListRunRelations(ctx context.Context, in *AiTenantServiceListRunRelationsRequest, opts ...http.CallOption) (*AiTenantServiceListRunRelationsResponse, error) {
+	var out AiTenantServiceListRunRelationsResponse
+	pattern := "/api/tenant/v1/shared/ai/runs/{run_id}/relations:list"
+	path := "/api/tenant/v1/shared/ai/runs/" + url.PathEscape(in.GetRunId()) + "/relations:list"
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceListRunRelations),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -8603,6 +8932,25 @@ func (c *AiTenantServiceHTTPClientImpl) ListSteps(ctx context.Context, in *AiTen
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceListSteps),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTrialOptions 列出获准的模拟样本、单步与只读路径。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) ListTrialOptions(ctx context.Context, in *AiTenantServiceListTrialOptionsRequest, opts ...http.CallOption) (*AiTenantServiceListTrialOptionsResponse, error) {
+	var out AiTenantServiceListTrialOptionsResponse
+	pattern := "/api/tenant/v1/shared/ai/trialOptions:list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceListTrialOptions),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -9119,6 +9467,25 @@ func (c *AiTenantServiceHTTPClientImpl) ReplaceSkillDraftContent(ctx context.Con
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "PUT", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ResolveReportedSubmission 诊断员按员工主动提供的受理号精确查找可诊断的运行。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) ResolveReportedSubmission(ctx context.Context, in *AiTenantServiceResolveReportedSubmissionRequest, opts ...http.CallOption) (*AiTenantServiceResolveReportedSubmissionResponse, error) {
+	var out AiTenantServiceResolveReportedSubmissionResponse
+	pattern := "/api/tenant/v1/shared/ai/runs:resolveReportedSubmission"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceResolveReportedSubmission),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -9718,8 +10085,8 @@ func (c *AiTenantServiceHTTPClientImpl) StartTrial(ctx context.Context, in *AiTe
 // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) StopEvalBatch(ctx context.Context, in *AiTenantServiceStopEvalBatchRequest, opts ...http.CallOption) (*AiTenantServiceStopEvalBatchResponse, error) {
 	var out AiTenantServiceStopEvalBatchResponse
-	pattern := "/api/tenant/v1/shared/ai/evalBatches/{batch_id}:stop"
-	path := "/api/tenant/v1/shared/ai/evalBatches/" + url.PathEscape(in.GetBatchId()) + ":stop"
+	pattern := "/api/tenant/v1/shared/ai/evalBatches:stop"
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
