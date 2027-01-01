@@ -16988,8 +16988,10 @@ type AiTenantServiceSaveMyArtifactRequest struct {
 	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
 	Title               *string                `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
 	Content             string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// 必须来自本次编辑时打开的作品版本，正文相同但标题已改也要检测冲突。
+	ExpectedRevision int64 `protobuf:"varint,5,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *AiTenantServiceSaveMyArtifactRequest) Reset() {
@@ -17048,6 +17050,13 @@ func (x *AiTenantServiceSaveMyArtifactRequest) GetContent() string {
 		return x.Content
 	}
 	return ""
+}
+
+func (x *AiTenantServiceSaveMyArtifactRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
 }
 
 type AiTenantServiceSaveMyArtifactResponse struct {
@@ -25713,13 +25722,14 @@ const file_shared_ai_v1_message_command_auto_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xd9\x01\n" +
+	"updated_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x8f\x02\n" +
 	"$AiTenantServiceSaveMyArtifactRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12<\n" +
 	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\x12#\n" +
 	"\x05title\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x05title\x88\x01\x01\x12)\n" +
 	"\acontent\x18\x04 \x01(\tB\x0f\xbaH\fr\n" +
-	"\x10\x01\x18\x80\x80@(\x80\x80@R\acontentB\b\n" +
+	"\x10\x01\x18\x80\x80@(\x80\x80@R\acontent\x124\n" +
+	"\x11expected_revision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevisionB\b\n" +
 	"\x06_title\"\x9c\x04\n" +
 	"%AiTenantServiceSaveMyArtifactResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +

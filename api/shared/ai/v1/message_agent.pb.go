@@ -2129,9 +2129,11 @@ type MyMessageInfo struct {
 	TaskId              string                  `protobuf:"bytes,10,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
 	ClientMessageId     string                  `protobuf:"bytes,11,opt,name=client_message_id,json=clientMessageId,proto3" json:"client_message_id,omitempty"`
 	// 仅指示是否可尝试朗读，报价及合成仍逐次复核权限。
-	TtsAvailable  bool `protobuf:"varint,12,opt,name=tts_available,json=ttsAvailable,proto3" json:"tts_available,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	TtsAvailable bool `protobuf:"varint,12,opt,name=tts_available,json=ttsAvailable,proto3" json:"tts_available,omitempty"`
+	// 仅表示可尝试将本轮终答保存为私有作品。创建与后续访问仍逐次复核。
+	ArtifactAvailable bool `protobuf:"varint,13,opt,name=artifact_available,json=artifactAvailable,proto3" json:"artifact_available,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *MyMessageInfo) Reset() {
@@ -2244,6 +2246,13 @@ func (x *MyMessageInfo) GetClientMessageId() string {
 func (x *MyMessageInfo) GetTtsAvailable() bool {
 	if x != nil {
 		return x.TtsAvailable
+	}
+	return false
+}
+
+func (x *MyMessageInfo) GetArtifactAvailable() bool {
+	if x != nil {
+		return x.ArtifactAvailable
 	}
 	return false
 }
@@ -4735,8 +4744,10 @@ type SaveMyArtifactRequest struct {
 	ExpectedContentHash string                 `protobuf:"bytes,2,opt,name=expected_content_hash,json=expectedContentHash,proto3" json:"expected_content_hash,omitempty"`
 	Title               *string                `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
 	Content             string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// 必须来自本次编辑时打开的作品版本，正文相同但标题已改也要检测冲突。
+	ExpectedRevision int64 `protobuf:"varint,5,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *SaveMyArtifactRequest) Reset() {
@@ -4795,6 +4806,13 @@ func (x *SaveMyArtifactRequest) GetContent() string {
 		return x.Content
 	}
 	return ""
+}
+
+func (x *SaveMyArtifactRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
 }
 
 type AccessibleLibrarySummary struct {
@@ -24196,7 +24214,7 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"\x06params\x18\b \x03(\v2-.shared.ai.v1.MyOntologyReference.ParamsEntryR\x06params\x1a9\n" +
 	"\vParamsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x9a\x04\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc9\x04\n" +
 	"\rMyMessageInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06prompt\x18\x02 \x01(\tR\x06prompt\x12\x16\n" +
@@ -24210,7 +24228,8 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"\atask_id\x18\n" +
 	" \x01(\tR\x06taskId\x12*\n" +
 	"\x11client_message_id\x18\v \x01(\tR\x0fclientMessageId\x12#\n" +
-	"\rtts_available\x18\f \x01(\bR\fttsAvailable\"[\n" +
+	"\rtts_available\x18\f \x01(\bR\fttsAvailable\x12-\n" +
+	"\x12artifact_available\x18\r \x01(\bR\x11artifactAvailable\"[\n" +
 	"\rMyMessageList\x12/\n" +
 	"\x04data\x18\x01 \x03(\v2\x1b.shared.ai.v1.MyMessageInfoR\x04data\x12\x19\n" +
 	"\bhas_more\x18\x02 \x01(\bR\ahasMore\"\\\n" +
@@ -24479,13 +24498,14 @@ const file_shared_ai_v1_message_agent_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2\x1f.shared.ai.v1.MyArtifactSummaryR\x04data\x12\x12\n" +
 	"\x04next\x18\x02 \x01(\tR\x04next\"1\n" +
 	"\x14GetMyArtifactRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\"\xca\x01\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\"\x80\x02\n" +
 	"\x15SaveMyArtifactRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12<\n" +
 	"\x15expected_content_hash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\x12#\n" +
 	"\x05title\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x05title\x88\x01\x01\x12)\n" +
 	"\acontent\x18\x04 \x01(\tB\x0f\xbaH\fr\n" +
-	"\x10\x01\x18\x80\x80@(\x80\x80@R\acontentB\b\n" +
+	"\x10\x01\x18\x80\x80@(\x80\x80@R\acontent\x124\n" +
+	"\x11expected_revision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevisionB\b\n" +
 	"\x06_title\"\xec\x02\n" +
 	"\x18AccessibleLibrarySummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +

@@ -760,7 +760,7 @@ type AiTenantServiceHTTPServer interface {
 	// SaveMyAgent 创建或更新并发布本人自建智能体
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyAgent(context.Context, *AiTenantServiceSaveMyAgentRequest) (*AiTenantServiceSaveMyAgentResponse, error)
-	// SaveMyArtifact 基于期望内容摘要保存本人产物修订
+	// SaveMyArtifact 同时核对打开时的修订号和正文摘要，保存本人的作品
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyArtifact(context.Context, *AiTenantServiceSaveMyArtifactRequest) (*AiTenantServiceSaveMyArtifactResponse, error)
 	// SetAgentBusinessEligibility 停用或重新核准本单位智能体版本的业务使用资格
@@ -5915,7 +5915,7 @@ type AiTenantServiceHTTPClient interface {
 	// SaveMyAgent 创建或更新并发布本人自建智能体
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyAgent(ctx context.Context, req *AiTenantServiceSaveMyAgentRequest, opts ...http.CallOption) (rsp *AiTenantServiceSaveMyAgentResponse, err error)
-	// SaveMyArtifact 基于期望内容摘要保存本人产物修订
+	// SaveMyArtifact 同时核对打开时的修订号和正文摘要，保存本人的作品
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyArtifact(ctx context.Context, req *AiTenantServiceSaveMyArtifactRequest, opts ...http.CallOption) (rsp *AiTenantServiceSaveMyArtifactResponse, err error)
 	// SetAgentBusinessEligibility 停用或重新核准本单位智能体版本的业务使用资格
@@ -9342,7 +9342,7 @@ func (c *AiTenantServiceHTTPClientImpl) SaveMyAgent(ctx context.Context, in *AiT
 	return &out, nil
 }
 
-// SaveMyArtifact 基于期望内容摘要保存本人产物修订
+// SaveMyArtifact 同时核对打开时的修订号和正文摘要，保存本人的作品
 // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 func (c *AiTenantServiceHTTPClientImpl) SaveMyArtifact(ctx context.Context, in *AiTenantServiceSaveMyArtifactRequest, opts ...http.CallOption) (*AiTenantServiceSaveMyArtifactResponse, error) {
 	var out AiTenantServiceSaveMyArtifactResponse

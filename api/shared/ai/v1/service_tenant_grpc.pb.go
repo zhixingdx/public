@@ -760,7 +760,7 @@ type AiTenantServiceClient interface {
 	// 获取本人 AI 生成产物详情与正文
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyArtifact(ctx context.Context, in *AiTenantServiceGetMyArtifactRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyArtifactResponse, error)
-	// 基于期望内容摘要保存本人产物修订
+	// 同时核对打开时的修订号和正文摘要，保存本人的作品
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyArtifact(ctx context.Context, in *AiTenantServiceSaveMyArtifactRequest, opts ...grpc.CallOption) (*AiTenantServiceSaveMyArtifactResponse, error)
 	// 分页查询当前租户可访问的自有及官方共享知识库
@@ -3532,7 +3532,7 @@ type AiTenantServiceServer interface {
 	// 获取本人 AI 生成产物详情与正文
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyArtifact(context.Context, *AiTenantServiceGetMyArtifactRequest) (*AiTenantServiceGetMyArtifactResponse, error)
-	// 基于期望内容摘要保存本人产物修订
+	// 同时核对打开时的修订号和正文摘要，保存本人的作品
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	SaveMyArtifact(context.Context, *AiTenantServiceSaveMyArtifactRequest) (*AiTenantServiceSaveMyArtifactResponse, error)
 	// 分页查询当前租户可访问的自有及官方共享知识库

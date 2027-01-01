@@ -2059,7 +2059,7 @@ service AiTenantService {
     };
     option (google.api.http) = {get: "/api/tenant/v1/shared/ai/me/artifacts/{id}"};
   }
-  // 基于期望内容摘要保存本人产物修订
+  // 同时核对打开时的修订号和正文摘要，保存本人的作品
   // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
   rpc SaveMyArtifact(AiTenantServiceSaveMyArtifactRequest) returns (AiTenantServiceSaveMyArtifactResponse) {
     option (apicommon.v1.access) = {

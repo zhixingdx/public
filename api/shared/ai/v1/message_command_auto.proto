@@ -2239,6 +2239,8 @@ message AiTenantServiceSaveMyArtifactRequest {
     max_len: 1048576
     max_bytes: 1048576
   }];
+  // 必须来自本次编辑时打开的作品版本，正文相同但标题已改也要检测冲突。
+  int64 expected_revision = 5 [(buf.validate.field).int64.gt = 0];
 }
 message AiTenantServiceSaveMyArtifactResponse {
   string id = 1;

@@ -355,6 +355,8 @@ message MyMessageInfo {
   string client_message_id = 11;
   // 仅指示是否可尝试朗读，报价及合成仍逐次复核权限。
   bool tts_available = 12;
+  // 仅表示可尝试将本轮终答保存为私有作品。创建与后续访问仍逐次复核。
+  bool artifact_available = 13;
 }
 
 message MyMessageList {
@@ -869,6 +871,8 @@ message SaveMyArtifactRequest {
     max_len: 1048576
     max_bytes: 1048576
   }];
+  // 必须来自本次编辑时打开的作品版本，正文相同但标题已改也要检测冲突。
+  int64 expected_revision = 5 [(buf.validate.field).int64.gt = 0];
 }
 
 message AccessibleLibrarySummary {
