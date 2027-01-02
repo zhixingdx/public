@@ -1,6 +1,14 @@
 package cache
 
-import "errors"
+import (
+	"errors"
+	"strings"
+)
+
+// ValidTenantScope 在访问缓存和回源前拒绝空租户，空集合不能通过行校验弥补缺失的范围。
+func ValidTenantScope(tenantID string) bool {
+	return strings.TrimSpace(tenantID) != ""
+}
 
 // ErrInvalidScope 不携带租户、缓存键或原始数据。
 var ErrInvalidScope = errors.New("缓存数据不符合租户或状态范围")

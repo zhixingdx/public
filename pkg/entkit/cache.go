@@ -3,7 +3,6 @@ package entkit
 import (
 	"context"
 	"encoding/json"
-	"strings"
 
 	"github.com/zhixingdx/public/pkg/cache"
 )
@@ -40,7 +39,7 @@ func checkCacheRows[Row any](rows []*Row, tenantID string, scope func(*Row) (str
 
 // Get 在未命中时通过服务的缓存实现回源。命中和回源返回的结果共用同一条解码路径。
 func (c AllCache[Row, Model]) Get(ctx context.Context, load func(context.Context) ([]*Row, error)) ([]*Model, error) {
-	if strings.TrimSpace(c.TenantID) == "" || c.RowScope == nil {
+	if !cache.ValidTenantScope(c.TenantID) || c.RowScope == nil {
 		return nil, ErrInvalidCacheScope
 	}
 	// 缓存实现可以合并多个请求。闭包只捕获所需的键与范围，避免复制整个缓存绑定和投影。
@@ -87,5 +86,8 @@ func (c AllCache[Row, Model]) Get(ctx context.Context, load func(context.Context
 
 // Invalidate 由写入方在提交后调用，空表和批量变更均只删除当前租户的同一个键。
 func (c AllCache[Row, Model]) Invalidate(ctx context.Context) error {
+	if !cache.ValidTenantScope(c.TenantID) {
+		return ErrInvalidCacheScope
+	}
 	return c.Store.MDel(ctx, c.Key)
 }

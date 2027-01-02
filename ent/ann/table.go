@@ -594,8 +594,10 @@ type TableCache struct {
 	PortalDetailBefore       map[string]TableCacheFn `json:"portalDetailBefore"`
 	PortalDetailAfter        map[string]TableCacheFn `json:"portalDetailAfter"`
 
-	// 启用查询所有缓存
+	// QueryAll 开放集合读取。带数据范围或下级授权的集合始终按请求查询。
 	QueryAll bool `json:"queryAll"`
+	// QueryAllCurrent 用于依赖实时可见性拦截器的租户集合，读前校验单位，不生成共享缓存。
+	QueryAllCurrent bool `json:"queryAllCurrent,omitempty"`
 	// Manage 查询所有缓存显式开放的方法（Get / Set / Del）。
 	ManageQueryAllFn TableCacheFn `json:"manageQueryAll,omitempty"`
 	// Manage 树缓存接口是否对外开放（需同时配置 TreeParent 与 QueryAll）。
