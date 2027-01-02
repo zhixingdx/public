@@ -2246,6 +2246,27 @@ message EvalTarget {
   AgentTrialDefinition definition = 14;
   bool review = 15;
   bool holdout = 16;
+  // 仅员工合成知识三路对照返回路线与受托步骤，不透出授权摘要、私有端点或题面。
+  string route = 17;
+  string route_group = 18;
+  string query_version_id = 19;
+  uint32 candidate_count = 20;
+  repeated EvalRouteStep steps = 21;
+  string suite_version_id = 22;
+  string profile_version_id = 23;
+  int32 item_seconds = 24;
+}
+// 已固定的接收方和单步上限。平台微点与外部现金各自按最大授权披露。
+message EvalRouteStep {
+  string step = 1;
+  string region = 2;
+  string recipient = 3;
+  string deployment_version_id = 4;
+  int32 max_input_bytes = 5;
+  int32 max_item_bytes = 6;
+  int32 max_batch = 7;
+  int64 max_micros = 8;
+  int64 cash_cap_micro_yuan = 9;
 }
 message EvalPlan {
   repeated EvalTarget targets = 1;

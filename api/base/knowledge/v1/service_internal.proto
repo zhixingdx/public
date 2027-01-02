@@ -111,7 +111,43 @@ service KnowledgeInternalService {
       tenant_scope: TENANT_SCOPE_WORKLOAD
     };
   }
-  // 仅内网 gRPC，受托服务按当前员工身份准备单库词法试跑或复核其可见范围。
+  // 按已受理的实验共同登记三条评测路线与发布版本。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc BindTrialRoutes(BindTrialRoutesRequest) returns (BindTrialRoutesResponse) {
+    option idempotency_level = IDEMPOTENT;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
+  // 凭原批授权释放三条检索路线，重复关闭按原单核实。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc CloseTrialRoutes(CloseTrialRoutesRequest) returns (CloseTrialRoutesResponse) {
+    option idempotency_level = IDEMPOTENT;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
+  // 只查检索原单，不返回节点、查询或候选。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc GetTrialRoute(GetTrialRouteRequest) returns (GetTrialRouteResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
+  // 封闭后续派发后按原号尝试取消已领取步骤。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc CancelTrialRoute(CancelTrialRouteRequest) returns (CancelTrialRouteResponse) {
+    option idempotency_level = IDEMPOTENT;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
+  // 仅内网 gRPC，受托服务按当前员工身份准备单库检索或复核其可见范围。
   // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
   rpc PrepareKnowledgeTrial(PrepareKnowledgeTrialRequest) returns (PrepareKnowledgeTrialResponse) {
     option (apicommon.v1.access) = {

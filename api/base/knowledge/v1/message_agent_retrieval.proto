@@ -81,25 +81,6 @@ message AgentRetrievalExecution {
   ServiceQuery query = 2 [(buf.validate.field).required = true];
 }
 
-message AgentRetrievalStep {
-  string step = 1;
-  string call_id = 2;
-  string deployment_version_id = 3;
-  string plan_digest = 4;
-  string recipient_digest = 5;
-  string recipient_label = 6;
-  string request_digest = 7;
-  string egress = 8;
-  string state = 9;
-  int64 cap_micros = 10;
-  optional int64 reserved_micros = 11;
-  optional int64 pending_micros = 12;
-  optional int64 charged_micros = 13;
-  optional int64 reversed_micros = 14;
-  int64 revision = 15;
-  google.protobuf.Timestamp observed_at = 16;
-}
-
 message AgentRetrievalReceipt {
   string holder = 1;
   AgentRetrievalKey key = 2;

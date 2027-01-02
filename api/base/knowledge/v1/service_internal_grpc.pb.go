@@ -33,6 +33,10 @@ const (
 	KnowledgeInternalService_ReleaseReference_FullMethodName               = "/base.knowledge.v1.KnowledgeInternalService/ReleaseReference"
 	KnowledgeInternalService_SearchKnowledge_FullMethodName                = "/base.knowledge.v1.KnowledgeInternalService/SearchKnowledge"
 	KnowledgeInternalService_SearchAgentEvidence_FullMethodName            = "/base.knowledge.v1.KnowledgeInternalService/SearchAgentEvidence"
+	KnowledgeInternalService_BindTrialRoutes_FullMethodName                = "/base.knowledge.v1.KnowledgeInternalService/BindTrialRoutes"
+	KnowledgeInternalService_CloseTrialRoutes_FullMethodName               = "/base.knowledge.v1.KnowledgeInternalService/CloseTrialRoutes"
+	KnowledgeInternalService_GetTrialRoute_FullMethodName                  = "/base.knowledge.v1.KnowledgeInternalService/GetTrialRoute"
+	KnowledgeInternalService_CancelTrialRoute_FullMethodName               = "/base.knowledge.v1.KnowledgeInternalService/CancelTrialRoute"
 	KnowledgeInternalService_PrepareKnowledgeTrial_FullMethodName          = "/base.knowledge.v1.KnowledgeInternalService/PrepareKnowledgeTrial"
 	KnowledgeInternalService_ExecuteKnowledgeTrial_FullMethodName          = "/base.knowledge.v1.KnowledgeInternalService/ExecuteKnowledgeTrial"
 	KnowledgeInternalService_CheckTrialEgress_FullMethodName               = "/base.knowledge.v1.KnowledgeInternalService/CheckTrialEgress"
@@ -92,7 +96,19 @@ type KnowledgeInternalServiceClient interface {
 	// 仅限受托的正式智能体检索。随本轮已授权证据返回分路诊断。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	SearchAgentEvidence(ctx context.Context, in *SearchAgentEvidenceRequest, opts ...grpc.CallOption) (*SearchAgentEvidenceResponse, error)
-	// 仅内网 gRPC，受托服务按当前员工身份准备单库词法试跑或复核其可见范围。
+	// 按已受理的实验共同登记三条评测路线与发布版本。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	BindTrialRoutes(ctx context.Context, in *BindTrialRoutesRequest, opts ...grpc.CallOption) (*BindTrialRoutesResponse, error)
+	// 凭原批授权释放三条检索路线，重复关闭按原单核实。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CloseTrialRoutes(ctx context.Context, in *CloseTrialRoutesRequest, opts ...grpc.CallOption) (*CloseTrialRoutesResponse, error)
+	// 只查检索原单，不返回节点、查询或候选。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	GetTrialRoute(ctx context.Context, in *GetTrialRouteRequest, opts ...grpc.CallOption) (*GetTrialRouteResponse, error)
+	// 封闭后续派发后按原号尝试取消已领取步骤。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CancelTrialRoute(ctx context.Context, in *CancelTrialRouteRequest, opts ...grpc.CallOption) (*CancelTrialRouteResponse, error)
+	// 仅内网 gRPC，受托服务按当前员工身份准备单库检索或复核其可见范围。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	PrepareKnowledgeTrial(ctx context.Context, in *PrepareKnowledgeTrialRequest, opts ...grpc.CallOption) (*PrepareKnowledgeTrialResponse, error)
 	// 仅内网 gRPC，受托服务按当前员工身份与已确认范围执行一次真实检索。
@@ -267,6 +283,46 @@ func (c *knowledgeInternalServiceClient) SearchAgentEvidence(ctx context.Context
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SearchAgentEvidenceResponse)
 	err := c.cc.Invoke(ctx, KnowledgeInternalService_SearchAgentEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *knowledgeInternalServiceClient) BindTrialRoutes(ctx context.Context, in *BindTrialRoutesRequest, opts ...grpc.CallOption) (*BindTrialRoutesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindTrialRoutesResponse)
+	err := c.cc.Invoke(ctx, KnowledgeInternalService_BindTrialRoutes_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *knowledgeInternalServiceClient) CloseTrialRoutes(ctx context.Context, in *CloseTrialRoutesRequest, opts ...grpc.CallOption) (*CloseTrialRoutesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CloseTrialRoutesResponse)
+	err := c.cc.Invoke(ctx, KnowledgeInternalService_CloseTrialRoutes_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *knowledgeInternalServiceClient) GetTrialRoute(ctx context.Context, in *GetTrialRouteRequest, opts ...grpc.CallOption) (*GetTrialRouteResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetTrialRouteResponse)
+	err := c.cc.Invoke(ctx, KnowledgeInternalService_GetTrialRoute_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *knowledgeInternalServiceClient) CancelTrialRoute(ctx context.Context, in *CancelTrialRouteRequest, opts ...grpc.CallOption) (*CancelTrialRouteResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CancelTrialRouteResponse)
+	err := c.cc.Invoke(ctx, KnowledgeInternalService_CancelTrialRoute_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -483,7 +539,19 @@ type KnowledgeInternalServiceServer interface {
 	// 仅限受托的正式智能体检索。随本轮已授权证据返回分路诊断。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	SearchAgentEvidence(context.Context, *SearchAgentEvidenceRequest) (*SearchAgentEvidenceResponse, error)
-	// 仅内网 gRPC，受托服务按当前员工身份准备单库词法试跑或复核其可见范围。
+	// 按已受理的实验共同登记三条评测路线与发布版本。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	BindTrialRoutes(context.Context, *BindTrialRoutesRequest) (*BindTrialRoutesResponse, error)
+	// 凭原批授权释放三条检索路线，重复关闭按原单核实。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CloseTrialRoutes(context.Context, *CloseTrialRoutesRequest) (*CloseTrialRoutesResponse, error)
+	// 只查检索原单，不返回节点、查询或候选。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	GetTrialRoute(context.Context, *GetTrialRouteRequest) (*GetTrialRouteResponse, error)
+	// 封闭后续派发后按原号尝试取消已领取步骤。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CancelTrialRoute(context.Context, *CancelTrialRouteRequest) (*CancelTrialRouteResponse, error)
+	// 仅内网 gRPC，受托服务按当前员工身份准备单库检索或复核其可见范围。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	PrepareKnowledgeTrial(context.Context, *PrepareKnowledgeTrialRequest) (*PrepareKnowledgeTrialResponse, error)
 	// 仅内网 gRPC，受托服务按当前员工身份与已确认范围执行一次真实检索。
@@ -579,6 +647,18 @@ func (UnimplementedKnowledgeInternalServiceServer) SearchKnowledge(context.Conte
 }
 func (UnimplementedKnowledgeInternalServiceServer) SearchAgentEvidence(context.Context, *SearchAgentEvidenceRequest) (*SearchAgentEvidenceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SearchAgentEvidence not implemented")
+}
+func (UnimplementedKnowledgeInternalServiceServer) BindTrialRoutes(context.Context, *BindTrialRoutesRequest) (*BindTrialRoutesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BindTrialRoutes not implemented")
+}
+func (UnimplementedKnowledgeInternalServiceServer) CloseTrialRoutes(context.Context, *CloseTrialRoutesRequest) (*CloseTrialRoutesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseTrialRoutes not implemented")
+}
+func (UnimplementedKnowledgeInternalServiceServer) GetTrialRoute(context.Context, *GetTrialRouteRequest) (*GetTrialRouteResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTrialRoute not implemented")
+}
+func (UnimplementedKnowledgeInternalServiceServer) CancelTrialRoute(context.Context, *CancelTrialRouteRequest) (*CancelTrialRouteResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelTrialRoute not implemented")
 }
 func (UnimplementedKnowledgeInternalServiceServer) PrepareKnowledgeTrial(context.Context, *PrepareKnowledgeTrialRequest) (*PrepareKnowledgeTrialResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method PrepareKnowledgeTrial not implemented")
@@ -865,6 +945,78 @@ func _KnowledgeInternalService_SearchAgentEvidence_Handler(srv interface{}, ctx 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(KnowledgeInternalServiceServer).SearchAgentEvidence(ctx, req.(*SearchAgentEvidenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _KnowledgeInternalService_BindTrialRoutes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindTrialRoutesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgeInternalServiceServer).BindTrialRoutes(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgeInternalService_BindTrialRoutes_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgeInternalServiceServer).BindTrialRoutes(ctx, req.(*BindTrialRoutesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _KnowledgeInternalService_CloseTrialRoutes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CloseTrialRoutesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgeInternalServiceServer).CloseTrialRoutes(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgeInternalService_CloseTrialRoutes_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgeInternalServiceServer).CloseTrialRoutes(ctx, req.(*CloseTrialRoutesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _KnowledgeInternalService_GetTrialRoute_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTrialRouteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgeInternalServiceServer).GetTrialRoute(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgeInternalService_GetTrialRoute_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgeInternalServiceServer).GetTrialRoute(ctx, req.(*GetTrialRouteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _KnowledgeInternalService_CancelTrialRoute_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelTrialRouteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgeInternalServiceServer).CancelTrialRoute(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgeInternalService_CancelTrialRoute_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgeInternalServiceServer).CancelTrialRoute(ctx, req.(*CancelTrialRouteRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1229,6 +1381,22 @@ var KnowledgeInternalService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SearchAgentEvidence",
 			Handler:    _KnowledgeInternalService_SearchAgentEvidence_Handler,
+		},
+		{
+			MethodName: "BindTrialRoutes",
+			Handler:    _KnowledgeInternalService_BindTrialRoutes_Handler,
+		},
+		{
+			MethodName: "CloseTrialRoutes",
+			Handler:    _KnowledgeInternalService_CloseTrialRoutes_Handler,
+		},
+		{
+			MethodName: "GetTrialRoute",
+			Handler:    _KnowledgeInternalService_GetTrialRoute_Handler,
+		},
+		{
+			MethodName: "CancelTrialRoute",
+			Handler:    _KnowledgeInternalService_CancelTrialRoute_Handler,
 		},
 		{
 			MethodName: "PrepareKnowledgeTrial",

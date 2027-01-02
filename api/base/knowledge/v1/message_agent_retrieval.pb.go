@@ -662,170 +662,6 @@ func (x *AgentRetrievalExecution) GetQuery() *ServiceQuery {
 	return nil
 }
 
-type AgentRetrievalStep struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Step                string                 `protobuf:"bytes,1,opt,name=step,proto3" json:"step,omitempty"`
-	CallId              string                 `protobuf:"bytes,2,opt,name=call_id,json=callId,proto3" json:"call_id,omitempty"`
-	DeploymentVersionId string                 `protobuf:"bytes,3,opt,name=deployment_version_id,json=deploymentVersionId,proto3" json:"deployment_version_id,omitempty"`
-	PlanDigest          string                 `protobuf:"bytes,4,opt,name=plan_digest,json=planDigest,proto3" json:"plan_digest,omitempty"`
-	RecipientDigest     string                 `protobuf:"bytes,5,opt,name=recipient_digest,json=recipientDigest,proto3" json:"recipient_digest,omitempty"`
-	RecipientLabel      string                 `protobuf:"bytes,6,opt,name=recipient_label,json=recipientLabel,proto3" json:"recipient_label,omitempty"`
-	RequestDigest       string                 `protobuf:"bytes,7,opt,name=request_digest,json=requestDigest,proto3" json:"request_digest,omitempty"`
-	Egress              string                 `protobuf:"bytes,8,opt,name=egress,proto3" json:"egress,omitempty"`
-	State               string                 `protobuf:"bytes,9,opt,name=state,proto3" json:"state,omitempty"`
-	CapMicros           int64                  `protobuf:"varint,10,opt,name=cap_micros,json=capMicros,proto3" json:"cap_micros,omitempty"`
-	ReservedMicros      *int64                 `protobuf:"varint,11,opt,name=reserved_micros,json=reservedMicros,proto3,oneof" json:"reserved_micros,omitempty"`
-	PendingMicros       *int64                 `protobuf:"varint,12,opt,name=pending_micros,json=pendingMicros,proto3,oneof" json:"pending_micros,omitempty"`
-	ChargedMicros       *int64                 `protobuf:"varint,13,opt,name=charged_micros,json=chargedMicros,proto3,oneof" json:"charged_micros,omitempty"`
-	ReversedMicros      *int64                 `protobuf:"varint,14,opt,name=reversed_micros,json=reversedMicros,proto3,oneof" json:"reversed_micros,omitempty"`
-	Revision            int64                  `protobuf:"varint,15,opt,name=revision,proto3" json:"revision,omitempty"`
-	ObservedAt          *timestamppb.Timestamp `protobuf:"bytes,16,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *AgentRetrievalStep) Reset() {
-	*x = AgentRetrievalStep{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AgentRetrievalStep) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AgentRetrievalStep) ProtoMessage() {}
-
-func (x *AgentRetrievalStep) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AgentRetrievalStep.ProtoReflect.Descriptor instead.
-func (*AgentRetrievalStep) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *AgentRetrievalStep) GetStep() string {
-	if x != nil {
-		return x.Step
-	}
-	return ""
-}
-
-func (x *AgentRetrievalStep) GetCallId() string {
-	if x != nil {
-		return x.CallId
-	}
-	return ""
-}
-
-func (x *AgentRetrievalStep) GetDeploymentVersionId() string {
-	if x != nil {
-		return x.DeploymentVersionId
-	}
-	return ""
-}
-
-func (x *AgentRetrievalStep) GetPlanDigest() string {
-	if x != nil {
-		return x.PlanDigest
-	}
-	return ""
-}
-
-func (x *AgentRetrievalStep) GetRecipientDigest() string {
-	if x != nil {
-		return x.RecipientDigest
-	}
-	return ""
-}
-
-func (x *AgentRetrievalStep) GetRecipientLabel() string {
-	if x != nil {
-		return x.RecipientLabel
-	}
-	return ""
-}
-
-func (x *AgentRetrievalStep) GetRequestDigest() string {
-	if x != nil {
-		return x.RequestDigest
-	}
-	return ""
-}
-
-func (x *AgentRetrievalStep) GetEgress() string {
-	if x != nil {
-		return x.Egress
-	}
-	return ""
-}
-
-func (x *AgentRetrievalStep) GetState() string {
-	if x != nil {
-		return x.State
-	}
-	return ""
-}
-
-func (x *AgentRetrievalStep) GetCapMicros() int64 {
-	if x != nil {
-		return x.CapMicros
-	}
-	return 0
-}
-
-func (x *AgentRetrievalStep) GetReservedMicros() int64 {
-	if x != nil && x.ReservedMicros != nil {
-		return *x.ReservedMicros
-	}
-	return 0
-}
-
-func (x *AgentRetrievalStep) GetPendingMicros() int64 {
-	if x != nil && x.PendingMicros != nil {
-		return *x.PendingMicros
-	}
-	return 0
-}
-
-func (x *AgentRetrievalStep) GetChargedMicros() int64 {
-	if x != nil && x.ChargedMicros != nil {
-		return *x.ChargedMicros
-	}
-	return 0
-}
-
-func (x *AgentRetrievalStep) GetReversedMicros() int64 {
-	if x != nil && x.ReversedMicros != nil {
-		return *x.ReversedMicros
-	}
-	return 0
-}
-
-func (x *AgentRetrievalStep) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *AgentRetrievalStep) GetObservedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.ObservedAt
-	}
-	return nil
-}
-
 type AgentRetrievalReceipt struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Holder        string                 `protobuf:"bytes,1,opt,name=holder,proto3" json:"holder,omitempty"`
@@ -844,7 +680,7 @@ type AgentRetrievalReceipt struct {
 
 func (x *AgentRetrievalReceipt) Reset() {
 	*x = AgentRetrievalReceipt{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[9]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -856,7 +692,7 @@ func (x *AgentRetrievalReceipt) String() string {
 func (*AgentRetrievalReceipt) ProtoMessage() {}
 
 func (x *AgentRetrievalReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[9]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -869,7 +705,7 @@ func (x *AgentRetrievalReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRetrievalReceipt.ProtoReflect.Descriptor instead.
 func (*AgentRetrievalReceipt) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{9}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *AgentRetrievalReceipt) GetHolder() string {
@@ -952,7 +788,7 @@ type AgentRetrievalResult struct {
 
 func (x *AgentRetrievalResult) Reset() {
 	*x = AgentRetrievalResult{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[10]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -964,7 +800,7 @@ func (x *AgentRetrievalResult) String() string {
 func (*AgentRetrievalResult) ProtoMessage() {}
 
 func (x *AgentRetrievalResult) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[10]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -977,7 +813,7 @@ func (x *AgentRetrievalResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRetrievalResult.ProtoReflect.Descriptor instead.
 func (*AgentRetrievalResult) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{10}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *AgentRetrievalResult) GetReceipt() *AgentRetrievalReceipt {
@@ -1006,7 +842,7 @@ type InspectAgentKnowledgeResponse struct {
 
 func (x *InspectAgentKnowledgeResponse) Reset() {
 	*x = InspectAgentKnowledgeResponse{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[11]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1018,7 +854,7 @@ func (x *InspectAgentKnowledgeResponse) String() string {
 func (*InspectAgentKnowledgeResponse) ProtoMessage() {}
 
 func (x *InspectAgentKnowledgeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[11]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1031,7 +867,7 @@ func (x *InspectAgentKnowledgeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectAgentKnowledgeResponse.ProtoReflect.Descriptor instead.
 func (*InspectAgentKnowledgeResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{11}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *InspectAgentKnowledgeResponse) GetData() []*AgentKnowledgeCapability {
@@ -1068,7 +904,7 @@ type InspectAgentKnowledgeRequest struct {
 
 func (x *InspectAgentKnowledgeRequest) Reset() {
 	*x = InspectAgentKnowledgeRequest{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[12]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1080,7 +916,7 @@ func (x *InspectAgentKnowledgeRequest) String() string {
 func (*InspectAgentKnowledgeRequest) ProtoMessage() {}
 
 func (x *InspectAgentKnowledgeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[12]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1093,7 +929,7 @@ func (x *InspectAgentKnowledgeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectAgentKnowledgeRequest.ProtoReflect.Descriptor instead.
 func (*InspectAgentKnowledgeRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{12}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *InspectAgentKnowledgeRequest) GetConsumer() *Consumer {
@@ -1139,7 +975,7 @@ type ResolveAgentCitationResponse struct {
 
 func (x *ResolveAgentCitationResponse) Reset() {
 	*x = ResolveAgentCitationResponse{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[13]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1151,7 +987,7 @@ func (x *ResolveAgentCitationResponse) String() string {
 func (*ResolveAgentCitationResponse) ProtoMessage() {}
 
 func (x *ResolveAgentCitationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[13]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1164,7 +1000,7 @@ func (x *ResolveAgentCitationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveAgentCitationResponse.ProtoReflect.Descriptor instead.
 func (*ResolveAgentCitationResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{13}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ResolveAgentCitationResponse) GetTitle() string {
@@ -1225,7 +1061,7 @@ type ResolveAgentCitationRequest struct {
 
 func (x *ResolveAgentCitationRequest) Reset() {
 	*x = ResolveAgentCitationRequest{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[14]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1237,7 +1073,7 @@ func (x *ResolveAgentCitationRequest) String() string {
 func (*ResolveAgentCitationRequest) ProtoMessage() {}
 
 func (x *ResolveAgentCitationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[14]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1250,7 +1086,7 @@ func (x *ResolveAgentCitationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveAgentCitationRequest.ProtoReflect.Descriptor instead.
 func (*ResolveAgentCitationRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{14}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ResolveAgentCitationRequest) GetConsumer() *Consumer {
@@ -1321,7 +1157,7 @@ type PrepareAgentRetrievalResponse struct {
 
 func (x *PrepareAgentRetrievalResponse) Reset() {
 	*x = PrepareAgentRetrievalResponse{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[15]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1333,7 +1169,7 @@ func (x *PrepareAgentRetrievalResponse) String() string {
 func (*PrepareAgentRetrievalResponse) ProtoMessage() {}
 
 func (x *PrepareAgentRetrievalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[15]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1346,7 +1182,7 @@ func (x *PrepareAgentRetrievalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareAgentRetrievalResponse.ProtoReflect.Descriptor instead.
 func (*PrepareAgentRetrievalResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{15}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *PrepareAgentRetrievalResponse) GetHolder() string {
@@ -1434,7 +1270,7 @@ type PrepareAgentRetrievalRequest struct {
 
 func (x *PrepareAgentRetrievalRequest) Reset() {
 	*x = PrepareAgentRetrievalRequest{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[16]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1446,7 +1282,7 @@ func (x *PrepareAgentRetrievalRequest) String() string {
 func (*PrepareAgentRetrievalRequest) ProtoMessage() {}
 
 func (x *PrepareAgentRetrievalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[16]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1459,7 +1295,7 @@ func (x *PrepareAgentRetrievalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareAgentRetrievalRequest.ProtoReflect.Descriptor instead.
 func (*PrepareAgentRetrievalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{16}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *PrepareAgentRetrievalRequest) GetQuery() *ServiceQuery {
@@ -1515,7 +1351,7 @@ type ExecuteAgentRetrievalResponse struct {
 
 func (x *ExecuteAgentRetrievalResponse) Reset() {
 	*x = ExecuteAgentRetrievalResponse{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[17]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1527,7 +1363,7 @@ func (x *ExecuteAgentRetrievalResponse) String() string {
 func (*ExecuteAgentRetrievalResponse) ProtoMessage() {}
 
 func (x *ExecuteAgentRetrievalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[17]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1540,7 +1376,7 @@ func (x *ExecuteAgentRetrievalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteAgentRetrievalResponse.ProtoReflect.Descriptor instead.
 func (*ExecuteAgentRetrievalResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{17}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ExecuteAgentRetrievalResponse) GetReceipt() *AgentRetrievalReceipt {
@@ -1568,7 +1404,7 @@ type ExecuteAgentRetrievalRequest struct {
 
 func (x *ExecuteAgentRetrievalRequest) Reset() {
 	*x = ExecuteAgentRetrievalRequest{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[18]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1580,7 +1416,7 @@ func (x *ExecuteAgentRetrievalRequest) String() string {
 func (*ExecuteAgentRetrievalRequest) ProtoMessage() {}
 
 func (x *ExecuteAgentRetrievalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[18]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1593,7 +1429,7 @@ func (x *ExecuteAgentRetrievalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteAgentRetrievalRequest.ProtoReflect.Descriptor instead.
 func (*ExecuteAgentRetrievalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{18}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ExecuteAgentRetrievalRequest) GetKey() *AgentRetrievalKey {
@@ -1629,7 +1465,7 @@ type GetAgentRetrievalResponse struct {
 
 func (x *GetAgentRetrievalResponse) Reset() {
 	*x = GetAgentRetrievalResponse{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[19]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1641,7 +1477,7 @@ func (x *GetAgentRetrievalResponse) String() string {
 func (*GetAgentRetrievalResponse) ProtoMessage() {}
 
 func (x *GetAgentRetrievalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[19]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1654,7 +1490,7 @@ func (x *GetAgentRetrievalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAgentRetrievalResponse.ProtoReflect.Descriptor instead.
 func (*GetAgentRetrievalResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{19}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetAgentRetrievalResponse) GetHolder() string {
@@ -1740,7 +1576,7 @@ type GetAgentRetrievalRequest struct {
 
 func (x *GetAgentRetrievalRequest) Reset() {
 	*x = GetAgentRetrievalRequest{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[20]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1752,7 +1588,7 @@ func (x *GetAgentRetrievalRequest) String() string {
 func (*GetAgentRetrievalRequest) ProtoMessage() {}
 
 func (x *GetAgentRetrievalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[20]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1765,7 +1601,7 @@ func (x *GetAgentRetrievalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAgentRetrievalRequest.ProtoReflect.Descriptor instead.
 func (*GetAgentRetrievalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{20}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetAgentRetrievalRequest) GetConsumer() *Consumer {
@@ -1815,7 +1651,7 @@ type CancelAgentRetrievalResponse struct {
 
 func (x *CancelAgentRetrievalResponse) Reset() {
 	*x = CancelAgentRetrievalResponse{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[21]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1827,7 +1663,7 @@ func (x *CancelAgentRetrievalResponse) String() string {
 func (*CancelAgentRetrievalResponse) ProtoMessage() {}
 
 func (x *CancelAgentRetrievalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[21]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1840,7 +1676,7 @@ func (x *CancelAgentRetrievalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelAgentRetrievalResponse.ProtoReflect.Descriptor instead.
 func (*CancelAgentRetrievalResponse) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{21}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *CancelAgentRetrievalResponse) GetHolder() string {
@@ -1926,7 +1762,7 @@ type CancelAgentRetrievalRequest struct {
 
 func (x *CancelAgentRetrievalRequest) Reset() {
 	*x = CancelAgentRetrievalRequest{}
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[22]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1938,7 +1774,7 @@ func (x *CancelAgentRetrievalRequest) String() string {
 func (*CancelAgentRetrievalRequest) ProtoMessage() {}
 
 func (x *CancelAgentRetrievalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[22]
+	mi := &file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1951,7 +1787,7 @@ func (x *CancelAgentRetrievalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelAgentRetrievalRequest.ProtoReflect.Descriptor instead.
 func (*CancelAgentRetrievalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{22}
+	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *CancelAgentRetrievalRequest) GetConsumer() *Consumer {
@@ -2051,32 +1887,7 @@ const file_base_knowledge_v1_message_agent_retrieval_proto_rawDesc = "" +
 	"planDigest\"\x98\x01\n" +
 	"\x17AgentRetrievalExecution\x12>\n" +
 	"\x03key\x18\x01 \x01(\v2$.base.knowledge.v1.AgentRetrievalKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12=\n" +
-	"\x05query\x18\x02 \x01(\v2\x1f.base.knowledge.v1.ServiceQueryB\x06\xbaH\x03\xc8\x01\x01R\x05query\"\xb9\x05\n" +
-	"\x12AgentRetrievalStep\x12\x12\n" +
-	"\x04step\x18\x01 \x01(\tR\x04step\x12\x17\n" +
-	"\acall_id\x18\x02 \x01(\tR\x06callId\x122\n" +
-	"\x15deployment_version_id\x18\x03 \x01(\tR\x13deploymentVersionId\x12\x1f\n" +
-	"\vplan_digest\x18\x04 \x01(\tR\n" +
-	"planDigest\x12)\n" +
-	"\x10recipient_digest\x18\x05 \x01(\tR\x0frecipientDigest\x12'\n" +
-	"\x0frecipient_label\x18\x06 \x01(\tR\x0erecipientLabel\x12%\n" +
-	"\x0erequest_digest\x18\a \x01(\tR\rrequestDigest\x12\x16\n" +
-	"\x06egress\x18\b \x01(\tR\x06egress\x12\x14\n" +
-	"\x05state\x18\t \x01(\tR\x05state\x12\x1d\n" +
-	"\n" +
-	"cap_micros\x18\n" +
-	" \x01(\x03R\tcapMicros\x12,\n" +
-	"\x0freserved_micros\x18\v \x01(\x03H\x00R\x0ereservedMicros\x88\x01\x01\x12*\n" +
-	"\x0epending_micros\x18\f \x01(\x03H\x01R\rpendingMicros\x88\x01\x01\x12*\n" +
-	"\x0echarged_micros\x18\r \x01(\x03H\x02R\rchargedMicros\x88\x01\x01\x12,\n" +
-	"\x0freversed_micros\x18\x0e \x01(\x03H\x03R\x0ereversedMicros\x88\x01\x01\x12\x1a\n" +
-	"\brevision\x18\x0f \x01(\x03R\brevision\x12;\n" +
-	"\vobserved_at\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"observedAtB\x12\n" +
-	"\x10_reserved_microsB\x11\n" +
-	"\x0f_pending_microsB\x11\n" +
-	"\x0f_charged_microsB\x12\n" +
-	"\x10_reversed_micros\"\xaf\x03\n" +
+	"\x05query\x18\x02 \x01(\v2\x1f.base.knowledge.v1.ServiceQueryB\x06\xbaH\x03\xc8\x01\x01R\x05query\"\xaf\x03\n" +
 	"\x15AgentRetrievalReceipt\x12\x16\n" +
 	"\x06holder\x18\x01 \x01(\tR\x06holder\x126\n" +
 	"\x03key\x18\x02 \x01(\v2$.base.knowledge.v1.AgentRetrievalKeyR\x03key\x12#\n" +
@@ -2208,7 +2019,7 @@ func file_base_knowledge_v1_message_agent_retrieval_proto_rawDescGZIP() []byte {
 	return file_base_knowledge_v1_message_agent_retrieval_proto_rawDescData
 }
 
-var file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_base_knowledge_v1_message_agent_retrieval_proto_goTypes = []any{
 	(*AgentKnowledgeInspection)(nil),      // 0: base.knowledge.v1.AgentKnowledgeInspection
 	(*AgentKnowledgeCapability)(nil),      // 1: base.knowledge.v1.AgentKnowledgeCapability
@@ -2218,85 +2029,84 @@ var file_base_knowledge_v1_message_agent_retrieval_proto_goTypes = []any{
 	(*AgentRetrievalCommand)(nil),         // 5: base.knowledge.v1.AgentRetrievalCommand
 	(*AgentRetrievalKey)(nil),             // 6: base.knowledge.v1.AgentRetrievalKey
 	(*AgentRetrievalExecution)(nil),       // 7: base.knowledge.v1.AgentRetrievalExecution
-	(*AgentRetrievalStep)(nil),            // 8: base.knowledge.v1.AgentRetrievalStep
-	(*AgentRetrievalReceipt)(nil),         // 9: base.knowledge.v1.AgentRetrievalReceipt
-	(*AgentRetrievalResult)(nil),          // 10: base.knowledge.v1.AgentRetrievalResult
-	(*InspectAgentKnowledgeResponse)(nil), // 11: base.knowledge.v1.InspectAgentKnowledgeResponse
-	(*InspectAgentKnowledgeRequest)(nil),  // 12: base.knowledge.v1.InspectAgentKnowledgeRequest
-	(*ResolveAgentCitationResponse)(nil),  // 13: base.knowledge.v1.ResolveAgentCitationResponse
-	(*ResolveAgentCitationRequest)(nil),   // 14: base.knowledge.v1.ResolveAgentCitationRequest
-	(*PrepareAgentRetrievalResponse)(nil), // 15: base.knowledge.v1.PrepareAgentRetrievalResponse
-	(*PrepareAgentRetrievalRequest)(nil),  // 16: base.knowledge.v1.PrepareAgentRetrievalRequest
-	(*ExecuteAgentRetrievalResponse)(nil), // 17: base.knowledge.v1.ExecuteAgentRetrievalResponse
-	(*ExecuteAgentRetrievalRequest)(nil),  // 18: base.knowledge.v1.ExecuteAgentRetrievalRequest
-	(*GetAgentRetrievalResponse)(nil),     // 19: base.knowledge.v1.GetAgentRetrievalResponse
-	(*GetAgentRetrievalRequest)(nil),      // 20: base.knowledge.v1.GetAgentRetrievalRequest
-	(*CancelAgentRetrievalResponse)(nil),  // 21: base.knowledge.v1.CancelAgentRetrievalResponse
-	(*CancelAgentRetrievalRequest)(nil),   // 22: base.knowledge.v1.CancelAgentRetrievalRequest
-	(*Consumer)(nil),                      // 23: base.knowledge.v1.Consumer
-	(*LibrarySelection)(nil),              // 24: base.knowledge.v1.LibrarySelection
-	(*AgentKnowledgeScope)(nil),           // 25: base.knowledge.v1.AgentKnowledgeScope
-	(*LibraryRef)(nil),                    // 26: base.knowledge.v1.LibraryRef
-	(*timestamppb.Timestamp)(nil),         // 27: google.protobuf.Timestamp
-	(*Citation)(nil),                      // 28: base.knowledge.v1.Citation
-	(*ServiceQuery)(nil),                  // 29: base.knowledge.v1.ServiceQuery
+	(*AgentRetrievalReceipt)(nil),         // 8: base.knowledge.v1.AgentRetrievalReceipt
+	(*AgentRetrievalResult)(nil),          // 9: base.knowledge.v1.AgentRetrievalResult
+	(*InspectAgentKnowledgeResponse)(nil), // 10: base.knowledge.v1.InspectAgentKnowledgeResponse
+	(*InspectAgentKnowledgeRequest)(nil),  // 11: base.knowledge.v1.InspectAgentKnowledgeRequest
+	(*ResolveAgentCitationResponse)(nil),  // 12: base.knowledge.v1.ResolveAgentCitationResponse
+	(*ResolveAgentCitationRequest)(nil),   // 13: base.knowledge.v1.ResolveAgentCitationRequest
+	(*PrepareAgentRetrievalResponse)(nil), // 14: base.knowledge.v1.PrepareAgentRetrievalResponse
+	(*PrepareAgentRetrievalRequest)(nil),  // 15: base.knowledge.v1.PrepareAgentRetrievalRequest
+	(*ExecuteAgentRetrievalResponse)(nil), // 16: base.knowledge.v1.ExecuteAgentRetrievalResponse
+	(*ExecuteAgentRetrievalRequest)(nil),  // 17: base.knowledge.v1.ExecuteAgentRetrievalRequest
+	(*GetAgentRetrievalResponse)(nil),     // 18: base.knowledge.v1.GetAgentRetrievalResponse
+	(*GetAgentRetrievalRequest)(nil),      // 19: base.knowledge.v1.GetAgentRetrievalRequest
+	(*CancelAgentRetrievalResponse)(nil),  // 20: base.knowledge.v1.CancelAgentRetrievalResponse
+	(*CancelAgentRetrievalRequest)(nil),   // 21: base.knowledge.v1.CancelAgentRetrievalRequest
+	(*Consumer)(nil),                      // 22: base.knowledge.v1.Consumer
+	(*LibrarySelection)(nil),              // 23: base.knowledge.v1.LibrarySelection
+	(*AgentKnowledgeScope)(nil),           // 24: base.knowledge.v1.AgentKnowledgeScope
+	(*LibraryRef)(nil),                    // 25: base.knowledge.v1.LibraryRef
+	(*timestamppb.Timestamp)(nil),         // 26: google.protobuf.Timestamp
+	(*Citation)(nil),                      // 27: base.knowledge.v1.Citation
+	(*ServiceQuery)(nil),                  // 28: base.knowledge.v1.ServiceQuery
+	(*AgentRetrievalStep)(nil),            // 29: base.knowledge.v1.AgentRetrievalStep
 	(*AgentEvidenceReply)(nil),            // 30: base.knowledge.v1.AgentEvidenceReply
 }
 var file_base_knowledge_v1_message_agent_retrieval_proto_depIdxs = []int32{
-	23, // 0: base.knowledge.v1.AgentKnowledgeInspection.consumer:type_name -> base.knowledge.v1.Consumer
-	24, // 1: base.knowledge.v1.AgentKnowledgeInspection.selections:type_name -> base.knowledge.v1.LibrarySelection
-	25, // 2: base.knowledge.v1.AgentKnowledgeInspection.scope:type_name -> base.knowledge.v1.AgentKnowledgeScope
-	26, // 3: base.knowledge.v1.AgentKnowledgeCapability.library:type_name -> base.knowledge.v1.LibraryRef
+	22, // 0: base.knowledge.v1.AgentKnowledgeInspection.consumer:type_name -> base.knowledge.v1.Consumer
+	23, // 1: base.knowledge.v1.AgentKnowledgeInspection.selections:type_name -> base.knowledge.v1.LibrarySelection
+	24, // 2: base.knowledge.v1.AgentKnowledgeInspection.scope:type_name -> base.knowledge.v1.AgentKnowledgeScope
+	25, // 3: base.knowledge.v1.AgentKnowledgeCapability.library:type_name -> base.knowledge.v1.LibraryRef
 	1,  // 4: base.knowledge.v1.AgentKnowledgeReport.data:type_name -> base.knowledge.v1.AgentKnowledgeCapability
-	27, // 5: base.knowledge.v1.AgentKnowledgeReport.observed_at:type_name -> google.protobuf.Timestamp
-	23, // 6: base.knowledge.v1.AgentCitationCheck.consumer:type_name -> base.knowledge.v1.Consumer
-	24, // 7: base.knowledge.v1.AgentCitationCheck.selection:type_name -> base.knowledge.v1.LibrarySelection
-	28, // 8: base.knowledge.v1.AgentCitationCheck.citation:type_name -> base.knowledge.v1.Citation
-	29, // 9: base.knowledge.v1.AgentRetrievalCommand.query:type_name -> base.knowledge.v1.ServiceQuery
-	27, // 10: base.knowledge.v1.AgentRetrievalCommand.deadline_at:type_name -> google.protobuf.Timestamp
-	23, // 11: base.knowledge.v1.AgentRetrievalKey.consumer:type_name -> base.knowledge.v1.Consumer
+	26, // 5: base.knowledge.v1.AgentKnowledgeReport.observed_at:type_name -> google.protobuf.Timestamp
+	22, // 6: base.knowledge.v1.AgentCitationCheck.consumer:type_name -> base.knowledge.v1.Consumer
+	23, // 7: base.knowledge.v1.AgentCitationCheck.selection:type_name -> base.knowledge.v1.LibrarySelection
+	27, // 8: base.knowledge.v1.AgentCitationCheck.citation:type_name -> base.knowledge.v1.Citation
+	28, // 9: base.knowledge.v1.AgentRetrievalCommand.query:type_name -> base.knowledge.v1.ServiceQuery
+	26, // 10: base.knowledge.v1.AgentRetrievalCommand.deadline_at:type_name -> google.protobuf.Timestamp
+	22, // 11: base.knowledge.v1.AgentRetrievalKey.consumer:type_name -> base.knowledge.v1.Consumer
 	6,  // 12: base.knowledge.v1.AgentRetrievalExecution.key:type_name -> base.knowledge.v1.AgentRetrievalKey
-	29, // 13: base.knowledge.v1.AgentRetrievalExecution.query:type_name -> base.knowledge.v1.ServiceQuery
-	27, // 14: base.knowledge.v1.AgentRetrievalStep.observed_at:type_name -> google.protobuf.Timestamp
-	6,  // 15: base.knowledge.v1.AgentRetrievalReceipt.key:type_name -> base.knowledge.v1.AgentRetrievalKey
-	27, // 16: base.knowledge.v1.AgentRetrievalReceipt.expires_at:type_name -> google.protobuf.Timestamp
-	27, // 17: base.knowledge.v1.AgentRetrievalReceipt.observed_at:type_name -> google.protobuf.Timestamp
-	8,  // 18: base.knowledge.v1.AgentRetrievalReceipt.steps:type_name -> base.knowledge.v1.AgentRetrievalStep
-	9,  // 19: base.knowledge.v1.AgentRetrievalResult.receipt:type_name -> base.knowledge.v1.AgentRetrievalReceipt
-	30, // 20: base.knowledge.v1.AgentRetrievalResult.evidence:type_name -> base.knowledge.v1.AgentEvidenceReply
-	1,  // 21: base.knowledge.v1.InspectAgentKnowledgeResponse.data:type_name -> base.knowledge.v1.AgentKnowledgeCapability
-	27, // 22: base.knowledge.v1.InspectAgentKnowledgeResponse.observed_at:type_name -> google.protobuf.Timestamp
-	23, // 23: base.knowledge.v1.InspectAgentKnowledgeRequest.consumer:type_name -> base.knowledge.v1.Consumer
-	24, // 24: base.knowledge.v1.InspectAgentKnowledgeRequest.selections:type_name -> base.knowledge.v1.LibrarySelection
-	25, // 25: base.knowledge.v1.InspectAgentKnowledgeRequest.scope:type_name -> base.knowledge.v1.AgentKnowledgeScope
-	23, // 26: base.knowledge.v1.ResolveAgentCitationRequest.consumer:type_name -> base.knowledge.v1.Consumer
-	24, // 27: base.knowledge.v1.ResolveAgentCitationRequest.selection:type_name -> base.knowledge.v1.LibrarySelection
-	28, // 28: base.knowledge.v1.ResolveAgentCitationRequest.citation:type_name -> base.knowledge.v1.Citation
-	6,  // 29: base.knowledge.v1.PrepareAgentRetrievalResponse.key:type_name -> base.knowledge.v1.AgentRetrievalKey
-	27, // 30: base.knowledge.v1.PrepareAgentRetrievalResponse.expires_at:type_name -> google.protobuf.Timestamp
-	27, // 31: base.knowledge.v1.PrepareAgentRetrievalResponse.observed_at:type_name -> google.protobuf.Timestamp
-	8,  // 32: base.knowledge.v1.PrepareAgentRetrievalResponse.steps:type_name -> base.knowledge.v1.AgentRetrievalStep
-	29, // 33: base.knowledge.v1.PrepareAgentRetrievalRequest.query:type_name -> base.knowledge.v1.ServiceQuery
-	27, // 34: base.knowledge.v1.PrepareAgentRetrievalRequest.deadline_at:type_name -> google.protobuf.Timestamp
-	9,  // 35: base.knowledge.v1.ExecuteAgentRetrievalResponse.receipt:type_name -> base.knowledge.v1.AgentRetrievalReceipt
-	30, // 36: base.knowledge.v1.ExecuteAgentRetrievalResponse.evidence:type_name -> base.knowledge.v1.AgentEvidenceReply
-	6,  // 37: base.knowledge.v1.ExecuteAgentRetrievalRequest.key:type_name -> base.knowledge.v1.AgentRetrievalKey
-	29, // 38: base.knowledge.v1.ExecuteAgentRetrievalRequest.query:type_name -> base.knowledge.v1.ServiceQuery
-	6,  // 39: base.knowledge.v1.GetAgentRetrievalResponse.key:type_name -> base.knowledge.v1.AgentRetrievalKey
-	27, // 40: base.knowledge.v1.GetAgentRetrievalResponse.expires_at:type_name -> google.protobuf.Timestamp
-	27, // 41: base.knowledge.v1.GetAgentRetrievalResponse.observed_at:type_name -> google.protobuf.Timestamp
-	8,  // 42: base.knowledge.v1.GetAgentRetrievalResponse.steps:type_name -> base.knowledge.v1.AgentRetrievalStep
-	23, // 43: base.knowledge.v1.GetAgentRetrievalRequest.consumer:type_name -> base.knowledge.v1.Consumer
-	6,  // 44: base.knowledge.v1.CancelAgentRetrievalResponse.key:type_name -> base.knowledge.v1.AgentRetrievalKey
-	27, // 45: base.knowledge.v1.CancelAgentRetrievalResponse.expires_at:type_name -> google.protobuf.Timestamp
-	27, // 46: base.knowledge.v1.CancelAgentRetrievalResponse.observed_at:type_name -> google.protobuf.Timestamp
-	8,  // 47: base.knowledge.v1.CancelAgentRetrievalResponse.steps:type_name -> base.knowledge.v1.AgentRetrievalStep
-	23, // 48: base.knowledge.v1.CancelAgentRetrievalRequest.consumer:type_name -> base.knowledge.v1.Consumer
-	49, // [49:49] is the sub-list for method output_type
-	49, // [49:49] is the sub-list for method input_type
-	49, // [49:49] is the sub-list for extension type_name
-	49, // [49:49] is the sub-list for extension extendee
-	0,  // [0:49] is the sub-list for field type_name
+	28, // 13: base.knowledge.v1.AgentRetrievalExecution.query:type_name -> base.knowledge.v1.ServiceQuery
+	6,  // 14: base.knowledge.v1.AgentRetrievalReceipt.key:type_name -> base.knowledge.v1.AgentRetrievalKey
+	26, // 15: base.knowledge.v1.AgentRetrievalReceipt.expires_at:type_name -> google.protobuf.Timestamp
+	26, // 16: base.knowledge.v1.AgentRetrievalReceipt.observed_at:type_name -> google.protobuf.Timestamp
+	29, // 17: base.knowledge.v1.AgentRetrievalReceipt.steps:type_name -> base.knowledge.v1.AgentRetrievalStep
+	8,  // 18: base.knowledge.v1.AgentRetrievalResult.receipt:type_name -> base.knowledge.v1.AgentRetrievalReceipt
+	30, // 19: base.knowledge.v1.AgentRetrievalResult.evidence:type_name -> base.knowledge.v1.AgentEvidenceReply
+	1,  // 20: base.knowledge.v1.InspectAgentKnowledgeResponse.data:type_name -> base.knowledge.v1.AgentKnowledgeCapability
+	26, // 21: base.knowledge.v1.InspectAgentKnowledgeResponse.observed_at:type_name -> google.protobuf.Timestamp
+	22, // 22: base.knowledge.v1.InspectAgentKnowledgeRequest.consumer:type_name -> base.knowledge.v1.Consumer
+	23, // 23: base.knowledge.v1.InspectAgentKnowledgeRequest.selections:type_name -> base.knowledge.v1.LibrarySelection
+	24, // 24: base.knowledge.v1.InspectAgentKnowledgeRequest.scope:type_name -> base.knowledge.v1.AgentKnowledgeScope
+	22, // 25: base.knowledge.v1.ResolveAgentCitationRequest.consumer:type_name -> base.knowledge.v1.Consumer
+	23, // 26: base.knowledge.v1.ResolveAgentCitationRequest.selection:type_name -> base.knowledge.v1.LibrarySelection
+	27, // 27: base.knowledge.v1.ResolveAgentCitationRequest.citation:type_name -> base.knowledge.v1.Citation
+	6,  // 28: base.knowledge.v1.PrepareAgentRetrievalResponse.key:type_name -> base.knowledge.v1.AgentRetrievalKey
+	26, // 29: base.knowledge.v1.PrepareAgentRetrievalResponse.expires_at:type_name -> google.protobuf.Timestamp
+	26, // 30: base.knowledge.v1.PrepareAgentRetrievalResponse.observed_at:type_name -> google.protobuf.Timestamp
+	29, // 31: base.knowledge.v1.PrepareAgentRetrievalResponse.steps:type_name -> base.knowledge.v1.AgentRetrievalStep
+	28, // 32: base.knowledge.v1.PrepareAgentRetrievalRequest.query:type_name -> base.knowledge.v1.ServiceQuery
+	26, // 33: base.knowledge.v1.PrepareAgentRetrievalRequest.deadline_at:type_name -> google.protobuf.Timestamp
+	8,  // 34: base.knowledge.v1.ExecuteAgentRetrievalResponse.receipt:type_name -> base.knowledge.v1.AgentRetrievalReceipt
+	30, // 35: base.knowledge.v1.ExecuteAgentRetrievalResponse.evidence:type_name -> base.knowledge.v1.AgentEvidenceReply
+	6,  // 36: base.knowledge.v1.ExecuteAgentRetrievalRequest.key:type_name -> base.knowledge.v1.AgentRetrievalKey
+	28, // 37: base.knowledge.v1.ExecuteAgentRetrievalRequest.query:type_name -> base.knowledge.v1.ServiceQuery
+	6,  // 38: base.knowledge.v1.GetAgentRetrievalResponse.key:type_name -> base.knowledge.v1.AgentRetrievalKey
+	26, // 39: base.knowledge.v1.GetAgentRetrievalResponse.expires_at:type_name -> google.protobuf.Timestamp
+	26, // 40: base.knowledge.v1.GetAgentRetrievalResponse.observed_at:type_name -> google.protobuf.Timestamp
+	29, // 41: base.knowledge.v1.GetAgentRetrievalResponse.steps:type_name -> base.knowledge.v1.AgentRetrievalStep
+	22, // 42: base.knowledge.v1.GetAgentRetrievalRequest.consumer:type_name -> base.knowledge.v1.Consumer
+	6,  // 43: base.knowledge.v1.CancelAgentRetrievalResponse.key:type_name -> base.knowledge.v1.AgentRetrievalKey
+	26, // 44: base.knowledge.v1.CancelAgentRetrievalResponse.expires_at:type_name -> google.protobuf.Timestamp
+	26, // 45: base.knowledge.v1.CancelAgentRetrievalResponse.observed_at:type_name -> google.protobuf.Timestamp
+	29, // 46: base.knowledge.v1.CancelAgentRetrievalResponse.steps:type_name -> base.knowledge.v1.AgentRetrievalStep
+	22, // 47: base.knowledge.v1.CancelAgentRetrievalRequest.consumer:type_name -> base.knowledge.v1.Consumer
+	48, // [48:48] is the sub-list for method output_type
+	48, // [48:48] is the sub-list for method input_type
+	48, // [48:48] is the sub-list for extension type_name
+	48, // [48:48] is the sub-list for extension extendee
+	0,  // [0:48] is the sub-list for field type_name
 }
 
 func init() { file_base_knowledge_v1_message_agent_retrieval_proto_init() }
@@ -2305,14 +2115,13 @@ func file_base_knowledge_v1_message_agent_retrieval_proto_init() {
 		return
 	}
 	file_base_knowledge_v1_message_knowledge_proto_init()
-	file_base_knowledge_v1_message_agent_retrieval_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_knowledge_v1_message_agent_retrieval_proto_rawDesc), len(file_base_knowledge_v1_message_agent_retrieval_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   23,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

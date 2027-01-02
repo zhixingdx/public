@@ -44,8 +44,10 @@ type InvocationContext struct {
 	// 配置声明的受托操作须同时锁定版本和完整摘要。由受信执行方从已批准目录填入。
 	ContractVersion string `protobuf:"bytes,12,opt,name=contract_version,json=contractVersion,proto3" json:"contract_version,omitempty"`
 	OperationDigest string `protobuf:"bytes,13,opt,name=operation_digest,json=operationDigest,proto3" json:"operation_digest,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// 受托知识实验只允许登记过的检索和生成步骤。预检不含运行、实验与条目号。
+	KnowledgeEval bool `protobuf:"varint,14,opt,name=knowledge_eval,json=knowledgeEval,proto3" json:"knowledge_eval,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *InvocationContext) Reset() {
@@ -167,6 +169,13 @@ func (x *InvocationContext) GetOperationDigest() string {
 		return x.OperationDigest
 	}
 	return ""
+}
+
+func (x *InvocationContext) GetKnowledgeEval() bool {
+	if x != nil {
+		return x.KnowledgeEval
+	}
+	return false
 }
 
 type Selection struct {
@@ -6987,7 +6996,7 @@ var File_base_model_v1_message_model_proto protoreflect.FileDescriptor
 
 const file_base_model_v1_message_model_proto_rawDesc = "" +
 	"\n" +
-	"!base/model/v1/message_model.proto\x12\rbase.model.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bbuf/validate/validate.proto\"\xdd\x03\n" +
+	"!base/model/v1/message_model.proto\x12\rbase.model.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bbuf/validate/validate.proto\"\x84\x04\n" +
 	"\x11InvocationContext\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x14\n" +
 	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x1d\n" +
@@ -7003,7 +7012,8 @@ const file_base_model_v1_message_model_proto_rawDesc = "" +
 	" \x01(\tB\a\xbaH\x04r\x02(\x0fR\fexperimentId\x12 \n" +
 	"\aitem_id\x18\v \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06itemId\x122\n" +
 	"\x10contract_version\x18\f \x01(\tB\a\xbaH\x04r\x02(\bR\x0fcontractVersion\x122\n" +
-	"\x10operation_digest\x18\r \x01(\tB\a\xbaH\x04r\x02(@R\x0foperationDigest\"\x83\x05\n" +
+	"\x10operation_digest\x18\r \x01(\tB\a\xbaH\x04r\x02(@R\x0foperationDigest\x12%\n" +
+	"\x0eknowledge_eval\x18\x0e \x01(\bR\rknowledgeEval\"\x83\x05\n" +
 	"\tSelection\x12\x1e\n" +
 	"\n" +
 	"capability\x18\x01 \x01(\tR\n" +

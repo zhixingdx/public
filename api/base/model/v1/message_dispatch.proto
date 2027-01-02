@@ -43,6 +43,8 @@ message EvaluationRoot {
   InvocationContext context = 1 [(buf.validate.field).required = true];
   string plan_digest = 2 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
   repeated EvaluationCall calls = 3 [(buf.validate.field).repeated.max_items = 4];
+  // 知识实验由范围所有者按完整申请回查，不能按执行者挑选的原单截取。
+  ScopeSpec knowledge = 4;
 }
 message EvaluationCall {
   // 仅多运行时填写。单运行仍以根上下文与部署核账。
@@ -58,6 +60,47 @@ message EvaluationCall {
 message LedgerVerdict {
   // verified 只证明本次读取的原单与预期相同。绝不以空集合证明未派发。
   string state = 1;
+  repeated KnowledgeEvalResult knowledge = 2;
+}
+
+// 受托知识步骤按执行顺序冻结。接收方和授权单独登记，原始数据仍由执行方负责。
+message KnowledgeEvalStep {
+  string step = 1;
+  string service = 2;
+  string plan_digest = 3;
+  string quote_digest = 4;
+  string recipient_digest = 5;
+  string deployment_version_id = 6;
+  string authorization_revision = 7;
+  int64 cap_micros = 8;
+}
+
+// 一道题包含检索和生成两个工作负载。仅在核对后披露对应排序回执和原单。
+message KnowledgeEvalResult {
+  string item_id = 1;
+  string state = 2;
+  string seal = 3;
+  repeated KnowledgeEvalCharge steps = 4;
+  string receipt_digest = 5;
+  bool empty = 6;
+  string run_key = 7;
+}
+
+// 实际金额单位为微点。缺少原始记录时不补零。模型终态修订和订阅冲正修订独立推进。
+message KnowledgeEvalCharge {
+  string step = 1;
+  string call_id = 2;
+  string input_digest = 3;
+  string state = 4;
+  string egress = 5;
+  optional int64 charged_micros = 6;
+  optional int64 reversed_micros = 7;
+  optional int64 reserved_micros = 8;
+  optional int64 pending_micros = 9;
+  optional int64 net_micros = 10;
+  int64 revision = 11;
+  int64 settlement_rev = 12;
+  google.protobuf.Timestamp observed_at = 13;
 }
 // 登记方使用自己的业务键。执行上下文在登记时不含尚未分配的运行号。
 message ScopeSpec {
@@ -69,13 +112,15 @@ message ScopeSpec {
   string target_digest = 6;
   string plan_digest = 7;
   string question_digest = 8;
-  repeated int64 caps = 9 [(buf.validate.field).repeated = {min_items:1,max_items:4}];
+  // 仅知识执行方绑定检索回执时留空，范围所有者仍须逐步给出上限。
+  repeated int64 caps = 9 [(buf.validate.field).repeated.max_items = 4];
   google.protobuf.Timestamp deadline = 10;
   string deployment_digest = 11;
   // 只读协作固定为父决策、两支和父汇总。其他路径禁止填写。
   repeated ScopePosition positions = 12 [(buf.validate.field).repeated.max_items = 4];
   bool parallel = 13;
   string decision_digest = 14 [(buf.validate.field).string.max_bytes = 64];
+  repeated KnowledgeEvalStep knowledge = 15 [(buf.validate.field).repeated.max_items = 3];
 }
 message ScopePosition {
   string version_id = 1;
@@ -90,6 +135,8 @@ message ScopeBinding {
   string receipt_digest = 3;
   string input_digest = 4;
   int64 revision = 5;
+  // 检索完成时由知识服务证明本路无候选，关闭尚未派发的后续步骤。
+  bool empty = 6;
 }
 message ScopeCommand {
   ScopeSpec spec = 1 [(buf.validate.field).required = true];
@@ -188,6 +235,7 @@ message InspectCallScopeRequest {
 message CheckEvaluationLedgerResponse {
   // verified 只证明本次读取的原单与预期相同。绝不以空集合证明未派发。
   string state = 1;
+  repeated KnowledgeEvalResult knowledge = 2;
 }
 
 // 由 EvaluationLedger 派生，供 CheckEvaluationLedger 使用。

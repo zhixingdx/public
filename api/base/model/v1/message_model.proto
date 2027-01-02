@@ -27,6 +27,8 @@ message InvocationContext {
   // 配置声明的受托操作须同时锁定版本和完整摘要。由受信执行方从已批准目录填入。
   string contract_version = 12 [(buf.validate.field).string.max_bytes = 8];
   string operation_digest = 13 [(buf.validate.field).string.max_bytes = 64];
+  // 受托知识实验只允许登记过的检索和生成步骤。预检不含运行、实验与条目号。
+  bool knowledge_eval = 14;
 }
 
 message Selection {

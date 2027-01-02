@@ -474,9 +474,13 @@ message EvalTenantServiceReadExpectationResponse {
 message EvalTenantServiceReadReportRequest {
   string experiment_id = 1 [(buf.validate.field).string.max_bytes = 15];
   int64 revision = 2;
+  // 仅本人三路普通回归报告。主动核对时必须提交当前非零修订。
+  bool with_charges = 3;
 }
 message EvalTenantServiceReadReportResponse {
   ExpertComparison experts = 24;
+  repeated RoutePair route_pairs = 25;
+  repeated RouteCharge charges = 26;
   string check_state = 23;
   ExperimentState experiment = 1 [(buf.validate.field).required = true];
   string suite_version_id = 2 [(buf.validate.field).string.max_bytes = 15];

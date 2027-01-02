@@ -441,7 +441,7 @@ type AgentRetrievalDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 原受托工作负载
 	Caller string `protobuf:"bytes,2,opt,name=caller,proto3" json:"caller,omitempty"`
-	// 本轮唯一检索操作号
+	// 本轮唯一检索操作号，评测按条目独立编号
 	OperationId string `protobuf:"bytes,3,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
 	// 当前主体和授权摘要
 	ActorDigest string `protobuf:"bytes,4,opt,name=actor_digest,json=actorDigest,proto3" json:"actor_digest,omitempty"`
@@ -13144,6 +13144,371 @@ func (x *MultiTargetRequest) GetTenantId() string {
 	return ""
 }
 
+type TrialStrategyUseDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属评测实验
+	ExperimentId string `protobuf:"bytes,2,opt,name=experiment_id,json=experimentId,proto3" json:"experiment_id,omitempty"`
+	// 检索路线
+	Route string `protobuf:"bytes,3,opt,name=route,proto3" json:"route,omitempty"`
+	// 发布检索版本
+	QueryVersionId string `protobuf:"bytes,4,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	// 本批三条路线的共同授权意图摘要
+	IntentHash string `protobuf:"bytes,5,opt,name=intent_hash,json=intentHash,proto3" json:"intent_hash,omitempty"`
+	// 单路受托主体、范围和策略摘要
+	ScopeDigest string `protobuf:"bytes,6,opt,name=scope_digest,json=scopeDigest,proto3" json:"scope_digest,omitempty"`
+	// 本批执行授权的原始截止时间
+	ExpiresAt *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	// 不可重新开启的关闭证明
+	Closed bool `protobuf:"varint,8,opt,name=closed,proto3" json:"closed,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// 租户 ID
+	TenantId      string `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialStrategyUseDetailReply) Reset() {
+	*x = TrialStrategyUseDetailReply{}
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[160]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialStrategyUseDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialStrategyUseDetailReply) ProtoMessage() {}
+
+func (x *TrialStrategyUseDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[160]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialStrategyUseDetailReply.ProtoReflect.Descriptor instead.
+func (*TrialStrategyUseDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{160}
+}
+
+func (x *TrialStrategyUseDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TrialStrategyUseDetailReply) GetExperimentId() string {
+	if x != nil {
+		return x.ExperimentId
+	}
+	return ""
+}
+
+func (x *TrialStrategyUseDetailReply) GetRoute() string {
+	if x != nil {
+		return x.Route
+	}
+	return ""
+}
+
+func (x *TrialStrategyUseDetailReply) GetQueryVersionId() string {
+	if x != nil {
+		return x.QueryVersionId
+	}
+	return ""
+}
+
+func (x *TrialStrategyUseDetailReply) GetIntentHash() string {
+	if x != nil {
+		return x.IntentHash
+	}
+	return ""
+}
+
+func (x *TrialStrategyUseDetailReply) GetScopeDigest() string {
+	if x != nil {
+		return x.ScopeDigest
+	}
+	return ""
+}
+
+func (x *TrialStrategyUseDetailReply) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *TrialStrategyUseDetailReply) GetClosed() bool {
+	if x != nil {
+		return x.Closed
+	}
+	return false
+}
+
+func (x *TrialStrategyUseDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *TrialStrategyUseDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *TrialStrategyUseDetailReply) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+type TrialStrategyUseMultiReply struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Data          []*TrialStrategyUseDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialStrategyUseMultiReply) Reset() {
+	*x = TrialStrategyUseMultiReply{}
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[161]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialStrategyUseMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialStrategyUseMultiReply) ProtoMessage() {}
+
+func (x *TrialStrategyUseMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[161]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialStrategyUseMultiReply.ProtoReflect.Descriptor instead.
+func (*TrialStrategyUseMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{161}
+}
+
+func (x *TrialStrategyUseMultiReply) GetData() []*TrialStrategyUseDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type TrialStrategyUseListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*TrialStrategyUseDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialStrategyUseListReply) Reset() {
+	*x = TrialStrategyUseListReply{}
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[162]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialStrategyUseListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialStrategyUseListReply) ProtoMessage() {}
+
+func (x *TrialStrategyUseListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[162]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialStrategyUseListReply.ProtoReflect.Descriptor instead.
+func (*TrialStrategyUseListReply) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{162}
+}
+
+func (x *TrialStrategyUseListReply) GetData() []*TrialStrategyUseDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *TrialStrategyUseListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *TrialStrategyUseListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *TrialStrategyUseListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *TrialStrategyUseListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneTrialStrategyUseRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId      string `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneTrialStrategyUseRequest) Reset() {
+	*x = OneTrialStrategyUseRequest{}
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[163]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneTrialStrategyUseRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneTrialStrategyUseRequest) ProtoMessage() {}
+
+func (x *OneTrialStrategyUseRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[163]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneTrialStrategyUseRequest.ProtoReflect.Descriptor instead.
+func (*OneTrialStrategyUseRequest) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{163}
+}
+
+func (x *OneTrialStrategyUseRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *OneTrialStrategyUseRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+type MultiTrialStrategyUseRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantId      string                 `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiTrialStrategyUseRequest) Reset() {
+	*x = MultiTrialStrategyUseRequest{}
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[164]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiTrialStrategyUseRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiTrialStrategyUseRequest) ProtoMessage() {}
+
+func (x *MultiTrialStrategyUseRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[164]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiTrialStrategyUseRequest.ProtoReflect.Descriptor instead.
+func (*MultiTrialStrategyUseRequest) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{164}
+}
+
+func (x *MultiTrialStrategyUseRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *MultiTrialStrategyUseRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
 type OneAccessGrantPortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -13154,7 +13519,7 @@ type OneAccessGrantPortalRequest struct {
 
 func (x *OneAccessGrantPortalRequest) Reset() {
 	*x = OneAccessGrantPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[160]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13166,7 +13531,7 @@ func (x *OneAccessGrantPortalRequest) String() string {
 func (*OneAccessGrantPortalRequest) ProtoMessage() {}
 
 func (x *OneAccessGrantPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[160]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13179,7 +13544,7 @@ func (x *OneAccessGrantPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAccessGrantPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneAccessGrantPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{160}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *OneAccessGrantPortalRequest) GetId() string {
@@ -13198,7 +13563,7 @@ type MultiAccessGrantPortalRequest struct {
 
 func (x *MultiAccessGrantPortalRequest) Reset() {
 	*x = MultiAccessGrantPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[161]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13210,7 +13575,7 @@ func (x *MultiAccessGrantPortalRequest) String() string {
 func (*MultiAccessGrantPortalRequest) ProtoMessage() {}
 
 func (x *MultiAccessGrantPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[161]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13223,7 +13588,7 @@ func (x *MultiAccessGrantPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAccessGrantPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiAccessGrantPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{161}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *MultiAccessGrantPortalRequest) GetIds() []string {
@@ -13267,7 +13632,7 @@ type AccessGrantPortalDetailReply struct {
 
 func (x *AccessGrantPortalDetailReply) Reset() {
 	*x = AccessGrantPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[162]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13279,7 +13644,7 @@ func (x *AccessGrantPortalDetailReply) String() string {
 func (*AccessGrantPortalDetailReply) ProtoMessage() {}
 
 func (x *AccessGrantPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[162]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13292,7 +13657,7 @@ func (x *AccessGrantPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccessGrantPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*AccessGrantPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{162}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *AccessGrantPortalDetailReply) GetId() string {
@@ -13395,7 +13760,7 @@ type AccessGrantPortalMultiReply struct {
 
 func (x *AccessGrantPortalMultiReply) Reset() {
 	*x = AccessGrantPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[163]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13407,7 +13772,7 @@ func (x *AccessGrantPortalMultiReply) String() string {
 func (*AccessGrantPortalMultiReply) ProtoMessage() {}
 
 func (x *AccessGrantPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[163]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13420,7 +13785,7 @@ func (x *AccessGrantPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccessGrantPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*AccessGrantPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{163}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *AccessGrantPortalMultiReply) GetData() []*AccessGrantPortalDetailReply {
@@ -13443,7 +13808,7 @@ type AccessGrantPortalListReply struct {
 
 func (x *AccessGrantPortalListReply) Reset() {
 	*x = AccessGrantPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[164]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13455,7 +13820,7 @@ func (x *AccessGrantPortalListReply) String() string {
 func (*AccessGrantPortalListReply) ProtoMessage() {}
 
 func (x *AccessGrantPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[164]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13468,7 +13833,7 @@ func (x *AccessGrantPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccessGrantPortalListReply.ProtoReflect.Descriptor instead.
 func (*AccessGrantPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{164}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *AccessGrantPortalListReply) GetData() []*AccessGrantPortalDetailReply {
@@ -13516,7 +13881,7 @@ type OneAgentRetrievalPortalRequest struct {
 
 func (x *OneAgentRetrievalPortalRequest) Reset() {
 	*x = OneAgentRetrievalPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[165]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13528,7 +13893,7 @@ func (x *OneAgentRetrievalPortalRequest) String() string {
 func (*OneAgentRetrievalPortalRequest) ProtoMessage() {}
 
 func (x *OneAgentRetrievalPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[165]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13541,7 +13906,7 @@ func (x *OneAgentRetrievalPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAgentRetrievalPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneAgentRetrievalPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{165}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *OneAgentRetrievalPortalRequest) GetId() string {
@@ -13560,7 +13925,7 @@ type MultiAgentRetrievalPortalRequest struct {
 
 func (x *MultiAgentRetrievalPortalRequest) Reset() {
 	*x = MultiAgentRetrievalPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[166]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13572,7 +13937,7 @@ func (x *MultiAgentRetrievalPortalRequest) String() string {
 func (*MultiAgentRetrievalPortalRequest) ProtoMessage() {}
 
 func (x *MultiAgentRetrievalPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[166]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13585,7 +13950,7 @@ func (x *MultiAgentRetrievalPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAgentRetrievalPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiAgentRetrievalPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{166}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *MultiAgentRetrievalPortalRequest) GetIds() []string {
@@ -13601,7 +13966,7 @@ type AgentRetrievalPortalDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 原受托工作负载
 	Caller string `protobuf:"bytes,2,opt,name=caller,proto3" json:"caller,omitempty"`
-	// 本轮唯一检索操作号
+	// 本轮唯一检索操作号，评测按条目独立编号
 	OperationId string `protobuf:"bytes,3,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
 	// 当前主体和授权摘要
 	ActorDigest string `protobuf:"bytes,4,opt,name=actor_digest,json=actorDigest,proto3" json:"actor_digest,omitempty"`
@@ -13625,7 +13990,7 @@ type AgentRetrievalPortalDetailReply struct {
 
 func (x *AgentRetrievalPortalDetailReply) Reset() {
 	*x = AgentRetrievalPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[167]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13637,7 +14002,7 @@ func (x *AgentRetrievalPortalDetailReply) String() string {
 func (*AgentRetrievalPortalDetailReply) ProtoMessage() {}
 
 func (x *AgentRetrievalPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[167]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13650,7 +14015,7 @@ func (x *AgentRetrievalPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRetrievalPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*AgentRetrievalPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{167}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *AgentRetrievalPortalDetailReply) GetId() string {
@@ -13739,7 +14104,7 @@ type AgentRetrievalPortalMultiReply struct {
 
 func (x *AgentRetrievalPortalMultiReply) Reset() {
 	*x = AgentRetrievalPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[168]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13751,7 +14116,7 @@ func (x *AgentRetrievalPortalMultiReply) String() string {
 func (*AgentRetrievalPortalMultiReply) ProtoMessage() {}
 
 func (x *AgentRetrievalPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[168]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13764,7 +14129,7 @@ func (x *AgentRetrievalPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRetrievalPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*AgentRetrievalPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{168}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *AgentRetrievalPortalMultiReply) GetData() []*AgentRetrievalPortalDetailReply {
@@ -13787,7 +14152,7 @@ type AgentRetrievalPortalListReply struct {
 
 func (x *AgentRetrievalPortalListReply) Reset() {
 	*x = AgentRetrievalPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[169]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13799,7 +14164,7 @@ func (x *AgentRetrievalPortalListReply) String() string {
 func (*AgentRetrievalPortalListReply) ProtoMessage() {}
 
 func (x *AgentRetrievalPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[169]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13812,7 +14177,7 @@ func (x *AgentRetrievalPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRetrievalPortalListReply.ProtoReflect.Descriptor instead.
 func (*AgentRetrievalPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{169}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *AgentRetrievalPortalListReply) GetData() []*AgentRetrievalPortalDetailReply {
@@ -13860,7 +14225,7 @@ type OneBindingPortalRequest struct {
 
 func (x *OneBindingPortalRequest) Reset() {
 	*x = OneBindingPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[170]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13872,7 +14237,7 @@ func (x *OneBindingPortalRequest) String() string {
 func (*OneBindingPortalRequest) ProtoMessage() {}
 
 func (x *OneBindingPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[170]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13885,7 +14250,7 @@ func (x *OneBindingPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneBindingPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneBindingPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{170}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *OneBindingPortalRequest) GetId() string {
@@ -13904,7 +14269,7 @@ type MultiBindingPortalRequest struct {
 
 func (x *MultiBindingPortalRequest) Reset() {
 	*x = MultiBindingPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[171]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13916,7 +14281,7 @@ func (x *MultiBindingPortalRequest) String() string {
 func (*MultiBindingPortalRequest) ProtoMessage() {}
 
 func (x *MultiBindingPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[171]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13929,7 +14294,7 @@ func (x *MultiBindingPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiBindingPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiBindingPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{171}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *MultiBindingPortalRequest) GetIds() []string {
@@ -13963,7 +14328,7 @@ type BindingPortalDetailReply struct {
 
 func (x *BindingPortalDetailReply) Reset() {
 	*x = BindingPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[172]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13975,7 +14340,7 @@ func (x *BindingPortalDetailReply) String() string {
 func (*BindingPortalDetailReply) ProtoMessage() {}
 
 func (x *BindingPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[172]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13988,7 +14353,7 @@ func (x *BindingPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindingPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*BindingPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{172}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *BindingPortalDetailReply) GetId() string {
@@ -14056,7 +14421,7 @@ type BindingPortalMultiReply struct {
 
 func (x *BindingPortalMultiReply) Reset() {
 	*x = BindingPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[173]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14068,7 +14433,7 @@ func (x *BindingPortalMultiReply) String() string {
 func (*BindingPortalMultiReply) ProtoMessage() {}
 
 func (x *BindingPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[173]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14081,7 +14446,7 @@ func (x *BindingPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindingPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*BindingPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{173}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *BindingPortalMultiReply) GetData() []*BindingPortalDetailReply {
@@ -14104,7 +14469,7 @@ type BindingPortalListReply struct {
 
 func (x *BindingPortalListReply) Reset() {
 	*x = BindingPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[174]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14116,7 +14481,7 @@ func (x *BindingPortalListReply) String() string {
 func (*BindingPortalListReply) ProtoMessage() {}
 
 func (x *BindingPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[174]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14129,7 +14494,7 @@ func (x *BindingPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindingPortalListReply.ProtoReflect.Descriptor instead.
 func (*BindingPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{174}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *BindingPortalListReply) GetData() []*BindingPortalDetailReply {
@@ -14177,7 +14542,7 @@ type OneCategoryPortalRequest struct {
 
 func (x *OneCategoryPortalRequest) Reset() {
 	*x = OneCategoryPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[175]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14189,7 +14554,7 @@ func (x *OneCategoryPortalRequest) String() string {
 func (*OneCategoryPortalRequest) ProtoMessage() {}
 
 func (x *OneCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[175]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14202,7 +14567,7 @@ func (x *OneCategoryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{175}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *OneCategoryPortalRequest) GetId() string {
@@ -14221,7 +14586,7 @@ type MultiCategoryPortalRequest struct {
 
 func (x *MultiCategoryPortalRequest) Reset() {
 	*x = MultiCategoryPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[176]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14233,7 +14598,7 @@ func (x *MultiCategoryPortalRequest) String() string {
 func (*MultiCategoryPortalRequest) ProtoMessage() {}
 
 func (x *MultiCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[176]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14246,7 +14611,7 @@ func (x *MultiCategoryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{176}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *MultiCategoryPortalRequest) GetIds() []string {
@@ -14276,7 +14641,7 @@ type CategoryPortalDetailReply struct {
 
 func (x *CategoryPortalDetailReply) Reset() {
 	*x = CategoryPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[177]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14288,7 +14653,7 @@ func (x *CategoryPortalDetailReply) String() string {
 func (*CategoryPortalDetailReply) ProtoMessage() {}
 
 func (x *CategoryPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[177]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14301,7 +14666,7 @@ func (x *CategoryPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*CategoryPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{177}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *CategoryPortalDetailReply) GetId() string {
@@ -14355,7 +14720,7 @@ type CategoryPortalMultiReply struct {
 
 func (x *CategoryPortalMultiReply) Reset() {
 	*x = CategoryPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[178]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14367,7 +14732,7 @@ func (x *CategoryPortalMultiReply) String() string {
 func (*CategoryPortalMultiReply) ProtoMessage() {}
 
 func (x *CategoryPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[178]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14380,7 +14745,7 @@ func (x *CategoryPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*CategoryPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{178}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *CategoryPortalMultiReply) GetData() []*CategoryPortalDetailReply {
@@ -14403,7 +14768,7 @@ type CategoryPortalListReply struct {
 
 func (x *CategoryPortalListReply) Reset() {
 	*x = CategoryPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[179]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14415,7 +14780,7 @@ func (x *CategoryPortalListReply) String() string {
 func (*CategoryPortalListReply) ProtoMessage() {}
 
 func (x *CategoryPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[179]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14428,7 +14793,7 @@ func (x *CategoryPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryPortalListReply.ProtoReflect.Descriptor instead.
 func (*CategoryPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{179}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *CategoryPortalListReply) GetData() []*CategoryPortalDetailReply {
@@ -14476,7 +14841,7 @@ type OneConnectionPortalRequest struct {
 
 func (x *OneConnectionPortalRequest) Reset() {
 	*x = OneConnectionPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[180]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14488,7 +14853,7 @@ func (x *OneConnectionPortalRequest) String() string {
 func (*OneConnectionPortalRequest) ProtoMessage() {}
 
 func (x *OneConnectionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[180]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14501,7 +14866,7 @@ func (x *OneConnectionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneConnectionPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneConnectionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{180}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *OneConnectionPortalRequest) GetId() string {
@@ -14520,7 +14885,7 @@ type MultiConnectionPortalRequest struct {
 
 func (x *MultiConnectionPortalRequest) Reset() {
 	*x = MultiConnectionPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[181]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14532,7 +14897,7 @@ func (x *MultiConnectionPortalRequest) String() string {
 func (*MultiConnectionPortalRequest) ProtoMessage() {}
 
 func (x *MultiConnectionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[181]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14545,7 +14910,7 @@ func (x *MultiConnectionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiConnectionPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiConnectionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{181}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *MultiConnectionPortalRequest) GetIds() []string {
@@ -14583,7 +14948,7 @@ type ConnectionPortalDetailReply struct {
 
 func (x *ConnectionPortalDetailReply) Reset() {
 	*x = ConnectionPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[182]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14595,7 +14960,7 @@ func (x *ConnectionPortalDetailReply) String() string {
 func (*ConnectionPortalDetailReply) ProtoMessage() {}
 
 func (x *ConnectionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[182]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14608,7 +14973,7 @@ func (x *ConnectionPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectionPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ConnectionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{182}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *ConnectionPortalDetailReply) GetId() string {
@@ -14690,7 +15055,7 @@ type ConnectionPortalMultiReply struct {
 
 func (x *ConnectionPortalMultiReply) Reset() {
 	*x = ConnectionPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[183]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14702,7 +15067,7 @@ func (x *ConnectionPortalMultiReply) String() string {
 func (*ConnectionPortalMultiReply) ProtoMessage() {}
 
 func (x *ConnectionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[183]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14715,7 +15080,7 @@ func (x *ConnectionPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectionPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ConnectionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{183}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *ConnectionPortalMultiReply) GetData() []*ConnectionPortalDetailReply {
@@ -14738,7 +15103,7 @@ type ConnectionPortalListReply struct {
 
 func (x *ConnectionPortalListReply) Reset() {
 	*x = ConnectionPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[184]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14750,7 +15115,7 @@ func (x *ConnectionPortalListReply) String() string {
 func (*ConnectionPortalListReply) ProtoMessage() {}
 
 func (x *ConnectionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[184]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14763,7 +15128,7 @@ func (x *ConnectionPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectionPortalListReply.ProtoReflect.Descriptor instead.
 func (*ConnectionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{184}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *ConnectionPortalListReply) GetData() []*ConnectionPortalDetailReply {
@@ -14811,7 +15176,7 @@ type OneConnectionVersionPortalRequest struct {
 
 func (x *OneConnectionVersionPortalRequest) Reset() {
 	*x = OneConnectionVersionPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[185]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14823,7 +15188,7 @@ func (x *OneConnectionVersionPortalRequest) String() string {
 func (*OneConnectionVersionPortalRequest) ProtoMessage() {}
 
 func (x *OneConnectionVersionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[185]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14836,7 +15201,7 @@ func (x *OneConnectionVersionPortalRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use OneConnectionVersionPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneConnectionVersionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{185}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *OneConnectionVersionPortalRequest) GetId() string {
@@ -14855,7 +15220,7 @@ type MultiConnectionVersionPortalRequest struct {
 
 func (x *MultiConnectionVersionPortalRequest) Reset() {
 	*x = MultiConnectionVersionPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[186]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14867,7 +15232,7 @@ func (x *MultiConnectionVersionPortalRequest) String() string {
 func (*MultiConnectionVersionPortalRequest) ProtoMessage() {}
 
 func (x *MultiConnectionVersionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[186]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14880,7 +15245,7 @@ func (x *MultiConnectionVersionPortalRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use MultiConnectionVersionPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiConnectionVersionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{186}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{191}
 }
 
 func (x *MultiConnectionVersionPortalRequest) GetIds() []string {
@@ -14918,7 +15283,7 @@ type ConnectionVersionPortalDetailReply struct {
 
 func (x *ConnectionVersionPortalDetailReply) Reset() {
 	*x = ConnectionVersionPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[187]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14930,7 +15295,7 @@ func (x *ConnectionVersionPortalDetailReply) String() string {
 func (*ConnectionVersionPortalDetailReply) ProtoMessage() {}
 
 func (x *ConnectionVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[187]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14943,7 +15308,7 @@ func (x *ConnectionVersionPortalDetailReply) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ConnectionVersionPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ConnectionVersionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{187}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *ConnectionVersionPortalDetailReply) GetId() string {
@@ -15025,7 +15390,7 @@ type ConnectionVersionPortalMultiReply struct {
 
 func (x *ConnectionVersionPortalMultiReply) Reset() {
 	*x = ConnectionVersionPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[188]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15037,7 +15402,7 @@ func (x *ConnectionVersionPortalMultiReply) String() string {
 func (*ConnectionVersionPortalMultiReply) ProtoMessage() {}
 
 func (x *ConnectionVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[188]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15050,7 +15415,7 @@ func (x *ConnectionVersionPortalMultiReply) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ConnectionVersionPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ConnectionVersionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{188}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *ConnectionVersionPortalMultiReply) GetData() []*ConnectionVersionPortalDetailReply {
@@ -15086,7 +15451,7 @@ type ConnectionVersionPortalRowsItem struct {
 
 func (x *ConnectionVersionPortalRowsItem) Reset() {
 	*x = ConnectionVersionPortalRowsItem{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[189]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15098,7 +15463,7 @@ func (x *ConnectionVersionPortalRowsItem) String() string {
 func (*ConnectionVersionPortalRowsItem) ProtoMessage() {}
 
 func (x *ConnectionVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[189]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15111,7 +15476,7 @@ func (x *ConnectionVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectionVersionPortalRowsItem.ProtoReflect.Descriptor instead.
 func (*ConnectionVersionPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{189}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{194}
 }
 
 func (x *ConnectionVersionPortalRowsItem) GetId() string {
@@ -15186,7 +15551,7 @@ type ConnectionVersionPortalRowsReply struct {
 
 func (x *ConnectionVersionPortalRowsReply) Reset() {
 	*x = ConnectionVersionPortalRowsReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[190]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15198,7 +15563,7 @@ func (x *ConnectionVersionPortalRowsReply) String() string {
 func (*ConnectionVersionPortalRowsReply) ProtoMessage() {}
 
 func (x *ConnectionVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[190]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15211,7 +15576,7 @@ func (x *ConnectionVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectionVersionPortalRowsReply.ProtoReflect.Descriptor instead.
 func (*ConnectionVersionPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{190}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{195}
 }
 
 func (x *ConnectionVersionPortalRowsReply) GetData() []*ConnectionVersionPortalRowsItem {
@@ -15234,7 +15599,7 @@ type ConnectionVersionPortalListReply struct {
 
 func (x *ConnectionVersionPortalListReply) Reset() {
 	*x = ConnectionVersionPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[191]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15246,7 +15611,7 @@ func (x *ConnectionVersionPortalListReply) String() string {
 func (*ConnectionVersionPortalListReply) ProtoMessage() {}
 
 func (x *ConnectionVersionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[191]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15259,7 +15624,7 @@ func (x *ConnectionVersionPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectionVersionPortalListReply.ProtoReflect.Descriptor instead.
 func (*ConnectionVersionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{191}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *ConnectionVersionPortalListReply) GetData() []*ConnectionVersionPortalRowsItem {
@@ -15307,7 +15672,7 @@ type OneDocPortalRequest struct {
 
 func (x *OneDocPortalRequest) Reset() {
 	*x = OneDocPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[192]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15319,7 +15684,7 @@ func (x *OneDocPortalRequest) String() string {
 func (*OneDocPortalRequest) ProtoMessage() {}
 
 func (x *OneDocPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[192]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15332,7 +15697,7 @@ func (x *OneDocPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneDocPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneDocPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{192}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *OneDocPortalRequest) GetId() string {
@@ -15351,7 +15716,7 @@ type MultiDocPortalRequest struct {
 
 func (x *MultiDocPortalRequest) Reset() {
 	*x = MultiDocPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[193]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15363,7 +15728,7 @@ func (x *MultiDocPortalRequest) String() string {
 func (*MultiDocPortalRequest) ProtoMessage() {}
 
 func (x *MultiDocPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[193]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15376,7 +15741,7 @@ func (x *MultiDocPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiDocPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiDocPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{193}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *MultiDocPortalRequest) GetIds() []string {
@@ -15416,7 +15781,7 @@ type DocPortalDetailReply struct {
 
 func (x *DocPortalDetailReply) Reset() {
 	*x = DocPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[194]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15428,7 +15793,7 @@ func (x *DocPortalDetailReply) String() string {
 func (*DocPortalDetailReply) ProtoMessage() {}
 
 func (x *DocPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[194]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15441,7 +15806,7 @@ func (x *DocPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*DocPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{194}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *DocPortalDetailReply) GetId() string {
@@ -15530,7 +15895,7 @@ type DocPortalMultiReply struct {
 
 func (x *DocPortalMultiReply) Reset() {
 	*x = DocPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[195]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15542,7 +15907,7 @@ func (x *DocPortalMultiReply) String() string {
 func (*DocPortalMultiReply) ProtoMessage() {}
 
 func (x *DocPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[195]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15555,7 +15920,7 @@ func (x *DocPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*DocPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{195}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{200}
 }
 
 func (x *DocPortalMultiReply) GetData() []*DocPortalDetailReply {
@@ -15578,7 +15943,7 @@ type DocPortalListReply struct {
 
 func (x *DocPortalListReply) Reset() {
 	*x = DocPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[196]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15590,7 +15955,7 @@ func (x *DocPortalListReply) String() string {
 func (*DocPortalListReply) ProtoMessage() {}
 
 func (x *DocPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[196]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15603,7 +15968,7 @@ func (x *DocPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocPortalListReply.ProtoReflect.Descriptor instead.
 func (*DocPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{196}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *DocPortalListReply) GetData() []*DocPortalDetailReply {
@@ -15651,7 +16016,7 @@ type OneDocIndexPortalRequest struct {
 
 func (x *OneDocIndexPortalRequest) Reset() {
 	*x = OneDocIndexPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[197]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15663,7 +16028,7 @@ func (x *OneDocIndexPortalRequest) String() string {
 func (*OneDocIndexPortalRequest) ProtoMessage() {}
 
 func (x *OneDocIndexPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[197]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15676,7 +16041,7 @@ func (x *OneDocIndexPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneDocIndexPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneDocIndexPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{197}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *OneDocIndexPortalRequest) GetId() string {
@@ -15695,7 +16060,7 @@ type MultiDocIndexPortalRequest struct {
 
 func (x *MultiDocIndexPortalRequest) Reset() {
 	*x = MultiDocIndexPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[198]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15707,7 +16072,7 @@ func (x *MultiDocIndexPortalRequest) String() string {
 func (*MultiDocIndexPortalRequest) ProtoMessage() {}
 
 func (x *MultiDocIndexPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[198]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15720,7 +16085,7 @@ func (x *MultiDocIndexPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiDocIndexPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiDocIndexPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{198}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *MultiDocIndexPortalRequest) GetIds() []string {
@@ -15766,7 +16131,7 @@ type DocIndexPortalDetailReply struct {
 
 func (x *DocIndexPortalDetailReply) Reset() {
 	*x = DocIndexPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[199]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15778,7 +16143,7 @@ func (x *DocIndexPortalDetailReply) String() string {
 func (*DocIndexPortalDetailReply) ProtoMessage() {}
 
 func (x *DocIndexPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[199]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15791,7 +16156,7 @@ func (x *DocIndexPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocIndexPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*DocIndexPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{199}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *DocIndexPortalDetailReply) GetId() string {
@@ -15901,7 +16266,7 @@ type DocIndexPortalMultiReply struct {
 
 func (x *DocIndexPortalMultiReply) Reset() {
 	*x = DocIndexPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[200]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15913,7 +16278,7 @@ func (x *DocIndexPortalMultiReply) String() string {
 func (*DocIndexPortalMultiReply) ProtoMessage() {}
 
 func (x *DocIndexPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[200]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15926,7 +16291,7 @@ func (x *DocIndexPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocIndexPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*DocIndexPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{200}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *DocIndexPortalMultiReply) GetData() []*DocIndexPortalDetailReply {
@@ -15949,7 +16314,7 @@ type DocIndexPortalListReply struct {
 
 func (x *DocIndexPortalListReply) Reset() {
 	*x = DocIndexPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[201]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15961,7 +16326,7 @@ func (x *DocIndexPortalListReply) String() string {
 func (*DocIndexPortalListReply) ProtoMessage() {}
 
 func (x *DocIndexPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[201]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15974,7 +16339,7 @@ func (x *DocIndexPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocIndexPortalListReply.ProtoReflect.Descriptor instead.
 func (*DocIndexPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{201}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *DocIndexPortalListReply) GetData() []*DocIndexPortalDetailReply {
@@ -16022,7 +16387,7 @@ type OneDocVersionPortalRequest struct {
 
 func (x *OneDocVersionPortalRequest) Reset() {
 	*x = OneDocVersionPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[202]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16034,7 +16399,7 @@ func (x *OneDocVersionPortalRequest) String() string {
 func (*OneDocVersionPortalRequest) ProtoMessage() {}
 
 func (x *OneDocVersionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[202]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16047,7 +16412,7 @@ func (x *OneDocVersionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneDocVersionPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneDocVersionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{202}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *OneDocVersionPortalRequest) GetId() string {
@@ -16066,7 +16431,7 @@ type MultiDocVersionPortalRequest struct {
 
 func (x *MultiDocVersionPortalRequest) Reset() {
 	*x = MultiDocVersionPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[203]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16078,7 +16443,7 @@ func (x *MultiDocVersionPortalRequest) String() string {
 func (*MultiDocVersionPortalRequest) ProtoMessage() {}
 
 func (x *MultiDocVersionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[203]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16091,7 +16456,7 @@ func (x *MultiDocVersionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiDocVersionPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiDocVersionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{203}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{208}
 }
 
 func (x *MultiDocVersionPortalRequest) GetIds() []string {
@@ -16143,7 +16508,7 @@ type DocVersionPortalDetailReply struct {
 
 func (x *DocVersionPortalDetailReply) Reset() {
 	*x = DocVersionPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[204]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16155,7 +16520,7 @@ func (x *DocVersionPortalDetailReply) String() string {
 func (*DocVersionPortalDetailReply) ProtoMessage() {}
 
 func (x *DocVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[204]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16168,7 +16533,7 @@ func (x *DocVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocVersionPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*DocVersionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{204}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{209}
 }
 
 func (x *DocVersionPortalDetailReply) GetId() string {
@@ -16299,7 +16664,7 @@ type DocVersionPortalMultiReply struct {
 
 func (x *DocVersionPortalMultiReply) Reset() {
 	*x = DocVersionPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[205]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16311,7 +16676,7 @@ func (x *DocVersionPortalMultiReply) String() string {
 func (*DocVersionPortalMultiReply) ProtoMessage() {}
 
 func (x *DocVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[205]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16324,7 +16689,7 @@ func (x *DocVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocVersionPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*DocVersionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{205}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{210}
 }
 
 func (x *DocVersionPortalMultiReply) GetData() []*DocVersionPortalDetailReply {
@@ -16374,7 +16739,7 @@ type DocVersionPortalRowsItem struct {
 
 func (x *DocVersionPortalRowsItem) Reset() {
 	*x = DocVersionPortalRowsItem{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[206]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16386,7 +16751,7 @@ func (x *DocVersionPortalRowsItem) String() string {
 func (*DocVersionPortalRowsItem) ProtoMessage() {}
 
 func (x *DocVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[206]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16399,7 +16764,7 @@ func (x *DocVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocVersionPortalRowsItem.ProtoReflect.Descriptor instead.
 func (*DocVersionPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{206}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{211}
 }
 
 func (x *DocVersionPortalRowsItem) GetId() string {
@@ -16523,7 +16888,7 @@ type DocVersionPortalRowsReply struct {
 
 func (x *DocVersionPortalRowsReply) Reset() {
 	*x = DocVersionPortalRowsReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[207]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[212]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16535,7 +16900,7 @@ func (x *DocVersionPortalRowsReply) String() string {
 func (*DocVersionPortalRowsReply) ProtoMessage() {}
 
 func (x *DocVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[207]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[212]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16548,7 +16913,7 @@ func (x *DocVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocVersionPortalRowsReply.ProtoReflect.Descriptor instead.
 func (*DocVersionPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{207}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{212}
 }
 
 func (x *DocVersionPortalRowsReply) GetData() []*DocVersionPortalRowsItem {
@@ -16571,7 +16936,7 @@ type DocVersionPortalListReply struct {
 
 func (x *DocVersionPortalListReply) Reset() {
 	*x = DocVersionPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[208]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[213]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16583,7 +16948,7 @@ func (x *DocVersionPortalListReply) String() string {
 func (*DocVersionPortalListReply) ProtoMessage() {}
 
 func (x *DocVersionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[208]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[213]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16596,7 +16961,7 @@ func (x *DocVersionPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocVersionPortalListReply.ProtoReflect.Descriptor instead.
 func (*DocVersionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{208}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{213}
 }
 
 func (x *DocVersionPortalListReply) GetData() []*DocVersionPortalRowsItem {
@@ -16644,7 +17009,7 @@ type OneJobPortalRequest struct {
 
 func (x *OneJobPortalRequest) Reset() {
 	*x = OneJobPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[209]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[214]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16656,7 +17021,7 @@ func (x *OneJobPortalRequest) String() string {
 func (*OneJobPortalRequest) ProtoMessage() {}
 
 func (x *OneJobPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[209]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[214]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16669,7 +17034,7 @@ func (x *OneJobPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneJobPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneJobPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{209}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{214}
 }
 
 func (x *OneJobPortalRequest) GetId() string {
@@ -16688,7 +17053,7 @@ type MultiJobPortalRequest struct {
 
 func (x *MultiJobPortalRequest) Reset() {
 	*x = MultiJobPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[210]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[215]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16700,7 +17065,7 @@ func (x *MultiJobPortalRequest) String() string {
 func (*MultiJobPortalRequest) ProtoMessage() {}
 
 func (x *MultiJobPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[210]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[215]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16713,7 +17078,7 @@ func (x *MultiJobPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiJobPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiJobPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{210}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{215}
 }
 
 func (x *MultiJobPortalRequest) GetIds() []string {
@@ -16775,7 +17140,7 @@ type JobPortalDetailReply struct {
 
 func (x *JobPortalDetailReply) Reset() {
 	*x = JobPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[211]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[216]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16787,7 +17152,7 @@ func (x *JobPortalDetailReply) String() string {
 func (*JobPortalDetailReply) ProtoMessage() {}
 
 func (x *JobPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[211]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[216]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16800,7 +17165,7 @@ func (x *JobPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*JobPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{211}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{216}
 }
 
 func (x *JobPortalDetailReply) GetId() string {
@@ -16966,7 +17331,7 @@ type JobPortalMultiReply struct {
 
 func (x *JobPortalMultiReply) Reset() {
 	*x = JobPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[212]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[217]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16978,7 +17343,7 @@ func (x *JobPortalMultiReply) String() string {
 func (*JobPortalMultiReply) ProtoMessage() {}
 
 func (x *JobPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[212]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[217]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16991,7 +17356,7 @@ func (x *JobPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*JobPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{212}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{217}
 }
 
 func (x *JobPortalMultiReply) GetData() []*JobPortalDetailReply {
@@ -17014,7 +17379,7 @@ type JobPortalListReply struct {
 
 func (x *JobPortalListReply) Reset() {
 	*x = JobPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[213]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[218]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17026,7 +17391,7 @@ func (x *JobPortalListReply) String() string {
 func (*JobPortalListReply) ProtoMessage() {}
 
 func (x *JobPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[213]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[218]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17039,7 +17404,7 @@ func (x *JobPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobPortalListReply.ProtoReflect.Descriptor instead.
 func (*JobPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{213}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{218}
 }
 
 func (x *JobPortalListReply) GetData() []*JobPortalDetailReply {
@@ -17087,7 +17452,7 @@ type OneLibraryPortalRequest struct {
 
 func (x *OneLibraryPortalRequest) Reset() {
 	*x = OneLibraryPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[214]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[219]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17099,7 +17464,7 @@ func (x *OneLibraryPortalRequest) String() string {
 func (*OneLibraryPortalRequest) ProtoMessage() {}
 
 func (x *OneLibraryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[214]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[219]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17112,7 +17477,7 @@ func (x *OneLibraryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneLibraryPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneLibraryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{214}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{219}
 }
 
 func (x *OneLibraryPortalRequest) GetId() string {
@@ -17131,7 +17496,7 @@ type MultiLibraryPortalRequest struct {
 
 func (x *MultiLibraryPortalRequest) Reset() {
 	*x = MultiLibraryPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[215]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[220]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17143,7 +17508,7 @@ func (x *MultiLibraryPortalRequest) String() string {
 func (*MultiLibraryPortalRequest) ProtoMessage() {}
 
 func (x *MultiLibraryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[215]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[220]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17156,7 +17521,7 @@ func (x *MultiLibraryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiLibraryPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiLibraryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{215}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{220}
 }
 
 func (x *MultiLibraryPortalRequest) GetIds() []string {
@@ -17216,7 +17581,7 @@ type LibraryPortalDetailReply struct {
 
 func (x *LibraryPortalDetailReply) Reset() {
 	*x = LibraryPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[216]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[221]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17228,7 +17593,7 @@ func (x *LibraryPortalDetailReply) String() string {
 func (*LibraryPortalDetailReply) ProtoMessage() {}
 
 func (x *LibraryPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[216]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[221]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17241,7 +17606,7 @@ func (x *LibraryPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*LibraryPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{216}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{221}
 }
 
 func (x *LibraryPortalDetailReply) GetId() string {
@@ -17400,7 +17765,7 @@ type LibraryPortalMultiReply struct {
 
 func (x *LibraryPortalMultiReply) Reset() {
 	*x = LibraryPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[217]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[222]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17412,7 +17777,7 @@ func (x *LibraryPortalMultiReply) String() string {
 func (*LibraryPortalMultiReply) ProtoMessage() {}
 
 func (x *LibraryPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[217]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[222]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17425,7 +17790,7 @@ func (x *LibraryPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*LibraryPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{217}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{222}
 }
 
 func (x *LibraryPortalMultiReply) GetData() []*LibraryPortalDetailReply {
@@ -17448,7 +17813,7 @@ type LibraryPortalListReply struct {
 
 func (x *LibraryPortalListReply) Reset() {
 	*x = LibraryPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[218]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[223]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17460,7 +17825,7 @@ func (x *LibraryPortalListReply) String() string {
 func (*LibraryPortalListReply) ProtoMessage() {}
 
 func (x *LibraryPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[218]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[223]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17473,7 +17838,7 @@ func (x *LibraryPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryPortalListReply.ProtoReflect.Descriptor instead.
 func (*LibraryPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{218}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{223}
 }
 
 func (x *LibraryPortalListReply) GetData() []*LibraryPortalDetailReply {
@@ -17521,7 +17886,7 @@ type OneLibraryVersionPortalRequest struct {
 
 func (x *OneLibraryVersionPortalRequest) Reset() {
 	*x = OneLibraryVersionPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[219]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[224]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17533,7 +17898,7 @@ func (x *OneLibraryVersionPortalRequest) String() string {
 func (*OneLibraryVersionPortalRequest) ProtoMessage() {}
 
 func (x *OneLibraryVersionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[219]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[224]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17546,7 +17911,7 @@ func (x *OneLibraryVersionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneLibraryVersionPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneLibraryVersionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{219}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{224}
 }
 
 func (x *OneLibraryVersionPortalRequest) GetId() string {
@@ -17565,7 +17930,7 @@ type MultiLibraryVersionPortalRequest struct {
 
 func (x *MultiLibraryVersionPortalRequest) Reset() {
 	*x = MultiLibraryVersionPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[220]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[225]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17577,7 +17942,7 @@ func (x *MultiLibraryVersionPortalRequest) String() string {
 func (*MultiLibraryVersionPortalRequest) ProtoMessage() {}
 
 func (x *MultiLibraryVersionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[220]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[225]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17590,7 +17955,7 @@ func (x *MultiLibraryVersionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiLibraryVersionPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiLibraryVersionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{220}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{225}
 }
 
 func (x *MultiLibraryVersionPortalRequest) GetIds() []string {
@@ -17628,7 +17993,7 @@ type LibraryVersionPortalDetailReply struct {
 
 func (x *LibraryVersionPortalDetailReply) Reset() {
 	*x = LibraryVersionPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[221]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[226]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17640,7 +18005,7 @@ func (x *LibraryVersionPortalDetailReply) String() string {
 func (*LibraryVersionPortalDetailReply) ProtoMessage() {}
 
 func (x *LibraryVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[221]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[226]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17653,7 +18018,7 @@ func (x *LibraryVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryVersionPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*LibraryVersionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{221}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{226}
 }
 
 func (x *LibraryVersionPortalDetailReply) GetId() string {
@@ -17735,7 +18100,7 @@ type LibraryVersionPortalMultiReply struct {
 
 func (x *LibraryVersionPortalMultiReply) Reset() {
 	*x = LibraryVersionPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[222]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[227]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17747,7 +18112,7 @@ func (x *LibraryVersionPortalMultiReply) String() string {
 func (*LibraryVersionPortalMultiReply) ProtoMessage() {}
 
 func (x *LibraryVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[222]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[227]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17760,7 +18125,7 @@ func (x *LibraryVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryVersionPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*LibraryVersionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{222}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{227}
 }
 
 func (x *LibraryVersionPortalMultiReply) GetData() []*LibraryVersionPortalDetailReply {
@@ -17796,7 +18161,7 @@ type LibraryVersionPortalRowsItem struct {
 
 func (x *LibraryVersionPortalRowsItem) Reset() {
 	*x = LibraryVersionPortalRowsItem{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[223]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[228]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17808,7 +18173,7 @@ func (x *LibraryVersionPortalRowsItem) String() string {
 func (*LibraryVersionPortalRowsItem) ProtoMessage() {}
 
 func (x *LibraryVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[223]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[228]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17821,7 +18186,7 @@ func (x *LibraryVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryVersionPortalRowsItem.ProtoReflect.Descriptor instead.
 func (*LibraryVersionPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{223}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{228}
 }
 
 func (x *LibraryVersionPortalRowsItem) GetId() string {
@@ -17896,7 +18261,7 @@ type LibraryVersionPortalRowsReply struct {
 
 func (x *LibraryVersionPortalRowsReply) Reset() {
 	*x = LibraryVersionPortalRowsReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[224]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[229]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17908,7 +18273,7 @@ func (x *LibraryVersionPortalRowsReply) String() string {
 func (*LibraryVersionPortalRowsReply) ProtoMessage() {}
 
 func (x *LibraryVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[224]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[229]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17921,7 +18286,7 @@ func (x *LibraryVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryVersionPortalRowsReply.ProtoReflect.Descriptor instead.
 func (*LibraryVersionPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{224}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{229}
 }
 
 func (x *LibraryVersionPortalRowsReply) GetData() []*LibraryVersionPortalRowsItem {
@@ -17944,7 +18309,7 @@ type LibraryVersionPortalListReply struct {
 
 func (x *LibraryVersionPortalListReply) Reset() {
 	*x = LibraryVersionPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[225]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[230]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17956,7 +18321,7 @@ func (x *LibraryVersionPortalListReply) String() string {
 func (*LibraryVersionPortalListReply) ProtoMessage() {}
 
 func (x *LibraryVersionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[225]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[230]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17969,7 +18334,7 @@ func (x *LibraryVersionPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryVersionPortalListReply.ProtoReflect.Descriptor instead.
 func (*LibraryVersionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{225}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{230}
 }
 
 func (x *LibraryVersionPortalListReply) GetData() []*LibraryVersionPortalRowsItem {
@@ -18017,7 +18382,7 @@ type OneMetadataSchemaPortalRequest struct {
 
 func (x *OneMetadataSchemaPortalRequest) Reset() {
 	*x = OneMetadataSchemaPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[226]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18029,7 +18394,7 @@ func (x *OneMetadataSchemaPortalRequest) String() string {
 func (*OneMetadataSchemaPortalRequest) ProtoMessage() {}
 
 func (x *OneMetadataSchemaPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[226]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18042,7 +18407,7 @@ func (x *OneMetadataSchemaPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneMetadataSchemaPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneMetadataSchemaPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{226}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{231}
 }
 
 func (x *OneMetadataSchemaPortalRequest) GetId() string {
@@ -18061,7 +18426,7 @@ type MultiMetadataSchemaPortalRequest struct {
 
 func (x *MultiMetadataSchemaPortalRequest) Reset() {
 	*x = MultiMetadataSchemaPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[227]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18073,7 +18438,7 @@ func (x *MultiMetadataSchemaPortalRequest) String() string {
 func (*MultiMetadataSchemaPortalRequest) ProtoMessage() {}
 
 func (x *MultiMetadataSchemaPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[227]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18086,7 +18451,7 @@ func (x *MultiMetadataSchemaPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiMetadataSchemaPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiMetadataSchemaPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{227}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{232}
 }
 
 func (x *MultiMetadataSchemaPortalRequest) GetIds() []string {
@@ -18120,7 +18485,7 @@ type MetadataSchemaPortalDetailReply struct {
 
 func (x *MetadataSchemaPortalDetailReply) Reset() {
 	*x = MetadataSchemaPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[228]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18132,7 +18497,7 @@ func (x *MetadataSchemaPortalDetailReply) String() string {
 func (*MetadataSchemaPortalDetailReply) ProtoMessage() {}
 
 func (x *MetadataSchemaPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[228]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18145,7 +18510,7 @@ func (x *MetadataSchemaPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataSchemaPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*MetadataSchemaPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{228}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{233}
 }
 
 func (x *MetadataSchemaPortalDetailReply) GetId() string {
@@ -18213,7 +18578,7 @@ type MetadataSchemaPortalMultiReply struct {
 
 func (x *MetadataSchemaPortalMultiReply) Reset() {
 	*x = MetadataSchemaPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[229]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18225,7 +18590,7 @@ func (x *MetadataSchemaPortalMultiReply) String() string {
 func (*MetadataSchemaPortalMultiReply) ProtoMessage() {}
 
 func (x *MetadataSchemaPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[229]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18238,7 +18603,7 @@ func (x *MetadataSchemaPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataSchemaPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*MetadataSchemaPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{229}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{234}
 }
 
 func (x *MetadataSchemaPortalMultiReply) GetData() []*MetadataSchemaPortalDetailReply {
@@ -18261,7 +18626,7 @@ type MetadataSchemaPortalListReply struct {
 
 func (x *MetadataSchemaPortalListReply) Reset() {
 	*x = MetadataSchemaPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[230]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18273,7 +18638,7 @@ func (x *MetadataSchemaPortalListReply) String() string {
 func (*MetadataSchemaPortalListReply) ProtoMessage() {}
 
 func (x *MetadataSchemaPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[230]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18286,7 +18651,7 @@ func (x *MetadataSchemaPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataSchemaPortalListReply.ProtoReflect.Descriptor instead.
 func (*MetadataSchemaPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{230}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{235}
 }
 
 func (x *MetadataSchemaPortalListReply) GetData() []*MetadataSchemaPortalDetailReply {
@@ -18334,7 +18699,7 @@ type OneMetadataSchemaVersionPortalRequest struct {
 
 func (x *OneMetadataSchemaVersionPortalRequest) Reset() {
 	*x = OneMetadataSchemaVersionPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[231]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18346,7 +18711,7 @@ func (x *OneMetadataSchemaVersionPortalRequest) String() string {
 func (*OneMetadataSchemaVersionPortalRequest) ProtoMessage() {}
 
 func (x *OneMetadataSchemaVersionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[231]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18359,7 +18724,7 @@ func (x *OneMetadataSchemaVersionPortalRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use OneMetadataSchemaVersionPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneMetadataSchemaVersionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{231}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{236}
 }
 
 func (x *OneMetadataSchemaVersionPortalRequest) GetId() string {
@@ -18378,7 +18743,7 @@ type MultiMetadataSchemaVersionPortalRequest struct {
 
 func (x *MultiMetadataSchemaVersionPortalRequest) Reset() {
 	*x = MultiMetadataSchemaVersionPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[232]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18390,7 +18755,7 @@ func (x *MultiMetadataSchemaVersionPortalRequest) String() string {
 func (*MultiMetadataSchemaVersionPortalRequest) ProtoMessage() {}
 
 func (x *MultiMetadataSchemaVersionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[232]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18403,7 +18768,7 @@ func (x *MultiMetadataSchemaVersionPortalRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use MultiMetadataSchemaVersionPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiMetadataSchemaVersionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{232}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{237}
 }
 
 func (x *MultiMetadataSchemaVersionPortalRequest) GetIds() []string {
@@ -18437,7 +18802,7 @@ type MetadataSchemaVersionPortalDetailReply struct {
 
 func (x *MetadataSchemaVersionPortalDetailReply) Reset() {
 	*x = MetadataSchemaVersionPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[233]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18449,7 +18814,7 @@ func (x *MetadataSchemaVersionPortalDetailReply) String() string {
 func (*MetadataSchemaVersionPortalDetailReply) ProtoMessage() {}
 
 func (x *MetadataSchemaVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[233]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18462,7 +18827,7 @@ func (x *MetadataSchemaVersionPortalDetailReply) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use MetadataSchemaVersionPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*MetadataSchemaVersionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{233}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{238}
 }
 
 func (x *MetadataSchemaVersionPortalDetailReply) GetId() string {
@@ -18530,7 +18895,7 @@ type MetadataSchemaVersionPortalMultiReply struct {
 
 func (x *MetadataSchemaVersionPortalMultiReply) Reset() {
 	*x = MetadataSchemaVersionPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[234]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18542,7 +18907,7 @@ func (x *MetadataSchemaVersionPortalMultiReply) String() string {
 func (*MetadataSchemaVersionPortalMultiReply) ProtoMessage() {}
 
 func (x *MetadataSchemaVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[234]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18555,7 +18920,7 @@ func (x *MetadataSchemaVersionPortalMultiReply) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use MetadataSchemaVersionPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*MetadataSchemaVersionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{234}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{239}
 }
 
 func (x *MetadataSchemaVersionPortalMultiReply) GetData() []*MetadataSchemaVersionPortalDetailReply {
@@ -18578,7 +18943,7 @@ type MetadataSchemaVersionPortalListReply struct {
 
 func (x *MetadataSchemaVersionPortalListReply) Reset() {
 	*x = MetadataSchemaVersionPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[235]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18590,7 +18955,7 @@ func (x *MetadataSchemaVersionPortalListReply) String() string {
 func (*MetadataSchemaVersionPortalListReply) ProtoMessage() {}
 
 func (x *MetadataSchemaVersionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[235]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18603,7 +18968,7 @@ func (x *MetadataSchemaVersionPortalListReply) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use MetadataSchemaVersionPortalListReply.ProtoReflect.Descriptor instead.
 func (*MetadataSchemaVersionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{235}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{240}
 }
 
 func (x *MetadataSchemaVersionPortalListReply) GetData() []*MetadataSchemaVersionPortalDetailReply {
@@ -18651,7 +19016,7 @@ type OneNodePortalRequest struct {
 
 func (x *OneNodePortalRequest) Reset() {
 	*x = OneNodePortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[236]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18663,7 +19028,7 @@ func (x *OneNodePortalRequest) String() string {
 func (*OneNodePortalRequest) ProtoMessage() {}
 
 func (x *OneNodePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[236]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18676,7 +19041,7 @@ func (x *OneNodePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneNodePortalRequest.ProtoReflect.Descriptor instead.
 func (*OneNodePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{236}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{241}
 }
 
 func (x *OneNodePortalRequest) GetId() string {
@@ -18695,7 +19060,7 @@ type MultiNodePortalRequest struct {
 
 func (x *MultiNodePortalRequest) Reset() {
 	*x = MultiNodePortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[237]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18707,7 +19072,7 @@ func (x *MultiNodePortalRequest) String() string {
 func (*MultiNodePortalRequest) ProtoMessage() {}
 
 func (x *MultiNodePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[237]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18720,7 +19085,7 @@ func (x *MultiNodePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiNodePortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiNodePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{237}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{242}
 }
 
 func (x *MultiNodePortalRequest) GetIds() []string {
@@ -18758,7 +19123,7 @@ type NodePortalDetailReply struct {
 
 func (x *NodePortalDetailReply) Reset() {
 	*x = NodePortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[238]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18770,7 +19135,7 @@ func (x *NodePortalDetailReply) String() string {
 func (*NodePortalDetailReply) ProtoMessage() {}
 
 func (x *NodePortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[238]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18783,7 +19148,7 @@ func (x *NodePortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodePortalDetailReply.ProtoReflect.Descriptor instead.
 func (*NodePortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{238}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{243}
 }
 
 func (x *NodePortalDetailReply) GetId() string {
@@ -18865,7 +19230,7 @@ type NodePortalMultiReply struct {
 
 func (x *NodePortalMultiReply) Reset() {
 	*x = NodePortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[239]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18877,7 +19242,7 @@ func (x *NodePortalMultiReply) String() string {
 func (*NodePortalMultiReply) ProtoMessage() {}
 
 func (x *NodePortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[239]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18890,7 +19255,7 @@ func (x *NodePortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodePortalMultiReply.ProtoReflect.Descriptor instead.
 func (*NodePortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{239}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{244}
 }
 
 func (x *NodePortalMultiReply) GetData() []*NodePortalDetailReply {
@@ -18913,7 +19278,7 @@ type NodePortalListReply struct {
 
 func (x *NodePortalListReply) Reset() {
 	*x = NodePortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[240]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18925,7 +19290,7 @@ func (x *NodePortalListReply) String() string {
 func (*NodePortalListReply) ProtoMessage() {}
 
 func (x *NodePortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[240]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18938,7 +19303,7 @@ func (x *NodePortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodePortalListReply.ProtoReflect.Descriptor instead.
 func (*NodePortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{240}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{245}
 }
 
 func (x *NodePortalListReply) GetData() []*NodePortalDetailReply {
@@ -18986,7 +19351,7 @@ type OneReferencePortalRequest struct {
 
 func (x *OneReferencePortalRequest) Reset() {
 	*x = OneReferencePortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[241]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18998,7 +19363,7 @@ func (x *OneReferencePortalRequest) String() string {
 func (*OneReferencePortalRequest) ProtoMessage() {}
 
 func (x *OneReferencePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[241]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19011,7 +19376,7 @@ func (x *OneReferencePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneReferencePortalRequest.ProtoReflect.Descriptor instead.
 func (*OneReferencePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{241}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{246}
 }
 
 func (x *OneReferencePortalRequest) GetId() string {
@@ -19030,7 +19395,7 @@ type MultiReferencePortalRequest struct {
 
 func (x *MultiReferencePortalRequest) Reset() {
 	*x = MultiReferencePortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[242]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[247]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19042,7 +19407,7 @@ func (x *MultiReferencePortalRequest) String() string {
 func (*MultiReferencePortalRequest) ProtoMessage() {}
 
 func (x *MultiReferencePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[242]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[247]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19055,7 +19420,7 @@ func (x *MultiReferencePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiReferencePortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiReferencePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{242}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{247}
 }
 
 func (x *MultiReferencePortalRequest) GetIds() []string {
@@ -19097,7 +19462,7 @@ type ReferencePortalDetailReply struct {
 
 func (x *ReferencePortalDetailReply) Reset() {
 	*x = ReferencePortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[243]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[248]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19109,7 +19474,7 @@ func (x *ReferencePortalDetailReply) String() string {
 func (*ReferencePortalDetailReply) ProtoMessage() {}
 
 func (x *ReferencePortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[243]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[248]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19122,7 +19487,7 @@ func (x *ReferencePortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReferencePortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ReferencePortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{243}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{248}
 }
 
 func (x *ReferencePortalDetailReply) GetId() string {
@@ -19218,7 +19583,7 @@ type ReferencePortalMultiReply struct {
 
 func (x *ReferencePortalMultiReply) Reset() {
 	*x = ReferencePortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[244]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[249]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19230,7 +19595,7 @@ func (x *ReferencePortalMultiReply) String() string {
 func (*ReferencePortalMultiReply) ProtoMessage() {}
 
 func (x *ReferencePortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[244]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[249]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19243,7 +19608,7 @@ func (x *ReferencePortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReferencePortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ReferencePortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{244}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{249}
 }
 
 func (x *ReferencePortalMultiReply) GetData() []*ReferencePortalDetailReply {
@@ -19266,7 +19631,7 @@ type ReferencePortalListReply struct {
 
 func (x *ReferencePortalListReply) Reset() {
 	*x = ReferencePortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[245]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[250]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19278,7 +19643,7 @@ func (x *ReferencePortalListReply) String() string {
 func (*ReferencePortalListReply) ProtoMessage() {}
 
 func (x *ReferencePortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[245]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[250]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19291,7 +19656,7 @@ func (x *ReferencePortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReferencePortalListReply.ProtoReflect.Descriptor instead.
 func (*ReferencePortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{245}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{250}
 }
 
 func (x *ReferencePortalListReply) GetData() []*ReferencePortalDetailReply {
@@ -19339,7 +19704,7 @@ type OneStagePortalRequest struct {
 
 func (x *OneStagePortalRequest) Reset() {
 	*x = OneStagePortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[246]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[251]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19351,7 +19716,7 @@ func (x *OneStagePortalRequest) String() string {
 func (*OneStagePortalRequest) ProtoMessage() {}
 
 func (x *OneStagePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[246]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[251]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19364,7 +19729,7 @@ func (x *OneStagePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneStagePortalRequest.ProtoReflect.Descriptor instead.
 func (*OneStagePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{246}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{251}
 }
 
 func (x *OneStagePortalRequest) GetId() string {
@@ -19383,7 +19748,7 @@ type MultiStagePortalRequest struct {
 
 func (x *MultiStagePortalRequest) Reset() {
 	*x = MultiStagePortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[247]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[252]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19395,7 +19760,7 @@ func (x *MultiStagePortalRequest) String() string {
 func (*MultiStagePortalRequest) ProtoMessage() {}
 
 func (x *MultiStagePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[247]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[252]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19408,7 +19773,7 @@ func (x *MultiStagePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiStagePortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiStagePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{247}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{252}
 }
 
 func (x *MultiStagePortalRequest) GetIds() []string {
@@ -19444,7 +19809,7 @@ type StagePortalDetailReply struct {
 
 func (x *StagePortalDetailReply) Reset() {
 	*x = StagePortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[248]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[253]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19456,7 +19821,7 @@ func (x *StagePortalDetailReply) String() string {
 func (*StagePortalDetailReply) ProtoMessage() {}
 
 func (x *StagePortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[248]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[253]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19469,7 +19834,7 @@ func (x *StagePortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StagePortalDetailReply.ProtoReflect.Descriptor instead.
 func (*StagePortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{248}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{253}
 }
 
 func (x *StagePortalDetailReply) GetId() string {
@@ -19544,7 +19909,7 @@ type StagePortalMultiReply struct {
 
 func (x *StagePortalMultiReply) Reset() {
 	*x = StagePortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[249]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[254]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19556,7 +19921,7 @@ func (x *StagePortalMultiReply) String() string {
 func (*StagePortalMultiReply) ProtoMessage() {}
 
 func (x *StagePortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[249]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[254]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19569,7 +19934,7 @@ func (x *StagePortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StagePortalMultiReply.ProtoReflect.Descriptor instead.
 func (*StagePortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{249}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{254}
 }
 
 func (x *StagePortalMultiReply) GetData() []*StagePortalDetailReply {
@@ -19592,7 +19957,7 @@ type StagePortalListReply struct {
 
 func (x *StagePortalListReply) Reset() {
 	*x = StagePortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[250]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[255]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19604,7 +19969,7 @@ func (x *StagePortalListReply) String() string {
 func (*StagePortalListReply) ProtoMessage() {}
 
 func (x *StagePortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[250]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[255]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19617,7 +19982,7 @@ func (x *StagePortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StagePortalListReply.ProtoReflect.Descriptor instead.
 func (*StagePortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{250}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{255}
 }
 
 func (x *StagePortalListReply) GetData() []*StagePortalDetailReply {
@@ -19681,7 +20046,7 @@ type StrategyPortalDetailReply struct {
 
 func (x *StrategyPortalDetailReply) Reset() {
 	*x = StrategyPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[251]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[256]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19693,7 +20058,7 @@ func (x *StrategyPortalDetailReply) String() string {
 func (*StrategyPortalDetailReply) ProtoMessage() {}
 
 func (x *StrategyPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[251]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[256]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19706,7 +20071,7 @@ func (x *StrategyPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategyPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*StrategyPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{251}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{256}
 }
 
 func (x *StrategyPortalDetailReply) GetId() string {
@@ -19781,7 +20146,7 @@ type StrategyPortalMultiReply struct {
 
 func (x *StrategyPortalMultiReply) Reset() {
 	*x = StrategyPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[252]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[257]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19793,7 +20158,7 @@ func (x *StrategyPortalMultiReply) String() string {
 func (*StrategyPortalMultiReply) ProtoMessage() {}
 
 func (x *StrategyPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[252]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[257]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19806,7 +20171,7 @@ func (x *StrategyPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategyPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*StrategyPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{252}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{257}
 }
 
 func (x *StrategyPortalMultiReply) GetData() []*StrategyPortalDetailReply {
@@ -19829,7 +20194,7 @@ type StrategyPortalListReply struct {
 
 func (x *StrategyPortalListReply) Reset() {
 	*x = StrategyPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[253]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[258]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19841,7 +20206,7 @@ func (x *StrategyPortalListReply) String() string {
 func (*StrategyPortalListReply) ProtoMessage() {}
 
 func (x *StrategyPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[253]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[258]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19854,7 +20219,7 @@ func (x *StrategyPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategyPortalListReply.ProtoReflect.Descriptor instead.
 func (*StrategyPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{253}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{258}
 }
 
 func (x *StrategyPortalListReply) GetData() []*StrategyPortalDetailReply {
@@ -19920,7 +20285,7 @@ type StrategyVersionPortalDetailReply struct {
 
 func (x *StrategyVersionPortalDetailReply) Reset() {
 	*x = StrategyVersionPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[254]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[259]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19932,7 +20297,7 @@ func (x *StrategyVersionPortalDetailReply) String() string {
 func (*StrategyVersionPortalDetailReply) ProtoMessage() {}
 
 func (x *StrategyVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[254]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[259]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19945,7 +20310,7 @@ func (x *StrategyVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategyVersionPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*StrategyVersionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{254}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{259}
 }
 
 func (x *StrategyVersionPortalDetailReply) GetId() string {
@@ -20020,7 +20385,7 @@ type StrategyVersionPortalMultiReply struct {
 
 func (x *StrategyVersionPortalMultiReply) Reset() {
 	*x = StrategyVersionPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[255]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[260]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20032,7 +20397,7 @@ func (x *StrategyVersionPortalMultiReply) String() string {
 func (*StrategyVersionPortalMultiReply) ProtoMessage() {}
 
 func (x *StrategyVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[255]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[260]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20045,7 +20410,7 @@ func (x *StrategyVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategyVersionPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*StrategyVersionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{255}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{260}
 }
 
 func (x *StrategyVersionPortalMultiReply) GetData() []*StrategyVersionPortalDetailReply {
@@ -20079,7 +20444,7 @@ type StrategyVersionPortalRowsItem struct {
 
 func (x *StrategyVersionPortalRowsItem) Reset() {
 	*x = StrategyVersionPortalRowsItem{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[256]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[261]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20091,7 +20456,7 @@ func (x *StrategyVersionPortalRowsItem) String() string {
 func (*StrategyVersionPortalRowsItem) ProtoMessage() {}
 
 func (x *StrategyVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[256]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[261]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20104,7 +20469,7 @@ func (x *StrategyVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategyVersionPortalRowsItem.ProtoReflect.Descriptor instead.
 func (*StrategyVersionPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{256}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{261}
 }
 
 func (x *StrategyVersionPortalRowsItem) GetId() string {
@@ -20172,7 +20537,7 @@ type StrategyVersionPortalRowsReply struct {
 
 func (x *StrategyVersionPortalRowsReply) Reset() {
 	*x = StrategyVersionPortalRowsReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[257]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[262]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20184,7 +20549,7 @@ func (x *StrategyVersionPortalRowsReply) String() string {
 func (*StrategyVersionPortalRowsReply) ProtoMessage() {}
 
 func (x *StrategyVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[257]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[262]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20197,7 +20562,7 @@ func (x *StrategyVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategyVersionPortalRowsReply.ProtoReflect.Descriptor instead.
 func (*StrategyVersionPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{257}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{262}
 }
 
 func (x *StrategyVersionPortalRowsReply) GetData() []*StrategyVersionPortalRowsItem {
@@ -20220,7 +20585,7 @@ type StrategyVersionPortalListReply struct {
 
 func (x *StrategyVersionPortalListReply) Reset() {
 	*x = StrategyVersionPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[258]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[263]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20232,7 +20597,7 @@ func (x *StrategyVersionPortalListReply) String() string {
 func (*StrategyVersionPortalListReply) ProtoMessage() {}
 
 func (x *StrategyVersionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[258]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[263]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20245,7 +20610,7 @@ func (x *StrategyVersionPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StrategyVersionPortalListReply.ProtoReflect.Descriptor instead.
 func (*StrategyVersionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{258}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{263}
 }
 
 func (x *StrategyVersionPortalListReply) GetData() []*StrategyVersionPortalRowsItem {
@@ -20293,7 +20658,7 @@ type OneTargetPortalRequest struct {
 
 func (x *OneTargetPortalRequest) Reset() {
 	*x = OneTargetPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[259]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[264]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20305,7 +20670,7 @@ func (x *OneTargetPortalRequest) String() string {
 func (*OneTargetPortalRequest) ProtoMessage() {}
 
 func (x *OneTargetPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[259]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[264]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20318,7 +20683,7 @@ func (x *OneTargetPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneTargetPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneTargetPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{259}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{264}
 }
 
 func (x *OneTargetPortalRequest) GetId() string {
@@ -20337,7 +20702,7 @@ type MultiTargetPortalRequest struct {
 
 func (x *MultiTargetPortalRequest) Reset() {
 	*x = MultiTargetPortalRequest{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[260]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[265]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20349,7 +20714,7 @@ func (x *MultiTargetPortalRequest) String() string {
 func (*MultiTargetPortalRequest) ProtoMessage() {}
 
 func (x *MultiTargetPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[260]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[265]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20362,7 +20727,7 @@ func (x *MultiTargetPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiTargetPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiTargetPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{260}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{265}
 }
 
 func (x *MultiTargetPortalRequest) GetIds() []string {
@@ -20398,7 +20763,7 @@ type TargetPortalDetailReply struct {
 
 func (x *TargetPortalDetailReply) Reset() {
 	*x = TargetPortalDetailReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[261]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[266]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20410,7 +20775,7 @@ func (x *TargetPortalDetailReply) String() string {
 func (*TargetPortalDetailReply) ProtoMessage() {}
 
 func (x *TargetPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[261]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[266]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20423,7 +20788,7 @@ func (x *TargetPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TargetPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*TargetPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{261}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{266}
 }
 
 func (x *TargetPortalDetailReply) GetId() string {
@@ -20498,7 +20863,7 @@ type TargetPortalMultiReply struct {
 
 func (x *TargetPortalMultiReply) Reset() {
 	*x = TargetPortalMultiReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[262]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[267]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20510,7 +20875,7 @@ func (x *TargetPortalMultiReply) String() string {
 func (*TargetPortalMultiReply) ProtoMessage() {}
 
 func (x *TargetPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[262]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[267]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20523,7 +20888,7 @@ func (x *TargetPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TargetPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*TargetPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{262}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{267}
 }
 
 func (x *TargetPortalMultiReply) GetData() []*TargetPortalDetailReply {
@@ -20546,7 +20911,7 @@ type TargetPortalListReply struct {
 
 func (x *TargetPortalListReply) Reset() {
 	*x = TargetPortalListReply{}
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[263]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[268]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20558,7 +20923,7 @@ func (x *TargetPortalListReply) String() string {
 func (*TargetPortalListReply) ProtoMessage() {}
 
 func (x *TargetPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[263]
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[268]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20571,7 +20936,7 @@ func (x *TargetPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TargetPortalListReply.ProtoReflect.Descriptor instead.
 func (*TargetPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{263}
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{268}
 }
 
 func (x *TargetPortalListReply) GetData() []*TargetPortalDetailReply {
@@ -20603,6 +20968,341 @@ func (x *TargetPortalListReply) GetCount() int64 {
 }
 
 func (x *TargetPortalListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneTrialStrategyUsePortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneTrialStrategyUsePortalRequest) Reset() {
+	*x = OneTrialStrategyUsePortalRequest{}
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[269]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneTrialStrategyUsePortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneTrialStrategyUsePortalRequest) ProtoMessage() {}
+
+func (x *OneTrialStrategyUsePortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[269]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneTrialStrategyUsePortalRequest.ProtoReflect.Descriptor instead.
+func (*OneTrialStrategyUsePortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{269}
+}
+
+func (x *OneTrialStrategyUsePortalRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiTrialStrategyUsePortalRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiTrialStrategyUsePortalRequest) Reset() {
+	*x = MultiTrialStrategyUsePortalRequest{}
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[270]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiTrialStrategyUsePortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiTrialStrategyUsePortalRequest) ProtoMessage() {}
+
+func (x *MultiTrialStrategyUsePortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[270]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiTrialStrategyUsePortalRequest.ProtoReflect.Descriptor instead.
+func (*MultiTrialStrategyUsePortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{270}
+}
+
+func (x *MultiTrialStrategyUsePortalRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type TrialStrategyUsePortalDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属评测实验
+	ExperimentId string `protobuf:"bytes,2,opt,name=experiment_id,json=experimentId,proto3" json:"experiment_id,omitempty"`
+	// 检索路线
+	Route string `protobuf:"bytes,3,opt,name=route,proto3" json:"route,omitempty"`
+	// 发布检索版本
+	QueryVersionId string `protobuf:"bytes,4,opt,name=query_version_id,json=queryVersionId,proto3" json:"query_version_id,omitempty"`
+	// 本批三条路线的共同授权意图摘要
+	IntentHash string `protobuf:"bytes,5,opt,name=intent_hash,json=intentHash,proto3" json:"intent_hash,omitempty"`
+	// 单路受托主体、范围和策略摘要
+	ScopeDigest string `protobuf:"bytes,6,opt,name=scope_digest,json=scopeDigest,proto3" json:"scope_digest,omitempty"`
+	// 本批执行授权的原始截止时间
+	ExpiresAt *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	// 不可重新开启的关闭证明
+	Closed bool `protobuf:"varint,8,opt,name=closed,proto3" json:"closed,omitempty"`
+	// 创建时间
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// 更新时间
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,202,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"` // 边
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialStrategyUsePortalDetailReply) Reset() {
+	*x = TrialStrategyUsePortalDetailReply{}
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[271]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialStrategyUsePortalDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialStrategyUsePortalDetailReply) ProtoMessage() {}
+
+func (x *TrialStrategyUsePortalDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[271]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialStrategyUsePortalDetailReply.ProtoReflect.Descriptor instead.
+func (*TrialStrategyUsePortalDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{271}
+}
+
+func (x *TrialStrategyUsePortalDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TrialStrategyUsePortalDetailReply) GetExperimentId() string {
+	if x != nil {
+		return x.ExperimentId
+	}
+	return ""
+}
+
+func (x *TrialStrategyUsePortalDetailReply) GetRoute() string {
+	if x != nil {
+		return x.Route
+	}
+	return ""
+}
+
+func (x *TrialStrategyUsePortalDetailReply) GetQueryVersionId() string {
+	if x != nil {
+		return x.QueryVersionId
+	}
+	return ""
+}
+
+func (x *TrialStrategyUsePortalDetailReply) GetIntentHash() string {
+	if x != nil {
+		return x.IntentHash
+	}
+	return ""
+}
+
+func (x *TrialStrategyUsePortalDetailReply) GetScopeDigest() string {
+	if x != nil {
+		return x.ScopeDigest
+	}
+	return ""
+}
+
+func (x *TrialStrategyUsePortalDetailReply) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *TrialStrategyUsePortalDetailReply) GetClosed() bool {
+	if x != nil {
+		return x.Closed
+	}
+	return false
+}
+
+func (x *TrialStrategyUsePortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *TrialStrategyUsePortalDetailReply) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+type TrialStrategyUsePortalMultiReply struct {
+	state         protoimpl.MessageState               `protogen:"open.v1"`
+	Data          []*TrialStrategyUsePortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialStrategyUsePortalMultiReply) Reset() {
+	*x = TrialStrategyUsePortalMultiReply{}
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[272]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialStrategyUsePortalMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialStrategyUsePortalMultiReply) ProtoMessage() {}
+
+func (x *TrialStrategyUsePortalMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[272]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialStrategyUsePortalMultiReply.ProtoReflect.Descriptor instead.
+func (*TrialStrategyUsePortalMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{272}
+}
+
+func (x *TrialStrategyUsePortalMultiReply) GetData() []*TrialStrategyUsePortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type TrialStrategyUsePortalListReply struct {
+	state         protoimpl.MessageState               `protogen:"open.v1"`
+	Data          []*TrialStrategyUsePortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                                `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                                `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Count         int64                                `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                                `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialStrategyUsePortalListReply) Reset() {
+	*x = TrialStrategyUsePortalListReply{}
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[273]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialStrategyUsePortalListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialStrategyUsePortalListReply) ProtoMessage() {}
+
+func (x *TrialStrategyUsePortalListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_knowledge_v1_message_domain_auto_proto_msgTypes[273]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialStrategyUsePortalListReply.ProtoReflect.Descriptor instead.
+func (*TrialStrategyUsePortalListReply) Descriptor() ([]byte, []int) {
+	return file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP(), []int{273}
+}
+
+func (x *TrialStrategyUsePortalListReply) GetData() []*TrialStrategyUsePortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *TrialStrategyUsePortalListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *TrialStrategyUsePortalListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *TrialStrategyUsePortalListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *TrialStrategyUsePortalListReply) GetTotalPages() int32 {
 	if x != nil {
 		return x.TotalPages
 	}
@@ -21958,6 +22658,37 @@ const file_base_knowledge_v1_message_domain_auto_proto_rawDesc = "" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"W\n" +
 	"\x12MultiTargetRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12%\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xc3\x03\n" +
+	"\x1bTrialStrategyUseDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\rexperiment_id\x18\x02 \x01(\tR\fexperimentId\x12\x14\n" +
+	"\x05route\x18\x03 \x01(\tR\x05route\x12(\n" +
+	"\x10query_version_id\x18\x04 \x01(\tR\x0equeryVersionId\x12\x1f\n" +
+	"\vintent_hash\x18\x05 \x01(\tR\n" +
+	"intentHash\x12!\n" +
+	"\fscope_digest\x18\x06 \x01(\tR\vscopeDigest\x129\n" +
+	"\n" +
+	"expires_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x16\n" +
+	"\x06closed\x18\b \x01(\bR\x06closed\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\x12\x1c\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tR\btenantId\"`\n" +
+	"\x1aTrialStrategyUseMultiReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..base.knowledge.v1.TrialStrategyUseDetailReplyR\x04data\"\xc7\x01\n" +
+	"\x19TrialStrategyUseListReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..base.knowledge.v1.TrialStrategyUseDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\\\n" +
+	"\x1aOneTrialStrategyUseRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12%\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"a\n" +
+	"\x1cMultiTrialStrategyUseRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12%\n" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"6\n" +
 	"\x1bOneAccessGrantPortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
@@ -22650,6 +23381,34 @@ const file_base_knowledge_v1_message_domain_auto_proto_rawDesc = "" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages\";\n" +
+	" OneTrialStrategyUsePortalRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"@\n" +
+	"\"MultiTrialStrategyUsePortalRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xab\x03\n" +
+	"!TrialStrategyUsePortalDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\rexperiment_id\x18\x02 \x01(\tR\fexperimentId\x12\x14\n" +
+	"\x05route\x18\x03 \x01(\tR\x05route\x12(\n" +
+	"\x10query_version_id\x18\x04 \x01(\tR\x0equeryVersionId\x12\x1f\n" +
+	"\vintent_hash\x18\x05 \x01(\tR\n" +
+	"intentHash\x12!\n" +
+	"\fscope_digest\x18\x06 \x01(\tR\vscopeDigest\x129\n" +
+	"\n" +
+	"expires_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x16\n" +
+	"\x06closed\x18\b \x01(\bR\x06closed\x12<\n" +
+	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12<\n" +
+	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\"l\n" +
+	" TrialStrategyUsePortalMultiReply\x12H\n" +
+	"\x04data\x18\x01 \x03(\v24.base.knowledge.v1.TrialStrategyUsePortalDetailReplyR\x04data\"\xd3\x01\n" +
+	"\x1fTrialStrategyUsePortalListReply\x12H\n" +
+	"\x04data\x18\x01 \x03(\v24.base.knowledge.v1.TrialStrategyUsePortalDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
 	"totalPagesB?Z=github.com/zhixingdx/public/api/base/knowledge/v1;knowledgev1b\x06proto3"
 
 var (
@@ -22664,7 +23423,7 @@ func file_base_knowledge_v1_message_domain_auto_proto_rawDescGZIP() []byte {
 	return file_base_knowledge_v1_message_domain_auto_proto_rawDescData
 }
 
-var file_base_knowledge_v1_message_domain_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 264)
+var file_base_knowledge_v1_message_domain_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 274)
 var file_base_knowledge_v1_message_domain_auto_proto_goTypes = []any{
 	(*AccessGrantDetailReply)(nil),                  // 0: base.knowledge.v1.AccessGrantDetailReply
 	(*AccessGrantMultiReply)(nil),                   // 1: base.knowledge.v1.AccessGrantMultiReply
@@ -22826,139 +23585,149 @@ var file_base_knowledge_v1_message_domain_auto_proto_goTypes = []any{
 	(*TargetListReply)(nil),                         // 157: base.knowledge.v1.TargetListReply
 	(*OneTargetRequest)(nil),                        // 158: base.knowledge.v1.OneTargetRequest
 	(*MultiTargetRequest)(nil),                      // 159: base.knowledge.v1.MultiTargetRequest
-	(*OneAccessGrantPortalRequest)(nil),             // 160: base.knowledge.v1.OneAccessGrantPortalRequest
-	(*MultiAccessGrantPortalRequest)(nil),           // 161: base.knowledge.v1.MultiAccessGrantPortalRequest
-	(*AccessGrantPortalDetailReply)(nil),            // 162: base.knowledge.v1.AccessGrantPortalDetailReply
-	(*AccessGrantPortalMultiReply)(nil),             // 163: base.knowledge.v1.AccessGrantPortalMultiReply
-	(*AccessGrantPortalListReply)(nil),              // 164: base.knowledge.v1.AccessGrantPortalListReply
-	(*OneAgentRetrievalPortalRequest)(nil),          // 165: base.knowledge.v1.OneAgentRetrievalPortalRequest
-	(*MultiAgentRetrievalPortalRequest)(nil),        // 166: base.knowledge.v1.MultiAgentRetrievalPortalRequest
-	(*AgentRetrievalPortalDetailReply)(nil),         // 167: base.knowledge.v1.AgentRetrievalPortalDetailReply
-	(*AgentRetrievalPortalMultiReply)(nil),          // 168: base.knowledge.v1.AgentRetrievalPortalMultiReply
-	(*AgentRetrievalPortalListReply)(nil),           // 169: base.knowledge.v1.AgentRetrievalPortalListReply
-	(*OneBindingPortalRequest)(nil),                 // 170: base.knowledge.v1.OneBindingPortalRequest
-	(*MultiBindingPortalRequest)(nil),               // 171: base.knowledge.v1.MultiBindingPortalRequest
-	(*BindingPortalDetailReply)(nil),                // 172: base.knowledge.v1.BindingPortalDetailReply
-	(*BindingPortalMultiReply)(nil),                 // 173: base.knowledge.v1.BindingPortalMultiReply
-	(*BindingPortalListReply)(nil),                  // 174: base.knowledge.v1.BindingPortalListReply
-	(*OneCategoryPortalRequest)(nil),                // 175: base.knowledge.v1.OneCategoryPortalRequest
-	(*MultiCategoryPortalRequest)(nil),              // 176: base.knowledge.v1.MultiCategoryPortalRequest
-	(*CategoryPortalDetailReply)(nil),               // 177: base.knowledge.v1.CategoryPortalDetailReply
-	(*CategoryPortalMultiReply)(nil),                // 178: base.knowledge.v1.CategoryPortalMultiReply
-	(*CategoryPortalListReply)(nil),                 // 179: base.knowledge.v1.CategoryPortalListReply
-	(*OneConnectionPortalRequest)(nil),              // 180: base.knowledge.v1.OneConnectionPortalRequest
-	(*MultiConnectionPortalRequest)(nil),            // 181: base.knowledge.v1.MultiConnectionPortalRequest
-	(*ConnectionPortalDetailReply)(nil),             // 182: base.knowledge.v1.ConnectionPortalDetailReply
-	(*ConnectionPortalMultiReply)(nil),              // 183: base.knowledge.v1.ConnectionPortalMultiReply
-	(*ConnectionPortalListReply)(nil),               // 184: base.knowledge.v1.ConnectionPortalListReply
-	(*OneConnectionVersionPortalRequest)(nil),       // 185: base.knowledge.v1.OneConnectionVersionPortalRequest
-	(*MultiConnectionVersionPortalRequest)(nil),     // 186: base.knowledge.v1.MultiConnectionVersionPortalRequest
-	(*ConnectionVersionPortalDetailReply)(nil),      // 187: base.knowledge.v1.ConnectionVersionPortalDetailReply
-	(*ConnectionVersionPortalMultiReply)(nil),       // 188: base.knowledge.v1.ConnectionVersionPortalMultiReply
-	(*ConnectionVersionPortalRowsItem)(nil),         // 189: base.knowledge.v1.ConnectionVersionPortalRowsItem
-	(*ConnectionVersionPortalRowsReply)(nil),        // 190: base.knowledge.v1.ConnectionVersionPortalRowsReply
-	(*ConnectionVersionPortalListReply)(nil),        // 191: base.knowledge.v1.ConnectionVersionPortalListReply
-	(*OneDocPortalRequest)(nil),                     // 192: base.knowledge.v1.OneDocPortalRequest
-	(*MultiDocPortalRequest)(nil),                   // 193: base.knowledge.v1.MultiDocPortalRequest
-	(*DocPortalDetailReply)(nil),                    // 194: base.knowledge.v1.DocPortalDetailReply
-	(*DocPortalMultiReply)(nil),                     // 195: base.knowledge.v1.DocPortalMultiReply
-	(*DocPortalListReply)(nil),                      // 196: base.knowledge.v1.DocPortalListReply
-	(*OneDocIndexPortalRequest)(nil),                // 197: base.knowledge.v1.OneDocIndexPortalRequest
-	(*MultiDocIndexPortalRequest)(nil),              // 198: base.knowledge.v1.MultiDocIndexPortalRequest
-	(*DocIndexPortalDetailReply)(nil),               // 199: base.knowledge.v1.DocIndexPortalDetailReply
-	(*DocIndexPortalMultiReply)(nil),                // 200: base.knowledge.v1.DocIndexPortalMultiReply
-	(*DocIndexPortalListReply)(nil),                 // 201: base.knowledge.v1.DocIndexPortalListReply
-	(*OneDocVersionPortalRequest)(nil),              // 202: base.knowledge.v1.OneDocVersionPortalRequest
-	(*MultiDocVersionPortalRequest)(nil),            // 203: base.knowledge.v1.MultiDocVersionPortalRequest
-	(*DocVersionPortalDetailReply)(nil),             // 204: base.knowledge.v1.DocVersionPortalDetailReply
-	(*DocVersionPortalMultiReply)(nil),              // 205: base.knowledge.v1.DocVersionPortalMultiReply
-	(*DocVersionPortalRowsItem)(nil),                // 206: base.knowledge.v1.DocVersionPortalRowsItem
-	(*DocVersionPortalRowsReply)(nil),               // 207: base.knowledge.v1.DocVersionPortalRowsReply
-	(*DocVersionPortalListReply)(nil),               // 208: base.knowledge.v1.DocVersionPortalListReply
-	(*OneJobPortalRequest)(nil),                     // 209: base.knowledge.v1.OneJobPortalRequest
-	(*MultiJobPortalRequest)(nil),                   // 210: base.knowledge.v1.MultiJobPortalRequest
-	(*JobPortalDetailReply)(nil),                    // 211: base.knowledge.v1.JobPortalDetailReply
-	(*JobPortalMultiReply)(nil),                     // 212: base.knowledge.v1.JobPortalMultiReply
-	(*JobPortalListReply)(nil),                      // 213: base.knowledge.v1.JobPortalListReply
-	(*OneLibraryPortalRequest)(nil),                 // 214: base.knowledge.v1.OneLibraryPortalRequest
-	(*MultiLibraryPortalRequest)(nil),               // 215: base.knowledge.v1.MultiLibraryPortalRequest
-	(*LibraryPortalDetailReply)(nil),                // 216: base.knowledge.v1.LibraryPortalDetailReply
-	(*LibraryPortalMultiReply)(nil),                 // 217: base.knowledge.v1.LibraryPortalMultiReply
-	(*LibraryPortalListReply)(nil),                  // 218: base.knowledge.v1.LibraryPortalListReply
-	(*OneLibraryVersionPortalRequest)(nil),          // 219: base.knowledge.v1.OneLibraryVersionPortalRequest
-	(*MultiLibraryVersionPortalRequest)(nil),        // 220: base.knowledge.v1.MultiLibraryVersionPortalRequest
-	(*LibraryVersionPortalDetailReply)(nil),         // 221: base.knowledge.v1.LibraryVersionPortalDetailReply
-	(*LibraryVersionPortalMultiReply)(nil),          // 222: base.knowledge.v1.LibraryVersionPortalMultiReply
-	(*LibraryVersionPortalRowsItem)(nil),            // 223: base.knowledge.v1.LibraryVersionPortalRowsItem
-	(*LibraryVersionPortalRowsReply)(nil),           // 224: base.knowledge.v1.LibraryVersionPortalRowsReply
-	(*LibraryVersionPortalListReply)(nil),           // 225: base.knowledge.v1.LibraryVersionPortalListReply
-	(*OneMetadataSchemaPortalRequest)(nil),          // 226: base.knowledge.v1.OneMetadataSchemaPortalRequest
-	(*MultiMetadataSchemaPortalRequest)(nil),        // 227: base.knowledge.v1.MultiMetadataSchemaPortalRequest
-	(*MetadataSchemaPortalDetailReply)(nil),         // 228: base.knowledge.v1.MetadataSchemaPortalDetailReply
-	(*MetadataSchemaPortalMultiReply)(nil),          // 229: base.knowledge.v1.MetadataSchemaPortalMultiReply
-	(*MetadataSchemaPortalListReply)(nil),           // 230: base.knowledge.v1.MetadataSchemaPortalListReply
-	(*OneMetadataSchemaVersionPortalRequest)(nil),   // 231: base.knowledge.v1.OneMetadataSchemaVersionPortalRequest
-	(*MultiMetadataSchemaVersionPortalRequest)(nil), // 232: base.knowledge.v1.MultiMetadataSchemaVersionPortalRequest
-	(*MetadataSchemaVersionPortalDetailReply)(nil),  // 233: base.knowledge.v1.MetadataSchemaVersionPortalDetailReply
-	(*MetadataSchemaVersionPortalMultiReply)(nil),   // 234: base.knowledge.v1.MetadataSchemaVersionPortalMultiReply
-	(*MetadataSchemaVersionPortalListReply)(nil),    // 235: base.knowledge.v1.MetadataSchemaVersionPortalListReply
-	(*OneNodePortalRequest)(nil),                    // 236: base.knowledge.v1.OneNodePortalRequest
-	(*MultiNodePortalRequest)(nil),                  // 237: base.knowledge.v1.MultiNodePortalRequest
-	(*NodePortalDetailReply)(nil),                   // 238: base.knowledge.v1.NodePortalDetailReply
-	(*NodePortalMultiReply)(nil),                    // 239: base.knowledge.v1.NodePortalMultiReply
-	(*NodePortalListReply)(nil),                     // 240: base.knowledge.v1.NodePortalListReply
-	(*OneReferencePortalRequest)(nil),               // 241: base.knowledge.v1.OneReferencePortalRequest
-	(*MultiReferencePortalRequest)(nil),             // 242: base.knowledge.v1.MultiReferencePortalRequest
-	(*ReferencePortalDetailReply)(nil),              // 243: base.knowledge.v1.ReferencePortalDetailReply
-	(*ReferencePortalMultiReply)(nil),               // 244: base.knowledge.v1.ReferencePortalMultiReply
-	(*ReferencePortalListReply)(nil),                // 245: base.knowledge.v1.ReferencePortalListReply
-	(*OneStagePortalRequest)(nil),                   // 246: base.knowledge.v1.OneStagePortalRequest
-	(*MultiStagePortalRequest)(nil),                 // 247: base.knowledge.v1.MultiStagePortalRequest
-	(*StagePortalDetailReply)(nil),                  // 248: base.knowledge.v1.StagePortalDetailReply
-	(*StagePortalMultiReply)(nil),                   // 249: base.knowledge.v1.StagePortalMultiReply
-	(*StagePortalListReply)(nil),                    // 250: base.knowledge.v1.StagePortalListReply
-	(*StrategyPortalDetailReply)(nil),               // 251: base.knowledge.v1.StrategyPortalDetailReply
-	(*StrategyPortalMultiReply)(nil),                // 252: base.knowledge.v1.StrategyPortalMultiReply
-	(*StrategyPortalListReply)(nil),                 // 253: base.knowledge.v1.StrategyPortalListReply
-	(*StrategyVersionPortalDetailReply)(nil),        // 254: base.knowledge.v1.StrategyVersionPortalDetailReply
-	(*StrategyVersionPortalMultiReply)(nil),         // 255: base.knowledge.v1.StrategyVersionPortalMultiReply
-	(*StrategyVersionPortalRowsItem)(nil),           // 256: base.knowledge.v1.StrategyVersionPortalRowsItem
-	(*StrategyVersionPortalRowsReply)(nil),          // 257: base.knowledge.v1.StrategyVersionPortalRowsReply
-	(*StrategyVersionPortalListReply)(nil),          // 258: base.knowledge.v1.StrategyVersionPortalListReply
-	(*OneTargetPortalRequest)(nil),                  // 259: base.knowledge.v1.OneTargetPortalRequest
-	(*MultiTargetPortalRequest)(nil),                // 260: base.knowledge.v1.MultiTargetPortalRequest
-	(*TargetPortalDetailReply)(nil),                 // 261: base.knowledge.v1.TargetPortalDetailReply
-	(*TargetPortalMultiReply)(nil),                  // 262: base.knowledge.v1.TargetPortalMultiReply
-	(*TargetPortalListReply)(nil),                   // 263: base.knowledge.v1.TargetPortalListReply
-	(*timestamppb.Timestamp)(nil),                   // 264: google.protobuf.Timestamp
+	(*TrialStrategyUseDetailReply)(nil),             // 160: base.knowledge.v1.TrialStrategyUseDetailReply
+	(*TrialStrategyUseMultiReply)(nil),              // 161: base.knowledge.v1.TrialStrategyUseMultiReply
+	(*TrialStrategyUseListReply)(nil),               // 162: base.knowledge.v1.TrialStrategyUseListReply
+	(*OneTrialStrategyUseRequest)(nil),              // 163: base.knowledge.v1.OneTrialStrategyUseRequest
+	(*MultiTrialStrategyUseRequest)(nil),            // 164: base.knowledge.v1.MultiTrialStrategyUseRequest
+	(*OneAccessGrantPortalRequest)(nil),             // 165: base.knowledge.v1.OneAccessGrantPortalRequest
+	(*MultiAccessGrantPortalRequest)(nil),           // 166: base.knowledge.v1.MultiAccessGrantPortalRequest
+	(*AccessGrantPortalDetailReply)(nil),            // 167: base.knowledge.v1.AccessGrantPortalDetailReply
+	(*AccessGrantPortalMultiReply)(nil),             // 168: base.knowledge.v1.AccessGrantPortalMultiReply
+	(*AccessGrantPortalListReply)(nil),              // 169: base.knowledge.v1.AccessGrantPortalListReply
+	(*OneAgentRetrievalPortalRequest)(nil),          // 170: base.knowledge.v1.OneAgentRetrievalPortalRequest
+	(*MultiAgentRetrievalPortalRequest)(nil),        // 171: base.knowledge.v1.MultiAgentRetrievalPortalRequest
+	(*AgentRetrievalPortalDetailReply)(nil),         // 172: base.knowledge.v1.AgentRetrievalPortalDetailReply
+	(*AgentRetrievalPortalMultiReply)(nil),          // 173: base.knowledge.v1.AgentRetrievalPortalMultiReply
+	(*AgentRetrievalPortalListReply)(nil),           // 174: base.knowledge.v1.AgentRetrievalPortalListReply
+	(*OneBindingPortalRequest)(nil),                 // 175: base.knowledge.v1.OneBindingPortalRequest
+	(*MultiBindingPortalRequest)(nil),               // 176: base.knowledge.v1.MultiBindingPortalRequest
+	(*BindingPortalDetailReply)(nil),                // 177: base.knowledge.v1.BindingPortalDetailReply
+	(*BindingPortalMultiReply)(nil),                 // 178: base.knowledge.v1.BindingPortalMultiReply
+	(*BindingPortalListReply)(nil),                  // 179: base.knowledge.v1.BindingPortalListReply
+	(*OneCategoryPortalRequest)(nil),                // 180: base.knowledge.v1.OneCategoryPortalRequest
+	(*MultiCategoryPortalRequest)(nil),              // 181: base.knowledge.v1.MultiCategoryPortalRequest
+	(*CategoryPortalDetailReply)(nil),               // 182: base.knowledge.v1.CategoryPortalDetailReply
+	(*CategoryPortalMultiReply)(nil),                // 183: base.knowledge.v1.CategoryPortalMultiReply
+	(*CategoryPortalListReply)(nil),                 // 184: base.knowledge.v1.CategoryPortalListReply
+	(*OneConnectionPortalRequest)(nil),              // 185: base.knowledge.v1.OneConnectionPortalRequest
+	(*MultiConnectionPortalRequest)(nil),            // 186: base.knowledge.v1.MultiConnectionPortalRequest
+	(*ConnectionPortalDetailReply)(nil),             // 187: base.knowledge.v1.ConnectionPortalDetailReply
+	(*ConnectionPortalMultiReply)(nil),              // 188: base.knowledge.v1.ConnectionPortalMultiReply
+	(*ConnectionPortalListReply)(nil),               // 189: base.knowledge.v1.ConnectionPortalListReply
+	(*OneConnectionVersionPortalRequest)(nil),       // 190: base.knowledge.v1.OneConnectionVersionPortalRequest
+	(*MultiConnectionVersionPortalRequest)(nil),     // 191: base.knowledge.v1.MultiConnectionVersionPortalRequest
+	(*ConnectionVersionPortalDetailReply)(nil),      // 192: base.knowledge.v1.ConnectionVersionPortalDetailReply
+	(*ConnectionVersionPortalMultiReply)(nil),       // 193: base.knowledge.v1.ConnectionVersionPortalMultiReply
+	(*ConnectionVersionPortalRowsItem)(nil),         // 194: base.knowledge.v1.ConnectionVersionPortalRowsItem
+	(*ConnectionVersionPortalRowsReply)(nil),        // 195: base.knowledge.v1.ConnectionVersionPortalRowsReply
+	(*ConnectionVersionPortalListReply)(nil),        // 196: base.knowledge.v1.ConnectionVersionPortalListReply
+	(*OneDocPortalRequest)(nil),                     // 197: base.knowledge.v1.OneDocPortalRequest
+	(*MultiDocPortalRequest)(nil),                   // 198: base.knowledge.v1.MultiDocPortalRequest
+	(*DocPortalDetailReply)(nil),                    // 199: base.knowledge.v1.DocPortalDetailReply
+	(*DocPortalMultiReply)(nil),                     // 200: base.knowledge.v1.DocPortalMultiReply
+	(*DocPortalListReply)(nil),                      // 201: base.knowledge.v1.DocPortalListReply
+	(*OneDocIndexPortalRequest)(nil),                // 202: base.knowledge.v1.OneDocIndexPortalRequest
+	(*MultiDocIndexPortalRequest)(nil),              // 203: base.knowledge.v1.MultiDocIndexPortalRequest
+	(*DocIndexPortalDetailReply)(nil),               // 204: base.knowledge.v1.DocIndexPortalDetailReply
+	(*DocIndexPortalMultiReply)(nil),                // 205: base.knowledge.v1.DocIndexPortalMultiReply
+	(*DocIndexPortalListReply)(nil),                 // 206: base.knowledge.v1.DocIndexPortalListReply
+	(*OneDocVersionPortalRequest)(nil),              // 207: base.knowledge.v1.OneDocVersionPortalRequest
+	(*MultiDocVersionPortalRequest)(nil),            // 208: base.knowledge.v1.MultiDocVersionPortalRequest
+	(*DocVersionPortalDetailReply)(nil),             // 209: base.knowledge.v1.DocVersionPortalDetailReply
+	(*DocVersionPortalMultiReply)(nil),              // 210: base.knowledge.v1.DocVersionPortalMultiReply
+	(*DocVersionPortalRowsItem)(nil),                // 211: base.knowledge.v1.DocVersionPortalRowsItem
+	(*DocVersionPortalRowsReply)(nil),               // 212: base.knowledge.v1.DocVersionPortalRowsReply
+	(*DocVersionPortalListReply)(nil),               // 213: base.knowledge.v1.DocVersionPortalListReply
+	(*OneJobPortalRequest)(nil),                     // 214: base.knowledge.v1.OneJobPortalRequest
+	(*MultiJobPortalRequest)(nil),                   // 215: base.knowledge.v1.MultiJobPortalRequest
+	(*JobPortalDetailReply)(nil),                    // 216: base.knowledge.v1.JobPortalDetailReply
+	(*JobPortalMultiReply)(nil),                     // 217: base.knowledge.v1.JobPortalMultiReply
+	(*JobPortalListReply)(nil),                      // 218: base.knowledge.v1.JobPortalListReply
+	(*OneLibraryPortalRequest)(nil),                 // 219: base.knowledge.v1.OneLibraryPortalRequest
+	(*MultiLibraryPortalRequest)(nil),               // 220: base.knowledge.v1.MultiLibraryPortalRequest
+	(*LibraryPortalDetailReply)(nil),                // 221: base.knowledge.v1.LibraryPortalDetailReply
+	(*LibraryPortalMultiReply)(nil),                 // 222: base.knowledge.v1.LibraryPortalMultiReply
+	(*LibraryPortalListReply)(nil),                  // 223: base.knowledge.v1.LibraryPortalListReply
+	(*OneLibraryVersionPortalRequest)(nil),          // 224: base.knowledge.v1.OneLibraryVersionPortalRequest
+	(*MultiLibraryVersionPortalRequest)(nil),        // 225: base.knowledge.v1.MultiLibraryVersionPortalRequest
+	(*LibraryVersionPortalDetailReply)(nil),         // 226: base.knowledge.v1.LibraryVersionPortalDetailReply
+	(*LibraryVersionPortalMultiReply)(nil),          // 227: base.knowledge.v1.LibraryVersionPortalMultiReply
+	(*LibraryVersionPortalRowsItem)(nil),            // 228: base.knowledge.v1.LibraryVersionPortalRowsItem
+	(*LibraryVersionPortalRowsReply)(nil),           // 229: base.knowledge.v1.LibraryVersionPortalRowsReply
+	(*LibraryVersionPortalListReply)(nil),           // 230: base.knowledge.v1.LibraryVersionPortalListReply
+	(*OneMetadataSchemaPortalRequest)(nil),          // 231: base.knowledge.v1.OneMetadataSchemaPortalRequest
+	(*MultiMetadataSchemaPortalRequest)(nil),        // 232: base.knowledge.v1.MultiMetadataSchemaPortalRequest
+	(*MetadataSchemaPortalDetailReply)(nil),         // 233: base.knowledge.v1.MetadataSchemaPortalDetailReply
+	(*MetadataSchemaPortalMultiReply)(nil),          // 234: base.knowledge.v1.MetadataSchemaPortalMultiReply
+	(*MetadataSchemaPortalListReply)(nil),           // 235: base.knowledge.v1.MetadataSchemaPortalListReply
+	(*OneMetadataSchemaVersionPortalRequest)(nil),   // 236: base.knowledge.v1.OneMetadataSchemaVersionPortalRequest
+	(*MultiMetadataSchemaVersionPortalRequest)(nil), // 237: base.knowledge.v1.MultiMetadataSchemaVersionPortalRequest
+	(*MetadataSchemaVersionPortalDetailReply)(nil),  // 238: base.knowledge.v1.MetadataSchemaVersionPortalDetailReply
+	(*MetadataSchemaVersionPortalMultiReply)(nil),   // 239: base.knowledge.v1.MetadataSchemaVersionPortalMultiReply
+	(*MetadataSchemaVersionPortalListReply)(nil),    // 240: base.knowledge.v1.MetadataSchemaVersionPortalListReply
+	(*OneNodePortalRequest)(nil),                    // 241: base.knowledge.v1.OneNodePortalRequest
+	(*MultiNodePortalRequest)(nil),                  // 242: base.knowledge.v1.MultiNodePortalRequest
+	(*NodePortalDetailReply)(nil),                   // 243: base.knowledge.v1.NodePortalDetailReply
+	(*NodePortalMultiReply)(nil),                    // 244: base.knowledge.v1.NodePortalMultiReply
+	(*NodePortalListReply)(nil),                     // 245: base.knowledge.v1.NodePortalListReply
+	(*OneReferencePortalRequest)(nil),               // 246: base.knowledge.v1.OneReferencePortalRequest
+	(*MultiReferencePortalRequest)(nil),             // 247: base.knowledge.v1.MultiReferencePortalRequest
+	(*ReferencePortalDetailReply)(nil),              // 248: base.knowledge.v1.ReferencePortalDetailReply
+	(*ReferencePortalMultiReply)(nil),               // 249: base.knowledge.v1.ReferencePortalMultiReply
+	(*ReferencePortalListReply)(nil),                // 250: base.knowledge.v1.ReferencePortalListReply
+	(*OneStagePortalRequest)(nil),                   // 251: base.knowledge.v1.OneStagePortalRequest
+	(*MultiStagePortalRequest)(nil),                 // 252: base.knowledge.v1.MultiStagePortalRequest
+	(*StagePortalDetailReply)(nil),                  // 253: base.knowledge.v1.StagePortalDetailReply
+	(*StagePortalMultiReply)(nil),                   // 254: base.knowledge.v1.StagePortalMultiReply
+	(*StagePortalListReply)(nil),                    // 255: base.knowledge.v1.StagePortalListReply
+	(*StrategyPortalDetailReply)(nil),               // 256: base.knowledge.v1.StrategyPortalDetailReply
+	(*StrategyPortalMultiReply)(nil),                // 257: base.knowledge.v1.StrategyPortalMultiReply
+	(*StrategyPortalListReply)(nil),                 // 258: base.knowledge.v1.StrategyPortalListReply
+	(*StrategyVersionPortalDetailReply)(nil),        // 259: base.knowledge.v1.StrategyVersionPortalDetailReply
+	(*StrategyVersionPortalMultiReply)(nil),         // 260: base.knowledge.v1.StrategyVersionPortalMultiReply
+	(*StrategyVersionPortalRowsItem)(nil),           // 261: base.knowledge.v1.StrategyVersionPortalRowsItem
+	(*StrategyVersionPortalRowsReply)(nil),          // 262: base.knowledge.v1.StrategyVersionPortalRowsReply
+	(*StrategyVersionPortalListReply)(nil),          // 263: base.knowledge.v1.StrategyVersionPortalListReply
+	(*OneTargetPortalRequest)(nil),                  // 264: base.knowledge.v1.OneTargetPortalRequest
+	(*MultiTargetPortalRequest)(nil),                // 265: base.knowledge.v1.MultiTargetPortalRequest
+	(*TargetPortalDetailReply)(nil),                 // 266: base.knowledge.v1.TargetPortalDetailReply
+	(*TargetPortalMultiReply)(nil),                  // 267: base.knowledge.v1.TargetPortalMultiReply
+	(*TargetPortalListReply)(nil),                   // 268: base.knowledge.v1.TargetPortalListReply
+	(*OneTrialStrategyUsePortalRequest)(nil),        // 269: base.knowledge.v1.OneTrialStrategyUsePortalRequest
+	(*MultiTrialStrategyUsePortalRequest)(nil),      // 270: base.knowledge.v1.MultiTrialStrategyUsePortalRequest
+	(*TrialStrategyUsePortalDetailReply)(nil),       // 271: base.knowledge.v1.TrialStrategyUsePortalDetailReply
+	(*TrialStrategyUsePortalMultiReply)(nil),        // 272: base.knowledge.v1.TrialStrategyUsePortalMultiReply
+	(*TrialStrategyUsePortalListReply)(nil),         // 273: base.knowledge.v1.TrialStrategyUsePortalListReply
+	(*timestamppb.Timestamp)(nil),                   // 274: google.protobuf.Timestamp
 }
 var file_base_knowledge_v1_message_domain_auto_proto_depIdxs = []int32{
-	264, // 0: base.knowledge.v1.AccessGrantDetailReply.valid_from:type_name -> google.protobuf.Timestamp
-	264, // 1: base.knowledge.v1.AccessGrantDetailReply.valid_until:type_name -> google.protobuf.Timestamp
-	264, // 2: base.knowledge.v1.AccessGrantDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 3: base.knowledge.v1.AccessGrantDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 0: base.knowledge.v1.AccessGrantDetailReply.valid_from:type_name -> google.protobuf.Timestamp
+	274, // 1: base.knowledge.v1.AccessGrantDetailReply.valid_until:type_name -> google.protobuf.Timestamp
+	274, // 2: base.knowledge.v1.AccessGrantDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 3: base.knowledge.v1.AccessGrantDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	0,   // 4: base.knowledge.v1.AccessGrantMultiReply.data:type_name -> base.knowledge.v1.AccessGrantDetailReply
 	0,   // 5: base.knowledge.v1.AccessGrantListReply.data:type_name -> base.knowledge.v1.AccessGrantDetailReply
-	264, // 6: base.knowledge.v1.AgentRetrievalDetailReply.expires_at:type_name -> google.protobuf.Timestamp
-	264, // 7: base.knowledge.v1.AgentRetrievalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 8: base.knowledge.v1.AgentRetrievalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 6: base.knowledge.v1.AgentRetrievalDetailReply.expires_at:type_name -> google.protobuf.Timestamp
+	274, // 7: base.knowledge.v1.AgentRetrievalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 8: base.knowledge.v1.AgentRetrievalDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	5,   // 9: base.knowledge.v1.AgentRetrievalMultiReply.data:type_name -> base.knowledge.v1.AgentRetrievalDetailReply
 	5,   // 10: base.knowledge.v1.AgentRetrievalListReply.data:type_name -> base.knowledge.v1.AgentRetrievalDetailReply
-	264, // 11: base.knowledge.v1.BindingDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 12: base.knowledge.v1.BindingDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 11: base.knowledge.v1.BindingDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 12: base.knowledge.v1.BindingDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	10,  // 13: base.knowledge.v1.BindingMultiReply.data:type_name -> base.knowledge.v1.BindingDetailReply
 	10,  // 14: base.knowledge.v1.BindingListReply.data:type_name -> base.knowledge.v1.BindingDetailReply
-	264, // 15: base.knowledge.v1.CategoryDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 16: base.knowledge.v1.CategoryDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 15: base.knowledge.v1.CategoryDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 16: base.knowledge.v1.CategoryDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	15,  // 17: base.knowledge.v1.CategoryMultiReply.data:type_name -> base.knowledge.v1.CategoryDetailReply
 	15,  // 18: base.knowledge.v1.CategoryListReply.data:type_name -> base.knowledge.v1.CategoryDetailReply
-	264, // 19: base.knowledge.v1.ConnectionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 20: base.knowledge.v1.ConnectionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 19: base.knowledge.v1.ConnectionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 20: base.knowledge.v1.ConnectionDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	34,  // 21: base.knowledge.v1.ConnectionDetailReply.draft_version:type_name -> base.knowledge.v1.ConnectionVersionDetailReply
 	34,  // 22: base.knowledge.v1.ConnectionDetailReply.published_version:type_name -> base.knowledge.v1.ConnectionVersionDetailReply
 	20,  // 23: base.knowledge.v1.ConnectionMultiReply.data:type_name -> base.knowledge.v1.ConnectionDetailReply
-	264, // 24: base.knowledge.v1.ConnectionRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 25: base.knowledge.v1.ConnectionRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 24: base.knowledge.v1.ConnectionRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 25: base.knowledge.v1.ConnectionRowsItem.update_time:type_name -> google.protobuf.Timestamp
 	36,  // 26: base.knowledge.v1.ConnectionRowsItem.draft_version:type_name -> base.knowledge.v1.ConnectionVersionRowsItem
 	36,  // 27: base.knowledge.v1.ConnectionRowsItem.published_version:type_name -> base.knowledge.v1.ConnectionVersionRowsItem
 	22,  // 28: base.knowledge.v1.ConnectionRowsReply.data:type_name -> base.knowledge.v1.ConnectionRowsItem
@@ -22966,62 +23735,62 @@ var file_base_knowledge_v1_message_domain_auto_proto_depIdxs = []int32{
 	27,  // 30: base.knowledge.v1.AddConnectionRequest.draft:type_name -> base.knowledge.v1.ConnectionDraftInput
 	27,  // 31: base.knowledge.v1.AddConnectionDraftRequest.draft:type_name -> base.knowledge.v1.ConnectionDraftInput
 	27,  // 32: base.knowledge.v1.EditConnectionDraftRequest.draft:type_name -> base.knowledge.v1.ConnectionDraftInput
-	264, // 33: base.knowledge.v1.ConnectionVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 34: base.knowledge.v1.ConnectionVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	264, // 35: base.knowledge.v1.ConnectionVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	274, // 33: base.knowledge.v1.ConnectionVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 34: base.knowledge.v1.ConnectionVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 35: base.knowledge.v1.ConnectionVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
 	34,  // 36: base.knowledge.v1.ConnectionVersionMultiReply.data:type_name -> base.knowledge.v1.ConnectionVersionDetailReply
-	264, // 37: base.knowledge.v1.ConnectionVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 38: base.knowledge.v1.ConnectionVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	264, // 39: base.knowledge.v1.ConnectionVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
+	274, // 37: base.knowledge.v1.ConnectionVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 38: base.knowledge.v1.ConnectionVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 39: base.knowledge.v1.ConnectionVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
 	36,  // 40: base.knowledge.v1.ConnectionVersionRowsReply.data:type_name -> base.knowledge.v1.ConnectionVersionRowsItem
 	36,  // 41: base.knowledge.v1.ConnectionVersionListReply.data:type_name -> base.knowledge.v1.ConnectionVersionRowsItem
-	264, // 42: base.knowledge.v1.DocDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 43: base.knowledge.v1.DocDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 42: base.knowledge.v1.DocDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 43: base.knowledge.v1.DocDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	60,  // 44: base.knowledge.v1.DocDetailReply.draft_version:type_name -> base.knowledge.v1.DocVersionDetailReply
 	60,  // 45: base.knowledge.v1.DocDetailReply.published_version:type_name -> base.knowledge.v1.DocVersionDetailReply
 	41,  // 46: base.knowledge.v1.DocMultiReply.data:type_name -> base.knowledge.v1.DocDetailReply
-	264, // 47: base.knowledge.v1.DocRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 48: base.knowledge.v1.DocRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 47: base.knowledge.v1.DocRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 48: base.knowledge.v1.DocRowsItem.update_time:type_name -> google.protobuf.Timestamp
 	62,  // 49: base.knowledge.v1.DocRowsItem.draft_version:type_name -> base.knowledge.v1.DocVersionRowsItem
 	62,  // 50: base.knowledge.v1.DocRowsItem.published_version:type_name -> base.knowledge.v1.DocVersionRowsItem
 	43,  // 51: base.knowledge.v1.DocRowsReply.data:type_name -> base.knowledge.v1.DocRowsItem
 	43,  // 52: base.knowledge.v1.DocListReply.data:type_name -> base.knowledge.v1.DocRowsItem
-	264, // 53: base.knowledge.v1.DocDraftInput.effective_from:type_name -> google.protobuf.Timestamp
-	264, // 54: base.knowledge.v1.DocDraftInput.effective_until:type_name -> google.protobuf.Timestamp
+	274, // 53: base.knowledge.v1.DocDraftInput.effective_from:type_name -> google.protobuf.Timestamp
+	274, // 54: base.knowledge.v1.DocDraftInput.effective_until:type_name -> google.protobuf.Timestamp
 	48,  // 55: base.knowledge.v1.AddDocRequest.draft:type_name -> base.knowledge.v1.DocDraftInput
 	48,  // 56: base.knowledge.v1.AddDocDraftRequest.draft:type_name -> base.knowledge.v1.DocDraftInput
 	48,  // 57: base.knowledge.v1.EditDocDraftRequest.draft:type_name -> base.knowledge.v1.DocDraftInput
-	264, // 58: base.knowledge.v1.DocIndexDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 59: base.knowledge.v1.DocIndexDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 58: base.knowledge.v1.DocIndexDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 59: base.knowledge.v1.DocIndexDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	55,  // 60: base.knowledge.v1.DocIndexMultiReply.data:type_name -> base.knowledge.v1.DocIndexDetailReply
 	55,  // 61: base.knowledge.v1.DocIndexListReply.data:type_name -> base.knowledge.v1.DocIndexDetailReply
-	264, // 62: base.knowledge.v1.DocVersionDetailReply.effective_from:type_name -> google.protobuf.Timestamp
-	264, // 63: base.knowledge.v1.DocVersionDetailReply.effective_until:type_name -> google.protobuf.Timestamp
-	264, // 64: base.knowledge.v1.DocVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 65: base.knowledge.v1.DocVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	264, // 66: base.knowledge.v1.DocVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	274, // 62: base.knowledge.v1.DocVersionDetailReply.effective_from:type_name -> google.protobuf.Timestamp
+	274, // 63: base.knowledge.v1.DocVersionDetailReply.effective_until:type_name -> google.protobuf.Timestamp
+	274, // 64: base.knowledge.v1.DocVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 65: base.knowledge.v1.DocVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 66: base.knowledge.v1.DocVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
 	60,  // 67: base.knowledge.v1.DocVersionMultiReply.data:type_name -> base.knowledge.v1.DocVersionDetailReply
-	264, // 68: base.knowledge.v1.DocVersionRowsItem.effective_from:type_name -> google.protobuf.Timestamp
-	264, // 69: base.knowledge.v1.DocVersionRowsItem.effective_until:type_name -> google.protobuf.Timestamp
-	264, // 70: base.knowledge.v1.DocVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 71: base.knowledge.v1.DocVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	264, // 72: base.knowledge.v1.DocVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
+	274, // 68: base.knowledge.v1.DocVersionRowsItem.effective_from:type_name -> google.protobuf.Timestamp
+	274, // 69: base.knowledge.v1.DocVersionRowsItem.effective_until:type_name -> google.protobuf.Timestamp
+	274, // 70: base.knowledge.v1.DocVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 71: base.knowledge.v1.DocVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 72: base.knowledge.v1.DocVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
 	62,  // 73: base.knowledge.v1.DocVersionRowsReply.data:type_name -> base.knowledge.v1.DocVersionRowsItem
 	62,  // 74: base.knowledge.v1.DocVersionListReply.data:type_name -> base.knowledge.v1.DocVersionRowsItem
-	264, // 75: base.knowledge.v1.JobDetailReply.run_at:type_name -> google.protobuf.Timestamp
-	264, // 76: base.knowledge.v1.JobDetailReply.next_attempt_at:type_name -> google.protobuf.Timestamp
-	264, // 77: base.knowledge.v1.JobDetailReply.lease_until:type_name -> google.protobuf.Timestamp
-	264, // 78: base.knowledge.v1.JobDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 79: base.knowledge.v1.JobDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 75: base.knowledge.v1.JobDetailReply.run_at:type_name -> google.protobuf.Timestamp
+	274, // 76: base.knowledge.v1.JobDetailReply.next_attempt_at:type_name -> google.protobuf.Timestamp
+	274, // 77: base.knowledge.v1.JobDetailReply.lease_until:type_name -> google.protobuf.Timestamp
+	274, // 78: base.knowledge.v1.JobDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 79: base.knowledge.v1.JobDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	67,  // 80: base.knowledge.v1.JobMultiReply.data:type_name -> base.knowledge.v1.JobDetailReply
 	67,  // 81: base.knowledge.v1.JobListReply.data:type_name -> base.knowledge.v1.JobDetailReply
-	264, // 82: base.knowledge.v1.LibraryDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 83: base.knowledge.v1.LibraryDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 82: base.knowledge.v1.LibraryDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 83: base.knowledge.v1.LibraryDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	86,  // 84: base.knowledge.v1.LibraryDetailReply.draft_version:type_name -> base.knowledge.v1.LibraryVersionDetailReply
 	86,  // 85: base.knowledge.v1.LibraryDetailReply.published_version:type_name -> base.knowledge.v1.LibraryVersionDetailReply
 	72,  // 86: base.knowledge.v1.LibraryMultiReply.data:type_name -> base.knowledge.v1.LibraryDetailReply
-	264, // 87: base.knowledge.v1.LibraryRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 88: base.knowledge.v1.LibraryRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 87: base.knowledge.v1.LibraryRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 88: base.knowledge.v1.LibraryRowsItem.update_time:type_name -> google.protobuf.Timestamp
 	88,  // 89: base.knowledge.v1.LibraryRowsItem.draft_version:type_name -> base.knowledge.v1.LibraryVersionRowsItem
 	88,  // 90: base.knowledge.v1.LibraryRowsItem.published_version:type_name -> base.knowledge.v1.LibraryVersionRowsItem
 	74,  // 91: base.knowledge.v1.LibraryRowsReply.data:type_name -> base.knowledge.v1.LibraryRowsItem
@@ -23029,22 +23798,22 @@ var file_base_knowledge_v1_message_domain_auto_proto_depIdxs = []int32{
 	79,  // 93: base.knowledge.v1.AddLibraryRequest.draft:type_name -> base.knowledge.v1.LibraryDraftInput
 	79,  // 94: base.knowledge.v1.AddLibraryDraftRequest.draft:type_name -> base.knowledge.v1.LibraryDraftInput
 	79,  // 95: base.knowledge.v1.EditLibraryDraftRequest.draft:type_name -> base.knowledge.v1.LibraryDraftInput
-	264, // 96: base.knowledge.v1.LibraryVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 97: base.knowledge.v1.LibraryVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	264, // 98: base.knowledge.v1.LibraryVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	274, // 96: base.knowledge.v1.LibraryVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 97: base.knowledge.v1.LibraryVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 98: base.knowledge.v1.LibraryVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
 	86,  // 99: base.knowledge.v1.LibraryVersionMultiReply.data:type_name -> base.knowledge.v1.LibraryVersionDetailReply
-	264, // 100: base.knowledge.v1.LibraryVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 101: base.knowledge.v1.LibraryVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	264, // 102: base.knowledge.v1.LibraryVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
+	274, // 100: base.knowledge.v1.LibraryVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 101: base.knowledge.v1.LibraryVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 102: base.knowledge.v1.LibraryVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
 	88,  // 103: base.knowledge.v1.LibraryVersionRowsReply.data:type_name -> base.knowledge.v1.LibraryVersionRowsItem
 	88,  // 104: base.knowledge.v1.LibraryVersionListReply.data:type_name -> base.knowledge.v1.LibraryVersionRowsItem
-	264, // 105: base.knowledge.v1.MetadataSchemaDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 106: base.knowledge.v1.MetadataSchemaDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 105: base.knowledge.v1.MetadataSchemaDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 106: base.knowledge.v1.MetadataSchemaDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	107, // 107: base.knowledge.v1.MetadataSchemaDetailReply.draft_version:type_name -> base.knowledge.v1.MetadataSchemaVersionDetailReply
 	107, // 108: base.knowledge.v1.MetadataSchemaDetailReply.published_version:type_name -> base.knowledge.v1.MetadataSchemaVersionDetailReply
 	93,  // 109: base.knowledge.v1.MetadataSchemaMultiReply.data:type_name -> base.knowledge.v1.MetadataSchemaDetailReply
-	264, // 110: base.knowledge.v1.MetadataSchemaRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 111: base.knowledge.v1.MetadataSchemaRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 110: base.knowledge.v1.MetadataSchemaRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 111: base.knowledge.v1.MetadataSchemaRowsItem.update_time:type_name -> google.protobuf.Timestamp
 	109, // 112: base.knowledge.v1.MetadataSchemaRowsItem.draft_version:type_name -> base.knowledge.v1.MetadataSchemaVersionRowsItem
 	109, // 113: base.knowledge.v1.MetadataSchemaRowsItem.published_version:type_name -> base.knowledge.v1.MetadataSchemaVersionRowsItem
 	95,  // 114: base.knowledge.v1.MetadataSchemaRowsReply.data:type_name -> base.knowledge.v1.MetadataSchemaRowsItem
@@ -23052,35 +23821,35 @@ var file_base_knowledge_v1_message_domain_auto_proto_depIdxs = []int32{
 	100, // 116: base.knowledge.v1.AddMetadataSchemaRequest.draft:type_name -> base.knowledge.v1.MetadataSchemaDraftInput
 	100, // 117: base.knowledge.v1.AddMetadataSchemaDraftRequest.draft:type_name -> base.knowledge.v1.MetadataSchemaDraftInput
 	100, // 118: base.knowledge.v1.EditMetadataSchemaDraftRequest.draft:type_name -> base.knowledge.v1.MetadataSchemaDraftInput
-	264, // 119: base.knowledge.v1.MetadataSchemaVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 120: base.knowledge.v1.MetadataSchemaVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	264, // 121: base.knowledge.v1.MetadataSchemaVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	274, // 119: base.knowledge.v1.MetadataSchemaVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 120: base.knowledge.v1.MetadataSchemaVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 121: base.knowledge.v1.MetadataSchemaVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
 	107, // 122: base.knowledge.v1.MetadataSchemaVersionMultiReply.data:type_name -> base.knowledge.v1.MetadataSchemaVersionDetailReply
-	264, // 123: base.knowledge.v1.MetadataSchemaVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 124: base.knowledge.v1.MetadataSchemaVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	264, // 125: base.knowledge.v1.MetadataSchemaVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
+	274, // 123: base.knowledge.v1.MetadataSchemaVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 124: base.knowledge.v1.MetadataSchemaVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 125: base.knowledge.v1.MetadataSchemaVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
 	109, // 126: base.knowledge.v1.MetadataSchemaVersionRowsReply.data:type_name -> base.knowledge.v1.MetadataSchemaVersionRowsItem
 	109, // 127: base.knowledge.v1.MetadataSchemaVersionListReply.data:type_name -> base.knowledge.v1.MetadataSchemaVersionRowsItem
-	264, // 128: base.knowledge.v1.NodeDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 129: base.knowledge.v1.NodeDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 128: base.knowledge.v1.NodeDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 129: base.knowledge.v1.NodeDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	114, // 130: base.knowledge.v1.NodeMultiReply.data:type_name -> base.knowledge.v1.NodeDetailReply
 	114, // 131: base.knowledge.v1.NodeListReply.data:type_name -> base.knowledge.v1.NodeDetailReply
-	264, // 132: base.knowledge.v1.ReferenceDetailReply.expires_at:type_name -> google.protobuf.Timestamp
-	264, // 133: base.knowledge.v1.ReferenceDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 134: base.knowledge.v1.ReferenceDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 132: base.knowledge.v1.ReferenceDetailReply.expires_at:type_name -> google.protobuf.Timestamp
+	274, // 133: base.knowledge.v1.ReferenceDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 134: base.knowledge.v1.ReferenceDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	119, // 135: base.knowledge.v1.ReferenceMultiReply.data:type_name -> base.knowledge.v1.ReferenceDetailReply
 	119, // 136: base.knowledge.v1.ReferenceListReply.data:type_name -> base.knowledge.v1.ReferenceDetailReply
-	264, // 137: base.knowledge.v1.StageDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 138: base.knowledge.v1.StageDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 137: base.knowledge.v1.StageDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 138: base.knowledge.v1.StageDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	124, // 139: base.knowledge.v1.StageMultiReply.data:type_name -> base.knowledge.v1.StageDetailReply
 	124, // 140: base.knowledge.v1.StageListReply.data:type_name -> base.knowledge.v1.StageDetailReply
-	264, // 141: base.knowledge.v1.StrategyDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 142: base.knowledge.v1.StrategyDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 141: base.knowledge.v1.StrategyDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 142: base.knowledge.v1.StrategyDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	148, // 143: base.knowledge.v1.StrategyDetailReply.draft_version:type_name -> base.knowledge.v1.StrategyVersionDetailReply
 	148, // 144: base.knowledge.v1.StrategyDetailReply.published_version:type_name -> base.knowledge.v1.StrategyVersionDetailReply
 	129, // 145: base.knowledge.v1.StrategyMultiReply.data:type_name -> base.knowledge.v1.StrategyDetailReply
-	264, // 146: base.knowledge.v1.StrategyRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 147: base.knowledge.v1.StrategyRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 146: base.knowledge.v1.StrategyRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 147: base.knowledge.v1.StrategyRowsItem.update_time:type_name -> google.protobuf.Timestamp
 	150, // 148: base.knowledge.v1.StrategyRowsItem.draft_version:type_name -> base.knowledge.v1.StrategyVersionRowsItem
 	150, // 149: base.knowledge.v1.StrategyRowsItem.published_version:type_name -> base.knowledge.v1.StrategyVersionRowsItem
 	131, // 150: base.knowledge.v1.StrategyRowsReply.data:type_name -> base.knowledge.v1.StrategyRowsItem
@@ -23088,141 +23857,151 @@ var file_base_knowledge_v1_message_domain_auto_proto_depIdxs = []int32{
 	136, // 152: base.knowledge.v1.AddStrategyRequest.draft:type_name -> base.knowledge.v1.StrategyDraftInput
 	136, // 153: base.knowledge.v1.AddStrategyDraftRequest.draft:type_name -> base.knowledge.v1.StrategyDraftInput
 	136, // 154: base.knowledge.v1.EditStrategyDraftRequest.draft:type_name -> base.knowledge.v1.StrategyDraftInput
-	264, // 155: base.knowledge.v1.StrategyReceiptDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 155: base.knowledge.v1.StrategyReceiptDetailReply.create_time:type_name -> google.protobuf.Timestamp
 	143, // 156: base.knowledge.v1.StrategyReceiptMultiReply.data:type_name -> base.knowledge.v1.StrategyReceiptDetailReply
 	143, // 157: base.knowledge.v1.StrategyReceiptListReply.data:type_name -> base.knowledge.v1.StrategyReceiptDetailReply
-	264, // 158: base.knowledge.v1.StrategyVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 159: base.knowledge.v1.StrategyVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	264, // 160: base.knowledge.v1.StrategyVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	274, // 158: base.knowledge.v1.StrategyVersionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 159: base.knowledge.v1.StrategyVersionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 160: base.knowledge.v1.StrategyVersionDetailReply.published_time:type_name -> google.protobuf.Timestamp
 	148, // 161: base.knowledge.v1.StrategyVersionMultiReply.data:type_name -> base.knowledge.v1.StrategyVersionDetailReply
-	264, // 162: base.knowledge.v1.StrategyVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 163: base.knowledge.v1.StrategyVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	264, // 164: base.knowledge.v1.StrategyVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
+	274, // 162: base.knowledge.v1.StrategyVersionRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 163: base.knowledge.v1.StrategyVersionRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 164: base.knowledge.v1.StrategyVersionRowsItem.published_time:type_name -> google.protobuf.Timestamp
 	150, // 165: base.knowledge.v1.StrategyVersionRowsReply.data:type_name -> base.knowledge.v1.StrategyVersionRowsItem
 	150, // 166: base.knowledge.v1.StrategyVersionListReply.data:type_name -> base.knowledge.v1.StrategyVersionRowsItem
-	264, // 167: base.knowledge.v1.TargetDetailReply.checked_at:type_name -> google.protobuf.Timestamp
-	264, // 168: base.knowledge.v1.TargetDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 169: base.knowledge.v1.TargetDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 167: base.knowledge.v1.TargetDetailReply.checked_at:type_name -> google.protobuf.Timestamp
+	274, // 168: base.knowledge.v1.TargetDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 169: base.knowledge.v1.TargetDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	155, // 170: base.knowledge.v1.TargetMultiReply.data:type_name -> base.knowledge.v1.TargetDetailReply
 	155, // 171: base.knowledge.v1.TargetListReply.data:type_name -> base.knowledge.v1.TargetDetailReply
-	264, // 172: base.knowledge.v1.AccessGrantPortalDetailReply.valid_from:type_name -> google.protobuf.Timestamp
-	264, // 173: base.knowledge.v1.AccessGrantPortalDetailReply.valid_until:type_name -> google.protobuf.Timestamp
-	264, // 174: base.knowledge.v1.AccessGrantPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 175: base.knowledge.v1.AccessGrantPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	162, // 176: base.knowledge.v1.AccessGrantPortalMultiReply.data:type_name -> base.knowledge.v1.AccessGrantPortalDetailReply
-	162, // 177: base.knowledge.v1.AccessGrantPortalListReply.data:type_name -> base.knowledge.v1.AccessGrantPortalDetailReply
-	264, // 178: base.knowledge.v1.AgentRetrievalPortalDetailReply.expires_at:type_name -> google.protobuf.Timestamp
-	264, // 179: base.knowledge.v1.AgentRetrievalPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 180: base.knowledge.v1.AgentRetrievalPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	167, // 181: base.knowledge.v1.AgentRetrievalPortalMultiReply.data:type_name -> base.knowledge.v1.AgentRetrievalPortalDetailReply
-	167, // 182: base.knowledge.v1.AgentRetrievalPortalListReply.data:type_name -> base.knowledge.v1.AgentRetrievalPortalDetailReply
-	264, // 183: base.knowledge.v1.BindingPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 184: base.knowledge.v1.BindingPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	172, // 185: base.knowledge.v1.BindingPortalMultiReply.data:type_name -> base.knowledge.v1.BindingPortalDetailReply
-	172, // 186: base.knowledge.v1.BindingPortalListReply.data:type_name -> base.knowledge.v1.BindingPortalDetailReply
-	264, // 187: base.knowledge.v1.CategoryPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 188: base.knowledge.v1.CategoryPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	177, // 189: base.knowledge.v1.CategoryPortalMultiReply.data:type_name -> base.knowledge.v1.CategoryPortalDetailReply
-	177, // 190: base.knowledge.v1.CategoryPortalListReply.data:type_name -> base.knowledge.v1.CategoryPortalDetailReply
-	264, // 191: base.knowledge.v1.ConnectionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 192: base.knowledge.v1.ConnectionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	182, // 193: base.knowledge.v1.ConnectionPortalMultiReply.data:type_name -> base.knowledge.v1.ConnectionPortalDetailReply
-	182, // 194: base.knowledge.v1.ConnectionPortalListReply.data:type_name -> base.knowledge.v1.ConnectionPortalDetailReply
-	264, // 195: base.knowledge.v1.ConnectionVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 196: base.knowledge.v1.ConnectionVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	264, // 197: base.knowledge.v1.ConnectionVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
-	187, // 198: base.knowledge.v1.ConnectionVersionPortalMultiReply.data:type_name -> base.knowledge.v1.ConnectionVersionPortalDetailReply
-	264, // 199: base.knowledge.v1.ConnectionVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 200: base.knowledge.v1.ConnectionVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	264, // 201: base.knowledge.v1.ConnectionVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
-	189, // 202: base.knowledge.v1.ConnectionVersionPortalRowsReply.data:type_name -> base.knowledge.v1.ConnectionVersionPortalRowsItem
-	189, // 203: base.knowledge.v1.ConnectionVersionPortalListReply.data:type_name -> base.knowledge.v1.ConnectionVersionPortalRowsItem
-	264, // 204: base.knowledge.v1.DocPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 205: base.knowledge.v1.DocPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	194, // 206: base.knowledge.v1.DocPortalMultiReply.data:type_name -> base.knowledge.v1.DocPortalDetailReply
-	194, // 207: base.knowledge.v1.DocPortalListReply.data:type_name -> base.knowledge.v1.DocPortalDetailReply
-	264, // 208: base.knowledge.v1.DocIndexPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 209: base.knowledge.v1.DocIndexPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	199, // 210: base.knowledge.v1.DocIndexPortalMultiReply.data:type_name -> base.knowledge.v1.DocIndexPortalDetailReply
-	199, // 211: base.knowledge.v1.DocIndexPortalListReply.data:type_name -> base.knowledge.v1.DocIndexPortalDetailReply
-	264, // 212: base.knowledge.v1.DocVersionPortalDetailReply.effective_from:type_name -> google.protobuf.Timestamp
-	264, // 213: base.knowledge.v1.DocVersionPortalDetailReply.effective_until:type_name -> google.protobuf.Timestamp
-	264, // 214: base.knowledge.v1.DocVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 215: base.knowledge.v1.DocVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	264, // 216: base.knowledge.v1.DocVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
-	204, // 217: base.knowledge.v1.DocVersionPortalMultiReply.data:type_name -> base.knowledge.v1.DocVersionPortalDetailReply
-	264, // 218: base.knowledge.v1.DocVersionPortalRowsItem.effective_from:type_name -> google.protobuf.Timestamp
-	264, // 219: base.knowledge.v1.DocVersionPortalRowsItem.effective_until:type_name -> google.protobuf.Timestamp
-	264, // 220: base.knowledge.v1.DocVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 221: base.knowledge.v1.DocVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	264, // 222: base.knowledge.v1.DocVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
-	206, // 223: base.knowledge.v1.DocVersionPortalRowsReply.data:type_name -> base.knowledge.v1.DocVersionPortalRowsItem
-	206, // 224: base.knowledge.v1.DocVersionPortalListReply.data:type_name -> base.knowledge.v1.DocVersionPortalRowsItem
-	264, // 225: base.knowledge.v1.JobPortalDetailReply.run_at:type_name -> google.protobuf.Timestamp
-	264, // 226: base.knowledge.v1.JobPortalDetailReply.next_attempt_at:type_name -> google.protobuf.Timestamp
-	264, // 227: base.knowledge.v1.JobPortalDetailReply.lease_until:type_name -> google.protobuf.Timestamp
-	264, // 228: base.knowledge.v1.JobPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 229: base.knowledge.v1.JobPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	211, // 230: base.knowledge.v1.JobPortalMultiReply.data:type_name -> base.knowledge.v1.JobPortalDetailReply
-	211, // 231: base.knowledge.v1.JobPortalListReply.data:type_name -> base.knowledge.v1.JobPortalDetailReply
-	264, // 232: base.knowledge.v1.LibraryPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 233: base.knowledge.v1.LibraryPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	216, // 234: base.knowledge.v1.LibraryPortalMultiReply.data:type_name -> base.knowledge.v1.LibraryPortalDetailReply
-	216, // 235: base.knowledge.v1.LibraryPortalListReply.data:type_name -> base.knowledge.v1.LibraryPortalDetailReply
-	264, // 236: base.knowledge.v1.LibraryVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 237: base.knowledge.v1.LibraryVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	264, // 238: base.knowledge.v1.LibraryVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
-	221, // 239: base.knowledge.v1.LibraryVersionPortalMultiReply.data:type_name -> base.knowledge.v1.LibraryVersionPortalDetailReply
-	264, // 240: base.knowledge.v1.LibraryVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 241: base.knowledge.v1.LibraryVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	264, // 242: base.knowledge.v1.LibraryVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
-	223, // 243: base.knowledge.v1.LibraryVersionPortalRowsReply.data:type_name -> base.knowledge.v1.LibraryVersionPortalRowsItem
-	223, // 244: base.knowledge.v1.LibraryVersionPortalListReply.data:type_name -> base.knowledge.v1.LibraryVersionPortalRowsItem
-	264, // 245: base.knowledge.v1.MetadataSchemaPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 246: base.knowledge.v1.MetadataSchemaPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	228, // 247: base.knowledge.v1.MetadataSchemaPortalMultiReply.data:type_name -> base.knowledge.v1.MetadataSchemaPortalDetailReply
-	228, // 248: base.knowledge.v1.MetadataSchemaPortalListReply.data:type_name -> base.knowledge.v1.MetadataSchemaPortalDetailReply
-	264, // 249: base.knowledge.v1.MetadataSchemaVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 250: base.knowledge.v1.MetadataSchemaVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	264, // 251: base.knowledge.v1.MetadataSchemaVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
-	233, // 252: base.knowledge.v1.MetadataSchemaVersionPortalMultiReply.data:type_name -> base.knowledge.v1.MetadataSchemaVersionPortalDetailReply
-	233, // 253: base.knowledge.v1.MetadataSchemaVersionPortalListReply.data:type_name -> base.knowledge.v1.MetadataSchemaVersionPortalDetailReply
-	264, // 254: base.knowledge.v1.NodePortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 255: base.knowledge.v1.NodePortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	238, // 256: base.knowledge.v1.NodePortalMultiReply.data:type_name -> base.knowledge.v1.NodePortalDetailReply
-	238, // 257: base.knowledge.v1.NodePortalListReply.data:type_name -> base.knowledge.v1.NodePortalDetailReply
-	264, // 258: base.knowledge.v1.ReferencePortalDetailReply.expires_at:type_name -> google.protobuf.Timestamp
-	264, // 259: base.knowledge.v1.ReferencePortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 260: base.knowledge.v1.ReferencePortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	243, // 261: base.knowledge.v1.ReferencePortalMultiReply.data:type_name -> base.knowledge.v1.ReferencePortalDetailReply
-	243, // 262: base.knowledge.v1.ReferencePortalListReply.data:type_name -> base.knowledge.v1.ReferencePortalDetailReply
-	264, // 263: base.knowledge.v1.StagePortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 264: base.knowledge.v1.StagePortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	248, // 265: base.knowledge.v1.StagePortalMultiReply.data:type_name -> base.knowledge.v1.StagePortalDetailReply
-	248, // 266: base.knowledge.v1.StagePortalListReply.data:type_name -> base.knowledge.v1.StagePortalDetailReply
-	264, // 267: base.knowledge.v1.StrategyPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 268: base.knowledge.v1.StrategyPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	251, // 269: base.knowledge.v1.StrategyPortalMultiReply.data:type_name -> base.knowledge.v1.StrategyPortalDetailReply
-	251, // 270: base.knowledge.v1.StrategyPortalListReply.data:type_name -> base.knowledge.v1.StrategyPortalDetailReply
-	264, // 271: base.knowledge.v1.StrategyVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 272: base.knowledge.v1.StrategyVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	264, // 273: base.knowledge.v1.StrategyVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
-	254, // 274: base.knowledge.v1.StrategyVersionPortalMultiReply.data:type_name -> base.knowledge.v1.StrategyVersionPortalDetailReply
-	264, // 275: base.knowledge.v1.StrategyVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
-	264, // 276: base.knowledge.v1.StrategyVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
-	264, // 277: base.knowledge.v1.StrategyVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
-	256, // 278: base.knowledge.v1.StrategyVersionPortalRowsReply.data:type_name -> base.knowledge.v1.StrategyVersionPortalRowsItem
-	256, // 279: base.knowledge.v1.StrategyVersionPortalListReply.data:type_name -> base.knowledge.v1.StrategyVersionPortalRowsItem
-	264, // 280: base.knowledge.v1.TargetPortalDetailReply.checked_at:type_name -> google.protobuf.Timestamp
-	264, // 281: base.knowledge.v1.TargetPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	264, // 282: base.knowledge.v1.TargetPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	261, // 283: base.knowledge.v1.TargetPortalMultiReply.data:type_name -> base.knowledge.v1.TargetPortalDetailReply
-	261, // 284: base.knowledge.v1.TargetPortalListReply.data:type_name -> base.knowledge.v1.TargetPortalDetailReply
-	285, // [285:285] is the sub-list for method output_type
-	285, // [285:285] is the sub-list for method input_type
-	285, // [285:285] is the sub-list for extension type_name
-	285, // [285:285] is the sub-list for extension extendee
-	0,   // [0:285] is the sub-list for field type_name
+	274, // 172: base.knowledge.v1.TrialStrategyUseDetailReply.expires_at:type_name -> google.protobuf.Timestamp
+	274, // 173: base.knowledge.v1.TrialStrategyUseDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 174: base.knowledge.v1.TrialStrategyUseDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	160, // 175: base.knowledge.v1.TrialStrategyUseMultiReply.data:type_name -> base.knowledge.v1.TrialStrategyUseDetailReply
+	160, // 176: base.knowledge.v1.TrialStrategyUseListReply.data:type_name -> base.knowledge.v1.TrialStrategyUseDetailReply
+	274, // 177: base.knowledge.v1.AccessGrantPortalDetailReply.valid_from:type_name -> google.protobuf.Timestamp
+	274, // 178: base.knowledge.v1.AccessGrantPortalDetailReply.valid_until:type_name -> google.protobuf.Timestamp
+	274, // 179: base.knowledge.v1.AccessGrantPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 180: base.knowledge.v1.AccessGrantPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	167, // 181: base.knowledge.v1.AccessGrantPortalMultiReply.data:type_name -> base.knowledge.v1.AccessGrantPortalDetailReply
+	167, // 182: base.knowledge.v1.AccessGrantPortalListReply.data:type_name -> base.knowledge.v1.AccessGrantPortalDetailReply
+	274, // 183: base.knowledge.v1.AgentRetrievalPortalDetailReply.expires_at:type_name -> google.protobuf.Timestamp
+	274, // 184: base.knowledge.v1.AgentRetrievalPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 185: base.knowledge.v1.AgentRetrievalPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	172, // 186: base.knowledge.v1.AgentRetrievalPortalMultiReply.data:type_name -> base.knowledge.v1.AgentRetrievalPortalDetailReply
+	172, // 187: base.knowledge.v1.AgentRetrievalPortalListReply.data:type_name -> base.knowledge.v1.AgentRetrievalPortalDetailReply
+	274, // 188: base.knowledge.v1.BindingPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 189: base.knowledge.v1.BindingPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	177, // 190: base.knowledge.v1.BindingPortalMultiReply.data:type_name -> base.knowledge.v1.BindingPortalDetailReply
+	177, // 191: base.knowledge.v1.BindingPortalListReply.data:type_name -> base.knowledge.v1.BindingPortalDetailReply
+	274, // 192: base.knowledge.v1.CategoryPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 193: base.knowledge.v1.CategoryPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	182, // 194: base.knowledge.v1.CategoryPortalMultiReply.data:type_name -> base.knowledge.v1.CategoryPortalDetailReply
+	182, // 195: base.knowledge.v1.CategoryPortalListReply.data:type_name -> base.knowledge.v1.CategoryPortalDetailReply
+	274, // 196: base.knowledge.v1.ConnectionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 197: base.knowledge.v1.ConnectionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	187, // 198: base.knowledge.v1.ConnectionPortalMultiReply.data:type_name -> base.knowledge.v1.ConnectionPortalDetailReply
+	187, // 199: base.knowledge.v1.ConnectionPortalListReply.data:type_name -> base.knowledge.v1.ConnectionPortalDetailReply
+	274, // 200: base.knowledge.v1.ConnectionVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 201: base.knowledge.v1.ConnectionVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 202: base.knowledge.v1.ConnectionVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	192, // 203: base.knowledge.v1.ConnectionVersionPortalMultiReply.data:type_name -> base.knowledge.v1.ConnectionVersionPortalDetailReply
+	274, // 204: base.knowledge.v1.ConnectionVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 205: base.knowledge.v1.ConnectionVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 206: base.knowledge.v1.ConnectionVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
+	194, // 207: base.knowledge.v1.ConnectionVersionPortalRowsReply.data:type_name -> base.knowledge.v1.ConnectionVersionPortalRowsItem
+	194, // 208: base.knowledge.v1.ConnectionVersionPortalListReply.data:type_name -> base.knowledge.v1.ConnectionVersionPortalRowsItem
+	274, // 209: base.knowledge.v1.DocPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 210: base.knowledge.v1.DocPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	199, // 211: base.knowledge.v1.DocPortalMultiReply.data:type_name -> base.knowledge.v1.DocPortalDetailReply
+	199, // 212: base.knowledge.v1.DocPortalListReply.data:type_name -> base.knowledge.v1.DocPortalDetailReply
+	274, // 213: base.knowledge.v1.DocIndexPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 214: base.knowledge.v1.DocIndexPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	204, // 215: base.knowledge.v1.DocIndexPortalMultiReply.data:type_name -> base.knowledge.v1.DocIndexPortalDetailReply
+	204, // 216: base.knowledge.v1.DocIndexPortalListReply.data:type_name -> base.knowledge.v1.DocIndexPortalDetailReply
+	274, // 217: base.knowledge.v1.DocVersionPortalDetailReply.effective_from:type_name -> google.protobuf.Timestamp
+	274, // 218: base.knowledge.v1.DocVersionPortalDetailReply.effective_until:type_name -> google.protobuf.Timestamp
+	274, // 219: base.knowledge.v1.DocVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 220: base.knowledge.v1.DocVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 221: base.knowledge.v1.DocVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	209, // 222: base.knowledge.v1.DocVersionPortalMultiReply.data:type_name -> base.knowledge.v1.DocVersionPortalDetailReply
+	274, // 223: base.knowledge.v1.DocVersionPortalRowsItem.effective_from:type_name -> google.protobuf.Timestamp
+	274, // 224: base.knowledge.v1.DocVersionPortalRowsItem.effective_until:type_name -> google.protobuf.Timestamp
+	274, // 225: base.knowledge.v1.DocVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 226: base.knowledge.v1.DocVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 227: base.knowledge.v1.DocVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
+	211, // 228: base.knowledge.v1.DocVersionPortalRowsReply.data:type_name -> base.knowledge.v1.DocVersionPortalRowsItem
+	211, // 229: base.knowledge.v1.DocVersionPortalListReply.data:type_name -> base.knowledge.v1.DocVersionPortalRowsItem
+	274, // 230: base.knowledge.v1.JobPortalDetailReply.run_at:type_name -> google.protobuf.Timestamp
+	274, // 231: base.knowledge.v1.JobPortalDetailReply.next_attempt_at:type_name -> google.protobuf.Timestamp
+	274, // 232: base.knowledge.v1.JobPortalDetailReply.lease_until:type_name -> google.protobuf.Timestamp
+	274, // 233: base.knowledge.v1.JobPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 234: base.knowledge.v1.JobPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	216, // 235: base.knowledge.v1.JobPortalMultiReply.data:type_name -> base.knowledge.v1.JobPortalDetailReply
+	216, // 236: base.knowledge.v1.JobPortalListReply.data:type_name -> base.knowledge.v1.JobPortalDetailReply
+	274, // 237: base.knowledge.v1.LibraryPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 238: base.knowledge.v1.LibraryPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	221, // 239: base.knowledge.v1.LibraryPortalMultiReply.data:type_name -> base.knowledge.v1.LibraryPortalDetailReply
+	221, // 240: base.knowledge.v1.LibraryPortalListReply.data:type_name -> base.knowledge.v1.LibraryPortalDetailReply
+	274, // 241: base.knowledge.v1.LibraryVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 242: base.knowledge.v1.LibraryVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 243: base.knowledge.v1.LibraryVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	226, // 244: base.knowledge.v1.LibraryVersionPortalMultiReply.data:type_name -> base.knowledge.v1.LibraryVersionPortalDetailReply
+	274, // 245: base.knowledge.v1.LibraryVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 246: base.knowledge.v1.LibraryVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 247: base.knowledge.v1.LibraryVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
+	228, // 248: base.knowledge.v1.LibraryVersionPortalRowsReply.data:type_name -> base.knowledge.v1.LibraryVersionPortalRowsItem
+	228, // 249: base.knowledge.v1.LibraryVersionPortalListReply.data:type_name -> base.knowledge.v1.LibraryVersionPortalRowsItem
+	274, // 250: base.knowledge.v1.MetadataSchemaPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 251: base.knowledge.v1.MetadataSchemaPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	233, // 252: base.knowledge.v1.MetadataSchemaPortalMultiReply.data:type_name -> base.knowledge.v1.MetadataSchemaPortalDetailReply
+	233, // 253: base.knowledge.v1.MetadataSchemaPortalListReply.data:type_name -> base.knowledge.v1.MetadataSchemaPortalDetailReply
+	274, // 254: base.knowledge.v1.MetadataSchemaVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 255: base.knowledge.v1.MetadataSchemaVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 256: base.knowledge.v1.MetadataSchemaVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	238, // 257: base.knowledge.v1.MetadataSchemaVersionPortalMultiReply.data:type_name -> base.knowledge.v1.MetadataSchemaVersionPortalDetailReply
+	238, // 258: base.knowledge.v1.MetadataSchemaVersionPortalListReply.data:type_name -> base.knowledge.v1.MetadataSchemaVersionPortalDetailReply
+	274, // 259: base.knowledge.v1.NodePortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 260: base.knowledge.v1.NodePortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	243, // 261: base.knowledge.v1.NodePortalMultiReply.data:type_name -> base.knowledge.v1.NodePortalDetailReply
+	243, // 262: base.knowledge.v1.NodePortalListReply.data:type_name -> base.knowledge.v1.NodePortalDetailReply
+	274, // 263: base.knowledge.v1.ReferencePortalDetailReply.expires_at:type_name -> google.protobuf.Timestamp
+	274, // 264: base.knowledge.v1.ReferencePortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 265: base.knowledge.v1.ReferencePortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	248, // 266: base.knowledge.v1.ReferencePortalMultiReply.data:type_name -> base.knowledge.v1.ReferencePortalDetailReply
+	248, // 267: base.knowledge.v1.ReferencePortalListReply.data:type_name -> base.knowledge.v1.ReferencePortalDetailReply
+	274, // 268: base.knowledge.v1.StagePortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 269: base.knowledge.v1.StagePortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	253, // 270: base.knowledge.v1.StagePortalMultiReply.data:type_name -> base.knowledge.v1.StagePortalDetailReply
+	253, // 271: base.knowledge.v1.StagePortalListReply.data:type_name -> base.knowledge.v1.StagePortalDetailReply
+	274, // 272: base.knowledge.v1.StrategyPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 273: base.knowledge.v1.StrategyPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	256, // 274: base.knowledge.v1.StrategyPortalMultiReply.data:type_name -> base.knowledge.v1.StrategyPortalDetailReply
+	256, // 275: base.knowledge.v1.StrategyPortalListReply.data:type_name -> base.knowledge.v1.StrategyPortalDetailReply
+	274, // 276: base.knowledge.v1.StrategyVersionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 277: base.knowledge.v1.StrategyVersionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	274, // 278: base.knowledge.v1.StrategyVersionPortalDetailReply.published_time:type_name -> google.protobuf.Timestamp
+	259, // 279: base.knowledge.v1.StrategyVersionPortalMultiReply.data:type_name -> base.knowledge.v1.StrategyVersionPortalDetailReply
+	274, // 280: base.knowledge.v1.StrategyVersionPortalRowsItem.create_time:type_name -> google.protobuf.Timestamp
+	274, // 281: base.knowledge.v1.StrategyVersionPortalRowsItem.update_time:type_name -> google.protobuf.Timestamp
+	274, // 282: base.knowledge.v1.StrategyVersionPortalRowsItem.published_time:type_name -> google.protobuf.Timestamp
+	261, // 283: base.knowledge.v1.StrategyVersionPortalRowsReply.data:type_name -> base.knowledge.v1.StrategyVersionPortalRowsItem
+	261, // 284: base.knowledge.v1.StrategyVersionPortalListReply.data:type_name -> base.knowledge.v1.StrategyVersionPortalRowsItem
+	274, // 285: base.knowledge.v1.TargetPortalDetailReply.checked_at:type_name -> google.protobuf.Timestamp
+	274, // 286: base.knowledge.v1.TargetPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 287: base.knowledge.v1.TargetPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	266, // 288: base.knowledge.v1.TargetPortalMultiReply.data:type_name -> base.knowledge.v1.TargetPortalDetailReply
+	266, // 289: base.knowledge.v1.TargetPortalListReply.data:type_name -> base.knowledge.v1.TargetPortalDetailReply
+	274, // 290: base.knowledge.v1.TrialStrategyUsePortalDetailReply.expires_at:type_name -> google.protobuf.Timestamp
+	274, // 291: base.knowledge.v1.TrialStrategyUsePortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	274, // 292: base.knowledge.v1.TrialStrategyUsePortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	271, // 293: base.knowledge.v1.TrialStrategyUsePortalMultiReply.data:type_name -> base.knowledge.v1.TrialStrategyUsePortalDetailReply
+	271, // 294: base.knowledge.v1.TrialStrategyUsePortalListReply.data:type_name -> base.knowledge.v1.TrialStrategyUsePortalDetailReply
+	295, // [295:295] is the sub-list for method output_type
+	295, // [295:295] is the sub-list for method input_type
+	295, // [295:295] is the sub-list for extension type_name
+	295, // [295:295] is the sub-list for extension extendee
+	0,   // [0:295] is the sub-list for field type_name
 }
 
 func init() { file_base_knowledge_v1_message_domain_auto_proto_init() }
@@ -23274,28 +24053,28 @@ func file_base_knowledge_v1_message_domain_auto_proto_init() {
 	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[148].OneofWrappers = []any{}
 	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[150].OneofWrappers = []any{}
 	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[155].OneofWrappers = []any{}
-	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[172].OneofWrappers = []any{}
 	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[177].OneofWrappers = []any{}
 	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[182].OneofWrappers = []any{}
-	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[194].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[187].OneofWrappers = []any{}
 	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[199].OneofWrappers = []any{}
 	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[204].OneofWrappers = []any{}
-	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[206].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[209].OneofWrappers = []any{}
 	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[211].OneofWrappers = []any{}
 	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[216].OneofWrappers = []any{}
 	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[221].OneofWrappers = []any{}
-	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[228].OneofWrappers = []any{}
-	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[238].OneofWrappers = []any{}
-	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[248].OneofWrappers = []any{}
-	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[251].OneofWrappers = []any{}
-	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[261].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[226].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[233].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[243].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[253].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[256].OneofWrappers = []any{}
+	file_base_knowledge_v1_message_domain_auto_proto_msgTypes[266].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_knowledge_v1_message_domain_auto_proto_rawDesc), len(file_base_knowledge_v1_message_domain_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   264,
+			NumMessages:   274,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

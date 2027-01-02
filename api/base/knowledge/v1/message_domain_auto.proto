@@ -70,7 +70,7 @@ message AgentRetrievalDetailReply {
   string id = 1;
   // 原受托工作负载
   string caller = 2;
-  // 本轮唯一检索操作号
+  // 本轮唯一检索操作号，评测按条目独立编号
   string operation_id = 3;
   // 当前主体和授权摘要
   string actor_digest = 4;
@@ -2094,6 +2094,55 @@ message MultiTargetRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
   string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
 }
+message TrialStrategyUseDetailReply {
+  // ID
+  string id = 1;
+  // 所属评测实验
+  string experiment_id = 2;
+  // 检索路线
+  string route = 3;
+  // 发布检索版本
+  string query_version_id = 4;
+  // 本批三条路线的共同授权意图摘要
+  string intent_hash = 5;
+  // 单路受托主体、范围和策略摘要
+  string scope_digest = 6;
+  // 本批执行授权的原始截止时间
+  google.protobuf.Timestamp expires_at = 7;
+  // 不可重新开启的关闭证明
+  bool closed = 8;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 租户 ID
+  string tenant_id = 205;
+  // 边
+}
+message TrialStrategyUseMultiReply {
+  repeated TrialStrategyUseDetailReply data = 1;
+}
+message TrialStrategyUseListReply {
+  // 数据
+  repeated TrialStrategyUseDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OneTrialStrategyUseRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiTrialStrategyUseRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
 message OneAccessGrantPortalRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
@@ -2152,7 +2201,7 @@ message AgentRetrievalPortalDetailReply {
   string id = 1;
   // 原受托工作负载
   string caller = 2;
-  // 本轮唯一检索操作号
+  // 本轮唯一检索操作号，评测按条目独立编号
   string operation_id = 3;
   // 当前主体和授权摘要
   string actor_digest = 4;
@@ -3039,6 +3088,46 @@ message TargetPortalMultiReply {
 }
 message TargetPortalListReply {
   repeated TargetPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
+}
+message OneTrialStrategyUsePortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiTrialStrategyUsePortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+message TrialStrategyUsePortalDetailReply {
+  // ID
+  string id = 1;
+  // 所属评测实验
+  string experiment_id = 2;
+  // 检索路线
+  string route = 3;
+  // 发布检索版本
+  string query_version_id = 4;
+  // 本批三条路线的共同授权意图摘要
+  string intent_hash = 5;
+  // 单路受托主体、范围和策略摘要
+  string scope_digest = 6;
+  // 本批执行授权的原始截止时间
+  google.protobuf.Timestamp expires_at = 7;
+  // 不可重新开启的关闭证明
+  bool closed = 8;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message TrialStrategyUsePortalMultiReply {
+  repeated TrialStrategyUsePortalDetailReply data = 1;
+}
+message TrialStrategyUsePortalListReply {
+  repeated TrialStrategyUsePortalDetailReply data = 1;
   int32 page = 2;
   int32 page_size = 3;
   int64 count = 4;

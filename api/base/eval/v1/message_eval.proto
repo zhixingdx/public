@@ -395,6 +395,8 @@ message Requirements {
   string audience = 11;
   int32 max_group_size = 12;
   int32 qualified_reviewers = 13;
+  // 仅同源知识技术回归且全部样本已标注时可用。不下发隐藏判据。
+  bool route_ready = 14;
 }
 message TargetSpec {
   string key = 1 [(buf.validate.field).string.max_bytes = 63];
@@ -404,6 +406,29 @@ message TargetSpec {
   int64 max_micro_points = 5;
   AgentTarget agent = 6;
   bool knowledge_review = 7;
+  RouteTarget route = 8;
+}
+// 三路统一对照。source_digest 还包含组包与生成参数，policy_digest 固定融合算法和参数。
+message RouteTarget {
+  string route = 1 [(buf.validate.field).string = {in:["lexical","hybrid","rerank"]}];
+  string policy_version_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  string source_digest = 3 [(buf.validate.field).string.max_bytes = 64];
+  string policy_digest = 4 [(buf.validate.field).string.max_bytes = 64];
+  string index_digest = 5 [(buf.validate.field).string.max_bytes = 64];
+  uint32 candidate_count = 6 [(buf.validate.field).uint32 = {gte:1,lte:30}];
+  repeated RouteStep steps = 7 [(buf.validate.field).repeated = {min_items:1,max_items:3}];
+  string corpus_digest = 8 [(buf.validate.field).string.max_bytes = 64];
+}
+// 每步的用途、接收方、版本和上限由授权方固定，建单后逐项登记到模型服务。
+message RouteStep {
+  string step = 1;
+  string service = 2;
+  string plan_digest = 3;
+  string quote_digest = 4;
+  string recipient_digest = 5;
+  string deployment_version_id = 6;
+  string authorization_revision = 7;
+  int64 cap_micros = 8;
 }
 // TargetSpec.digest 是稳定行为摘要。场景决定可比范围，临时许可仅约束本次派发。
 message AgentTarget {
@@ -501,6 +526,21 @@ message RunEvidence {
   string call_id = 15 [(buf.validate.field).string.max_bytes = 15];
   AgentObservation agent = 16;
   KnowledgeObservation knowledge = 17;
+  RouteObservation route = 18;
+}
+// 仅保留改序前 K 项位置和全排列，不传候选正文。原单全集独立向模型核验。
+message RouteObservation {
+  string source_digest = 1;
+  string index_digest = 2;
+  string fusion_digest = 3;
+  string query_digest = 4;
+  string candidate_digest = 5;
+  string receipt_digest = 6;
+  uint32 candidate_count = 7 [(buf.validate.field).uint32.lte = 30];
+  uint32 depth = 8 [(buf.validate.field).uint32.lte = 30];
+  repeated string before_nodes = 9 [(buf.validate.field).repeated.max_items = 20];
+  repeated uint32 order = 10 [(buf.validate.field).repeated.max_items = 30];
+  bool truncated = 11;
 }
 
 // 只保留本题内的别名分组和缺证计数，不转交问题、回答、材料或期望内容。
@@ -645,6 +685,19 @@ message Indicator {
 message ReportKey {
   string experiment_id = 1 [(buf.validate.field).string.max_bytes = 15];
   int64 revision = 2;
+  // 仅本人三路普通回归报告。主动核对时必须提交当前非零修订。
+  bool with_charges = 3;
+}
+
+// 仅供原发起人在明细有效期内核账。没有发起的步骤不构造原单，不返回题号、候选、输入或授权。
+message RouteCharge {
+  string item_id = 1;
+  string step = 2;
+  string call_id = 3;
+  int64 charged_micros = 4;
+  int64 reversed_micros = 5;
+  int64 net_micros = 6;
+  string state = 7;
 }
 
 // 仅公开目标汇总。命中、期望和步骤承诺留在内部。没有分母时不返回估算率。
@@ -687,6 +740,8 @@ message ExpertComparison {
 }
 message EvaluationReport {
   ExpertComparison experts = 24;
+  repeated RoutePair route_pairs = 25;
+  repeated RouteCharge charges = 26;
   string check_state = 23;
   ExperimentState experiment = 1 [(buf.validate.field).required = true];
   string suite_version_id = 2 [(buf.validate.field).string.max_bytes = 15];
@@ -736,6 +791,44 @@ message CandidateResult {
   int32 disputes = 17;
   int32 invalidated = 18;
   string workflow_digest = 19;
+  string route = 22;
+  repeated RouteTotal steps = 23;
+}
+// 每个目标每个步骤只汇总一次。金额为微点，未核定时保留未知笔数和上限。
+message RouteTotal {
+  string step = 1;
+  int32 planned = 2;
+  int32 called = 3;
+  int32 skipped = 4;
+  int32 uncertain = 5;
+  int64 charged_micros = 6;
+  int64 reversed_micros = 7;
+  int64 reserved_micros = 8;
+  int64 pending_micros = 9;
+  int64 net_micros = 10;
+  int32 dispatched = 11;
+  int32 responded = 12;
+  int32 rejected = 13;
+  int32 released = 14;
+}
+// 费用差按同题同轮的每一组比较独立计算，不可跨指标累加。
+message RoutePair {
+  string baseline_key = 1;
+  string target_key = 2;
+  int32 planned = 3;
+  int32 paired = 4;
+  int32 common = 5;
+  int32 changed = 6;
+  int64 points_delta = 7;
+  repeated PairGap gaps = 8;
+  int32 truncated = 9;
+  // 仅融合到重排的同候选子集为真，整路比较保留候选漂移。
+  bool same_candidates_only = 10;
+}
+// 互斥首个不可比较原因。只暴露计数，不暴露题名、内容或候选节点。
+message PairGap {
+  string reason = 1;
+  int32 count = 2;
 }
 // 同题、同次重复、同条件配对。点差为已配对项合计的候选减基线，单位微点。
 message PairResult {
@@ -747,6 +840,15 @@ message PairResult {
   int32 equal = 6;
   int32 unpaired = 7;
   int64 points_delta = 8;
+  int32 planned = 9;
+  int32 paired = 10;
+  int32 groups = 11;
+  int32 inapplicable = 12;
+  int32 common = 13;
+  string macro_delta = 14;
+  repeated PairGap gaps = 15;
+  // 与所属 RoutePair 的同候选限制一致。
+  bool same_candidates_only = 16;
 }
 // 评测只向来源交付合成材料，不下发标注、基线身份或目标排序。
 message SourceQuery {
@@ -900,6 +1002,8 @@ message DescribeSuiteResponse {
   string audience = 11;
   int32 max_group_size = 12;
   int32 qualified_reviewers = 13;
+  // 仅同源知识技术回归且全部样本已标注时可用。不下发隐藏判据。
+  bool route_ready = 14;
 }
 
 // 由 Blueprint 派生，供 DescribeSuite 使用。
@@ -1024,6 +1128,8 @@ message StopExperimentRequest {
 // 由 EvaluationReport 派生，供 GetReport 使用。
 message GetReportResponse {
   ExpertComparison experts = 24;
+  repeated RoutePair route_pairs = 25;
+  repeated RouteCharge charges = 26;
   string check_state = 23;
   ExperimentState experiment = 1 [(buf.validate.field).required = true];
   string suite_version_id = 2 [(buf.validate.field).string.max_bytes = 15];

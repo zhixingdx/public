@@ -671,6 +671,206 @@ func (in *SearchAgentEvidenceRequest) AsServiceQuery() *ServiceQuery {
 	}
 }
 
+// AsBindTrialRoutesResponse 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *TrialBindingReceipt) AsBindTrialRoutesResponse() *BindTrialRoutesResponse {
+	if in == nil {
+		return nil
+	}
+	return &BindTrialRoutesResponse{
+		Closed:       in.Closed,
+		ExperimentId: in.ExperimentId,
+		DeadlineAt:   in.DeadlineAt,
+	}
+}
+
+// AsTrialBindingReceipt 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *BindTrialRoutesResponse) AsTrialBindingReceipt() *TrialBindingReceipt {
+	if in == nil {
+		return nil
+	}
+	return &TrialBindingReceipt{
+		Closed:       in.Closed,
+		ExperimentId: in.ExperimentId,
+		DeadlineAt:   in.DeadlineAt,
+	}
+}
+
+// AsBindTrialRoutesRequest 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *TrialRoutes) AsBindTrialRoutesRequest() *BindTrialRoutesRequest {
+	if in == nil {
+		return nil
+	}
+	return &BindTrialRoutesRequest{
+		ExperimentId: in.ExperimentId,
+		Bindings:     in.Bindings,
+		DeadlineAt:   in.DeadlineAt,
+	}
+}
+
+// AsTrialRoutes 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *BindTrialRoutesRequest) AsTrialRoutes() *TrialRoutes {
+	if in == nil {
+		return nil
+	}
+	return &TrialRoutes{
+		ExperimentId: in.ExperimentId,
+		Bindings:     in.Bindings,
+		DeadlineAt:   in.DeadlineAt,
+	}
+}
+
+// AsCloseTrialRoutesResponse 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *TrialBindingReceipt) AsCloseTrialRoutesResponse() *CloseTrialRoutesResponse {
+	if in == nil {
+		return nil
+	}
+	return &CloseTrialRoutesResponse{
+		Closed:       in.Closed,
+		ExperimentId: in.ExperimentId,
+		DeadlineAt:   in.DeadlineAt,
+	}
+}
+
+// AsTrialBindingReceipt 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *CloseTrialRoutesResponse) AsTrialBindingReceipt() *TrialBindingReceipt {
+	if in == nil {
+		return nil
+	}
+	return &TrialBindingReceipt{
+		Closed:       in.Closed,
+		ExperimentId: in.ExperimentId,
+		DeadlineAt:   in.DeadlineAt,
+	}
+}
+
+// AsCloseTrialRoutesRequest 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *TrialRoutes) AsCloseTrialRoutesRequest() *CloseTrialRoutesRequest {
+	if in == nil {
+		return nil
+	}
+	return &CloseTrialRoutesRequest{
+		ExperimentId: in.ExperimentId,
+		Bindings:     in.Bindings,
+		DeadlineAt:   in.DeadlineAt,
+	}
+}
+
+// AsTrialRoutes 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *CloseTrialRoutesRequest) AsTrialRoutes() *TrialRoutes {
+	if in == nil {
+		return nil
+	}
+	return &TrialRoutes{
+		ExperimentId: in.ExperimentId,
+		Bindings:     in.Bindings,
+		DeadlineAt:   in.DeadlineAt,
+	}
+}
+
+// AsGetTrialRouteResponse 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *TrialRouteReceipt) AsGetTrialRouteResponse() *GetTrialRouteResponse {
+	if in == nil {
+		return nil
+	}
+	return &GetTrialRouteResponse{
+		OperationId: in.OperationId,
+		State:       in.State,
+		Complete:    in.Complete,
+		Steps:       in.Steps,
+		Evidence:    in.Evidence,
+	}
+}
+
+// AsTrialRouteReceipt 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *GetTrialRouteResponse) AsTrialRouteReceipt() *TrialRouteReceipt {
+	if in == nil {
+		return nil
+	}
+	return &TrialRouteReceipt{
+		OperationId: in.OperationId,
+		State:       in.State,
+		Complete:    in.Complete,
+		Steps:       in.Steps,
+		Evidence:    in.Evidence,
+	}
+}
+
+// AsGetTrialRouteRequest 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *TrialRouteKey) AsGetTrialRouteRequest() *GetTrialRouteRequest {
+	if in == nil {
+		return nil
+	}
+	return &GetTrialRouteRequest{
+		Consumer:     in.Consumer,
+		ExperimentId: in.ExperimentId,
+		ItemId:       in.ItemId,
+	}
+}
+
+// AsTrialRouteKey 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *GetTrialRouteRequest) AsTrialRouteKey() *TrialRouteKey {
+	if in == nil {
+		return nil
+	}
+	return &TrialRouteKey{
+		Consumer:     in.Consumer,
+		ExperimentId: in.ExperimentId,
+		ItemId:       in.ItemId,
+	}
+}
+
+// AsCancelTrialRouteResponse 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *TrialRouteReceipt) AsCancelTrialRouteResponse() *CancelTrialRouteResponse {
+	if in == nil {
+		return nil
+	}
+	return &CancelTrialRouteResponse{
+		OperationId: in.OperationId,
+		State:       in.State,
+		Complete:    in.Complete,
+		Steps:       in.Steps,
+		Evidence:    in.Evidence,
+	}
+}
+
+// AsTrialRouteReceipt 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *CancelTrialRouteResponse) AsTrialRouteReceipt() *TrialRouteReceipt {
+	if in == nil {
+		return nil
+	}
+	return &TrialRouteReceipt{
+		OperationId: in.OperationId,
+		State:       in.State,
+		Complete:    in.Complete,
+		Steps:       in.Steps,
+		Evidence:    in.Evidence,
+	}
+}
+
+// AsCancelTrialRouteRequest 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *TrialRouteKey) AsCancelTrialRouteRequest() *CancelTrialRouteRequest {
+	if in == nil {
+		return nil
+	}
+	return &CancelTrialRouteRequest{
+		Consumer:     in.Consumer,
+		ExperimentId: in.ExperimentId,
+		ItemId:       in.ItemId,
+	}
+}
+
+// AsTrialRouteKey 只投影已声明字段，嵌套消息和集合与原消息共享。
+func (in *CancelTrialRouteRequest) AsTrialRouteKey() *TrialRouteKey {
+	if in == nil {
+		return nil
+	}
+	return &TrialRouteKey{
+		Consumer:     in.Consumer,
+		ExperimentId: in.ExperimentId,
+		ItemId:       in.ItemId,
+	}
+}
+
 // AsPrepareKnowledgeTrialResponse 只投影已声明字段，嵌套消息和集合与原消息共享。
 func (in *KnowledgeTrialPlan) AsPrepareKnowledgeTrialResponse() *PrepareKnowledgeTrialResponse {
 	if in == nil {
@@ -683,6 +883,7 @@ func (in *KnowledgeTrialPlan) AsPrepareKnowledgeTrialResponse() *PrepareKnowledg
 		PolicyDigest: in.PolicyDigest,
 		ExpiresAt:    in.ExpiresAt,
 		Limits:       in.Limits,
+		RoutePlan:    in.RoutePlan,
 	}
 }
 
@@ -698,6 +899,7 @@ func (in *PrepareKnowledgeTrialResponse) AsKnowledgeTrialPlan() *KnowledgeTrialP
 		PolicyDigest: in.PolicyDigest,
 		ExpiresAt:    in.ExpiresAt,
 		Limits:       in.Limits,
+		RoutePlan:    in.RoutePlan,
 	}
 }
 
@@ -719,6 +921,8 @@ func (in *KnowledgeTrialScope) AsPrepareKnowledgeTrialRequest() *PrepareKnowledg
 		ExperimentId:    in.ExperimentId,
 		ItemId:          in.ItemId,
 		Agent:           in.Agent,
+		Route:           in.Route,
+		QueryVersionId:  in.QueryVersionId,
 	}
 }
 
@@ -740,6 +944,8 @@ func (in *PrepareKnowledgeTrialRequest) AsKnowledgeTrialScope() *KnowledgeTrialS
 		ExperimentId:    in.ExperimentId,
 		ItemId:          in.ItemId,
 		Agent:           in.Agent,
+		Route:           in.Route,
+		QueryVersionId:  in.QueryVersionId,
 	}
 }
 
@@ -749,12 +955,13 @@ func (in *KnowledgeTrialReply) AsExecuteKnowledgeTrialResponse() *ExecuteKnowled
 		return nil
 	}
 	return &ExecuteKnowledgeTrialResponse{
-		Plan:        in.Plan,
-		Evidence:    in.Evidence,
-		Usage:       in.Usage,
-		Failure:     in.Failure,
-		EgressProof: in.EgressProof,
-		Locations:   in.Locations,
+		Plan:         in.Plan,
+		Evidence:     in.Evidence,
+		Usage:        in.Usage,
+		Failure:      in.Failure,
+		EgressProof:  in.EgressProof,
+		Locations:    in.Locations,
+		RouteReceipt: in.RouteReceipt,
 	}
 }
 
@@ -764,12 +971,13 @@ func (in *ExecuteKnowledgeTrialResponse) AsKnowledgeTrialReply() *KnowledgeTrial
 		return nil
 	}
 	return &KnowledgeTrialReply{
-		Plan:        in.Plan,
-		Evidence:    in.Evidence,
-		Usage:       in.Usage,
-		Failure:     in.Failure,
-		EgressProof: in.EgressProof,
-		Locations:   in.Locations,
+		Plan:         in.Plan,
+		Evidence:     in.Evidence,
+		Usage:        in.Usage,
+		Failure:      in.Failure,
+		EgressProof:  in.EgressProof,
+		Locations:    in.Locations,
+		RouteReceipt: in.RouteReceipt,
 	}
 }
 

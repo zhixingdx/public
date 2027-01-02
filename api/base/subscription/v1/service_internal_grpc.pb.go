@@ -39,6 +39,7 @@ const (
 	SubscriptionInternalService_ReserveCredits_FullMethodName             = "/base.subscription.v1.SubscriptionInternalService/ReserveCredits"
 	SubscriptionInternalService_GetCreditReservation_FullMethodName       = "/base.subscription.v1.SubscriptionInternalService/GetCreditReservation"
 	SubscriptionInternalService_CheckCreditCharges_FullMethodName         = "/base.subscription.v1.SubscriptionInternalService/CheckCreditCharges"
+	SubscriptionInternalService_CheckEvaluationCharges_FullMethodName     = "/base.subscription.v1.SubscriptionInternalService/CheckEvaluationCharges"
 	SubscriptionInternalService_CommitCredits_FullMethodName              = "/base.subscription.v1.SubscriptionInternalService/CommitCredits"
 	SubscriptionInternalService_ReleaseCredits_FullMethodName             = "/base.subscription.v1.SubscriptionInternalService/ReleaseCredits"
 )
@@ -103,6 +104,9 @@ type SubscriptionInternalServiceClient interface {
 	// 仅限 base-model 工作负载通过点数独立 mTLS 监听器按已知预占核对原始实扣与冲正。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	CheckCreditCharges(ctx context.Context, in *CheckCreditChargesRequest, opts ...grpc.CallOption) (*CheckCreditChargesResponse, error)
+	// 仅限 base-model 工作负载通过点数独立 mTLS 监听器按评测原单核对净额。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CheckEvaluationCharges(ctx context.Context, in *CheckEvaluationChargesRequest, opts ...grpc.CallOption) (*CheckEvaluationChargesResponse, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原凭证结算。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	CommitCredits(ctx context.Context, in *CommitCreditsRequest, opts ...grpc.CallOption) (*CommitCreditsResponse, error)
@@ -299,6 +303,16 @@ func (c *subscriptionInternalServiceClient) CheckCreditCharges(ctx context.Conte
 	return out, nil
 }
 
+func (c *subscriptionInternalServiceClient) CheckEvaluationCharges(ctx context.Context, in *CheckEvaluationChargesRequest, opts ...grpc.CallOption) (*CheckEvaluationChargesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckEvaluationChargesResponse)
+	err := c.cc.Invoke(ctx, SubscriptionInternalService_CheckEvaluationCharges_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *subscriptionInternalServiceClient) CommitCredits(ctx context.Context, in *CommitCreditsRequest, opts ...grpc.CallOption) (*CommitCreditsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CommitCreditsResponse)
@@ -379,6 +393,9 @@ type SubscriptionInternalServiceServer interface {
 	// 仅限 base-model 工作负载通过点数独立 mTLS 监听器按已知预占核对原始实扣与冲正。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	CheckCreditCharges(context.Context, *CheckCreditChargesRequest) (*CheckCreditChargesResponse, error)
+	// 仅限 base-model 工作负载通过点数独立 mTLS 监听器按评测原单核对净额。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CheckEvaluationCharges(context.Context, *CheckEvaluationChargesRequest) (*CheckEvaluationChargesResponse, error)
 	// 仅限 base-model 工作负载通过独立 mTLS 监听器按原凭证结算。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	CommitCredits(context.Context, *CommitCreditsRequest) (*CommitCreditsResponse, error)
@@ -448,6 +465,9 @@ func (UnimplementedSubscriptionInternalServiceServer) GetCreditReservation(conte
 }
 func (UnimplementedSubscriptionInternalServiceServer) CheckCreditCharges(context.Context, *CheckCreditChargesRequest) (*CheckCreditChargesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckCreditCharges not implemented")
+}
+func (UnimplementedSubscriptionInternalServiceServer) CheckEvaluationCharges(context.Context, *CheckEvaluationChargesRequest) (*CheckEvaluationChargesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckEvaluationCharges not implemented")
 }
 func (UnimplementedSubscriptionInternalServiceServer) CommitCredits(context.Context, *CommitCreditsRequest) (*CommitCreditsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CommitCredits not implemented")
@@ -801,6 +821,24 @@ func _SubscriptionInternalService_CheckCreditCharges_Handler(srv interface{}, ct
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SubscriptionInternalService_CheckEvaluationCharges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckEvaluationChargesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SubscriptionInternalServiceServer).CheckEvaluationCharges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SubscriptionInternalService_CheckEvaluationCharges_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SubscriptionInternalServiceServer).CheckEvaluationCharges(ctx, req.(*CheckEvaluationChargesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SubscriptionInternalService_CommitCredits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CommitCreditsRequest)
 	if err := dec(in); err != nil {
@@ -915,6 +953,10 @@ var SubscriptionInternalService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CheckCreditCharges",
 			Handler:    _SubscriptionInternalService_CheckCreditCharges_Handler,
+		},
+		{
+			MethodName: "CheckEvaluationCharges",
+			Handler:    _SubscriptionInternalService_CheckEvaluationCharges_Handler,
 		},
 		{
 			MethodName: "CommitCredits",

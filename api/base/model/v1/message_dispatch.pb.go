@@ -272,10 +272,12 @@ func (x *EvaluationLedger) GetRoots() []*EvaluationRoot {
 }
 
 type EvaluationRoot struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Context       *InvocationContext     `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	PlanDigest    string                 `protobuf:"bytes,2,opt,name=plan_digest,json=planDigest,proto3" json:"plan_digest,omitempty"`
-	Calls         []*EvaluationCall      `protobuf:"bytes,3,rep,name=calls,proto3" json:"calls,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Context    *InvocationContext     `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	PlanDigest string                 `protobuf:"bytes,2,opt,name=plan_digest,json=planDigest,proto3" json:"plan_digest,omitempty"`
+	Calls      []*EvaluationCall      `protobuf:"bytes,3,rep,name=calls,proto3" json:"calls,omitempty"`
+	// 知识实验由范围所有者按完整申请回查，不能按执行者挑选的原单截取。
+	Knowledge     *ScopeSpec `protobuf:"bytes,4,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -327,6 +329,13 @@ func (x *EvaluationRoot) GetPlanDigest() string {
 func (x *EvaluationRoot) GetCalls() []*EvaluationCall {
 	if x != nil {
 		return x.Calls
+	}
+	return nil
+}
+
+func (x *EvaluationRoot) GetKnowledge() *ScopeSpec {
+	if x != nil {
+		return x.Knowledge
 	}
 	return nil
 }
@@ -435,7 +444,8 @@ func (x *EvaluationCall) GetRevision() int64 {
 type LedgerVerdict struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// verified 只证明本次读取的原单与预期相同。绝不以空集合证明未派发。
-	State         string `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
+	State         string                 `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
+	Knowledge     []*KnowledgeEvalResult `protobuf:"bytes,2,rep,name=knowledge,proto3" json:"knowledge,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -477,31 +487,375 @@ func (x *LedgerVerdict) GetState() string {
 	return ""
 }
 
+func (x *LedgerVerdict) GetKnowledge() []*KnowledgeEvalResult {
+	if x != nil {
+		return x.Knowledge
+	}
+	return nil
+}
+
+// 受托知识步骤按执行顺序冻结。接收方和授权单独登记，原始数据仍由执行方负责。
+type KnowledgeEvalStep struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Step                  string                 `protobuf:"bytes,1,opt,name=step,proto3" json:"step,omitempty"`
+	Service               string                 `protobuf:"bytes,2,opt,name=service,proto3" json:"service,omitempty"`
+	PlanDigest            string                 `protobuf:"bytes,3,opt,name=plan_digest,json=planDigest,proto3" json:"plan_digest,omitempty"`
+	QuoteDigest           string                 `protobuf:"bytes,4,opt,name=quote_digest,json=quoteDigest,proto3" json:"quote_digest,omitempty"`
+	RecipientDigest       string                 `protobuf:"bytes,5,opt,name=recipient_digest,json=recipientDigest,proto3" json:"recipient_digest,omitempty"`
+	DeploymentVersionId   string                 `protobuf:"bytes,6,opt,name=deployment_version_id,json=deploymentVersionId,proto3" json:"deployment_version_id,omitempty"`
+	AuthorizationRevision string                 `protobuf:"bytes,7,opt,name=authorization_revision,json=authorizationRevision,proto3" json:"authorization_revision,omitempty"`
+	CapMicros             int64                  `protobuf:"varint,8,opt,name=cap_micros,json=capMicros,proto3" json:"cap_micros,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *KnowledgeEvalStep) Reset() {
+	*x = KnowledgeEvalStep{}
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeEvalStep) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeEvalStep) ProtoMessage() {}
+
+func (x *KnowledgeEvalStep) ProtoReflect() protoreflect.Message {
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeEvalStep.ProtoReflect.Descriptor instead.
+func (*KnowledgeEvalStep) Descriptor() ([]byte, []int) {
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *KnowledgeEvalStep) GetStep() string {
+	if x != nil {
+		return x.Step
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalStep) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalStep) GetPlanDigest() string {
+	if x != nil {
+		return x.PlanDigest
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalStep) GetQuoteDigest() string {
+	if x != nil {
+		return x.QuoteDigest
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalStep) GetRecipientDigest() string {
+	if x != nil {
+		return x.RecipientDigest
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalStep) GetDeploymentVersionId() string {
+	if x != nil {
+		return x.DeploymentVersionId
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalStep) GetAuthorizationRevision() string {
+	if x != nil {
+		return x.AuthorizationRevision
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalStep) GetCapMicros() int64 {
+	if x != nil {
+		return x.CapMicros
+	}
+	return 0
+}
+
+// 一道题包含检索和生成两个工作负载。仅在核对后披露对应排序回执和原单。
+type KnowledgeEvalResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ItemId        string                 `protobuf:"bytes,1,opt,name=item_id,json=itemId,proto3" json:"item_id,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Seal          string                 `protobuf:"bytes,3,opt,name=seal,proto3" json:"seal,omitempty"`
+	Steps         []*KnowledgeEvalCharge `protobuf:"bytes,4,rep,name=steps,proto3" json:"steps,omitempty"`
+	ReceiptDigest string                 `protobuf:"bytes,5,opt,name=receipt_digest,json=receiptDigest,proto3" json:"receipt_digest,omitempty"`
+	Empty         bool                   `protobuf:"varint,6,opt,name=empty,proto3" json:"empty,omitempty"`
+	RunKey        string                 `protobuf:"bytes,7,opt,name=run_key,json=runKey,proto3" json:"run_key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeEvalResult) Reset() {
+	*x = KnowledgeEvalResult{}
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeEvalResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeEvalResult) ProtoMessage() {}
+
+func (x *KnowledgeEvalResult) ProtoReflect() protoreflect.Message {
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeEvalResult.ProtoReflect.Descriptor instead.
+func (*KnowledgeEvalResult) Descriptor() ([]byte, []int) {
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *KnowledgeEvalResult) GetItemId() string {
+	if x != nil {
+		return x.ItemId
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalResult) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalResult) GetSeal() string {
+	if x != nil {
+		return x.Seal
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalResult) GetSteps() []*KnowledgeEvalCharge {
+	if x != nil {
+		return x.Steps
+	}
+	return nil
+}
+
+func (x *KnowledgeEvalResult) GetReceiptDigest() string {
+	if x != nil {
+		return x.ReceiptDigest
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalResult) GetEmpty() bool {
+	if x != nil {
+		return x.Empty
+	}
+	return false
+}
+
+func (x *KnowledgeEvalResult) GetRunKey() string {
+	if x != nil {
+		return x.RunKey
+	}
+	return ""
+}
+
+// 实际金额单位为微点。缺少原始记录时不补零。模型终态修订和订阅冲正修订独立推进。
+type KnowledgeEvalCharge struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Step           string                 `protobuf:"bytes,1,opt,name=step,proto3" json:"step,omitempty"`
+	CallId         string                 `protobuf:"bytes,2,opt,name=call_id,json=callId,proto3" json:"call_id,omitempty"`
+	InputDigest    string                 `protobuf:"bytes,3,opt,name=input_digest,json=inputDigest,proto3" json:"input_digest,omitempty"`
+	State          string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	Egress         string                 `protobuf:"bytes,5,opt,name=egress,proto3" json:"egress,omitempty"`
+	ChargedMicros  *int64                 `protobuf:"varint,6,opt,name=charged_micros,json=chargedMicros,proto3,oneof" json:"charged_micros,omitempty"`
+	ReversedMicros *int64                 `protobuf:"varint,7,opt,name=reversed_micros,json=reversedMicros,proto3,oneof" json:"reversed_micros,omitempty"`
+	ReservedMicros *int64                 `protobuf:"varint,8,opt,name=reserved_micros,json=reservedMicros,proto3,oneof" json:"reserved_micros,omitempty"`
+	PendingMicros  *int64                 `protobuf:"varint,9,opt,name=pending_micros,json=pendingMicros,proto3,oneof" json:"pending_micros,omitempty"`
+	NetMicros      *int64                 `protobuf:"varint,10,opt,name=net_micros,json=netMicros,proto3,oneof" json:"net_micros,omitempty"`
+	Revision       int64                  `protobuf:"varint,11,opt,name=revision,proto3" json:"revision,omitempty"`
+	SettlementRev  int64                  `protobuf:"varint,12,opt,name=settlement_rev,json=settlementRev,proto3" json:"settlement_rev,omitempty"`
+	ObservedAt     *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *KnowledgeEvalCharge) Reset() {
+	*x = KnowledgeEvalCharge{}
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeEvalCharge) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeEvalCharge) ProtoMessage() {}
+
+func (x *KnowledgeEvalCharge) ProtoReflect() protoreflect.Message {
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeEvalCharge.ProtoReflect.Descriptor instead.
+func (*KnowledgeEvalCharge) Descriptor() ([]byte, []int) {
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *KnowledgeEvalCharge) GetStep() string {
+	if x != nil {
+		return x.Step
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalCharge) GetCallId() string {
+	if x != nil {
+		return x.CallId
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalCharge) GetInputDigest() string {
+	if x != nil {
+		return x.InputDigest
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalCharge) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalCharge) GetEgress() string {
+	if x != nil {
+		return x.Egress
+	}
+	return ""
+}
+
+func (x *KnowledgeEvalCharge) GetChargedMicros() int64 {
+	if x != nil && x.ChargedMicros != nil {
+		return *x.ChargedMicros
+	}
+	return 0
+}
+
+func (x *KnowledgeEvalCharge) GetReversedMicros() int64 {
+	if x != nil && x.ReversedMicros != nil {
+		return *x.ReversedMicros
+	}
+	return 0
+}
+
+func (x *KnowledgeEvalCharge) GetReservedMicros() int64 {
+	if x != nil && x.ReservedMicros != nil {
+		return *x.ReservedMicros
+	}
+	return 0
+}
+
+func (x *KnowledgeEvalCharge) GetPendingMicros() int64 {
+	if x != nil && x.PendingMicros != nil {
+		return *x.PendingMicros
+	}
+	return 0
+}
+
+func (x *KnowledgeEvalCharge) GetNetMicros() int64 {
+	if x != nil && x.NetMicros != nil {
+		return *x.NetMicros
+	}
+	return 0
+}
+
+func (x *KnowledgeEvalCharge) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *KnowledgeEvalCharge) GetSettlementRev() int64 {
+	if x != nil {
+		return x.SettlementRev
+	}
+	return 0
+}
+
+func (x *KnowledgeEvalCharge) GetObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return nil
+}
+
 // 登记方使用自己的业务键。执行上下文在登记时不含尚未分配的运行号。
 type ScopeSpec struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Owner            *v1.BizCall            `protobuf:"bytes,1,opt,name=owner,proto3" json:"owner,omitempty"`
-	Context          *InvocationContext     `protobuf:"bytes,2,opt,name=context,proto3" json:"context,omitempty"`
-	Source           string                 `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`
-	Contract         string                 `protobuf:"bytes,4,opt,name=contract,proto3" json:"contract,omitempty"`
-	Audience         string                 `protobuf:"bytes,5,opt,name=audience,proto3" json:"audience,omitempty"`
-	TargetDigest     string                 `protobuf:"bytes,6,opt,name=target_digest,json=targetDigest,proto3" json:"target_digest,omitempty"`
-	PlanDigest       string                 `protobuf:"bytes,7,opt,name=plan_digest,json=planDigest,proto3" json:"plan_digest,omitempty"`
-	QuestionDigest   string                 `protobuf:"bytes,8,opt,name=question_digest,json=questionDigest,proto3" json:"question_digest,omitempty"`
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Owner          *v1.BizCall            `protobuf:"bytes,1,opt,name=owner,proto3" json:"owner,omitempty"`
+	Context        *InvocationContext     `protobuf:"bytes,2,opt,name=context,proto3" json:"context,omitempty"`
+	Source         string                 `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`
+	Contract       string                 `protobuf:"bytes,4,opt,name=contract,proto3" json:"contract,omitempty"`
+	Audience       string                 `protobuf:"bytes,5,opt,name=audience,proto3" json:"audience,omitempty"`
+	TargetDigest   string                 `protobuf:"bytes,6,opt,name=target_digest,json=targetDigest,proto3" json:"target_digest,omitempty"`
+	PlanDigest     string                 `protobuf:"bytes,7,opt,name=plan_digest,json=planDigest,proto3" json:"plan_digest,omitempty"`
+	QuestionDigest string                 `protobuf:"bytes,8,opt,name=question_digest,json=questionDigest,proto3" json:"question_digest,omitempty"`
+	// 仅知识执行方绑定检索回执时留空，范围所有者仍须逐步给出上限。
 	Caps             []int64                `protobuf:"varint,9,rep,packed,name=caps,proto3" json:"caps,omitempty"`
 	Deadline         *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=deadline,proto3" json:"deadline,omitempty"`
 	DeploymentDigest string                 `protobuf:"bytes,11,opt,name=deployment_digest,json=deploymentDigest,proto3" json:"deployment_digest,omitempty"`
 	// 只读协作固定为父决策、两支和父汇总。其他路径禁止填写。
-	Positions      []*ScopePosition `protobuf:"bytes,12,rep,name=positions,proto3" json:"positions,omitempty"`
-	Parallel       bool             `protobuf:"varint,13,opt,name=parallel,proto3" json:"parallel,omitempty"`
-	DecisionDigest string           `protobuf:"bytes,14,opt,name=decision_digest,json=decisionDigest,proto3" json:"decision_digest,omitempty"`
+	Positions      []*ScopePosition     `protobuf:"bytes,12,rep,name=positions,proto3" json:"positions,omitempty"`
+	Parallel       bool                 `protobuf:"varint,13,opt,name=parallel,proto3" json:"parallel,omitempty"`
+	DecisionDigest string               `protobuf:"bytes,14,opt,name=decision_digest,json=decisionDigest,proto3" json:"decision_digest,omitempty"`
+	Knowledge      []*KnowledgeEvalStep `protobuf:"bytes,15,rep,name=knowledge,proto3" json:"knowledge,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ScopeSpec) Reset() {
 	*x = ScopeSpec{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[7]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -513,7 +867,7 @@ func (x *ScopeSpec) String() string {
 func (*ScopeSpec) ProtoMessage() {}
 
 func (x *ScopeSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[7]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -526,7 +880,7 @@ func (x *ScopeSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScopeSpec.ProtoReflect.Descriptor instead.
 func (*ScopeSpec) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{7}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ScopeSpec) GetOwner() *v1.BizCall {
@@ -627,6 +981,13 @@ func (x *ScopeSpec) GetDecisionDigest() string {
 	return ""
 }
 
+func (x *ScopeSpec) GetKnowledge() []*KnowledgeEvalStep {
+	if x != nil {
+		return x.Knowledge
+	}
+	return nil
+}
+
 type ScopePosition struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	VersionId       string                 `protobuf:"bytes,1,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
@@ -640,7 +1001,7 @@ type ScopePosition struct {
 
 func (x *ScopePosition) Reset() {
 	*x = ScopePosition{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[8]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -652,7 +1013,7 @@ func (x *ScopePosition) String() string {
 func (*ScopePosition) ProtoMessage() {}
 
 func (x *ScopePosition) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[8]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -665,7 +1026,7 @@ func (x *ScopePosition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScopePosition.ProtoReflect.Descriptor instead.
 func (*ScopePosition) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{8}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ScopePosition) GetVersionId() string {
@@ -710,13 +1071,15 @@ type ScopeBinding struct {
 	ReceiptDigest        string                 `protobuf:"bytes,3,opt,name=receipt_digest,json=receiptDigest,proto3" json:"receipt_digest,omitempty"`
 	InputDigest          string                 `protobuf:"bytes,4,opt,name=input_digest,json=inputDigest,proto3" json:"input_digest,omitempty"`
 	Revision             int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	// 检索完成时由知识服务证明本路无候选，关闭尚未派发的后续步骤。
+	Empty         bool `protobuf:"varint,6,opt,name=empty,proto3" json:"empty,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ScopeBinding) Reset() {
 	*x = ScopeBinding{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[9]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -728,7 +1091,7 @@ func (x *ScopeBinding) String() string {
 func (*ScopeBinding) ProtoMessage() {}
 
 func (x *ScopeBinding) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[9]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -741,7 +1104,7 @@ func (x *ScopeBinding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScopeBinding.ProtoReflect.Descriptor instead.
 func (*ScopeBinding) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{9}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ScopeBinding) GetPreviousCallId() string {
@@ -779,6 +1142,13 @@ func (x *ScopeBinding) GetRevision() int64 {
 	return 0
 }
 
+func (x *ScopeBinding) GetEmpty() bool {
+	if x != nil {
+		return x.Empty
+	}
+	return false
+}
+
 type ScopeCommand struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Spec          *ScopeSpec             `protobuf:"bytes,1,opt,name=spec,proto3" json:"spec,omitempty"`
@@ -790,7 +1160,7 @@ type ScopeCommand struct {
 
 func (x *ScopeCommand) Reset() {
 	*x = ScopeCommand{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[10]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -802,7 +1172,7 @@ func (x *ScopeCommand) String() string {
 func (*ScopeCommand) ProtoMessage() {}
 
 func (x *ScopeCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[10]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -815,7 +1185,7 @@ func (x *ScopeCommand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScopeCommand.ProtoReflect.Descriptor instead.
 func (*ScopeCommand) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{10}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ScopeCommand) GetSpec() *ScopeSpec {
@@ -853,7 +1223,7 @@ type ScopeView struct {
 
 func (x *ScopeView) Reset() {
 	*x = ScopeView{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[11]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -865,7 +1235,7 @@ func (x *ScopeView) String() string {
 func (*ScopeView) ProtoMessage() {}
 
 func (x *ScopeView) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[11]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -878,7 +1248,7 @@ func (x *ScopeView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScopeView.ProtoReflect.Descriptor instead.
 func (*ScopeView) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{11}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ScopeView) GetState() string {
@@ -940,7 +1310,7 @@ type ScopeFact struct {
 
 func (x *ScopeFact) Reset() {
 	*x = ScopeFact{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[12]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -952,7 +1322,7 @@ func (x *ScopeFact) String() string {
 func (*ScopeFact) ProtoMessage() {}
 
 func (x *ScopeFact) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[12]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -965,7 +1335,7 @@ func (x *ScopeFact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScopeFact.ProtoReflect.Descriptor instead.
 func (*ScopeFact) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{12}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ScopeFact) GetSupplyDigest() string {
@@ -1046,7 +1416,7 @@ type OpenCallScopeResponse struct {
 
 func (x *OpenCallScopeResponse) Reset() {
 	*x = OpenCallScopeResponse{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[13]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1058,7 +1428,7 @@ func (x *OpenCallScopeResponse) String() string {
 func (*OpenCallScopeResponse) ProtoMessage() {}
 
 func (x *OpenCallScopeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[13]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1071,7 +1441,7 @@ func (x *OpenCallScopeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenCallScopeResponse.ProtoReflect.Descriptor instead.
 func (*OpenCallScopeResponse) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{13}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *OpenCallScopeResponse) GetState() string {
@@ -1128,7 +1498,7 @@ type OpenCallScopeRequest struct {
 
 func (x *OpenCallScopeRequest) Reset() {
 	*x = OpenCallScopeRequest{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[14]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1140,7 +1510,7 @@ func (x *OpenCallScopeRequest) String() string {
 func (*OpenCallScopeRequest) ProtoMessage() {}
 
 func (x *OpenCallScopeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[14]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1153,7 +1523,7 @@ func (x *OpenCallScopeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenCallScopeRequest.ProtoReflect.Descriptor instead.
 func (*OpenCallScopeRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{14}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *OpenCallScopeRequest) GetSpec() *ScopeSpec {
@@ -1192,7 +1562,7 @@ type BindScopeStepResponse struct {
 
 func (x *BindScopeStepResponse) Reset() {
 	*x = BindScopeStepResponse{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[15]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1204,7 +1574,7 @@ func (x *BindScopeStepResponse) String() string {
 func (*BindScopeStepResponse) ProtoMessage() {}
 
 func (x *BindScopeStepResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[15]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1217,7 +1587,7 @@ func (x *BindScopeStepResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindScopeStepResponse.ProtoReflect.Descriptor instead.
 func (*BindScopeStepResponse) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{15}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *BindScopeStepResponse) GetState() string {
@@ -1274,7 +1644,7 @@ type BindScopeStepRequest struct {
 
 func (x *BindScopeStepRequest) Reset() {
 	*x = BindScopeStepRequest{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[16]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1286,7 +1656,7 @@ func (x *BindScopeStepRequest) String() string {
 func (*BindScopeStepRequest) ProtoMessage() {}
 
 func (x *BindScopeStepRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[16]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1299,7 +1669,7 @@ func (x *BindScopeStepRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindScopeStepRequest.ProtoReflect.Descriptor instead.
 func (*BindScopeStepRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{16}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *BindScopeStepRequest) GetSpec() *ScopeSpec {
@@ -1338,7 +1708,7 @@ type CloseCallScopeResponse struct {
 
 func (x *CloseCallScopeResponse) Reset() {
 	*x = CloseCallScopeResponse{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[17]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1350,7 +1720,7 @@ func (x *CloseCallScopeResponse) String() string {
 func (*CloseCallScopeResponse) ProtoMessage() {}
 
 func (x *CloseCallScopeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[17]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1363,7 +1733,7 @@ func (x *CloseCallScopeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloseCallScopeResponse.ProtoReflect.Descriptor instead.
 func (*CloseCallScopeResponse) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{17}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *CloseCallScopeResponse) GetState() string {
@@ -1420,7 +1790,7 @@ type CloseCallScopeRequest struct {
 
 func (x *CloseCallScopeRequest) Reset() {
 	*x = CloseCallScopeRequest{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[18]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1432,7 +1802,7 @@ func (x *CloseCallScopeRequest) String() string {
 func (*CloseCallScopeRequest) ProtoMessage() {}
 
 func (x *CloseCallScopeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[18]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1445,7 +1815,7 @@ func (x *CloseCallScopeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloseCallScopeRequest.ProtoReflect.Descriptor instead.
 func (*CloseCallScopeRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{18}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *CloseCallScopeRequest) GetSpec() *ScopeSpec {
@@ -1484,7 +1854,7 @@ type InspectCallScopeResponse struct {
 
 func (x *InspectCallScopeResponse) Reset() {
 	*x = InspectCallScopeResponse{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[19]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1496,7 +1866,7 @@ func (x *InspectCallScopeResponse) String() string {
 func (*InspectCallScopeResponse) ProtoMessage() {}
 
 func (x *InspectCallScopeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[19]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1509,7 +1879,7 @@ func (x *InspectCallScopeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectCallScopeResponse.ProtoReflect.Descriptor instead.
 func (*InspectCallScopeResponse) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{19}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *InspectCallScopeResponse) GetState() string {
@@ -1566,7 +1936,7 @@ type InspectCallScopeRequest struct {
 
 func (x *InspectCallScopeRequest) Reset() {
 	*x = InspectCallScopeRequest{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[20]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1578,7 +1948,7 @@ func (x *InspectCallScopeRequest) String() string {
 func (*InspectCallScopeRequest) ProtoMessage() {}
 
 func (x *InspectCallScopeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[20]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1591,7 +1961,7 @@ func (x *InspectCallScopeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectCallScopeRequest.ProtoReflect.Descriptor instead.
 func (*InspectCallScopeRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{20}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *InspectCallScopeRequest) GetSpec() *ScopeSpec {
@@ -1619,14 +1989,15 @@ func (x *InspectCallScopeRequest) GetReason() string {
 type CheckEvaluationLedgerResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// verified 只证明本次读取的原单与预期相同。绝不以空集合证明未派发。
-	State         string `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
+	State         string                 `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
+	Knowledge     []*KnowledgeEvalResult `protobuf:"bytes,2,rep,name=knowledge,proto3" json:"knowledge,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CheckEvaluationLedgerResponse) Reset() {
 	*x = CheckEvaluationLedgerResponse{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[21]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1638,7 +2009,7 @@ func (x *CheckEvaluationLedgerResponse) String() string {
 func (*CheckEvaluationLedgerResponse) ProtoMessage() {}
 
 func (x *CheckEvaluationLedgerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[21]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1651,7 +2022,7 @@ func (x *CheckEvaluationLedgerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckEvaluationLedgerResponse.ProtoReflect.Descriptor instead.
 func (*CheckEvaluationLedgerResponse) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{21}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *CheckEvaluationLedgerResponse) GetState() string {
@@ -1659,6 +2030,13 @@ func (x *CheckEvaluationLedgerResponse) GetState() string {
 		return x.State
 	}
 	return ""
+}
+
+func (x *CheckEvaluationLedgerResponse) GetKnowledge() []*KnowledgeEvalResult {
+	if x != nil {
+		return x.Knowledge
+	}
+	return nil
 }
 
 // 由 EvaluationLedger 派生，供 CheckEvaluationLedger 使用。
@@ -1671,7 +2049,7 @@ type CheckEvaluationLedgerRequest struct {
 
 func (x *CheckEvaluationLedgerRequest) Reset() {
 	*x = CheckEvaluationLedgerRequest{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[22]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1683,7 +2061,7 @@ func (x *CheckEvaluationLedgerRequest) String() string {
 func (*CheckEvaluationLedgerRequest) ProtoMessage() {}
 
 func (x *CheckEvaluationLedgerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[22]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1696,7 +2074,7 @@ func (x *CheckEvaluationLedgerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckEvaluationLedgerRequest.ProtoReflect.Descriptor instead.
 func (*CheckEvaluationLedgerRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{22}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *CheckEvaluationLedgerRequest) GetRoots() []*EvaluationRoot {
@@ -1717,7 +2095,7 @@ type AuthorizeDispatchResponse struct {
 
 func (x *AuthorizeDispatchResponse) Reset() {
 	*x = AuthorizeDispatchResponse{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[23]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1729,7 +2107,7 @@ func (x *AuthorizeDispatchResponse) String() string {
 func (*AuthorizeDispatchResponse) ProtoMessage() {}
 
 func (x *AuthorizeDispatchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[23]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1742,7 +2120,7 @@ func (x *AuthorizeDispatchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthorizeDispatchResponse.ProtoReflect.Descriptor instead.
 func (*AuthorizeDispatchResponse) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{23}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *AuthorizeDispatchResponse) GetState() string {
@@ -1770,7 +2148,7 @@ type AuthorizeDispatchRequest struct {
 
 func (x *AuthorizeDispatchRequest) Reset() {
 	*x = AuthorizeDispatchRequest{}
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[24]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1782,7 +2160,7 @@ func (x *AuthorizeDispatchRequest) String() string {
 func (*AuthorizeDispatchRequest) ProtoMessage() {}
 
 func (x *AuthorizeDispatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[24]
+	mi := &file_base_model_v1_message_dispatch_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1795,7 +2173,7 @@ func (x *AuthorizeDispatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthorizeDispatchRequest.ProtoReflect.Descriptor instead.
 func (*AuthorizeDispatchRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{24}
+	return file_base_model_v1_message_dispatch_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *AuthorizeDispatchRequest) GetGrant() *DispatchGrant {
@@ -1834,12 +2212,13 @@ const file_base_model_v1_message_dispatch_proto_rawDesc = "" +
 	"\tchallenge\x18\x02 \x01(\tR\tchallenge\"S\n" +
 	"\x10EvaluationLedger\x12?\n" +
 	"\x05roots\x18\x01 \x03(\v2\x1d.base.model.v1.EvaluationRootB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10@R\x05roots\"\xcb\x01\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10@R\x05roots\"\x83\x02\n" +
 	"\x0eEvaluationRoot\x12B\n" +
 	"\acontext\x18\x01 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x126\n" +
 	"\vplan_digest\x18\x02 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\n" +
 	"planDigest\x12=\n" +
-	"\x05calls\x18\x03 \x03(\v2\x1d.base.model.v1.EvaluationCallB\b\xbaH\x05\x92\x01\x02\x10\x04R\x05calls\"\xf3\x02\n" +
+	"\x05calls\x18\x03 \x03(\v2\x1d.base.model.v1.EvaluationCallB\b\xbaH\x05\x92\x01\x02\x10\x04R\x05calls\x126\n" +
+	"\tknowledge\x18\x04 \x01(\v2\x18.base.model.v1.ScopeSpecR\tknowledge\"\xf3\x02\n" +
 	"\x0eEvaluationCall\x12 \n" +
 	"\arun_key\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06runKey\x12(\n" +
 	"\vplan_digest\x18\b \x01(\tB\a\xbaH\x04r\x02(@R\n" +
@@ -1849,9 +2228,51 @@ const file_base_model_v1_message_dispatch_proto_rawDesc = "" +
 	"\x05state\x18\x03 \x01(\tB'\xbaH$r\"R\x04freeR\bexternalR\asettledR\apendingR\x05state\x12\x19\n" +
 	"\x03cap\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x03cap\x12\x1b\n" +
 	"\x04used\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x04used\x12%\n" +
-	"\brevision\x18\x06 \x01(\x03B\t\xbaH\x06\"\x04\x18\x04(\x01R\brevision\"%\n" +
+	"\brevision\x18\x06 \x01(\x03B\t\xbaH\x06\"\x04\x18\x04(\x01R\brevision\"g\n" +
 	"\rLedgerVerdict\x12\x14\n" +
-	"\x05state\x18\x01 \x01(\tR\x05state\"\xdc\x04\n" +
+	"\x05state\x18\x01 \x01(\tR\x05state\x12@\n" +
+	"\tknowledge\x18\x02 \x03(\v2\".base.model.v1.KnowledgeEvalResultR\tknowledge\"\xba\x02\n" +
+	"\x11KnowledgeEvalStep\x12\x12\n" +
+	"\x04step\x18\x01 \x01(\tR\x04step\x12\x18\n" +
+	"\aservice\x18\x02 \x01(\tR\aservice\x12\x1f\n" +
+	"\vplan_digest\x18\x03 \x01(\tR\n" +
+	"planDigest\x12!\n" +
+	"\fquote_digest\x18\x04 \x01(\tR\vquoteDigest\x12)\n" +
+	"\x10recipient_digest\x18\x05 \x01(\tR\x0frecipientDigest\x122\n" +
+	"\x15deployment_version_id\x18\x06 \x01(\tR\x13deploymentVersionId\x125\n" +
+	"\x16authorization_revision\x18\a \x01(\tR\x15authorizationRevision\x12\x1d\n" +
+	"\n" +
+	"cap_micros\x18\b \x01(\x03R\tcapMicros\"\xe8\x01\n" +
+	"\x13KnowledgeEvalResult\x12\x17\n" +
+	"\aitem_id\x18\x01 \x01(\tR\x06itemId\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x12\n" +
+	"\x04seal\x18\x03 \x01(\tR\x04seal\x128\n" +
+	"\x05steps\x18\x04 \x03(\v2\".base.model.v1.KnowledgeEvalChargeR\x05steps\x12%\n" +
+	"\x0ereceipt_digest\x18\x05 \x01(\tR\rreceiptDigest\x12\x14\n" +
+	"\x05empty\x18\x06 \x01(\bR\x05empty\x12\x17\n" +
+	"\arun_key\x18\a \x01(\tR\x06runKey\"\xc8\x04\n" +
+	"\x13KnowledgeEvalCharge\x12\x12\n" +
+	"\x04step\x18\x01 \x01(\tR\x04step\x12\x17\n" +
+	"\acall_id\x18\x02 \x01(\tR\x06callId\x12!\n" +
+	"\finput_digest\x18\x03 \x01(\tR\vinputDigest\x12\x14\n" +
+	"\x05state\x18\x04 \x01(\tR\x05state\x12\x16\n" +
+	"\x06egress\x18\x05 \x01(\tR\x06egress\x12*\n" +
+	"\x0echarged_micros\x18\x06 \x01(\x03H\x00R\rchargedMicros\x88\x01\x01\x12,\n" +
+	"\x0freversed_micros\x18\a \x01(\x03H\x01R\x0ereversedMicros\x88\x01\x01\x12,\n" +
+	"\x0freserved_micros\x18\b \x01(\x03H\x02R\x0ereservedMicros\x88\x01\x01\x12*\n" +
+	"\x0epending_micros\x18\t \x01(\x03H\x03R\rpendingMicros\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"net_micros\x18\n" +
+	" \x01(\x03H\x04R\tnetMicros\x88\x01\x01\x12\x1a\n" +
+	"\brevision\x18\v \x01(\x03R\brevision\x12%\n" +
+	"\x0esettlement_rev\x18\f \x01(\x03R\rsettlementRev\x12;\n" +
+	"\vobserved_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"observedAtB\x11\n" +
+	"\x0f_charged_microsB\x12\n" +
+	"\x10_reversed_microsB\x12\n" +
+	"\x10_reserved_microsB\x11\n" +
+	"\x0f_pending_microsB\r\n" +
+	"\v_net_micros\"\xa4\x05\n" +
 	"\tScopeSpec\x123\n" +
 	"\x05owner\x18\x01 \x01(\v2\x15.apicommon.v1.BizCallB\x06\xbaH\x03\xc8\x01\x01R\x05owner\x12B\n" +
 	"\acontext\x18\x02 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12\x16\n" +
@@ -1861,15 +2282,15 @@ const file_base_model_v1_message_dispatch_proto_rawDesc = "" +
 	"\rtarget_digest\x18\x06 \x01(\tR\ftargetDigest\x12\x1f\n" +
 	"\vplan_digest\x18\a \x01(\tR\n" +
 	"planDigest\x12'\n" +
-	"\x0fquestion_digest\x18\b \x01(\tR\x0equestionDigest\x12\x1e\n" +
-	"\x04caps\x18\t \x03(\x03B\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10\x04R\x04caps\x126\n" +
+	"\x0fquestion_digest\x18\b \x01(\tR\x0equestionDigest\x12\x1c\n" +
+	"\x04caps\x18\t \x03(\x03B\b\xbaH\x05\x92\x01\x02\x10\x04R\x04caps\x126\n" +
 	"\bdeadline\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampR\bdeadline\x12+\n" +
 	"\x11deployment_digest\x18\v \x01(\tR\x10deploymentDigest\x12D\n" +
 	"\tpositions\x18\f \x03(\v2\x1c.base.model.v1.ScopePositionB\b\xbaH\x05\x92\x01\x02\x10\x04R\tpositions\x12\x1a\n" +
 	"\bparallel\x18\r \x01(\bR\bparallel\x120\n" +
-	"\x0fdecision_digest\x18\x0e \x01(\tB\a\xbaH\x04r\x02(@R\x0edecisionDigest\"\xc6\x01\n" +
+	"\x0fdecision_digest\x18\x0e \x01(\tB\a\xbaH\x04r\x02(@R\x0edecisionDigest\x12H\n" +
+	"\tknowledge\x18\x0f \x03(\v2 .base.model.v1.KnowledgeEvalStepB\b\xbaH\x05\x92\x01\x02\x10\x03R\tknowledge\"\xc6\x01\n" +
 	"\rScopePosition\x12\x1d\n" +
 	"\n" +
 	"version_id\x18\x01 \x01(\tR\tversionId\x12\x1f\n" +
@@ -1877,13 +2298,14 @@ const file_base_model_v1_message_dispatch_proto_rawDesc = "" +
 	"planDigest\x12'\n" +
 	"\x0fassembly_digest\x18\x03 \x01(\tR\x0eassemblyDigest\x12!\n" +
 	"\finput_digest\x18\x04 \x01(\tR\vinputDigest\x12)\n" +
-	"\x10recipient_digest\x18\x05 \x01(\tR\x0frecipientDigest\"\xd4\x01\n" +
+	"\x10recipient_digest\x18\x05 \x01(\tR\x0frecipientDigest\"\xea\x01\n" +
 	"\fScopeBinding\x12(\n" +
 	"\x10previous_call_id\x18\x01 \x01(\tR\x0epreviousCallId\x124\n" +
 	"\x16previous_output_digest\x18\x02 \x01(\tR\x14previousOutputDigest\x12%\n" +
 	"\x0ereceipt_digest\x18\x03 \x01(\tR\rreceiptDigest\x12!\n" +
 	"\finput_digest\x18\x04 \x01(\tR\vinputDigest\x12\x1a\n" +
-	"\brevision\x18\x05 \x01(\x03R\brevision\"\x93\x01\n" +
+	"\brevision\x18\x05 \x01(\x03R\brevision\x12\x14\n" +
+	"\x05empty\x18\x06 \x01(\bR\x05empty\"\x93\x01\n" +
 	"\fScopeCommand\x124\n" +
 	"\x04spec\x18\x01 \x01(\v2\x18.base.model.v1.ScopeSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x125\n" +
 	"\abinding\x18\x02 \x01(\v2\x1b.base.model.v1.ScopeBindingR\abinding\x12\x16\n" +
@@ -1950,9 +2372,10 @@ const file_base_model_v1_message_dispatch_proto_rawDesc = "" +
 	"\x17InspectCallScopeRequest\x124\n" +
 	"\x04spec\x18\x01 \x01(\v2\x18.base.model.v1.ScopeSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x125\n" +
 	"\abinding\x18\x02 \x01(\v2\x1b.base.model.v1.ScopeBindingR\abinding\x12\x16\n" +
-	"\x06reason\x18\x03 \x01(\tR\x06reason\"5\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\"w\n" +
 	"\x1dCheckEvaluationLedgerResponse\x12\x14\n" +
-	"\x05state\x18\x01 \x01(\tR\x05state\"_\n" +
+	"\x05state\x18\x01 \x01(\tR\x05state\x12@\n" +
+	"\tknowledge\x18\x02 \x03(\v2\".base.model.v1.KnowledgeEvalResultR\tknowledge\"_\n" +
 	"\x1cCheckEvaluationLedgerRequest\x12?\n" +
 	"\x05roots\x18\x01 \x03(\v2\x1d.base.model.v1.EvaluationRootB\n" +
 	"\xbaH\a\x92\x01\x04\b\x01\x10@R\x05roots\"O\n" +
@@ -1975,7 +2398,7 @@ func file_base_model_v1_message_dispatch_proto_rawDescGZIP() []byte {
 	return file_base_model_v1_message_dispatch_proto_rawDescData
 }
 
-var file_base_model_v1_message_dispatch_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+var file_base_model_v1_message_dispatch_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
 var file_base_model_v1_message_dispatch_proto_goTypes = []any{
 	(*DispatchGrant)(nil),                 // 0: base.model.v1.DispatchGrant
 	(*DispatchApproval)(nil),              // 1: base.model.v1.DispatchApproval
@@ -1984,62 +2407,71 @@ var file_base_model_v1_message_dispatch_proto_goTypes = []any{
 	(*EvaluationRoot)(nil),                // 4: base.model.v1.EvaluationRoot
 	(*EvaluationCall)(nil),                // 5: base.model.v1.EvaluationCall
 	(*LedgerVerdict)(nil),                 // 6: base.model.v1.LedgerVerdict
-	(*ScopeSpec)(nil),                     // 7: base.model.v1.ScopeSpec
-	(*ScopePosition)(nil),                 // 8: base.model.v1.ScopePosition
-	(*ScopeBinding)(nil),                  // 9: base.model.v1.ScopeBinding
-	(*ScopeCommand)(nil),                  // 10: base.model.v1.ScopeCommand
-	(*ScopeView)(nil),                     // 11: base.model.v1.ScopeView
-	(*ScopeFact)(nil),                     // 12: base.model.v1.ScopeFact
-	(*OpenCallScopeResponse)(nil),         // 13: base.model.v1.OpenCallScopeResponse
-	(*OpenCallScopeRequest)(nil),          // 14: base.model.v1.OpenCallScopeRequest
-	(*BindScopeStepResponse)(nil),         // 15: base.model.v1.BindScopeStepResponse
-	(*BindScopeStepRequest)(nil),          // 16: base.model.v1.BindScopeStepRequest
-	(*CloseCallScopeResponse)(nil),        // 17: base.model.v1.CloseCallScopeResponse
-	(*CloseCallScopeRequest)(nil),         // 18: base.model.v1.CloseCallScopeRequest
-	(*InspectCallScopeResponse)(nil),      // 19: base.model.v1.InspectCallScopeResponse
-	(*InspectCallScopeRequest)(nil),       // 20: base.model.v1.InspectCallScopeRequest
-	(*CheckEvaluationLedgerResponse)(nil), // 21: base.model.v1.CheckEvaluationLedgerResponse
-	(*CheckEvaluationLedgerRequest)(nil),  // 22: base.model.v1.CheckEvaluationLedgerRequest
-	(*AuthorizeDispatchResponse)(nil),     // 23: base.model.v1.AuthorizeDispatchResponse
-	(*AuthorizeDispatchRequest)(nil),      // 24: base.model.v1.AuthorizeDispatchRequest
-	(*InvocationContext)(nil),             // 25: base.model.v1.InvocationContext
-	(*StepPermit)(nil),                    // 26: base.model.v1.StepPermit
-	(*v1.BizCall)(nil),                    // 27: apicommon.v1.BizCall
-	(*timestamppb.Timestamp)(nil),         // 28: google.protobuf.Timestamp
+	(*KnowledgeEvalStep)(nil),             // 7: base.model.v1.KnowledgeEvalStep
+	(*KnowledgeEvalResult)(nil),           // 8: base.model.v1.KnowledgeEvalResult
+	(*KnowledgeEvalCharge)(nil),           // 9: base.model.v1.KnowledgeEvalCharge
+	(*ScopeSpec)(nil),                     // 10: base.model.v1.ScopeSpec
+	(*ScopePosition)(nil),                 // 11: base.model.v1.ScopePosition
+	(*ScopeBinding)(nil),                  // 12: base.model.v1.ScopeBinding
+	(*ScopeCommand)(nil),                  // 13: base.model.v1.ScopeCommand
+	(*ScopeView)(nil),                     // 14: base.model.v1.ScopeView
+	(*ScopeFact)(nil),                     // 15: base.model.v1.ScopeFact
+	(*OpenCallScopeResponse)(nil),         // 16: base.model.v1.OpenCallScopeResponse
+	(*OpenCallScopeRequest)(nil),          // 17: base.model.v1.OpenCallScopeRequest
+	(*BindScopeStepResponse)(nil),         // 18: base.model.v1.BindScopeStepResponse
+	(*BindScopeStepRequest)(nil),          // 19: base.model.v1.BindScopeStepRequest
+	(*CloseCallScopeResponse)(nil),        // 20: base.model.v1.CloseCallScopeResponse
+	(*CloseCallScopeRequest)(nil),         // 21: base.model.v1.CloseCallScopeRequest
+	(*InspectCallScopeResponse)(nil),      // 22: base.model.v1.InspectCallScopeResponse
+	(*InspectCallScopeRequest)(nil),       // 23: base.model.v1.InspectCallScopeRequest
+	(*CheckEvaluationLedgerResponse)(nil), // 24: base.model.v1.CheckEvaluationLedgerResponse
+	(*CheckEvaluationLedgerRequest)(nil),  // 25: base.model.v1.CheckEvaluationLedgerRequest
+	(*AuthorizeDispatchResponse)(nil),     // 26: base.model.v1.AuthorizeDispatchResponse
+	(*AuthorizeDispatchRequest)(nil),      // 27: base.model.v1.AuthorizeDispatchRequest
+	(*InvocationContext)(nil),             // 28: base.model.v1.InvocationContext
+	(*StepPermit)(nil),                    // 29: base.model.v1.StepPermit
+	(*timestamppb.Timestamp)(nil),         // 30: google.protobuf.Timestamp
+	(*v1.BizCall)(nil),                    // 31: apicommon.v1.BizCall
 }
 var file_base_model_v1_message_dispatch_proto_depIdxs = []int32{
-	25, // 0: base.model.v1.DispatchGrant.context:type_name -> base.model.v1.InvocationContext
-	26, // 1: base.model.v1.DispatchGrant.permit:type_name -> base.model.v1.StepPermit
+	28, // 0: base.model.v1.DispatchGrant.context:type_name -> base.model.v1.InvocationContext
+	29, // 1: base.model.v1.DispatchGrant.permit:type_name -> base.model.v1.StepPermit
 	0,  // 2: base.model.v1.DispatchApproval.grant:type_name -> base.model.v1.DispatchGrant
 	4,  // 3: base.model.v1.EvaluationLedger.roots:type_name -> base.model.v1.EvaluationRoot
-	25, // 4: base.model.v1.EvaluationRoot.context:type_name -> base.model.v1.InvocationContext
+	28, // 4: base.model.v1.EvaluationRoot.context:type_name -> base.model.v1.InvocationContext
 	5,  // 5: base.model.v1.EvaluationRoot.calls:type_name -> base.model.v1.EvaluationCall
-	27, // 6: base.model.v1.ScopeSpec.owner:type_name -> apicommon.v1.BizCall
-	25, // 7: base.model.v1.ScopeSpec.context:type_name -> base.model.v1.InvocationContext
-	28, // 8: base.model.v1.ScopeSpec.deadline:type_name -> google.protobuf.Timestamp
-	8,  // 9: base.model.v1.ScopeSpec.positions:type_name -> base.model.v1.ScopePosition
-	7,  // 10: base.model.v1.ScopeCommand.spec:type_name -> base.model.v1.ScopeSpec
-	9,  // 11: base.model.v1.ScopeCommand.binding:type_name -> base.model.v1.ScopeBinding
-	12, // 12: base.model.v1.ScopeView.facts:type_name -> base.model.v1.ScopeFact
-	12, // 13: base.model.v1.OpenCallScopeResponse.facts:type_name -> base.model.v1.ScopeFact
-	7,  // 14: base.model.v1.OpenCallScopeRequest.spec:type_name -> base.model.v1.ScopeSpec
-	9,  // 15: base.model.v1.OpenCallScopeRequest.binding:type_name -> base.model.v1.ScopeBinding
-	12, // 16: base.model.v1.BindScopeStepResponse.facts:type_name -> base.model.v1.ScopeFact
-	7,  // 17: base.model.v1.BindScopeStepRequest.spec:type_name -> base.model.v1.ScopeSpec
-	9,  // 18: base.model.v1.BindScopeStepRequest.binding:type_name -> base.model.v1.ScopeBinding
-	12, // 19: base.model.v1.CloseCallScopeResponse.facts:type_name -> base.model.v1.ScopeFact
-	7,  // 20: base.model.v1.CloseCallScopeRequest.spec:type_name -> base.model.v1.ScopeSpec
-	9,  // 21: base.model.v1.CloseCallScopeRequest.binding:type_name -> base.model.v1.ScopeBinding
-	12, // 22: base.model.v1.InspectCallScopeResponse.facts:type_name -> base.model.v1.ScopeFact
-	7,  // 23: base.model.v1.InspectCallScopeRequest.spec:type_name -> base.model.v1.ScopeSpec
-	9,  // 24: base.model.v1.InspectCallScopeRequest.binding:type_name -> base.model.v1.ScopeBinding
-	4,  // 25: base.model.v1.CheckEvaluationLedgerRequest.roots:type_name -> base.model.v1.EvaluationRoot
-	0,  // 26: base.model.v1.AuthorizeDispatchRequest.grant:type_name -> base.model.v1.DispatchGrant
-	27, // [27:27] is the sub-list for method output_type
-	27, // [27:27] is the sub-list for method input_type
-	27, // [27:27] is the sub-list for extension type_name
-	27, // [27:27] is the sub-list for extension extendee
-	0,  // [0:27] is the sub-list for field type_name
+	10, // 6: base.model.v1.EvaluationRoot.knowledge:type_name -> base.model.v1.ScopeSpec
+	8,  // 7: base.model.v1.LedgerVerdict.knowledge:type_name -> base.model.v1.KnowledgeEvalResult
+	9,  // 8: base.model.v1.KnowledgeEvalResult.steps:type_name -> base.model.v1.KnowledgeEvalCharge
+	30, // 9: base.model.v1.KnowledgeEvalCharge.observed_at:type_name -> google.protobuf.Timestamp
+	31, // 10: base.model.v1.ScopeSpec.owner:type_name -> apicommon.v1.BizCall
+	28, // 11: base.model.v1.ScopeSpec.context:type_name -> base.model.v1.InvocationContext
+	30, // 12: base.model.v1.ScopeSpec.deadline:type_name -> google.protobuf.Timestamp
+	11, // 13: base.model.v1.ScopeSpec.positions:type_name -> base.model.v1.ScopePosition
+	7,  // 14: base.model.v1.ScopeSpec.knowledge:type_name -> base.model.v1.KnowledgeEvalStep
+	10, // 15: base.model.v1.ScopeCommand.spec:type_name -> base.model.v1.ScopeSpec
+	12, // 16: base.model.v1.ScopeCommand.binding:type_name -> base.model.v1.ScopeBinding
+	15, // 17: base.model.v1.ScopeView.facts:type_name -> base.model.v1.ScopeFact
+	15, // 18: base.model.v1.OpenCallScopeResponse.facts:type_name -> base.model.v1.ScopeFact
+	10, // 19: base.model.v1.OpenCallScopeRequest.spec:type_name -> base.model.v1.ScopeSpec
+	12, // 20: base.model.v1.OpenCallScopeRequest.binding:type_name -> base.model.v1.ScopeBinding
+	15, // 21: base.model.v1.BindScopeStepResponse.facts:type_name -> base.model.v1.ScopeFact
+	10, // 22: base.model.v1.BindScopeStepRequest.spec:type_name -> base.model.v1.ScopeSpec
+	12, // 23: base.model.v1.BindScopeStepRequest.binding:type_name -> base.model.v1.ScopeBinding
+	15, // 24: base.model.v1.CloseCallScopeResponse.facts:type_name -> base.model.v1.ScopeFact
+	10, // 25: base.model.v1.CloseCallScopeRequest.spec:type_name -> base.model.v1.ScopeSpec
+	12, // 26: base.model.v1.CloseCallScopeRequest.binding:type_name -> base.model.v1.ScopeBinding
+	15, // 27: base.model.v1.InspectCallScopeResponse.facts:type_name -> base.model.v1.ScopeFact
+	10, // 28: base.model.v1.InspectCallScopeRequest.spec:type_name -> base.model.v1.ScopeSpec
+	12, // 29: base.model.v1.InspectCallScopeRequest.binding:type_name -> base.model.v1.ScopeBinding
+	8,  // 30: base.model.v1.CheckEvaluationLedgerResponse.knowledge:type_name -> base.model.v1.KnowledgeEvalResult
+	4,  // 31: base.model.v1.CheckEvaluationLedgerRequest.roots:type_name -> base.model.v1.EvaluationRoot
+	0,  // 32: base.model.v1.AuthorizeDispatchRequest.grant:type_name -> base.model.v1.DispatchGrant
+	33, // [33:33] is the sub-list for method output_type
+	33, // [33:33] is the sub-list for method input_type
+	33, // [33:33] is the sub-list for extension type_name
+	33, // [33:33] is the sub-list for extension extendee
+	0,  // [0:33] is the sub-list for field type_name
 }
 
 func init() { file_base_model_v1_message_dispatch_proto_init() }
@@ -2048,13 +2480,14 @@ func file_base_model_v1_message_dispatch_proto_init() {
 		return
 	}
 	file_base_model_v1_message_model_proto_init()
+	file_base_model_v1_message_dispatch_proto_msgTypes[9].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_model_v1_message_dispatch_proto_rawDesc), len(file_base_model_v1_message_dispatch_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   25,
+			NumMessages:   28,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

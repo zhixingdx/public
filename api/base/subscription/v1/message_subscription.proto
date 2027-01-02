@@ -644,6 +644,22 @@ message CreditChargeRef {
 message CreditChargesReply {
   repeated CreditCharge data = 1;
 }
+
+// 受托评测核账必须限定同一单位、渠道、受托人和实验。原工作负载同时是任务池主体。
+message EvaluationChargesRequest {
+  string project = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string realm = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{1,30}$"];
+  string staff_id = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string experiment_id = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  repeated EvaluationChargeRef data = 5 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
+}
+message EvaluationChargeRef {
+  string call_id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string reservation_id = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string request_digest = 3 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  string item_id = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string caller = 5 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+}
 // 与输入顺序一致。缺少原始凭据时只回调用号，缺冲正凭据保留实扣，不得推断净额。
 message CreditCharge {
   string call_id = 1;
@@ -1196,6 +1212,20 @@ message CheckCreditChargesRequest {
   string project = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
   string realm = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{1,30}$"];
   repeated CreditChargeRef data = 3 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
+}
+
+// 由 CreditChargesReply 派生，供 CheckEvaluationCharges 使用。
+message CheckEvaluationChargesResponse {
+  repeated CreditCharge data = 1;
+}
+
+// 由 EvaluationChargesRequest 派生，供 CheckEvaluationCharges 使用。
+message CheckEvaluationChargesRequest {
+  string project = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string realm = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{1,30}$"];
+  string staff_id = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string experiment_id = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  repeated EvaluationChargeRef data = 5 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
 }
 
 // 由 CreditReservation 派生，供 CommitCredits 使用。

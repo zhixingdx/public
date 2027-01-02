@@ -152,6 +152,15 @@ service SubscriptionInternalService {
       tenant_scope: TENANT_SCOPE_WORKLOAD
     };
   }
+  // 仅限 base-model 工作负载通过点数独立 mTLS 监听器按评测原单核对净额。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc CheckEvaluationCharges(CheckEvaluationChargesRequest) returns (CheckEvaluationChargesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
   // 仅限 base-model 工作负载通过独立 mTLS 监听器按原凭证结算。
   // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
   rpc CommitCredits(CommitCreditsRequest) returns (CommitCreditsResponse) {

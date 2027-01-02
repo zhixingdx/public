@@ -705,6 +705,9 @@ message KnowledgeTrialScope {
   string item_id = 11 [(buf.validate.field).string.max_bytes = 15];
   // 真实 Agent 工具使用独立授权。调用参数来自模型，限定在合成专库。
   bool agent = 12;
+  // 受托同源对照限已批准的三条路线，均须精确指定已发布查询版。
+  string route = 13 [(buf.validate.field).string = {in:["","lexical","hybrid","rerank"]}];
+  string query_version_id = 14 [(buf.validate.field).string.max_bytes = 15];
 }
 
 message KnowledgeTrialLimits {
@@ -724,6 +727,7 @@ message KnowledgeTrialPlan {
   string policy_digest = 4;
   google.protobuf.Timestamp expires_at = 5;
   KnowledgeTrialLimits limits = 6;
+  TrialRoutePlan route_plan = 7;
 }
 
 message ExecuteKnowledgeTrialRequest {
@@ -734,6 +738,9 @@ message ExecuteKnowledgeTrialRequest {
   string command_id = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   string step_id = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   google.protobuf.Timestamp deadline_at = 7;
+  // 只有评测路线才允许提交根运行和已批准的整目标摘要。
+  string root_run_id = 8 [(buf.validate.field).string.max_bytes = 15];
+  string target_digest = 9 [(buf.validate.field).string.max_bytes = 64];
 }
 
 message KnowledgeTrialUsage {
@@ -754,6 +761,103 @@ message KnowledgeTrialReply {
   string egress_proof = 5;
   // 仅评测返回，与最终排名一一对应。位置用节点内 Unicode 码点左闭右开区间。
   repeated EvalLocation locations = 6;
+  TrialRouteReceipt route_receipt = 7;
+}
+
+message AgentRetrievalStep {
+  string step = 1;
+  string call_id = 2;
+  string deployment_version_id = 3;
+  string plan_digest = 4;
+  string recipient_digest = 5;
+  string recipient_label = 6;
+  string request_digest = 7;
+  string egress = 8;
+  string state = 9;
+  int64 cap_micros = 10;
+  optional int64 reserved_micros = 11;
+  optional int64 pending_micros = 12;
+  optional int64 charged_micros = 13;
+  optional int64 reversed_micros = 14;
+  int64 revision = 15;
+  google.protobuf.Timestamp observed_at = 16;
+}
+
+// 受托评测检索固定每一步的实际接收方、输入范围和报价。
+message TrialRouteStep {
+  string service = 1;
+  string step = 2;
+  string plan_digest = 3;
+  string quote_digest = 4;
+  string deployment_version_id = 5;
+  string recipient_digest = 6;
+  string recipient_label = 7;
+  string region = 8;
+  string authorization_revision = 9;
+  int64 cap_micros = 10;
+  google.protobuf.Timestamp quote_until = 11;
+  int32 max_input_bytes = 12;
+  int32 max_item_bytes = 13;
+  int32 max_batch = 14;
+}
+
+// 同源对照的候选深度先于最终检索窗口，融合摘要排除重排开关和策略标识。
+message TrialRoutePlan {
+  string route = 1;
+  string query_version_id = 2;
+  string index_digest = 3;
+  string fusion_digest = 4;
+  uint32 candidate_count = 5;
+  uint32 limit = 6;
+  repeated TrialRouteStep steps = 7;
+}
+
+// 重排前的有序节点仅随首次成功交付，查单不再返回。order 使用一基原序号。
+message TrialRouteEvidence {
+  string source_digest = 1;
+  string index_digest = 2;
+  string fusion_digest = 3;
+  string candidate_digest = 4;
+  string query_digest = 5;
+  string receipt_digest = 6;
+  uint32 candidate_count = 7;
+  uint32 depth = 8;
+  repeated string before_nodes = 9;
+  repeated uint32 order = 10;
+  bool truncated = 11;
+}
+
+// 按实验与条目核验原始受托检索，实际结算和冲正由模型原单独立证明。
+message TrialRouteReceipt {
+  string operation_id = 1;
+  string state = 2;
+  bool complete = 3;
+  repeated AgentRetrievalStep steps = 4;
+  TrialRouteEvidence evidence = 5;
+}
+
+message TrialRouteKey {
+  Consumer consumer = 1 [(buf.validate.field).required = true];
+  string experiment_id = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string item_id = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+}
+
+message TrialBinding {
+  KnowledgeTrialScope scope = 1 [(buf.validate.field).required = true];
+  KnowledgeTrialPlan plan = 2 [(buf.validate.field).required = true];
+}
+
+// 同一批按三路共同登记策略依赖和原截止时间，清退照原请求核对。
+message TrialRoutes {
+  string experiment_id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  repeated TrialBinding bindings = 2 [(buf.validate.field).repeated = {min_items:3,max_items:3}];
+  google.protobuf.Timestamp deadline_at = 3 [(buf.validate.field).required = true];
+}
+
+message TrialBindingReceipt {
+  bool closed = 1;
+  string experiment_id = 2;
+  google.protobuf.Timestamp deadline_at = 3;
 }
 
 message EvalLocation {
@@ -1154,6 +1258,66 @@ message SearchAgentEvidenceRequest {
   AgentKnowledgeScope agent_scope = 5;
 }
 
+// 由 TrialBindingReceipt 派生，供 BindTrialRoutes 使用。
+message BindTrialRoutesResponse {
+  bool closed = 1;
+  string experiment_id = 2;
+  google.protobuf.Timestamp deadline_at = 3;
+}
+
+// 由 TrialRoutes 派生，供 BindTrialRoutes 使用。
+message BindTrialRoutesRequest {
+  string experiment_id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  repeated TrialBinding bindings = 2 [(buf.validate.field).repeated = {min_items:3,max_items:3}];
+  google.protobuf.Timestamp deadline_at = 3 [(buf.validate.field).required = true];
+}
+
+// 由 TrialBindingReceipt 派生，供 CloseTrialRoutes 使用。
+message CloseTrialRoutesResponse {
+  bool closed = 1;
+  string experiment_id = 2;
+  google.protobuf.Timestamp deadline_at = 3;
+}
+
+// 由 TrialRoutes 派生，供 CloseTrialRoutes 使用。
+message CloseTrialRoutesRequest {
+  string experiment_id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  repeated TrialBinding bindings = 2 [(buf.validate.field).repeated = {min_items:3,max_items:3}];
+  google.protobuf.Timestamp deadline_at = 3 [(buf.validate.field).required = true];
+}
+
+// 由 TrialRouteReceipt 派生，供 GetTrialRoute 使用。
+message GetTrialRouteResponse {
+  string operation_id = 1;
+  string state = 2;
+  bool complete = 3;
+  repeated AgentRetrievalStep steps = 4;
+  TrialRouteEvidence evidence = 5;
+}
+
+// 由 TrialRouteKey 派生，供 GetTrialRoute 使用。
+message GetTrialRouteRequest {
+  Consumer consumer = 1 [(buf.validate.field).required = true];
+  string experiment_id = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string item_id = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+}
+
+// 由 TrialRouteReceipt 派生，供 CancelTrialRoute 使用。
+message CancelTrialRouteResponse {
+  string operation_id = 1;
+  string state = 2;
+  bool complete = 3;
+  repeated AgentRetrievalStep steps = 4;
+  TrialRouteEvidence evidence = 5;
+}
+
+// 由 TrialRouteKey 派生，供 CancelTrialRoute 使用。
+message CancelTrialRouteRequest {
+  Consumer consumer = 1 [(buf.validate.field).required = true];
+  string experiment_id = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string item_id = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+}
+
 // 由 KnowledgeTrialPlan 派生，供 PrepareKnowledgeTrial 使用。
 message PrepareKnowledgeTrialResponse {
   string read_snapshot = 1;
@@ -1162,6 +1326,7 @@ message PrepareKnowledgeTrialResponse {
   string policy_digest = 4;
   google.protobuf.Timestamp expires_at = 5;
   KnowledgeTrialLimits limits = 6;
+  TrialRoutePlan route_plan = 7;
 }
 
 // 由 KnowledgeTrialScope 派生，供 PrepareKnowledgeTrial 使用。
@@ -1182,6 +1347,9 @@ message PrepareKnowledgeTrialRequest {
   string item_id = 11 [(buf.validate.field).string.max_bytes = 15];
   // 真实 Agent 工具使用独立授权。调用参数来自模型，限定在合成专库。
   bool agent = 12;
+  // 受托同源对照限已批准的三条路线，均须精确指定已发布查询版。
+  string route = 13 [(buf.validate.field).string = {in:["","lexical","hybrid","rerank"]}];
+  string query_version_id = 14 [(buf.validate.field).string.max_bytes = 15];
 }
 
 // 由 KnowledgeTrialReply 派生，供 ExecuteKnowledgeTrial 使用。
@@ -1195,6 +1363,7 @@ message ExecuteKnowledgeTrialResponse {
   string egress_proof = 5;
   // 仅评测返回，与最终排名一一对应。位置用节点内 Unicode 码点左闭右开区间。
   repeated EvalLocation locations = 6;
+  TrialRouteReceipt route_receipt = 7;
 }
 
 // 由 CheckTrialEgressReply 派生，供 CheckTrialEgress 使用。
