@@ -1313,6 +1313,8 @@ type AgentDraftInput struct {
 	AgentsMd *string `protobuf:"bytes,16,opt,name=agents_md,json=agentsMd,proto3,oneof" json:"agents_md,omitempty"`
 	// 模型允许来源
 	AllowedSources []string `protobuf:"bytes,23,rep,name=allowed_sources,json=allowedSources,proto3" json:"allowed_sources,omitempty"`
+	// 受控知识回答模式，空值为普通问答
+	AnswerMode string `protobuf:"bytes,29,opt,name=answer_mode,json=answerMode,proto3" json:"answer_mode,omitempty"`
 	// 固定的远端应用
 	Application *string `protobuf:"bytes,7,opt,name=application,proto3,oneof" json:"application,omitempty"`
 	// 图标或头像标识
@@ -1331,6 +1333,10 @@ type AgentDraftInput struct {
 	ExecutionMode *string `protobuf:"bytes,3,opt,name=execution_mode,json=executionMode,proto3,oneof" json:"execution_mode,omitempty"`
 	// 运行指令
 	Instruction *string `protobuf:"bytes,8,opt,name=instruction,proto3,oneof" json:"instruction,omitempty"`
+	// 单位版本确认的挂载范围和代次摘要
+	KnowledgeBindings []string `protobuf:"bytes,30,rep,name=knowledge_bindings,json=knowledgeBindings,proto3" json:"knowledge_bindings,omitempty"`
+	// 本轮检索推理上限，零仅允许词法或已核实的零价检索
+	KnowledgeCapMicros int64 `protobuf:"varint,31,opt,name=knowledge_cap_micros,json=knowledgeCapMicros,proto3" json:"knowledge_cap_micros,omitempty"`
 	// 授权委派的本体子智能体绑定 ID 列表
 	OntologyBindingIds []string `protobuf:"bytes,20,rep,name=ontology_binding_ids,json=ontologyBindingIds,proto3" json:"ontology_binding_ids,omitempty"`
 	// 授权发现只读动作的本体领域 ID 列表
@@ -1405,6 +1411,13 @@ func (x *AgentDraftInput) GetAllowedSources() []string {
 	return nil
 }
 
+func (x *AgentDraftInput) GetAnswerMode() string {
+	if x != nil {
+		return x.AnswerMode
+	}
+	return ""
+}
+
 func (x *AgentDraftInput) GetApplication() string {
 	if x != nil && x.Application != nil {
 		return *x.Application
@@ -1466,6 +1479,20 @@ func (x *AgentDraftInput) GetInstruction() string {
 		return *x.Instruction
 	}
 	return ""
+}
+
+func (x *AgentDraftInput) GetKnowledgeBindings() []string {
+	if x != nil {
+		return x.KnowledgeBindings
+	}
+	return nil
+}
+
+func (x *AgentDraftInput) GetKnowledgeCapMicros() int64 {
+	if x != nil {
+		return x.KnowledgeCapMicros
+	}
+	return 0
 }
 
 func (x *AgentDraftInput) GetOntologyBindingIds() []string {
@@ -6057,6 +6084,12 @@ type AgentVersionDetailReply struct {
 	BusinessDisabled bool `protobuf:"varint,26,opt,name=business_disabled,json=businessDisabled,proto3" json:"business_disabled,omitempty"`
 	// 业务资格变更修订
 	EligibilityRevision int64 `protobuf:"varint,27,opt,name=eligibility_revision,json=eligibilityRevision,proto3" json:"eligibility_revision,omitempty"`
+	// 受控知识回答模式，空值为普通问答
+	AnswerMode string `protobuf:"bytes,29,opt,name=answer_mode,json=answerMode,proto3" json:"answer_mode,omitempty"`
+	// 单位版本确认的挂载范围和代次摘要
+	KnowledgeBindings []string `protobuf:"bytes,30,rep,name=knowledge_bindings,json=knowledgeBindings,proto3" json:"knowledge_bindings,omitempty"`
+	// 本轮检索推理上限，零仅允许词法或已核实的零价检索
+	KnowledgeCapMicros int64 `protobuf:"varint,31,opt,name=knowledge_cap_micros,json=knowledgeCapMicros,proto3" json:"knowledge_cap_micros,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -6293,6 +6326,27 @@ func (x *AgentVersionDetailReply) GetEligibilityRevision() int64 {
 	return 0
 }
 
+func (x *AgentVersionDetailReply) GetAnswerMode() string {
+	if x != nil {
+		return x.AnswerMode
+	}
+	return ""
+}
+
+func (x *AgentVersionDetailReply) GetKnowledgeBindings() []string {
+	if x != nil {
+		return x.KnowledgeBindings
+	}
+	return nil
+}
+
+func (x *AgentVersionDetailReply) GetKnowledgeCapMicros() int64 {
+	if x != nil {
+		return x.KnowledgeCapMicros
+	}
+	return 0
+}
+
 func (x *AgentVersionDetailReply) GetCreateTime() *timestamppb.Timestamp {
 	if x != nil {
 		return x.CreateTime
@@ -6457,6 +6511,12 @@ type AgentVersionRowsItem struct {
 	BusinessDisabled bool `protobuf:"varint,26,opt,name=business_disabled,json=businessDisabled,proto3" json:"business_disabled,omitempty"`
 	// 业务资格变更修订
 	EligibilityRevision int64 `protobuf:"varint,27,opt,name=eligibility_revision,json=eligibilityRevision,proto3" json:"eligibility_revision,omitempty"`
+	// 受控知识回答模式，空值为普通问答
+	AnswerMode string `protobuf:"bytes,29,opt,name=answer_mode,json=answerMode,proto3" json:"answer_mode,omitempty"`
+	// 单位版本确认的挂载范围和代次摘要
+	KnowledgeBindings []string `protobuf:"bytes,30,rep,name=knowledge_bindings,json=knowledgeBindings,proto3" json:"knowledge_bindings,omitempty"`
+	// 本轮检索推理上限，零仅允许词法或已核实的零价检索
+	KnowledgeCapMicros int64 `protobuf:"varint,31,opt,name=knowledge_cap_micros,json=knowledgeCapMicros,proto3" json:"knowledge_cap_micros,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -6675,6 +6735,27 @@ func (x *AgentVersionRowsItem) GetBusinessDisabled() bool {
 func (x *AgentVersionRowsItem) GetEligibilityRevision() int64 {
 	if x != nil {
 		return x.EligibilityRevision
+	}
+	return 0
+}
+
+func (x *AgentVersionRowsItem) GetAnswerMode() string {
+	if x != nil {
+		return x.AnswerMode
+	}
+	return ""
+}
+
+func (x *AgentVersionRowsItem) GetKnowledgeBindings() []string {
+	if x != nil {
+		return x.KnowledgeBindings
+	}
+	return nil
+}
+
+func (x *AgentVersionRowsItem) GetKnowledgeCapMicros() int64 {
+	if x != nil {
+		return x.KnowledgeCapMicros
 	}
 	return 0
 }
@@ -7005,6 +7086,10 @@ type ListAgentVersionRequest struct {
 	BusinessDisabled *bool `protobuf:"varint,26,opt,name=business_disabled,json=businessDisabled,proto3,oneof" json:"business_disabled,omitempty"`
 	// 业务资格变更修订
 	EligibilityRevision *int64 `protobuf:"varint,27,opt,name=eligibility_revision,json=eligibilityRevision,proto3,oneof" json:"eligibility_revision,omitempty"`
+	// 受控知识回答模式，空值为普通问答
+	AnswerMode *string `protobuf:"bytes,29,opt,name=answer_mode,json=answerMode,proto3,oneof" json:"answer_mode,omitempty"`
+	// 本轮检索推理上限，零仅允许词法或已核实的零价检索
+	KnowledgeCapMicros *int64 `protobuf:"varint,31,opt,name=knowledge_cap_micros,json=knowledgeCapMicros,proto3,oneof" json:"knowledge_cap_micros,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -7271,6 +7356,20 @@ func (x *ListAgentVersionRequest) GetBusinessDisabled() bool {
 func (x *ListAgentVersionRequest) GetEligibilityRevision() int64 {
 	if x != nil && x.EligibilityRevision != nil {
 		return *x.EligibilityRevision
+	}
+	return 0
+}
+
+func (x *ListAgentVersionRequest) GetAnswerMode() string {
+	if x != nil && x.AnswerMode != nil {
+		return *x.AnswerMode
+	}
+	return ""
+}
+
+func (x *ListAgentVersionRequest) GetKnowledgeCapMicros() int64 {
+	if x != nil && x.KnowledgeCapMicros != nil {
+		return *x.KnowledgeCapMicros
 	}
 	return 0
 }
@@ -26697,6 +26796,10 @@ type ListAgentVersionPortalRequest struct {
 	BusinessDisabled *bool `protobuf:"varint,26,opt,name=business_disabled,json=businessDisabled,proto3,oneof" json:"business_disabled,omitempty"`
 	// 业务资格变更修订
 	EligibilityRevision *int64 `protobuf:"varint,27,opt,name=eligibility_revision,json=eligibilityRevision,proto3,oneof" json:"eligibility_revision,omitempty"`
+	// 受控知识回答模式，空值为普通问答
+	AnswerMode *string `protobuf:"bytes,29,opt,name=answer_mode,json=answerMode,proto3,oneof" json:"answer_mode,omitempty"`
+	// 本轮检索推理上限，零仅允许词法或已核实的零价检索
+	KnowledgeCapMicros *int64 `protobuf:"varint,31,opt,name=knowledge_cap_micros,json=knowledgeCapMicros,proto3,oneof" json:"knowledge_cap_micros,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -26947,6 +27050,20 @@ func (x *ListAgentVersionPortalRequest) GetBusinessDisabled() bool {
 func (x *ListAgentVersionPortalRequest) GetEligibilityRevision() int64 {
 	if x != nil && x.EligibilityRevision != nil {
 		return *x.EligibilityRevision
+	}
+	return 0
+}
+
+func (x *ListAgentVersionPortalRequest) GetAnswerMode() string {
+	if x != nil && x.AnswerMode != nil {
+		return *x.AnswerMode
+	}
+	return ""
+}
+
+func (x *ListAgentVersionPortalRequest) GetKnowledgeCapMicros() int64 {
+	if x != nil && x.KnowledgeCapMicros != nil {
+		return *x.KnowledgeCapMicros
 	}
 	return 0
 }
@@ -27285,6 +27402,12 @@ type AgentVersionPortalDetailReply struct {
 	BusinessDisabled bool `protobuf:"varint,26,opt,name=business_disabled,json=businessDisabled,proto3" json:"business_disabled,omitempty"`
 	// 业务资格变更修订
 	EligibilityRevision int64 `protobuf:"varint,27,opt,name=eligibility_revision,json=eligibilityRevision,proto3" json:"eligibility_revision,omitempty"`
+	// 受控知识回答模式，空值为普通问答
+	AnswerMode string `protobuf:"bytes,29,opt,name=answer_mode,json=answerMode,proto3" json:"answer_mode,omitempty"`
+	// 单位版本确认的挂载范围和代次摘要
+	KnowledgeBindings []string `protobuf:"bytes,30,rep,name=knowledge_bindings,json=knowledgeBindings,proto3" json:"knowledge_bindings,omitempty"`
+	// 本轮检索推理上限，零仅允许词法或已核实的零价检索
+	KnowledgeCapMicros int64 `protobuf:"varint,31,opt,name=knowledge_cap_micros,json=knowledgeCapMicros,proto3" json:"knowledge_cap_micros,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -27515,6 +27638,27 @@ func (x *AgentVersionPortalDetailReply) GetEligibilityRevision() int64 {
 	return 0
 }
 
+func (x *AgentVersionPortalDetailReply) GetAnswerMode() string {
+	if x != nil {
+		return x.AnswerMode
+	}
+	return ""
+}
+
+func (x *AgentVersionPortalDetailReply) GetKnowledgeBindings() []string {
+	if x != nil {
+		return x.KnowledgeBindings
+	}
+	return nil
+}
+
+func (x *AgentVersionPortalDetailReply) GetKnowledgeCapMicros() int64 {
+	if x != nil {
+		return x.KnowledgeCapMicros
+	}
+	return 0
+}
+
 func (x *AgentVersionPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
 	if x != nil {
 		return x.CreateTime
@@ -27658,6 +27802,12 @@ type AgentVersionPortalRowsItem struct {
 	BusinessDisabled bool `protobuf:"varint,26,opt,name=business_disabled,json=businessDisabled,proto3" json:"business_disabled,omitempty"`
 	// 业务资格变更修订
 	EligibilityRevision int64 `protobuf:"varint,27,opt,name=eligibility_revision,json=eligibilityRevision,proto3" json:"eligibility_revision,omitempty"`
+	// 受控知识回答模式，空值为普通问答
+	AnswerMode string `protobuf:"bytes,29,opt,name=answer_mode,json=answerMode,proto3" json:"answer_mode,omitempty"`
+	// 单位版本确认的挂载范围和代次摘要
+	KnowledgeBindings []string `protobuf:"bytes,30,rep,name=knowledge_bindings,json=knowledgeBindings,proto3" json:"knowledge_bindings,omitempty"`
+	// 本轮检索推理上限，零仅允许词法或已核实的零价检索
+	KnowledgeCapMicros int64 `protobuf:"varint,31,opt,name=knowledge_cap_micros,json=knowledgeCapMicros,proto3" json:"knowledge_cap_micros,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -27870,6 +28020,27 @@ func (x *AgentVersionPortalRowsItem) GetBusinessDisabled() bool {
 func (x *AgentVersionPortalRowsItem) GetEligibilityRevision() int64 {
 	if x != nil {
 		return x.EligibilityRevision
+	}
+	return 0
+}
+
+func (x *AgentVersionPortalRowsItem) GetAnswerMode() string {
+	if x != nil {
+		return x.AnswerMode
+	}
+	return ""
+}
+
+func (x *AgentVersionPortalRowsItem) GetKnowledgeBindings() []string {
+	if x != nil {
+		return x.KnowledgeBindings
+	}
+	return nil
+}
+
+func (x *AgentVersionPortalRowsItem) GetKnowledgeCapMicros() int64 {
+	if x != nil {
+		return x.KnowledgeCapMicros
 	}
 	return 0
 }
@@ -34923,10 +35094,12 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"1\n" +
 	"\x11MultiAgentRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xe2\v\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xff\f\n" +
 	"\x0fAgentDraftInput\x12+\n" +
 	"\tagents_md\x18\x10 \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x04H\x00R\bagentsMd\x88\x01\x01\x12'\n" +
-	"\x0fallowed_sources\x18\x17 \x03(\tR\x0eallowedSources\x12/\n" +
+	"\x0fallowed_sources\x18\x17 \x03(\tR\x0eallowedSources\x12:\n" +
+	"\vanswer_mode\x18\x1d \x01(\tB\x19\xbaH\x16r\x14R\x00R\x06strictR\benhancedR\n" +
+	"answerMode\x12/\n" +
 	"\vapplication\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01H\x01R\vapplication\x88\x01\x01\x12%\n" +
 	"\x06avatar\x18\v \x01(\tB\b\xbaH\x05r\x03(\x80\x04H\x02R\x06avatar\x88\x01\x01\x12(\n" +
 	"\bcategory\x18\f \x01(\tB\a\xbaH\x04r\x02(@H\x03R\bcategory\x88\x01\x01\x129\n" +
@@ -34937,7 +35110,9 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\fenable_a2_ui\x18\x15 \x01(\bH\aR\n" +
 	"enableA2Ui\x88\x01\x01\x12X\n" +
 	"\x0eexecution_mode\x18\x03 \x01(\tB,\xbaH)r'R\x00R\fmodel_directR\x0eexternal_agentR\x05agentH\bR\rexecutionMode\x88\x01\x01\x120\n" +
-	"\vinstruction\x18\b \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x04H\tR\vinstruction\x88\x01\x01\x120\n" +
+	"\vinstruction\x18\b \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x04H\tR\vinstruction\x88\x01\x01\x12-\n" +
+	"\x12knowledge_bindings\x18\x1e \x03(\tR\x11knowledgeBindings\x120\n" +
+	"\x14knowledge_cap_micros\x18\x1f \x01(\x03R\x12knowledgeCapMicros\x120\n" +
 	"\x14ontology_binding_ids\x18\x14 \x03(\tR\x12ontologyBindingIds\x12.\n" +
 	"\x13ontology_domain_ids\x18\x13 \x03(\tR\x11ontologyDomainIds\x126\n" +
 	"\x0fopening_message\x18\r \x01(\tB\b\xbaH\x05r\x03\x18\xd0\x0fH\n" +
@@ -35386,7 +35561,7 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x14OneAgentSkillRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x16MultiAgentSkillRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xce\x0e\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd0\x0f\n" +
 	"\x17AgentVersionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\bagent_id\x18\x02 \x01(\tR\aagentId\x12*\n" +
@@ -35420,7 +35595,11 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"operations\x18\x19 \x03(\tR\n" +
 	"operations\x12+\n" +
 	"\x11business_disabled\x18\x1a \x01(\bR\x10businessDisabled\x121\n" +
-	"\x14eligibility_revision\x18\x1b \x01(\x03R\x13eligibilityRevision\x12<\n" +
+	"\x14eligibility_revision\x18\x1b \x01(\x03R\x13eligibilityRevision\x12\x1f\n" +
+	"\vanswer_mode\x18\x1d \x01(\tR\n" +
+	"answerMode\x12-\n" +
+	"\x12knowledge_bindings\x18\x1e \x03(\tR\x11knowledgeBindings\x120\n" +
+	"\x14knowledge_cap_micros\x18\x1f \x01(\x03R\x12knowledgeCapMicros\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -35454,7 +35633,7 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x11_updater_by_staffB\x15\n" +
 	"\x13_published_by_staff\"S\n" +
 	"\x16AgentVersionMultiReply\x129\n" +
-	"\x04data\x18\x01 \x03(\v2%.shared.ai.v1.AgentVersionDetailReplyR\x04data\"\xe4\r\n" +
+	"\x04data\x18\x01 \x03(\v2%.shared.ai.v1.AgentVersionDetailReplyR\x04data\"\xe6\x0e\n" +
 	"\x14AgentVersionRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\bagent_id\x18\x02 \x01(\tR\aagentId\x12*\n" +
@@ -35486,7 +35665,11 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"operations\x18\x19 \x03(\tR\n" +
 	"operations\x12+\n" +
 	"\x11business_disabled\x18\x1a \x01(\bR\x10businessDisabled\x121\n" +
-	"\x14eligibility_revision\x18\x1b \x01(\x03R\x13eligibilityRevision\x12<\n" +
+	"\x14eligibility_revision\x18\x1b \x01(\x03R\x13eligibilityRevision\x12\x1f\n" +
+	"\vanswer_mode\x18\x1d \x01(\tR\n" +
+	"answerMode\x12-\n" +
+	"\x12knowledge_bindings\x18\x1e \x03(\tR\x11knowledgeBindings\x120\n" +
+	"\x14knowledge_cap_micros\x18\x1f \x01(\x03R\x12knowledgeCapMicros\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -35529,7 +35712,7 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x18MultiAgentVersionRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xc2\x1e\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xc8\x1f\n" +
 	"\x17ListAgentVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1e\n" +
 	"\bagent_id\x18\x02 \x01(\tH\x01R\aagentId\x88\x01\x01\x12*\n" +
@@ -35555,21 +35738,24 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"enableA2Ui\x88\x01\x01\x127\n" +
 	"\x15deployment_version_id\x18\x16 \x01(\tH\x11R\x13deploymentVersionId\x88\x01\x01\x120\n" +
 	"\x11business_disabled\x18\x1a \x01(\bH\x12R\x10businessDisabled\x88\x01\x01\x126\n" +
-	"\x14eligibility_revision\x18\x1b \x01(\x03H\x13R\x13eligibilityRevision\x88\x01\x01\x12<\n" +
+	"\x14eligibility_revision\x18\x1b \x01(\x03H\x13R\x13eligibilityRevision\x88\x01\x01\x12$\n" +
+	"\vanswer_mode\x18\x1d \x01(\tH\x14R\n" +
+	"answerMode\x88\x01\x01\x125\n" +
+	"\x14knowledge_cap_micros\x18\x1f \x01(\x03H\x15R\x12knowledgeCapMicros\x88\x01\x01\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"updateTime\x12\x1a\n" +
-	"\x05title\x18\xdb\x01 \x01(\tH\x14R\x05title\x88\x01\x01\x12.\n" +
-	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x15R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
-	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x16R\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
-	"\brevision\x18\xef\x01 \x01(\x03H\x17R\brevision\x88\x01\x01\x12A\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x16R\x05title\x88\x01\x01\x12.\n" +
+	"\x10creator_by_staff\x18\xdc\x01 \x01(\tH\x17R\x0ecreatorByStaff\x88\x01\x01\x12.\n" +
+	"\x10updater_by_staff\x18\xdd\x01 \x01(\tH\x18R\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
+	"\brevision\x18\xef\x01 \x01(\x03H\x19R\brevision\x88\x01\x01\x12A\n" +
 	"\x06status\x18\xf0\x01 \x01(\tB#\xbaH r\x1eR\x05draftR\tpublishedR\n" +
-	"deprecatedH\x18R\x06status\x88\x01\x01\x12'\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tH\x19R\vcontentHash\x88\x01\x01\x12B\n" +
+	"deprecatedH\x1aR\x06status\x88\x01\x01\x12'\n" +
+	"\fcontent_hash\x18\xf1\x01 \x01(\tH\x1bR\vcontentHash\x88\x01\x01\x12B\n" +
 	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\x122\n" +
-	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x1aR\x10publishedByStaff\x88\x01\x01\x12\x1b\n" +
-	"\x06id_not\x18\x88\x04 \x01(\tH\x1bR\x05idNot\x88\x01\x01\x12\x14\n" +
+	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x1cR\x10publishedByStaff\x88\x01\x01\x12\x1b\n" +
+	"\x06id_not\x18\x88\x04 \x01(\tH\x1dR\x05idNot\x88\x01\x01\x12\x14\n" +
 	"\x05id_in\x18\x89\x04 \x03(\tR\x04idIn\x12\x1b\n" +
 	"\tid_not_in\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1f\n" +
 	"\vagent_id_in\x18\x9d\x04 \x03(\tR\tagentIdIn\x12%\n" +
@@ -35584,23 +35770,23 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0eupdate_time_lt\x18\xc1# \x01(\v2\x1a.google.protobuf.TimestampR\fupdateTimeLt\x12C\n" +
 	"\x0fupdate_time_lte\x18\xc2# \x01(\v2\x1a.google.protobuf.TimestampR\rupdateTimeLte\x12#\n" +
 	"\n" +
-	"title_like\x18\x97& \x01(\tH\x1cR\ttitleLike\x88\x01\x01\x12*\n" +
-	"\x0etitle_not_like\x18\x98& \x01(\tH\x1dR\ftitleNotLike\x88\x01\x01\x125\n" +
-	"\x14creator_by_staff_not\x18\xa4& \x01(\tH\x1eR\x11creatorByStaffNot\x88\x01\x01\x12.\n" +
+	"title_like\x18\x97& \x01(\tH\x1eR\ttitleLike\x88\x01\x01\x12*\n" +
+	"\x0etitle_not_like\x18\x98& \x01(\tH\x1fR\ftitleNotLike\x88\x01\x01\x125\n" +
+	"\x14creator_by_staff_not\x18\xa4& \x01(\tH R\x11creatorByStaffNot\x88\x01\x01\x12.\n" +
 	"\x13creator_by_staff_in\x18\xa5& \x03(\tR\x10creatorByStaffIn\x125\n" +
 	"\x17creator_by_staff_not_in\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x125\n" +
-	"\x14updater_by_staff_not\x18\xb8& \x01(\tH\x1fR\x11updaterByStaffNot\x88\x01\x01\x12.\n" +
+	"\x14updater_by_staff_not\x18\xb8& \x01(\tH!R\x11updaterByStaffNot\x88\x01\x01\x12.\n" +
 	"\x13updater_by_staff_in\x18\xb9& \x03(\tR\x10updaterByStaffIn\x125\n" +
 	"\x17updater_by_staff_not_in\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
 	"\vrevision_in\x18\xa1) \x03(\x03R\n" +
 	"revisionIn\x12'\n" +
 	"\x0frevision_not_in\x18\xa2) \x03(\x03R\rrevisionNotIn\x12%\n" +
-	"\vrevision_gt\x18\xa3) \x01(\x03H R\n" +
+	"\vrevision_gt\x18\xa3) \x01(\x03H\"R\n" +
 	"revisionGt\x88\x01\x01\x12'\n" +
-	"\frevision_gte\x18\xa4) \x01(\x03H!R\vrevisionGte\x88\x01\x01\x12%\n" +
-	"\vrevision_lt\x18\xa5) \x01(\x03H\"R\n" +
+	"\frevision_gte\x18\xa4) \x01(\x03H#R\vrevisionGte\x88\x01\x01\x12%\n" +
+	"\vrevision_lt\x18\xa5) \x01(\x03H$R\n" +
 	"revisionLt\x88\x01\x01\x12'\n" +
-	"\frevision_lte\x18\xa6) \x01(\x03H#R\vrevisionLte\x88\x01\x01\x12\x1c\n" +
+	"\frevision_lte\x18\xa6) \x01(\x03H%R\vrevisionLte\x88\x01\x01\x12\x1c\n" +
 	"\tstatus_in\x18\xb5) \x03(\tR\bstatusIn\x12#\n" +
 	"\rstatus_not_in\x18\xb6) \x03(\tR\vstatusNotIn\x12'\n" +
 	"\x0fcontent_hash_in\x18\xc9) \x03(\tR\rcontentHashIn\x12G\n" +
@@ -35608,9 +35794,9 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x12published_time_gte\x18\xe0) \x01(\v2\x1a.google.protobuf.TimestampR\x10publishedTimeGte\x12G\n" +
 	"\x11published_time_lt\x18\xe1) \x01(\v2\x1a.google.protobuf.TimestampR\x0fpublishedTimeLt\x12I\n" +
 	"\x12published_time_lte\x18\xe2) \x01(\v2\x1a.google.protobuf.TimestampR\x10publishedTimeLte\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H$R\x04page\x88\x01\x01\x12,\n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H&R\x04page\x88\x01\x01\x12,\n" +
 	"\tpage_size\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H%R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H'R\bpageSize\x88\x01\x01\x126\n" +
 	"\n" +
 	"sort_order\x18i \x03(\v2\x17.apicommon.v1.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
@@ -35633,7 +35819,9 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\r_enable_a2_uiB\x18\n" +
 	"\x16_deployment_version_idB\x14\n" +
 	"\x12_business_disabledB\x17\n" +
-	"\x15_eligibility_revisionB\b\n" +
+	"\x15_eligibility_revisionB\x0e\n" +
+	"\f_answer_modeB\x17\n" +
+	"\x15_knowledge_cap_microsB\b\n" +
 	"\x06_titleB\x13\n" +
 	"\x11_creator_by_staffB\x13\n" +
 	"\x11_updater_by_staffB\v\n" +
@@ -37724,7 +37912,7 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\xd0\x1a\n" +
+	"totalPages\"\xd6\x1b\n" +
 	"\x1dListAgentVersionPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1e\n" +
 	"\bagent_id\x18\x02 \x01(\tH\x01R\aagentId\x88\x01\x01\x12*\n" +
@@ -37750,19 +37938,22 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"enableA2Ui\x88\x01\x01\x127\n" +
 	"\x15deployment_version_id\x18\x16 \x01(\tH\x11R\x13deploymentVersionId\x88\x01\x01\x120\n" +
 	"\x11business_disabled\x18\x1a \x01(\bH\x12R\x10businessDisabled\x88\x01\x01\x126\n" +
-	"\x14eligibility_revision\x18\x1b \x01(\x03H\x13R\x13eligibilityRevision\x88\x01\x01\x12<\n" +
+	"\x14eligibility_revision\x18\x1b \x01(\x03H\x13R\x13eligibilityRevision\x88\x01\x01\x12$\n" +
+	"\vanswer_mode\x18\x1d \x01(\tH\x14R\n" +
+	"answerMode\x88\x01\x01\x125\n" +
+	"\x14knowledge_cap_micros\x18\x1f \x01(\x03H\x15R\x12knowledgeCapMicros\x88\x01\x01\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"updateTime\x12\x1a\n" +
-	"\x05title\x18\xdb\x01 \x01(\tH\x14R\x05title\x88\x01\x01\x12 \n" +
-	"\brevision\x18\xef\x01 \x01(\x03H\x15R\brevision\x88\x01\x01\x12A\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x16R\x05title\x88\x01\x01\x12 \n" +
+	"\brevision\x18\xef\x01 \x01(\x03H\x17R\brevision\x88\x01\x01\x12A\n" +
 	"\x06status\x18\xf0\x01 \x01(\tB#\xbaH r\x1eR\x05draftR\tpublishedR\n" +
-	"deprecatedH\x16R\x06status\x88\x01\x01\x12'\n" +
-	"\fcontent_hash\x18\xf1\x01 \x01(\tH\x17R\vcontentHash\x88\x01\x01\x12B\n" +
+	"deprecatedH\x18R\x06status\x88\x01\x01\x12'\n" +
+	"\fcontent_hash\x18\xf1\x01 \x01(\tH\x19R\vcontentHash\x88\x01\x01\x12B\n" +
 	"\x0epublished_time\x18\xf2\x01 \x01(\v2\x1a.google.protobuf.TimestampR\rpublishedTime\x122\n" +
-	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x18R\x10publishedByStaff\x88\x01\x01\x12\x1b\n" +
-	"\x06id_not\x18\x88\x04 \x01(\tH\x19R\x05idNot\x88\x01\x01\x12\x14\n" +
+	"\x12published_by_staff\x18\xf3\x01 \x01(\tH\x1aR\x10publishedByStaff\x88\x01\x01\x12\x1b\n" +
+	"\x06id_not\x18\x88\x04 \x01(\tH\x1bR\x05idNot\x88\x01\x01\x12\x14\n" +
 	"\x05id_in\x18\x89\x04 \x03(\tR\x04idIn\x12\x1b\n" +
 	"\tid_not_in\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1f\n" +
 	"\vagent_id_in\x18\x9d\x04 \x03(\tR\tagentIdIn\x12%\n" +
@@ -37777,17 +37968,17 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0eupdate_time_lt\x18\xc1# \x01(\v2\x1a.google.protobuf.TimestampR\fupdateTimeLt\x12C\n" +
 	"\x0fupdate_time_lte\x18\xc2# \x01(\v2\x1a.google.protobuf.TimestampR\rupdateTimeLte\x12#\n" +
 	"\n" +
-	"title_like\x18\x97& \x01(\tH\x1aR\ttitleLike\x88\x01\x01\x12*\n" +
-	"\x0etitle_not_like\x18\x98& \x01(\tH\x1bR\ftitleNotLike\x88\x01\x01\x12 \n" +
+	"title_like\x18\x97& \x01(\tH\x1cR\ttitleLike\x88\x01\x01\x12*\n" +
+	"\x0etitle_not_like\x18\x98& \x01(\tH\x1dR\ftitleNotLike\x88\x01\x01\x12 \n" +
 	"\vrevision_in\x18\xa1) \x03(\x03R\n" +
 	"revisionIn\x12'\n" +
 	"\x0frevision_not_in\x18\xa2) \x03(\x03R\rrevisionNotIn\x12%\n" +
-	"\vrevision_gt\x18\xa3) \x01(\x03H\x1cR\n" +
+	"\vrevision_gt\x18\xa3) \x01(\x03H\x1eR\n" +
 	"revisionGt\x88\x01\x01\x12'\n" +
-	"\frevision_gte\x18\xa4) \x01(\x03H\x1dR\vrevisionGte\x88\x01\x01\x12%\n" +
-	"\vrevision_lt\x18\xa5) \x01(\x03H\x1eR\n" +
+	"\frevision_gte\x18\xa4) \x01(\x03H\x1fR\vrevisionGte\x88\x01\x01\x12%\n" +
+	"\vrevision_lt\x18\xa5) \x01(\x03H R\n" +
 	"revisionLt\x88\x01\x01\x12'\n" +
-	"\frevision_lte\x18\xa6) \x01(\x03H\x1fR\vrevisionLte\x88\x01\x01\x12\x1c\n" +
+	"\frevision_lte\x18\xa6) \x01(\x03H!R\vrevisionLte\x88\x01\x01\x12\x1c\n" +
 	"\tstatus_in\x18\xb5) \x03(\tR\bstatusIn\x12#\n" +
 	"\rstatus_not_in\x18\xb6) \x03(\tR\vstatusNotIn\x12'\n" +
 	"\x0fcontent_hash_in\x18\xc9) \x03(\tR\rcontentHashIn\x12G\n" +
@@ -37795,9 +37986,9 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x12published_time_gte\x18\xe0) \x01(\v2\x1a.google.protobuf.TimestampR\x10publishedTimeGte\x12G\n" +
 	"\x11published_time_lt\x18\xe1) \x01(\v2\x1a.google.protobuf.TimestampR\x0fpublishedTimeLt\x12I\n" +
 	"\x12published_time_lte\x18\xe2) \x01(\v2\x1a.google.protobuf.TimestampR\x10publishedTimeLte\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H R\x04page\x88\x01\x01\x12,\n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\"R\x04page\x88\x01\x01\x12,\n" +
 	"\tpage_size\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H!R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H#R\bpageSize\x88\x01\x01\x126\n" +
 	"\n" +
 	"sort_order\x18i \x03(\v2\x17.apicommon.v1.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
@@ -37820,7 +38011,9 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\r_enable_a2_uiB\x18\n" +
 	"\x16_deployment_version_idB\x14\n" +
 	"\x12_business_disabledB\x17\n" +
-	"\x15_eligibility_revisionB\b\n" +
+	"\x15_eligibility_revisionB\x0e\n" +
+	"\f_answer_modeB\x17\n" +
+	"\x15_knowledge_cap_microsB\b\n" +
 	"\x06_titleB\v\n" +
 	"\t_revisionB\t\n" +
 	"\a_statusB\x0f\n" +
@@ -37835,7 +38028,7 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\r_revision_lteB\a\n" +
 	"\x05_pageB\f\n" +
 	"\n" +
-	"_page_size\"\xff\f\n" +
+	"_page_size\"\x81\x0e\n" +
 	"\x1dAgentVersionPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\bagent_id\x18\x02 \x01(\tR\aagentId\x12*\n" +
@@ -37869,7 +38062,11 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"operations\x18\x19 \x03(\tR\n" +
 	"operations\x12+\n" +
 	"\x11business_disabled\x18\x1a \x01(\bR\x10businessDisabled\x121\n" +
-	"\x14eligibility_revision\x18\x1b \x01(\x03R\x13eligibilityRevision\x12<\n" +
+	"\x14eligibility_revision\x18\x1b \x01(\x03R\x13eligibilityRevision\x12\x1f\n" +
+	"\vanswer_mode\x18\x1d \x01(\tR\n" +
+	"answerMode\x12-\n" +
+	"\x12knowledge_bindings\x18\x1e \x03(\tR\x11knowledgeBindings\x120\n" +
+	"\x14knowledge_cap_micros\x18\x1f \x01(\x03R\x12knowledgeCapMicros\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -37897,7 +38094,7 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\r_enable_a2_uiB\x18\n" +
 	"\x16_deployment_version_id\"_\n" +
 	"\x1cAgentVersionPortalMultiReply\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2+.shared.ai.v1.AgentVersionPortalDetailReplyR\x04data\"\x95\f\n" +
+	"\x04data\x18\x01 \x03(\v2+.shared.ai.v1.AgentVersionPortalDetailReplyR\x04data\"\x97\r\n" +
 	"\x1aAgentVersionPortalRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\bagent_id\x18\x02 \x01(\tR\aagentId\x12*\n" +
@@ -37929,7 +38126,11 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"operations\x18\x19 \x03(\tR\n" +
 	"operations\x12+\n" +
 	"\x11business_disabled\x18\x1a \x01(\bR\x10businessDisabled\x121\n" +
-	"\x14eligibility_revision\x18\x1b \x01(\x03R\x13eligibilityRevision\x12<\n" +
+	"\x14eligibility_revision\x18\x1b \x01(\x03R\x13eligibilityRevision\x12\x1f\n" +
+	"\vanswer_mode\x18\x1d \x01(\tR\n" +
+	"answerMode\x12-\n" +
+	"\x12knowledge_bindings\x18\x1e \x03(\tR\x11knowledgeBindings\x120\n" +
+	"\x14knowledge_cap_micros\x18\x1f \x01(\x03R\x12knowledgeCapMicros\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +

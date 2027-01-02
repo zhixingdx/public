@@ -189,6 +189,7 @@ const OperationAiTenantServiceRenameMyConversation = "/shared.ai.v1.AiTenantServ
 const OperationAiTenantServiceReplaceAiWorkflowDraftContent = "/shared.ai.v1.AiTenantService/ReplaceAiWorkflowDraftContent"
 const OperationAiTenantServiceReplaceProviderDraftContent = "/shared.ai.v1.AiTenantService/ReplaceProviderDraftContent"
 const OperationAiTenantServiceReplaceSkillDraftContent = "/shared.ai.v1.AiTenantService/ReplaceSkillDraftContent"
+const OperationAiTenantServiceResolveMyMessageReference = "/shared.ai.v1.AiTenantService/ResolveMyMessageReference"
 const OperationAiTenantServiceResolveReportedSubmission = "/shared.ai.v1.AiTenantService/ResolveReportedSubmission"
 const OperationAiTenantServiceRestoreAgent = "/shared.ai.v1.AiTenantService/RestoreAgent"
 const OperationAiTenantServiceRestoreAiWorkflow = "/shared.ai.v1.AiTenantService/RestoreAiWorkflow"
@@ -755,6 +756,9 @@ type AiTenantServiceHTTPServer interface {
 	// ReplaceSkillDraftContent 替换AI技能草稿正文
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReplaceSkillDraftContent(context.Context, *AiTenantServiceReplaceSkillDraftContentRequest) (*AiTenantServiceReplaceSkillDraftContentResponse, error)
+	// ResolveMyMessageReference 只复核本人原消息实际使用的一个资料片段。知识库独立核对原文权限。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ResolveMyMessageReference(context.Context, *AiTenantServiceResolveMyMessageReferenceRequest) (*AiTenantServiceResolveMyMessageReferenceResponse, error)
 	// ResolveReportedSubmission 诊断员按员工主动提供的受理号精确查找可诊断的运行。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ResolveReportedSubmission(context.Context, *AiTenantServiceResolveReportedSubmissionRequest) (*AiTenantServiceResolveReportedSubmissionResponse, error)
@@ -1092,6 +1096,7 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/agentFavorites/{publication_id}:set", _AiTenantService_SetMyAgentFavorite0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/agents:run", _AiTenantService_RunMyAgent0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/plazaAgents:run", _AiTenantService_RunPlazaAgent1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/messages:resolveReference", _AiTenantService_ResolveMyMessageReference0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/artifacts:publishFromMessage", _AiTenantService_PublishMyMessageArtifact0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/artifacts:list", _AiTenantService_ListMyArtifacts0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/tenant/v1/shared/ai/me/artifacts/{id}", _AiTenantService_GetMyArtifact0_HTTP_Handler(srv))
@@ -4737,6 +4742,25 @@ func _AiTenantService_RunPlazaAgent1_HTTP_Handler(srv AiTenantServiceHTTPServer)
 	}
 }
 
+func _AiTenantService_ResolveMyMessageReference0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceResolveMyMessageReferenceRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceResolveMyMessageReference)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResolveMyMessageReference(ctx, req.(*AiTenantServiceResolveMyMessageReferenceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceResolveMyMessageReferenceResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _AiTenantService_PublishMyMessageArtifact0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AiTenantServicePublishMyMessageArtifactRequest
@@ -6134,6 +6158,9 @@ type AiTenantServiceHTTPClient interface {
 	// ReplaceSkillDraftContent 替换AI技能草稿正文
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ReplaceSkillDraftContent(ctx context.Context, req *AiTenantServiceReplaceSkillDraftContentRequest, opts ...http.CallOption) (rsp *AiTenantServiceReplaceSkillDraftContentResponse, err error)
+	// ResolveMyMessageReference 只复核本人原消息实际使用的一个资料片段。知识库独立核对原文权限。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ResolveMyMessageReference(ctx context.Context, req *AiTenantServiceResolveMyMessageReferenceRequest, opts ...http.CallOption) (rsp *AiTenantServiceResolveMyMessageReferenceResponse, err error)
 	// ResolveReportedSubmission 诊断员按员工主动提供的受理号精确查找可诊断的运行。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ResolveReportedSubmission(ctx context.Context, req *AiTenantServiceResolveReportedSubmissionRequest, opts ...http.CallOption) (rsp *AiTenantServiceResolveReportedSubmissionResponse, err error)
@@ -9513,6 +9540,25 @@ func (c *AiTenantServiceHTTPClientImpl) ReplaceSkillDraftContent(ctx context.Con
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "PUT", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ResolveMyMessageReference 只复核本人原消息实际使用的一个资料片段。知识库独立核对原文权限。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) ResolveMyMessageReference(ctx context.Context, in *AiTenantServiceResolveMyMessageReferenceRequest, opts ...http.CallOption) (*AiTenantServiceResolveMyMessageReferenceResponse, error) {
+	var out AiTenantServiceResolveMyMessageReferenceResponse
+	pattern := "/api/tenant/v1/shared/ai/me/messages:resolveReference"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceResolveMyMessageReference),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

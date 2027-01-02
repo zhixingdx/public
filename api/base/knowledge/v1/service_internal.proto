@@ -3,10 +3,65 @@ syntax = "proto3";
 package base.knowledge.v1;
 
 import "apicommon/v1/access.proto";
+import "base/knowledge/v1/message_agent_retrieval.proto";
 import "base/knowledge/v1/message_knowledge.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/knowledge/v1;knowledgev1";
 service KnowledgeInternalService {
+  // 无原文的知识问答能力检查。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc InspectAgentKnowledge(InspectAgentKnowledgeRequest) returns (InspectAgentKnowledgeResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
+  // 限定本单位员工按原计划、引用与片段摘要核对原文。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc ResolveAgentCitation(ResolveAgentCitationRequest) returns (ResolveAgentCitationResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
+  // 受理后冻结授权与模型上限，不占款。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc PrepareAgentRetrieval(PrepareAgentRetrievalRequest) returns (PrepareAgentRetrievalResponse) {
+    option idempotency_level = IDEMPOTENT;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
+  // 首次领取后按原意图调用模型，不重放已受理的执行。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc ExecuteAgentRetrieval(ExecuteAgentRetrievalRequest) returns (ExecuteAgentRetrievalResponse) {
+    option idempotency_level = IDEMPOTENT;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
+  // 只核对原计划及原始费用凭证，不重取证据。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc GetAgentRetrieval(GetAgentRetrievalRequest) returns (GetAgentRetrievalResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
+  // 关闭后续派发，由原身份按原单申请取消。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc CancelAgentRetrieval(CancelAgentRetrievalRequest) returns (CancelAgentRetrievalResponse) {
+    option idempotency_level = IDEMPOTENT;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
   // 仅内网 gRPC，受托服务按经核验的当前主体查询可用库。
   // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
   rpc ListServiceLibraries(ListServiceLibrariesRequest) returns (ListServiceLibrariesResponse) {

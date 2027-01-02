@@ -199,6 +199,14 @@ message AgentDraftInput {
   optional string agents_md = 16 [(buf.validate.field).string = {max_len: 65536}];
   // 模型允许来源
   repeated string allowed_sources = 23;
+  // 受控知识回答模式，空值为普通问答
+  string answer_mode = 29 [(buf.validate.field).string = {
+    in: [
+      "",
+      "strict",
+      "enhanced"
+    ]
+  }];
   // 固定的远端应用
   optional string application = 7 [(buf.validate.field).string = {max_bytes: 255}];
   // 图标或头像标识
@@ -224,6 +232,10 @@ message AgentDraftInput {
   }];
   // 运行指令
   optional string instruction = 8 [(buf.validate.field).string = {max_len: 65536}];
+  // 单位版本确认的挂载范围和代次摘要
+  repeated string knowledge_bindings = 30;
+  // 本轮检索推理上限，零仅允许词法或已核实的零价检索
+  int64 knowledge_cap_micros = 31;
   // 授权委派的本体子智能体绑定 ID 列表
   repeated string ontology_binding_ids = 20;
   // 授权发现只读动作的本体领域 ID 列表
@@ -940,6 +952,12 @@ message AgentVersionDetailReply {
   bool business_disabled = 26;
   // 业务资格变更修订
   int64 eligibility_revision = 27;
+  // 受控知识回答模式，空值为普通问答
+  string answer_mode = 29;
+  // 单位版本确认的挂载范围和代次摘要
+  repeated string knowledge_bindings = 30;
+  // 本轮检索推理上限，零仅允许词法或已核实的零价检索
+  int64 knowledge_cap_micros = 31;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -1014,6 +1032,12 @@ message AgentVersionRowsItem {
   bool business_disabled = 26;
   // 业务资格变更修订
   int64 eligibility_revision = 27;
+  // 受控知识回答模式，空值为普通问答
+  string answer_mode = 29;
+  // 单位版本确认的挂载范围和代次摘要
+  repeated string knowledge_bindings = 30;
+  // 本轮检索推理上限，零仅允许词法或已核实的零价检索
+  int64 knowledge_cap_micros = 31;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -1102,6 +1126,10 @@ message ListAgentVersionRequest {
   optional bool business_disabled = 26;
   // 业务资格变更修订
   optional int64 eligibility_revision = 27;
+  // 受控知识回答模式，空值为普通问答
+  optional string answer_mode = 29;
+  // 本轮检索推理上限，零仅允许词法或已核实的零价检索
+  optional int64 knowledge_cap_micros = 31;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -4474,6 +4502,10 @@ message ListAgentVersionPortalRequest {
   optional bool business_disabled = 26;
   // 业务资格变更修订
   optional int64 eligibility_revision = 27;
+  // 受控知识回答模式，空值为普通问答
+  optional string answer_mode = 29;
+  // 本轮检索推理上限，零仅允许词法或已核实的零价检索
+  optional int64 knowledge_cap_micros = 31;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -4619,6 +4651,12 @@ message AgentVersionPortalDetailReply {
   bool business_disabled = 26;
   // 业务资格变更修订
   int64 eligibility_revision = 27;
+  // 受控知识回答模式，空值为普通问答
+  string answer_mode = 29;
+  // 单位版本确认的挂载范围和代次摘要
+  repeated string knowledge_bindings = 30;
+  // 本轮检索推理上限，零仅允许词法或已核实的零价检索
+  int64 knowledge_cap_micros = 31;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -4687,6 +4725,12 @@ message AgentVersionPortalRowsItem {
   bool business_disabled = 26;
   // 业务资格变更修订
   int64 eligibility_revision = 27;
+  // 受控知识回答模式，空值为普通问答
+  string answer_mode = 29;
+  // 单位版本确认的挂载范围和代次摘要
+  repeated string knowledge_bindings = 30;
+  // 本轮检索推理上限，零仅允许词法或已核实的零价检索
+  int64 knowledge_cap_micros = 31;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间

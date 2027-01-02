@@ -21,6 +21,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	ModelInternalService_CheckKnowledgeCharges_FullMethodName      = "/base.model.v1.ModelInternalService/CheckKnowledgeCharges"
 	ModelInternalService_OpenCallScope_FullMethodName              = "/base.model.v1.ModelInternalService/OpenCallScope"
 	ModelInternalService_BindScopeStep_FullMethodName              = "/base.model.v1.ModelInternalService/BindScopeStep"
 	ModelInternalService_CloseCallScope_FullMethodName             = "/base.model.v1.ModelInternalService/CloseCallScope"
@@ -49,6 +50,9 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ModelInternalServiceClient interface {
+	// 只允许原始正式生成和检索工作负载分别核验本次操作的完整原单。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CheckKnowledgeCharges(ctx context.Context, in *CheckKnowledgeChargesRequest, opts ...grpc.CallOption) (*CheckKnowledgeChargesResponse, error)
 	// 按登记方原单冻结可派发步骤。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	OpenCallScope(ctx context.Context, in *OpenCallScopeRequest, opts ...grpc.CallOption) (*OpenCallScopeResponse, error)
@@ -123,6 +127,16 @@ type modelInternalServiceClient struct {
 
 func NewModelInternalServiceClient(cc grpc.ClientConnInterface) ModelInternalServiceClient {
 	return &modelInternalServiceClient{cc}
+}
+
+func (c *modelInternalServiceClient) CheckKnowledgeCharges(ctx context.Context, in *CheckKnowledgeChargesRequest, opts ...grpc.CallOption) (*CheckKnowledgeChargesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckKnowledgeChargesResponse)
+	err := c.cc.Invoke(ctx, ModelInternalService_CheckKnowledgeCharges_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *modelInternalServiceClient) OpenCallScope(ctx context.Context, in *OpenCallScopeRequest, opts ...grpc.CallOption) (*OpenCallScopeResponse, error) {
@@ -373,6 +387,9 @@ func (c *modelInternalServiceClient) CancelCall(ctx context.Context, in *CancelC
 // All implementations must embed UnimplementedModelInternalServiceServer
 // for forward compatibility.
 type ModelInternalServiceServer interface {
+	// 只允许原始正式生成和检索工作负载分别核验本次操作的完整原单。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CheckKnowledgeCharges(context.Context, *CheckKnowledgeChargesRequest) (*CheckKnowledgeChargesResponse, error)
 	// 按登记方原单冻结可派发步骤。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	OpenCallScope(context.Context, *OpenCallScopeRequest) (*OpenCallScopeResponse, error)
@@ -449,6 +466,9 @@ type ModelInternalServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedModelInternalServiceServer struct{}
 
+func (UnimplementedModelInternalServiceServer) CheckKnowledgeCharges(context.Context, *CheckKnowledgeChargesRequest) (*CheckKnowledgeChargesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckKnowledgeCharges not implemented")
+}
 func (UnimplementedModelInternalServiceServer) OpenCallScope(context.Context, *OpenCallScopeRequest) (*OpenCallScopeResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method OpenCallScope not implemented")
 }
@@ -534,6 +554,24 @@ func RegisterModelInternalServiceServer(s grpc.ServiceRegistrar, srv ModelIntern
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&ModelInternalService_ServiceDesc, srv)
+}
+
+func _ModelInternalService_CheckKnowledgeCharges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckKnowledgeChargesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ModelInternalServiceServer).CheckKnowledgeCharges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ModelInternalService_CheckKnowledgeCharges_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ModelInternalServiceServer).CheckKnowledgeCharges(ctx, req.(*CheckKnowledgeChargesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _ModelInternalService_OpenCallScope_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -903,6 +941,10 @@ var ModelInternalService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "base.model.v1.ModelInternalService",
 	HandlerType: (*ModelInternalServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "CheckKnowledgeCharges",
+			Handler:    _ModelInternalService_CheckKnowledgeCharges_Handler,
+		},
 		{
 			MethodName: "OpenCallScope",
 			Handler:    _ModelInternalService_OpenCallScope_Handler,

@@ -4414,6 +4414,7 @@ type EvalTenantServiceReadExpectationResponse struct {
 	Absent        bool                   `protobuf:"varint,2,opt,name=absent,proto3" json:"absent,omitempty"`
 	Exhaustive    bool                   `protobuf:"varint,3,opt,name=exhaustive,proto3" json:"exhaustive,omitempty"`
 	Agent         *AgentGold             `protobuf:"bytes,4,opt,name=agent,proto3" json:"agent,omitempty"`
+	Knowledge     *KnowledgeGold         `protobuf:"bytes,5,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4472,6 +4473,13 @@ func (x *EvalTenantServiceReadExpectationResponse) GetExhaustive() bool {
 func (x *EvalTenantServiceReadExpectationResponse) GetAgent() *AgentGold {
 	if x != nil {
 		return x.Agent
+	}
+	return nil
+}
+
+func (x *EvalTenantServiceReadExpectationResponse) GetKnowledge() *KnowledgeGold {
+	if x != nil {
+		return x.Knowledge
 	}
 	return nil
 }
@@ -6210,14 +6218,15 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\x06cursor\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06cursor\"s\n" +
 	"'EvalTenantServiceReadExpectationRequest\x12\"\n" +
 	"\bsuite_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\asuiteId\x12$\n" +
-	"\tsample_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bsampleId\"\xc9\x01\n" +
+	"\tsample_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bsampleId\"\x84\x02\n" +
 	"(EvalTenantServiceReadExpectationResponse\x126\n" +
 	"\x05facts\x18\x01 \x03(\v2\x16.base.eval.v1.GoldFactB\b\xbaH\x05\x92\x01\x02\x10 R\x05facts\x12\x16\n" +
 	"\x06absent\x18\x02 \x01(\bR\x06absent\x12\x1e\n" +
 	"\n" +
 	"exhaustive\x18\x03 \x01(\bR\n" +
 	"exhaustive\x12-\n" +
-	"\x05agent\x18\x04 \x01(\v2\x17.base.eval.v1.AgentGoldR\x05agent\"n\n" +
+	"\x05agent\x18\x04 \x01(\v2\x17.base.eval.v1.AgentGoldR\x05agent\x129\n" +
+	"\tknowledge\x18\x05 \x01(\v2\x1b.base.eval.v1.KnowledgeGoldR\tknowledge\"n\n" +
 	"\"EvalTenantServiceReadReportRequest\x12,\n" +
 	"\rexperiment_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fexperimentId\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\"\xe5\a\n" +
@@ -6439,14 +6448,15 @@ var file_base_eval_v1_message_command_auto_proto_goTypes = []any{
 	(*SampleView)(nil),                                        // 78: base.eval.v1.SampleView
 	(*GoldFact)(nil),                                          // 79: base.eval.v1.GoldFact
 	(*AgentGold)(nil),                                         // 80: base.eval.v1.AgentGold
-	(*ExpertComparison)(nil),                                  // 81: base.eval.v1.ExpertComparison
-	(*ExperimentState)(nil),                                   // 82: base.eval.v1.ExperimentState
-	(*Indicator)(nil),                                         // 83: base.eval.v1.Indicator
-	(*timestamppb.Timestamp)(nil),                             // 84: google.protobuf.Timestamp
-	(*CandidateResult)(nil),                                   // 85: base.eval.v1.CandidateResult
-	(*PairResult)(nil),                                        // 86: base.eval.v1.PairResult
-	(*ReviewRubric)(nil),                                      // 87: base.eval.v1.ReviewRubric
-	(*ReviewMarks)(nil),                                       // 88: base.eval.v1.ReviewMarks
+	(*KnowledgeGold)(nil),                                     // 81: base.eval.v1.KnowledgeGold
+	(*ExpertComparison)(nil),                                  // 82: base.eval.v1.ExpertComparison
+	(*ExperimentState)(nil),                                   // 83: base.eval.v1.ExperimentState
+	(*Indicator)(nil),                                         // 84: base.eval.v1.Indicator
+	(*timestamppb.Timestamp)(nil),                             // 85: google.protobuf.Timestamp
+	(*CandidateResult)(nil),                                   // 86: base.eval.v1.CandidateResult
+	(*PairResult)(nil),                                        // 87: base.eval.v1.PairResult
+	(*ReviewRubric)(nil),                                      // 88: base.eval.v1.ReviewRubric
+	(*ReviewMarks)(nil),                                       // 89: base.eval.v1.ReviewMarks
 }
 var file_base_eval_v1_message_command_auto_proto_depIdxs = []int32{
 	70,  // 0: base.eval.v1.EvalPlatformServiceListEvaluationPurposesResponse.data:type_name -> base.eval.v1.EvaluationPurpose
@@ -6534,28 +6544,29 @@ var file_base_eval_v1_message_command_auto_proto_depIdxs = []int32{
 	78,  // 82: base.eval.v1.EvalTenantServiceListSamplesResponse.data:type_name -> base.eval.v1.SampleView
 	79,  // 83: base.eval.v1.EvalTenantServiceReadExpectationResponse.facts:type_name -> base.eval.v1.GoldFact
 	80,  // 84: base.eval.v1.EvalTenantServiceReadExpectationResponse.agent:type_name -> base.eval.v1.AgentGold
-	81,  // 85: base.eval.v1.EvalTenantServiceReadReportResponse.experts:type_name -> base.eval.v1.ExpertComparison
-	82,  // 86: base.eval.v1.EvalTenantServiceReadReportResponse.experiment:type_name -> base.eval.v1.ExperimentState
-	83,  // 87: base.eval.v1.EvalTenantServiceReadReportResponse.indicators:type_name -> base.eval.v1.Indicator
-	84,  // 88: base.eval.v1.EvalTenantServiceReadReportResponse.valid_until:type_name -> google.protobuf.Timestamp
-	85,  // 89: base.eval.v1.EvalTenantServiceReadReportResponse.candidates:type_name -> base.eval.v1.CandidateResult
-	86,  // 90: base.eval.v1.EvalTenantServiceReadReportResponse.pairs:type_name -> base.eval.v1.PairResult
-	84,  // 91: base.eval.v1.EvalTenantServiceNominateAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
-	84,  // 92: base.eval.v1.EvalTenantServiceGetAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
-	84,  // 93: base.eval.v1.EvalTenantServiceRevokeAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
-	84,  // 94: base.eval.v1.EvalTenantServiceGetMyReviewQueueResponse.lease_until:type_name -> google.protobuf.Timestamp
-	84,  // 95: base.eval.v1.EvalTenantServiceClaimReviewResponse.lease_until:type_name -> google.protobuf.Timestamp
-	87,  // 96: base.eval.v1.EvalTenantServiceClaimReviewResponse.rubric:type_name -> base.eval.v1.ReviewRubric
-	88,  // 97: base.eval.v1.EvalTenantServiceClaimReviewResponse.opinions:type_name -> base.eval.v1.ReviewMarks
-	88,  // 98: base.eval.v1.EvalTenantServiceClaimReviewResponse.own:type_name -> base.eval.v1.ReviewMarks
-	84,  // 99: base.eval.v1.EvalTenantServiceClaimReviewResponse.ticket_until:type_name -> google.protobuf.Timestamp
-	88,  // 100: base.eval.v1.EvalTenantServiceSubmitReviewRequest.marks:type_name -> base.eval.v1.ReviewMarks
-	88,  // 101: base.eval.v1.EvalTenantServiceDecideReviewRequest.marks:type_name -> base.eval.v1.ReviewMarks
-	102, // [102:102] is the sub-list for method output_type
-	102, // [102:102] is the sub-list for method input_type
-	102, // [102:102] is the sub-list for extension type_name
-	102, // [102:102] is the sub-list for extension extendee
-	0,   // [0:102] is the sub-list for field type_name
+	81,  // 85: base.eval.v1.EvalTenantServiceReadExpectationResponse.knowledge:type_name -> base.eval.v1.KnowledgeGold
+	82,  // 86: base.eval.v1.EvalTenantServiceReadReportResponse.experts:type_name -> base.eval.v1.ExpertComparison
+	83,  // 87: base.eval.v1.EvalTenantServiceReadReportResponse.experiment:type_name -> base.eval.v1.ExperimentState
+	84,  // 88: base.eval.v1.EvalTenantServiceReadReportResponse.indicators:type_name -> base.eval.v1.Indicator
+	85,  // 89: base.eval.v1.EvalTenantServiceReadReportResponse.valid_until:type_name -> google.protobuf.Timestamp
+	86,  // 90: base.eval.v1.EvalTenantServiceReadReportResponse.candidates:type_name -> base.eval.v1.CandidateResult
+	87,  // 91: base.eval.v1.EvalTenantServiceReadReportResponse.pairs:type_name -> base.eval.v1.PairResult
+	85,  // 92: base.eval.v1.EvalTenantServiceNominateAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
+	85,  // 93: base.eval.v1.EvalTenantServiceGetAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
+	85,  // 94: base.eval.v1.EvalTenantServiceRevokeAttestationResponse.valid_until:type_name -> google.protobuf.Timestamp
+	85,  // 95: base.eval.v1.EvalTenantServiceGetMyReviewQueueResponse.lease_until:type_name -> google.protobuf.Timestamp
+	85,  // 96: base.eval.v1.EvalTenantServiceClaimReviewResponse.lease_until:type_name -> google.protobuf.Timestamp
+	88,  // 97: base.eval.v1.EvalTenantServiceClaimReviewResponse.rubric:type_name -> base.eval.v1.ReviewRubric
+	89,  // 98: base.eval.v1.EvalTenantServiceClaimReviewResponse.opinions:type_name -> base.eval.v1.ReviewMarks
+	89,  // 99: base.eval.v1.EvalTenantServiceClaimReviewResponse.own:type_name -> base.eval.v1.ReviewMarks
+	85,  // 100: base.eval.v1.EvalTenantServiceClaimReviewResponse.ticket_until:type_name -> google.protobuf.Timestamp
+	89,  // 101: base.eval.v1.EvalTenantServiceSubmitReviewRequest.marks:type_name -> base.eval.v1.ReviewMarks
+	89,  // 102: base.eval.v1.EvalTenantServiceDecideReviewRequest.marks:type_name -> base.eval.v1.ReviewMarks
+	103, // [103:103] is the sub-list for method output_type
+	103, // [103:103] is the sub-list for method input_type
+	103, // [103:103] is the sub-list for extension type_name
+	103, // [103:103] is the sub-list for extension extendee
+	0,   // [0:103] is the sub-list for field type_name
 }
 
 func init() { file_base_eval_v1_message_command_auto_proto_init() }

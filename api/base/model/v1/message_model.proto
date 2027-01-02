@@ -47,6 +47,15 @@ message Selection {
   ExecutionFlow execution_flow = 11;
   // 与其他试跑、流程及评测互斥。登记承诺覆盖实际消息、参数及逻辑位置。
   LiveStepScope live_step = 12;
+  // 正式知识问答采用独立用途。许可在派发前绑定有序证据、规范消息、固定接收方和本轮上限。
+  KnowledgeScope knowledge = 13;
+}
+
+message KnowledgeScope {
+  string template = 1 [(buf.validate.field).string = {in:["grounded-v1","enhanced-v1"]}];
+  string agent_version_id = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string manifest_digest = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  string channel = 4 [(buf.validate.field).string = {in:["publication","personal"]}];
 }
 
 message LiveStepScope {

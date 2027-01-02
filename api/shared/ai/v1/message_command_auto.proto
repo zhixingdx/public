@@ -74,6 +74,9 @@ message AiTenantServiceGetReportedSubmissionChargeResponse {
   optional int64 net_micros = 11;
   google.protobuf.Timestamp observed_at = 12;
   google.protobuf.Timestamp checked_at = 13;
+  optional int64 confirmed_micros = 14; // 已确认原扣小计。
+  optional int64 risk_micros = 15; // 尚未结清的预算风险上限。
+  repeated ReportedChargeItem items = 16;
 }
 message AiTenantServiceListTrialOptionsRequest {
   string kind = 1 [(buf.validate.field).string = {
@@ -1685,6 +1688,8 @@ message AiTenantServiceGetMyConversationResponse {
   bool read_only = 12;
 }
 message AiTenantServiceListMyMessagesRequest {
+  // 受理完成后只读本人一条本地消息，不能同时分页。
+  string message_id = 4 [(buf.validate.field).string.max_bytes = 15];
   string conversation_id = 1 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 191
@@ -2275,6 +2280,7 @@ message AiTenantServiceGetPlazaAgentRequest {
   }];
 }
 message AiTenantServiceGetPlazaAgentResponse {
+  string answer_mode = 18;
   string publication_id = 1;
   string agent_id = 2;
   string agent_version_id = 3;
@@ -2305,6 +2311,29 @@ message AiTenantServiceRunMyAgentRequest {}
 message AiTenantServiceRunMyAgentResponse {}
 message AiTenantServiceRunPlazaAgentRequest {}
 message AiTenantServiceRunPlazaAgentResponse {}
+message AiTenantServiceResolveMyMessageReferenceRequest {
+  string conversation_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string message_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string reference_key = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 64
+  }];
+}
+message AiTenantServiceResolveMyMessageReferenceResponse {
+  string title = 1;
+  string version_label = 2;
+  string source_kind = 3;
+  string position = 4;
+  string excerpt = 5;
+  uint32 start_codepoint = 6;
+  uint32 end_codepoint = 7;
+}
 message AiTenantServicePublishMyMessageArtifactRequest {
   string conversation_id = 1 [(buf.validate.field).string = {
     min_bytes: 1
@@ -2468,6 +2497,10 @@ message AiTenantServiceBindAgentLibraryRequest {
   reserved "minScore";
 }
 message AiTenantServiceBindAgentLibraryResponse {
+  bool model_search = 15;
+  string knowledge_status = 16;
+  string knowledge_reason = 17;
+  string binding_key = 18;
   // 仅回显当前仍可见并已确认的挂载修订。用于核对试跑目标，不构成授权。
   int64 reference_revision = 14;
   string id = 1;
@@ -2671,6 +2704,7 @@ message AiTenantServiceListMyAgentCatalogRequest {
   string kind = 2 [(buf.validate.field).string = {
     in: [
       "model",
+      "knowledgeAnswer",
       "library",
       "skill"
     ]
@@ -2707,6 +2741,7 @@ message AiTenantServiceGetMyAgentRequest {
   }];
 }
 message AiTenantServiceGetMyAgentResponse {
+  string answer_mode = 33;
   string id = 1;
   string code = 2;
   string title = 3;
@@ -2764,6 +2799,13 @@ message AiTenantServiceGetMyAgentResponse {
   repeated string changed_skill_ids = 32;
 }
 message AiTenantServiceSaveMyAgentRequest {
+  string answer_mode = 31 [(buf.validate.field).string = {
+    in: [
+      "",
+      "strict",
+      "enhanced"
+    ]
+  }];
   string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string code = 2 [(buf.validate.field).string = {max_len: 127}];
   string title = 3 [(buf.validate.field).string = {max_len: 255}];
@@ -3369,6 +3411,8 @@ message AiMemberServiceGetMyConversationResponse {
   string active_task_id = 9; // 正在执行的任务，待补参通过本人任务查询定位。
 }
 message AiMemberServiceListMyMessagesRequest {
+  // 受理完成后只读本人一条本地消息，不能同时分页。
+  string message_id = 4 [(buf.validate.field).string.max_bytes = 15];
   string conversation_id = 1 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 191
@@ -3407,6 +3451,7 @@ message AiMemberServiceGetPlazaAgentRequest {
   }];
 }
 message AiMemberServiceGetPlazaAgentResponse {
+  string answer_mode = 18;
   string publication_id = 1;
   string agent_id = 2;
   string agent_version_id = 3;

@@ -21,6 +21,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	KnowledgeInternalService_InspectAgentKnowledge_FullMethodName          = "/base.knowledge.v1.KnowledgeInternalService/InspectAgentKnowledge"
+	KnowledgeInternalService_ResolveAgentCitation_FullMethodName           = "/base.knowledge.v1.KnowledgeInternalService/ResolveAgentCitation"
+	KnowledgeInternalService_PrepareAgentRetrieval_FullMethodName          = "/base.knowledge.v1.KnowledgeInternalService/PrepareAgentRetrieval"
+	KnowledgeInternalService_ExecuteAgentRetrieval_FullMethodName          = "/base.knowledge.v1.KnowledgeInternalService/ExecuteAgentRetrieval"
+	KnowledgeInternalService_GetAgentRetrieval_FullMethodName              = "/base.knowledge.v1.KnowledgeInternalService/GetAgentRetrieval"
+	KnowledgeInternalService_CancelAgentRetrieval_FullMethodName           = "/base.knowledge.v1.KnowledgeInternalService/CancelAgentRetrieval"
 	KnowledgeInternalService_ListServiceLibraries_FullMethodName           = "/base.knowledge.v1.KnowledgeInternalService/ListServiceLibraries"
 	KnowledgeInternalService_ReserveReference_FullMethodName               = "/base.knowledge.v1.KnowledgeInternalService/ReserveReference"
 	KnowledgeInternalService_ConfirmReference_FullMethodName               = "/base.knowledge.v1.KnowledgeInternalService/ConfirmReference"
@@ -50,6 +56,24 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type KnowledgeInternalServiceClient interface {
+	// 无原文的知识问答能力检查。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	InspectAgentKnowledge(ctx context.Context, in *InspectAgentKnowledgeRequest, opts ...grpc.CallOption) (*InspectAgentKnowledgeResponse, error)
+	// 限定本单位员工按原计划、引用与片段摘要核对原文。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ResolveAgentCitation(ctx context.Context, in *ResolveAgentCitationRequest, opts ...grpc.CallOption) (*ResolveAgentCitationResponse, error)
+	// 受理后冻结授权与模型上限，不占款。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	PrepareAgentRetrieval(ctx context.Context, in *PrepareAgentRetrievalRequest, opts ...grpc.CallOption) (*PrepareAgentRetrievalResponse, error)
+	// 首次领取后按原意图调用模型，不重放已受理的执行。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ExecuteAgentRetrieval(ctx context.Context, in *ExecuteAgentRetrievalRequest, opts ...grpc.CallOption) (*ExecuteAgentRetrievalResponse, error)
+	// 只核对原计划及原始费用凭证，不重取证据。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	GetAgentRetrieval(ctx context.Context, in *GetAgentRetrievalRequest, opts ...grpc.CallOption) (*GetAgentRetrievalResponse, error)
+	// 关闭后续派发，由原身份按原单申请取消。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CancelAgentRetrieval(ctx context.Context, in *CancelAgentRetrievalRequest, opts ...grpc.CallOption) (*CancelAgentRetrievalResponse, error)
 	// 仅内网 gRPC，受托服务按经核验的当前主体查询可用库。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	ListServiceLibraries(ctx context.Context, in *ListServiceLibrariesRequest, opts ...grpc.CallOption) (*ListServiceLibrariesResponse, error)
@@ -127,6 +151,66 @@ type knowledgeInternalServiceClient struct {
 
 func NewKnowledgeInternalServiceClient(cc grpc.ClientConnInterface) KnowledgeInternalServiceClient {
 	return &knowledgeInternalServiceClient{cc}
+}
+
+func (c *knowledgeInternalServiceClient) InspectAgentKnowledge(ctx context.Context, in *InspectAgentKnowledgeRequest, opts ...grpc.CallOption) (*InspectAgentKnowledgeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InspectAgentKnowledgeResponse)
+	err := c.cc.Invoke(ctx, KnowledgeInternalService_InspectAgentKnowledge_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *knowledgeInternalServiceClient) ResolveAgentCitation(ctx context.Context, in *ResolveAgentCitationRequest, opts ...grpc.CallOption) (*ResolveAgentCitationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResolveAgentCitationResponse)
+	err := c.cc.Invoke(ctx, KnowledgeInternalService_ResolveAgentCitation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *knowledgeInternalServiceClient) PrepareAgentRetrieval(ctx context.Context, in *PrepareAgentRetrievalRequest, opts ...grpc.CallOption) (*PrepareAgentRetrievalResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrepareAgentRetrievalResponse)
+	err := c.cc.Invoke(ctx, KnowledgeInternalService_PrepareAgentRetrieval_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *knowledgeInternalServiceClient) ExecuteAgentRetrieval(ctx context.Context, in *ExecuteAgentRetrievalRequest, opts ...grpc.CallOption) (*ExecuteAgentRetrievalResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExecuteAgentRetrievalResponse)
+	err := c.cc.Invoke(ctx, KnowledgeInternalService_ExecuteAgentRetrieval_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *knowledgeInternalServiceClient) GetAgentRetrieval(ctx context.Context, in *GetAgentRetrievalRequest, opts ...grpc.CallOption) (*GetAgentRetrievalResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetAgentRetrievalResponse)
+	err := c.cc.Invoke(ctx, KnowledgeInternalService_GetAgentRetrieval_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *knowledgeInternalServiceClient) CancelAgentRetrieval(ctx context.Context, in *CancelAgentRetrievalRequest, opts ...grpc.CallOption) (*CancelAgentRetrievalResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CancelAgentRetrievalResponse)
+	err := c.cc.Invoke(ctx, KnowledgeInternalService_CancelAgentRetrieval_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *knowledgeInternalServiceClient) ListServiceLibraries(ctx context.Context, in *ListServiceLibrariesRequest, opts ...grpc.CallOption) (*ListServiceLibrariesResponse, error) {
@@ -363,6 +447,24 @@ func (c *knowledgeInternalServiceClient) RetrySource(ctx context.Context, in *Re
 // All implementations must embed UnimplementedKnowledgeInternalServiceServer
 // for forward compatibility.
 type KnowledgeInternalServiceServer interface {
+	// 无原文的知识问答能力检查。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	InspectAgentKnowledge(context.Context, *InspectAgentKnowledgeRequest) (*InspectAgentKnowledgeResponse, error)
+	// 限定本单位员工按原计划、引用与片段摘要核对原文。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ResolveAgentCitation(context.Context, *ResolveAgentCitationRequest) (*ResolveAgentCitationResponse, error)
+	// 受理后冻结授权与模型上限，不占款。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	PrepareAgentRetrieval(context.Context, *PrepareAgentRetrievalRequest) (*PrepareAgentRetrievalResponse, error)
+	// 首次领取后按原意图调用模型，不重放已受理的执行。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ExecuteAgentRetrieval(context.Context, *ExecuteAgentRetrievalRequest) (*ExecuteAgentRetrievalResponse, error)
+	// 只核对原计划及原始费用凭证，不重取证据。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	GetAgentRetrieval(context.Context, *GetAgentRetrievalRequest) (*GetAgentRetrievalResponse, error)
+	// 关闭后续派发，由原身份按原单申请取消。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CancelAgentRetrieval(context.Context, *CancelAgentRetrievalRequest) (*CancelAgentRetrievalResponse, error)
 	// 仅内网 gRPC，受托服务按经核验的当前主体查询可用库。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	ListServiceLibraries(context.Context, *ListServiceLibrariesRequest) (*ListServiceLibrariesResponse, error)
@@ -442,6 +544,24 @@ type KnowledgeInternalServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedKnowledgeInternalServiceServer struct{}
 
+func (UnimplementedKnowledgeInternalServiceServer) InspectAgentKnowledge(context.Context, *InspectAgentKnowledgeRequest) (*InspectAgentKnowledgeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method InspectAgentKnowledge not implemented")
+}
+func (UnimplementedKnowledgeInternalServiceServer) ResolveAgentCitation(context.Context, *ResolveAgentCitationRequest) (*ResolveAgentCitationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveAgentCitation not implemented")
+}
+func (UnimplementedKnowledgeInternalServiceServer) PrepareAgentRetrieval(context.Context, *PrepareAgentRetrievalRequest) (*PrepareAgentRetrievalResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareAgentRetrieval not implemented")
+}
+func (UnimplementedKnowledgeInternalServiceServer) ExecuteAgentRetrieval(context.Context, *ExecuteAgentRetrievalRequest) (*ExecuteAgentRetrievalResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ExecuteAgentRetrieval not implemented")
+}
+func (UnimplementedKnowledgeInternalServiceServer) GetAgentRetrieval(context.Context, *GetAgentRetrievalRequest) (*GetAgentRetrievalResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAgentRetrieval not implemented")
+}
+func (UnimplementedKnowledgeInternalServiceServer) CancelAgentRetrieval(context.Context, *CancelAgentRetrievalRequest) (*CancelAgentRetrievalResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelAgentRetrieval not implemented")
+}
 func (UnimplementedKnowledgeInternalServiceServer) ListServiceLibraries(context.Context, *ListServiceLibrariesRequest) (*ListServiceLibrariesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListServiceLibraries not implemented")
 }
@@ -531,6 +651,114 @@ func RegisterKnowledgeInternalServiceServer(s grpc.ServiceRegistrar, srv Knowled
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&KnowledgeInternalService_ServiceDesc, srv)
+}
+
+func _KnowledgeInternalService_InspectAgentKnowledge_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InspectAgentKnowledgeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgeInternalServiceServer).InspectAgentKnowledge(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgeInternalService_InspectAgentKnowledge_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgeInternalServiceServer).InspectAgentKnowledge(ctx, req.(*InspectAgentKnowledgeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _KnowledgeInternalService_ResolveAgentCitation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveAgentCitationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgeInternalServiceServer).ResolveAgentCitation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgeInternalService_ResolveAgentCitation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgeInternalServiceServer).ResolveAgentCitation(ctx, req.(*ResolveAgentCitationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _KnowledgeInternalService_PrepareAgentRetrieval_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PrepareAgentRetrievalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgeInternalServiceServer).PrepareAgentRetrieval(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgeInternalService_PrepareAgentRetrieval_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgeInternalServiceServer).PrepareAgentRetrieval(ctx, req.(*PrepareAgentRetrievalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _KnowledgeInternalService_ExecuteAgentRetrieval_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExecuteAgentRetrievalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgeInternalServiceServer).ExecuteAgentRetrieval(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgeInternalService_ExecuteAgentRetrieval_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgeInternalServiceServer).ExecuteAgentRetrieval(ctx, req.(*ExecuteAgentRetrievalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _KnowledgeInternalService_GetAgentRetrieval_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAgentRetrievalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgeInternalServiceServer).GetAgentRetrieval(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgeInternalService_GetAgentRetrieval_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgeInternalServiceServer).GetAgentRetrieval(ctx, req.(*GetAgentRetrievalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _KnowledgeInternalService_CancelAgentRetrieval_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelAgentRetrievalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KnowledgeInternalServiceServer).CancelAgentRetrieval(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KnowledgeInternalService_CancelAgentRetrieval_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KnowledgeInternalServiceServer).CancelAgentRetrieval(ctx, req.(*CancelAgentRetrievalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _KnowledgeInternalService_ListServiceLibraries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -954,6 +1182,30 @@ var KnowledgeInternalService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "base.knowledge.v1.KnowledgeInternalService",
 	HandlerType: (*KnowledgeInternalServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "InspectAgentKnowledge",
+			Handler:    _KnowledgeInternalService_InspectAgentKnowledge_Handler,
+		},
+		{
+			MethodName: "ResolveAgentCitation",
+			Handler:    _KnowledgeInternalService_ResolveAgentCitation_Handler,
+		},
+		{
+			MethodName: "PrepareAgentRetrieval",
+			Handler:    _KnowledgeInternalService_PrepareAgentRetrieval_Handler,
+		},
+		{
+			MethodName: "ExecuteAgentRetrieval",
+			Handler:    _KnowledgeInternalService_ExecuteAgentRetrieval_Handler,
+		},
+		{
+			MethodName: "GetAgentRetrieval",
+			Handler:    _KnowledgeInternalService_GetAgentRetrieval_Handler,
+		},
+		{
+			MethodName: "CancelAgentRetrieval",
+			Handler:    _KnowledgeInternalService_CancelAgentRetrieval_Handler,
+		},
 		{
 			MethodName: "ListServiceLibraries",
 			Handler:    _KnowledgeInternalService_ListServiceLibraries_Handler,

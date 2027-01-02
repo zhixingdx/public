@@ -433,6 +433,7 @@ message EvalTenantServiceReadExpectationResponse {
   bool absent = 2;
   bool exhaustive = 3;
   AgentGold agent = 4;
+  KnowledgeGold knowledge = 5;
 }
 message EvalTenantServiceReadReportRequest {
   string experiment_id = 1 [(buf.validate.field).string.max_bytes = 15];

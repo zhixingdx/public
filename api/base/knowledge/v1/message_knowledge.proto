@@ -810,6 +810,16 @@ message ServiceQuery {
   }];
   // 仅供同一智能体在付费改写前校验检索范围，问题必须留空。正式检索仍逐次授权。
   bool validate_only = 4;
+  // 仅正式知识问答启用。普通查询、只读试跑和历史复核不接收该授权。
+  AgentKnowledgeScope agent_scope = 5;
+}
+
+message AgentKnowledgeScope {
+  string channel = 1 [(buf.validate.field).string = {in:["publication","personal"]}];
+  string mode = 2 [(buf.validate.field).string = {in:["strict","enhanced"]}];
+  string agent_version_id = 3 [(buf.validate.field).string.max_bytes = 15];
+  string generation_recipient_digest = 4 [(buf.validate.field).string.max_bytes = 64];
+  string scope_digest = 5 [(buf.validate.field).string.max_bytes = 64];
 }
 
 message ServiceCatalogRequest {
@@ -1119,6 +1129,8 @@ message SearchKnowledgeRequest {
   }];
   // 仅供同一智能体在付费改写前校验检索范围，问题必须留空。正式检索仍逐次授权。
   bool validate_only = 4;
+  // 仅正式知识问答启用。普通查询、只读试跑和历史复核不接收该授权。
+  AgentKnowledgeScope agent_scope = 5;
 }
 
 // 由 AgentEvidenceReply 派生，供 SearchAgentEvidence 使用。
@@ -1138,6 +1150,8 @@ message SearchAgentEvidenceRequest {
   }];
   // 仅供同一智能体在付费改写前校验检索范围，问题必须留空。正式检索仍逐次授权。
   bool validate_only = 4;
+  // 仅正式知识问答启用。普通查询、只读试跑和历史复核不接收该授权。
+  AgentKnowledgeScope agent_scope = 5;
 }
 
 // 由 KnowledgeTrialPlan 派生，供 PrepareKnowledgeTrial 使用。
@@ -1212,6 +1226,8 @@ message ReadKnowledgeNodesRequest {
   }];
   // 仅供同一智能体在付费改写前校验检索范围，问题必须留空。正式检索仍逐次授权。
   bool validate_only = 4;
+  // 仅正式知识问答启用。普通查询、只读试跑和历史复核不接收该授权。
+  AgentKnowledgeScope agent_scope = 5;
 }
 
 // 由 EvidenceReply 派生，供 GetKnowledgeOutline 使用。
@@ -1235,6 +1251,8 @@ message GetKnowledgeOutlineRequest {
   }];
   // 仅供同一智能体在付费改写前校验检索范围，问题必须留空。正式检索仍逐次授权。
   bool validate_only = 4;
+  // 仅正式知识问答启用。普通查询、只读试跑和历史复核不接收该授权。
+  AgentKnowledgeScope agent_scope = 5;
 }
 
 // 由 EvidenceReply 派生，供 CheckEvidence 使用。
@@ -1258,6 +1276,8 @@ message CheckEvidenceRequest {
   }];
   // 仅供同一智能体在付费改写前校验检索范围，问题必须留空。正式检索仍逐次授权。
   bool validate_only = 4;
+  // 仅正式知识问答启用。普通查询、只读试跑和历史复核不接收该授权。
+  AgentKnowledgeScope agent_scope = 5;
 }
 
 // 由 EvidenceReply 派生，供 CheckLocalEvidence 使用。
@@ -1281,6 +1301,8 @@ message CheckLocalEvidenceRequest {
   }];
   // 仅供同一智能体在付费改写前校验检索范围，问题必须留空。正式检索仍逐次授权。
   bool validate_only = 4;
+  // 仅正式知识问答启用。普通查询、只读试跑和历史复核不接收该授权。
+  AgentKnowledgeScope agent_scope = 5;
 }
 
 // 由 RuntimeReceipt 派生，供 RegisterBusinessLibrary 使用。

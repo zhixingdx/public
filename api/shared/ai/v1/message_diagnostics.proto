@@ -15,6 +15,8 @@ message MyTaskRound {
   google.protobuf.Timestamp submitted_at = 2;
   string stage = 3;
   string cost_state = 4; // known、pending、unknown、external、not_applicable。
+  optional int64 confirmed_micros = 5; // 已确认原扣小计，不含待核部分。
+  optional int64 risk_micros = 6; // 尚未结清的预算风险上限，非真实冻结。
 }
 
 // 按受理顺序展示。已确认小计仅含平台核销，完整同口径且全部结算才给出任务总额。
@@ -55,7 +57,7 @@ message ReportedSubmissionReply {
   int64 view_rev = 2;
 }
 
-// 仅按受理号核对本轮平台文本生成。不公开步骤、消费人、运行及账务原单标识。
+// 仅按受理号核对本轮平台生成及受托检索。不公开消费人、运行及账务原单标识。
 // 未核实的金额不返回，显式零与缺失含义不同。所有金额单位为微点。
 message ReportedSubmissionCharge {
   string scope = 1;
@@ -71,6 +73,22 @@ message ReportedSubmissionCharge {
   optional int64 net_micros = 11;
   google.protobuf.Timestamp observed_at = 12;
   google.protobuf.Timestamp checked_at = 13;
+  optional int64 confirmed_micros = 14; // 已确认原扣小计。
+  optional int64 risk_micros = 15; // 尚未结清的预算风险上限。
+  repeated ReportedChargeItem items = 16;
+}
+
+// 仅知识问答按物理阶段列出，一次检索不再重复汇总成付费项。
+message ReportedChargeItem {
+  string stage = 1; // embedQuery、rerank、generate。
+  string egress = 2;
+  string settlement = 3;
+  optional int64 reserved_micros = 4;
+  optional int64 held_micros = 5;
+  optional int64 charged_micros = 6;
+  optional int64 reversed_micros = 7;
+  optional int64 net_micros = 8;
+  optional int64 risk_micros = 9;
 }
 
 // 选择单位助手时必须同时指定已保存的版本。其他真实试验沿用各自的准备方法发现目标。
@@ -166,6 +184,8 @@ message RunMetrics {
   int64 tools = 20;
   optional int64 queue_p50_ms = 21;
   int64 not_applicable = 22;
+  int64 retrieval_calls = 23; // 已有原单的查询向量和重排次数。
+  int64 generation_calls = 24; // 已有原单的生成次数。
 }
 
 message RunMetricsReply {

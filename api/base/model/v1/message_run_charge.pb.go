@@ -390,6 +390,135 @@ func (x *ChatGenerationChargesReply) GetObservedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+// 正式问答与受托检索由各自原始工作负载分别核证。未调用只允许明确声明跳过的空集合。
+type KnowledgeChargesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *InvocationContext     `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	OperationId   string                 `protobuf:"bytes,2,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	Data          []*KnowledgeChargeRef  `protobuf:"bytes,3,rep,name=data,proto3" json:"data,omitempty"`
+	Skipped       bool                   `protobuf:"varint,4,opt,name=skipped,proto3" json:"skipped,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeChargesRequest) Reset() {
+	*x = KnowledgeChargesRequest{}
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeChargesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeChargesRequest) ProtoMessage() {}
+
+func (x *KnowledgeChargesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeChargesRequest.ProtoReflect.Descriptor instead.
+func (*KnowledgeChargesRequest) Descriptor() ([]byte, []int) {
+	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *KnowledgeChargesRequest) GetContext() *InvocationContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *KnowledgeChargesRequest) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *KnowledgeChargesRequest) GetData() []*KnowledgeChargeRef {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *KnowledgeChargesRequest) GetSkipped() bool {
+	if x != nil {
+		return x.Skipped
+	}
+	return false
+}
+
+type KnowledgeChargeRef struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Ref             *RunChargeRef          `protobuf:"bytes,1,opt,name=ref,proto3" json:"ref,omitempty"`
+	RecipientDigest string                 `protobuf:"bytes,2,opt,name=recipient_digest,json=recipientDigest,proto3" json:"recipient_digest,omitempty"`
+	InputDigest     string                 `protobuf:"bytes,3,opt,name=input_digest,json=inputDigest,proto3" json:"input_digest,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *KnowledgeChargeRef) Reset() {
+	*x = KnowledgeChargeRef{}
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeChargeRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeChargeRef) ProtoMessage() {}
+
+func (x *KnowledgeChargeRef) ProtoReflect() protoreflect.Message {
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeChargeRef.ProtoReflect.Descriptor instead.
+func (*KnowledgeChargeRef) Descriptor() ([]byte, []int) {
+	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *KnowledgeChargeRef) GetRef() *RunChargeRef {
+	if x != nil {
+		return x.Ref
+	}
+	return nil
+}
+
+func (x *KnowledgeChargeRef) GetRecipientDigest() string {
+	if x != nil {
+		return x.RecipientDigest
+	}
+	return ""
+}
+
+func (x *KnowledgeChargeRef) GetInputDigest() string {
+	if x != nil {
+		return x.InputDigest
+	}
+	return ""
+}
+
 // 按请求顺序返回。未知仅回传入调用号和 UNKNOWN。金额单位均为微点，不返回用量、供应商信息或原单正文。
 type RunCharge struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
@@ -409,7 +538,7 @@ type RunCharge struct {
 
 func (x *RunCharge) Reset() {
 	*x = RunCharge{}
-	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[6]
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -421,7 +550,7 @@ func (x *RunCharge) String() string {
 func (*RunCharge) ProtoMessage() {}
 
 func (x *RunCharge) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[6]
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -434,7 +563,7 @@ func (x *RunCharge) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunCharge.ProtoReflect.Descriptor instead.
 func (*RunCharge) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{6}
+	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *RunCharge) GetCallId() string {
@@ -493,6 +622,136 @@ func (x *RunCharge) GetObservedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+// 由 ChatGenerationChargesReply 派生，供 CheckKnowledgeCharges 使用。
+type CheckKnowledgeChargesResponse struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Complete      bool                    `protobuf:"varint,1,opt,name=complete,proto3" json:"complete,omitempty"`
+	Data          []*ChatGenerationCharge `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
+	ObservedAt    *timestamppb.Timestamp  `protobuf:"bytes,3,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckKnowledgeChargesResponse) Reset() {
+	*x = CheckKnowledgeChargesResponse{}
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckKnowledgeChargesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckKnowledgeChargesResponse) ProtoMessage() {}
+
+func (x *CheckKnowledgeChargesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckKnowledgeChargesResponse.ProtoReflect.Descriptor instead.
+func (*CheckKnowledgeChargesResponse) Descriptor() ([]byte, []int) {
+	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *CheckKnowledgeChargesResponse) GetComplete() bool {
+	if x != nil {
+		return x.Complete
+	}
+	return false
+}
+
+func (x *CheckKnowledgeChargesResponse) GetData() []*ChatGenerationCharge {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *CheckKnowledgeChargesResponse) GetObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return nil
+}
+
+// 由 KnowledgeChargesRequest 派生，供 CheckKnowledgeCharges 使用。
+type CheckKnowledgeChargesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *InvocationContext     `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	OperationId   string                 `protobuf:"bytes,2,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	Data          []*KnowledgeChargeRef  `protobuf:"bytes,3,rep,name=data,proto3" json:"data,omitempty"`
+	Skipped       bool                   `protobuf:"varint,4,opt,name=skipped,proto3" json:"skipped,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckKnowledgeChargesRequest) Reset() {
+	*x = CheckKnowledgeChargesRequest{}
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckKnowledgeChargesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckKnowledgeChargesRequest) ProtoMessage() {}
+
+func (x *CheckKnowledgeChargesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckKnowledgeChargesRequest.ProtoReflect.Descriptor instead.
+func (*CheckKnowledgeChargesRequest) Descriptor() ([]byte, []int) {
+	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *CheckKnowledgeChargesRequest) GetContext() *InvocationContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *CheckKnowledgeChargesRequest) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *CheckKnowledgeChargesRequest) GetData() []*KnowledgeChargeRef {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *CheckKnowledgeChargesRequest) GetSkipped() bool {
+	if x != nil {
+		return x.Skipped
+	}
+	return false
+}
+
 // 由 RunChargesReply 派生，供 BatchRunCharges 使用。
 type BatchRunChargesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -503,7 +762,7 @@ type BatchRunChargesResponse struct {
 
 func (x *BatchRunChargesResponse) Reset() {
 	*x = BatchRunChargesResponse{}
-	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[7]
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -515,7 +774,7 @@ func (x *BatchRunChargesResponse) String() string {
 func (*BatchRunChargesResponse) ProtoMessage() {}
 
 func (x *BatchRunChargesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[7]
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -528,7 +787,7 @@ func (x *BatchRunChargesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchRunChargesResponse.ProtoReflect.Descriptor instead.
 func (*BatchRunChargesResponse) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{7}
+	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *BatchRunChargesResponse) GetData() []*RunCharge {
@@ -548,7 +807,7 @@ type BatchRunChargesRequest struct {
 
 func (x *BatchRunChargesRequest) Reset() {
 	*x = BatchRunChargesRequest{}
-	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[8]
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -560,7 +819,7 @@ func (x *BatchRunChargesRequest) String() string {
 func (*BatchRunChargesRequest) ProtoMessage() {}
 
 func (x *BatchRunChargesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[8]
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -573,7 +832,7 @@ func (x *BatchRunChargesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchRunChargesRequest.ProtoReflect.Descriptor instead.
 func (*BatchRunChargesRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{8}
+	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *BatchRunChargesRequest) GetData() []*RunChargeRef {
@@ -595,7 +854,7 @@ type CheckChatGenerationChargesResponse struct {
 
 func (x *CheckChatGenerationChargesResponse) Reset() {
 	*x = CheckChatGenerationChargesResponse{}
-	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[9]
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -607,7 +866,7 @@ func (x *CheckChatGenerationChargesResponse) String() string {
 func (*CheckChatGenerationChargesResponse) ProtoMessage() {}
 
 func (x *CheckChatGenerationChargesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[9]
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -620,7 +879,7 @@ func (x *CheckChatGenerationChargesResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use CheckChatGenerationChargesResponse.ProtoReflect.Descriptor instead.
 func (*CheckChatGenerationChargesResponse) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{9}
+	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *CheckChatGenerationChargesResponse) GetComplete() bool {
@@ -657,7 +916,7 @@ type CheckChatGenerationChargesRequest struct {
 
 func (x *CheckChatGenerationChargesRequest) Reset() {
 	*x = CheckChatGenerationChargesRequest{}
-	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[10]
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -669,7 +928,7 @@ func (x *CheckChatGenerationChargesRequest) String() string {
 func (*CheckChatGenerationChargesRequest) ProtoMessage() {}
 
 func (x *CheckChatGenerationChargesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[10]
+	mi := &file_base_model_v1_message_run_charge_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -682,7 +941,7 @@ func (x *CheckChatGenerationChargesRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CheckChatGenerationChargesRequest.ProtoReflect.Descriptor instead.
 func (*CheckChatGenerationChargesRequest) Descriptor() ([]byte, []int) {
-	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{10}
+	return file_base_model_v1_message_run_charge_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *CheckChatGenerationChargesRequest) GetContext() *InvocationContext {
@@ -747,7 +1006,16 @@ const file_base_model_v1_message_run_charge_proto_rawDesc = "" +
 	"\bcomplete\x18\x01 \x01(\bR\bcomplete\x127\n" +
 	"\x04data\x18\x02 \x03(\v2#.base.model.v1.ChatGenerationChargeR\x04data\x12;\n" +
 	"\vobserved_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"observedAt\"\xeb\x02\n" +
+	"observedAt\"\xf2\x01\n" +
+	"\x17KnowledgeChargesRequest\x12B\n" +
+	"\acontext\x18\x01 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x128\n" +
+	"\foperation_id\x18\x02 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\voperationId\x12?\n" +
+	"\x04data\x18\x03 \x03(\v2!.base.model.v1.KnowledgeChargeRefB\b\xbaH\x05\x92\x01\x02\x10\x02R\x04data\x12\x18\n" +
+	"\askipped\x18\x04 \x01(\bR\askipped\"\xc7\x01\n" +
+	"\x12KnowledgeChargeRef\x125\n" +
+	"\x03ref\x18\x01 \x01(\v2\x1b.base.model.v1.RunChargeRefB\x06\xbaH\x03\xc8\x01\x01R\x03ref\x12@\n" +
+	"\x10recipient_digest\x18\x02 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x0frecipientDigest\x128\n" +
+	"\finput_digest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\vinputDigest\"\xeb\x02\n" +
 	"\tRunCharge\x12\x17\n" +
 	"\acall_id\x18\x01 \x01(\tR\x06callId\x12\x16\n" +
 	"\x06source\x18\x02 \x01(\tR\x06source\x12\x14\n" +
@@ -760,7 +1028,17 @@ const file_base_model_v1_message_run_charge_proto_rawDesc = "" +
 	"observedAtB\x11\n" +
 	"\x0f_charged_microsB\x12\n" +
 	"\x10_reversed_microsB\x11\n" +
-	"\x0f_pending_micros\"G\n" +
+	"\x0f_pending_micros\"\xb1\x01\n" +
+	"\x1dCheckKnowledgeChargesResponse\x12\x1a\n" +
+	"\bcomplete\x18\x01 \x01(\bR\bcomplete\x127\n" +
+	"\x04data\x18\x02 \x03(\v2#.base.model.v1.ChatGenerationChargeR\x04data\x12;\n" +
+	"\vobserved_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"observedAt\"\xf7\x01\n" +
+	"\x1cCheckKnowledgeChargesRequest\x12B\n" +
+	"\acontext\x18\x01 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x128\n" +
+	"\foperation_id\x18\x02 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\voperationId\x12?\n" +
+	"\x04data\x18\x03 \x03(\v2!.base.model.v1.KnowledgeChargeRefB\b\xbaH\x05\x92\x01\x02\x10\x02R\x04data\x12\x18\n" +
+	"\askipped\x18\x04 \x01(\bR\askipped\"G\n" +
 	"\x17BatchRunChargesResponse\x12,\n" +
 	"\x04data\x18\x01 \x03(\v2\x18.base.model.v1.RunChargeR\x04data\"U\n" +
 	"\x16BatchRunChargesRequest\x12;\n" +
@@ -789,7 +1067,7 @@ func file_base_model_v1_message_run_charge_proto_rawDescGZIP() []byte {
 	return file_base_model_v1_message_run_charge_proto_rawDescData
 }
 
-var file_base_model_v1_message_run_charge_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_base_model_v1_message_run_charge_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_base_model_v1_message_run_charge_proto_goTypes = []any{
 	(*RunChargeRef)(nil),                       // 0: base.model.v1.RunChargeRef
 	(*RunChargesRequest)(nil),                  // 1: base.model.v1.RunChargesRequest
@@ -797,36 +1075,47 @@ var file_base_model_v1_message_run_charge_proto_goTypes = []any{
 	(*ChatGenerationChargesRequest)(nil),       // 3: base.model.v1.ChatGenerationChargesRequest
 	(*ChatGenerationCharge)(nil),               // 4: base.model.v1.ChatGenerationCharge
 	(*ChatGenerationChargesReply)(nil),         // 5: base.model.v1.ChatGenerationChargesReply
-	(*RunCharge)(nil),                          // 6: base.model.v1.RunCharge
-	(*BatchRunChargesResponse)(nil),            // 7: base.model.v1.BatchRunChargesResponse
-	(*BatchRunChargesRequest)(nil),             // 8: base.model.v1.BatchRunChargesRequest
-	(*CheckChatGenerationChargesResponse)(nil), // 9: base.model.v1.CheckChatGenerationChargesResponse
-	(*CheckChatGenerationChargesRequest)(nil),  // 10: base.model.v1.CheckChatGenerationChargesRequest
-	(*CallKey)(nil),                            // 11: base.model.v1.CallKey
-	(*InvocationContext)(nil),                  // 12: base.model.v1.InvocationContext
-	(*timestamppb.Timestamp)(nil),              // 13: google.protobuf.Timestamp
+	(*KnowledgeChargesRequest)(nil),            // 6: base.model.v1.KnowledgeChargesRequest
+	(*KnowledgeChargeRef)(nil),                 // 7: base.model.v1.KnowledgeChargeRef
+	(*RunCharge)(nil),                          // 8: base.model.v1.RunCharge
+	(*CheckKnowledgeChargesResponse)(nil),      // 9: base.model.v1.CheckKnowledgeChargesResponse
+	(*CheckKnowledgeChargesRequest)(nil),       // 10: base.model.v1.CheckKnowledgeChargesRequest
+	(*BatchRunChargesResponse)(nil),            // 11: base.model.v1.BatchRunChargesResponse
+	(*BatchRunChargesRequest)(nil),             // 12: base.model.v1.BatchRunChargesRequest
+	(*CheckChatGenerationChargesResponse)(nil), // 13: base.model.v1.CheckChatGenerationChargesResponse
+	(*CheckChatGenerationChargesRequest)(nil),  // 14: base.model.v1.CheckChatGenerationChargesRequest
+	(*CallKey)(nil),                            // 15: base.model.v1.CallKey
+	(*InvocationContext)(nil),                  // 16: base.model.v1.InvocationContext
+	(*timestamppb.Timestamp)(nil),              // 17: google.protobuf.Timestamp
 }
 var file_base_model_v1_message_run_charge_proto_depIdxs = []int32{
-	11, // 0: base.model.v1.RunChargeRef.key:type_name -> base.model.v1.CallKey
+	15, // 0: base.model.v1.RunChargeRef.key:type_name -> base.model.v1.CallKey
 	0,  // 1: base.model.v1.RunChargesRequest.data:type_name -> base.model.v1.RunChargeRef
-	6,  // 2: base.model.v1.RunChargesReply.data:type_name -> base.model.v1.RunCharge
-	12, // 3: base.model.v1.ChatGenerationChargesRequest.context:type_name -> base.model.v1.InvocationContext
+	8,  // 2: base.model.v1.RunChargesReply.data:type_name -> base.model.v1.RunCharge
+	16, // 3: base.model.v1.ChatGenerationChargesRequest.context:type_name -> base.model.v1.InvocationContext
 	0,  // 4: base.model.v1.ChatGenerationChargesRequest.data:type_name -> base.model.v1.RunChargeRef
-	6,  // 5: base.model.v1.ChatGenerationCharge.charge:type_name -> base.model.v1.RunCharge
+	8,  // 5: base.model.v1.ChatGenerationCharge.charge:type_name -> base.model.v1.RunCharge
 	4,  // 6: base.model.v1.ChatGenerationChargesReply.data:type_name -> base.model.v1.ChatGenerationCharge
-	13, // 7: base.model.v1.ChatGenerationChargesReply.observed_at:type_name -> google.protobuf.Timestamp
-	13, // 8: base.model.v1.RunCharge.observed_at:type_name -> google.protobuf.Timestamp
-	6,  // 9: base.model.v1.BatchRunChargesResponse.data:type_name -> base.model.v1.RunCharge
-	0,  // 10: base.model.v1.BatchRunChargesRequest.data:type_name -> base.model.v1.RunChargeRef
-	4,  // 11: base.model.v1.CheckChatGenerationChargesResponse.data:type_name -> base.model.v1.ChatGenerationCharge
-	13, // 12: base.model.v1.CheckChatGenerationChargesResponse.observed_at:type_name -> google.protobuf.Timestamp
-	12, // 13: base.model.v1.CheckChatGenerationChargesRequest.context:type_name -> base.model.v1.InvocationContext
-	0,  // 14: base.model.v1.CheckChatGenerationChargesRequest.data:type_name -> base.model.v1.RunChargeRef
-	15, // [15:15] is the sub-list for method output_type
-	15, // [15:15] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	17, // 7: base.model.v1.ChatGenerationChargesReply.observed_at:type_name -> google.protobuf.Timestamp
+	16, // 8: base.model.v1.KnowledgeChargesRequest.context:type_name -> base.model.v1.InvocationContext
+	7,  // 9: base.model.v1.KnowledgeChargesRequest.data:type_name -> base.model.v1.KnowledgeChargeRef
+	0,  // 10: base.model.v1.KnowledgeChargeRef.ref:type_name -> base.model.v1.RunChargeRef
+	17, // 11: base.model.v1.RunCharge.observed_at:type_name -> google.protobuf.Timestamp
+	4,  // 12: base.model.v1.CheckKnowledgeChargesResponse.data:type_name -> base.model.v1.ChatGenerationCharge
+	17, // 13: base.model.v1.CheckKnowledgeChargesResponse.observed_at:type_name -> google.protobuf.Timestamp
+	16, // 14: base.model.v1.CheckKnowledgeChargesRequest.context:type_name -> base.model.v1.InvocationContext
+	7,  // 15: base.model.v1.CheckKnowledgeChargesRequest.data:type_name -> base.model.v1.KnowledgeChargeRef
+	8,  // 16: base.model.v1.BatchRunChargesResponse.data:type_name -> base.model.v1.RunCharge
+	0,  // 17: base.model.v1.BatchRunChargesRequest.data:type_name -> base.model.v1.RunChargeRef
+	4,  // 18: base.model.v1.CheckChatGenerationChargesResponse.data:type_name -> base.model.v1.ChatGenerationCharge
+	17, // 19: base.model.v1.CheckChatGenerationChargesResponse.observed_at:type_name -> google.protobuf.Timestamp
+	16, // 20: base.model.v1.CheckChatGenerationChargesRequest.context:type_name -> base.model.v1.InvocationContext
+	0,  // 21: base.model.v1.CheckChatGenerationChargesRequest.data:type_name -> base.model.v1.RunChargeRef
+	22, // [22:22] is the sub-list for method output_type
+	22, // [22:22] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_base_model_v1_message_run_charge_proto_init() }
@@ -836,14 +1125,14 @@ func file_base_model_v1_message_run_charge_proto_init() {
 	}
 	file_base_model_v1_message_model_proto_init()
 	file_base_model_v1_message_run_charge_proto_msgTypes[4].OneofWrappers = []any{}
-	file_base_model_v1_message_run_charge_proto_msgTypes[6].OneofWrappers = []any{}
+	file_base_model_v1_message_run_charge_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_model_v1_message_run_charge_proto_rawDesc), len(file_base_model_v1_message_run_charge_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

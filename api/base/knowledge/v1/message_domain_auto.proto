@@ -65,6 +65,57 @@ message MultiAccessGrantRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
   string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
 }
+message AgentRetrievalDetailReply {
+  // ID
+  string id = 1;
+  // 原受托工作负载
+  string caller = 2;
+  // 本轮唯一检索操作号
+  string operation_id = 3;
+  // 当前主体和授权摘要
+  string actor_digest = 4;
+  // 完整查询与受理意图摘要
+  string intent_hash = 5;
+  // 检索和物理调用计划摘要
+  string plan_digest = 6;
+  // 计划执行状态
+  string state = 7;
+  // 每次派发及终态更新的修订
+  int64 revision = 8;
+  // 未派发的计划失效时间
+  google.protobuf.Timestamp expires_at = 9;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 租户 ID
+  string tenant_id = 205;
+  // 边
+}
+message AgentRetrievalMultiReply {
+  repeated AgentRetrievalDetailReply data = 1;
+}
+message AgentRetrievalListReply {
+  // 数据
+  repeated AgentRetrievalDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 page_size = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 total_pages = 5;
+}
+message OneAgentRetrievalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiAgentRetrievalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenant_id = 205 [(buf.validate.field).string = {min_len: 1}];
+}
 message BindingDetailReply {
   // ID
   string id = 1;
@@ -2084,6 +2135,48 @@ message AccessGrantPortalMultiReply {
 }
 message AccessGrantPortalListReply {
   repeated AccessGrantPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int64 count = 4;
+  int32 total_pages = 5;
+}
+message OneAgentRetrievalPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+message MultiAgentRetrievalPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+message AgentRetrievalPortalDetailReply {
+  // ID
+  string id = 1;
+  // 原受托工作负载
+  string caller = 2;
+  // 本轮唯一检索操作号
+  string operation_id = 3;
+  // 当前主体和授权摘要
+  string actor_digest = 4;
+  // 完整查询与受理意图摘要
+  string intent_hash = 5;
+  // 检索和物理调用计划摘要
+  string plan_digest = 6;
+  // 计划执行状态
+  string state = 7;
+  // 每次派发及终态更新的修订
+  int64 revision = 8;
+  // 未派发的计划失效时间
+  google.protobuf.Timestamp expires_at = 9;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 201;
+  // 更新时间
+  google.protobuf.Timestamp update_time = 202;
+  // 边
+}
+message AgentRetrievalPortalMultiReply {
+  repeated AgentRetrievalPortalDetailReply data = 1;
+}
+message AgentRetrievalPortalListReply {
+  repeated AgentRetrievalPortalDetailReply data = 1;
   int32 page = 2;
   int32 page_size = 3;
   int64 count = 4;

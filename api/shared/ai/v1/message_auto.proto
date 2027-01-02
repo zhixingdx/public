@@ -424,6 +424,12 @@ message AiTenantServiceGetAgentVersionResponse {
   bool business_disabled = 26;
   // 业务资格变更修订
   int64 eligibility_revision = 27;
+  // 受控知识回答模式，空值为普通问答
+  string answer_mode = 29;
+  // 单位版本确认的挂载范围和代次摘要
+  repeated string knowledge_bindings = 30;
+  // 本轮检索推理上限，零仅允许词法或已核实的零价检索
+  int64 knowledge_cap_micros = 31;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -487,6 +493,10 @@ message AiTenantServiceListAgentVersionsRequest {
   optional bool business_disabled = 26;
   // 业务资格变更修订
   optional int64 eligibility_revision = 27;
+  // 受控知识回答模式，空值为普通问答
+  optional string answer_mode = 29;
+  // 本轮检索推理上限，零仅允许词法或已核实的零价检索
+  optional int64 knowledge_cap_micros = 31;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间

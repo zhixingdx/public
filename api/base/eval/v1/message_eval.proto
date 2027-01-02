@@ -41,6 +41,14 @@ message GoldSpec {
   bool absent = 2;
   bool exhaustive = 3;
   AgentGold agent = 4;
+  KnowledgeGold knowledge = 5;
+}
+
+// 仅制题与判分使用。材料版本复用样本的 corpus，备选来源复用 GoldFact.alternatives。
+message KnowledgeGold {
+  string answerability = 1 [(buf.validate.field).string = {in:["full","partial","absent","conflict"]}];
+  repeated string forbidden_nodes = 2 [(buf.validate.field).repeated = {max_items:32,unique:true,items:{string:{min_bytes:1,max_bytes:96}}}];
+  string scope = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:256}];
 }
 // 仅制题与判分使用。不得将处置或检索预期作为执行环境的输入。
 
@@ -439,6 +447,17 @@ message RunEvidence {
   int64 micro_points = 14;
   string call_id = 15 [(buf.validate.field).string.max_bytes = 15];
   AgentObservation agent = 16;
+  KnowledgeObservation knowledge = 17;
+}
+
+// 只保留本题内的别名分组和缺证计数，不转交问题、回答、材料或期望内容。
+message KnowledgeObservation {
+  bool forwarded = 1;
+  repeated ClaimReferences claims = 2 [(buf.validate.field).repeated.max_items = 8];
+  uint32 missing_count = 3 [(buf.validate.field).uint32.lte = 8];
+}
+message ClaimReferences {
+  repeated string aliases = 1 [(buf.validate.field).repeated = {max_items:5,unique:true,items:{string:{pattern:"^S[1-5]$"}}}];
 }
 // 仅提交有界的动作与来源回执事实。工具名、参数、提示、查询、回答及工具结果原文均不得提交。
 // 无外发合成检查只接收有限分支、迭代与补参观测。场景和终点由评测服务独立判定。

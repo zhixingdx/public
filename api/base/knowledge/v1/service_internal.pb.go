@@ -27,8 +27,14 @@ var File_base_knowledge_v1_service_internal_proto protoreflect.FileDescriptor
 
 const file_base_knowledge_v1_service_internal_proto_rawDesc = "" +
 	"\n" +
-	"(base/knowledge/v1/service_internal.proto\x12\x11base.knowledge.v1\x1a\x19apicommon/v1/access.proto\x1a)base/knowledge/v1/message_knowledge.proto2\xdd\x16\n" +
-	"\x18KnowledgeInternalService\x12\x84\x01\n" +
+	"(base/knowledge/v1/service_internal.proto\x12\x11base.knowledge.v1\x1a\x19apicommon/v1/access.proto\x1a/base/knowledge/v1/message_agent_retrieval.proto\x1a)base/knowledge/v1/message_knowledge.proto2\x86\x1d\n" +
+	"\x18KnowledgeInternalService\x12\x87\x01\n" +
+	"\x15InspectAgentKnowledge\x12/.base.knowledge.v1.InspectAgentKnowledgeRequest\x1a0.base.knowledge.v1.InspectAgentKnowledgeResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x84\x01\n" +
+	"\x14ResolveAgentCitation\x12..base.knowledge.v1.ResolveAgentCitationRequest\x1a/.base.knowledge.v1.ResolveAgentCitationResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x87\x01\n" +
+	"\x15PrepareAgentRetrieval\x12/.base.knowledge.v1.PrepareAgentRetrievalRequest\x1a0.base.knowledge.v1.PrepareAgentRetrievalResponse\"\v\x90\x02\x02\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x87\x01\n" +
+	"\x15ExecuteAgentRetrieval\x12/.base.knowledge.v1.ExecuteAgentRetrievalRequest\x1a0.base.knowledge.v1.ExecuteAgentRetrievalResponse\"\v\x90\x02\x02\x8a\xb5\x18\x04\b\x04\x10\x03\x12{\n" +
+	"\x11GetAgentRetrieval\x12+.base.knowledge.v1.GetAgentRetrievalRequest\x1a,.base.knowledge.v1.GetAgentRetrievalResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x84\x01\n" +
+	"\x14CancelAgentRetrieval\x12..base.knowledge.v1.CancelAgentRetrievalRequest\x1a/.base.knowledge.v1.CancelAgentRetrievalResponse\"\v\x90\x02\x02\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x84\x01\n" +
 	"\x14ListServiceLibraries\x12..base.knowledge.v1.ListServiceLibrariesRequest\x1a/.base.knowledge.v1.ListServiceLibrariesResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12u\n" +
 	"\x10ReserveReference\x12*.base.knowledge.v1.ReserveReferenceRequest\x1a+.base.knowledge.v1.ReserveReferenceResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12u\n" +
 	"\x10ConfirmReference\x12*.base.knowledge.v1.ConfirmReferenceRequest\x1a+.base.knowledge.v1.ConfirmReferenceResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12u\n" +
@@ -54,102 +60,126 @@ const file_base_knowledge_v1_service_internal_proto_rawDesc = "" +
 	"\vRetrySource\x12%.base.knowledge.v1.RetrySourceRequest\x1a&.base.knowledge.v1.RetrySourceResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03B?Z=github.com/zhixingdx/public/api/base/knowledge/v1;knowledgev1b\x06proto3"
 
 var file_base_knowledge_v1_service_internal_proto_goTypes = []any{
-	(*ListServiceLibrariesRequest)(nil),            // 0: base.knowledge.v1.ListServiceLibrariesRequest
-	(*ReserveReferenceRequest)(nil),                // 1: base.knowledge.v1.ReserveReferenceRequest
-	(*ConfirmReferenceRequest)(nil),                // 2: base.knowledge.v1.ConfirmReferenceRequest
-	(*ReleaseReferenceRequest)(nil),                // 3: base.knowledge.v1.ReleaseReferenceRequest
-	(*SearchKnowledgeRequest)(nil),                 // 4: base.knowledge.v1.SearchKnowledgeRequest
-	(*SearchAgentEvidenceRequest)(nil),             // 5: base.knowledge.v1.SearchAgentEvidenceRequest
-	(*PrepareKnowledgeTrialRequest)(nil),           // 6: base.knowledge.v1.PrepareKnowledgeTrialRequest
-	(*ExecuteKnowledgeTrialRequest)(nil),           // 7: base.knowledge.v1.ExecuteKnowledgeTrialRequest
-	(*CheckTrialEgressRequest)(nil),                // 8: base.knowledge.v1.CheckTrialEgressRequest
-	(*ReadKnowledgeNodesRequest)(nil),              // 9: base.knowledge.v1.ReadKnowledgeNodesRequest
-	(*GetKnowledgeOutlineRequest)(nil),             // 10: base.knowledge.v1.GetKnowledgeOutlineRequest
-	(*CheckEvidenceRequest)(nil),                   // 11: base.knowledge.v1.CheckEvidenceRequest
-	(*CheckLocalEvidenceRequest)(nil),              // 12: base.knowledge.v1.CheckLocalEvidenceRequest
-	(*RegisterBusinessLibraryRequest)(nil),         // 13: base.knowledge.v1.RegisterBusinessLibraryRequest
-	(*GetBusinessLibraryRequest)(nil),              // 14: base.knowledge.v1.GetBusinessLibraryRequest
-	(*DeleteBusinessLibraryRequest)(nil),           // 15: base.knowledge.v1.DeleteBusinessLibraryRequest
-	(*CreateBusinessUploadCredentialRequest)(nil),  // 16: base.knowledge.v1.CreateBusinessUploadCredentialRequest
-	(*CommitBusinessUploadRequest)(nil),            // 17: base.knowledge.v1.CommitBusinessUploadRequest
-	(*DownloadBusinessDocumentRequest)(nil),        // 18: base.knowledge.v1.DownloadBusinessDocumentRequest
-	(*SubmitSourceRequest)(nil),                    // 19: base.knowledge.v1.SubmitSourceRequest
-	(*GetSourceStateRequest)(nil),                  // 20: base.knowledge.v1.GetSourceStateRequest
-	(*RemoveSourceRequest)(nil),                    // 21: base.knowledge.v1.RemoveSourceRequest
-	(*RetrySourceRequest)(nil),                     // 22: base.knowledge.v1.RetrySourceRequest
-	(*ListServiceLibrariesResponse)(nil),           // 23: base.knowledge.v1.ListServiceLibrariesResponse
-	(*ReserveReferenceResponse)(nil),               // 24: base.knowledge.v1.ReserveReferenceResponse
-	(*ConfirmReferenceResponse)(nil),               // 25: base.knowledge.v1.ConfirmReferenceResponse
-	(*ReleaseReferenceResponse)(nil),               // 26: base.knowledge.v1.ReleaseReferenceResponse
-	(*SearchKnowledgeResponse)(nil),                // 27: base.knowledge.v1.SearchKnowledgeResponse
-	(*SearchAgentEvidenceResponse)(nil),            // 28: base.knowledge.v1.SearchAgentEvidenceResponse
-	(*PrepareKnowledgeTrialResponse)(nil),          // 29: base.knowledge.v1.PrepareKnowledgeTrialResponse
-	(*ExecuteKnowledgeTrialResponse)(nil),          // 30: base.knowledge.v1.ExecuteKnowledgeTrialResponse
-	(*CheckTrialEgressResponse)(nil),               // 31: base.knowledge.v1.CheckTrialEgressResponse
-	(*ReadKnowledgeNodesResponse)(nil),             // 32: base.knowledge.v1.ReadKnowledgeNodesResponse
-	(*GetKnowledgeOutlineResponse)(nil),            // 33: base.knowledge.v1.GetKnowledgeOutlineResponse
-	(*CheckEvidenceResponse)(nil),                  // 34: base.knowledge.v1.CheckEvidenceResponse
-	(*CheckLocalEvidenceResponse)(nil),             // 35: base.knowledge.v1.CheckLocalEvidenceResponse
-	(*RegisterBusinessLibraryResponse)(nil),        // 36: base.knowledge.v1.RegisterBusinessLibraryResponse
-	(*GetBusinessLibraryResponse)(nil),             // 37: base.knowledge.v1.GetBusinessLibraryResponse
-	(*DeleteBusinessLibraryResponse)(nil),          // 38: base.knowledge.v1.DeleteBusinessLibraryResponse
-	(*CreateBusinessUploadCredentialResponse)(nil), // 39: base.knowledge.v1.CreateBusinessUploadCredentialResponse
-	(*CommitBusinessUploadResponse)(nil),           // 40: base.knowledge.v1.CommitBusinessUploadResponse
-	(*DownloadBusinessDocumentResponse)(nil),       // 41: base.knowledge.v1.DownloadBusinessDocumentResponse
-	(*SubmitSourceResponse)(nil),                   // 42: base.knowledge.v1.SubmitSourceResponse
-	(*GetSourceStateResponse)(nil),                 // 43: base.knowledge.v1.GetSourceStateResponse
-	(*RemoveSourceResponse)(nil),                   // 44: base.knowledge.v1.RemoveSourceResponse
-	(*RetrySourceResponse)(nil),                    // 45: base.knowledge.v1.RetrySourceResponse
+	(*InspectAgentKnowledgeRequest)(nil),           // 0: base.knowledge.v1.InspectAgentKnowledgeRequest
+	(*ResolveAgentCitationRequest)(nil),            // 1: base.knowledge.v1.ResolveAgentCitationRequest
+	(*PrepareAgentRetrievalRequest)(nil),           // 2: base.knowledge.v1.PrepareAgentRetrievalRequest
+	(*ExecuteAgentRetrievalRequest)(nil),           // 3: base.knowledge.v1.ExecuteAgentRetrievalRequest
+	(*GetAgentRetrievalRequest)(nil),               // 4: base.knowledge.v1.GetAgentRetrievalRequest
+	(*CancelAgentRetrievalRequest)(nil),            // 5: base.knowledge.v1.CancelAgentRetrievalRequest
+	(*ListServiceLibrariesRequest)(nil),            // 6: base.knowledge.v1.ListServiceLibrariesRequest
+	(*ReserveReferenceRequest)(nil),                // 7: base.knowledge.v1.ReserveReferenceRequest
+	(*ConfirmReferenceRequest)(nil),                // 8: base.knowledge.v1.ConfirmReferenceRequest
+	(*ReleaseReferenceRequest)(nil),                // 9: base.knowledge.v1.ReleaseReferenceRequest
+	(*SearchKnowledgeRequest)(nil),                 // 10: base.knowledge.v1.SearchKnowledgeRequest
+	(*SearchAgentEvidenceRequest)(nil),             // 11: base.knowledge.v1.SearchAgentEvidenceRequest
+	(*PrepareKnowledgeTrialRequest)(nil),           // 12: base.knowledge.v1.PrepareKnowledgeTrialRequest
+	(*ExecuteKnowledgeTrialRequest)(nil),           // 13: base.knowledge.v1.ExecuteKnowledgeTrialRequest
+	(*CheckTrialEgressRequest)(nil),                // 14: base.knowledge.v1.CheckTrialEgressRequest
+	(*ReadKnowledgeNodesRequest)(nil),              // 15: base.knowledge.v1.ReadKnowledgeNodesRequest
+	(*GetKnowledgeOutlineRequest)(nil),             // 16: base.knowledge.v1.GetKnowledgeOutlineRequest
+	(*CheckEvidenceRequest)(nil),                   // 17: base.knowledge.v1.CheckEvidenceRequest
+	(*CheckLocalEvidenceRequest)(nil),              // 18: base.knowledge.v1.CheckLocalEvidenceRequest
+	(*RegisterBusinessLibraryRequest)(nil),         // 19: base.knowledge.v1.RegisterBusinessLibraryRequest
+	(*GetBusinessLibraryRequest)(nil),              // 20: base.knowledge.v1.GetBusinessLibraryRequest
+	(*DeleteBusinessLibraryRequest)(nil),           // 21: base.knowledge.v1.DeleteBusinessLibraryRequest
+	(*CreateBusinessUploadCredentialRequest)(nil),  // 22: base.knowledge.v1.CreateBusinessUploadCredentialRequest
+	(*CommitBusinessUploadRequest)(nil),            // 23: base.knowledge.v1.CommitBusinessUploadRequest
+	(*DownloadBusinessDocumentRequest)(nil),        // 24: base.knowledge.v1.DownloadBusinessDocumentRequest
+	(*SubmitSourceRequest)(nil),                    // 25: base.knowledge.v1.SubmitSourceRequest
+	(*GetSourceStateRequest)(nil),                  // 26: base.knowledge.v1.GetSourceStateRequest
+	(*RemoveSourceRequest)(nil),                    // 27: base.knowledge.v1.RemoveSourceRequest
+	(*RetrySourceRequest)(nil),                     // 28: base.knowledge.v1.RetrySourceRequest
+	(*InspectAgentKnowledgeResponse)(nil),          // 29: base.knowledge.v1.InspectAgentKnowledgeResponse
+	(*ResolveAgentCitationResponse)(nil),           // 30: base.knowledge.v1.ResolveAgentCitationResponse
+	(*PrepareAgentRetrievalResponse)(nil),          // 31: base.knowledge.v1.PrepareAgentRetrievalResponse
+	(*ExecuteAgentRetrievalResponse)(nil),          // 32: base.knowledge.v1.ExecuteAgentRetrievalResponse
+	(*GetAgentRetrievalResponse)(nil),              // 33: base.knowledge.v1.GetAgentRetrievalResponse
+	(*CancelAgentRetrievalResponse)(nil),           // 34: base.knowledge.v1.CancelAgentRetrievalResponse
+	(*ListServiceLibrariesResponse)(nil),           // 35: base.knowledge.v1.ListServiceLibrariesResponse
+	(*ReserveReferenceResponse)(nil),               // 36: base.knowledge.v1.ReserveReferenceResponse
+	(*ConfirmReferenceResponse)(nil),               // 37: base.knowledge.v1.ConfirmReferenceResponse
+	(*ReleaseReferenceResponse)(nil),               // 38: base.knowledge.v1.ReleaseReferenceResponse
+	(*SearchKnowledgeResponse)(nil),                // 39: base.knowledge.v1.SearchKnowledgeResponse
+	(*SearchAgentEvidenceResponse)(nil),            // 40: base.knowledge.v1.SearchAgentEvidenceResponse
+	(*PrepareKnowledgeTrialResponse)(nil),          // 41: base.knowledge.v1.PrepareKnowledgeTrialResponse
+	(*ExecuteKnowledgeTrialResponse)(nil),          // 42: base.knowledge.v1.ExecuteKnowledgeTrialResponse
+	(*CheckTrialEgressResponse)(nil),               // 43: base.knowledge.v1.CheckTrialEgressResponse
+	(*ReadKnowledgeNodesResponse)(nil),             // 44: base.knowledge.v1.ReadKnowledgeNodesResponse
+	(*GetKnowledgeOutlineResponse)(nil),            // 45: base.knowledge.v1.GetKnowledgeOutlineResponse
+	(*CheckEvidenceResponse)(nil),                  // 46: base.knowledge.v1.CheckEvidenceResponse
+	(*CheckLocalEvidenceResponse)(nil),             // 47: base.knowledge.v1.CheckLocalEvidenceResponse
+	(*RegisterBusinessLibraryResponse)(nil),        // 48: base.knowledge.v1.RegisterBusinessLibraryResponse
+	(*GetBusinessLibraryResponse)(nil),             // 49: base.knowledge.v1.GetBusinessLibraryResponse
+	(*DeleteBusinessLibraryResponse)(nil),          // 50: base.knowledge.v1.DeleteBusinessLibraryResponse
+	(*CreateBusinessUploadCredentialResponse)(nil), // 51: base.knowledge.v1.CreateBusinessUploadCredentialResponse
+	(*CommitBusinessUploadResponse)(nil),           // 52: base.knowledge.v1.CommitBusinessUploadResponse
+	(*DownloadBusinessDocumentResponse)(nil),       // 53: base.knowledge.v1.DownloadBusinessDocumentResponse
+	(*SubmitSourceResponse)(nil),                   // 54: base.knowledge.v1.SubmitSourceResponse
+	(*GetSourceStateResponse)(nil),                 // 55: base.knowledge.v1.GetSourceStateResponse
+	(*RemoveSourceResponse)(nil),                   // 56: base.knowledge.v1.RemoveSourceResponse
+	(*RetrySourceResponse)(nil),                    // 57: base.knowledge.v1.RetrySourceResponse
 }
 var file_base_knowledge_v1_service_internal_proto_depIdxs = []int32{
-	0,  // 0: base.knowledge.v1.KnowledgeInternalService.ListServiceLibraries:input_type -> base.knowledge.v1.ListServiceLibrariesRequest
-	1,  // 1: base.knowledge.v1.KnowledgeInternalService.ReserveReference:input_type -> base.knowledge.v1.ReserveReferenceRequest
-	2,  // 2: base.knowledge.v1.KnowledgeInternalService.ConfirmReference:input_type -> base.knowledge.v1.ConfirmReferenceRequest
-	3,  // 3: base.knowledge.v1.KnowledgeInternalService.ReleaseReference:input_type -> base.knowledge.v1.ReleaseReferenceRequest
-	4,  // 4: base.knowledge.v1.KnowledgeInternalService.SearchKnowledge:input_type -> base.knowledge.v1.SearchKnowledgeRequest
-	5,  // 5: base.knowledge.v1.KnowledgeInternalService.SearchAgentEvidence:input_type -> base.knowledge.v1.SearchAgentEvidenceRequest
-	6,  // 6: base.knowledge.v1.KnowledgeInternalService.PrepareKnowledgeTrial:input_type -> base.knowledge.v1.PrepareKnowledgeTrialRequest
-	7,  // 7: base.knowledge.v1.KnowledgeInternalService.ExecuteKnowledgeTrial:input_type -> base.knowledge.v1.ExecuteKnowledgeTrialRequest
-	8,  // 8: base.knowledge.v1.KnowledgeInternalService.CheckTrialEgress:input_type -> base.knowledge.v1.CheckTrialEgressRequest
-	9,  // 9: base.knowledge.v1.KnowledgeInternalService.ReadKnowledgeNodes:input_type -> base.knowledge.v1.ReadKnowledgeNodesRequest
-	10, // 10: base.knowledge.v1.KnowledgeInternalService.GetKnowledgeOutline:input_type -> base.knowledge.v1.GetKnowledgeOutlineRequest
-	11, // 11: base.knowledge.v1.KnowledgeInternalService.CheckEvidence:input_type -> base.knowledge.v1.CheckEvidenceRequest
-	12, // 12: base.knowledge.v1.KnowledgeInternalService.CheckLocalEvidence:input_type -> base.knowledge.v1.CheckLocalEvidenceRequest
-	13, // 13: base.knowledge.v1.KnowledgeInternalService.RegisterBusinessLibrary:input_type -> base.knowledge.v1.RegisterBusinessLibraryRequest
-	14, // 14: base.knowledge.v1.KnowledgeInternalService.GetBusinessLibrary:input_type -> base.knowledge.v1.GetBusinessLibraryRequest
-	15, // 15: base.knowledge.v1.KnowledgeInternalService.DeleteBusinessLibrary:input_type -> base.knowledge.v1.DeleteBusinessLibraryRequest
-	16, // 16: base.knowledge.v1.KnowledgeInternalService.CreateBusinessUploadCredential:input_type -> base.knowledge.v1.CreateBusinessUploadCredentialRequest
-	17, // 17: base.knowledge.v1.KnowledgeInternalService.CommitBusinessUpload:input_type -> base.knowledge.v1.CommitBusinessUploadRequest
-	18, // 18: base.knowledge.v1.KnowledgeInternalService.DownloadBusinessDocument:input_type -> base.knowledge.v1.DownloadBusinessDocumentRequest
-	19, // 19: base.knowledge.v1.KnowledgeInternalService.SubmitSource:input_type -> base.knowledge.v1.SubmitSourceRequest
-	20, // 20: base.knowledge.v1.KnowledgeInternalService.GetSourceState:input_type -> base.knowledge.v1.GetSourceStateRequest
-	21, // 21: base.knowledge.v1.KnowledgeInternalService.RemoveSource:input_type -> base.knowledge.v1.RemoveSourceRequest
-	22, // 22: base.knowledge.v1.KnowledgeInternalService.RetrySource:input_type -> base.knowledge.v1.RetrySourceRequest
-	23, // 23: base.knowledge.v1.KnowledgeInternalService.ListServiceLibraries:output_type -> base.knowledge.v1.ListServiceLibrariesResponse
-	24, // 24: base.knowledge.v1.KnowledgeInternalService.ReserveReference:output_type -> base.knowledge.v1.ReserveReferenceResponse
-	25, // 25: base.knowledge.v1.KnowledgeInternalService.ConfirmReference:output_type -> base.knowledge.v1.ConfirmReferenceResponse
-	26, // 26: base.knowledge.v1.KnowledgeInternalService.ReleaseReference:output_type -> base.knowledge.v1.ReleaseReferenceResponse
-	27, // 27: base.knowledge.v1.KnowledgeInternalService.SearchKnowledge:output_type -> base.knowledge.v1.SearchKnowledgeResponse
-	28, // 28: base.knowledge.v1.KnowledgeInternalService.SearchAgentEvidence:output_type -> base.knowledge.v1.SearchAgentEvidenceResponse
-	29, // 29: base.knowledge.v1.KnowledgeInternalService.PrepareKnowledgeTrial:output_type -> base.knowledge.v1.PrepareKnowledgeTrialResponse
-	30, // 30: base.knowledge.v1.KnowledgeInternalService.ExecuteKnowledgeTrial:output_type -> base.knowledge.v1.ExecuteKnowledgeTrialResponse
-	31, // 31: base.knowledge.v1.KnowledgeInternalService.CheckTrialEgress:output_type -> base.knowledge.v1.CheckTrialEgressResponse
-	32, // 32: base.knowledge.v1.KnowledgeInternalService.ReadKnowledgeNodes:output_type -> base.knowledge.v1.ReadKnowledgeNodesResponse
-	33, // 33: base.knowledge.v1.KnowledgeInternalService.GetKnowledgeOutline:output_type -> base.knowledge.v1.GetKnowledgeOutlineResponse
-	34, // 34: base.knowledge.v1.KnowledgeInternalService.CheckEvidence:output_type -> base.knowledge.v1.CheckEvidenceResponse
-	35, // 35: base.knowledge.v1.KnowledgeInternalService.CheckLocalEvidence:output_type -> base.knowledge.v1.CheckLocalEvidenceResponse
-	36, // 36: base.knowledge.v1.KnowledgeInternalService.RegisterBusinessLibrary:output_type -> base.knowledge.v1.RegisterBusinessLibraryResponse
-	37, // 37: base.knowledge.v1.KnowledgeInternalService.GetBusinessLibrary:output_type -> base.knowledge.v1.GetBusinessLibraryResponse
-	38, // 38: base.knowledge.v1.KnowledgeInternalService.DeleteBusinessLibrary:output_type -> base.knowledge.v1.DeleteBusinessLibraryResponse
-	39, // 39: base.knowledge.v1.KnowledgeInternalService.CreateBusinessUploadCredential:output_type -> base.knowledge.v1.CreateBusinessUploadCredentialResponse
-	40, // 40: base.knowledge.v1.KnowledgeInternalService.CommitBusinessUpload:output_type -> base.knowledge.v1.CommitBusinessUploadResponse
-	41, // 41: base.knowledge.v1.KnowledgeInternalService.DownloadBusinessDocument:output_type -> base.knowledge.v1.DownloadBusinessDocumentResponse
-	42, // 42: base.knowledge.v1.KnowledgeInternalService.SubmitSource:output_type -> base.knowledge.v1.SubmitSourceResponse
-	43, // 43: base.knowledge.v1.KnowledgeInternalService.GetSourceState:output_type -> base.knowledge.v1.GetSourceStateResponse
-	44, // 44: base.knowledge.v1.KnowledgeInternalService.RemoveSource:output_type -> base.knowledge.v1.RemoveSourceResponse
-	45, // 45: base.knowledge.v1.KnowledgeInternalService.RetrySource:output_type -> base.knowledge.v1.RetrySourceResponse
-	23, // [23:46] is the sub-list for method output_type
-	0,  // [0:23] is the sub-list for method input_type
+	0,  // 0: base.knowledge.v1.KnowledgeInternalService.InspectAgentKnowledge:input_type -> base.knowledge.v1.InspectAgentKnowledgeRequest
+	1,  // 1: base.knowledge.v1.KnowledgeInternalService.ResolveAgentCitation:input_type -> base.knowledge.v1.ResolveAgentCitationRequest
+	2,  // 2: base.knowledge.v1.KnowledgeInternalService.PrepareAgentRetrieval:input_type -> base.knowledge.v1.PrepareAgentRetrievalRequest
+	3,  // 3: base.knowledge.v1.KnowledgeInternalService.ExecuteAgentRetrieval:input_type -> base.knowledge.v1.ExecuteAgentRetrievalRequest
+	4,  // 4: base.knowledge.v1.KnowledgeInternalService.GetAgentRetrieval:input_type -> base.knowledge.v1.GetAgentRetrievalRequest
+	5,  // 5: base.knowledge.v1.KnowledgeInternalService.CancelAgentRetrieval:input_type -> base.knowledge.v1.CancelAgentRetrievalRequest
+	6,  // 6: base.knowledge.v1.KnowledgeInternalService.ListServiceLibraries:input_type -> base.knowledge.v1.ListServiceLibrariesRequest
+	7,  // 7: base.knowledge.v1.KnowledgeInternalService.ReserveReference:input_type -> base.knowledge.v1.ReserveReferenceRequest
+	8,  // 8: base.knowledge.v1.KnowledgeInternalService.ConfirmReference:input_type -> base.knowledge.v1.ConfirmReferenceRequest
+	9,  // 9: base.knowledge.v1.KnowledgeInternalService.ReleaseReference:input_type -> base.knowledge.v1.ReleaseReferenceRequest
+	10, // 10: base.knowledge.v1.KnowledgeInternalService.SearchKnowledge:input_type -> base.knowledge.v1.SearchKnowledgeRequest
+	11, // 11: base.knowledge.v1.KnowledgeInternalService.SearchAgentEvidence:input_type -> base.knowledge.v1.SearchAgentEvidenceRequest
+	12, // 12: base.knowledge.v1.KnowledgeInternalService.PrepareKnowledgeTrial:input_type -> base.knowledge.v1.PrepareKnowledgeTrialRequest
+	13, // 13: base.knowledge.v1.KnowledgeInternalService.ExecuteKnowledgeTrial:input_type -> base.knowledge.v1.ExecuteKnowledgeTrialRequest
+	14, // 14: base.knowledge.v1.KnowledgeInternalService.CheckTrialEgress:input_type -> base.knowledge.v1.CheckTrialEgressRequest
+	15, // 15: base.knowledge.v1.KnowledgeInternalService.ReadKnowledgeNodes:input_type -> base.knowledge.v1.ReadKnowledgeNodesRequest
+	16, // 16: base.knowledge.v1.KnowledgeInternalService.GetKnowledgeOutline:input_type -> base.knowledge.v1.GetKnowledgeOutlineRequest
+	17, // 17: base.knowledge.v1.KnowledgeInternalService.CheckEvidence:input_type -> base.knowledge.v1.CheckEvidenceRequest
+	18, // 18: base.knowledge.v1.KnowledgeInternalService.CheckLocalEvidence:input_type -> base.knowledge.v1.CheckLocalEvidenceRequest
+	19, // 19: base.knowledge.v1.KnowledgeInternalService.RegisterBusinessLibrary:input_type -> base.knowledge.v1.RegisterBusinessLibraryRequest
+	20, // 20: base.knowledge.v1.KnowledgeInternalService.GetBusinessLibrary:input_type -> base.knowledge.v1.GetBusinessLibraryRequest
+	21, // 21: base.knowledge.v1.KnowledgeInternalService.DeleteBusinessLibrary:input_type -> base.knowledge.v1.DeleteBusinessLibraryRequest
+	22, // 22: base.knowledge.v1.KnowledgeInternalService.CreateBusinessUploadCredential:input_type -> base.knowledge.v1.CreateBusinessUploadCredentialRequest
+	23, // 23: base.knowledge.v1.KnowledgeInternalService.CommitBusinessUpload:input_type -> base.knowledge.v1.CommitBusinessUploadRequest
+	24, // 24: base.knowledge.v1.KnowledgeInternalService.DownloadBusinessDocument:input_type -> base.knowledge.v1.DownloadBusinessDocumentRequest
+	25, // 25: base.knowledge.v1.KnowledgeInternalService.SubmitSource:input_type -> base.knowledge.v1.SubmitSourceRequest
+	26, // 26: base.knowledge.v1.KnowledgeInternalService.GetSourceState:input_type -> base.knowledge.v1.GetSourceStateRequest
+	27, // 27: base.knowledge.v1.KnowledgeInternalService.RemoveSource:input_type -> base.knowledge.v1.RemoveSourceRequest
+	28, // 28: base.knowledge.v1.KnowledgeInternalService.RetrySource:input_type -> base.knowledge.v1.RetrySourceRequest
+	29, // 29: base.knowledge.v1.KnowledgeInternalService.InspectAgentKnowledge:output_type -> base.knowledge.v1.InspectAgentKnowledgeResponse
+	30, // 30: base.knowledge.v1.KnowledgeInternalService.ResolveAgentCitation:output_type -> base.knowledge.v1.ResolveAgentCitationResponse
+	31, // 31: base.knowledge.v1.KnowledgeInternalService.PrepareAgentRetrieval:output_type -> base.knowledge.v1.PrepareAgentRetrievalResponse
+	32, // 32: base.knowledge.v1.KnowledgeInternalService.ExecuteAgentRetrieval:output_type -> base.knowledge.v1.ExecuteAgentRetrievalResponse
+	33, // 33: base.knowledge.v1.KnowledgeInternalService.GetAgentRetrieval:output_type -> base.knowledge.v1.GetAgentRetrievalResponse
+	34, // 34: base.knowledge.v1.KnowledgeInternalService.CancelAgentRetrieval:output_type -> base.knowledge.v1.CancelAgentRetrievalResponse
+	35, // 35: base.knowledge.v1.KnowledgeInternalService.ListServiceLibraries:output_type -> base.knowledge.v1.ListServiceLibrariesResponse
+	36, // 36: base.knowledge.v1.KnowledgeInternalService.ReserveReference:output_type -> base.knowledge.v1.ReserveReferenceResponse
+	37, // 37: base.knowledge.v1.KnowledgeInternalService.ConfirmReference:output_type -> base.knowledge.v1.ConfirmReferenceResponse
+	38, // 38: base.knowledge.v1.KnowledgeInternalService.ReleaseReference:output_type -> base.knowledge.v1.ReleaseReferenceResponse
+	39, // 39: base.knowledge.v1.KnowledgeInternalService.SearchKnowledge:output_type -> base.knowledge.v1.SearchKnowledgeResponse
+	40, // 40: base.knowledge.v1.KnowledgeInternalService.SearchAgentEvidence:output_type -> base.knowledge.v1.SearchAgentEvidenceResponse
+	41, // 41: base.knowledge.v1.KnowledgeInternalService.PrepareKnowledgeTrial:output_type -> base.knowledge.v1.PrepareKnowledgeTrialResponse
+	42, // 42: base.knowledge.v1.KnowledgeInternalService.ExecuteKnowledgeTrial:output_type -> base.knowledge.v1.ExecuteKnowledgeTrialResponse
+	43, // 43: base.knowledge.v1.KnowledgeInternalService.CheckTrialEgress:output_type -> base.knowledge.v1.CheckTrialEgressResponse
+	44, // 44: base.knowledge.v1.KnowledgeInternalService.ReadKnowledgeNodes:output_type -> base.knowledge.v1.ReadKnowledgeNodesResponse
+	45, // 45: base.knowledge.v1.KnowledgeInternalService.GetKnowledgeOutline:output_type -> base.knowledge.v1.GetKnowledgeOutlineResponse
+	46, // 46: base.knowledge.v1.KnowledgeInternalService.CheckEvidence:output_type -> base.knowledge.v1.CheckEvidenceResponse
+	47, // 47: base.knowledge.v1.KnowledgeInternalService.CheckLocalEvidence:output_type -> base.knowledge.v1.CheckLocalEvidenceResponse
+	48, // 48: base.knowledge.v1.KnowledgeInternalService.RegisterBusinessLibrary:output_type -> base.knowledge.v1.RegisterBusinessLibraryResponse
+	49, // 49: base.knowledge.v1.KnowledgeInternalService.GetBusinessLibrary:output_type -> base.knowledge.v1.GetBusinessLibraryResponse
+	50, // 50: base.knowledge.v1.KnowledgeInternalService.DeleteBusinessLibrary:output_type -> base.knowledge.v1.DeleteBusinessLibraryResponse
+	51, // 51: base.knowledge.v1.KnowledgeInternalService.CreateBusinessUploadCredential:output_type -> base.knowledge.v1.CreateBusinessUploadCredentialResponse
+	52, // 52: base.knowledge.v1.KnowledgeInternalService.CommitBusinessUpload:output_type -> base.knowledge.v1.CommitBusinessUploadResponse
+	53, // 53: base.knowledge.v1.KnowledgeInternalService.DownloadBusinessDocument:output_type -> base.knowledge.v1.DownloadBusinessDocumentResponse
+	54, // 54: base.knowledge.v1.KnowledgeInternalService.SubmitSource:output_type -> base.knowledge.v1.SubmitSourceResponse
+	55, // 55: base.knowledge.v1.KnowledgeInternalService.GetSourceState:output_type -> base.knowledge.v1.GetSourceStateResponse
+	56, // 56: base.knowledge.v1.KnowledgeInternalService.RemoveSource:output_type -> base.knowledge.v1.RemoveSourceResponse
+	57, // 57: base.knowledge.v1.KnowledgeInternalService.RetrySource:output_type -> base.knowledge.v1.RetrySourceResponse
+	29, // [29:58] is the sub-list for method output_type
+	0,  // [0:29] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
@@ -160,6 +190,7 @@ func file_base_knowledge_v1_service_internal_proto_init() {
 	if File_base_knowledge_v1_service_internal_proto != nil {
 		return
 	}
+	file_base_knowledge_v1_message_agent_retrieval_proto_init()
 	file_base_knowledge_v1_message_knowledge_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{

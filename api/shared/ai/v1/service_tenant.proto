@@ -2165,6 +2165,18 @@ service AiTenantService {
       body: "*"
     };
   }
+  // 只复核本人原消息实际使用的一个资料片段。知识库独立核对原文权限。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc ResolveMyMessageReference(AiTenantServiceResolveMyMessageReferenceRequest) returns (AiTenantServiceResolveMyMessageReferenceResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/messages:resolveReference"
+      body: "*"
+    };
+  }
   // 将本人已完成消息回答发布为可编辑文档产物
   // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
   rpc PublishMyMessageArtifact(AiTenantServicePublishMyMessageArtifactRequest) returns (AiTenantServicePublishMyMessageArtifactResponse) {

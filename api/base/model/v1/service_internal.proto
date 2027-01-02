@@ -12,6 +12,15 @@ import "base/model/v1/message_vectors.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/model/v1;modelv1";
 service ModelInternalService {
+  // 只允许原始正式生成和检索工作负载分别核验本次操作的完整原单。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc CheckKnowledgeCharges(CheckKnowledgeChargesRequest) returns (CheckKnowledgeChargesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
   // 按登记方原单冻结可派发步骤。
   // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
   rpc OpenCallScope(OpenCallScopeRequest) returns (OpenCallScopeResponse) {

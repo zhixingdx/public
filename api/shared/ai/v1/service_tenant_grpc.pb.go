@@ -200,6 +200,7 @@ const (
 	AiTenantService_SetMyAgentFavorite_FullMethodName              = "/shared.ai.v1.AiTenantService/SetMyAgentFavorite"
 	AiTenantService_RunMyAgent_FullMethodName                      = "/shared.ai.v1.AiTenantService/RunMyAgent"
 	AiTenantService_RunPlazaAgent_FullMethodName                   = "/shared.ai.v1.AiTenantService/RunPlazaAgent"
+	AiTenantService_ResolveMyMessageReference_FullMethodName       = "/shared.ai.v1.AiTenantService/ResolveMyMessageReference"
 	AiTenantService_PublishMyMessageArtifact_FullMethodName        = "/shared.ai.v1.AiTenantService/PublishMyMessageArtifact"
 	AiTenantService_ListMyArtifacts_FullMethodName                 = "/shared.ai.v1.AiTenantService/ListMyArtifacts"
 	AiTenantService_GetMyArtifact_FullMethodName                   = "/shared.ai.v1.AiTenantService/GetMyArtifact"
@@ -788,6 +789,9 @@ type AiTenantServiceClient interface {
 	// 调用智能体广场已上架智能体对话
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	RunPlazaAgent(ctx context.Context, in *AiTenantServiceRunPlazaAgentRequest, opts ...grpc.CallOption) (*AiTenantServiceRunPlazaAgentResponse, error)
+	// 只复核本人原消息实际使用的一个资料片段。知识库独立核对原文权限。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ResolveMyMessageReference(ctx context.Context, in *AiTenantServiceResolveMyMessageReferenceRequest, opts ...grpc.CallOption) (*AiTenantServiceResolveMyMessageReferenceResponse, error)
 	// 将本人已完成消息回答发布为可编辑文档产物
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	PublishMyMessageArtifact(ctx context.Context, in *AiTenantServicePublishMyMessageArtifactRequest, opts ...grpc.CallOption) (*AiTenantServicePublishMyMessageArtifactResponse, error)
@@ -2717,6 +2721,16 @@ func (c *aiTenantServiceClient) RunPlazaAgent(ctx context.Context, in *AiTenantS
 	return out, nil
 }
 
+func (c *aiTenantServiceClient) ResolveMyMessageReference(ctx context.Context, in *AiTenantServiceResolveMyMessageReferenceRequest, opts ...grpc.CallOption) (*AiTenantServiceResolveMyMessageReferenceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceResolveMyMessageReferenceResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_ResolveMyMessageReference_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *aiTenantServiceClient) PublishMyMessageArtifact(ctx context.Context, in *AiTenantServicePublishMyMessageArtifactRequest, opts ...grpc.CallOption) (*AiTenantServicePublishMyMessageArtifactResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AiTenantServicePublishMyMessageArtifactResponse)
@@ -3690,6 +3704,9 @@ type AiTenantServiceServer interface {
 	// 调用智能体广场已上架智能体对话
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	RunPlazaAgent(context.Context, *AiTenantServiceRunPlazaAgentRequest) (*AiTenantServiceRunPlazaAgentResponse, error)
+	// 只复核本人原消息实际使用的一个资料片段。知识库独立核对原文权限。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	ResolveMyMessageReference(context.Context, *AiTenantServiceResolveMyMessageReferenceRequest) (*AiTenantServiceResolveMyMessageReferenceResponse, error)
 	// 将本人已完成消息回答发布为可编辑文档产物
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	PublishMyMessageArtifact(context.Context, *AiTenantServicePublishMyMessageArtifactRequest) (*AiTenantServicePublishMyMessageArtifactResponse, error)
@@ -4365,6 +4382,9 @@ func (UnimplementedAiTenantServiceServer) RunMyAgent(context.Context, *AiTenantS
 }
 func (UnimplementedAiTenantServiceServer) RunPlazaAgent(context.Context, *AiTenantServiceRunPlazaAgentRequest) (*AiTenantServiceRunPlazaAgentResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RunPlazaAgent not implemented")
+}
+func (UnimplementedAiTenantServiceServer) ResolveMyMessageReference(context.Context, *AiTenantServiceResolveMyMessageReferenceRequest) (*AiTenantServiceResolveMyMessageReferenceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveMyMessageReference not implemented")
 }
 func (UnimplementedAiTenantServiceServer) PublishMyMessageArtifact(context.Context, *AiTenantServicePublishMyMessageArtifactRequest) (*AiTenantServicePublishMyMessageArtifactResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method PublishMyMessageArtifact not implemented")
@@ -7738,6 +7758,24 @@ func _AiTenantService_RunPlazaAgent_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AiTenantService_ResolveMyMessageReference_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceResolveMyMessageReferenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).ResolveMyMessageReference(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_ResolveMyMessageReference_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).ResolveMyMessageReference(ctx, req.(*AiTenantServiceResolveMyMessageReferenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AiTenantService_PublishMyMessageArtifact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AiTenantServicePublishMyMessageArtifactRequest)
 	if err := dec(in); err != nil {
@@ -9234,6 +9272,10 @@ var AiTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RunPlazaAgent",
 			Handler:    _AiTenantService_RunPlazaAgent_Handler,
+		},
+		{
+			MethodName: "ResolveMyMessageReference",
+			Handler:    _AiTenantService_ResolveMyMessageReference_Handler,
 		},
 		{
 			MethodName: "PublishMyMessageArtifact",
