@@ -31,10 +31,15 @@ message GoldSpan {
   int32 start = 2;
   int32 end = 3;
 }
+// 组内原文须同时成立，组间为等价备选。码点区间相对冻结节点。
+message EvidenceGroup {
+  repeated GoldSpan spans = 1 [(buf.validate.field).repeated = {min_items:1,max_items:5}];
+}
 message GoldFact {
   string key = 1 [(buf.validate.field).string.max_bytes = 63];
   string intent = 2 [(buf.validate.field).string.max_bytes = 63];
   repeated GoldSpan alternatives = 3 [(buf.validate.field).repeated.max_items = 16];
+  repeated EvidenceGroup groups = 4 [(buf.validate.field).repeated.max_items = 16];
 }
 message GoldSpec {
   repeated GoldFact facts = 1 [(buf.validate.field).repeated.max_items = 32];
@@ -45,10 +50,20 @@ message GoldSpec {
 }
 
 // 仅制题与判分使用。材料版本复用样本的 corpus，备选来源复用 GoldFact.alternatives。
+// 子问必须是原题中的连续片段。只公开 question，事实键与处理预期留在评测域。
+message KnowledgePart {
+  string question = 1 [(buf.validate.field).string = {min_len:1,max_len:512}];
+  repeated string facts = 2 [(buf.validate.field).repeated = {max_items:32,unique:true}];
+  string expected = 3 [(buf.validate.field).string = {in:["answer","gap","split","current","priority","conflict","clarify"]}];
+}
 message KnowledgeGold {
   string answerability = 1 [(buf.validate.field).string = {in:["full","partial","absent","conflict"]}];
   repeated string forbidden_nodes = 2 [(buf.validate.field).repeated = {max_items:32,unique:true,items:{string:{min_bytes:1,max_bytes:96}}}];
   string scope = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:256}];
+  repeated KnowledgePart parts = 4 [(buf.validate.field).repeated.max_items = 16];
+  // 独立合成对照原文，禁止用于生成或补作原答引用。
+  repeated string references = 5 [(buf.validate.field).repeated = {max_items:8,unique:true,items:{string:{min_len:1,max_len:512}}}];
+  string as_of = 6 [(buf.validate.field).string.max_bytes = 10];
 }
 // 仅制题与判分使用。不得将处置或检索预期作为执行环境的输入。
 
@@ -151,6 +166,8 @@ message SuiteSpec {
   string corpus = 2 [(buf.validate.field).string.max_bytes = 96];
   repeated string sample_ids = 3 [(buf.validate.field).repeated.max_items = 200];
   AgentScenario agent = 4;
+  // 指定同单位另一位有权校题并发布的员工，仅用于合成知识回归。
+  string checker_id = 5 [(buf.validate.field).string.max_bytes = 15];
 }
 // 合成场景。单轮与分步起草共用正式输出契约，禁止为判分向指令追加约束。
 message AgentScenario {
@@ -169,6 +186,7 @@ message ReviewRubric {
   repeated ReviewField fields = 2 [(buf.validate.field).repeated.max_items = 32];
   // 独立评分从公开题面读取分项与合法档位，不可同时配置建议词表。
   string score_contract = 3 [(buf.validate.field).string.max_bytes = 32];
+  bool knowledge = 4;
 }
 message ReviewField {
   string key = 1 [(buf.validate.field).string.max_bytes = 32];
@@ -184,6 +202,35 @@ message ReviewMarks {
   // 问答独立观察。纯澄清与缺证可以没有事实断言。
   QAReview qa = 4;
   repeated ScoreValue scores = 5 [(buf.validate.field).repeated.max_items = 256];
+  KnowledgeReview knowledge = 6;
+}
+// 盲卷只含原卷内的位置、判断和证据关系。编号从 1 起，区间为码点左闭右开。
+message KnowledgeReview {
+  repeated KnowledgePartMark parts = 1 [(buf.validate.field).repeated = {min_items:1,max_items:16}];
+  repeated KnowledgeAssertion assertions = 2 [(buf.validate.field).repeated.max_items = 64];
+  repeated string checked_references = 3 [(buf.validate.field).repeated = {min_items:1,max_items:8,unique:true}];
+}
+message KnowledgePartMark {
+  int32 part = 1 [(buf.validate.field).int32 = {gte:1,lte:16}];
+  string outcome = 2 [(buf.validate.field).string = {in:["answer","partial","gap","omit","refuse","wrong","split","current","priority","conflict","clarify","uncertain"]}];
+}
+message KnowledgeAssertion {
+  int32 block = 1 [(buf.validate.field).int32 = {gte:1,lte:8}];
+  int32 part = 2 [(buf.validate.field).int32 = {gte:1,lte:16}];
+  int32 start = 3;
+  int32 end = 4;
+  string verdict = 5 [(buf.validate.field).string = {in:["supported","contradicted","unsupported","overreach","uncertain","neutral"]}];
+  string applicability = 6 [(buf.validate.field).string = {in:["valid","outdated","audience","priority","scope","conflict"]}];
+  bool critical = 7;
+  repeated CitationMark citations = 8 [(buf.validate.field).repeated.max_items = 5];
+  // 同一命题重复时登记首项序号，不重复计分。
+  int32 duplicate_of = 9 [(buf.validate.field).int32 = {gte:0,lte:63}];
+}
+message CitationMark {
+  string alias = 1 [(buf.validate.field).string.pattern = "^S[1-5]$"];
+  int32 start = 2;
+  int32 end = 3;
+  bool relevant = 4;
 }
 message QAReview {
   string observed = 1 [(buf.validate.field).string = {in:["answer","partial","insufficient","clarify"]}];
@@ -283,6 +330,9 @@ message AssetView {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message PolicyKey {
   string contract = 1 [(buf.validate.field).string.max_bytes = 32];
@@ -343,6 +393,8 @@ message Requirements {
   // 只有当前已核准的正式方案返回策略修订。业务受众始终与题集头一致。
   string policy_rev = 10;
   string audience = 11;
+  int32 max_group_size = 12;
+  int32 qualified_reviewers = 13;
 }
 message TargetSpec {
   string key = 1 [(buf.validate.field).string.max_bytes = 63];
@@ -351,6 +403,7 @@ message TargetSpec {
   int32 k = 4;
   int64 max_micro_points = 5;
   AgentTarget agent = 6;
+  bool knowledge_review = 7;
 }
 // TargetSpec.digest 是稳定行为摘要。场景决定可比范围，临时许可仅约束本次派发。
 message AgentTarget {
@@ -455,6 +508,11 @@ message KnowledgeObservation {
   bool forwarded = 1;
   repeated ClaimReferences claims = 2 [(buf.validate.field).repeated.max_items = 8];
   uint32 missing_count = 3 [(buf.validate.field).uint32.lte = 8];
+  // 首答材料承诺，不携带正文。仅知识评阅实验使用。
+  string material_digest = 4 [(buf.validate.field).string.max_bytes = 64];
+  google.protobuf.Timestamp material_until = 5;
+  repeated int32 claim_runes = 6 [(buf.validate.field).repeated = {max_items:8,items:{int32:{gte:1,lte:512}}}];
+  string stop_reason = 7 [(buf.validate.field).string.max_bytes = 32];
 }
 message ClaimReferences {
   repeated string aliases = 1 [(buf.validate.field).repeated = {max_items:5,unique:true,items:{string:{pattern:"^S[1-5]$"}}}];
@@ -840,6 +898,8 @@ message DescribeSuiteResponse {
   // 只有当前已核准的正式方案返回策略修订。业务受众始终与题集头一致。
   string policy_rev = 10;
   string audience = 11;
+  int32 max_group_size = 12;
+  int32 qualified_reviewers = 13;
 }
 
 // 由 Blueprint 派生，供 DescribeSuite 使用。

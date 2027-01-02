@@ -2269,6 +2269,9 @@ message EvalPlan {
   bool holdout = 19;
   int32 material_hours = 20;
   google.protobuf.Timestamp review_until = 21;
+  // 仅知识评阅展示题族去重后的最低人数和当前缺口，不披露员工名单。
+  int32 required_reviewers = 22;
+  int32 reviewer_shortfall = 23;
 }
 // 仅接受当前受派员工的短时单次票据，不按条目、候选或运行标识查阅。
 message OpenReviewMaterialRequest {
@@ -2306,6 +2309,20 @@ message ReviewMaterialView {
   // 评分用途仅封存合成题面与公开量表，禁止填写 text、sources 或其他回答字段。
   string score_input = 9;
   repeated ScoreRow score_rows = 10;
+  // 仅严格知识卷返回。员工只获得原题、匿名原答、实际片段及获准的独立核对集。
+  KnowledgeReviewView knowledge = 11;
+}
+// 片段按下标从一开始编号，S 仅表示实际送入模型的内容，R 仅供评阅核对。
+message KnowledgeReviewView {
+  repeated GroundedTrialClaim claims = 1;
+  repeated string missing = 2;
+  repeated string sources = 3;
+  repeated string references = 4;
+  repeated string questions = 5;
+  // answered 含至少一条陈述，refused 表示模型仅给出缺项，empty 表示本地未命中。
+  string stop_reason = 6;
+  // 仅据此公示日期判断材料的适用时点。
+  string as_of = 7;
 }
 message StartEvalBatchRequest {
   string plan = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 32768}];

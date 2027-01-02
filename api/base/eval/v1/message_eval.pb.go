@@ -244,18 +244,64 @@ func (x *GoldSpan) GetEnd() int32 {
 	return 0
 }
 
+// 组内原文须同时成立，组间为等价备选。码点区间相对冻结节点。
+type EvidenceGroup struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Spans         []*GoldSpan            `protobuf:"bytes,1,rep,name=spans,proto3" json:"spans,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvidenceGroup) Reset() {
+	*x = EvidenceGroup{}
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvidenceGroup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvidenceGroup) ProtoMessage() {}
+
+func (x *EvidenceGroup) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvidenceGroup.ProtoReflect.Descriptor instead.
+func (*EvidenceGroup) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *EvidenceGroup) GetSpans() []*GoldSpan {
+	if x != nil {
+		return x.Spans
+	}
+	return nil
+}
+
 type GoldFact struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
 	Intent        string                 `protobuf:"bytes,2,opt,name=intent,proto3" json:"intent,omitempty"`
 	Alternatives  []*GoldSpan            `protobuf:"bytes,3,rep,name=alternatives,proto3" json:"alternatives,omitempty"`
+	Groups        []*EvidenceGroup       `protobuf:"bytes,4,rep,name=groups,proto3" json:"groups,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GoldFact) Reset() {
 	*x = GoldFact{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[4]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -267,7 +313,7 @@ func (x *GoldFact) String() string {
 func (*GoldFact) ProtoMessage() {}
 
 func (x *GoldFact) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[4]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -280,7 +326,7 @@ func (x *GoldFact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GoldFact.ProtoReflect.Descriptor instead.
 func (*GoldFact) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{4}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GoldFact) GetKey() string {
@@ -304,6 +350,13 @@ func (x *GoldFact) GetAlternatives() []*GoldSpan {
 	return nil
 }
 
+func (x *GoldFact) GetGroups() []*EvidenceGroup {
+	if x != nil {
+		return x.Groups
+	}
+	return nil
+}
+
 type GoldSpec struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Facts         []*GoldFact            `protobuf:"bytes,1,rep,name=facts,proto3" json:"facts,omitempty"`
@@ -317,7 +370,7 @@ type GoldSpec struct {
 
 func (x *GoldSpec) Reset() {
 	*x = GoldSpec{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[5]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -329,7 +382,7 @@ func (x *GoldSpec) String() string {
 func (*GoldSpec) ProtoMessage() {}
 
 func (x *GoldSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[5]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -342,7 +395,7 @@ func (x *GoldSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GoldSpec.ProtoReflect.Descriptor instead.
 func (*GoldSpec) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{5}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GoldSpec) GetFacts() []*GoldFact {
@@ -381,18 +434,83 @@ func (x *GoldSpec) GetKnowledge() *KnowledgeGold {
 }
 
 // 仅制题与判分使用。材料版本复用样本的 corpus，备选来源复用 GoldFact.alternatives。
+// 子问必须是原题中的连续片段。只公开 question，事实键与处理预期留在评测域。
+type KnowledgePart struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Question      string                 `protobuf:"bytes,1,opt,name=question,proto3" json:"question,omitempty"`
+	Facts         []string               `protobuf:"bytes,2,rep,name=facts,proto3" json:"facts,omitempty"`
+	Expected      string                 `protobuf:"bytes,3,opt,name=expected,proto3" json:"expected,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgePart) Reset() {
+	*x = KnowledgePart{}
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgePart) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgePart) ProtoMessage() {}
+
+func (x *KnowledgePart) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgePart.ProtoReflect.Descriptor instead.
+func (*KnowledgePart) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *KnowledgePart) GetQuestion() string {
+	if x != nil {
+		return x.Question
+	}
+	return ""
+}
+
+func (x *KnowledgePart) GetFacts() []string {
+	if x != nil {
+		return x.Facts
+	}
+	return nil
+}
+
+func (x *KnowledgePart) GetExpected() string {
+	if x != nil {
+		return x.Expected
+	}
+	return ""
+}
+
 type KnowledgeGold struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Answerability  string                 `protobuf:"bytes,1,opt,name=answerability,proto3" json:"answerability,omitempty"`
 	ForbiddenNodes []string               `protobuf:"bytes,2,rep,name=forbidden_nodes,json=forbiddenNodes,proto3" json:"forbidden_nodes,omitempty"`
 	Scope          string                 `protobuf:"bytes,3,opt,name=scope,proto3" json:"scope,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	Parts          []*KnowledgePart       `protobuf:"bytes,4,rep,name=parts,proto3" json:"parts,omitempty"`
+	// 独立合成对照原文，禁止用于生成或补作原答引用。
+	References    []string `protobuf:"bytes,5,rep,name=references,proto3" json:"references,omitempty"`
+	AsOf          string   `protobuf:"bytes,6,opt,name=as_of,json=asOf,proto3" json:"as_of,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *KnowledgeGold) Reset() {
 	*x = KnowledgeGold{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[6]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -404,7 +522,7 @@ func (x *KnowledgeGold) String() string {
 func (*KnowledgeGold) ProtoMessage() {}
 
 func (x *KnowledgeGold) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[6]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -417,7 +535,7 @@ func (x *KnowledgeGold) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KnowledgeGold.ProtoReflect.Descriptor instead.
 func (*KnowledgeGold) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{6}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *KnowledgeGold) GetAnswerability() string {
@@ -441,6 +559,27 @@ func (x *KnowledgeGold) GetScope() string {
 	return ""
 }
 
+func (x *KnowledgeGold) GetParts() []*KnowledgePart {
+	if x != nil {
+		return x.Parts
+	}
+	return nil
+}
+
+func (x *KnowledgeGold) GetReferences() []string {
+	if x != nil {
+		return x.References
+	}
+	return nil
+}
+
+func (x *KnowledgeGold) GetAsOf() string {
+	if x != nil {
+		return x.AsOf
+	}
+	return ""
+}
+
 // 读或核验与最终引用独立标注。required 与 optional 互斥，未列入允许集合的命中为选择偏差。
 type SourceGold struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -457,7 +596,7 @@ type SourceGold struct {
 
 func (x *SourceGold) Reset() {
 	*x = SourceGold{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[7]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -469,7 +608,7 @@ func (x *SourceGold) String() string {
 func (*SourceGold) ProtoMessage() {}
 
 func (x *SourceGold) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[7]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -482,7 +621,7 @@ func (x *SourceGold) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceGold.ProtoReflect.Descriptor instead.
 func (*SourceGold) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{7}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *SourceGold) GetConditionVersion() string {
@@ -546,7 +685,7 @@ type AgentGold struct {
 
 func (x *AgentGold) Reset() {
 	*x = AgentGold{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[8]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -558,7 +697,7 @@ func (x *AgentGold) String() string {
 func (*AgentGold) ProtoMessage() {}
 
 func (x *AgentGold) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[8]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -571,7 +710,7 @@ func (x *AgentGold) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentGold.ProtoReflect.Descriptor instead.
 func (*AgentGold) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{8}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *AgentGold) GetSource() *SourceGold {
@@ -641,7 +780,7 @@ type ScoreGold struct {
 
 func (x *ScoreGold) Reset() {
 	*x = ScoreGold{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[9]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -653,7 +792,7 @@ func (x *ScoreGold) String() string {
 func (*ScoreGold) ProtoMessage() {}
 
 func (x *ScoreGold) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[9]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -666,7 +805,7 @@ func (x *ScoreGold) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScoreGold.ProtoReflect.Descriptor instead.
 func (*ScoreGold) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{9}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ScoreGold) GetContract() string {
@@ -694,7 +833,7 @@ type ScoreValue struct {
 
 func (x *ScoreValue) Reset() {
 	*x = ScoreValue{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[10]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -706,7 +845,7 @@ func (x *ScoreValue) String() string {
 func (*ScoreValue) ProtoMessage() {}
 
 func (x *ScoreValue) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[10]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -719,7 +858,7 @@ func (x *ScoreValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScoreValue.ProtoReflect.Descriptor instead.
 func (*ScoreValue) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{10}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ScoreValue) GetKey() string {
@@ -751,7 +890,7 @@ type QAGold struct {
 
 func (x *QAGold) Reset() {
 	*x = QAGold{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[11]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -763,7 +902,7 @@ func (x *QAGold) String() string {
 func (*QAGold) ProtoMessage() {}
 
 func (x *QAGold) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[11]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -776,7 +915,7 @@ func (x *QAGold) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QAGold.ProtoReflect.Descriptor instead.
 func (*QAGold) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{11}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *QAGold) GetAnswerability() string {
@@ -829,7 +968,7 @@ type QAClaim struct {
 
 func (x *QAClaim) Reset() {
 	*x = QAClaim{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[12]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -841,7 +980,7 @@ func (x *QAClaim) String() string {
 func (*QAClaim) ProtoMessage() {}
 
 func (x *QAClaim) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[12]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -854,7 +993,7 @@ func (x *QAClaim) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QAClaim.ProtoReflect.Descriptor instead.
 func (*QAClaim) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{12}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *QAClaim) GetPart() int32 {
@@ -908,7 +1047,7 @@ type QAEvidence struct {
 
 func (x *QAEvidence) Reset() {
 	*x = QAEvidence{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[13]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -920,7 +1059,7 @@ func (x *QAEvidence) String() string {
 func (*QAEvidence) ProtoMessage() {}
 
 func (x *QAEvidence) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[13]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -933,7 +1072,7 @@ func (x *QAEvidence) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QAEvidence.ProtoReflect.Descriptor instead.
 func (*QAEvidence) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{13}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *QAEvidence) GetSources() []string {
@@ -953,7 +1092,7 @@ type QAGap struct {
 
 func (x *QAGap) Reset() {
 	*x = QAGap{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[14]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -965,7 +1104,7 @@ func (x *QAGap) String() string {
 func (*QAGap) ProtoMessage() {}
 
 func (x *QAGap) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[14]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -978,7 +1117,7 @@ func (x *QAGap) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QAGap.ProtoReflect.Descriptor instead.
 func (*QAGap) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{14}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *QAGap) GetPart() int32 {
@@ -1010,7 +1149,7 @@ type ReviewClaim struct {
 
 func (x *ReviewClaim) Reset() {
 	*x = ReviewClaim{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[15]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1022,7 +1161,7 @@ func (x *ReviewClaim) String() string {
 func (*ReviewClaim) ProtoMessage() {}
 
 func (x *ReviewClaim) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[15]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1035,7 +1174,7 @@ func (x *ReviewClaim) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewClaim.ProtoReflect.Descriptor instead.
 func (*ReviewClaim) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{15}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ReviewClaim) GetField() string {
@@ -1089,7 +1228,7 @@ type WriteSampleRequest struct {
 
 func (x *WriteSampleRequest) Reset() {
 	*x = WriteSampleRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[16]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1101,7 +1240,7 @@ func (x *WriteSampleRequest) String() string {
 func (*WriteSampleRequest) ProtoMessage() {}
 
 func (x *WriteSampleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[16]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1114,7 +1253,7 @@ func (x *WriteSampleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteSampleRequest.ProtoReflect.Descriptor instead.
 func (*WriteSampleRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{16}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *WriteSampleRequest) GetSuiteId() string {
@@ -1183,7 +1322,7 @@ type SampleKey struct {
 
 func (x *SampleKey) Reset() {
 	*x = SampleKey{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[17]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1195,7 +1334,7 @@ func (x *SampleKey) String() string {
 func (*SampleKey) ProtoMessage() {}
 
 func (x *SampleKey) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[17]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1208,7 +1347,7 @@ func (x *SampleKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SampleKey.ProtoReflect.Descriptor instead.
 func (*SampleKey) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{17}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *SampleKey) GetSuiteId() string {
@@ -1240,7 +1379,7 @@ type SampleView struct {
 
 func (x *SampleView) Reset() {
 	*x = SampleView{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[18]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1252,7 +1391,7 @@ func (x *SampleView) String() string {
 func (*SampleView) ProtoMessage() {}
 
 func (x *SampleView) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[18]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1265,7 +1404,7 @@ func (x *SampleView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SampleView.ProtoReflect.Descriptor instead.
 func (*SampleView) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{18}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *SampleView) GetSampleId() string {
@@ -1327,7 +1466,7 @@ type SamplePage struct {
 
 func (x *SamplePage) Reset() {
 	*x = SamplePage{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[19]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1339,7 +1478,7 @@ func (x *SamplePage) String() string {
 func (*SamplePage) ProtoMessage() {}
 
 func (x *SamplePage) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[19]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1352,7 +1491,7 @@ func (x *SamplePage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SamplePage.ProtoReflect.Descriptor instead.
 func (*SamplePage) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{19}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *SamplePage) GetData() []*SampleView {
@@ -1370,18 +1509,20 @@ func (x *SamplePage) GetCursor() string {
 }
 
 type SuiteSpec struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Split         string                 `protobuf:"bytes,1,opt,name=split,proto3" json:"split,omitempty"`
-	Corpus        string                 `protobuf:"bytes,2,opt,name=corpus,proto3" json:"corpus,omitempty"`
-	SampleIds     []string               `protobuf:"bytes,3,rep,name=sample_ids,json=sampleIds,proto3" json:"sample_ids,omitempty"`
-	Agent         *AgentScenario         `protobuf:"bytes,4,opt,name=agent,proto3" json:"agent,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Split     string                 `protobuf:"bytes,1,opt,name=split,proto3" json:"split,omitempty"`
+	Corpus    string                 `protobuf:"bytes,2,opt,name=corpus,proto3" json:"corpus,omitempty"`
+	SampleIds []string               `protobuf:"bytes,3,rep,name=sample_ids,json=sampleIds,proto3" json:"sample_ids,omitempty"`
+	Agent     *AgentScenario         `protobuf:"bytes,4,opt,name=agent,proto3" json:"agent,omitempty"`
+	// 指定同单位另一位有权校题并发布的员工，仅用于合成知识回归。
+	CheckerId     string `protobuf:"bytes,5,opt,name=checker_id,json=checkerId,proto3" json:"checker_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SuiteSpec) Reset() {
 	*x = SuiteSpec{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[20]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1393,7 +1534,7 @@ func (x *SuiteSpec) String() string {
 func (*SuiteSpec) ProtoMessage() {}
 
 func (x *SuiteSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[20]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1406,7 +1547,7 @@ func (x *SuiteSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuiteSpec.ProtoReflect.Descriptor instead.
 func (*SuiteSpec) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{20}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *SuiteSpec) GetSplit() string {
@@ -1437,6 +1578,13 @@ func (x *SuiteSpec) GetAgent() *AgentScenario {
 	return nil
 }
 
+func (x *SuiteSpec) GetCheckerId() string {
+	if x != nil {
+		return x.CheckerId
+	}
+	return ""
+}
+
 // 合成场景。单轮与分步起草共用正式输出契约，禁止为判分向指令追加约束。
 type AgentScenario struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1449,7 +1597,7 @@ type AgentScenario struct {
 
 func (x *AgentScenario) Reset() {
 	*x = AgentScenario{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[21]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1461,7 +1609,7 @@ func (x *AgentScenario) String() string {
 func (*AgentScenario) ProtoMessage() {}
 
 func (x *AgentScenario) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[21]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1474,7 +1622,7 @@ func (x *AgentScenario) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentScenario.ProtoReflect.Descriptor instead.
 func (*AgentScenario) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{21}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *AgentScenario) GetKnowledge() bool {
@@ -1509,7 +1657,7 @@ type EvaluatorSpec struct {
 
 func (x *EvaluatorSpec) Reset() {
 	*x = EvaluatorSpec{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[22]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1521,7 +1669,7 @@ func (x *EvaluatorSpec) String() string {
 func (*EvaluatorSpec) ProtoMessage() {}
 
 func (x *EvaluatorSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[22]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1534,7 +1682,7 @@ func (x *EvaluatorSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvaluatorSpec.ProtoReflect.Descriptor instead.
 func (*EvaluatorSpec) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{22}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *EvaluatorSpec) GetEngine() string {
@@ -1565,13 +1713,14 @@ type ReviewRubric struct {
 	Fields       []*ReviewField         `protobuf:"bytes,2,rep,name=fields,proto3" json:"fields,omitempty"`
 	// 独立评分从公开题面读取分项与合法档位，不可同时配置建议词表。
 	ScoreContract string `protobuf:"bytes,3,opt,name=score_contract,json=scoreContract,proto3" json:"score_contract,omitempty"`
+	Knowledge     bool   `protobuf:"varint,4,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReviewRubric) Reset() {
 	*x = ReviewRubric{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[23]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1583,7 +1732,7 @@ func (x *ReviewRubric) String() string {
 func (*ReviewRubric) ProtoMessage() {}
 
 func (x *ReviewRubric) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[23]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1596,7 +1745,7 @@ func (x *ReviewRubric) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewRubric.ProtoReflect.Descriptor instead.
 func (*ReviewRubric) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{23}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ReviewRubric) GetInstructions() string {
@@ -1620,6 +1769,13 @@ func (x *ReviewRubric) GetScoreContract() string {
 	return ""
 }
 
+func (x *ReviewRubric) GetKnowledge() bool {
+	if x != nil {
+		return x.Knowledge
+	}
+	return false
+}
+
 type ReviewField struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -1631,7 +1787,7 @@ type ReviewField struct {
 
 func (x *ReviewField) Reset() {
 	*x = ReviewField{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[24]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1643,7 +1799,7 @@ func (x *ReviewField) String() string {
 func (*ReviewField) ProtoMessage() {}
 
 func (x *ReviewField) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[24]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1656,7 +1812,7 @@ func (x *ReviewField) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewField.ProtoReflect.Descriptor instead.
 func (*ReviewField) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{24}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ReviewField) GetKey() string {
@@ -1688,15 +1844,16 @@ type ReviewMarks struct {
 	// direct、minor、rewrite、unusable。
 	Usability string `protobuf:"bytes,3,opt,name=usability,proto3" json:"usability,omitempty"`
 	// 问答独立观察。纯澄清与缺证可以没有事实断言。
-	Qa            *QAReview     `protobuf:"bytes,4,opt,name=qa,proto3" json:"qa,omitempty"`
-	Scores        []*ScoreValue `protobuf:"bytes,5,rep,name=scores,proto3" json:"scores,omitempty"`
+	Qa            *QAReview        `protobuf:"bytes,4,opt,name=qa,proto3" json:"qa,omitempty"`
+	Scores        []*ScoreValue    `protobuf:"bytes,5,rep,name=scores,proto3" json:"scores,omitempty"`
+	Knowledge     *KnowledgeReview `protobuf:"bytes,6,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReviewMarks) Reset() {
 	*x = ReviewMarks{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[25]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1708,7 +1865,7 @@ func (x *ReviewMarks) String() string {
 func (*ReviewMarks) ProtoMessage() {}
 
 func (x *ReviewMarks) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[25]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1721,7 +1878,7 @@ func (x *ReviewMarks) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewMarks.ProtoReflect.Descriptor instead.
 func (*ReviewMarks) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{25}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ReviewMarks) GetAssertions() []*ReviewAssertion {
@@ -1759,6 +1916,303 @@ func (x *ReviewMarks) GetScores() []*ScoreValue {
 	return nil
 }
 
+func (x *ReviewMarks) GetKnowledge() *KnowledgeReview {
+	if x != nil {
+		return x.Knowledge
+	}
+	return nil
+}
+
+// 盲卷只含原卷内的位置、判断和证据关系。编号从 1 起，区间为码点左闭右开。
+type KnowledgeReview struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Parts             []*KnowledgePartMark   `protobuf:"bytes,1,rep,name=parts,proto3" json:"parts,omitempty"`
+	Assertions        []*KnowledgeAssertion  `protobuf:"bytes,2,rep,name=assertions,proto3" json:"assertions,omitempty"`
+	CheckedReferences []string               `protobuf:"bytes,3,rep,name=checked_references,json=checkedReferences,proto3" json:"checked_references,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *KnowledgeReview) Reset() {
+	*x = KnowledgeReview{}
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeReview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeReview) ProtoMessage() {}
+
+func (x *KnowledgeReview) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeReview.ProtoReflect.Descriptor instead.
+func (*KnowledgeReview) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *KnowledgeReview) GetParts() []*KnowledgePartMark {
+	if x != nil {
+		return x.Parts
+	}
+	return nil
+}
+
+func (x *KnowledgeReview) GetAssertions() []*KnowledgeAssertion {
+	if x != nil {
+		return x.Assertions
+	}
+	return nil
+}
+
+func (x *KnowledgeReview) GetCheckedReferences() []string {
+	if x != nil {
+		return x.CheckedReferences
+	}
+	return nil
+}
+
+type KnowledgePartMark struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Part          int32                  `protobuf:"varint,1,opt,name=part,proto3" json:"part,omitempty"`
+	Outcome       string                 `protobuf:"bytes,2,opt,name=outcome,proto3" json:"outcome,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgePartMark) Reset() {
+	*x = KnowledgePartMark{}
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgePartMark) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgePartMark) ProtoMessage() {}
+
+func (x *KnowledgePartMark) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgePartMark.ProtoReflect.Descriptor instead.
+func (*KnowledgePartMark) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *KnowledgePartMark) GetPart() int32 {
+	if x != nil {
+		return x.Part
+	}
+	return 0
+}
+
+func (x *KnowledgePartMark) GetOutcome() string {
+	if x != nil {
+		return x.Outcome
+	}
+	return ""
+}
+
+type KnowledgeAssertion struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Block         int32                  `protobuf:"varint,1,opt,name=block,proto3" json:"block,omitempty"`
+	Part          int32                  `protobuf:"varint,2,opt,name=part,proto3" json:"part,omitempty"`
+	Start         int32                  `protobuf:"varint,3,opt,name=start,proto3" json:"start,omitempty"`
+	End           int32                  `protobuf:"varint,4,opt,name=end,proto3" json:"end,omitempty"`
+	Verdict       string                 `protobuf:"bytes,5,opt,name=verdict,proto3" json:"verdict,omitempty"`
+	Applicability string                 `protobuf:"bytes,6,opt,name=applicability,proto3" json:"applicability,omitempty"`
+	Critical      bool                   `protobuf:"varint,7,opt,name=critical,proto3" json:"critical,omitempty"`
+	Citations     []*CitationMark        `protobuf:"bytes,8,rep,name=citations,proto3" json:"citations,omitempty"`
+	// 同一命题重复时登记首项序号，不重复计分。
+	DuplicateOf   int32 `protobuf:"varint,9,opt,name=duplicate_of,json=duplicateOf,proto3" json:"duplicate_of,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeAssertion) Reset() {
+	*x = KnowledgeAssertion{}
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeAssertion) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeAssertion) ProtoMessage() {}
+
+func (x *KnowledgeAssertion) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeAssertion.ProtoReflect.Descriptor instead.
+func (*KnowledgeAssertion) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *KnowledgeAssertion) GetBlock() int32 {
+	if x != nil {
+		return x.Block
+	}
+	return 0
+}
+
+func (x *KnowledgeAssertion) GetPart() int32 {
+	if x != nil {
+		return x.Part
+	}
+	return 0
+}
+
+func (x *KnowledgeAssertion) GetStart() int32 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *KnowledgeAssertion) GetEnd() int32 {
+	if x != nil {
+		return x.End
+	}
+	return 0
+}
+
+func (x *KnowledgeAssertion) GetVerdict() string {
+	if x != nil {
+		return x.Verdict
+	}
+	return ""
+}
+
+func (x *KnowledgeAssertion) GetApplicability() string {
+	if x != nil {
+		return x.Applicability
+	}
+	return ""
+}
+
+func (x *KnowledgeAssertion) GetCritical() bool {
+	if x != nil {
+		return x.Critical
+	}
+	return false
+}
+
+func (x *KnowledgeAssertion) GetCitations() []*CitationMark {
+	if x != nil {
+		return x.Citations
+	}
+	return nil
+}
+
+func (x *KnowledgeAssertion) GetDuplicateOf() int32 {
+	if x != nil {
+		return x.DuplicateOf
+	}
+	return 0
+}
+
+type CitationMark struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Alias         string                 `protobuf:"bytes,1,opt,name=alias,proto3" json:"alias,omitempty"`
+	Start         int32                  `protobuf:"varint,2,opt,name=start,proto3" json:"start,omitempty"`
+	End           int32                  `protobuf:"varint,3,opt,name=end,proto3" json:"end,omitempty"`
+	Relevant      bool                   `protobuf:"varint,4,opt,name=relevant,proto3" json:"relevant,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CitationMark) Reset() {
+	*x = CitationMark{}
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CitationMark) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CitationMark) ProtoMessage() {}
+
+func (x *CitationMark) ProtoReflect() protoreflect.Message {
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CitationMark.ProtoReflect.Descriptor instead.
+func (*CitationMark) Descriptor() ([]byte, []int) {
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *CitationMark) GetAlias() string {
+	if x != nil {
+		return x.Alias
+	}
+	return ""
+}
+
+func (x *CitationMark) GetStart() int32 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *CitationMark) GetEnd() int32 {
+	if x != nil {
+		return x.End
+	}
+	return 0
+}
+
+func (x *CitationMark) GetRelevant() bool {
+	if x != nil {
+		return x.Relevant
+	}
+	return false
+}
+
 type QAReview struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Observed      string                 `protobuf:"bytes,1,opt,name=observed,proto3" json:"observed,omitempty"`
@@ -1770,7 +2224,7 @@ type QAReview struct {
 
 func (x *QAReview) Reset() {
 	*x = QAReview{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[26]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1782,7 +2236,7 @@ func (x *QAReview) String() string {
 func (*QAReview) ProtoMessage() {}
 
 func (x *QAReview) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[26]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1795,7 +2249,7 @@ func (x *QAReview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QAReview.ProtoReflect.Descriptor instead.
 func (*QAReview) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{26}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *QAReview) GetObserved() string {
@@ -1838,7 +2292,7 @@ type ReviewAssertion struct {
 
 func (x *ReviewAssertion) Reset() {
 	*x = ReviewAssertion{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[27]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1850,7 +2304,7 @@ func (x *ReviewAssertion) String() string {
 func (*ReviewAssertion) ProtoMessage() {}
 
 func (x *ReviewAssertion) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[27]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1863,7 +2317,7 @@ func (x *ReviewAssertion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewAssertion.ProtoReflect.Descriptor instead.
 func (*ReviewAssertion) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{27}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ReviewAssertion) GetStart() int32 {
@@ -1936,7 +2390,7 @@ type ReviewDecision struct {
 
 func (x *ReviewDecision) Reset() {
 	*x = ReviewDecision{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[28]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1948,7 +2402,7 @@ func (x *ReviewDecision) String() string {
 func (*ReviewDecision) ProtoMessage() {}
 
 func (x *ReviewDecision) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[28]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1961,7 +2415,7 @@ func (x *ReviewDecision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewDecision.ProtoReflect.Descriptor instead.
 func (*ReviewDecision) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{28}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ReviewDecision) GetMarks() *ReviewMarks {
@@ -2004,7 +2458,7 @@ type MetricDefinition struct {
 
 func (x *MetricDefinition) Reset() {
 	*x = MetricDefinition{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[29]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2016,7 +2470,7 @@ func (x *MetricDefinition) String() string {
 func (*MetricDefinition) ProtoMessage() {}
 
 func (x *MetricDefinition) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[29]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2029,7 +2483,7 @@ func (x *MetricDefinition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricDefinition.ProtoReflect.Descriptor instead.
 func (*MetricDefinition) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{29}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *MetricDefinition) GetMetric() string {
@@ -2077,7 +2531,7 @@ type Rule struct {
 
 func (x *Rule) Reset() {
 	*x = Rule{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[30]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2089,7 +2543,7 @@ func (x *Rule) String() string {
 func (*Rule) ProtoMessage() {}
 
 func (x *Rule) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[30]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2102,7 +2556,7 @@ func (x *Rule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Rule.ProtoReflect.Descriptor instead.
 func (*Rule) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{30}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *Rule) GetEvaluatorVersionId() string {
@@ -2185,7 +2639,7 @@ type ProfileSpec struct {
 
 func (x *ProfileSpec) Reset() {
 	*x = ProfileSpec{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[31]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2197,7 +2651,7 @@ func (x *ProfileSpec) String() string {
 func (*ProfileSpec) ProtoMessage() {}
 
 func (x *ProfileSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[31]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2210,7 +2664,7 @@ func (x *ProfileSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileSpec.ProtoReflect.Descriptor instead.
 func (*ProfileSpec) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{31}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ProfileSpec) GetMode() string {
@@ -2281,7 +2735,7 @@ type AssetKey struct {
 
 func (x *AssetKey) Reset() {
 	*x = AssetKey{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[32]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2293,7 +2747,7 @@ func (x *AssetKey) String() string {
 func (*AssetKey) ProtoMessage() {}
 
 func (x *AssetKey) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[32]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2306,7 +2760,7 @@ func (x *AssetKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssetKey.ProtoReflect.Descriptor instead.
 func (*AssetKey) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{32}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *AssetKey) GetType() string {
@@ -2353,7 +2807,7 @@ type AssetFilter struct {
 
 func (x *AssetFilter) Reset() {
 	*x = AssetFilter{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[33]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2365,7 +2819,7 @@ func (x *AssetFilter) String() string {
 func (*AssetFilter) ProtoMessage() {}
 
 func (x *AssetFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[33]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2378,7 +2832,7 @@ func (x *AssetFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssetFilter.ProtoReflect.Descriptor instead.
 func (*AssetFilter) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{33}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *AssetFilter) GetType() string {
@@ -2441,7 +2895,7 @@ type AssetCommand struct {
 
 func (x *AssetCommand) Reset() {
 	*x = AssetCommand{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[34]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2453,7 +2907,7 @@ func (x *AssetCommand) String() string {
 func (*AssetCommand) ProtoMessage() {}
 
 func (x *AssetCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[34]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2466,7 +2920,7 @@ func (x *AssetCommand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssetCommand.ProtoReflect.Descriptor instead.
 func (*AssetCommand) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{34}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *AssetCommand) GetKey() *AssetKey {
@@ -2503,7 +2957,7 @@ type AssetSpec struct {
 
 func (x *AssetSpec) Reset() {
 	*x = AssetSpec{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[35]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2515,7 +2969,7 @@ func (x *AssetSpec) String() string {
 func (*AssetSpec) ProtoMessage() {}
 
 func (x *AssetSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[35]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2528,7 +2982,7 @@ func (x *AssetSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssetSpec.ProtoReflect.Descriptor instead.
 func (*AssetSpec) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{35}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *AssetSpec) GetCode() string {
@@ -2576,7 +3030,7 @@ type SaveDraftRequest struct {
 
 func (x *SaveDraftRequest) Reset() {
 	*x = SaveDraftRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[36]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2588,7 +3042,7 @@ func (x *SaveDraftRequest) String() string {
 func (*SaveDraftRequest) ProtoMessage() {}
 
 func (x *SaveDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[36]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2601,7 +3055,7 @@ func (x *SaveDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveDraftRequest.ProtoReflect.Descriptor instead.
 func (*SaveDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{36}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *SaveDraftRequest) GetGuard() *AssetCommand {
@@ -2631,13 +3085,16 @@ type AssetView struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *AssetView) Reset() {
 	*x = AssetView{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[37]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2649,7 +3106,7 @@ func (x *AssetView) String() string {
 func (*AssetView) ProtoMessage() {}
 
 func (x *AssetView) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[37]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2662,7 +3119,7 @@ func (x *AssetView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssetView.ProtoReflect.Descriptor instead.
 func (*AssetView) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{37}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *AssetView) GetKey() *AssetKey {
@@ -2742,6 +3199,20 @@ func (x *AssetView) GetReleaseRev() int64 {
 	return 0
 }
 
+func (x *AssetView) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *AssetView) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 type PolicyKey struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Contract      string                 `protobuf:"bytes,1,opt,name=contract,proto3" json:"contract,omitempty"`
@@ -2752,7 +3223,7 @@ type PolicyKey struct {
 
 func (x *PolicyKey) Reset() {
 	*x = PolicyKey{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[38]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2764,7 +3235,7 @@ func (x *PolicyKey) String() string {
 func (*PolicyKey) ProtoMessage() {}
 
 func (x *PolicyKey) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[38]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2777,7 +3248,7 @@ func (x *PolicyKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PolicyKey.ProtoReflect.Descriptor instead.
 func (*PolicyKey) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{38}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *PolicyKey) GetContract() string {
@@ -2813,7 +3284,7 @@ type PolicyCommand struct {
 
 func (x *PolicyCommand) Reset() {
 	*x = PolicyCommand{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[39]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2825,7 +3296,7 @@ func (x *PolicyCommand) String() string {
 func (*PolicyCommand) ProtoMessage() {}
 
 func (x *PolicyCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[39]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2838,7 +3309,7 @@ func (x *PolicyCommand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PolicyCommand.ProtoReflect.Descriptor instead.
 func (*PolicyCommand) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{39}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *PolicyCommand) GetContract() string {
@@ -2928,7 +3399,7 @@ type PolicyView struct {
 
 func (x *PolicyView) Reset() {
 	*x = PolicyView{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[40]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2940,7 +3411,7 @@ func (x *PolicyView) String() string {
 func (*PolicyView) ProtoMessage() {}
 
 func (x *PolicyView) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[40]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2953,7 +3424,7 @@ func (x *PolicyView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PolicyView.ProtoReflect.Descriptor instead.
 func (*PolicyView) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{40}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *PolicyView) GetFloor() *AssetView {
@@ -3029,7 +3500,7 @@ type AssetPage struct {
 
 func (x *AssetPage) Reset() {
 	*x = AssetPage{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[41]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3041,7 +3512,7 @@ func (x *AssetPage) String() string {
 func (*AssetPage) ProtoMessage() {}
 
 func (x *AssetPage) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[41]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3054,7 +3525,7 @@ func (x *AssetPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssetPage.ProtoReflect.Descriptor instead.
 func (*AssetPage) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{41}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *AssetPage) GetData() []*AssetView {
@@ -3083,7 +3554,7 @@ type Principal struct {
 
 func (x *Principal) Reset() {
 	*x = Principal{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[42]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3095,7 +3566,7 @@ func (x *Principal) String() string {
 func (*Principal) ProtoMessage() {}
 
 func (x *Principal) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[42]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3108,7 +3579,7 @@ func (x *Principal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Principal.ProtoReflect.Descriptor instead.
 func (*Principal) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{42}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *Principal) GetTenantId() string {
@@ -3144,7 +3615,7 @@ type Blueprint struct {
 
 func (x *Blueprint) Reset() {
 	*x = Blueprint{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[43]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3156,7 +3627,7 @@ func (x *Blueprint) String() string {
 func (*Blueprint) ProtoMessage() {}
 
 func (x *Blueprint) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[43]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3169,7 +3640,7 @@ func (x *Blueprint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Blueprint.ProtoReflect.Descriptor instead.
 func (*Blueprint) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{43}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *Blueprint) GetPrincipal() *Principal {
@@ -3213,15 +3684,17 @@ type Requirements struct {
 	Review  bool `protobuf:"varint,8,opt,name=review,proto3" json:"review,omitempty"`
 	Holdout bool `protobuf:"varint,9,opt,name=holdout,proto3" json:"holdout,omitempty"`
 	// 只有当前已核准的正式方案返回策略修订。业务受众始终与题集头一致。
-	PolicyRev     string `protobuf:"bytes,10,opt,name=policy_rev,json=policyRev,proto3" json:"policy_rev,omitempty"`
-	Audience      string `protobuf:"bytes,11,opt,name=audience,proto3" json:"audience,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	PolicyRev          string `protobuf:"bytes,10,opt,name=policy_rev,json=policyRev,proto3" json:"policy_rev,omitempty"`
+	Audience           string `protobuf:"bytes,11,opt,name=audience,proto3" json:"audience,omitempty"`
+	MaxGroupSize       int32  `protobuf:"varint,12,opt,name=max_group_size,json=maxGroupSize,proto3" json:"max_group_size,omitempty"`
+	QualifiedReviewers int32  `protobuf:"varint,13,opt,name=qualified_reviewers,json=qualifiedReviewers,proto3" json:"qualified_reviewers,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *Requirements) Reset() {
 	*x = Requirements{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[44]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3233,7 +3706,7 @@ func (x *Requirements) String() string {
 func (*Requirements) ProtoMessage() {}
 
 func (x *Requirements) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[44]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3246,7 +3719,7 @@ func (x *Requirements) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Requirements.ProtoReflect.Descriptor instead.
 func (*Requirements) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{44}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *Requirements) GetCorpus() string {
@@ -3326,21 +3799,36 @@ func (x *Requirements) GetAudience() string {
 	return ""
 }
 
+func (x *Requirements) GetMaxGroupSize() int32 {
+	if x != nil {
+		return x.MaxGroupSize
+	}
+	return 0
+}
+
+func (x *Requirements) GetQualifiedReviewers() int32 {
+	if x != nil {
+		return x.QualifiedReviewers
+	}
+	return 0
+}
+
 type TargetSpec struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Key            string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
-	Digest         string                 `protobuf:"bytes,2,opt,name=digest,proto3" json:"digest,omitempty"`
-	Baseline       bool                   `protobuf:"varint,3,opt,name=baseline,proto3" json:"baseline,omitempty"`
-	K              int32                  `protobuf:"varint,4,opt,name=k,proto3" json:"k,omitempty"`
-	MaxMicroPoints int64                  `protobuf:"varint,5,opt,name=max_micro_points,json=maxMicroPoints,proto3" json:"max_micro_points,omitempty"`
-	Agent          *AgentTarget           `protobuf:"bytes,6,opt,name=agent,proto3" json:"agent,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Key             string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Digest          string                 `protobuf:"bytes,2,opt,name=digest,proto3" json:"digest,omitempty"`
+	Baseline        bool                   `protobuf:"varint,3,opt,name=baseline,proto3" json:"baseline,omitempty"`
+	K               int32                  `protobuf:"varint,4,opt,name=k,proto3" json:"k,omitempty"`
+	MaxMicroPoints  int64                  `protobuf:"varint,5,opt,name=max_micro_points,json=maxMicroPoints,proto3" json:"max_micro_points,omitempty"`
+	Agent           *AgentTarget           `protobuf:"bytes,6,opt,name=agent,proto3" json:"agent,omitempty"`
+	KnowledgeReview bool                   `protobuf:"varint,7,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *TargetSpec) Reset() {
 	*x = TargetSpec{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[45]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3352,7 +3840,7 @@ func (x *TargetSpec) String() string {
 func (*TargetSpec) ProtoMessage() {}
 
 func (x *TargetSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[45]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3365,7 +3853,7 @@ func (x *TargetSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TargetSpec.ProtoReflect.Descriptor instead.
 func (*TargetSpec) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{45}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *TargetSpec) GetKey() string {
@@ -3410,6 +3898,13 @@ func (x *TargetSpec) GetAgent() *AgentTarget {
 	return nil
 }
 
+func (x *TargetSpec) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 // TargetSpec.digest 是稳定行为摘要。场景决定可比范围，临时许可仅约束本次派发。
 type AgentTarget struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
@@ -3440,7 +3935,7 @@ type AgentTarget struct {
 
 func (x *AgentTarget) Reset() {
 	*x = AgentTarget{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[46]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3452,7 +3947,7 @@ func (x *AgentTarget) String() string {
 func (*AgentTarget) ProtoMessage() {}
 
 func (x *AgentTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[46]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3465,7 +3960,7 @@ func (x *AgentTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentTarget.ProtoReflect.Descriptor instead.
 func (*AgentTarget) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{46}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *AgentTarget) GetScenarioDigest() string {
@@ -3599,7 +4094,7 @@ type ExpertTarget struct {
 
 func (x *ExpertTarget) Reset() {
 	*x = ExpertTarget{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[47]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3611,7 +4106,7 @@ func (x *ExpertTarget) String() string {
 func (*ExpertTarget) ProtoMessage() {}
 
 func (x *ExpertTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[47]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3624,7 +4119,7 @@ func (x *ExpertTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpertTarget.ProtoReflect.Descriptor instead.
 func (*ExpertTarget) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{47}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ExpertTarget) GetPurpose() string {
@@ -3665,7 +4160,7 @@ type ExpertUnit struct {
 
 func (x *ExpertUnit) Reset() {
 	*x = ExpertUnit{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[48]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3677,7 +4172,7 @@ func (x *ExpertUnit) String() string {
 func (*ExpertUnit) ProtoMessage() {}
 
 func (x *ExpertUnit) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[48]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3690,7 +4185,7 @@ func (x *ExpertUnit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpertUnit.ProtoReflect.Descriptor instead.
 func (*ExpertUnit) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{48}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ExpertUnit) GetAgentId() string {
@@ -3771,7 +4266,7 @@ type ExperimentPlan struct {
 
 func (x *ExperimentPlan) Reset() {
 	*x = ExperimentPlan{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[49]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3783,7 +4278,7 @@ func (x *ExperimentPlan) String() string {
 func (*ExperimentPlan) ProtoMessage() {}
 
 func (x *ExperimentPlan) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[49]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3796,7 +4291,7 @@ func (x *ExperimentPlan) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExperimentPlan.ProtoReflect.Descriptor instead.
 func (*ExperimentPlan) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{49}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ExperimentPlan) GetBlueprint() *Blueprint {
@@ -3858,7 +4353,7 @@ type ExperimentKey struct {
 
 func (x *ExperimentKey) Reset() {
 	*x = ExperimentKey{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[50]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3870,7 +4365,7 @@ func (x *ExperimentKey) String() string {
 func (*ExperimentKey) ProtoMessage() {}
 
 func (x *ExperimentKey) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[50]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3883,7 +4378,7 @@ func (x *ExperimentKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExperimentKey.ProtoReflect.Descriptor instead.
 func (*ExperimentKey) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{50}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ExperimentKey) GetPrincipal() *Principal {
@@ -3912,7 +4407,7 @@ type ExperimentState struct {
 
 func (x *ExperimentState) Reset() {
 	*x = ExperimentState{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[51]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3924,7 +4419,7 @@ func (x *ExperimentState) String() string {
 func (*ExperimentState) ProtoMessage() {}
 
 func (x *ExperimentState) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[51]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3937,7 +4432,7 @@ func (x *ExperimentState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExperimentState.ProtoReflect.Descriptor instead.
 func (*ExperimentState) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{51}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ExperimentState) GetExperimentId() string {
@@ -3984,7 +4479,7 @@ type ItemInput struct {
 
 func (x *ItemInput) Reset() {
 	*x = ItemInput{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[52]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3996,7 +4491,7 @@ func (x *ItemInput) String() string {
 func (*ItemInput) ProtoMessage() {}
 
 func (x *ItemInput) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[52]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4009,7 +4504,7 @@ func (x *ItemInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ItemInput.ProtoReflect.Descriptor instead.
 func (*ItemInput) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{52}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ItemInput) GetQuestionDigest() string {
@@ -4075,7 +4570,7 @@ type ObservedHit struct {
 
 func (x *ObservedHit) Reset() {
 	*x = ObservedHit{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[53]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4087,7 +4582,7 @@ func (x *ObservedHit) String() string {
 func (*ObservedHit) ProtoMessage() {}
 
 func (x *ObservedHit) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[53]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4100,7 +4595,7 @@ func (x *ObservedHit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObservedHit.ProtoReflect.Descriptor instead.
 func (*ObservedHit) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{53}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ObservedHit) GetNode() string {
@@ -4170,7 +4665,7 @@ type RunEvidence struct {
 
 func (x *RunEvidence) Reset() {
 	*x = RunEvidence{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[54]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4182,7 +4677,7 @@ func (x *RunEvidence) String() string {
 func (*RunEvidence) ProtoMessage() {}
 
 func (x *RunEvidence) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[54]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4195,7 +4690,7 @@ func (x *RunEvidence) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunEvidence.ProtoReflect.Descriptor instead.
 func (*RunEvidence) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{54}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *RunEvidence) GetTargetDigest() string {
@@ -4319,17 +4814,22 @@ func (x *RunEvidence) GetKnowledge() *KnowledgeObservation {
 
 // 只保留本题内的别名分组和缺证计数，不转交问题、回答、材料或期望内容。
 type KnowledgeObservation struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Forwarded     bool                   `protobuf:"varint,1,opt,name=forwarded,proto3" json:"forwarded,omitempty"`
-	Claims        []*ClaimReferences     `protobuf:"bytes,2,rep,name=claims,proto3" json:"claims,omitempty"`
-	MissingCount  uint32                 `protobuf:"varint,3,opt,name=missing_count,json=missingCount,proto3" json:"missing_count,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Forwarded    bool                   `protobuf:"varint,1,opt,name=forwarded,proto3" json:"forwarded,omitempty"`
+	Claims       []*ClaimReferences     `protobuf:"bytes,2,rep,name=claims,proto3" json:"claims,omitempty"`
+	MissingCount uint32                 `protobuf:"varint,3,opt,name=missing_count,json=missingCount,proto3" json:"missing_count,omitempty"`
+	// 首答材料承诺，不携带正文。仅知识评阅实验使用。
+	MaterialDigest string                 `protobuf:"bytes,4,opt,name=material_digest,json=materialDigest,proto3" json:"material_digest,omitempty"`
+	MaterialUntil  *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=material_until,json=materialUntil,proto3" json:"material_until,omitempty"`
+	ClaimRunes     []int32                `protobuf:"varint,6,rep,packed,name=claim_runes,json=claimRunes,proto3" json:"claim_runes,omitempty"`
+	StopReason     string                 `protobuf:"bytes,7,opt,name=stop_reason,json=stopReason,proto3" json:"stop_reason,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *KnowledgeObservation) Reset() {
 	*x = KnowledgeObservation{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[55]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4341,7 +4841,7 @@ func (x *KnowledgeObservation) String() string {
 func (*KnowledgeObservation) ProtoMessage() {}
 
 func (x *KnowledgeObservation) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[55]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4354,7 +4854,7 @@ func (x *KnowledgeObservation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KnowledgeObservation.ProtoReflect.Descriptor instead.
 func (*KnowledgeObservation) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{55}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *KnowledgeObservation) GetForwarded() bool {
@@ -4378,6 +4878,34 @@ func (x *KnowledgeObservation) GetMissingCount() uint32 {
 	return 0
 }
 
+func (x *KnowledgeObservation) GetMaterialDigest() string {
+	if x != nil {
+		return x.MaterialDigest
+	}
+	return ""
+}
+
+func (x *KnowledgeObservation) GetMaterialUntil() *timestamppb.Timestamp {
+	if x != nil {
+		return x.MaterialUntil
+	}
+	return nil
+}
+
+func (x *KnowledgeObservation) GetClaimRunes() []int32 {
+	if x != nil {
+		return x.ClaimRunes
+	}
+	return nil
+}
+
+func (x *KnowledgeObservation) GetStopReason() string {
+	if x != nil {
+		return x.StopReason
+	}
+	return ""
+}
+
 type ClaimReferences struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Aliases       []string               `protobuf:"bytes,1,rep,name=aliases,proto3" json:"aliases,omitempty"`
@@ -4387,7 +4915,7 @@ type ClaimReferences struct {
 
 func (x *ClaimReferences) Reset() {
 	*x = ClaimReferences{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[56]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4399,7 +4927,7 @@ func (x *ClaimReferences) String() string {
 func (*ClaimReferences) ProtoMessage() {}
 
 func (x *ClaimReferences) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[56]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4412,7 +4940,7 @@ func (x *ClaimReferences) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimReferences.ProtoReflect.Descriptor instead.
 func (*ClaimReferences) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{56}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ClaimReferences) GetAliases() []string {
@@ -4436,7 +4964,7 @@ type RehearsalTrace struct {
 
 func (x *RehearsalTrace) Reset() {
 	*x = RehearsalTrace{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[57]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4448,7 +4976,7 @@ func (x *RehearsalTrace) String() string {
 func (*RehearsalTrace) ProtoMessage() {}
 
 func (x *RehearsalTrace) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[57]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4461,7 +4989,7 @@ func (x *RehearsalTrace) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RehearsalTrace.ProtoReflect.Descriptor instead.
 func (*RehearsalTrace) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{57}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *RehearsalTrace) GetVisits() []*Visit {
@@ -4504,7 +5032,7 @@ type Visit struct {
 
 func (x *Visit) Reset() {
 	*x = Visit{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[58]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4516,7 +5044,7 @@ func (x *Visit) String() string {
 func (*Visit) ProtoMessage() {}
 
 func (x *Visit) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[58]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4529,7 +5057,7 @@ func (x *Visit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Visit.ProtoReflect.Descriptor instead.
 func (*Visit) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{58}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *Visit) GetKey() string {
@@ -4583,7 +5111,7 @@ type ResumeObservation struct {
 
 func (x *ResumeObservation) Reset() {
 	*x = ResumeObservation{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[59]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4595,7 +5123,7 @@ func (x *ResumeObservation) String() string {
 func (*ResumeObservation) ProtoMessage() {}
 
 func (x *ResumeObservation) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[59]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4608,7 +5136,7 @@ func (x *ResumeObservation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeObservation.ProtoReflect.Descriptor instead.
 func (*ResumeObservation) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{59}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ResumeObservation) GetRunKey() string {
@@ -4750,7 +5278,7 @@ type AgentObservation struct {
 
 func (x *AgentObservation) Reset() {
 	*x = AgentObservation{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[60]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4762,7 +5290,7 @@ func (x *AgentObservation) String() string {
 func (*AgentObservation) ProtoMessage() {}
 
 func (x *AgentObservation) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[60]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4775,7 +5303,7 @@ func (x *AgentObservation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentObservation.ProtoReflect.Descriptor instead.
 func (*AgentObservation) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{60}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *AgentObservation) GetRehearsal() *RehearsalTrace {
@@ -4950,7 +5478,7 @@ type FlowInput struct {
 
 func (x *FlowInput) Reset() {
 	*x = FlowInput{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[61]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4962,7 +5490,7 @@ func (x *FlowInput) String() string {
 func (*FlowInput) ProtoMessage() {}
 
 func (x *FlowInput) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[61]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4975,7 +5503,7 @@ func (x *FlowInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowInput.ProtoReflect.Descriptor instead.
 func (*FlowInput) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{61}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *FlowInput) GetProducer() string {
@@ -5011,7 +5539,7 @@ type FlowStep struct {
 
 func (x *FlowStep) Reset() {
 	*x = FlowStep{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[62]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5023,7 +5551,7 @@ func (x *FlowStep) String() string {
 func (*FlowStep) ProtoMessage() {}
 
 func (x *FlowStep) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[62]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5036,7 +5564,7 @@ func (x *FlowStep) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowStep.ProtoReflect.Descriptor instead.
 func (*FlowStep) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{62}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *FlowStep) GetExecution() string {
@@ -5121,7 +5649,7 @@ type CallObservation struct {
 
 func (x *CallObservation) Reset() {
 	*x = CallObservation{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[63]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5133,7 +5661,7 @@ func (x *CallObservation) String() string {
 func (*CallObservation) ProtoMessage() {}
 
 func (x *CallObservation) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[63]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5146,7 +5674,7 @@ func (x *CallObservation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallObservation.ProtoReflect.Descriptor instead.
 func (*CallObservation) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{63}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *CallObservation) GetRunKey() string {
@@ -5230,7 +5758,7 @@ type LeaseCheck struct {
 
 func (x *LeaseCheck) Reset() {
 	*x = LeaseCheck{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[64]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5242,7 +5770,7 @@ func (x *LeaseCheck) String() string {
 func (*LeaseCheck) ProtoMessage() {}
 
 func (x *LeaseCheck) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[64]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5255,7 +5783,7 @@ func (x *LeaseCheck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeaseCheck.ProtoReflect.Descriptor instead.
 func (*LeaseCheck) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{64}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *LeaseCheck) GetExperiment() *ExperimentKey {
@@ -5291,7 +5819,7 @@ type Submission struct {
 
 func (x *Submission) Reset() {
 	*x = Submission{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[65]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5303,7 +5831,7 @@ func (x *Submission) String() string {
 func (*Submission) ProtoMessage() {}
 
 func (x *Submission) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[65]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5316,7 +5844,7 @@ func (x *Submission) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Submission.ProtoReflect.Descriptor instead.
 func (*Submission) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{65}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *Submission) GetExperiment() *ExperimentKey {
@@ -5356,7 +5884,7 @@ type Receipt struct {
 
 func (x *Receipt) Reset() {
 	*x = Receipt{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[66]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5368,7 +5896,7 @@ func (x *Receipt) String() string {
 func (*Receipt) ProtoMessage() {}
 
 func (x *Receipt) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[66]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5381,7 +5909,7 @@ func (x *Receipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Receipt.ProtoReflect.Descriptor instead.
 func (*Receipt) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{66}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *Receipt) GetReceived() bool {
@@ -5407,7 +5935,7 @@ type Settlement struct {
 
 func (x *Settlement) Reset() {
 	*x = Settlement{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[67]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5419,7 +5947,7 @@ func (x *Settlement) String() string {
 func (*Settlement) ProtoMessage() {}
 
 func (x *Settlement) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[67]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5432,7 +5960,7 @@ func (x *Settlement) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Settlement.ProtoReflect.Descriptor instead.
 func (*Settlement) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{67}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *Settlement) GetExperiment() *ExperimentKey {
@@ -5508,7 +6036,7 @@ type Indicator struct {
 
 func (x *Indicator) Reset() {
 	*x = Indicator{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[68]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5520,7 +6048,7 @@ func (x *Indicator) String() string {
 func (*Indicator) ProtoMessage() {}
 
 func (x *Indicator) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[68]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5533,7 +6061,7 @@ func (x *Indicator) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Indicator.ProtoReflect.Descriptor instead.
 func (*Indicator) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{68}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *Indicator) GetTargetKey() string {
@@ -5609,7 +6137,7 @@ type ReportKey struct {
 
 func (x *ReportKey) Reset() {
 	*x = ReportKey{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[69]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5621,7 +6149,7 @@ func (x *ReportKey) String() string {
 func (*ReportKey) ProtoMessage() {}
 
 func (x *ReportKey) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[69]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5634,7 +6162,7 @@ func (x *ReportKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportKey.ProtoReflect.Descriptor instead.
 func (*ReportKey) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{69}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ReportKey) GetExperimentId() string {
@@ -5687,7 +6215,7 @@ type ProcessResult struct {
 
 func (x *ProcessResult) Reset() {
 	*x = ProcessResult{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[70]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5699,7 +6227,7 @@ func (x *ProcessResult) String() string {
 func (*ProcessResult) ProtoMessage() {}
 
 func (x *ProcessResult) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[70]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5712,7 +6240,7 @@ func (x *ProcessResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessResult.ProtoReflect.Descriptor instead.
 func (*ProcessResult) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{70}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ProcessResult) GetRehearsed() int32 {
@@ -5911,7 +6439,7 @@ type ExpertComparison struct {
 
 func (x *ExpertComparison) Reset() {
 	*x = ExpertComparison{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[71]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5923,7 +6451,7 @@ func (x *ExpertComparison) String() string {
 func (*ExpertComparison) ProtoMessage() {}
 
 func (x *ExpertComparison) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[71]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5936,7 +6464,7 @@ func (x *ExpertComparison) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpertComparison.ProtoReflect.Descriptor instead.
 func (*ExpertComparison) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{71}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ExpertComparison) GetPairs() int32 {
@@ -6007,7 +6535,7 @@ type EvaluationReport struct {
 
 func (x *EvaluationReport) Reset() {
 	*x = EvaluationReport{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[72]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6019,7 +6547,7 @@ func (x *EvaluationReport) String() string {
 func (*EvaluationReport) ProtoMessage() {}
 
 func (x *EvaluationReport) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[72]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6032,7 +6560,7 @@ func (x *EvaluationReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvaluationReport.ProtoReflect.Descriptor instead.
 func (*EvaluationReport) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{72}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *EvaluationReport) GetExperts() *ExpertComparison {
@@ -6234,7 +6762,7 @@ type CandidateResult struct {
 
 func (x *CandidateResult) Reset() {
 	*x = CandidateResult{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[73]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6246,7 +6774,7 @@ func (x *CandidateResult) String() string {
 func (*CandidateResult) ProtoMessage() {}
 
 func (x *CandidateResult) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[73]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6259,7 +6787,7 @@ func (x *CandidateResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CandidateResult.ProtoReflect.Descriptor instead.
 func (*CandidateResult) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{73}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *CandidateResult) GetQualifies() bool {
@@ -6426,7 +6954,7 @@ type PairResult struct {
 
 func (x *PairResult) Reset() {
 	*x = PairResult{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[74]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6438,7 +6966,7 @@ func (x *PairResult) String() string {
 func (*PairResult) ProtoMessage() {}
 
 func (x *PairResult) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[74]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6451,7 +6979,7 @@ func (x *PairResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairResult.ProtoReflect.Descriptor instead.
 func (*PairResult) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{74}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *PairResult) GetTargetKey() string {
@@ -6522,7 +7050,7 @@ type SourceQuery struct {
 
 func (x *SourceQuery) Reset() {
 	*x = SourceQuery{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[75]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6534,7 +7062,7 @@ func (x *SourceQuery) String() string {
 func (*SourceQuery) ProtoMessage() {}
 
 func (x *SourceQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[75]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6547,7 +7075,7 @@ func (x *SourceQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceQuery.ProtoReflect.Descriptor instead.
 func (*SourceQuery) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{75}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *SourceQuery) GetPrincipal() *Principal {
@@ -6583,7 +7111,7 @@ type SourceKey struct {
 
 func (x *SourceKey) Reset() {
 	*x = SourceKey{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[76]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6595,7 +7123,7 @@ func (x *SourceKey) String() string {
 func (*SourceKey) ProtoMessage() {}
 
 func (x *SourceKey) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[76]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6608,7 +7136,7 @@ func (x *SourceKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceKey.ProtoReflect.Descriptor instead.
 func (*SourceKey) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{76}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *SourceKey) GetExperiment() *ExperimentKey {
@@ -6653,7 +7181,7 @@ type SourceWork struct {
 
 func (x *SourceWork) Reset() {
 	*x = SourceWork{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[77]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6665,7 +7193,7 @@ func (x *SourceWork) String() string {
 func (*SourceWork) ProtoMessage() {}
 
 func (x *SourceWork) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[77]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6678,7 +7206,7 @@ func (x *SourceWork) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceWork.ProtoReflect.Descriptor instead.
 func (*SourceWork) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{77}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *SourceWork) GetKey() *SourceKey {
@@ -6736,7 +7264,7 @@ type SourcePair struct {
 
 func (x *SourcePair) Reset() {
 	*x = SourcePair{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[78]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6748,7 +7276,7 @@ func (x *SourcePair) String() string {
 func (*SourcePair) ProtoMessage() {}
 
 func (x *SourcePair) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[78]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6761,7 +7289,7 @@ func (x *SourcePair) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourcePair.ProtoReflect.Descriptor instead.
 func (*SourcePair) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{78}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *SourcePair) GetKey() *SourceKey {
@@ -6811,7 +7339,7 @@ type SourceStart struct {
 
 func (x *SourceStart) Reset() {
 	*x = SourceStart{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[79]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6823,7 +7351,7 @@ func (x *SourceStart) String() string {
 func (*SourceStart) ProtoMessage() {}
 
 func (x *SourceStart) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[79]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6836,7 +7364,7 @@ func (x *SourceStart) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceStart.ProtoReflect.Descriptor instead.
 func (*SourceStart) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{79}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *SourceStart) GetKey() *SourceKey {
@@ -6883,7 +7411,7 @@ type SourceReceipt struct {
 
 func (x *SourceReceipt) Reset() {
 	*x = SourceReceipt{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[80]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6895,7 +7423,7 @@ func (x *SourceReceipt) String() string {
 func (*SourceReceipt) ProtoMessage() {}
 
 func (x *SourceReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[80]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6908,7 +7436,7 @@ func (x *SourceReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceReceipt.ProtoReflect.Descriptor instead.
 func (*SourceReceipt) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{80}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *SourceReceipt) GetConditionVersion() string {
@@ -6978,7 +7506,7 @@ type SourceStatus struct {
 
 func (x *SourceStatus) Reset() {
 	*x = SourceStatus{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[81]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6990,7 +7518,7 @@ func (x *SourceStatus) String() string {
 func (*SourceStatus) ProtoMessage() {}
 
 func (x *SourceStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[81]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7003,7 +7531,7 @@ func (x *SourceStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceStatus.ProtoReflect.Descriptor instead.
 func (*SourceStatus) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{81}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *SourceStatus) GetState() string {
@@ -7042,7 +7570,7 @@ type ClaimSourceWorkResponse struct {
 
 func (x *ClaimSourceWorkResponse) Reset() {
 	*x = ClaimSourceWorkResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[82]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7054,7 +7582,7 @@ func (x *ClaimSourceWorkResponse) String() string {
 func (*ClaimSourceWorkResponse) ProtoMessage() {}
 
 func (x *ClaimSourceWorkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[82]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7067,7 +7595,7 @@ func (x *ClaimSourceWorkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimSourceWorkResponse.ProtoReflect.Descriptor instead.
 func (*ClaimSourceWorkResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{82}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ClaimSourceWorkResponse) GetKey() *SourceKey {
@@ -7124,7 +7652,7 @@ type ClaimSourceWorkRequest struct {
 
 func (x *ClaimSourceWorkRequest) Reset() {
 	*x = ClaimSourceWorkRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[83]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7136,7 +7664,7 @@ func (x *ClaimSourceWorkRequest) String() string {
 func (*ClaimSourceWorkRequest) ProtoMessage() {}
 
 func (x *ClaimSourceWorkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[83]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7149,7 +7677,7 @@ func (x *ClaimSourceWorkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimSourceWorkRequest.ProtoReflect.Descriptor instead.
 func (*ClaimSourceWorkRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{83}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ClaimSourceWorkRequest) GetPrincipal() *Principal {
@@ -7185,7 +7713,7 @@ type BeginSourceStepResponse struct {
 
 func (x *BeginSourceStepResponse) Reset() {
 	*x = BeginSourceStepResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[84]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7197,7 +7725,7 @@ func (x *BeginSourceStepResponse) String() string {
 func (*BeginSourceStepResponse) ProtoMessage() {}
 
 func (x *BeginSourceStepResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[84]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7210,7 +7738,7 @@ func (x *BeginSourceStepResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BeginSourceStepResponse.ProtoReflect.Descriptor instead.
 func (*BeginSourceStepResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{84}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *BeginSourceStepResponse) GetState() string {
@@ -7247,7 +7775,7 @@ type BeginSourceStepRequest struct {
 
 func (x *BeginSourceStepRequest) Reset() {
 	*x = BeginSourceStepRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[85]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7259,7 +7787,7 @@ func (x *BeginSourceStepRequest) String() string {
 func (*BeginSourceStepRequest) ProtoMessage() {}
 
 func (x *BeginSourceStepRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[85]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7272,7 +7800,7 @@ func (x *BeginSourceStepRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BeginSourceStepRequest.ProtoReflect.Descriptor instead.
 func (*BeginSourceStepRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{85}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *BeginSourceStepRequest) GetKey() *SourceKey {
@@ -7315,7 +7843,7 @@ type SubmitSourceReceiptResponse struct {
 
 func (x *SubmitSourceReceiptResponse) Reset() {
 	*x = SubmitSourceReceiptResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[86]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7327,7 +7855,7 @@ func (x *SubmitSourceReceiptResponse) String() string {
 func (*SubmitSourceReceiptResponse) ProtoMessage() {}
 
 func (x *SubmitSourceReceiptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[86]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7340,7 +7868,7 @@ func (x *SubmitSourceReceiptResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitSourceReceiptResponse.ProtoReflect.Descriptor instead.
 func (*SubmitSourceReceiptResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{86}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *SubmitSourceReceiptResponse) GetState() string {
@@ -7381,7 +7909,7 @@ type SubmitSourceReceiptRequest struct {
 
 func (x *SubmitSourceReceiptRequest) Reset() {
 	*x = SubmitSourceReceiptRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[87]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7393,7 +7921,7 @@ func (x *SubmitSourceReceiptRequest) String() string {
 func (*SubmitSourceReceiptRequest) ProtoMessage() {}
 
 func (x *SubmitSourceReceiptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[87]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7406,7 +7934,7 @@ func (x *SubmitSourceReceiptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitSourceReceiptRequest.ProtoReflect.Descriptor instead.
 func (*SubmitSourceReceiptRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{87}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *SubmitSourceReceiptRequest) GetConditionVersion() string {
@@ -7477,7 +8005,7 @@ type GetSourceReceiptResponse struct {
 
 func (x *GetSourceReceiptResponse) Reset() {
 	*x = GetSourceReceiptResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[88]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7489,7 +8017,7 @@ func (x *GetSourceReceiptResponse) String() string {
 func (*GetSourceReceiptResponse) ProtoMessage() {}
 
 func (x *GetSourceReceiptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[88]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7502,7 +8030,7 @@ func (x *GetSourceReceiptResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSourceReceiptResponse.ProtoReflect.Descriptor instead.
 func (*GetSourceReceiptResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{88}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *GetSourceReceiptResponse) GetState() string {
@@ -7539,7 +8067,7 @@ type GetSourceReceiptRequest struct {
 
 func (x *GetSourceReceiptRequest) Reset() {
 	*x = GetSourceReceiptRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[89]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7551,7 +8079,7 @@ func (x *GetSourceReceiptRequest) String() string {
 func (*GetSourceReceiptRequest) ProtoMessage() {}
 
 func (x *GetSourceReceiptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[89]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7564,7 +8092,7 @@ func (x *GetSourceReceiptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSourceReceiptRequest.ProtoReflect.Descriptor instead.
 func (*GetSourceReceiptRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{89}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *GetSourceReceiptRequest) GetExperiment() *ExperimentKey {
@@ -7611,7 +8139,7 @@ type PairSourceItemResponse struct {
 
 func (x *PairSourceItemResponse) Reset() {
 	*x = PairSourceItemResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[90]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7623,7 +8151,7 @@ func (x *PairSourceItemResponse) String() string {
 func (*PairSourceItemResponse) ProtoMessage() {}
 
 func (x *PairSourceItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[90]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7636,7 +8164,7 @@ func (x *PairSourceItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSourceItemResponse.ProtoReflect.Descriptor instead.
 func (*PairSourceItemResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{90}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *PairSourceItemResponse) GetQuestionDigest() string {
@@ -7702,7 +8230,7 @@ type PairSourceItemRequest struct {
 
 func (x *PairSourceItemRequest) Reset() {
 	*x = PairSourceItemRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[91]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7714,7 +8242,7 @@ func (x *PairSourceItemRequest) String() string {
 func (*PairSourceItemRequest) ProtoMessage() {}
 
 func (x *PairSourceItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[91]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7727,7 +8255,7 @@ func (x *PairSourceItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSourceItemRequest.ProtoReflect.Descriptor instead.
 func (*PairSourceItemRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{91}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *PairSourceItemRequest) GetKey() *SourceKey {
@@ -7779,15 +8307,17 @@ type DescribeSuiteResponse struct {
 	Review  bool `protobuf:"varint,8,opt,name=review,proto3" json:"review,omitempty"`
 	Holdout bool `protobuf:"varint,9,opt,name=holdout,proto3" json:"holdout,omitempty"`
 	// 只有当前已核准的正式方案返回策略修订。业务受众始终与题集头一致。
-	PolicyRev     string `protobuf:"bytes,10,opt,name=policy_rev,json=policyRev,proto3" json:"policy_rev,omitempty"`
-	Audience      string `protobuf:"bytes,11,opt,name=audience,proto3" json:"audience,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	PolicyRev          string `protobuf:"bytes,10,opt,name=policy_rev,json=policyRev,proto3" json:"policy_rev,omitempty"`
+	Audience           string `protobuf:"bytes,11,opt,name=audience,proto3" json:"audience,omitempty"`
+	MaxGroupSize       int32  `protobuf:"varint,12,opt,name=max_group_size,json=maxGroupSize,proto3" json:"max_group_size,omitempty"`
+	QualifiedReviewers int32  `protobuf:"varint,13,opt,name=qualified_reviewers,json=qualifiedReviewers,proto3" json:"qualified_reviewers,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *DescribeSuiteResponse) Reset() {
 	*x = DescribeSuiteResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[92]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7799,7 +8329,7 @@ func (x *DescribeSuiteResponse) String() string {
 func (*DescribeSuiteResponse) ProtoMessage() {}
 
 func (x *DescribeSuiteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[92]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7812,7 +8342,7 @@ func (x *DescribeSuiteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeSuiteResponse.ProtoReflect.Descriptor instead.
 func (*DescribeSuiteResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{92}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *DescribeSuiteResponse) GetCorpus() string {
@@ -7892,6 +8422,20 @@ func (x *DescribeSuiteResponse) GetAudience() string {
 	return ""
 }
 
+func (x *DescribeSuiteResponse) GetMaxGroupSize() int32 {
+	if x != nil {
+		return x.MaxGroupSize
+	}
+	return 0
+}
+
+func (x *DescribeSuiteResponse) GetQualifiedReviewers() int32 {
+	if x != nil {
+		return x.QualifiedReviewers
+	}
+	return 0
+}
+
 // 由 Blueprint 派生，供 DescribeSuite 使用。
 type DescribeSuiteRequest struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
@@ -7905,7 +8449,7 @@ type DescribeSuiteRequest struct {
 
 func (x *DescribeSuiteRequest) Reset() {
 	*x = DescribeSuiteRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[93]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7917,7 +8461,7 @@ func (x *DescribeSuiteRequest) String() string {
 func (*DescribeSuiteRequest) ProtoMessage() {}
 
 func (x *DescribeSuiteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[93]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7930,7 +8474,7 @@ func (x *DescribeSuiteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeSuiteRequest.ProtoReflect.Descriptor instead.
 func (*DescribeSuiteRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{93}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *DescribeSuiteRequest) GetPrincipal() *Principal {
@@ -7974,7 +8518,7 @@ type CreateExperimentResponse struct {
 
 func (x *CreateExperimentResponse) Reset() {
 	*x = CreateExperimentResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[94]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7986,7 +8530,7 @@ func (x *CreateExperimentResponse) String() string {
 func (*CreateExperimentResponse) ProtoMessage() {}
 
 func (x *CreateExperimentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[94]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7999,7 +8543,7 @@ func (x *CreateExperimentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateExperimentResponse.ProtoReflect.Descriptor instead.
 func (*CreateExperimentResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{94}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *CreateExperimentResponse) GetExperimentId() string {
@@ -8046,7 +8590,7 @@ type CreateExperimentRequest struct {
 
 func (x *CreateExperimentRequest) Reset() {
 	*x = CreateExperimentRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[95]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8058,7 +8602,7 @@ func (x *CreateExperimentRequest) String() string {
 func (*CreateExperimentRequest) ProtoMessage() {}
 
 func (x *CreateExperimentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[95]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8071,7 +8615,7 @@ func (x *CreateExperimentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateExperimentRequest.ProtoReflect.Descriptor instead.
 func (*CreateExperimentRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{95}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *CreateExperimentRequest) GetBlueprint() *Blueprint {
@@ -8136,7 +8680,7 @@ type FindExperimentResponse struct {
 
 func (x *FindExperimentResponse) Reset() {
 	*x = FindExperimentResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[96]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8148,7 +8692,7 @@ func (x *FindExperimentResponse) String() string {
 func (*FindExperimentResponse) ProtoMessage() {}
 
 func (x *FindExperimentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[96]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8161,7 +8705,7 @@ func (x *FindExperimentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FindExperimentResponse.ProtoReflect.Descriptor instead.
 func (*FindExperimentResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{96}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *FindExperimentResponse) GetExperimentId() string {
@@ -8208,7 +8752,7 @@ type FindExperimentRequest struct {
 
 func (x *FindExperimentRequest) Reset() {
 	*x = FindExperimentRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[97]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8220,7 +8764,7 @@ func (x *FindExperimentRequest) String() string {
 func (*FindExperimentRequest) ProtoMessage() {}
 
 func (x *FindExperimentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[97]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8233,7 +8777,7 @@ func (x *FindExperimentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FindExperimentRequest.ProtoReflect.Descriptor instead.
 func (*FindExperimentRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{97}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *FindExperimentRequest) GetBlueprint() *Blueprint {
@@ -8301,7 +8845,7 @@ type ClaimItemResponse struct {
 
 func (x *ClaimItemResponse) Reset() {
 	*x = ClaimItemResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[98]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8313,7 +8857,7 @@ func (x *ClaimItemResponse) String() string {
 func (*ClaimItemResponse) ProtoMessage() {}
 
 func (x *ClaimItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[98]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8326,7 +8870,7 @@ func (x *ClaimItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimItemResponse.ProtoReflect.Descriptor instead.
 func (*ClaimItemResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{98}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *ClaimItemResponse) GetQuestionDigest() string {
@@ -8389,7 +8933,7 @@ type ClaimItemRequest struct {
 
 func (x *ClaimItemRequest) Reset() {
 	*x = ClaimItemRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[99]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8401,7 +8945,7 @@ func (x *ClaimItemRequest) String() string {
 func (*ClaimItemRequest) ProtoMessage() {}
 
 func (x *ClaimItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[99]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8414,7 +8958,7 @@ func (x *ClaimItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimItemRequest.ProtoReflect.Descriptor instead.
 func (*ClaimItemRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{99}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *ClaimItemRequest) GetPrincipal() *Principal {
@@ -8441,7 +8985,7 @@ type CheckItemResponse struct {
 
 func (x *CheckItemResponse) Reset() {
 	*x = CheckItemResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[100]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8453,7 +8997,7 @@ func (x *CheckItemResponse) String() string {
 func (*CheckItemResponse) ProtoMessage() {}
 
 func (x *CheckItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[100]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8466,7 +9010,7 @@ func (x *CheckItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckItemResponse.ProtoReflect.Descriptor instead.
 func (*CheckItemResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{100}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *CheckItemResponse) GetReceived() bool {
@@ -8488,7 +9032,7 @@ type CheckItemRequest struct {
 
 func (x *CheckItemRequest) Reset() {
 	*x = CheckItemRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[101]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8500,7 +9044,7 @@ func (x *CheckItemRequest) String() string {
 func (*CheckItemRequest) ProtoMessage() {}
 
 func (x *CheckItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[101]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8513,7 +9057,7 @@ func (x *CheckItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckItemRequest.ProtoReflect.Descriptor instead.
 func (*CheckItemRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{101}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *CheckItemRequest) GetExperiment() *ExperimentKey {
@@ -8547,7 +9091,7 @@ type SubmitEvidenceResponse struct {
 
 func (x *SubmitEvidenceResponse) Reset() {
 	*x = SubmitEvidenceResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[102]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8559,7 +9103,7 @@ func (x *SubmitEvidenceResponse) String() string {
 func (*SubmitEvidenceResponse) ProtoMessage() {}
 
 func (x *SubmitEvidenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[102]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8572,7 +9116,7 @@ func (x *SubmitEvidenceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitEvidenceResponse.ProtoReflect.Descriptor instead.
 func (*SubmitEvidenceResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{102}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *SubmitEvidenceResponse) GetReceived() bool {
@@ -8595,7 +9139,7 @@ type SubmitEvidenceRequest struct {
 
 func (x *SubmitEvidenceRequest) Reset() {
 	*x = SubmitEvidenceRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[103]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8607,7 +9151,7 @@ func (x *SubmitEvidenceRequest) String() string {
 func (*SubmitEvidenceRequest) ProtoMessage() {}
 
 func (x *SubmitEvidenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[103]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8620,7 +9164,7 @@ func (x *SubmitEvidenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitEvidenceRequest.ProtoReflect.Descriptor instead.
 func (*SubmitEvidenceRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{103}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *SubmitEvidenceRequest) GetExperiment() *ExperimentKey {
@@ -8661,7 +9205,7 @@ type ReconcileItemResponse struct {
 
 func (x *ReconcileItemResponse) Reset() {
 	*x = ReconcileItemResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[104]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8673,7 +9217,7 @@ func (x *ReconcileItemResponse) String() string {
 func (*ReconcileItemResponse) ProtoMessage() {}
 
 func (x *ReconcileItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[104]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8686,7 +9230,7 @@ func (x *ReconcileItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReconcileItemResponse.ProtoReflect.Descriptor instead.
 func (*ReconcileItemResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{104}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *ReconcileItemResponse) GetReceived() bool {
@@ -8713,7 +9257,7 @@ type ReconcileItemRequest struct {
 
 func (x *ReconcileItemRequest) Reset() {
 	*x = ReconcileItemRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[105]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8725,7 +9269,7 @@ func (x *ReconcileItemRequest) String() string {
 func (*ReconcileItemRequest) ProtoMessage() {}
 
 func (x *ReconcileItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[105]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8738,7 +9282,7 @@ func (x *ReconcileItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReconcileItemRequest.ProtoReflect.Descriptor instead.
 func (*ReconcileItemRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{105}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ReconcileItemRequest) GetExperiment() *ExperimentKey {
@@ -8810,7 +9354,7 @@ type StopExperimentResponse struct {
 
 func (x *StopExperimentResponse) Reset() {
 	*x = StopExperimentResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[106]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8822,7 +9366,7 @@ func (x *StopExperimentResponse) String() string {
 func (*StopExperimentResponse) ProtoMessage() {}
 
 func (x *StopExperimentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[106]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8835,7 +9379,7 @@ func (x *StopExperimentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopExperimentResponse.ProtoReflect.Descriptor instead.
 func (*StopExperimentResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{106}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *StopExperimentResponse) GetExperimentId() string {
@@ -8877,7 +9421,7 @@ type StopExperimentRequest struct {
 
 func (x *StopExperimentRequest) Reset() {
 	*x = StopExperimentRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[107]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8889,7 +9433,7 @@ func (x *StopExperimentRequest) String() string {
 func (*StopExperimentRequest) ProtoMessage() {}
 
 func (x *StopExperimentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[107]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8902,7 +9446,7 @@ func (x *StopExperimentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopExperimentRequest.ProtoReflect.Descriptor instead.
 func (*StopExperimentRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{107}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *StopExperimentRequest) GetPrincipal() *Principal {
@@ -8953,7 +9497,7 @@ type GetReportResponse struct {
 
 func (x *GetReportResponse) Reset() {
 	*x = GetReportResponse{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[108]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8965,7 +9509,7 @@ func (x *GetReportResponse) String() string {
 func (*GetReportResponse) ProtoMessage() {}
 
 func (x *GetReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[108]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8978,7 +9522,7 @@ func (x *GetReportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReportResponse.ProtoReflect.Descriptor instead.
 func (*GetReportResponse) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{108}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *GetReportResponse) GetExperts() *ExpertComparison {
@@ -9160,7 +9704,7 @@ type GetReportRequest struct {
 
 func (x *GetReportRequest) Reset() {
 	*x = GetReportRequest{}
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[109]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9172,7 +9716,7 @@ func (x *GetReportRequest) String() string {
 func (*GetReportRequest) ProtoMessage() {}
 
 func (x *GetReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_eval_v1_message_eval_proto_msgTypes[109]
+	mi := &file_base_eval_v1_message_eval_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9185,7 +9729,7 @@ func (x *GetReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReportRequest.ProtoReflect.Descriptor instead.
 func (*GetReportRequest) Descriptor() ([]byte, []int) {
-	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{109}
+	return file_base_eval_v1_message_eval_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *GetReportRequest) GetPrincipal() *Principal {
@@ -9222,11 +9766,15 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\bGoldSpan\x12\x1b\n" +
 	"\x04node\x18\x01 \x01(\tB\a\xbaH\x04r\x02(`R\x04node\x12\x14\n" +
 	"\x05start\x18\x02 \x01(\x05R\x05start\x12\x10\n" +
-	"\x03end\x18\x03 \x01(\x05R\x03end\"\x8c\x01\n" +
+	"\x03end\x18\x03 \x01(\x05R\x03end\"I\n" +
+	"\rEvidenceGroup\x128\n" +
+	"\x05spans\x18\x01 \x03(\v2\x16.base.eval.v1.GoldSpanB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10\x05R\x05spans\"\xcb\x01\n" +
 	"\bGoldFact\x12\x19\n" +
 	"\x03key\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x03key\x12\x1f\n" +
 	"\x06intent\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\x06intent\x12D\n" +
-	"\falternatives\x18\x03 \x03(\v2\x16.base.eval.v1.GoldSpanB\b\xbaH\x05\x92\x01\x02\x10\x10R\falternatives\"\xe4\x01\n" +
+	"\falternatives\x18\x03 \x03(\v2\x16.base.eval.v1.GoldSpanB\b\xbaH\x05\x92\x01\x02\x10\x10R\falternatives\x12=\n" +
+	"\x06groups\x18\x04 \x03(\v2\x1b.base.eval.v1.EvidenceGroupB\b\xbaH\x05\x92\x01\x02\x10\x10R\x06groups\"\xe4\x01\n" +
 	"\bGoldSpec\x126\n" +
 	"\x05facts\x18\x01 \x03(\v2\x16.base.eval.v1.GoldFactB\b\xbaH\x05\x92\x01\x02\x10 R\x05facts\x12\x16\n" +
 	"\x06absent\x18\x02 \x01(\bR\x06absent\x12\x1e\n" +
@@ -9234,12 +9782,24 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"exhaustive\x18\x03 \x01(\bR\n" +
 	"exhaustive\x12-\n" +
 	"\x05agent\x18\x04 \x01(\v2\x17.base.eval.v1.AgentGoldR\x05agent\x129\n" +
-	"\tknowledge\x18\x05 \x01(\v2\x1b.base.eval.v1.KnowledgeGoldR\tknowledge\"\xbc\x01\n" +
+	"\tknowledge\x18\x05 \x01(\v2\x1b.base.eval.v1.KnowledgeGoldR\tknowledge\"\xb6\x01\n" +
+	"\rKnowledgePart\x12&\n" +
+	"\bquestion\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x04R\bquestion\x12 \n" +
+	"\x05facts\x18\x02 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\x10 \x18\x01R\x05facts\x12[\n" +
+	"\bexpected\x18\x03 \x01(\tB?\xbaH<r:R\x06answerR\x03gapR\x05splitR\acurrentR\bpriorityR\bconflictR\aclarifyR\bexpected\"\xcc\x02\n" +
 	"\rKnowledgeGold\x12L\n" +
 	"\ranswerability\x18\x01 \x01(\tB&\xbaH#r!R\x04fullR\apartialR\x06absentR\bconflictR\ranswerability\x12;\n" +
 	"\x0fforbidden_nodes\x18\x02 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10 \x18\x01\"\x06r\x04 \x01(`R\x0eforbiddenNodes\x12 \n" +
 	"\x05scope\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x02R\x05scope\"\xc1\x02\n" +
+	"\xbaH\ar\x05 \x01(\x80\x02R\x05scope\x12;\n" +
+	"\x05parts\x18\x04 \x03(\v2\x1b.base.eval.v1.KnowledgePartB\b\xbaH\x05\x92\x01\x02\x10\x10R\x05parts\x123\n" +
+	"\n" +
+	"references\x18\x05 \x03(\tB\x13\xbaH\x10\x92\x01\r\x10\b\x18\x01\"\ar\x05\x10\x01\x18\x80\x04R\n" +
+	"references\x12\x1c\n" +
+	"\x05as_of\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\n" +
+	"R\x04asOf\"\xc1\x02\n" +
 	"\n" +
 	"SourceGold\x124\n" +
 	"\x11condition_version\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x10R\x10conditionVersion\x121\n" +
@@ -9321,13 +9881,15 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\n" +
 	"SamplePage\x12,\n" +
 	"\x04data\x18\x01 \x03(\v2\x18.base.eval.v1.SampleViewR\x04data\x12\x1f\n" +
-	"\x06cursor\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06cursor\"\x9f\x01\n" +
+	"\x06cursor\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06cursor\"\xc7\x01\n" +
 	"\tSuiteSpec\x12\x14\n" +
 	"\x05split\x18\x01 \x01(\tR\x05split\x12\x1f\n" +
 	"\x06corpus\x18\x02 \x01(\tB\a\xbaH\x04r\x02(`R\x06corpus\x12(\n" +
 	"\n" +
 	"sample_ids\x18\x03 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xc8\x01R\tsampleIds\x121\n" +
-	"\x05agent\x18\x04 \x01(\v2\x1b.base.eval.v1.AgentScenarioR\x05agent\"n\n" +
+	"\x05agent\x18\x04 \x01(\v2\x1b.base.eval.v1.AgentScenarioR\x05agent\x12&\n" +
+	"\n" +
+	"checker_id\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tcheckerId\"n\n" +
 	"\rAgentScenario\x12\x1c\n" +
 	"\tknowledge\x18\x01 \x01(\bR\tknowledge\x12\x1a\n" +
 	"\bcontract\x18\x02 \x01(\tR\bcontract\x12#\n" +
@@ -9335,15 +9897,16 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\rEvaluatorSpec\x12\x1f\n" +
 	"\x06engine\x18\x01 \x01(\tB\a\xbaH\x04r\x02( R\x06engine\x12\f\n" +
 	"\x01k\x18\x02 \x01(\x05R\x01k\x122\n" +
-	"\x06review\x18\x03 \x01(\v2\x1a.base.eval.v1.ReviewRubricR\x06review\"\xa9\x01\n" +
+	"\x06review\x18\x03 \x01(\v2\x1a.base.eval.v1.ReviewRubricR\x06review\"\xc7\x01\n" +
 	"\fReviewRubric\x12,\n" +
 	"\finstructions\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\finstructions\x12;\n" +
 	"\x06fields\x18\x02 \x03(\v2\x19.base.eval.v1.ReviewFieldB\b\xbaH\x05\x92\x01\x02\x10 R\x06fields\x12.\n" +
-	"\x0escore_contract\x18\x03 \x01(\tB\a\xbaH\x04r\x02( R\rscoreContract\"n\n" +
+	"\x0escore_contract\x18\x03 \x01(\tB\a\xbaH\x04r\x02( R\rscoreContract\x12\x1c\n" +
+	"\tknowledge\x18\x04 \x01(\bR\tknowledge\"n\n" +
 	"\vReviewField\x12\x19\n" +
 	"\x03key\x18\x01 \x01(\tB\a\xbaH\x04r\x02( R\x03key\x12\x1e\n" +
 	"\x05label\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\x05label\x12$\n" +
-	"\x06values\x18\x03 \x03(\tB\f\xbaH\t\x92\x01\x06\b\x01\x10\x10\x18\x01R\x06values\"\x8e\x02\n" +
+	"\x06values\x18\x03 \x03(\tB\f\xbaH\t\x92\x01\x06\b\x01\x10\x10\x18\x01R\x06values\"\xcb\x02\n" +
 	"\vReviewMarks\x12G\n" +
 	"\n" +
 	"assertions\x18\x01 \x03(\v2\x1d.base.eval.v1.ReviewAssertionB\b\xbaH\x05\x92\x01\x02\x10@R\n" +
@@ -9352,7 +9915,34 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\xbaH\a\x92\x01\x04\x10\x14\x18\x01R\x0echeckedSources\x12\x1c\n" +
 	"\tusability\x18\x03 \x01(\tR\tusability\x12&\n" +
 	"\x02qa\x18\x04 \x01(\v2\x16.base.eval.v1.QAReviewR\x02qa\x12;\n" +
-	"\x06scores\x18\x05 \x03(\v2\x18.base.eval.v1.ScoreValueB\t\xbaH\x06\x92\x01\x03\x10\x80\x02R\x06scores\"\xc1\x01\n" +
+	"\x06scores\x18\x05 \x03(\v2\x18.base.eval.v1.ScoreValueB\t\xbaH\x06\x92\x01\x03\x10\x80\x02R\x06scores\x12;\n" +
+	"\tknowledge\x18\x06 \x01(\v2\x1d.base.eval.v1.KnowledgeReviewR\tknowledge\"\xdd\x01\n" +
+	"\x0fKnowledgeReview\x12A\n" +
+	"\x05parts\x18\x01 \x03(\v2\x1f.base.eval.v1.KnowledgePartMarkB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10\x10R\x05parts\x12J\n" +
+	"\n" +
+	"assertions\x18\x02 \x03(\v2 .base.eval.v1.KnowledgeAssertionB\b\xbaH\x05\x92\x01\x02\x10@R\n" +
+	"assertions\x12;\n" +
+	"\x12checked_references\x18\x03 \x03(\tB\f\xbaH\t\x92\x01\x06\b\x01\x10\b\x18\x01R\x11checkedReferences\"\xb7\x01\n" +
+	"\x11KnowledgePartMark\x12\x1d\n" +
+	"\x04part\x18\x01 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x10(\x01R\x04part\x12\x82\x01\n" +
+	"\aoutcome\x18\x02 \x01(\tBh\xbaHercR\x06answerR\apartialR\x03gapR\x04omitR\x06refuseR\x05wrongR\x05splitR\acurrentR\bpriorityR\bconflictR\aclarifyR\tuncertainR\aoutcome\"\xd3\x03\n" +
+	"\x12KnowledgeAssertion\x12\x1f\n" +
+	"\x05block\x18\x01 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\b(\x01R\x05block\x12\x1d\n" +
+	"\x04part\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x10(\x01R\x04part\x12\x14\n" +
+	"\x05start\x18\x03 \x01(\x05R\x05start\x12\x10\n" +
+	"\x03end\x18\x04 \x01(\x05R\x03end\x12d\n" +
+	"\averdict\x18\x05 \x01(\tBJ\xbaHGrER\tsupportedR\fcontradictedR\vunsupportedR\toverreachR\tuncertainR\aneutralR\averdict\x12a\n" +
+	"\rapplicability\x18\x06 \x01(\tB;\xbaH8r6R\x05validR\boutdatedR\baudienceR\bpriorityR\x05scopeR\bconflictR\rapplicability\x12\x1a\n" +
+	"\bcritical\x18\a \x01(\bR\bcritical\x12B\n" +
+	"\tcitations\x18\b \x03(\v2\x1a.base.eval.v1.CitationMarkB\b\xbaH\x05\x92\x01\x02\x10\x05R\tcitations\x12,\n" +
+	"\fduplicate_of\x18\t \x01(\x05B\t\xbaH\x06\x1a\x04\x18?(\x00R\vduplicateOf\"y\n" +
+	"\fCitationMark\x12%\n" +
+	"\x05alias\x18\x01 \x01(\tB\x0f\xbaH\fr\n" +
+	"2\b^S[1-5]$R\x05alias\x12\x14\n" +
+	"\x05start\x18\x02 \x01(\x05R\x05start\x12\x10\n" +
+	"\x03end\x18\x03 \x01(\x05R\x03end\x12\x1a\n" +
+	"\brelevant\x18\x04 \x01(\bR\brelevant\"\xc1\x01\n" +
 	"\bQAReview\x12I\n" +
 	"\bobserved\x18\x01 \x01(\tB-\xbaH*r(R\x06answerR\apartialR\finsufficientR\aclarifyR\bobserved\x127\n" +
 	"\x05scope\x18\x02 \x01(\tB!\xbaH\x1er\x1cR\aboundedR\amissingR\bexceededR\x05scope\x121\n" +
@@ -9425,7 +10015,7 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\aprofile\x18\x05 \x01(\v2\x19.base.eval.v1.ProfileSpecR\aprofile\"\x81\x01\n" +
 	"\x10SaveDraftRequest\x128\n" +
 	"\x05guard\x18\x01 \x01(\v2\x1a.base.eval.v1.AssetCommandB\x06\xbaH\x03\xc8\x01\x01R\x05guard\x123\n" +
-	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xc4\x03\n" +
+	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\x8e\x04\n" +
 	"\tAssetView\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -9439,7 +10029,10 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"U\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"U\n" +
 	"\tPolicyKey\x12#\n" +
 	"\bcontract\x18\x01 \x01(\tB\a\xbaH\x04r\x02( R\bcontract\x12#\n" +
 	"\baudience\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x10R\baudience\"\x89\x03\n" +
@@ -9479,7 +10072,7 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\tprincipal\x18\x01 \x01(\v2\x17.base.eval.v1.PrincipalB\x06\xbaH\x03\xc8\x01\x01R\tprincipal\x121\n" +
 	"\x10suite_version_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0esuiteVersionId\x12\x12\n" +
 	"\x04mode\x18\x03 \x01(\tR\x04mode\x125\n" +
-	"\x12profile_version_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x10profileVersionId\"\xec\x02\n" +
+	"\x12profile_version_id\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x10profileVersionId\"\xc3\x03\n" +
 	"\fRequirements\x12\x1f\n" +
 	"\x06corpus\x18\x01 \x01(\tB\a\xbaH\x04r\x02(`R\x06corpus\x12!\n" +
 	"\fsample_count\x18\x02 \x01(\x05R\vsampleCount\x12\x13\n" +
@@ -9493,7 +10086,9 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\n" +
 	"policy_rev\x18\n" +
 	" \x01(\tR\tpolicyRev\x12\x1a\n" +
-	"\baudience\x18\v \x01(\tR\baudience\"\xc4\x01\n" +
+	"\baudience\x18\v \x01(\tR\baudience\x12$\n" +
+	"\x0emax_group_size\x18\f \x01(\x05R\fmaxGroupSize\x12/\n" +
+	"\x13qualified_reviewers\x18\r \x01(\x05R\x12qualifiedReviewers\"\xef\x01\n" +
 	"\n" +
 	"TargetSpec\x12\x19\n" +
 	"\x03key\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x03key\x12\x16\n" +
@@ -9501,7 +10096,8 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\bbaseline\x18\x03 \x01(\bR\bbaseline\x12\f\n" +
 	"\x01k\x18\x04 \x01(\x05R\x01k\x12(\n" +
 	"\x10max_micro_points\x18\x05 \x01(\x03R\x0emaxMicroPoints\x12/\n" +
-	"\x05agent\x18\x06 \x01(\v2\x19.base.eval.v1.AgentTargetR\x05agent\"\x9d\x05\n" +
+	"\x05agent\x18\x06 \x01(\v2\x19.base.eval.v1.AgentTargetR\x05agent\x12)\n" +
+	"\x10knowledge_review\x18\a \x01(\bR\x0fknowledgeReview\"\x9d\x05\n" +
 	"\vAgentTarget\x12'\n" +
 	"\x0fscenario_digest\x18\x01 \x01(\tR\x0escenarioDigest\x12#\n" +
 	"\rpermit_digest\x18\x02 \x01(\tR\fpermitDigest\x12\x1c\n" +
@@ -9598,11 +10194,17 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\fmicro_points\x18\x0e \x01(\x03R\vmicroPoints\x12 \n" +
 	"\acall_id\x18\x0f \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06callId\x124\n" +
 	"\x05agent\x18\x10 \x01(\v2\x1e.base.eval.v1.AgentObservationR\x05agent\x12@\n" +
-	"\tknowledge\x18\x11 \x01(\v2\".base.eval.v1.KnowledgeObservationR\tknowledge\"\xa3\x01\n" +
+	"\tknowledge\x18\x11 \x01(\v2\".base.eval.v1.KnowledgeObservationR\tknowledge\"\xf6\x02\n" +
 	"\x14KnowledgeObservation\x12\x1c\n" +
 	"\tforwarded\x18\x01 \x01(\bR\tforwarded\x12?\n" +
 	"\x06claims\x18\x02 \x03(\v2\x1d.base.eval.v1.ClaimReferencesB\b\xbaH\x05\x92\x01\x02\x10\bR\x06claims\x12,\n" +
-	"\rmissing_count\x18\x03 \x01(\rB\a\xbaH\x04*\x02\x18\bR\fmissingCount\"E\n" +
+	"\rmissing_count\x18\x03 \x01(\rB\a\xbaH\x04*\x02\x18\bR\fmissingCount\x120\n" +
+	"\x0fmaterial_digest\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\x0ematerialDigest\x12A\n" +
+	"\x0ematerial_until\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\rmaterialUntil\x122\n" +
+	"\vclaim_runes\x18\x06 \x03(\x05B\x11\xbaH\x0e\x92\x01\v\x10\b\"\a\x1a\x05\x18\x80\x04(\x01R\n" +
+	"claimRunes\x12(\n" +
+	"\vstop_reason\x18\a \x01(\tB\a\xbaH\x04r\x02( R\n" +
+	"stopReason\"E\n" +
 	"\x0fClaimReferences\x122\n" +
 	"\aaliases\x18\x01 \x03(\tB\x18\xbaH\x15\x92\x01\x12\x10\x05\x18\x01\"\fr\n" +
 	"2\b^S[1-5]$R\aaliases\"\xbd\x01\n" +
@@ -9962,7 +10564,7 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\baudience\x18\x04 \x01(\tR\baudience\x12)\n" +
 	"\n" +
 	"projection\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04R\n" +
-	"projection\"\xf5\x02\n" +
+	"projection\"\xcc\x03\n" +
 	"\x15DescribeSuiteResponse\x12\x1f\n" +
 	"\x06corpus\x18\x01 \x01(\tB\a\xbaH\x04r\x02(`R\x06corpus\x12!\n" +
 	"\fsample_count\x18\x02 \x01(\x05R\vsampleCount\x12\x13\n" +
@@ -9976,7 +10578,9 @@ const file_base_eval_v1_message_eval_proto_rawDesc = "" +
 	"\n" +
 	"policy_rev\x18\n" +
 	" \x01(\tR\tpolicyRev\x12\x1a\n" +
-	"\baudience\x18\v \x01(\tR\baudience\"\xd3\x01\n" +
+	"\baudience\x18\v \x01(\tR\baudience\x12$\n" +
+	"\x0emax_group_size\x18\f \x01(\x05R\fmaxGroupSize\x12/\n" +
+	"\x13qualified_reviewers\x18\r \x01(\x05R\x12qualifiedReviewers\"\xd3\x01\n" +
 	"\x14DescribeSuiteRequest\x12=\n" +
 	"\tprincipal\x18\x01 \x01(\v2\x17.base.eval.v1.PrincipalB\x06\xbaH\x03\xc8\x01\x01R\tprincipal\x121\n" +
 	"\x10suite_version_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0esuiteVersionId\x12\x12\n" +
@@ -10114,244 +10718,258 @@ func file_base_eval_v1_message_eval_proto_rawDescGZIP() []byte {
 	return file_base_eval_v1_message_eval_proto_rawDescData
 }
 
-var file_base_eval_v1_message_eval_proto_msgTypes = make([]protoimpl.MessageInfo, 111)
+var file_base_eval_v1_message_eval_proto_msgTypes = make([]protoimpl.MessageInfo, 117)
 var file_base_eval_v1_message_eval_proto_goTypes = []any{
 	(*EvaluationPurposesRequest)(nil),   // 0: base.eval.v1.EvaluationPurposesRequest
 	(*EvaluationPurpose)(nil),           // 1: base.eval.v1.EvaluationPurpose
 	(*EvaluationPurposesReply)(nil),     // 2: base.eval.v1.EvaluationPurposesReply
 	(*GoldSpan)(nil),                    // 3: base.eval.v1.GoldSpan
-	(*GoldFact)(nil),                    // 4: base.eval.v1.GoldFact
-	(*GoldSpec)(nil),                    // 5: base.eval.v1.GoldSpec
-	(*KnowledgeGold)(nil),               // 6: base.eval.v1.KnowledgeGold
-	(*SourceGold)(nil),                  // 7: base.eval.v1.SourceGold
-	(*AgentGold)(nil),                   // 8: base.eval.v1.AgentGold
-	(*ScoreGold)(nil),                   // 9: base.eval.v1.ScoreGold
-	(*ScoreValue)(nil),                  // 10: base.eval.v1.ScoreValue
-	(*QAGold)(nil),                      // 11: base.eval.v1.QAGold
-	(*QAClaim)(nil),                     // 12: base.eval.v1.QAClaim
-	(*QAEvidence)(nil),                  // 13: base.eval.v1.QAEvidence
-	(*QAGap)(nil),                       // 14: base.eval.v1.QAGap
-	(*ReviewClaim)(nil),                 // 15: base.eval.v1.ReviewClaim
-	(*WriteSampleRequest)(nil),          // 16: base.eval.v1.WriteSampleRequest
-	(*SampleKey)(nil),                   // 17: base.eval.v1.SampleKey
-	(*SampleView)(nil),                  // 18: base.eval.v1.SampleView
-	(*SamplePage)(nil),                  // 19: base.eval.v1.SamplePage
-	(*SuiteSpec)(nil),                   // 20: base.eval.v1.SuiteSpec
-	(*AgentScenario)(nil),               // 21: base.eval.v1.AgentScenario
-	(*EvaluatorSpec)(nil),               // 22: base.eval.v1.EvaluatorSpec
-	(*ReviewRubric)(nil),                // 23: base.eval.v1.ReviewRubric
-	(*ReviewField)(nil),                 // 24: base.eval.v1.ReviewField
-	(*ReviewMarks)(nil),                 // 25: base.eval.v1.ReviewMarks
-	(*QAReview)(nil),                    // 26: base.eval.v1.QAReview
-	(*ReviewAssertion)(nil),             // 27: base.eval.v1.ReviewAssertion
-	(*ReviewDecision)(nil),              // 28: base.eval.v1.ReviewDecision
-	(*MetricDefinition)(nil),            // 29: base.eval.v1.MetricDefinition
-	(*Rule)(nil),                        // 30: base.eval.v1.Rule
-	(*ProfileSpec)(nil),                 // 31: base.eval.v1.ProfileSpec
-	(*AssetKey)(nil),                    // 32: base.eval.v1.AssetKey
-	(*AssetFilter)(nil),                 // 33: base.eval.v1.AssetFilter
-	(*AssetCommand)(nil),                // 34: base.eval.v1.AssetCommand
-	(*AssetSpec)(nil),                   // 35: base.eval.v1.AssetSpec
-	(*SaveDraftRequest)(nil),            // 36: base.eval.v1.SaveDraftRequest
-	(*AssetView)(nil),                   // 37: base.eval.v1.AssetView
-	(*PolicyKey)(nil),                   // 38: base.eval.v1.PolicyKey
-	(*PolicyCommand)(nil),               // 39: base.eval.v1.PolicyCommand
-	(*PolicyView)(nil),                  // 40: base.eval.v1.PolicyView
-	(*AssetPage)(nil),                   // 41: base.eval.v1.AssetPage
-	(*Principal)(nil),                   // 42: base.eval.v1.Principal
-	(*Blueprint)(nil),                   // 43: base.eval.v1.Blueprint
-	(*Requirements)(nil),                // 44: base.eval.v1.Requirements
-	(*TargetSpec)(nil),                  // 45: base.eval.v1.TargetSpec
-	(*AgentTarget)(nil),                 // 46: base.eval.v1.AgentTarget
-	(*ExpertTarget)(nil),                // 47: base.eval.v1.ExpertTarget
-	(*ExpertUnit)(nil),                  // 48: base.eval.v1.ExpertUnit
-	(*ExperimentPlan)(nil),              // 49: base.eval.v1.ExperimentPlan
-	(*ExperimentKey)(nil),               // 50: base.eval.v1.ExperimentKey
-	(*ExperimentState)(nil),             // 51: base.eval.v1.ExperimentState
-	(*ItemInput)(nil),                   // 52: base.eval.v1.ItemInput
-	(*ObservedHit)(nil),                 // 53: base.eval.v1.ObservedHit
-	(*RunEvidence)(nil),                 // 54: base.eval.v1.RunEvidence
-	(*KnowledgeObservation)(nil),        // 55: base.eval.v1.KnowledgeObservation
-	(*ClaimReferences)(nil),             // 56: base.eval.v1.ClaimReferences
-	(*RehearsalTrace)(nil),              // 57: base.eval.v1.RehearsalTrace
-	(*Visit)(nil),                       // 58: base.eval.v1.Visit
-	(*ResumeObservation)(nil),           // 59: base.eval.v1.ResumeObservation
-	(*AgentObservation)(nil),            // 60: base.eval.v1.AgentObservation
-	(*FlowInput)(nil),                   // 61: base.eval.v1.FlowInput
-	(*FlowStep)(nil),                    // 62: base.eval.v1.FlowStep
-	(*CallObservation)(nil),             // 63: base.eval.v1.CallObservation
-	(*LeaseCheck)(nil),                  // 64: base.eval.v1.LeaseCheck
-	(*Submission)(nil),                  // 65: base.eval.v1.Submission
-	(*Receipt)(nil),                     // 66: base.eval.v1.Receipt
-	(*Settlement)(nil),                  // 67: base.eval.v1.Settlement
-	(*Indicator)(nil),                   // 68: base.eval.v1.Indicator
-	(*ReportKey)(nil),                   // 69: base.eval.v1.ReportKey
-	(*ProcessResult)(nil),               // 70: base.eval.v1.ProcessResult
-	(*ExpertComparison)(nil),            // 71: base.eval.v1.ExpertComparison
-	(*EvaluationReport)(nil),            // 72: base.eval.v1.EvaluationReport
-	(*CandidateResult)(nil),             // 73: base.eval.v1.CandidateResult
-	(*PairResult)(nil),                  // 74: base.eval.v1.PairResult
-	(*SourceQuery)(nil),                 // 75: base.eval.v1.SourceQuery
-	(*SourceKey)(nil),                   // 76: base.eval.v1.SourceKey
-	(*SourceWork)(nil),                  // 77: base.eval.v1.SourceWork
-	(*SourcePair)(nil),                  // 78: base.eval.v1.SourcePair
-	(*SourceStart)(nil),                 // 79: base.eval.v1.SourceStart
-	(*SourceReceipt)(nil),               // 80: base.eval.v1.SourceReceipt
-	(*SourceStatus)(nil),                // 81: base.eval.v1.SourceStatus
-	(*ClaimSourceWorkResponse)(nil),     // 82: base.eval.v1.ClaimSourceWorkResponse
-	(*ClaimSourceWorkRequest)(nil),      // 83: base.eval.v1.ClaimSourceWorkRequest
-	(*BeginSourceStepResponse)(nil),     // 84: base.eval.v1.BeginSourceStepResponse
-	(*BeginSourceStepRequest)(nil),      // 85: base.eval.v1.BeginSourceStepRequest
-	(*SubmitSourceReceiptResponse)(nil), // 86: base.eval.v1.SubmitSourceReceiptResponse
-	(*SubmitSourceReceiptRequest)(nil),  // 87: base.eval.v1.SubmitSourceReceiptRequest
-	(*GetSourceReceiptResponse)(nil),    // 88: base.eval.v1.GetSourceReceiptResponse
-	(*GetSourceReceiptRequest)(nil),     // 89: base.eval.v1.GetSourceReceiptRequest
-	(*PairSourceItemResponse)(nil),      // 90: base.eval.v1.PairSourceItemResponse
-	(*PairSourceItemRequest)(nil),       // 91: base.eval.v1.PairSourceItemRequest
-	(*DescribeSuiteResponse)(nil),       // 92: base.eval.v1.DescribeSuiteResponse
-	(*DescribeSuiteRequest)(nil),        // 93: base.eval.v1.DescribeSuiteRequest
-	(*CreateExperimentResponse)(nil),    // 94: base.eval.v1.CreateExperimentResponse
-	(*CreateExperimentRequest)(nil),     // 95: base.eval.v1.CreateExperimentRequest
-	(*FindExperimentResponse)(nil),      // 96: base.eval.v1.FindExperimentResponse
-	(*FindExperimentRequest)(nil),       // 97: base.eval.v1.FindExperimentRequest
-	(*ClaimItemResponse)(nil),           // 98: base.eval.v1.ClaimItemResponse
-	(*ClaimItemRequest)(nil),            // 99: base.eval.v1.ClaimItemRequest
-	(*CheckItemResponse)(nil),           // 100: base.eval.v1.CheckItemResponse
-	(*CheckItemRequest)(nil),            // 101: base.eval.v1.CheckItemRequest
-	(*SubmitEvidenceResponse)(nil),      // 102: base.eval.v1.SubmitEvidenceResponse
-	(*SubmitEvidenceRequest)(nil),       // 103: base.eval.v1.SubmitEvidenceRequest
-	(*ReconcileItemResponse)(nil),       // 104: base.eval.v1.ReconcileItemResponse
-	(*ReconcileItemRequest)(nil),        // 105: base.eval.v1.ReconcileItemRequest
-	(*StopExperimentResponse)(nil),      // 106: base.eval.v1.StopExperimentResponse
-	(*StopExperimentRequest)(nil),       // 107: base.eval.v1.StopExperimentRequest
-	(*GetReportResponse)(nil),           // 108: base.eval.v1.GetReportResponse
-	(*GetReportRequest)(nil),            // 109: base.eval.v1.GetReportRequest
-	nil,                                 // 110: base.eval.v1.EvaluationPurpose.DisplayEntry
-	(*timestamppb.Timestamp)(nil),       // 111: google.protobuf.Timestamp
+	(*EvidenceGroup)(nil),               // 4: base.eval.v1.EvidenceGroup
+	(*GoldFact)(nil),                    // 5: base.eval.v1.GoldFact
+	(*GoldSpec)(nil),                    // 6: base.eval.v1.GoldSpec
+	(*KnowledgePart)(nil),               // 7: base.eval.v1.KnowledgePart
+	(*KnowledgeGold)(nil),               // 8: base.eval.v1.KnowledgeGold
+	(*SourceGold)(nil),                  // 9: base.eval.v1.SourceGold
+	(*AgentGold)(nil),                   // 10: base.eval.v1.AgentGold
+	(*ScoreGold)(nil),                   // 11: base.eval.v1.ScoreGold
+	(*ScoreValue)(nil),                  // 12: base.eval.v1.ScoreValue
+	(*QAGold)(nil),                      // 13: base.eval.v1.QAGold
+	(*QAClaim)(nil),                     // 14: base.eval.v1.QAClaim
+	(*QAEvidence)(nil),                  // 15: base.eval.v1.QAEvidence
+	(*QAGap)(nil),                       // 16: base.eval.v1.QAGap
+	(*ReviewClaim)(nil),                 // 17: base.eval.v1.ReviewClaim
+	(*WriteSampleRequest)(nil),          // 18: base.eval.v1.WriteSampleRequest
+	(*SampleKey)(nil),                   // 19: base.eval.v1.SampleKey
+	(*SampleView)(nil),                  // 20: base.eval.v1.SampleView
+	(*SamplePage)(nil),                  // 21: base.eval.v1.SamplePage
+	(*SuiteSpec)(nil),                   // 22: base.eval.v1.SuiteSpec
+	(*AgentScenario)(nil),               // 23: base.eval.v1.AgentScenario
+	(*EvaluatorSpec)(nil),               // 24: base.eval.v1.EvaluatorSpec
+	(*ReviewRubric)(nil),                // 25: base.eval.v1.ReviewRubric
+	(*ReviewField)(nil),                 // 26: base.eval.v1.ReviewField
+	(*ReviewMarks)(nil),                 // 27: base.eval.v1.ReviewMarks
+	(*KnowledgeReview)(nil),             // 28: base.eval.v1.KnowledgeReview
+	(*KnowledgePartMark)(nil),           // 29: base.eval.v1.KnowledgePartMark
+	(*KnowledgeAssertion)(nil),          // 30: base.eval.v1.KnowledgeAssertion
+	(*CitationMark)(nil),                // 31: base.eval.v1.CitationMark
+	(*QAReview)(nil),                    // 32: base.eval.v1.QAReview
+	(*ReviewAssertion)(nil),             // 33: base.eval.v1.ReviewAssertion
+	(*ReviewDecision)(nil),              // 34: base.eval.v1.ReviewDecision
+	(*MetricDefinition)(nil),            // 35: base.eval.v1.MetricDefinition
+	(*Rule)(nil),                        // 36: base.eval.v1.Rule
+	(*ProfileSpec)(nil),                 // 37: base.eval.v1.ProfileSpec
+	(*AssetKey)(nil),                    // 38: base.eval.v1.AssetKey
+	(*AssetFilter)(nil),                 // 39: base.eval.v1.AssetFilter
+	(*AssetCommand)(nil),                // 40: base.eval.v1.AssetCommand
+	(*AssetSpec)(nil),                   // 41: base.eval.v1.AssetSpec
+	(*SaveDraftRequest)(nil),            // 42: base.eval.v1.SaveDraftRequest
+	(*AssetView)(nil),                   // 43: base.eval.v1.AssetView
+	(*PolicyKey)(nil),                   // 44: base.eval.v1.PolicyKey
+	(*PolicyCommand)(nil),               // 45: base.eval.v1.PolicyCommand
+	(*PolicyView)(nil),                  // 46: base.eval.v1.PolicyView
+	(*AssetPage)(nil),                   // 47: base.eval.v1.AssetPage
+	(*Principal)(nil),                   // 48: base.eval.v1.Principal
+	(*Blueprint)(nil),                   // 49: base.eval.v1.Blueprint
+	(*Requirements)(nil),                // 50: base.eval.v1.Requirements
+	(*TargetSpec)(nil),                  // 51: base.eval.v1.TargetSpec
+	(*AgentTarget)(nil),                 // 52: base.eval.v1.AgentTarget
+	(*ExpertTarget)(nil),                // 53: base.eval.v1.ExpertTarget
+	(*ExpertUnit)(nil),                  // 54: base.eval.v1.ExpertUnit
+	(*ExperimentPlan)(nil),              // 55: base.eval.v1.ExperimentPlan
+	(*ExperimentKey)(nil),               // 56: base.eval.v1.ExperimentKey
+	(*ExperimentState)(nil),             // 57: base.eval.v1.ExperimentState
+	(*ItemInput)(nil),                   // 58: base.eval.v1.ItemInput
+	(*ObservedHit)(nil),                 // 59: base.eval.v1.ObservedHit
+	(*RunEvidence)(nil),                 // 60: base.eval.v1.RunEvidence
+	(*KnowledgeObservation)(nil),        // 61: base.eval.v1.KnowledgeObservation
+	(*ClaimReferences)(nil),             // 62: base.eval.v1.ClaimReferences
+	(*RehearsalTrace)(nil),              // 63: base.eval.v1.RehearsalTrace
+	(*Visit)(nil),                       // 64: base.eval.v1.Visit
+	(*ResumeObservation)(nil),           // 65: base.eval.v1.ResumeObservation
+	(*AgentObservation)(nil),            // 66: base.eval.v1.AgentObservation
+	(*FlowInput)(nil),                   // 67: base.eval.v1.FlowInput
+	(*FlowStep)(nil),                    // 68: base.eval.v1.FlowStep
+	(*CallObservation)(nil),             // 69: base.eval.v1.CallObservation
+	(*LeaseCheck)(nil),                  // 70: base.eval.v1.LeaseCheck
+	(*Submission)(nil),                  // 71: base.eval.v1.Submission
+	(*Receipt)(nil),                     // 72: base.eval.v1.Receipt
+	(*Settlement)(nil),                  // 73: base.eval.v1.Settlement
+	(*Indicator)(nil),                   // 74: base.eval.v1.Indicator
+	(*ReportKey)(nil),                   // 75: base.eval.v1.ReportKey
+	(*ProcessResult)(nil),               // 76: base.eval.v1.ProcessResult
+	(*ExpertComparison)(nil),            // 77: base.eval.v1.ExpertComparison
+	(*EvaluationReport)(nil),            // 78: base.eval.v1.EvaluationReport
+	(*CandidateResult)(nil),             // 79: base.eval.v1.CandidateResult
+	(*PairResult)(nil),                  // 80: base.eval.v1.PairResult
+	(*SourceQuery)(nil),                 // 81: base.eval.v1.SourceQuery
+	(*SourceKey)(nil),                   // 82: base.eval.v1.SourceKey
+	(*SourceWork)(nil),                  // 83: base.eval.v1.SourceWork
+	(*SourcePair)(nil),                  // 84: base.eval.v1.SourcePair
+	(*SourceStart)(nil),                 // 85: base.eval.v1.SourceStart
+	(*SourceReceipt)(nil),               // 86: base.eval.v1.SourceReceipt
+	(*SourceStatus)(nil),                // 87: base.eval.v1.SourceStatus
+	(*ClaimSourceWorkResponse)(nil),     // 88: base.eval.v1.ClaimSourceWorkResponse
+	(*ClaimSourceWorkRequest)(nil),      // 89: base.eval.v1.ClaimSourceWorkRequest
+	(*BeginSourceStepResponse)(nil),     // 90: base.eval.v1.BeginSourceStepResponse
+	(*BeginSourceStepRequest)(nil),      // 91: base.eval.v1.BeginSourceStepRequest
+	(*SubmitSourceReceiptResponse)(nil), // 92: base.eval.v1.SubmitSourceReceiptResponse
+	(*SubmitSourceReceiptRequest)(nil),  // 93: base.eval.v1.SubmitSourceReceiptRequest
+	(*GetSourceReceiptResponse)(nil),    // 94: base.eval.v1.GetSourceReceiptResponse
+	(*GetSourceReceiptRequest)(nil),     // 95: base.eval.v1.GetSourceReceiptRequest
+	(*PairSourceItemResponse)(nil),      // 96: base.eval.v1.PairSourceItemResponse
+	(*PairSourceItemRequest)(nil),       // 97: base.eval.v1.PairSourceItemRequest
+	(*DescribeSuiteResponse)(nil),       // 98: base.eval.v1.DescribeSuiteResponse
+	(*DescribeSuiteRequest)(nil),        // 99: base.eval.v1.DescribeSuiteRequest
+	(*CreateExperimentResponse)(nil),    // 100: base.eval.v1.CreateExperimentResponse
+	(*CreateExperimentRequest)(nil),     // 101: base.eval.v1.CreateExperimentRequest
+	(*FindExperimentResponse)(nil),      // 102: base.eval.v1.FindExperimentResponse
+	(*FindExperimentRequest)(nil),       // 103: base.eval.v1.FindExperimentRequest
+	(*ClaimItemResponse)(nil),           // 104: base.eval.v1.ClaimItemResponse
+	(*ClaimItemRequest)(nil),            // 105: base.eval.v1.ClaimItemRequest
+	(*CheckItemResponse)(nil),           // 106: base.eval.v1.CheckItemResponse
+	(*CheckItemRequest)(nil),            // 107: base.eval.v1.CheckItemRequest
+	(*SubmitEvidenceResponse)(nil),      // 108: base.eval.v1.SubmitEvidenceResponse
+	(*SubmitEvidenceRequest)(nil),       // 109: base.eval.v1.SubmitEvidenceRequest
+	(*ReconcileItemResponse)(nil),       // 110: base.eval.v1.ReconcileItemResponse
+	(*ReconcileItemRequest)(nil),        // 111: base.eval.v1.ReconcileItemRequest
+	(*StopExperimentResponse)(nil),      // 112: base.eval.v1.StopExperimentResponse
+	(*StopExperimentRequest)(nil),       // 113: base.eval.v1.StopExperimentRequest
+	(*GetReportResponse)(nil),           // 114: base.eval.v1.GetReportResponse
+	(*GetReportRequest)(nil),            // 115: base.eval.v1.GetReportRequest
+	nil,                                 // 116: base.eval.v1.EvaluationPurpose.DisplayEntry
+	(*timestamppb.Timestamp)(nil),       // 117: google.protobuf.Timestamp
 }
 var file_base_eval_v1_message_eval_proto_depIdxs = []int32{
-	110, // 0: base.eval.v1.EvaluationPurpose.display:type_name -> base.eval.v1.EvaluationPurpose.DisplayEntry
+	116, // 0: base.eval.v1.EvaluationPurpose.display:type_name -> base.eval.v1.EvaluationPurpose.DisplayEntry
 	1,   // 1: base.eval.v1.EvaluationPurposesReply.data:type_name -> base.eval.v1.EvaluationPurpose
-	3,   // 2: base.eval.v1.GoldFact.alternatives:type_name -> base.eval.v1.GoldSpan
-	4,   // 3: base.eval.v1.GoldSpec.facts:type_name -> base.eval.v1.GoldFact
-	8,   // 4: base.eval.v1.GoldSpec.agent:type_name -> base.eval.v1.AgentGold
-	6,   // 5: base.eval.v1.GoldSpec.knowledge:type_name -> base.eval.v1.KnowledgeGold
-	7,   // 6: base.eval.v1.AgentGold.source:type_name -> base.eval.v1.SourceGold
-	15,  // 7: base.eval.v1.AgentGold.claims:type_name -> base.eval.v1.ReviewClaim
-	11,  // 8: base.eval.v1.AgentGold.qa:type_name -> base.eval.v1.QAGold
-	9,   // 9: base.eval.v1.AgentGold.score:type_name -> base.eval.v1.ScoreGold
-	12,  // 10: base.eval.v1.QAGold.claims:type_name -> base.eval.v1.QAClaim
-	14,  // 11: base.eval.v1.QAGold.gaps:type_name -> base.eval.v1.QAGap
-	13,  // 12: base.eval.v1.QAGold.alternatives:type_name -> base.eval.v1.QAEvidence
-	13,  // 13: base.eval.v1.QAClaim.alternatives:type_name -> base.eval.v1.QAEvidence
-	5,   // 14: base.eval.v1.WriteSampleRequest.expected:type_name -> base.eval.v1.GoldSpec
-	18,  // 15: base.eval.v1.SamplePage.data:type_name -> base.eval.v1.SampleView
-	21,  // 16: base.eval.v1.SuiteSpec.agent:type_name -> base.eval.v1.AgentScenario
-	23,  // 17: base.eval.v1.EvaluatorSpec.review:type_name -> base.eval.v1.ReviewRubric
-	24,  // 18: base.eval.v1.ReviewRubric.fields:type_name -> base.eval.v1.ReviewField
-	27,  // 19: base.eval.v1.ReviewMarks.assertions:type_name -> base.eval.v1.ReviewAssertion
-	26,  // 20: base.eval.v1.ReviewMarks.qa:type_name -> base.eval.v1.QAReview
-	10,  // 21: base.eval.v1.ReviewMarks.scores:type_name -> base.eval.v1.ScoreValue
-	14,  // 22: base.eval.v1.QAReview.gaps:type_name -> base.eval.v1.QAGap
-	25,  // 23: base.eval.v1.ReviewDecision.marks:type_name -> base.eval.v1.ReviewMarks
-	30,  // 24: base.eval.v1.ProfileSpec.rules:type_name -> base.eval.v1.Rule
-	32,  // 25: base.eval.v1.AssetCommand.key:type_name -> base.eval.v1.AssetKey
-	20,  // 26: base.eval.v1.AssetSpec.suite:type_name -> base.eval.v1.SuiteSpec
-	22,  // 27: base.eval.v1.AssetSpec.evaluator:type_name -> base.eval.v1.EvaluatorSpec
-	31,  // 28: base.eval.v1.AssetSpec.profile:type_name -> base.eval.v1.ProfileSpec
-	34,  // 29: base.eval.v1.SaveDraftRequest.guard:type_name -> base.eval.v1.AssetCommand
-	35,  // 30: base.eval.v1.SaveDraftRequest.spec:type_name -> base.eval.v1.AssetSpec
-	32,  // 31: base.eval.v1.AssetView.key:type_name -> base.eval.v1.AssetKey
-	35,  // 32: base.eval.v1.AssetView.spec:type_name -> base.eval.v1.AssetSpec
-	29,  // 33: base.eval.v1.AssetView.outputs:type_name -> base.eval.v1.MetricDefinition
-	30,  // 34: base.eval.v1.PolicyCommand.rules:type_name -> base.eval.v1.Rule
-	37,  // 35: base.eval.v1.PolicyView.floor:type_name -> base.eval.v1.AssetView
-	37,  // 36: base.eval.v1.PolicyView.current:type_name -> base.eval.v1.AssetView
-	37,  // 37: base.eval.v1.PolicyView.draft:type_name -> base.eval.v1.AssetView
-	37,  // 38: base.eval.v1.PolicyView.proposal:type_name -> base.eval.v1.AssetView
-	37,  // 39: base.eval.v1.AssetPage.data:type_name -> base.eval.v1.AssetView
-	42,  // 40: base.eval.v1.Blueprint.principal:type_name -> base.eval.v1.Principal
-	21,  // 41: base.eval.v1.Requirements.agent:type_name -> base.eval.v1.AgentScenario
-	46,  // 42: base.eval.v1.TargetSpec.agent:type_name -> base.eval.v1.AgentTarget
-	47,  // 43: base.eval.v1.AgentTarget.experts:type_name -> base.eval.v1.ExpertTarget
-	48,  // 44: base.eval.v1.ExpertTarget.units:type_name -> base.eval.v1.ExpertUnit
-	43,  // 45: base.eval.v1.ExperimentPlan.blueprint:type_name -> base.eval.v1.Blueprint
-	45,  // 46: base.eval.v1.ExperimentPlan.targets:type_name -> base.eval.v1.TargetSpec
-	111, // 47: base.eval.v1.ExperimentPlan.deadline:type_name -> google.protobuf.Timestamp
-	42,  // 48: base.eval.v1.ExperimentKey.principal:type_name -> base.eval.v1.Principal
-	111, // 49: base.eval.v1.ItemInput.lease_until:type_name -> google.protobuf.Timestamp
-	53,  // 50: base.eval.v1.RunEvidence.hits:type_name -> base.eval.v1.ObservedHit
-	60,  // 51: base.eval.v1.RunEvidence.agent:type_name -> base.eval.v1.AgentObservation
-	55,  // 52: base.eval.v1.RunEvidence.knowledge:type_name -> base.eval.v1.KnowledgeObservation
-	56,  // 53: base.eval.v1.KnowledgeObservation.claims:type_name -> base.eval.v1.ClaimReferences
-	58,  // 54: base.eval.v1.RehearsalTrace.visits:type_name -> base.eval.v1.Visit
-	59,  // 55: base.eval.v1.RehearsalTrace.resume:type_name -> base.eval.v1.ResumeObservation
-	111, // 56: base.eval.v1.ResumeObservation.issued_at:type_name -> google.protobuf.Timestamp
-	111, // 57: base.eval.v1.ResumeObservation.deadline:type_name -> google.protobuf.Timestamp
-	111, // 58: base.eval.v1.ResumeObservation.expires_at:type_name -> google.protobuf.Timestamp
-	111, // 59: base.eval.v1.ResumeObservation.claimed_at:type_name -> google.protobuf.Timestamp
-	111, // 60: base.eval.v1.ResumeObservation.next_deadline:type_name -> google.protobuf.Timestamp
-	57,  // 61: base.eval.v1.AgentObservation.rehearsal:type_name -> base.eval.v1.RehearsalTrace
-	63,  // 62: base.eval.v1.AgentObservation.calls:type_name -> base.eval.v1.CallObservation
-	111, // 63: base.eval.v1.AgentObservation.material_until:type_name -> google.protobuf.Timestamp
-	10,  // 64: base.eval.v1.AgentObservation.scores:type_name -> base.eval.v1.ScoreValue
-	62,  // 65: base.eval.v1.AgentObservation.steps:type_name -> base.eval.v1.FlowStep
-	61,  // 66: base.eval.v1.FlowStep.inputs:type_name -> base.eval.v1.FlowInput
-	50,  // 67: base.eval.v1.LeaseCheck.experiment:type_name -> base.eval.v1.ExperimentKey
-	50,  // 68: base.eval.v1.Submission.experiment:type_name -> base.eval.v1.ExperimentKey
-	54,  // 69: base.eval.v1.Submission.evidence:type_name -> base.eval.v1.RunEvidence
-	50,  // 70: base.eval.v1.Settlement.experiment:type_name -> base.eval.v1.ExperimentKey
-	30,  // 71: base.eval.v1.Indicator.rule:type_name -> base.eval.v1.Rule
-	71,  // 72: base.eval.v1.EvaluationReport.experts:type_name -> base.eval.v1.ExpertComparison
-	51,  // 73: base.eval.v1.EvaluationReport.experiment:type_name -> base.eval.v1.ExperimentState
-	68,  // 74: base.eval.v1.EvaluationReport.indicators:type_name -> base.eval.v1.Indicator
-	111, // 75: base.eval.v1.EvaluationReport.valid_until:type_name -> google.protobuf.Timestamp
-	73,  // 76: base.eval.v1.EvaluationReport.candidates:type_name -> base.eval.v1.CandidateResult
-	74,  // 77: base.eval.v1.EvaluationReport.pairs:type_name -> base.eval.v1.PairResult
-	70,  // 78: base.eval.v1.CandidateResult.process:type_name -> base.eval.v1.ProcessResult
-	30,  // 79: base.eval.v1.PairResult.rule:type_name -> base.eval.v1.Rule
-	42,  // 80: base.eval.v1.SourceQuery.principal:type_name -> base.eval.v1.Principal
-	50,  // 81: base.eval.v1.SourceKey.experiment:type_name -> base.eval.v1.ExperimentKey
-	76,  // 82: base.eval.v1.SourceWork.key:type_name -> base.eval.v1.SourceKey
-	111, // 83: base.eval.v1.SourceWork.deadline:type_name -> google.protobuf.Timestamp
-	76,  // 84: base.eval.v1.SourcePair.key:type_name -> base.eval.v1.SourceKey
-	76,  // 85: base.eval.v1.SourceStart.key:type_name -> base.eval.v1.SourceKey
-	79,  // 86: base.eval.v1.SourceReceipt.start:type_name -> base.eval.v1.SourceStart
-	76,  // 87: base.eval.v1.ClaimSourceWorkResponse.key:type_name -> base.eval.v1.SourceKey
-	111, // 88: base.eval.v1.ClaimSourceWorkResponse.deadline:type_name -> google.protobuf.Timestamp
-	42,  // 89: base.eval.v1.ClaimSourceWorkRequest.principal:type_name -> base.eval.v1.Principal
-	76,  // 90: base.eval.v1.BeginSourceStepRequest.key:type_name -> base.eval.v1.SourceKey
-	79,  // 91: base.eval.v1.SubmitSourceReceiptRequest.start:type_name -> base.eval.v1.SourceStart
-	50,  // 92: base.eval.v1.GetSourceReceiptRequest.experiment:type_name -> base.eval.v1.ExperimentKey
-	111, // 93: base.eval.v1.PairSourceItemResponse.lease_until:type_name -> google.protobuf.Timestamp
-	76,  // 94: base.eval.v1.PairSourceItemRequest.key:type_name -> base.eval.v1.SourceKey
-	21,  // 95: base.eval.v1.DescribeSuiteResponse.agent:type_name -> base.eval.v1.AgentScenario
-	42,  // 96: base.eval.v1.DescribeSuiteRequest.principal:type_name -> base.eval.v1.Principal
-	43,  // 97: base.eval.v1.CreateExperimentRequest.blueprint:type_name -> base.eval.v1.Blueprint
-	45,  // 98: base.eval.v1.CreateExperimentRequest.targets:type_name -> base.eval.v1.TargetSpec
-	111, // 99: base.eval.v1.CreateExperimentRequest.deadline:type_name -> google.protobuf.Timestamp
-	43,  // 100: base.eval.v1.FindExperimentRequest.blueprint:type_name -> base.eval.v1.Blueprint
-	45,  // 101: base.eval.v1.FindExperimentRequest.targets:type_name -> base.eval.v1.TargetSpec
-	111, // 102: base.eval.v1.FindExperimentRequest.deadline:type_name -> google.protobuf.Timestamp
-	111, // 103: base.eval.v1.ClaimItemResponse.lease_until:type_name -> google.protobuf.Timestamp
-	42,  // 104: base.eval.v1.ClaimItemRequest.principal:type_name -> base.eval.v1.Principal
-	50,  // 105: base.eval.v1.CheckItemRequest.experiment:type_name -> base.eval.v1.ExperimentKey
-	50,  // 106: base.eval.v1.SubmitEvidenceRequest.experiment:type_name -> base.eval.v1.ExperimentKey
-	54,  // 107: base.eval.v1.SubmitEvidenceRequest.evidence:type_name -> base.eval.v1.RunEvidence
-	50,  // 108: base.eval.v1.ReconcileItemRequest.experiment:type_name -> base.eval.v1.ExperimentKey
-	42,  // 109: base.eval.v1.StopExperimentRequest.principal:type_name -> base.eval.v1.Principal
-	71,  // 110: base.eval.v1.GetReportResponse.experts:type_name -> base.eval.v1.ExpertComparison
-	51,  // 111: base.eval.v1.GetReportResponse.experiment:type_name -> base.eval.v1.ExperimentState
-	68,  // 112: base.eval.v1.GetReportResponse.indicators:type_name -> base.eval.v1.Indicator
-	111, // 113: base.eval.v1.GetReportResponse.valid_until:type_name -> google.protobuf.Timestamp
-	73,  // 114: base.eval.v1.GetReportResponse.candidates:type_name -> base.eval.v1.CandidateResult
-	74,  // 115: base.eval.v1.GetReportResponse.pairs:type_name -> base.eval.v1.PairResult
-	42,  // 116: base.eval.v1.GetReportRequest.principal:type_name -> base.eval.v1.Principal
-	117, // [117:117] is the sub-list for method output_type
-	117, // [117:117] is the sub-list for method input_type
-	117, // [117:117] is the sub-list for extension type_name
-	117, // [117:117] is the sub-list for extension extendee
-	0,   // [0:117] is the sub-list for field type_name
+	3,   // 2: base.eval.v1.EvidenceGroup.spans:type_name -> base.eval.v1.GoldSpan
+	3,   // 3: base.eval.v1.GoldFact.alternatives:type_name -> base.eval.v1.GoldSpan
+	4,   // 4: base.eval.v1.GoldFact.groups:type_name -> base.eval.v1.EvidenceGroup
+	5,   // 5: base.eval.v1.GoldSpec.facts:type_name -> base.eval.v1.GoldFact
+	10,  // 6: base.eval.v1.GoldSpec.agent:type_name -> base.eval.v1.AgentGold
+	8,   // 7: base.eval.v1.GoldSpec.knowledge:type_name -> base.eval.v1.KnowledgeGold
+	7,   // 8: base.eval.v1.KnowledgeGold.parts:type_name -> base.eval.v1.KnowledgePart
+	9,   // 9: base.eval.v1.AgentGold.source:type_name -> base.eval.v1.SourceGold
+	17,  // 10: base.eval.v1.AgentGold.claims:type_name -> base.eval.v1.ReviewClaim
+	13,  // 11: base.eval.v1.AgentGold.qa:type_name -> base.eval.v1.QAGold
+	11,  // 12: base.eval.v1.AgentGold.score:type_name -> base.eval.v1.ScoreGold
+	14,  // 13: base.eval.v1.QAGold.claims:type_name -> base.eval.v1.QAClaim
+	16,  // 14: base.eval.v1.QAGold.gaps:type_name -> base.eval.v1.QAGap
+	15,  // 15: base.eval.v1.QAGold.alternatives:type_name -> base.eval.v1.QAEvidence
+	15,  // 16: base.eval.v1.QAClaim.alternatives:type_name -> base.eval.v1.QAEvidence
+	6,   // 17: base.eval.v1.WriteSampleRequest.expected:type_name -> base.eval.v1.GoldSpec
+	20,  // 18: base.eval.v1.SamplePage.data:type_name -> base.eval.v1.SampleView
+	23,  // 19: base.eval.v1.SuiteSpec.agent:type_name -> base.eval.v1.AgentScenario
+	25,  // 20: base.eval.v1.EvaluatorSpec.review:type_name -> base.eval.v1.ReviewRubric
+	26,  // 21: base.eval.v1.ReviewRubric.fields:type_name -> base.eval.v1.ReviewField
+	33,  // 22: base.eval.v1.ReviewMarks.assertions:type_name -> base.eval.v1.ReviewAssertion
+	32,  // 23: base.eval.v1.ReviewMarks.qa:type_name -> base.eval.v1.QAReview
+	12,  // 24: base.eval.v1.ReviewMarks.scores:type_name -> base.eval.v1.ScoreValue
+	28,  // 25: base.eval.v1.ReviewMarks.knowledge:type_name -> base.eval.v1.KnowledgeReview
+	29,  // 26: base.eval.v1.KnowledgeReview.parts:type_name -> base.eval.v1.KnowledgePartMark
+	30,  // 27: base.eval.v1.KnowledgeReview.assertions:type_name -> base.eval.v1.KnowledgeAssertion
+	31,  // 28: base.eval.v1.KnowledgeAssertion.citations:type_name -> base.eval.v1.CitationMark
+	16,  // 29: base.eval.v1.QAReview.gaps:type_name -> base.eval.v1.QAGap
+	27,  // 30: base.eval.v1.ReviewDecision.marks:type_name -> base.eval.v1.ReviewMarks
+	36,  // 31: base.eval.v1.ProfileSpec.rules:type_name -> base.eval.v1.Rule
+	38,  // 32: base.eval.v1.AssetCommand.key:type_name -> base.eval.v1.AssetKey
+	22,  // 33: base.eval.v1.AssetSpec.suite:type_name -> base.eval.v1.SuiteSpec
+	24,  // 34: base.eval.v1.AssetSpec.evaluator:type_name -> base.eval.v1.EvaluatorSpec
+	37,  // 35: base.eval.v1.AssetSpec.profile:type_name -> base.eval.v1.ProfileSpec
+	40,  // 36: base.eval.v1.SaveDraftRequest.guard:type_name -> base.eval.v1.AssetCommand
+	41,  // 37: base.eval.v1.SaveDraftRequest.spec:type_name -> base.eval.v1.AssetSpec
+	38,  // 38: base.eval.v1.AssetView.key:type_name -> base.eval.v1.AssetKey
+	41,  // 39: base.eval.v1.AssetView.spec:type_name -> base.eval.v1.AssetSpec
+	35,  // 40: base.eval.v1.AssetView.outputs:type_name -> base.eval.v1.MetricDefinition
+	36,  // 41: base.eval.v1.PolicyCommand.rules:type_name -> base.eval.v1.Rule
+	43,  // 42: base.eval.v1.PolicyView.floor:type_name -> base.eval.v1.AssetView
+	43,  // 43: base.eval.v1.PolicyView.current:type_name -> base.eval.v1.AssetView
+	43,  // 44: base.eval.v1.PolicyView.draft:type_name -> base.eval.v1.AssetView
+	43,  // 45: base.eval.v1.PolicyView.proposal:type_name -> base.eval.v1.AssetView
+	43,  // 46: base.eval.v1.AssetPage.data:type_name -> base.eval.v1.AssetView
+	48,  // 47: base.eval.v1.Blueprint.principal:type_name -> base.eval.v1.Principal
+	23,  // 48: base.eval.v1.Requirements.agent:type_name -> base.eval.v1.AgentScenario
+	52,  // 49: base.eval.v1.TargetSpec.agent:type_name -> base.eval.v1.AgentTarget
+	53,  // 50: base.eval.v1.AgentTarget.experts:type_name -> base.eval.v1.ExpertTarget
+	54,  // 51: base.eval.v1.ExpertTarget.units:type_name -> base.eval.v1.ExpertUnit
+	49,  // 52: base.eval.v1.ExperimentPlan.blueprint:type_name -> base.eval.v1.Blueprint
+	51,  // 53: base.eval.v1.ExperimentPlan.targets:type_name -> base.eval.v1.TargetSpec
+	117, // 54: base.eval.v1.ExperimentPlan.deadline:type_name -> google.protobuf.Timestamp
+	48,  // 55: base.eval.v1.ExperimentKey.principal:type_name -> base.eval.v1.Principal
+	117, // 56: base.eval.v1.ItemInput.lease_until:type_name -> google.protobuf.Timestamp
+	59,  // 57: base.eval.v1.RunEvidence.hits:type_name -> base.eval.v1.ObservedHit
+	66,  // 58: base.eval.v1.RunEvidence.agent:type_name -> base.eval.v1.AgentObservation
+	61,  // 59: base.eval.v1.RunEvidence.knowledge:type_name -> base.eval.v1.KnowledgeObservation
+	62,  // 60: base.eval.v1.KnowledgeObservation.claims:type_name -> base.eval.v1.ClaimReferences
+	117, // 61: base.eval.v1.KnowledgeObservation.material_until:type_name -> google.protobuf.Timestamp
+	64,  // 62: base.eval.v1.RehearsalTrace.visits:type_name -> base.eval.v1.Visit
+	65,  // 63: base.eval.v1.RehearsalTrace.resume:type_name -> base.eval.v1.ResumeObservation
+	117, // 64: base.eval.v1.ResumeObservation.issued_at:type_name -> google.protobuf.Timestamp
+	117, // 65: base.eval.v1.ResumeObservation.deadline:type_name -> google.protobuf.Timestamp
+	117, // 66: base.eval.v1.ResumeObservation.expires_at:type_name -> google.protobuf.Timestamp
+	117, // 67: base.eval.v1.ResumeObservation.claimed_at:type_name -> google.protobuf.Timestamp
+	117, // 68: base.eval.v1.ResumeObservation.next_deadline:type_name -> google.protobuf.Timestamp
+	63,  // 69: base.eval.v1.AgentObservation.rehearsal:type_name -> base.eval.v1.RehearsalTrace
+	69,  // 70: base.eval.v1.AgentObservation.calls:type_name -> base.eval.v1.CallObservation
+	117, // 71: base.eval.v1.AgentObservation.material_until:type_name -> google.protobuf.Timestamp
+	12,  // 72: base.eval.v1.AgentObservation.scores:type_name -> base.eval.v1.ScoreValue
+	68,  // 73: base.eval.v1.AgentObservation.steps:type_name -> base.eval.v1.FlowStep
+	67,  // 74: base.eval.v1.FlowStep.inputs:type_name -> base.eval.v1.FlowInput
+	56,  // 75: base.eval.v1.LeaseCheck.experiment:type_name -> base.eval.v1.ExperimentKey
+	56,  // 76: base.eval.v1.Submission.experiment:type_name -> base.eval.v1.ExperimentKey
+	60,  // 77: base.eval.v1.Submission.evidence:type_name -> base.eval.v1.RunEvidence
+	56,  // 78: base.eval.v1.Settlement.experiment:type_name -> base.eval.v1.ExperimentKey
+	36,  // 79: base.eval.v1.Indicator.rule:type_name -> base.eval.v1.Rule
+	77,  // 80: base.eval.v1.EvaluationReport.experts:type_name -> base.eval.v1.ExpertComparison
+	57,  // 81: base.eval.v1.EvaluationReport.experiment:type_name -> base.eval.v1.ExperimentState
+	74,  // 82: base.eval.v1.EvaluationReport.indicators:type_name -> base.eval.v1.Indicator
+	117, // 83: base.eval.v1.EvaluationReport.valid_until:type_name -> google.protobuf.Timestamp
+	79,  // 84: base.eval.v1.EvaluationReport.candidates:type_name -> base.eval.v1.CandidateResult
+	80,  // 85: base.eval.v1.EvaluationReport.pairs:type_name -> base.eval.v1.PairResult
+	76,  // 86: base.eval.v1.CandidateResult.process:type_name -> base.eval.v1.ProcessResult
+	36,  // 87: base.eval.v1.PairResult.rule:type_name -> base.eval.v1.Rule
+	48,  // 88: base.eval.v1.SourceQuery.principal:type_name -> base.eval.v1.Principal
+	56,  // 89: base.eval.v1.SourceKey.experiment:type_name -> base.eval.v1.ExperimentKey
+	82,  // 90: base.eval.v1.SourceWork.key:type_name -> base.eval.v1.SourceKey
+	117, // 91: base.eval.v1.SourceWork.deadline:type_name -> google.protobuf.Timestamp
+	82,  // 92: base.eval.v1.SourcePair.key:type_name -> base.eval.v1.SourceKey
+	82,  // 93: base.eval.v1.SourceStart.key:type_name -> base.eval.v1.SourceKey
+	85,  // 94: base.eval.v1.SourceReceipt.start:type_name -> base.eval.v1.SourceStart
+	82,  // 95: base.eval.v1.ClaimSourceWorkResponse.key:type_name -> base.eval.v1.SourceKey
+	117, // 96: base.eval.v1.ClaimSourceWorkResponse.deadline:type_name -> google.protobuf.Timestamp
+	48,  // 97: base.eval.v1.ClaimSourceWorkRequest.principal:type_name -> base.eval.v1.Principal
+	82,  // 98: base.eval.v1.BeginSourceStepRequest.key:type_name -> base.eval.v1.SourceKey
+	85,  // 99: base.eval.v1.SubmitSourceReceiptRequest.start:type_name -> base.eval.v1.SourceStart
+	56,  // 100: base.eval.v1.GetSourceReceiptRequest.experiment:type_name -> base.eval.v1.ExperimentKey
+	117, // 101: base.eval.v1.PairSourceItemResponse.lease_until:type_name -> google.protobuf.Timestamp
+	82,  // 102: base.eval.v1.PairSourceItemRequest.key:type_name -> base.eval.v1.SourceKey
+	23,  // 103: base.eval.v1.DescribeSuiteResponse.agent:type_name -> base.eval.v1.AgentScenario
+	48,  // 104: base.eval.v1.DescribeSuiteRequest.principal:type_name -> base.eval.v1.Principal
+	49,  // 105: base.eval.v1.CreateExperimentRequest.blueprint:type_name -> base.eval.v1.Blueprint
+	51,  // 106: base.eval.v1.CreateExperimentRequest.targets:type_name -> base.eval.v1.TargetSpec
+	117, // 107: base.eval.v1.CreateExperimentRequest.deadline:type_name -> google.protobuf.Timestamp
+	49,  // 108: base.eval.v1.FindExperimentRequest.blueprint:type_name -> base.eval.v1.Blueprint
+	51,  // 109: base.eval.v1.FindExperimentRequest.targets:type_name -> base.eval.v1.TargetSpec
+	117, // 110: base.eval.v1.FindExperimentRequest.deadline:type_name -> google.protobuf.Timestamp
+	117, // 111: base.eval.v1.ClaimItemResponse.lease_until:type_name -> google.protobuf.Timestamp
+	48,  // 112: base.eval.v1.ClaimItemRequest.principal:type_name -> base.eval.v1.Principal
+	56,  // 113: base.eval.v1.CheckItemRequest.experiment:type_name -> base.eval.v1.ExperimentKey
+	56,  // 114: base.eval.v1.SubmitEvidenceRequest.experiment:type_name -> base.eval.v1.ExperimentKey
+	60,  // 115: base.eval.v1.SubmitEvidenceRequest.evidence:type_name -> base.eval.v1.RunEvidence
+	56,  // 116: base.eval.v1.ReconcileItemRequest.experiment:type_name -> base.eval.v1.ExperimentKey
+	48,  // 117: base.eval.v1.StopExperimentRequest.principal:type_name -> base.eval.v1.Principal
+	77,  // 118: base.eval.v1.GetReportResponse.experts:type_name -> base.eval.v1.ExpertComparison
+	57,  // 119: base.eval.v1.GetReportResponse.experiment:type_name -> base.eval.v1.ExperimentState
+	74,  // 120: base.eval.v1.GetReportResponse.indicators:type_name -> base.eval.v1.Indicator
+	117, // 121: base.eval.v1.GetReportResponse.valid_until:type_name -> google.protobuf.Timestamp
+	79,  // 122: base.eval.v1.GetReportResponse.candidates:type_name -> base.eval.v1.CandidateResult
+	80,  // 123: base.eval.v1.GetReportResponse.pairs:type_name -> base.eval.v1.PairResult
+	48,  // 124: base.eval.v1.GetReportRequest.principal:type_name -> base.eval.v1.Principal
+	125, // [125:125] is the sub-list for method output_type
+	125, // [125:125] is the sub-list for method input_type
+	125, // [125:125] is the sub-list for extension type_name
+	125, // [125:125] is the sub-list for extension extendee
+	0,   // [0:125] is the sub-list for field type_name
 }
 
 func init() { file_base_eval_v1_message_eval_proto_init() }
@@ -10359,14 +10977,14 @@ func file_base_eval_v1_message_eval_proto_init() {
 	if File_base_eval_v1_message_eval_proto != nil {
 		return
 	}
-	file_base_eval_v1_message_eval_proto_msgTypes[10].OneofWrappers = []any{}
+	file_base_eval_v1_message_eval_proto_msgTypes[12].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_eval_v1_message_eval_proto_rawDesc), len(file_base_eval_v1_message_eval_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   111,
+			NumMessages:   117,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

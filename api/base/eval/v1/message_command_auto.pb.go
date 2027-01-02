@@ -947,8 +947,11 @@ type EvalPlatformServiceGetAssetResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalPlatformServiceGetAssetResponse) Reset() {
@@ -1058,6 +1061,20 @@ func (x *EvalPlatformServiceGetAssetResponse) GetReleaseRev() int64 {
 	return 0
 }
 
+func (x *EvalPlatformServiceGetAssetResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalPlatformServiceGetAssetResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 type EvalPlatformServiceSaveAssetDraftRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Guard         *AssetCommand          `protobuf:"bytes,1,opt,name=guard,proto3" json:"guard,omitempty"`
@@ -1123,8 +1140,11 @@ type EvalPlatformServiceSaveAssetDraftResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalPlatformServiceSaveAssetDraftResponse) Reset() {
@@ -1234,6 +1254,20 @@ func (x *EvalPlatformServiceSaveAssetDraftResponse) GetReleaseRev() int64 {
 	return 0
 }
 
+func (x *EvalPlatformServiceSaveAssetDraftResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalPlatformServiceSaveAssetDraftResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 type EvalPlatformServicePublishAssetRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Key                *AssetKey              `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -1307,8 +1341,11 @@ type EvalPlatformServicePublishAssetResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalPlatformServicePublishAssetResponse) Reset() {
@@ -1418,6 +1455,20 @@ func (x *EvalPlatformServicePublishAssetResponse) GetReleaseRev() int64 {
 	return 0
 }
 
+func (x *EvalPlatformServicePublishAssetResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalPlatformServicePublishAssetResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 type EvalPlatformServiceActivateAssetVersionRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Key                *AssetKey              `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -1491,8 +1542,11 @@ type EvalPlatformServiceActivateAssetVersionResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalPlatformServiceActivateAssetVersionResponse) Reset() {
@@ -1602,6 +1656,20 @@ func (x *EvalPlatformServiceActivateAssetVersionResponse) GetReleaseRev() int64 
 	return 0
 }
 
+func (x *EvalPlatformServiceActivateAssetVersionResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalPlatformServiceActivateAssetVersionResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 type EvalPlatformServiceEnableAssetRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Key                *AssetKey              `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -1675,8 +1743,11 @@ type EvalPlatformServiceEnableAssetResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalPlatformServiceEnableAssetResponse) Reset() {
@@ -1786,6 +1857,20 @@ func (x *EvalPlatformServiceEnableAssetResponse) GetReleaseRev() int64 {
 	return 0
 }
 
+func (x *EvalPlatformServiceEnableAssetResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalPlatformServiceEnableAssetResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 type EvalPlatformServiceDisableAssetRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Key                *AssetKey              `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -1859,8 +1944,11 @@ type EvalPlatformServiceDisableAssetResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalPlatformServiceDisableAssetResponse) Reset() {
@@ -1968,6 +2056,20 @@ func (x *EvalPlatformServiceDisableAssetResponse) GetReleaseRev() int64 {
 		return x.ReleaseRev
 	}
 	return 0
+}
+
+func (x *EvalPlatformServiceDisableAssetResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalPlatformServiceDisableAssetResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
 }
 
 type EvalTenantServiceListEvaluationPurposesRequest struct {
@@ -2892,8 +2994,11 @@ type EvalTenantServiceGetAssetResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalTenantServiceGetAssetResponse) Reset() {
@@ -3003,6 +3108,20 @@ func (x *EvalTenantServiceGetAssetResponse) GetReleaseRev() int64 {
 	return 0
 }
 
+func (x *EvalTenantServiceGetAssetResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalTenantServiceGetAssetResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 type EvalTenantServiceSaveAssetDraftRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Guard         *AssetCommand          `protobuf:"bytes,1,opt,name=guard,proto3" json:"guard,omitempty"`
@@ -3068,8 +3187,11 @@ type EvalTenantServiceSaveAssetDraftResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalTenantServiceSaveAssetDraftResponse) Reset() {
@@ -3179,6 +3301,20 @@ func (x *EvalTenantServiceSaveAssetDraftResponse) GetReleaseRev() int64 {
 	return 0
 }
 
+func (x *EvalTenantServiceSaveAssetDraftResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalTenantServiceSaveAssetDraftResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 type EvalTenantServicePublishAssetRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Key                *AssetKey              `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -3252,8 +3388,11 @@ type EvalTenantServicePublishAssetResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalTenantServicePublishAssetResponse) Reset() {
@@ -3363,6 +3502,20 @@ func (x *EvalTenantServicePublishAssetResponse) GetReleaseRev() int64 {
 	return 0
 }
 
+func (x *EvalTenantServicePublishAssetResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalTenantServicePublishAssetResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 type EvalTenantServiceActivateAssetVersionRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Key                *AssetKey              `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -3436,8 +3589,11 @@ type EvalTenantServiceActivateAssetVersionResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalTenantServiceActivateAssetVersionResponse) Reset() {
@@ -3547,6 +3703,20 @@ func (x *EvalTenantServiceActivateAssetVersionResponse) GetReleaseRev() int64 {
 	return 0
 }
 
+func (x *EvalTenantServiceActivateAssetVersionResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalTenantServiceActivateAssetVersionResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 type EvalTenantServiceEnableAssetRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Key                *AssetKey              `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -3620,8 +3790,11 @@ type EvalTenantServiceEnableAssetResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalTenantServiceEnableAssetResponse) Reset() {
@@ -3731,6 +3904,20 @@ func (x *EvalTenantServiceEnableAssetResponse) GetReleaseRev() int64 {
 	return 0
 }
 
+func (x *EvalTenantServiceEnableAssetResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalTenantServiceEnableAssetResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
+}
+
 type EvalTenantServiceDisableAssetRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Key                *AssetKey              `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -3804,8 +3991,11 @@ type EvalTenantServiceDisableAssetResponse struct {
 	Outputs            []*MetricDefinition    `protobuf:"bytes,9,rep,name=outputs,proto3" json:"outputs,omitempty"`
 	SampleCount        int32                  `protobuf:"varint,10,opt,name=sample_count,json=sampleCount,proto3" json:"sample_count,omitempty"`
 	ReleaseRev         int64                  `protobuf:"varint,11,opt,name=release_rev,json=releaseRev,proto3" json:"release_rev,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CheckOnly          bool                   `protobuf:"varint,12,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	// 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+	KnowledgeReview bool `protobuf:"varint,13,opt,name=knowledge_review,json=knowledgeReview,proto3" json:"knowledge_review,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EvalTenantServiceDisableAssetResponse) Reset() {
@@ -3913,6 +4103,20 @@ func (x *EvalTenantServiceDisableAssetResponse) GetReleaseRev() int64 {
 		return x.ReleaseRev
 	}
 	return 0
+}
+
+func (x *EvalTenantServiceDisableAssetResponse) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *EvalTenantServiceDisableAssetResponse) GetKnowledgeReview() bool {
+	if x != nil {
+		return x.KnowledgeReview
+	}
+	return false
 }
 
 type EvalTenantServiceListPublishedAssetsRequest struct {
@@ -5892,7 +6096,7 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12\x1d\n" +
-	"\x05scope\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x10R\x05scope\"\xde\x03\n" +
+	"\x05scope\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x10R\x05scope\"\xa8\x04\n" +
 	"#EvalPlatformServiceGetAssetResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -5906,10 +6110,13 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"\x99\x01\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"\x99\x01\n" +
 	"(EvalPlatformServiceSaveAssetDraftRequest\x128\n" +
 	"\x05guard\x18\x01 \x01(\v2\x1a.base.eval.v1.AssetCommandB\x06\xbaH\x03\xc8\x01\x01R\x05guard\x123\n" +
-	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xe4\x03\n" +
+	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xae\x04\n" +
 	")EvalPlatformServiceSaveAssetDraftResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -5923,11 +6130,14 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"\xbb\x01\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"\xbb\x01\n" +
 	"&EvalPlatformServicePublishAssetRequest\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x12,\n" +
 	"\rexpected_hash\x18\x02 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x129\n" +
-	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xe2\x03\n" +
+	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xac\x04\n" +
 	"'EvalPlatformServicePublishAssetResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -5941,11 +6151,14 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"\xc3\x01\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"\xc3\x01\n" +
 	".EvalPlatformServiceActivateAssetVersionRequest\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x12,\n" +
 	"\rexpected_hash\x18\x02 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x129\n" +
-	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xea\x03\n" +
+	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xb4\x04\n" +
 	"/EvalPlatformServiceActivateAssetVersionResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -5959,11 +6172,14 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"\xba\x01\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"\xba\x01\n" +
 	"%EvalPlatformServiceEnableAssetRequest\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x12,\n" +
 	"\rexpected_hash\x18\x02 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x129\n" +
-	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xe1\x03\n" +
+	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xab\x04\n" +
 	"&EvalPlatformServiceEnableAssetResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -5977,11 +6193,14 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"\xbb\x01\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"\xbb\x01\n" +
 	"&EvalPlatformServiceDisableAssetRequest\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x12,\n" +
 	"\rexpected_hash\x18\x02 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x129\n" +
-	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xe2\x03\n" +
+	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xac\x04\n" +
 	"'EvalPlatformServiceDisableAssetResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -5995,7 +6214,10 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"0\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"0\n" +
 	".EvalTenantServiceListEvaluationPurposesRequest\"\x8d\x01\n" +
 	"/EvalTenantServiceListEvaluationPurposesResponse\x12%\n" +
 	"\x0ecatalog_digest\x18\x01 \x01(\tR\rcatalogDigest\x123\n" +
@@ -6078,7 +6300,7 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12&\n" +
 	"\n" +
 	"version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionId\x12\x1d\n" +
-	"\x05scope\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x10R\x05scope\"\xdc\x03\n" +
+	"\x05scope\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x10R\x05scope\"\xa6\x04\n" +
 	"!EvalTenantServiceGetAssetResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -6092,10 +6314,13 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"\x97\x01\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"\x97\x01\n" +
 	"&EvalTenantServiceSaveAssetDraftRequest\x128\n" +
 	"\x05guard\x18\x01 \x01(\v2\x1a.base.eval.v1.AssetCommandB\x06\xbaH\x03\xc8\x01\x01R\x05guard\x123\n" +
-	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xe2\x03\n" +
+	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xac\x04\n" +
 	"'EvalTenantServiceSaveAssetDraftResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -6109,11 +6334,14 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"\xb9\x01\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"\xb9\x01\n" +
 	"$EvalTenantServicePublishAssetRequest\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x12,\n" +
 	"\rexpected_hash\x18\x02 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x129\n" +
-	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xe0\x03\n" +
+	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xaa\x04\n" +
 	"%EvalTenantServicePublishAssetResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -6127,11 +6355,14 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"\xc1\x01\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"\xc1\x01\n" +
 	",EvalTenantServiceActivateAssetVersionRequest\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x12,\n" +
 	"\rexpected_hash\x18\x02 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x129\n" +
-	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xe8\x03\n" +
+	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xb2\x04\n" +
 	"-EvalTenantServiceActivateAssetVersionResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -6145,11 +6376,14 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"\xb8\x01\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"\xb8\x01\n" +
 	"#EvalTenantServiceEnableAssetRequest\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x12,\n" +
 	"\rexpected_hash\x18\x02 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x129\n" +
-	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xdf\x03\n" +
+	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xa9\x04\n" +
 	"$EvalTenantServiceEnableAssetResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -6163,11 +6397,14 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"\xb9\x01\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"\xb9\x01\n" +
 	"$EvalTenantServiceDisableAssetRequest\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x12,\n" +
 	"\rexpected_hash\x18\x02 \x01(\tB\a\xbaH\x04r\x02(@R\fexpectedHash\x129\n" +
-	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xe0\x03\n" +
+	"\x14published_version_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x12publishedVersionId\"\xaa\x04\n" +
 	"%EvalTenantServiceDisableAssetResponse\x12(\n" +
 	"\x03key\x18\x01 \x01(\v2\x16.base.eval.v1.AssetKeyR\x03key\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x17.base.eval.v1.AssetSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1a\n" +
@@ -6181,7 +6418,10 @@ const file_base_eval_v1_message_command_auto_proto_rawDesc = "" +
 	"\fsample_count\x18\n" +
 	" \x01(\x05R\vsampleCount\x12\x1f\n" +
 	"\vrelease_rev\x18\v \x01(\x03R\n" +
-	"releaseRev\"\x94\x02\n" +
+	"releaseRev\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\f \x01(\bR\tcheckOnly\x12)\n" +
+	"\x10knowledge_review\x18\r \x01(\bR\x0fknowledgeReview\"\x94\x02\n" +
 	"+EvalTenantServiceListPublishedAssetsRequest\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x10R\x04type\x12\x1d\n" +
 	"\x05scope\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x10R\x05scope\x12\x17\n" +

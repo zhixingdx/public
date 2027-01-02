@@ -27,7 +27,7 @@ var File_base_eval_v1_service_internal_proto protoreflect.FileDescriptor
 
 const file_base_eval_v1_service_internal_proto_rawDesc = "" +
 	"\n" +
-	"#base/eval/v1/service_internal.proto\x12\fbase.eval.v1\x1a\x19apicommon/v1/access.proto\x1a&base/eval/v1/message_attestation.proto\x1a\x1fbase/eval/v1/message_eval.proto\x1a!base/eval/v1/message_review.proto2\xfd\x0e\n" +
+	"#base/eval/v1/service_internal.proto\x12\fbase.eval.v1\x1a\x19apicommon/v1/access.proto\x1a&base/eval/v1/message_attestation.proto\x1a\x1fbase/eval/v1/message_eval.proto\x1a!base/eval/v1/message_review.proto2\x80\x10\n" +
 	"\x13EvalInternalService\x12h\n" +
 	"\x0fClaimSourceWork\x12$.base.eval.v1.ClaimSourceWorkRequest\x1a%.base.eval.v1.ClaimSourceWorkResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12h\n" +
 	"\x0fBeginSourceStep\x12$.base.eval.v1.BeginSourceStepRequest\x1a%.base.eval.v1.BeginSourceStepResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12t\n" +
@@ -37,7 +37,8 @@ const file_base_eval_v1_service_internal_proto_rawDesc = "" +
 	"\x11VerifyAttestation\x12&.base.eval.v1.VerifyAttestationRequest\x1a'.base.eval.v1.VerifyAttestationResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12t\n" +
 	"\x13PreviewReviewTicket\x12(.base.eval.v1.PreviewReviewTicketRequest\x1a).base.eval.v1.PreviewReviewTicketResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12t\n" +
 	"\x13ConsumeReviewTicket\x12(.base.eval.v1.ConsumeReviewTicketRequest\x1a).base.eval.v1.ConsumeReviewTicketResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12w\n" +
-	"\x14CheckReviewMaterials\x12).base.eval.v1.CheckReviewMaterialsRequest\x1a*.base.eval.v1.CheckReviewMaterialsResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12b\n" +
+	"\x14CheckReviewMaterials\x12).base.eval.v1.CheckReviewMaterialsRequest\x1a*.base.eval.v1.CheckReviewMaterialsResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x80\x01\n" +
+	"\x17ReconcileReviewMaterial\x12,.base.eval.v1.ReconcileReviewMaterialRequest\x1a-.base.eval.v1.ReconcileReviewMaterialResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12b\n" +
 	"\rDescribeSuite\x12\".base.eval.v1.DescribeSuiteRequest\x1a#.base.eval.v1.DescribeSuiteResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12k\n" +
 	"\x10CreateExperiment\x12%.base.eval.v1.CreateExperimentRequest\x1a&.base.eval.v1.CreateExperimentResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12e\n" +
 	"\x0eFindExperiment\x12#.base.eval.v1.FindExperimentRequest\x1a$.base.eval.v1.FindExperimentResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12V\n" +
@@ -49,42 +50,44 @@ const file_base_eval_v1_service_internal_proto_rawDesc = "" +
 	"\tGetReport\x12\x1e.base.eval.v1.GetReportRequest\x1a\x1f.base.eval.v1.GetReportResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03B5Z3github.com/zhixingdx/public/api/base/eval/v1;evalv1b\x06proto3"
 
 var file_base_eval_v1_service_internal_proto_goTypes = []any{
-	(*ClaimSourceWorkRequest)(nil),       // 0: base.eval.v1.ClaimSourceWorkRequest
-	(*BeginSourceStepRequest)(nil),       // 1: base.eval.v1.BeginSourceStepRequest
-	(*SubmitSourceReceiptRequest)(nil),   // 2: base.eval.v1.SubmitSourceReceiptRequest
-	(*GetSourceReceiptRequest)(nil),      // 3: base.eval.v1.GetSourceReceiptRequest
-	(*PairSourceItemRequest)(nil),        // 4: base.eval.v1.PairSourceItemRequest
-	(*VerifyAttestationRequest)(nil),     // 5: base.eval.v1.VerifyAttestationRequest
-	(*PreviewReviewTicketRequest)(nil),   // 6: base.eval.v1.PreviewReviewTicketRequest
-	(*ConsumeReviewTicketRequest)(nil),   // 7: base.eval.v1.ConsumeReviewTicketRequest
-	(*CheckReviewMaterialsRequest)(nil),  // 8: base.eval.v1.CheckReviewMaterialsRequest
-	(*DescribeSuiteRequest)(nil),         // 9: base.eval.v1.DescribeSuiteRequest
-	(*CreateExperimentRequest)(nil),      // 10: base.eval.v1.CreateExperimentRequest
-	(*FindExperimentRequest)(nil),        // 11: base.eval.v1.FindExperimentRequest
-	(*ClaimItemRequest)(nil),             // 12: base.eval.v1.ClaimItemRequest
-	(*CheckItemRequest)(nil),             // 13: base.eval.v1.CheckItemRequest
-	(*SubmitEvidenceRequest)(nil),        // 14: base.eval.v1.SubmitEvidenceRequest
-	(*ReconcileItemRequest)(nil),         // 15: base.eval.v1.ReconcileItemRequest
-	(*StopExperimentRequest)(nil),        // 16: base.eval.v1.StopExperimentRequest
-	(*GetReportRequest)(nil),             // 17: base.eval.v1.GetReportRequest
-	(*ClaimSourceWorkResponse)(nil),      // 18: base.eval.v1.ClaimSourceWorkResponse
-	(*BeginSourceStepResponse)(nil),      // 19: base.eval.v1.BeginSourceStepResponse
-	(*SubmitSourceReceiptResponse)(nil),  // 20: base.eval.v1.SubmitSourceReceiptResponse
-	(*GetSourceReceiptResponse)(nil),     // 21: base.eval.v1.GetSourceReceiptResponse
-	(*PairSourceItemResponse)(nil),       // 22: base.eval.v1.PairSourceItemResponse
-	(*VerifyAttestationResponse)(nil),    // 23: base.eval.v1.VerifyAttestationResponse
-	(*PreviewReviewTicketResponse)(nil),  // 24: base.eval.v1.PreviewReviewTicketResponse
-	(*ConsumeReviewTicketResponse)(nil),  // 25: base.eval.v1.ConsumeReviewTicketResponse
-	(*CheckReviewMaterialsResponse)(nil), // 26: base.eval.v1.CheckReviewMaterialsResponse
-	(*DescribeSuiteResponse)(nil),        // 27: base.eval.v1.DescribeSuiteResponse
-	(*CreateExperimentResponse)(nil),     // 28: base.eval.v1.CreateExperimentResponse
-	(*FindExperimentResponse)(nil),       // 29: base.eval.v1.FindExperimentResponse
-	(*ClaimItemResponse)(nil),            // 30: base.eval.v1.ClaimItemResponse
-	(*CheckItemResponse)(nil),            // 31: base.eval.v1.CheckItemResponse
-	(*SubmitEvidenceResponse)(nil),       // 32: base.eval.v1.SubmitEvidenceResponse
-	(*ReconcileItemResponse)(nil),        // 33: base.eval.v1.ReconcileItemResponse
-	(*StopExperimentResponse)(nil),       // 34: base.eval.v1.StopExperimentResponse
-	(*GetReportResponse)(nil),            // 35: base.eval.v1.GetReportResponse
+	(*ClaimSourceWorkRequest)(nil),          // 0: base.eval.v1.ClaimSourceWorkRequest
+	(*BeginSourceStepRequest)(nil),          // 1: base.eval.v1.BeginSourceStepRequest
+	(*SubmitSourceReceiptRequest)(nil),      // 2: base.eval.v1.SubmitSourceReceiptRequest
+	(*GetSourceReceiptRequest)(nil),         // 3: base.eval.v1.GetSourceReceiptRequest
+	(*PairSourceItemRequest)(nil),           // 4: base.eval.v1.PairSourceItemRequest
+	(*VerifyAttestationRequest)(nil),        // 5: base.eval.v1.VerifyAttestationRequest
+	(*PreviewReviewTicketRequest)(nil),      // 6: base.eval.v1.PreviewReviewTicketRequest
+	(*ConsumeReviewTicketRequest)(nil),      // 7: base.eval.v1.ConsumeReviewTicketRequest
+	(*CheckReviewMaterialsRequest)(nil),     // 8: base.eval.v1.CheckReviewMaterialsRequest
+	(*ReconcileReviewMaterialRequest)(nil),  // 9: base.eval.v1.ReconcileReviewMaterialRequest
+	(*DescribeSuiteRequest)(nil),            // 10: base.eval.v1.DescribeSuiteRequest
+	(*CreateExperimentRequest)(nil),         // 11: base.eval.v1.CreateExperimentRequest
+	(*FindExperimentRequest)(nil),           // 12: base.eval.v1.FindExperimentRequest
+	(*ClaimItemRequest)(nil),                // 13: base.eval.v1.ClaimItemRequest
+	(*CheckItemRequest)(nil),                // 14: base.eval.v1.CheckItemRequest
+	(*SubmitEvidenceRequest)(nil),           // 15: base.eval.v1.SubmitEvidenceRequest
+	(*ReconcileItemRequest)(nil),            // 16: base.eval.v1.ReconcileItemRequest
+	(*StopExperimentRequest)(nil),           // 17: base.eval.v1.StopExperimentRequest
+	(*GetReportRequest)(nil),                // 18: base.eval.v1.GetReportRequest
+	(*ClaimSourceWorkResponse)(nil),         // 19: base.eval.v1.ClaimSourceWorkResponse
+	(*BeginSourceStepResponse)(nil),         // 20: base.eval.v1.BeginSourceStepResponse
+	(*SubmitSourceReceiptResponse)(nil),     // 21: base.eval.v1.SubmitSourceReceiptResponse
+	(*GetSourceReceiptResponse)(nil),        // 22: base.eval.v1.GetSourceReceiptResponse
+	(*PairSourceItemResponse)(nil),          // 23: base.eval.v1.PairSourceItemResponse
+	(*VerifyAttestationResponse)(nil),       // 24: base.eval.v1.VerifyAttestationResponse
+	(*PreviewReviewTicketResponse)(nil),     // 25: base.eval.v1.PreviewReviewTicketResponse
+	(*ConsumeReviewTicketResponse)(nil),     // 26: base.eval.v1.ConsumeReviewTicketResponse
+	(*CheckReviewMaterialsResponse)(nil),    // 27: base.eval.v1.CheckReviewMaterialsResponse
+	(*ReconcileReviewMaterialResponse)(nil), // 28: base.eval.v1.ReconcileReviewMaterialResponse
+	(*DescribeSuiteResponse)(nil),           // 29: base.eval.v1.DescribeSuiteResponse
+	(*CreateExperimentResponse)(nil),        // 30: base.eval.v1.CreateExperimentResponse
+	(*FindExperimentResponse)(nil),          // 31: base.eval.v1.FindExperimentResponse
+	(*ClaimItemResponse)(nil),               // 32: base.eval.v1.ClaimItemResponse
+	(*CheckItemResponse)(nil),               // 33: base.eval.v1.CheckItemResponse
+	(*SubmitEvidenceResponse)(nil),          // 34: base.eval.v1.SubmitEvidenceResponse
+	(*ReconcileItemResponse)(nil),           // 35: base.eval.v1.ReconcileItemResponse
+	(*StopExperimentResponse)(nil),          // 36: base.eval.v1.StopExperimentResponse
+	(*GetReportResponse)(nil),               // 37: base.eval.v1.GetReportResponse
 }
 var file_base_eval_v1_service_internal_proto_depIdxs = []int32{
 	0,  // 0: base.eval.v1.EvalInternalService.ClaimSourceWork:input_type -> base.eval.v1.ClaimSourceWorkRequest
@@ -96,35 +99,37 @@ var file_base_eval_v1_service_internal_proto_depIdxs = []int32{
 	6,  // 6: base.eval.v1.EvalInternalService.PreviewReviewTicket:input_type -> base.eval.v1.PreviewReviewTicketRequest
 	7,  // 7: base.eval.v1.EvalInternalService.ConsumeReviewTicket:input_type -> base.eval.v1.ConsumeReviewTicketRequest
 	8,  // 8: base.eval.v1.EvalInternalService.CheckReviewMaterials:input_type -> base.eval.v1.CheckReviewMaterialsRequest
-	9,  // 9: base.eval.v1.EvalInternalService.DescribeSuite:input_type -> base.eval.v1.DescribeSuiteRequest
-	10, // 10: base.eval.v1.EvalInternalService.CreateExperiment:input_type -> base.eval.v1.CreateExperimentRequest
-	11, // 11: base.eval.v1.EvalInternalService.FindExperiment:input_type -> base.eval.v1.FindExperimentRequest
-	12, // 12: base.eval.v1.EvalInternalService.ClaimItem:input_type -> base.eval.v1.ClaimItemRequest
-	13, // 13: base.eval.v1.EvalInternalService.CheckItem:input_type -> base.eval.v1.CheckItemRequest
-	14, // 14: base.eval.v1.EvalInternalService.SubmitEvidence:input_type -> base.eval.v1.SubmitEvidenceRequest
-	15, // 15: base.eval.v1.EvalInternalService.ReconcileItem:input_type -> base.eval.v1.ReconcileItemRequest
-	16, // 16: base.eval.v1.EvalInternalService.StopExperiment:input_type -> base.eval.v1.StopExperimentRequest
-	17, // 17: base.eval.v1.EvalInternalService.GetReport:input_type -> base.eval.v1.GetReportRequest
-	18, // 18: base.eval.v1.EvalInternalService.ClaimSourceWork:output_type -> base.eval.v1.ClaimSourceWorkResponse
-	19, // 19: base.eval.v1.EvalInternalService.BeginSourceStep:output_type -> base.eval.v1.BeginSourceStepResponse
-	20, // 20: base.eval.v1.EvalInternalService.SubmitSourceReceipt:output_type -> base.eval.v1.SubmitSourceReceiptResponse
-	21, // 21: base.eval.v1.EvalInternalService.GetSourceReceipt:output_type -> base.eval.v1.GetSourceReceiptResponse
-	22, // 22: base.eval.v1.EvalInternalService.PairSourceItem:output_type -> base.eval.v1.PairSourceItemResponse
-	23, // 23: base.eval.v1.EvalInternalService.VerifyAttestation:output_type -> base.eval.v1.VerifyAttestationResponse
-	24, // 24: base.eval.v1.EvalInternalService.PreviewReviewTicket:output_type -> base.eval.v1.PreviewReviewTicketResponse
-	25, // 25: base.eval.v1.EvalInternalService.ConsumeReviewTicket:output_type -> base.eval.v1.ConsumeReviewTicketResponse
-	26, // 26: base.eval.v1.EvalInternalService.CheckReviewMaterials:output_type -> base.eval.v1.CheckReviewMaterialsResponse
-	27, // 27: base.eval.v1.EvalInternalService.DescribeSuite:output_type -> base.eval.v1.DescribeSuiteResponse
-	28, // 28: base.eval.v1.EvalInternalService.CreateExperiment:output_type -> base.eval.v1.CreateExperimentResponse
-	29, // 29: base.eval.v1.EvalInternalService.FindExperiment:output_type -> base.eval.v1.FindExperimentResponse
-	30, // 30: base.eval.v1.EvalInternalService.ClaimItem:output_type -> base.eval.v1.ClaimItemResponse
-	31, // 31: base.eval.v1.EvalInternalService.CheckItem:output_type -> base.eval.v1.CheckItemResponse
-	32, // 32: base.eval.v1.EvalInternalService.SubmitEvidence:output_type -> base.eval.v1.SubmitEvidenceResponse
-	33, // 33: base.eval.v1.EvalInternalService.ReconcileItem:output_type -> base.eval.v1.ReconcileItemResponse
-	34, // 34: base.eval.v1.EvalInternalService.StopExperiment:output_type -> base.eval.v1.StopExperimentResponse
-	35, // 35: base.eval.v1.EvalInternalService.GetReport:output_type -> base.eval.v1.GetReportResponse
-	18, // [18:36] is the sub-list for method output_type
-	0,  // [0:18] is the sub-list for method input_type
+	9,  // 9: base.eval.v1.EvalInternalService.ReconcileReviewMaterial:input_type -> base.eval.v1.ReconcileReviewMaterialRequest
+	10, // 10: base.eval.v1.EvalInternalService.DescribeSuite:input_type -> base.eval.v1.DescribeSuiteRequest
+	11, // 11: base.eval.v1.EvalInternalService.CreateExperiment:input_type -> base.eval.v1.CreateExperimentRequest
+	12, // 12: base.eval.v1.EvalInternalService.FindExperiment:input_type -> base.eval.v1.FindExperimentRequest
+	13, // 13: base.eval.v1.EvalInternalService.ClaimItem:input_type -> base.eval.v1.ClaimItemRequest
+	14, // 14: base.eval.v1.EvalInternalService.CheckItem:input_type -> base.eval.v1.CheckItemRequest
+	15, // 15: base.eval.v1.EvalInternalService.SubmitEvidence:input_type -> base.eval.v1.SubmitEvidenceRequest
+	16, // 16: base.eval.v1.EvalInternalService.ReconcileItem:input_type -> base.eval.v1.ReconcileItemRequest
+	17, // 17: base.eval.v1.EvalInternalService.StopExperiment:input_type -> base.eval.v1.StopExperimentRequest
+	18, // 18: base.eval.v1.EvalInternalService.GetReport:input_type -> base.eval.v1.GetReportRequest
+	19, // 19: base.eval.v1.EvalInternalService.ClaimSourceWork:output_type -> base.eval.v1.ClaimSourceWorkResponse
+	20, // 20: base.eval.v1.EvalInternalService.BeginSourceStep:output_type -> base.eval.v1.BeginSourceStepResponse
+	21, // 21: base.eval.v1.EvalInternalService.SubmitSourceReceipt:output_type -> base.eval.v1.SubmitSourceReceiptResponse
+	22, // 22: base.eval.v1.EvalInternalService.GetSourceReceipt:output_type -> base.eval.v1.GetSourceReceiptResponse
+	23, // 23: base.eval.v1.EvalInternalService.PairSourceItem:output_type -> base.eval.v1.PairSourceItemResponse
+	24, // 24: base.eval.v1.EvalInternalService.VerifyAttestation:output_type -> base.eval.v1.VerifyAttestationResponse
+	25, // 25: base.eval.v1.EvalInternalService.PreviewReviewTicket:output_type -> base.eval.v1.PreviewReviewTicketResponse
+	26, // 26: base.eval.v1.EvalInternalService.ConsumeReviewTicket:output_type -> base.eval.v1.ConsumeReviewTicketResponse
+	27, // 27: base.eval.v1.EvalInternalService.CheckReviewMaterials:output_type -> base.eval.v1.CheckReviewMaterialsResponse
+	28, // 28: base.eval.v1.EvalInternalService.ReconcileReviewMaterial:output_type -> base.eval.v1.ReconcileReviewMaterialResponse
+	29, // 29: base.eval.v1.EvalInternalService.DescribeSuite:output_type -> base.eval.v1.DescribeSuiteResponse
+	30, // 30: base.eval.v1.EvalInternalService.CreateExperiment:output_type -> base.eval.v1.CreateExperimentResponse
+	31, // 31: base.eval.v1.EvalInternalService.FindExperiment:output_type -> base.eval.v1.FindExperimentResponse
+	32, // 32: base.eval.v1.EvalInternalService.ClaimItem:output_type -> base.eval.v1.ClaimItemResponse
+	33, // 33: base.eval.v1.EvalInternalService.CheckItem:output_type -> base.eval.v1.CheckItemResponse
+	34, // 34: base.eval.v1.EvalInternalService.SubmitEvidence:output_type -> base.eval.v1.SubmitEvidenceResponse
+	35, // 35: base.eval.v1.EvalInternalService.ReconcileItem:output_type -> base.eval.v1.ReconcileItemResponse
+	36, // 36: base.eval.v1.EvalInternalService.StopExperiment:output_type -> base.eval.v1.StopExperimentResponse
+	37, // 37: base.eval.v1.EvalInternalService.GetReport:output_type -> base.eval.v1.GetReportResponse
+	19, // [19:38] is the sub-list for method output_type
+	0,  // [0:19] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

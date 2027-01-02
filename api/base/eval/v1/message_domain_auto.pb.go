@@ -6616,6 +6616,8 @@ type SuiteDetailReply struct {
 	Knowledge bool `protobuf:"varint,6,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
 	// 受众，项目按员工、成员分开制题，其余留空
 	Audience string `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
+	// 合成知识题集指定校题员工
+	CheckerId string `protobuf:"bytes,8,opt,name=checker_id,json=checkerId,proto3" json:"checker_id,omitempty"`
 	// 当前草稿版本 ID
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
@@ -6715,6 +6717,13 @@ func (x *SuiteDetailReply) GetKnowledge() bool {
 func (x *SuiteDetailReply) GetAudience() string {
 	if x != nil {
 		return x.Audience
+	}
+	return ""
+}
+
+func (x *SuiteDetailReply) GetCheckerId() string {
+	if x != nil {
+		return x.CheckerId
 	}
 	return ""
 }
@@ -6849,6 +6858,8 @@ type SuiteRowsItem struct {
 	Knowledge bool `protobuf:"varint,6,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
 	// 受众，项目按员工、成员分开制题，其余留空
 	Audience string `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
+	// 合成知识题集指定校题员工
+	CheckerId string `protobuf:"bytes,8,opt,name=checker_id,json=checkerId,proto3" json:"checker_id,omitempty"`
 	// 当前草稿版本 ID
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
@@ -6948,6 +6959,13 @@ func (x *SuiteRowsItem) GetKnowledge() bool {
 func (x *SuiteRowsItem) GetAudience() string {
 	if x != nil {
 		return x.Audience
+	}
+	return ""
+}
+
+func (x *SuiteRowsItem) GetCheckerId() string {
+	if x != nil {
+		return x.CheckerId
 	}
 	return ""
 }
@@ -7329,6 +7347,8 @@ type AddSuiteRequest struct {
 	Knowledge bool `protobuf:"varint,6,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
 	// 受众，项目按员工、成员分开制题，其余留空
 	Audience string `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
+	// 合成知识题集指定校题员工
+	CheckerId string `protobuf:"bytes,8,opt,name=checker_id,json=checkerId,proto3" json:"checker_id,omitempty"`
 	// [必填] 租户 ID
 	TenantId string `protobuf:"bytes,205,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
 	// 开关
@@ -7407,6 +7427,13 @@ func (x *AddSuiteRequest) GetKnowledge() bool {
 func (x *AddSuiteRequest) GetAudience() string {
 	if x != nil {
 		return x.Audience
+	}
+	return ""
+}
+
+func (x *AddSuiteRequest) GetCheckerId() string {
+	if x != nil {
+		return x.CheckerId
 	}
 	return ""
 }
@@ -13293,6 +13320,8 @@ type SuitePortalDetailReply struct {
 	Knowledge bool `protobuf:"varint,6,opt,name=knowledge,proto3" json:"knowledge,omitempty"`
 	// 受众，项目按员工、成员分开制题，其余留空
 	Audience string `protobuf:"bytes,7,opt,name=audience,proto3" json:"audience,omitempty"`
+	// 合成知识题集指定校题员工
+	CheckerId string `protobuf:"bytes,8,opt,name=checker_id,json=checkerId,proto3" json:"checker_id,omitempty"`
 	// 当前草稿版本 ID
 	DraftVersionId *string `protobuf:"bytes,30,opt,name=draft_version_id,json=draftVersionId,proto3,oneof" json:"draft_version_id,omitempty"`
 	// 当前发布版本 ID
@@ -13380,6 +13409,13 @@ func (x *SuitePortalDetailReply) GetKnowledge() bool {
 func (x *SuitePortalDetailReply) GetAudience() string {
 	if x != nil {
 		return x.Audience
+	}
+	return ""
+}
+
+func (x *SuitePortalDetailReply) GetCheckerId() string {
+	if x != nil {
+		return x.CheckerId
 	}
 	return ""
 }
@@ -14910,7 +14946,7 @@ const file_base_eval_v1_message_domain_auto_proto_rawDesc = "" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"V\n" +
 	"\x11MultiScoreRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12%\n" +
-	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xdb\x06\n" +
+	"\ttenant_id\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantId\"\xfa\x06\n" +
 	"\x10SuiteDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -14918,7 +14954,9 @@ const file_base_eval_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x05split\x18\x04 \x01(\tR\x05split\x12\x1a\n" +
 	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1c\n" +
 	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12\x1a\n" +
-	"\baudience\x18\a \x01(\tR\baudience\x12-\n" +
+	"\baudience\x18\a \x01(\tR\baudience\x12\x1d\n" +
+	"\n" +
+	"checker_id\x18\b \x01(\tR\tcheckerId\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
 	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -14938,7 +14976,7 @@ const file_base_eval_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0e_draft_versionB\x14\n" +
 	"\x12_published_version\"E\n" +
 	"\x0fSuiteMultiReply\x122\n" +
-	"\x04data\x18\x01 \x03(\v2\x1e.base.eval.v1.SuiteDetailReplyR\x04data\"\xd2\x06\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.base.eval.v1.SuiteDetailReplyR\x04data\"\xf1\x06\n" +
 	"\rSuiteRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -14946,7 +14984,9 @@ const file_base_eval_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x05split\x18\x04 \x01(\tR\x05split\x12\x1a\n" +
 	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1c\n" +
 	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12\x1a\n" +
-	"\baudience\x18\a \x01(\tR\baudience\x12-\n" +
+	"\baudience\x18\a \x01(\tR\baudience\x12\x1d\n" +
+	"\n" +
+	"checker_id\x18\b \x01(\tR\tcheckerId\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
 	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -14983,14 +15023,16 @@ const file_base_eval_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x0fSuiteDraftInput\x12\x1e\n" +
 	"\x06corpus\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06corpus\x12 \n" +
 	"\asamples\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\asamples\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\xd8\x02\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\xf7\x02\n" +
 	"\x0fAddSuiteRequest\x12\x1c\n" +
 	"\x05scope\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12\x1a\n" +
 	"\x04code\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12\x1c\n" +
 	"\x05split\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05split\x12\x1a\n" +
 	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1c\n" +
 	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12\x1a\n" +
-	"\baudience\x18\a \x01(\tR\baudience\x12A\n" +
+	"\baudience\x18\a \x01(\tR\baudience\x12\x1d\n" +
+	"\n" +
+	"checker_id\x18\b \x01(\tR\tcheckerId\x12A\n" +
 	"\ttenant_id\x18\xcd\x01 \x01(\tB#\xbaH \xc8\x01\x01r\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\btenantId\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12;\n" +
 	"\x05draft\x18\x14 \x01(\v2\x1d.base.eval.v1.SuiteDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xb4\x01\n" +
@@ -15464,7 +15506,7 @@ const file_base_eval_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x15OneSuitePortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
 	"\x17MultiSuitePortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xce\x03\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xed\x03\n" +
 	"\x16SuitePortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x12\n" +
@@ -15472,7 +15514,9 @@ const file_base_eval_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x05split\x18\x04 \x01(\tR\x05split\x12\x1a\n" +
 	"\bcontract\x18\x05 \x01(\tR\bcontract\x12\x1c\n" +
 	"\tknowledge\x18\x06 \x01(\bR\tknowledge\x12\x1a\n" +
-	"\baudience\x18\a \x01(\tR\baudience\x12-\n" +
+	"\baudience\x18\a \x01(\tR\baudience\x12\x1d\n" +
+	"\n" +
+	"checker_id\x18\b \x01(\tR\tcheckerId\x12-\n" +
 	"\x10draft_version_id\x18\x1e \x01(\tH\x00R\x0edraftVersionId\x88\x01\x01\x125\n" +
 	"\x14published_version_id\x18\x1f \x01(\tH\x01R\x12publishedVersionId\x88\x01\x01\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +

@@ -944,6 +944,8 @@ message SuiteDetailReply {
   bool knowledge = 6;
   // 受众，项目按员工、成员分开制题，其余留空
   string audience = 7;
+  // 合成知识题集指定校题员工
+  string checker_id = 8;
   // 当前草稿版本 ID
   optional string draft_version_id = 30;
   // 当前发布版本 ID
@@ -985,6 +987,8 @@ message SuiteRowsItem {
   bool knowledge = 6;
   // 受众，项目按员工、成员分开制题，其余留空
   string audience = 7;
+  // 合成知识题集指定校题员工
+  string checker_id = 8;
   // 当前草稿版本 ID
   optional string draft_version_id = 30;
   // 当前发布版本 ID
@@ -1056,6 +1060,8 @@ message AddSuiteRequest {
   bool knowledge = 6;
   // 受众，项目按员工、成员分开制题，其余留空
   string audience = 7;
+  // 合成知识题集指定校题员工
+  string checker_id = 8;
   // [必填] 租户 ID
   string tenant_id = 205 [
     (buf.validate.field).required = true,
@@ -1787,6 +1793,8 @@ message SuitePortalDetailReply {
   bool knowledge = 6;
   // 受众，项目按员工、成员分开制题，其余留空
   string audience = 7;
+  // 合成知识题集指定校题员工
+  string checker_id = 8;
   // 当前草稿版本 ID
   optional string draft_version_id = 30;
   // 当前发布版本 ID

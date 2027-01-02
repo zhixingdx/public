@@ -105,6 +105,9 @@ message EvalPlatformServiceGetAssetResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalPlatformServiceSaveAssetDraftRequest {
   AssetCommand guard = 1 [(buf.validate.field).required = true];
@@ -122,6 +125,9 @@ message EvalPlatformServiceSaveAssetDraftResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalPlatformServicePublishAssetRequest {
   AssetKey key = 1;
@@ -140,6 +146,9 @@ message EvalPlatformServicePublishAssetResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalPlatformServiceActivateAssetVersionRequest {
   AssetKey key = 1;
@@ -158,6 +167,9 @@ message EvalPlatformServiceActivateAssetVersionResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalPlatformServiceEnableAssetRequest {
   AssetKey key = 1;
@@ -176,6 +188,9 @@ message EvalPlatformServiceEnableAssetResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalPlatformServiceDisableAssetRequest {
   AssetKey key = 1;
@@ -194,6 +209,9 @@ message EvalPlatformServiceDisableAssetResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalTenantServiceListEvaluationPurposesRequest {}
 message EvalTenantServiceListEvaluationPurposesResponse {
@@ -293,6 +311,9 @@ message EvalTenantServiceGetAssetResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalTenantServiceSaveAssetDraftRequest {
   AssetCommand guard = 1 [(buf.validate.field).required = true];
@@ -310,6 +331,9 @@ message EvalTenantServiceSaveAssetDraftResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalTenantServicePublishAssetRequest {
   AssetKey key = 1;
@@ -328,6 +352,9 @@ message EvalTenantServicePublishAssetResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalTenantServiceActivateAssetVersionRequest {
   AssetKey key = 1;
@@ -346,6 +373,9 @@ message EvalTenantServiceActivateAssetVersionResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalTenantServiceEnableAssetRequest {
   AssetKey key = 1;
@@ -364,6 +394,9 @@ message EvalTenantServiceEnableAssetResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalTenantServiceDisableAssetRequest {
   AssetKey key = 1;
@@ -382,6 +415,9 @@ message EvalTenantServiceDisableAssetResponse {
   repeated MetricDefinition outputs = 9;
   int32 sample_count = 10;
   int64 release_rev = 11;
+  bool check_only = 12;
+  // 仅标记知识评阅题集，公开目录不返回校题人或样本清单。
+  bool knowledge_review = 13;
 }
 message EvalTenantServiceListPublishedAssetsRequest {
   string type = 1 [(buf.validate.field).string.max_bytes = 16];

@@ -82,6 +82,14 @@ service EvalInternalService {
       tenant_scope: TENANT_SCOPE_WORKLOAD
     };
   }
+  // 仅接受执行服务重新核对相同版本及材料后提交的授权结论。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc ReconcileReviewMaterial(ReconcileReviewMaterialRequest) returns (ReconcileReviewMaterialResponse) {
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
   // 核对题集、版本和执行要求。仅允许经双向认证的执行服务按受托员工调用。
   // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
   rpc DescribeSuite(DescribeSuiteRequest) returns (DescribeSuiteResponse) {

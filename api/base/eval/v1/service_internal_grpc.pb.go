@@ -21,24 +21,25 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	EvalInternalService_ClaimSourceWork_FullMethodName      = "/base.eval.v1.EvalInternalService/ClaimSourceWork"
-	EvalInternalService_BeginSourceStep_FullMethodName      = "/base.eval.v1.EvalInternalService/BeginSourceStep"
-	EvalInternalService_SubmitSourceReceipt_FullMethodName  = "/base.eval.v1.EvalInternalService/SubmitSourceReceipt"
-	EvalInternalService_GetSourceReceipt_FullMethodName     = "/base.eval.v1.EvalInternalService/GetSourceReceipt"
-	EvalInternalService_PairSourceItem_FullMethodName       = "/base.eval.v1.EvalInternalService/PairSourceItem"
-	EvalInternalService_VerifyAttestation_FullMethodName    = "/base.eval.v1.EvalInternalService/VerifyAttestation"
-	EvalInternalService_PreviewReviewTicket_FullMethodName  = "/base.eval.v1.EvalInternalService/PreviewReviewTicket"
-	EvalInternalService_ConsumeReviewTicket_FullMethodName  = "/base.eval.v1.EvalInternalService/ConsumeReviewTicket"
-	EvalInternalService_CheckReviewMaterials_FullMethodName = "/base.eval.v1.EvalInternalService/CheckReviewMaterials"
-	EvalInternalService_DescribeSuite_FullMethodName        = "/base.eval.v1.EvalInternalService/DescribeSuite"
-	EvalInternalService_CreateExperiment_FullMethodName     = "/base.eval.v1.EvalInternalService/CreateExperiment"
-	EvalInternalService_FindExperiment_FullMethodName       = "/base.eval.v1.EvalInternalService/FindExperiment"
-	EvalInternalService_ClaimItem_FullMethodName            = "/base.eval.v1.EvalInternalService/ClaimItem"
-	EvalInternalService_CheckItem_FullMethodName            = "/base.eval.v1.EvalInternalService/CheckItem"
-	EvalInternalService_SubmitEvidence_FullMethodName       = "/base.eval.v1.EvalInternalService/SubmitEvidence"
-	EvalInternalService_ReconcileItem_FullMethodName        = "/base.eval.v1.EvalInternalService/ReconcileItem"
-	EvalInternalService_StopExperiment_FullMethodName       = "/base.eval.v1.EvalInternalService/StopExperiment"
-	EvalInternalService_GetReport_FullMethodName            = "/base.eval.v1.EvalInternalService/GetReport"
+	EvalInternalService_ClaimSourceWork_FullMethodName         = "/base.eval.v1.EvalInternalService/ClaimSourceWork"
+	EvalInternalService_BeginSourceStep_FullMethodName         = "/base.eval.v1.EvalInternalService/BeginSourceStep"
+	EvalInternalService_SubmitSourceReceipt_FullMethodName     = "/base.eval.v1.EvalInternalService/SubmitSourceReceipt"
+	EvalInternalService_GetSourceReceipt_FullMethodName        = "/base.eval.v1.EvalInternalService/GetSourceReceipt"
+	EvalInternalService_PairSourceItem_FullMethodName          = "/base.eval.v1.EvalInternalService/PairSourceItem"
+	EvalInternalService_VerifyAttestation_FullMethodName       = "/base.eval.v1.EvalInternalService/VerifyAttestation"
+	EvalInternalService_PreviewReviewTicket_FullMethodName     = "/base.eval.v1.EvalInternalService/PreviewReviewTicket"
+	EvalInternalService_ConsumeReviewTicket_FullMethodName     = "/base.eval.v1.EvalInternalService/ConsumeReviewTicket"
+	EvalInternalService_CheckReviewMaterials_FullMethodName    = "/base.eval.v1.EvalInternalService/CheckReviewMaterials"
+	EvalInternalService_ReconcileReviewMaterial_FullMethodName = "/base.eval.v1.EvalInternalService/ReconcileReviewMaterial"
+	EvalInternalService_DescribeSuite_FullMethodName           = "/base.eval.v1.EvalInternalService/DescribeSuite"
+	EvalInternalService_CreateExperiment_FullMethodName        = "/base.eval.v1.EvalInternalService/CreateExperiment"
+	EvalInternalService_FindExperiment_FullMethodName          = "/base.eval.v1.EvalInternalService/FindExperiment"
+	EvalInternalService_ClaimItem_FullMethodName               = "/base.eval.v1.EvalInternalService/ClaimItem"
+	EvalInternalService_CheckItem_FullMethodName               = "/base.eval.v1.EvalInternalService/CheckItem"
+	EvalInternalService_SubmitEvidence_FullMethodName          = "/base.eval.v1.EvalInternalService/SubmitEvidence"
+	EvalInternalService_ReconcileItem_FullMethodName           = "/base.eval.v1.EvalInternalService/ReconcileItem"
+	EvalInternalService_StopExperiment_FullMethodName          = "/base.eval.v1.EvalInternalService/StopExperiment"
+	EvalInternalService_GetReport_FullMethodName               = "/base.eval.v1.EvalInternalService/GetReport"
 )
 
 // EvalInternalServiceClient is the client API for EvalInternalService service.
@@ -72,6 +73,9 @@ type EvalInternalServiceClient interface {
 	// 核实材料清退范围。仅允许经双向认证的执行服务按原实验归属员工调用。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	CheckReviewMaterials(ctx context.Context, in *CheckReviewMaterialsRequest, opts ...grpc.CallOption) (*CheckReviewMaterialsResponse, error)
+	// 仅接受执行服务重新核对相同版本及材料后提交的授权结论。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ReconcileReviewMaterial(ctx context.Context, in *ReconcileReviewMaterialRequest, opts ...grpc.CallOption) (*ReconcileReviewMaterialResponse, error)
 	// 核对题集、版本和执行要求。仅允许经双向认证的执行服务按受托员工调用。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	DescribeSuite(ctx context.Context, in *DescribeSuiteRequest, opts ...grpc.CallOption) (*DescribeSuiteResponse, error)
@@ -199,6 +203,16 @@ func (c *evalInternalServiceClient) CheckReviewMaterials(ctx context.Context, in
 	return out, nil
 }
 
+func (c *evalInternalServiceClient) ReconcileReviewMaterial(ctx context.Context, in *ReconcileReviewMaterialRequest, opts ...grpc.CallOption) (*ReconcileReviewMaterialResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReconcileReviewMaterialResponse)
+	err := c.cc.Invoke(ctx, EvalInternalService_ReconcileReviewMaterial_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *evalInternalServiceClient) DescribeSuite(ctx context.Context, in *DescribeSuiteRequest, opts ...grpc.CallOption) (*DescribeSuiteResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DescribeSuiteResponse)
@@ -320,6 +334,9 @@ type EvalInternalServiceServer interface {
 	// 核实材料清退范围。仅允许经双向认证的执行服务按原实验归属员工调用。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	CheckReviewMaterials(context.Context, *CheckReviewMaterialsRequest) (*CheckReviewMaterialsResponse, error)
+	// 仅接受执行服务重新核对相同版本及材料后提交的授权结论。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	ReconcileReviewMaterial(context.Context, *ReconcileReviewMaterialRequest) (*ReconcileReviewMaterialResponse, error)
 	// 核对题集、版本和执行要求。仅允许经双向认证的执行服务按受托员工调用。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	DescribeSuite(context.Context, *DescribeSuiteRequest) (*DescribeSuiteResponse, error)
@@ -383,6 +400,9 @@ func (UnimplementedEvalInternalServiceServer) ConsumeReviewTicket(context.Contex
 }
 func (UnimplementedEvalInternalServiceServer) CheckReviewMaterials(context.Context, *CheckReviewMaterialsRequest) (*CheckReviewMaterialsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckReviewMaterials not implemented")
+}
+func (UnimplementedEvalInternalServiceServer) ReconcileReviewMaterial(context.Context, *ReconcileReviewMaterialRequest) (*ReconcileReviewMaterialResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReconcileReviewMaterial not implemented")
 }
 func (UnimplementedEvalInternalServiceServer) DescribeSuite(context.Context, *DescribeSuiteRequest) (*DescribeSuiteResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DescribeSuite not implemented")
@@ -594,6 +614,24 @@ func _EvalInternalService_CheckReviewMaterials_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _EvalInternalService_ReconcileReviewMaterial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReconcileReviewMaterialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EvalInternalServiceServer).ReconcileReviewMaterial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EvalInternalService_ReconcileReviewMaterial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EvalInternalServiceServer).ReconcileReviewMaterial(ctx, req.(*ReconcileReviewMaterialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _EvalInternalService_DescribeSuite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DescribeSuiteRequest)
 	if err := dec(in); err != nil {
@@ -798,6 +836,10 @@ var EvalInternalService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CheckReviewMaterials",
 			Handler:    _EvalInternalService_CheckReviewMaterials_Handler,
+		},
+		{
+			MethodName: "ReconcileReviewMaterial",
+			Handler:    _EvalInternalService_ReconcileReviewMaterial_Handler,
 		},
 		{
 			MethodName: "DescribeSuite",

@@ -73,6 +73,10 @@ message ReviewGrant {
   google.protobuf.Timestamp expires_at = 5;
   string contract = 6;
   string audience = 7;
+  // 仅核销成功后补入合成题的公开对照区。预览、生成和普通报告都不可见。
+  repeated string references = 8;
+  repeated string questions = 9;
+  string as_of = 10;
 }
 message ReviewMaterialKey {
   string experiment_id = 1 [(buf.validate.field).string.max_bytes = 15];
@@ -87,6 +91,18 @@ message ReviewMaterialsRequest {
 }
 message ReviewMaterialsReply {
   repeated string closed_item_ids = 1;
+  repeated ReviewRecheck rechecks = 2;
+}
+// 修订随封卷改变。旧核验不得让新裁决提前生效。
+message ReviewRecheck {
+  ReviewMaterialKey key = 1 [(buf.validate.field).required = true];
+  int64 revision = 2 [(buf.validate.field).int64.gt = 0];
+}
+message ReviewRecheckRequest {
+  Principal principal = 1 [(buf.validate.field).required = true];
+  ReviewRecheck check = 2 [(buf.validate.field).required = true];
+  // 只有明确授权或明确撤销可回传，服务暂不可用时等待下轮。
+  bool authorized = 3;
 }
 
 // 由 ReviewGrant 派生，供 PreviewReviewTicket 使用。
@@ -98,6 +114,10 @@ message PreviewReviewTicketResponse {
   google.protobuf.Timestamp expires_at = 5;
   string contract = 6;
   string audience = 7;
+  // 仅核销成功后补入合成题的公开对照区。预览、生成和普通报告都不可见。
+  repeated string references = 8;
+  repeated string questions = 9;
+  string as_of = 10;
 }
 
 // 由 ReviewTicketRequest 派生，供 PreviewReviewTicket 使用。
@@ -115,6 +135,10 @@ message ConsumeReviewTicketResponse {
   google.protobuf.Timestamp expires_at = 5;
   string contract = 6;
   string audience = 7;
+  // 仅核销成功后补入合成题的公开对照区。预览、生成和普通报告都不可见。
+  repeated string references = 8;
+  repeated string questions = 9;
+  string as_of = 10;
 }
 
 // 由 ReviewTicketRequest 派生，供 ConsumeReviewTicket 使用。
@@ -126,10 +150,25 @@ message ConsumeReviewTicketRequest {
 // 由 ReviewMaterialsReply 派生，供 CheckReviewMaterials 使用。
 message CheckReviewMaterialsResponse {
   repeated string closed_item_ids = 1;
+  repeated ReviewRecheck rechecks = 2;
 }
 
 // 由 ReviewMaterialsRequest 派生，供 CheckReviewMaterials 使用。
 message CheckReviewMaterialsRequest {
   Principal principal = 1 [(buf.validate.field).required = true];
   repeated ReviewMaterialKey data = 2 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
+}
+
+// 由 ReviewMaterialsReply 派生，供 ReconcileReviewMaterial 使用。
+message ReconcileReviewMaterialResponse {
+  repeated string closed_item_ids = 1;
+  repeated ReviewRecheck rechecks = 2;
+}
+
+// 由 ReviewRecheckRequest 派生，供 ReconcileReviewMaterial 使用。
+message ReconcileReviewMaterialRequest {
+  Principal principal = 1 [(buf.validate.field).required = true];
+  ReviewRecheck check = 2 [(buf.validate.field).required = true];
+  // 只有明确授权或明确撤销可回传，服务暂不可用时等待下轮。
+  bool authorized = 3;
 }
