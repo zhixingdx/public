@@ -430,7 +430,7 @@ message GrpcAccess {
   google.protobuf.ListValue normal = 1;
   // 敏感方法默认拒绝所有服务。
   google.protobuf.ListValue sensitive = 2;
-  // 按方法替换名单，重名时使用 Service.Method。
+  // 按方法替换名单。受众方法必须写 Service.Method，短名只匹配唯一的内部方法。
   map<string, google.protobuf.ListValue> overrides = 3;
   // 监听器省略时继承项目设置。工作负载监听器必须启用，未启用时后台复核拒绝所有方法。
   optional bool enabled = 4;

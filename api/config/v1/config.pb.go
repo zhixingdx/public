@@ -2844,7 +2844,7 @@ type GrpcAccess struct {
 	Normal *structpb.ListValue `protobuf:"bytes,1,opt,name=normal,proto3" json:"normal,omitempty"`
 	// 敏感方法默认拒绝所有服务。
 	Sensitive *structpb.ListValue `protobuf:"bytes,2,opt,name=sensitive,proto3" json:"sensitive,omitempty"`
-	// 按方法替换名单，重名时使用 Service.Method。
+	// 按方法替换名单。受众方法必须写 Service.Method，短名只匹配唯一的内部方法。
 	Overrides map[string]*structpb.ListValue `protobuf:"bytes,3,rep,name=overrides,proto3" json:"overrides,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 监听器省略时继承项目设置。工作负载监听器必须启用，未启用时后台复核拒绝所有方法。
 	Enabled       *bool `protobuf:"varint,4,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`

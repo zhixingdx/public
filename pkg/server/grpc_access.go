@@ -37,7 +37,7 @@ func WithGRPCWorkloadBindings(bindings map[string]string) GRPCOption {
 	return func(o *grpcBuildOptions) { o.workloadBindings = bindings }
 }
 
-// WithSensitiveMethods 标记启用名单时使用敏感组的方法。支持唯一的方法名或 Service.Method。
+// WithSensitiveMethods 逐项声明敏感方法。受众接口必须用 Service.Method，内部方法还可用唯一短名。
 // 其余已注册业务方法默认普通，部署配置不能让未注册的方法变成普通方法。
 func WithSensitiveMethods(names ...string) GRPCOption {
 	return func(o *grpcBuildOptions) {
@@ -113,43 +113,33 @@ func isAudienceService(service string) bool {
 	return strings.HasSuffix(service, "PlatformService") || strings.HasSuffix(service, "TenantService") || strings.HasSuffix(service, "MemberService")
 }
 
-// grpcMethods 为监听器建立别名索引。受众与内部方法重名时，已有内部策略仍只约束内部方法。
+// grpcMethods 按本次实际注册建立索引。短名只在内部方法中解析，裁剪后不能转授同名受众方法。
 type grpcMethods struct {
-	rules    map[string]callerSet
-	aliases  map[string]string
-	internal map[string]string
+	rules   map[string]callerSet
+	aliases map[string]string
 }
 
 func (m *grpcMethods) add(service, name string, normal callerSet) {
 	path := "/" + service + "/" + name
 	m.rules[path] = normal
-	if !isAudienceService(service) {
-		if m.internal == nil {
-			m.internal = make(map[string]string)
-		}
-		if _, ok := m.internal[name]; ok {
-			m.internal[name] = ""
-		} else {
-			m.internal[name] = path
-		}
-	}
 	short := service[strings.LastIndexByte(service, '.')+1:]
-	for _, alias := range []string{name, short + "." + name} {
-		if _, ok := m.aliases[alias]; ok {
-			m.aliases[alias] = ""
-		} else {
-			m.aliases[alias] = path
-		}
+	m.addAlias(short+"."+name, path)
+	if !isAudienceService(service) {
+		m.addAlias(name, path)
 	}
+}
+
+func (m *grpcMethods) addAlias(alias, path string) {
+	if _, exists := m.aliases[alias]; exists {
+		path = ""
+	}
+	m.aliases[alias] = path
 }
 
 func (m *grpcMethods) resolve(alias string, seen map[string]string) (string, error) {
 	path, ok := m.aliases[alias]
 	if !ok {
-		return "", fmt.Errorf("未注册的 gRPC 方法 %q", alias)
-	}
-	if path == "" {
-		path = m.internal[alias]
+		return "", fmt.Errorf("未注册的 gRPC 方法 %q，受众服务须用 Service.Method", alias)
 	}
 	if path == "" {
 		return "", fmt.Errorf("gRPC 方法 %q 重名，须用唯一的 Service.Method", alias)
