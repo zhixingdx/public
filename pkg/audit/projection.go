@@ -47,11 +47,11 @@ func Pointer(name string) string {
 
 // CanonicalValue 在源端拒绝重复键、凭据子树及深度越界，并无损规范化数字。
 func CanonicalValue(raw []byte) (json.RawMessage, error) {
-	return canonicalValue(raw, inlineSnapshotLimit)
+	return canonicalValue(raw, rule.BodyBytes)
 }
 
 func canonicalValue(raw []byte, limit int) (json.RawMessage, error) {
-	if len(raw) == 0 || !utf8.Valid(raw) || len(raw) > limit {
+	if len(raw) == 0 || len(raw) > limit || !utf8.Valid(raw) {
 		return nil, ErrProjection
 	}
 	decoder := json.NewDecoder(bytes.NewReader(raw))
@@ -111,15 +111,18 @@ func SQLValue(kind string, value any) (json.RawMessage, error) {
 	if value == nil {
 		return nil, nil
 	}
-	if raw, ok := value.([]byte); ok {
-		value = string(raw)
-	}
 	if kind == "json" {
-		raw, ok := value.(string)
-		if !ok {
+		switch raw := value.(type) {
+		case []byte:
+			return canonicalValue(raw, rule.ArchiveBytes)
+		case string:
+			return canonicalValue([]byte(raw), rule.ArchiveBytes)
+		default:
 			return nil, ErrProjection
 		}
-		return canonicalValue([]byte(raw), archiveSnapshotLimit)
+	}
+	if raw, ok := value.([]byte); ok {
+		value = string(raw)
 	}
 	if kind == "number" {
 		return CanonicalValue([]byte(fmt.Sprint(value)))
@@ -141,7 +144,7 @@ func SQLValue(kind string, value any) (json.RawMessage, error) {
 	if err != nil {
 		return nil, ErrProjection
 	}
-	return canonicalValue(raw, archiveSnapshotLimit)
+	return canonicalValue(raw, rule.ArchiveBytes)
 }
 
 // EntityValue 编码 Ent 新建实体字段；JSON 直接使用实体值，避免批量创建后逐行回读数据库。
@@ -175,7 +178,8 @@ func EntityValue(kind string, value any) (json.RawMessage, error) {
 		}
 		raw = encoded
 	}
-	return CanonicalValue(raw)
+	// 此处冻结存储值。普通事件的正文预算在组装变更集后单独校验。
+	return SQLValue(kind, raw)
 }
 
 // Snapshot 冻结完整应采字段，不用省略字段掩盖编码失败。
@@ -184,7 +188,7 @@ func Snapshot(values Values) (string, error) {
 	if err != nil {
 		return "", ErrProjection
 	}
-	canonical, err := canonicalValue(raw, archiveSnapshotLimit)
+	canonical, err := canonicalValue(raw, rule.ArchiveBytes)
 	return string(canonical), err
 }
 
@@ -192,11 +196,16 @@ func Snapshot(values Values) (string, error) {
 func Changes(fields []Field, before, after Values) ([]*pb.Change, error) {
 	changes := []*pb.Change{}
 	business := false
+	valueBytes := 0
 	for _, field := range fields {
 		old, oldPresent := before[field.Name]
 		next, nextPresent := after[field.Name]
 		if oldPresent == nextPresent && bytes.Equal(old, next) {
 			continue
+		}
+		valueBytes += len(old) + len(next)
+		if valueBytes > rule.BodyBytes || len(changes) == rule.MaxChanges {
+			return nil, ErrProjection
 		}
 		change := &pb.Change{Path: Pointer(field.Name), BeforePresent: oldPresent, AfterPresent: nextPresent}
 		if oldPresent {
@@ -213,13 +222,47 @@ func Changes(fields []Field, before, after Values) ([]*pb.Change, error) {
 	if !business {
 		return nil, nil
 	}
-	if len(changes) > 200 {
-		return nil, ErrProjection
-	}
 	sort.Slice(changes, func(i, j int) bool { return changes[i].Path < changes[j].Path })
-	raw, err := json.Marshal(changes)
-	if err != nil || len(raw) > 64*1024 {
-		return nil, ErrProjection
+	if err := checkChangeBody(changes); err != nil {
+		return nil, err
 	}
 	return changes, nil
+}
+
+// checkChangeBody 用中央正文编码计量，避免把原始 JSON 当作 PB 字符串重复转义。
+// 调用方已限制变更值的总字节数或整个 PB 信封。规范化只操作副本，不改变重试内容。
+func checkChangeBody(changes []*pb.Change) error {
+	if len(changes) == 0 {
+		return nil
+	}
+	if len(changes) > rule.MaxChanges {
+		return ErrProjection
+	}
+	body := make([]rule.Change, len(changes))
+	for i, c := range changes {
+		if c == nil {
+			return ErrProjection
+		}
+		v := rule.Change{Path: c.Path, BeforePresent: c.BeforePresent, Before: c.Before, AfterPresent: c.AfterPresent, After: c.After}
+		if !v.ValidPresence() {
+			return ErrProjection
+		}
+		for _, ptr := range []**string{&v.Before, &v.After} {
+			if *ptr == nil {
+				continue
+			}
+			raw, err := CanonicalValue([]byte(**ptr))
+			if err != nil {
+				return err
+			}
+			text := string(raw)
+			*ptr = &text
+		}
+		body[i] = v
+	}
+	raw, err := json.Marshal(body)
+	if err != nil || len(raw) > rule.BodyBytes {
+		return ErrProjection
+	}
+	return nil
 }

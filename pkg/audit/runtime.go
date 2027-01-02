@@ -10,11 +10,13 @@ import (
 	"github.com/zhixingdx/public/api/apicommon/v1"
 	pb "github.com/zhixingdx/public/api/base/audit/v1"
 	"github.com/zhixingdx/public/api/config/v1"
+	"github.com/zhixingdx/public/pkg/audit/rule"
 	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
 	"github.com/zhixingdx/public/pkg/middleware/auth"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
 	"go.opentelemetry.io/otel"
 	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/proto"
 )
 
 // ErrUnavailable 表示可靠存档依赖不可用，出站原始错误不进入用户消息。
@@ -219,16 +221,19 @@ func (r *Runtime) NewPreparedRestore(ctx context.Context, tenantID, service, rec
 	}
 }
 
-// RecordBytes 在入队和 RPC 前校验实际信封预算；规范化尺寸以单条硬上限保守约束。
+// RecordBytes 校验 PB 原始大小及来源 ProtoJSON 预算，返回后者的字节数。
 func RecordBytes(record *Record) (int, error) {
-	if record == nil {
+	if record == nil || proto.Size(record) > rule.EnvelopeBytes || len(record.Detail) > rule.DetailBytes {
 		return 0, ErrProjection
 	}
 	raw, err := protojson.Marshal(record)
-	if err != nil || len(raw) > 96*1024 {
+	if err != nil || len(raw) > rule.EnvelopeBytes {
 		return 0, ErrProjection
 	}
-	if record.CaptureMode == "resource_snapshot" {
+	if err := checkChangeBody(record.Changes); err != nil {
+		return 0, err
+	}
+	if record.CaptureMode == "resource_snapshot" || record.Snapshot != "" {
 		if _, err := CanonicalValue([]byte(record.Snapshot)); err != nil {
 			return 0, err
 		}
@@ -322,8 +327,8 @@ func (r *Runtime) PrepareSoftDelete(parent context.Context, events []TenantRecor
 	for _, key := range order {
 		group := groups[key]
 		// 二十个单条96KiB上界同时约束原始和中央规范化总尺寸，不复制中央内容校验。
-		for offset := 0; offset < len(group); offset += 20 {
-			batch := group[offset:min(offset+20, len(group))]
+		for offset := 0; offset < len(group); offset += outboxBatch {
+			batch := group[offset:min(offset+outboxBatch, len(group))]
 			records := make([]*Record, len(batch))
 			for i, item := range batch {
 				records[i] = item.Record

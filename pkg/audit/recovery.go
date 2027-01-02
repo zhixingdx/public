@@ -9,6 +9,7 @@ import (
 
 	"entgo.io/ent/dialect/sql"
 	"github.com/zhixingdx/public/api/fault"
+	"github.com/zhixingdx/public/pkg/audit/rule"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -85,6 +86,9 @@ func (r *Runtime) ReadConfirmedDeletion(ctx context.Context, tenant, service, ac
 		(softStatus != "deletion_confirmed" && softStatus != "restored") || call.GetService() != service ||
 		call.GetAction() != action || payload.GetKind() != "deleted_snapshot" {
 		return nil, fault.ErrorNotFound("删除归档不存在")
+	}
+	if len(payload.GetSnapshot()) > rule.BodyBytes {
+		return nil, fault.ErrorInternalServerError("删除归档引用无效")
 	}
 	snapshot := []byte(payload.GetSnapshot())
 	var ref archiveReference

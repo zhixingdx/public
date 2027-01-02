@@ -137,18 +137,21 @@ func (r *Runtime) Enqueue(ctx context.Context, tx RecoveryStore, events []Tenant
 			r.Diagnose("enqueue")
 		}
 	}()
+	// 整批预检后才执行分块 INSERT，尾部超限时不在调用者的事务中留下前缀。
+	for _, event := range events {
+		if !r.validOutboxRecord(event) || r.producer.route(event.TenantID) == nil {
+			return ErrUnavailable
+		}
+		if _, err = RecordBytes(event.Record); err != nil {
+			return err
+		}
+	}
 	now := time.Now().UnixMilli()
 	for offset := 0; offset < len(events); offset += outboxBatch {
 		chunk := events[offset:min(offset+outboxBatch, len(events))]
 		insert := sql.Dialect(tx.AuditDialect()).Insert(outboxTable).Columns(outboxColumns...)
 		for _, event := range chunk {
 			record := event.Record
-			if !r.validOutboxRecord(event) || r.producer.route(event.TenantID) == nil {
-				return ErrUnavailable
-			}
-			if _, err = RecordBytes(record); err != nil {
-				return err
-			}
 			raw, encodeErr := proto.Marshal(record)
 			if encodeErr != nil {
 				return ErrProjection

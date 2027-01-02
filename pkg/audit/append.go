@@ -4,9 +4,10 @@ package audit
 import (
 	"context"
 	"errors"
+	"slices"
 
 	pb "github.com/zhixingdx/public/api/base/audit/v1"
-
+	"github.com/zhixingdx/public/pkg/audit/rule"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -68,6 +69,9 @@ func (c *ProducerClient) BatchAppendWithScope(ctx context.Context, tenant string
 			}
 			continue
 		}
+		if _, err := RecordBytes(record); err != nil {
+			return nil, err
+		}
 		seen[id] = record
 		key := recordPolicy(record)
 		if _, ok := groups[key]; !ok {
@@ -75,26 +79,36 @@ func (c *ProducerClient) BatchAppendWithScope(ctx context.Context, tenant string
 		}
 		groups[key] = append(groups[key], record)
 	}
-	var receipts []*Receipt
+	// 保留同策略的批量原子性。所有分块均按实际请求（含管理面租户）预检，再发出首个 RPC。
+	var batches [][]*Record
 	for _, key := range order {
-		group := groups[key]
-		for offset := 0; offset < len(group); offset += 100 {
-			items := group[offset:min(offset+100, len(group))]
-			var reply recordReceipts
+		for items := range slices.Chunk(groups[key], rule.MaxRecords) {
+			var req proto.Message = &pb.AppendRecordsRequest{Items: items}
 			if useManage {
-				reply, err = rpc.AppendPlatformRecords(callCtx, &pb.AppendPlatformRecordsRequest{TenantId: tenant, Items: items})
-			} else {
-				reply, err = rpc.AppendRecords(callCtx, &pb.AppendRecordsRequest{Items: items})
+				req = &pb.AppendPlatformRecordsRequest{TenantId: tenant, Items: items}
 			}
-			if err != nil {
-				return receipts, err
+			if proto.Size(req) > rule.BatchBytes {
+				return nil, ErrProjection
 			}
-			batchReceipts := reply.GetData()
-			if !validReceipts(items, batchReceipts) {
-				return receipts, ErrInvalidReceipt
-			}
-			receipts = append(receipts, batchReceipts...)
+			batches = append(batches, items)
 		}
+	}
+	var receipts []*Receipt
+	for _, items := range batches {
+		var reply recordReceipts
+		if useManage {
+			reply, err = rpc.AppendPlatformRecords(callCtx, &pb.AppendPlatformRecordsRequest{TenantId: tenant, Items: items})
+		} else {
+			reply, err = rpc.AppendRecords(callCtx, &pb.AppendRecordsRequest{Items: items})
+		}
+		if err != nil {
+			return receipts, err
+		}
+		batchReceipts := reply.GetData()
+		if !validReceipts(items, batchReceipts) {
+			return receipts, ErrInvalidReceipt
+		}
+		receipts = append(receipts, batchReceipts...)
 	}
 	return receipts, nil
 }

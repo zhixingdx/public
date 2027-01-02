@@ -10,12 +10,11 @@ import (
 
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
+	"github.com/zhixingdx/public/pkg/audit/rule"
 	"google.golang.org/protobuf/proto"
 )
 
 const largeSnapshotTable = "audit_archive_bodies"
-const inlineSnapshotLimit = 64 << 10
-const archiveSnapshotLimit = 16 << 20
 
 // 中央只保存已验证事件的引用，真实正文始终以租户、部署和中央回执联合寻址。
 type archiveReference struct {
@@ -43,16 +42,19 @@ func createArchiveBodyStore(ctx context.Context, db RecoveryStore) error {
 func archiveEnvelope(record *Record) (*Record, string, error) {
 	var ref archiveReference
 	body := record.Snapshot
-	if len(body) > archiveSnapshotLimit || json.Unmarshal([]byte(body), &ref) != nil || ref.Body != nil {
+	if len(body) > rule.ArchiveBytes || json.Unmarshal([]byte(body), &ref) != nil || ref.Body != nil {
 		return nil, "", ErrProjection
 	}
-	if len(body) <= inlineSnapshotLimit {
+	if id := ParseSnapshotID(ref.ID); id == "" || id != record.GetBizCall().GetBizId() {
+		return nil, "", ErrProjection
+	}
+	if len(body) <= rule.BodyBytes {
 		if _, err := RecordBytes(record); err == nil {
 			return record, "", nil
 		}
 	}
-	canonical, err := canonicalValue([]byte(body), archiveSnapshotLimit)
-	if err != nil || ParseSnapshotID(ref.ID) != record.GetBizCall().GetBizId() || ParseSnapshotID(ref.ID) == "" {
+	canonical, err := canonicalValue([]byte(body), rule.ArchiveBytes)
+	if err != nil {
 		return nil, "", ErrProjection
 	}
 	digest := sha256.Sum256(canonical)
@@ -70,11 +72,15 @@ func archiveEnvelope(record *Record) (*Record, string, error) {
 }
 
 func readArchiveBody(ctx context.Context, db RecoveryStore, tenant, deployment, record string, ref *archiveBodyReference) (content []byte, resultErr error) {
-	if db == nil || ref.Size <= 0 || ref.Size > archiveSnapshotLimit || len(ref.SHA256) != sha256.Size*2 {
+	if db == nil || ref.Size <= 0 || ref.Size > rule.ArchiveBytes || len(ref.SHA256) != sha256.Size*2 {
 		return nil, ErrProjection
 	}
+	// 先在源库按字节过滤，避免把长度异常的 LONGTEXT 整段读入进程。
+	matchSize := sql.P(func(b *sql.Builder) {
+		b.WriteString("OCTET_LENGTH(").Ident("content").WriteString(") = ").Arg(ref.Size)
+	})
 	query, args := sql.Dialect(db.AuditDialect()).Select("content").From(sql.Table(largeSnapshotTable)).
-		Where(sql.And(sql.EQ("tenant_id", tenant), sql.EQ("source_deployment_id", deployment), sql.EQ("record_id", record))).Query()
+		Where(sql.And(sql.EQ("tenant_id", tenant), sql.EQ("source_deployment_id", deployment), sql.EQ("record_id", record), matchSize)).Query()
 	rows, err := db.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, err
