@@ -10,7 +10,6 @@ import (
 	"time"
 
 	kerrors "github.com/go-kratos/kratos/v3/errors"
-	"github.com/go-kratos/kratos/v3/metadata"
 	"github.com/go-kratos/kratos/v3/middleware"
 	"github.com/go-kratos/kratos/v3/transport"
 	kh "github.com/go-kratos/kratos/v3/transport/http"
@@ -49,10 +48,6 @@ type resultKey struct{}
 func resourceScope(ctx context.Context) (scope, bool) {
 	id, err := meta.GetTenantID(ctx)
 	if err != nil || !meta.ValidUnitID(id) {
-		return scope{}, false
-	}
-	md, _ := metadata.FromServerContext(ctx)
-	if len(md.Values("x-md-global-realm")) > 1 {
 		return scope{}, false
 	}
 	realm, realmErr := meta.GetRealm(ctx)

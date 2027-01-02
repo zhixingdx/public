@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/go-kratos/kratos/v3/metadata"
 	"github.com/go-kratos/kratos/v3/middleware"
 	"github.com/go-kratos/kratos/v3/transport"
 	"github.com/samber/lo"
@@ -118,8 +119,17 @@ func (rpc StaffRPC) Middleware(restrictedTenantID string, list ListConf, commonL
 				return handler(ctx, req)
 			}
 
-			token := meta.GetAuthorization(ctx)
+			if h := t.RequestHeader(); h != nil && len(h.Values("Authorization")) > 1 {
+				return nil, fault.ErrorBadRequest("%s", commonLang.GetParameterErrorMsg(ctx))
+			}
+			// 可选认证只允许 IAM 使用候选单位。所有匿名分支都从无资源租户的上下文继续，
+			// 仅在员工归属核验成功后才能重新注入。显式公开站点在上方独立处理。
+			authCtx := ctx
 			isGray := someList(operation, list.Gray)
+			if isGray && restrictedTenantID == "" {
+				ctx = ClearHTTPTenantID(ctx)
+			}
+			token := meta.GetAuthorization(ctx)
 			if token == "" {
 				if isGray {
 					return handler(ctx, req)
@@ -127,13 +137,12 @@ func (rpc StaffRPC) Middleware(restrictedTenantID string, list ListConf, commonL
 				return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
 			}
 
-			authCtx := ctx
 			var reqTenant string
 			hasReqTenant := false
 			if restrictedTenantID != "" {
 				authCtx = meta.ForceInjectTenantID(ctx, restrictedTenantID)
-			} else if !IsPlatformOperation(operation) {
-				reqTenant, err = meta.GetTenantID(ctx)
+			} else if md, _ := metadata.FromServerContext(authCtx); !IsPlatformOperation(operation) || len(md.Values(meta.TenantIDHeader)) != 0 {
+				reqTenant, err = meta.GetTenantID(authCtx)
 				if err != nil {
 					if isGray {
 						return handler(ctx, req)
@@ -143,9 +152,6 @@ func (rpc StaffRPC) Middleware(restrictedTenantID string, list ListConf, commonL
 				if !meta.ValidUnitID(reqTenant) {
 					return nil, fault.ErrorForbidden("%s", commonLang.GetNoPermissionMsg(ctx))
 				}
-				hasReqTenant = true
-			} else if tid, tErr := meta.GetTenantID(ctx); tErr == nil {
-				reqTenant = tid
 				hasReqTenant = true
 			}
 

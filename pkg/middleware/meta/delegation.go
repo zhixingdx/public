@@ -48,7 +48,7 @@ func readActor(ctx context.Context, md metadata.Metadata, actor *WorkloadActor, 
 		return false
 	}
 	realm, realmErr := GetRealm(ctx)
-	if realmErr != nil || len(md.Values(globalPrefix+realmKey)) > 1 {
+	if realmErr != nil {
 		return false
 	}
 	actor.tenant, actor.realm = tenant, realm
