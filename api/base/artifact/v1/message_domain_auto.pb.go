@@ -4849,95 +4849,6 @@ func (x *MultiArtifactStorageProfileRequest) GetIds() []string {
 	return nil
 }
 
-type OneArtifactStorageProfileByCodeRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 稳定配置编码
-	Code          string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneArtifactStorageProfileByCodeRequest) Reset() {
-	*x = OneArtifactStorageProfileByCodeRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[47]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneArtifactStorageProfileByCodeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneArtifactStorageProfileByCodeRequest) ProtoMessage() {}
-
-func (x *OneArtifactStorageProfileByCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[47]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneArtifactStorageProfileByCodeRequest.ProtoReflect.Descriptor instead.
-func (*OneArtifactStorageProfileByCodeRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{47}
-}
-
-func (x *OneArtifactStorageProfileByCodeRequest) GetCode() string {
-	if x != nil {
-		return x.Code
-	}
-	return ""
-}
-
-type MultiArtifactStorageProfileByCodeRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Codes         []string               `protobuf:"bytes,1,rep,name=codes,proto3" json:"codes,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiArtifactStorageProfileByCodeRequest) Reset() {
-	*x = MultiArtifactStorageProfileByCodeRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[48]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiArtifactStorageProfileByCodeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiArtifactStorageProfileByCodeRequest) ProtoMessage() {}
-
-func (x *MultiArtifactStorageProfileByCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[48]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiArtifactStorageProfileByCodeRequest.ProtoReflect.Descriptor instead.
-func (*MultiArtifactStorageProfileByCodeRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{48}
-}
-
-func (x *MultiArtifactStorageProfileByCodeRequest) GetCodes() []string {
-	if x != nil {
-		return x.Codes
-	}
-	return nil
-}
-
 type AddArtifactStorageProfileRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// [必填] 稳定配置编码
@@ -4976,7 +4887,7 @@ type AddArtifactStorageProfileRequest struct {
 
 func (x *AddArtifactStorageProfileRequest) Reset() {
 	*x = AddArtifactStorageProfileRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[49]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4988,7 +4899,7 @@ func (x *AddArtifactStorageProfileRequest) String() string {
 func (*AddArtifactStorageProfileRequest) ProtoMessage() {}
 
 func (x *AddArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[49]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5001,7 +4912,7 @@ func (x *AddArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddArtifactStorageProfileRequest.ProtoReflect.Descriptor instead.
 func (*AddArtifactStorageProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{49}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *AddArtifactStorageProfileRequest) GetCode() string {
@@ -5118,7 +5029,7 @@ type BatchAddArtifactStorageProfileRequest struct {
 
 func (x *BatchAddArtifactStorageProfileRequest) Reset() {
 	*x = BatchAddArtifactStorageProfileRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[50]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5130,7 +5041,7 @@ func (x *BatchAddArtifactStorageProfileRequest) String() string {
 func (*BatchAddArtifactStorageProfileRequest) ProtoMessage() {}
 
 func (x *BatchAddArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[50]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5143,7 +5054,7 @@ func (x *BatchAddArtifactStorageProfileRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use BatchAddArtifactStorageProfileRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddArtifactStorageProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{50}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *BatchAddArtifactStorageProfileRequest) GetData() []*AddArtifactStorageProfileRequest {
@@ -5189,7 +5100,7 @@ type EditArtifactStorageProfileRequest struct {
 
 func (x *EditArtifactStorageProfileRequest) Reset() {
 	*x = EditArtifactStorageProfileRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[51]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5201,7 +5112,7 @@ func (x *EditArtifactStorageProfileRequest) String() string {
 func (*EditArtifactStorageProfileRequest) ProtoMessage() {}
 
 func (x *EditArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[51]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5214,7 +5125,7 @@ func (x *EditArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use EditArtifactStorageProfileRequest.ProtoReflect.Descriptor instead.
 func (*EditArtifactStorageProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{51}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *EditArtifactStorageProfileRequest) GetId() string {
@@ -5324,7 +5235,7 @@ type BatchEditArtifactStorageProfileRequest struct {
 
 func (x *BatchEditArtifactStorageProfileRequest) Reset() {
 	*x = BatchEditArtifactStorageProfileRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[52]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5336,7 +5247,7 @@ func (x *BatchEditArtifactStorageProfileRequest) String() string {
 func (*BatchEditArtifactStorageProfileRequest) ProtoMessage() {}
 
 func (x *BatchEditArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[52]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5349,7 +5260,7 @@ func (x *BatchEditArtifactStorageProfileRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use BatchEditArtifactStorageProfileRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditArtifactStorageProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{52}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *BatchEditArtifactStorageProfileRequest) GetData() []*EditArtifactStorageProfileRequest {
@@ -5431,7 +5342,7 @@ type QueryArtifactStorageProfileRequest struct {
 
 func (x *QueryArtifactStorageProfileRequest) Reset() {
 	*x = QueryArtifactStorageProfileRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[53]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5443,7 +5354,7 @@ func (x *QueryArtifactStorageProfileRequest) String() string {
 func (*QueryArtifactStorageProfileRequest) ProtoMessage() {}
 
 func (x *QueryArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[53]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5456,7 +5367,7 @@ func (x *QueryArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use QueryArtifactStorageProfileRequest.ProtoReflect.Descriptor instead.
 func (*QueryArtifactStorageProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{53}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *QueryArtifactStorageProfileRequest) GetId() string {
@@ -5757,7 +5668,7 @@ type ListArtifactStorageProfileRequest struct {
 
 func (x *ListArtifactStorageProfileRequest) Reset() {
 	*x = ListArtifactStorageProfileRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[54]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5769,7 +5680,7 @@ func (x *ListArtifactStorageProfileRequest) String() string {
 func (*ListArtifactStorageProfileRequest) ProtoMessage() {}
 
 func (x *ListArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[54]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5782,7 +5693,7 @@ func (x *ListArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListArtifactStorageProfileRequest.ProtoReflect.Descriptor instead.
 func (*ListArtifactStorageProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{54}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ListArtifactStorageProfileRequest) GetId() string {
@@ -6090,7 +6001,7 @@ type ArtifactTaskDetailReply struct {
 
 func (x *ArtifactTaskDetailReply) Reset() {
 	*x = ArtifactTaskDetailReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[55]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6102,7 +6013,7 @@ func (x *ArtifactTaskDetailReply) String() string {
 func (*ArtifactTaskDetailReply) ProtoMessage() {}
 
 func (x *ArtifactTaskDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[55]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6115,7 +6026,7 @@ func (x *ArtifactTaskDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskDetailReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{55}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ArtifactTaskDetailReply) GetId() string {
@@ -6358,7 +6269,7 @@ type ArtifactTaskMultiReply struct {
 
 func (x *ArtifactTaskMultiReply) Reset() {
 	*x = ArtifactTaskMultiReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[56]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6370,7 +6281,7 @@ func (x *ArtifactTaskMultiReply) String() string {
 func (*ArtifactTaskMultiReply) ProtoMessage() {}
 
 func (x *ArtifactTaskMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[56]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6383,7 +6294,7 @@ func (x *ArtifactTaskMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskMultiReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{56}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ArtifactTaskMultiReply) GetData() []*ArtifactTaskDetailReply {
@@ -6411,7 +6322,7 @@ type ArtifactTaskListReply struct {
 
 func (x *ArtifactTaskListReply) Reset() {
 	*x = ArtifactTaskListReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[57]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6423,7 +6334,7 @@ func (x *ArtifactTaskListReply) String() string {
 func (*ArtifactTaskListReply) ProtoMessage() {}
 
 func (x *ArtifactTaskListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[57]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6436,7 +6347,7 @@ func (x *ArtifactTaskListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskListReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskListReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{57}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ArtifactTaskListReply) GetData() []*ArtifactTaskDetailReply {
@@ -6485,7 +6396,7 @@ type OneArtifactTaskRequest struct {
 
 func (x *OneArtifactTaskRequest) Reset() {
 	*x = OneArtifactTaskRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[58]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6497,7 +6408,7 @@ func (x *OneArtifactTaskRequest) String() string {
 func (*OneArtifactTaskRequest) ProtoMessage() {}
 
 func (x *OneArtifactTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[58]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6510,7 +6421,7 @@ func (x *OneArtifactTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneArtifactTaskRequest.ProtoReflect.Descriptor instead.
 func (*OneArtifactTaskRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{58}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *OneArtifactTaskRequest) GetId() string {
@@ -6537,7 +6448,7 @@ type MultiArtifactTaskRequest struct {
 
 func (x *MultiArtifactTaskRequest) Reset() {
 	*x = MultiArtifactTaskRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[59]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6549,7 +6460,7 @@ func (x *MultiArtifactTaskRequest) String() string {
 func (*MultiArtifactTaskRequest) ProtoMessage() {}
 
 func (x *MultiArtifactTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[59]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6562,7 +6473,7 @@ func (x *MultiArtifactTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiArtifactTaskRequest.ProtoReflect.Descriptor instead.
 func (*MultiArtifactTaskRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{59}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *MultiArtifactTaskRequest) GetIds() []string {
@@ -6717,7 +6628,7 @@ type ListArtifactTaskRequest struct {
 
 func (x *ListArtifactTaskRequest) Reset() {
 	*x = ListArtifactTaskRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[60]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6729,7 +6640,7 @@ func (x *ListArtifactTaskRequest) String() string {
 func (*ListArtifactTaskRequest) ProtoMessage() {}
 
 func (x *ListArtifactTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[60]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6742,7 +6653,7 @@ func (x *ListArtifactTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListArtifactTaskRequest.ProtoReflect.Descriptor instead.
 func (*ListArtifactTaskRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{60}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ListArtifactTaskRequest) GetId() string {
@@ -7337,7 +7248,7 @@ type ListArtifactTaskCrossTenantRequest struct {
 
 func (x *ListArtifactTaskCrossTenantRequest) Reset() {
 	*x = ListArtifactTaskCrossTenantRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[61]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7349,7 +7260,7 @@ func (x *ListArtifactTaskCrossTenantRequest) String() string {
 func (*ListArtifactTaskCrossTenantRequest) ProtoMessage() {}
 
 func (x *ListArtifactTaskCrossTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[61]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7362,7 +7273,7 @@ func (x *ListArtifactTaskCrossTenantRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListArtifactTaskCrossTenantRequest.ProtoReflect.Descriptor instead.
 func (*ListArtifactTaskCrossTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{61}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ListArtifactTaskCrossTenantRequest) GetId() string {
@@ -7858,7 +7769,7 @@ type ArtifactTaskStageDetailReply struct {
 
 func (x *ArtifactTaskStageDetailReply) Reset() {
 	*x = ArtifactTaskStageDetailReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[62]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7870,7 +7781,7 @@ func (x *ArtifactTaskStageDetailReply) String() string {
 func (*ArtifactTaskStageDetailReply) ProtoMessage() {}
 
 func (x *ArtifactTaskStageDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[62]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7883,7 +7794,7 @@ func (x *ArtifactTaskStageDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskStageDetailReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskStageDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{62}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ArtifactTaskStageDetailReply) GetId() string {
@@ -8000,7 +7911,7 @@ type ArtifactTaskStageMultiReply struct {
 
 func (x *ArtifactTaskStageMultiReply) Reset() {
 	*x = ArtifactTaskStageMultiReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[63]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8012,7 +7923,7 @@ func (x *ArtifactTaskStageMultiReply) String() string {
 func (*ArtifactTaskStageMultiReply) ProtoMessage() {}
 
 func (x *ArtifactTaskStageMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[63]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8025,7 +7936,7 @@ func (x *ArtifactTaskStageMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskStageMultiReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskStageMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{63}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ArtifactTaskStageMultiReply) GetData() []*ArtifactTaskStageDetailReply {
@@ -8053,7 +7964,7 @@ type ArtifactTaskStageListReply struct {
 
 func (x *ArtifactTaskStageListReply) Reset() {
 	*x = ArtifactTaskStageListReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[64]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8065,7 +7976,7 @@ func (x *ArtifactTaskStageListReply) String() string {
 func (*ArtifactTaskStageListReply) ProtoMessage() {}
 
 func (x *ArtifactTaskStageListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[64]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8078,7 +7989,7 @@ func (x *ArtifactTaskStageListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskStageListReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskStageListReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{64}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ArtifactTaskStageListReply) GetData() []*ArtifactTaskStageDetailReply {
@@ -8126,7 +8037,7 @@ type OneArtifactTaskStageRequest struct {
 
 func (x *OneArtifactTaskStageRequest) Reset() {
 	*x = OneArtifactTaskStageRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[65]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8138,7 +8049,7 @@ func (x *OneArtifactTaskStageRequest) String() string {
 func (*OneArtifactTaskStageRequest) ProtoMessage() {}
 
 func (x *OneArtifactTaskStageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[65]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8151,7 +8062,7 @@ func (x *OneArtifactTaskStageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneArtifactTaskStageRequest.ProtoReflect.Descriptor instead.
 func (*OneArtifactTaskStageRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{65}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *OneArtifactTaskStageRequest) GetId() string {
@@ -8170,7 +8081,7 @@ type MultiArtifactTaskStageRequest struct {
 
 func (x *MultiArtifactTaskStageRequest) Reset() {
 	*x = MultiArtifactTaskStageRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[66]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8182,7 +8093,7 @@ func (x *MultiArtifactTaskStageRequest) String() string {
 func (*MultiArtifactTaskStageRequest) ProtoMessage() {}
 
 func (x *MultiArtifactTaskStageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[66]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8195,7 +8106,7 @@ func (x *MultiArtifactTaskStageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiArtifactTaskStageRequest.ProtoReflect.Descriptor instead.
 func (*MultiArtifactTaskStageRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{66}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *MultiArtifactTaskStageRequest) GetIds() []string {
@@ -8231,7 +8142,7 @@ type AddArtifactCallerPolicyPortalRequest struct {
 
 func (x *AddArtifactCallerPolicyPortalRequest) Reset() {
 	*x = AddArtifactCallerPolicyPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[67]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8243,7 +8154,7 @@ func (x *AddArtifactCallerPolicyPortalRequest) String() string {
 func (*AddArtifactCallerPolicyPortalRequest) ProtoMessage() {}
 
 func (x *AddArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[67]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8256,7 +8167,7 @@ func (x *AddArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AddArtifactCallerPolicyPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddArtifactCallerPolicyPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{67}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *AddArtifactCallerPolicyPortalRequest) GetCallerService() string {
@@ -8331,7 +8242,7 @@ type BatchAddArtifactCallerPolicyPortalRequest struct {
 
 func (x *BatchAddArtifactCallerPolicyPortalRequest) Reset() {
 	*x = BatchAddArtifactCallerPolicyPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[68]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8343,7 +8254,7 @@ func (x *BatchAddArtifactCallerPolicyPortalRequest) String() string {
 func (*BatchAddArtifactCallerPolicyPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[68]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8356,7 +8267,7 @@ func (x *BatchAddArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use BatchAddArtifactCallerPolicyPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddArtifactCallerPolicyPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{68}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *BatchAddArtifactCallerPolicyPortalRequest) GetData() []*AddArtifactCallerPolicyPortalRequest {
@@ -8392,7 +8303,7 @@ type EditArtifactCallerPolicyPortalRequest struct {
 
 func (x *EditArtifactCallerPolicyPortalRequest) Reset() {
 	*x = EditArtifactCallerPolicyPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[69]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8404,7 +8315,7 @@ func (x *EditArtifactCallerPolicyPortalRequest) String() string {
 func (*EditArtifactCallerPolicyPortalRequest) ProtoMessage() {}
 
 func (x *EditArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[69]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8417,7 +8328,7 @@ func (x *EditArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use EditArtifactCallerPolicyPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditArtifactCallerPolicyPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{69}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *EditArtifactCallerPolicyPortalRequest) GetId() string {
@@ -8492,7 +8403,7 @@ type BatchEditArtifactCallerPolicyPortalRequest struct {
 
 func (x *BatchEditArtifactCallerPolicyPortalRequest) Reset() {
 	*x = BatchEditArtifactCallerPolicyPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[70]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8504,7 +8415,7 @@ func (x *BatchEditArtifactCallerPolicyPortalRequest) String() string {
 func (*BatchEditArtifactCallerPolicyPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[70]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8517,7 +8428,7 @@ func (x *BatchEditArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use BatchEditArtifactCallerPolicyPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditArtifactCallerPolicyPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{70}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *BatchEditArtifactCallerPolicyPortalRequest) GetData() []*EditArtifactCallerPolicyPortalRequest {
@@ -8581,7 +8492,7 @@ type QueryArtifactCallerPolicyPortalRequest struct {
 
 func (x *QueryArtifactCallerPolicyPortalRequest) Reset() {
 	*x = QueryArtifactCallerPolicyPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[71]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8593,7 +8504,7 @@ func (x *QueryArtifactCallerPolicyPortalRequest) String() string {
 func (*QueryArtifactCallerPolicyPortalRequest) ProtoMessage() {}
 
 func (x *QueryArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[71]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8606,7 +8517,7 @@ func (x *QueryArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use QueryArtifactCallerPolicyPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryArtifactCallerPolicyPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{71}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *QueryArtifactCallerPolicyPortalRequest) GetId() string {
@@ -8826,7 +8737,7 @@ type ListArtifactCallerPolicyPortalRequest struct {
 
 func (x *ListArtifactCallerPolicyPortalRequest) Reset() {
 	*x = ListArtifactCallerPolicyPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[72]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8838,7 +8749,7 @@ func (x *ListArtifactCallerPolicyPortalRequest) String() string {
 func (*ListArtifactCallerPolicyPortalRequest) ProtoMessage() {}
 
 func (x *ListArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[72]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8851,7 +8762,7 @@ func (x *ListArtifactCallerPolicyPortalRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ListArtifactCallerPolicyPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListArtifactCallerPolicyPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{72}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *ListArtifactCallerPolicyPortalRequest) GetId() string {
@@ -9054,7 +8965,7 @@ type ArtifactCallerPolicyPortalDetailReply struct {
 
 func (x *ArtifactCallerPolicyPortalDetailReply) Reset() {
 	*x = ArtifactCallerPolicyPortalDetailReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[73]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9066,7 +8977,7 @@ func (x *ArtifactCallerPolicyPortalDetailReply) String() string {
 func (*ArtifactCallerPolicyPortalDetailReply) ProtoMessage() {}
 
 func (x *ArtifactCallerPolicyPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[73]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9079,7 +8990,7 @@ func (x *ArtifactCallerPolicyPortalDetailReply) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ArtifactCallerPolicyPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ArtifactCallerPolicyPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{73}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ArtifactCallerPolicyPortalDetailReply) GetId() string {
@@ -9175,7 +9086,7 @@ type ArtifactCallerPolicyPortalMultiReply struct {
 
 func (x *ArtifactCallerPolicyPortalMultiReply) Reset() {
 	*x = ArtifactCallerPolicyPortalMultiReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[74]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9187,7 +9098,7 @@ func (x *ArtifactCallerPolicyPortalMultiReply) String() string {
 func (*ArtifactCallerPolicyPortalMultiReply) ProtoMessage() {}
 
 func (x *ArtifactCallerPolicyPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[74]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9200,7 +9111,7 @@ func (x *ArtifactCallerPolicyPortalMultiReply) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ArtifactCallerPolicyPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ArtifactCallerPolicyPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{74}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ArtifactCallerPolicyPortalMultiReply) GetData() []*ArtifactCallerPolicyPortalDetailReply {
@@ -9223,7 +9134,7 @@ type ArtifactCallerPolicyPortalListReply struct {
 
 func (x *ArtifactCallerPolicyPortalListReply) Reset() {
 	*x = ArtifactCallerPolicyPortalListReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[75]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9235,7 +9146,7 @@ func (x *ArtifactCallerPolicyPortalListReply) String() string {
 func (*ArtifactCallerPolicyPortalListReply) ProtoMessage() {}
 
 func (x *ArtifactCallerPolicyPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[75]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9248,7 +9159,7 @@ func (x *ArtifactCallerPolicyPortalListReply) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ArtifactCallerPolicyPortalListReply.ProtoReflect.Descriptor instead.
 func (*ArtifactCallerPolicyPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{75}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ArtifactCallerPolicyPortalListReply) GetData() []*ArtifactCallerPolicyPortalDetailReply {
@@ -9296,7 +9207,7 @@ type OneArtifactOutputPortalRequest struct {
 
 func (x *OneArtifactOutputPortalRequest) Reset() {
 	*x = OneArtifactOutputPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[76]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9308,7 +9219,7 @@ func (x *OneArtifactOutputPortalRequest) String() string {
 func (*OneArtifactOutputPortalRequest) ProtoMessage() {}
 
 func (x *OneArtifactOutputPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[76]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9321,7 +9232,7 @@ func (x *OneArtifactOutputPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneArtifactOutputPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneArtifactOutputPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{76}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *OneArtifactOutputPortalRequest) GetId() string {
@@ -9340,7 +9251,7 @@ type MultiArtifactOutputPortalRequest struct {
 
 func (x *MultiArtifactOutputPortalRequest) Reset() {
 	*x = MultiArtifactOutputPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[77]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9352,7 +9263,7 @@ func (x *MultiArtifactOutputPortalRequest) String() string {
 func (*MultiArtifactOutputPortalRequest) ProtoMessage() {}
 
 func (x *MultiArtifactOutputPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[77]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9365,7 +9276,7 @@ func (x *MultiArtifactOutputPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiArtifactOutputPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiArtifactOutputPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{77}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *MultiArtifactOutputPortalRequest) GetIds() []string {
@@ -9409,7 +9320,7 @@ type ArtifactOutputPortalDetailReply struct {
 
 func (x *ArtifactOutputPortalDetailReply) Reset() {
 	*x = ArtifactOutputPortalDetailReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[78]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9421,7 +9332,7 @@ func (x *ArtifactOutputPortalDetailReply) String() string {
 func (*ArtifactOutputPortalDetailReply) ProtoMessage() {}
 
 func (x *ArtifactOutputPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[78]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9434,7 +9345,7 @@ func (x *ArtifactOutputPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactOutputPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ArtifactOutputPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{78}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ArtifactOutputPortalDetailReply) GetId() string {
@@ -9537,7 +9448,7 @@ type ArtifactOutputPortalMultiReply struct {
 
 func (x *ArtifactOutputPortalMultiReply) Reset() {
 	*x = ArtifactOutputPortalMultiReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[79]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9549,7 +9460,7 @@ func (x *ArtifactOutputPortalMultiReply) String() string {
 func (*ArtifactOutputPortalMultiReply) ProtoMessage() {}
 
 func (x *ArtifactOutputPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[79]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9562,7 +9473,7 @@ func (x *ArtifactOutputPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactOutputPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ArtifactOutputPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{79}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ArtifactOutputPortalMultiReply) GetData() []*ArtifactOutputPortalDetailReply {
@@ -9585,7 +9496,7 @@ type ArtifactOutputPortalListReply struct {
 
 func (x *ArtifactOutputPortalListReply) Reset() {
 	*x = ArtifactOutputPortalListReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[80]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9597,7 +9508,7 @@ func (x *ArtifactOutputPortalListReply) String() string {
 func (*ArtifactOutputPortalListReply) ProtoMessage() {}
 
 func (x *ArtifactOutputPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[80]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9610,7 +9521,7 @@ func (x *ArtifactOutputPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactOutputPortalListReply.ProtoReflect.Descriptor instead.
 func (*ArtifactOutputPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{80}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ArtifactOutputPortalListReply) GetData() []*ArtifactOutputPortalDetailReply {
@@ -9670,7 +9581,7 @@ type AddArtifactPresetPortalRequest struct {
 
 func (x *AddArtifactPresetPortalRequest) Reset() {
 	*x = AddArtifactPresetPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[81]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9682,7 +9593,7 @@ func (x *AddArtifactPresetPortalRequest) String() string {
 func (*AddArtifactPresetPortalRequest) ProtoMessage() {}
 
 func (x *AddArtifactPresetPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[81]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9695,7 +9606,7 @@ func (x *AddArtifactPresetPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddArtifactPresetPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddArtifactPresetPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{81}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *AddArtifactPresetPortalRequest) GetCode() string {
@@ -9756,7 +9667,7 @@ type BatchAddArtifactPresetPortalRequest struct {
 
 func (x *BatchAddArtifactPresetPortalRequest) Reset() {
 	*x = BatchAddArtifactPresetPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[82]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9768,7 +9679,7 @@ func (x *BatchAddArtifactPresetPortalRequest) String() string {
 func (*BatchAddArtifactPresetPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddArtifactPresetPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[82]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9781,7 +9692,7 @@ func (x *BatchAddArtifactPresetPortalRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use BatchAddArtifactPresetPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddArtifactPresetPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{82}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *BatchAddArtifactPresetPortalRequest) GetData() []*AddArtifactPresetPortalRequest {
@@ -9813,7 +9724,7 @@ type EditArtifactPresetPortalRequest struct {
 
 func (x *EditArtifactPresetPortalRequest) Reset() {
 	*x = EditArtifactPresetPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[83]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9825,7 +9736,7 @@ func (x *EditArtifactPresetPortalRequest) String() string {
 func (*EditArtifactPresetPortalRequest) ProtoMessage() {}
 
 func (x *EditArtifactPresetPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[83]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9838,7 +9749,7 @@ func (x *EditArtifactPresetPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditArtifactPresetPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditArtifactPresetPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{83}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *EditArtifactPresetPortalRequest) GetId() string {
@@ -9899,7 +9810,7 @@ type BatchEditArtifactPresetPortalRequest struct {
 
 func (x *BatchEditArtifactPresetPortalRequest) Reset() {
 	*x = BatchEditArtifactPresetPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[84]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9911,7 +9822,7 @@ func (x *BatchEditArtifactPresetPortalRequest) String() string {
 func (*BatchEditArtifactPresetPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditArtifactPresetPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[84]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9924,7 +9835,7 @@ func (x *BatchEditArtifactPresetPortalRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use BatchEditArtifactPresetPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditArtifactPresetPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{84}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *BatchEditArtifactPresetPortalRequest) GetData() []*EditArtifactPresetPortalRequest {
@@ -9994,7 +9905,7 @@ type QueryArtifactPresetPortalRequest struct {
 
 func (x *QueryArtifactPresetPortalRequest) Reset() {
 	*x = QueryArtifactPresetPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[85]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10006,7 +9917,7 @@ func (x *QueryArtifactPresetPortalRequest) String() string {
 func (*QueryArtifactPresetPortalRequest) ProtoMessage() {}
 
 func (x *QueryArtifactPresetPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[85]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10019,7 +9930,7 @@ func (x *QueryArtifactPresetPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryArtifactPresetPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryArtifactPresetPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{85}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *QueryArtifactPresetPortalRequest) GetId() string {
@@ -10266,7 +10177,7 @@ type ListArtifactPresetPortalRequest struct {
 
 func (x *ListArtifactPresetPortalRequest) Reset() {
 	*x = ListArtifactPresetPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[86]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10278,7 +10189,7 @@ func (x *ListArtifactPresetPortalRequest) String() string {
 func (*ListArtifactPresetPortalRequest) ProtoMessage() {}
 
 func (x *ListArtifactPresetPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[86]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10291,7 +10202,7 @@ func (x *ListArtifactPresetPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListArtifactPresetPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListArtifactPresetPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{86}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ListArtifactPresetPortalRequest) GetId() string {
@@ -10511,7 +10422,7 @@ type ArtifactPresetPortalDetailReply struct {
 
 func (x *ArtifactPresetPortalDetailReply) Reset() {
 	*x = ArtifactPresetPortalDetailReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[87]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10523,7 +10434,7 @@ func (x *ArtifactPresetPortalDetailReply) String() string {
 func (*ArtifactPresetPortalDetailReply) ProtoMessage() {}
 
 func (x *ArtifactPresetPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[87]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10536,7 +10447,7 @@ func (x *ArtifactPresetPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactPresetPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ArtifactPresetPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{87}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ArtifactPresetPortalDetailReply) GetId() string {
@@ -10618,7 +10529,7 @@ type ArtifactPresetPortalMultiReply struct {
 
 func (x *ArtifactPresetPortalMultiReply) Reset() {
 	*x = ArtifactPresetPortalMultiReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[88]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10630,7 +10541,7 @@ func (x *ArtifactPresetPortalMultiReply) String() string {
 func (*ArtifactPresetPortalMultiReply) ProtoMessage() {}
 
 func (x *ArtifactPresetPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[88]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10643,7 +10554,7 @@ func (x *ArtifactPresetPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactPresetPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ArtifactPresetPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{88}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *ArtifactPresetPortalMultiReply) GetData() []*ArtifactPresetPortalDetailReply {
@@ -10666,7 +10577,7 @@ type ArtifactPresetPortalListReply struct {
 
 func (x *ArtifactPresetPortalListReply) Reset() {
 	*x = ArtifactPresetPortalListReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[89]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10678,7 +10589,7 @@ func (x *ArtifactPresetPortalListReply) String() string {
 func (*ArtifactPresetPortalListReply) ProtoMessage() {}
 
 func (x *ArtifactPresetPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[89]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10691,7 +10602,7 @@ func (x *ArtifactPresetPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactPresetPortalListReply.ProtoReflect.Descriptor instead.
 func (*ArtifactPresetPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{89}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ArtifactPresetPortalListReply) GetData() []*ArtifactPresetPortalDetailReply {
@@ -10761,7 +10672,7 @@ type AddArtifactProcessorDefinitionPortalRequest struct {
 
 func (x *AddArtifactProcessorDefinitionPortalRequest) Reset() {
 	*x = AddArtifactProcessorDefinitionPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[90]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10773,7 +10684,7 @@ func (x *AddArtifactProcessorDefinitionPortalRequest) String() string {
 func (*AddArtifactProcessorDefinitionPortalRequest) ProtoMessage() {}
 
 func (x *AddArtifactProcessorDefinitionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[90]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10786,7 +10697,7 @@ func (x *AddArtifactProcessorDefinitionPortalRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use AddArtifactProcessorDefinitionPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddArtifactProcessorDefinitionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{90}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *AddArtifactProcessorDefinitionPortalRequest) GetCode() string {
@@ -10882,7 +10793,7 @@ type BatchAddArtifactProcessorDefinitionPortalRequest struct {
 
 func (x *BatchAddArtifactProcessorDefinitionPortalRequest) Reset() {
 	*x = BatchAddArtifactProcessorDefinitionPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[91]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10894,7 +10805,7 @@ func (x *BatchAddArtifactProcessorDefinitionPortalRequest) String() string {
 func (*BatchAddArtifactProcessorDefinitionPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddArtifactProcessorDefinitionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[91]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10907,7 +10818,7 @@ func (x *BatchAddArtifactProcessorDefinitionPortalRequest) ProtoReflect() protor
 
 // Deprecated: Use BatchAddArtifactProcessorDefinitionPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddArtifactProcessorDefinitionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{91}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *BatchAddArtifactProcessorDefinitionPortalRequest) GetData() []*AddArtifactProcessorDefinitionPortalRequest {
@@ -10945,7 +10856,7 @@ type EditArtifactProcessorDefinitionPortalRequest struct {
 
 func (x *EditArtifactProcessorDefinitionPortalRequest) Reset() {
 	*x = EditArtifactProcessorDefinitionPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[92]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10957,7 +10868,7 @@ func (x *EditArtifactProcessorDefinitionPortalRequest) String() string {
 func (*EditArtifactProcessorDefinitionPortalRequest) ProtoMessage() {}
 
 func (x *EditArtifactProcessorDefinitionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[92]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10970,7 +10881,7 @@ func (x *EditArtifactProcessorDefinitionPortalRequest) ProtoReflect() protorefle
 
 // Deprecated: Use EditArtifactProcessorDefinitionPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditArtifactProcessorDefinitionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{92}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *EditArtifactProcessorDefinitionPortalRequest) GetId() string {
@@ -11052,7 +10963,7 @@ type BatchEditArtifactProcessorDefinitionPortalRequest struct {
 
 func (x *BatchEditArtifactProcessorDefinitionPortalRequest) Reset() {
 	*x = BatchEditArtifactProcessorDefinitionPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[93]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11064,7 +10975,7 @@ func (x *BatchEditArtifactProcessorDefinitionPortalRequest) String() string {
 func (*BatchEditArtifactProcessorDefinitionPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditArtifactProcessorDefinitionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[93]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11077,7 +10988,7 @@ func (x *BatchEditArtifactProcessorDefinitionPortalRequest) ProtoReflect() proto
 
 // Deprecated: Use BatchEditArtifactProcessorDefinitionPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditArtifactProcessorDefinitionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{93}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *BatchEditArtifactProcessorDefinitionPortalRequest) GetData() []*EditArtifactProcessorDefinitionPortalRequest {
@@ -11155,7 +11066,7 @@ type QueryArtifactProcessorDefinitionPortalRequest struct {
 
 func (x *QueryArtifactProcessorDefinitionPortalRequest) Reset() {
 	*x = QueryArtifactProcessorDefinitionPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[94]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11167,7 +11078,7 @@ func (x *QueryArtifactProcessorDefinitionPortalRequest) String() string {
 func (*QueryArtifactProcessorDefinitionPortalRequest) ProtoMessage() {}
 
 func (x *QueryArtifactProcessorDefinitionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[94]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11180,7 +11091,7 @@ func (x *QueryArtifactProcessorDefinitionPortalRequest) ProtoReflect() protorefl
 
 // Deprecated: Use QueryArtifactProcessorDefinitionPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryArtifactProcessorDefinitionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{94}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *QueryArtifactProcessorDefinitionPortalRequest) GetId() string {
@@ -11463,7 +11374,7 @@ type ListArtifactProcessorDefinitionPortalRequest struct {
 
 func (x *ListArtifactProcessorDefinitionPortalRequest) Reset() {
 	*x = ListArtifactProcessorDefinitionPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[95]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11475,7 +11386,7 @@ func (x *ListArtifactProcessorDefinitionPortalRequest) String() string {
 func (*ListArtifactProcessorDefinitionPortalRequest) ProtoMessage() {}
 
 func (x *ListArtifactProcessorDefinitionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[95]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11488,7 +11399,7 @@ func (x *ListArtifactProcessorDefinitionPortalRequest) ProtoReflect() protorefle
 
 // Deprecated: Use ListArtifactProcessorDefinitionPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListArtifactProcessorDefinitionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{95}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ListArtifactProcessorDefinitionPortalRequest) GetId() string {
@@ -11746,7 +11657,7 @@ type ArtifactProcessorDefinitionPortalDetailReply struct {
 
 func (x *ArtifactProcessorDefinitionPortalDetailReply) Reset() {
 	*x = ArtifactProcessorDefinitionPortalDetailReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[96]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11758,7 +11669,7 @@ func (x *ArtifactProcessorDefinitionPortalDetailReply) String() string {
 func (*ArtifactProcessorDefinitionPortalDetailReply) ProtoMessage() {}
 
 func (x *ArtifactProcessorDefinitionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[96]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11771,7 +11682,7 @@ func (x *ArtifactProcessorDefinitionPortalDetailReply) ProtoReflect() protorefle
 
 // Deprecated: Use ArtifactProcessorDefinitionPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ArtifactProcessorDefinitionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{96}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *ArtifactProcessorDefinitionPortalDetailReply) GetId() string {
@@ -11888,7 +11799,7 @@ type ArtifactProcessorDefinitionPortalMultiReply struct {
 
 func (x *ArtifactProcessorDefinitionPortalMultiReply) Reset() {
 	*x = ArtifactProcessorDefinitionPortalMultiReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[97]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11900,7 +11811,7 @@ func (x *ArtifactProcessorDefinitionPortalMultiReply) String() string {
 func (*ArtifactProcessorDefinitionPortalMultiReply) ProtoMessage() {}
 
 func (x *ArtifactProcessorDefinitionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[97]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11913,7 +11824,7 @@ func (x *ArtifactProcessorDefinitionPortalMultiReply) ProtoReflect() protoreflec
 
 // Deprecated: Use ArtifactProcessorDefinitionPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ArtifactProcessorDefinitionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{97}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *ArtifactProcessorDefinitionPortalMultiReply) GetData() []*ArtifactProcessorDefinitionPortalDetailReply {
@@ -11936,7 +11847,7 @@ type ArtifactProcessorDefinitionPortalListReply struct {
 
 func (x *ArtifactProcessorDefinitionPortalListReply) Reset() {
 	*x = ArtifactProcessorDefinitionPortalListReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[98]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11948,7 +11859,7 @@ func (x *ArtifactProcessorDefinitionPortalListReply) String() string {
 func (*ArtifactProcessorDefinitionPortalListReply) ProtoMessage() {}
 
 func (x *ArtifactProcessorDefinitionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[98]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11961,7 +11872,7 @@ func (x *ArtifactProcessorDefinitionPortalListReply) ProtoReflect() protoreflect
 
 // Deprecated: Use ArtifactProcessorDefinitionPortalListReply.ProtoReflect.Descriptor instead.
 func (*ArtifactProcessorDefinitionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{98}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *ArtifactProcessorDefinitionPortalListReply) GetData() []*ArtifactProcessorDefinitionPortalDetailReply {
@@ -12035,7 +11946,7 @@ type AddArtifactStorageProfilePortalRequest struct {
 
 func (x *AddArtifactStorageProfilePortalRequest) Reset() {
 	*x = AddArtifactStorageProfilePortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[99]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12047,7 +11958,7 @@ func (x *AddArtifactStorageProfilePortalRequest) String() string {
 func (*AddArtifactStorageProfilePortalRequest) ProtoMessage() {}
 
 func (x *AddArtifactStorageProfilePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[99]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12060,7 +11971,7 @@ func (x *AddArtifactStorageProfilePortalRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AddArtifactStorageProfilePortalRequest.ProtoReflect.Descriptor instead.
 func (*AddArtifactStorageProfilePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{99}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *AddArtifactStorageProfilePortalRequest) GetCode() string {
@@ -12170,7 +12081,7 @@ type BatchAddArtifactStorageProfilePortalRequest struct {
 
 func (x *BatchAddArtifactStorageProfilePortalRequest) Reset() {
 	*x = BatchAddArtifactStorageProfilePortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[100]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12182,7 +12093,7 @@ func (x *BatchAddArtifactStorageProfilePortalRequest) String() string {
 func (*BatchAddArtifactStorageProfilePortalRequest) ProtoMessage() {}
 
 func (x *BatchAddArtifactStorageProfilePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[100]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12195,7 +12106,7 @@ func (x *BatchAddArtifactStorageProfilePortalRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use BatchAddArtifactStorageProfilePortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddArtifactStorageProfilePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{100}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *BatchAddArtifactStorageProfilePortalRequest) GetData() []*AddArtifactStorageProfilePortalRequest {
@@ -12239,7 +12150,7 @@ type EditArtifactStorageProfilePortalRequest struct {
 
 func (x *EditArtifactStorageProfilePortalRequest) Reset() {
 	*x = EditArtifactStorageProfilePortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[101]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12251,7 +12162,7 @@ func (x *EditArtifactStorageProfilePortalRequest) String() string {
 func (*EditArtifactStorageProfilePortalRequest) ProtoMessage() {}
 
 func (x *EditArtifactStorageProfilePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[101]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12264,7 +12175,7 @@ func (x *EditArtifactStorageProfilePortalRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use EditArtifactStorageProfilePortalRequest.ProtoReflect.Descriptor instead.
 func (*EditArtifactStorageProfilePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{101}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *EditArtifactStorageProfilePortalRequest) GetId() string {
@@ -12367,7 +12278,7 @@ type BatchEditArtifactStorageProfilePortalRequest struct {
 
 func (x *BatchEditArtifactStorageProfilePortalRequest) Reset() {
 	*x = BatchEditArtifactStorageProfilePortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[102]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12379,7 +12290,7 @@ func (x *BatchEditArtifactStorageProfilePortalRequest) String() string {
 func (*BatchEditArtifactStorageProfilePortalRequest) ProtoMessage() {}
 
 func (x *BatchEditArtifactStorageProfilePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[102]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12392,7 +12303,7 @@ func (x *BatchEditArtifactStorageProfilePortalRequest) ProtoReflect() protorefle
 
 // Deprecated: Use BatchEditArtifactStorageProfilePortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditArtifactStorageProfilePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{102}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *BatchEditArtifactStorageProfilePortalRequest) GetData() []*EditArtifactStorageProfilePortalRequest {
@@ -12472,7 +12383,7 @@ type QueryArtifactStorageProfilePortalRequest struct {
 
 func (x *QueryArtifactStorageProfilePortalRequest) Reset() {
 	*x = QueryArtifactStorageProfilePortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[103]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12484,7 +12395,7 @@ func (x *QueryArtifactStorageProfilePortalRequest) String() string {
 func (*QueryArtifactStorageProfilePortalRequest) ProtoMessage() {}
 
 func (x *QueryArtifactStorageProfilePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[103]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12497,7 +12408,7 @@ func (x *QueryArtifactStorageProfilePortalRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use QueryArtifactStorageProfilePortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryArtifactStorageProfilePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{103}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *QueryArtifactStorageProfilePortalRequest) GetId() string {
@@ -12789,7 +12700,7 @@ type ListArtifactStorageProfilePortalRequest struct {
 
 func (x *ListArtifactStorageProfilePortalRequest) Reset() {
 	*x = ListArtifactStorageProfilePortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[104]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12801,7 +12712,7 @@ func (x *ListArtifactStorageProfilePortalRequest) String() string {
 func (*ListArtifactStorageProfilePortalRequest) ProtoMessage() {}
 
 func (x *ListArtifactStorageProfilePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[104]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12814,7 +12725,7 @@ func (x *ListArtifactStorageProfilePortalRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ListArtifactStorageProfilePortalRequest.ProtoReflect.Descriptor instead.
 func (*ListArtifactStorageProfilePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{104}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *ListArtifactStorageProfilePortalRequest) GetId() string {
@@ -13081,7 +12992,7 @@ type ArtifactStorageProfilePortalDetailReply struct {
 
 func (x *ArtifactStorageProfilePortalDetailReply) Reset() {
 	*x = ArtifactStorageProfilePortalDetailReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[105]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13093,7 +13004,7 @@ func (x *ArtifactStorageProfilePortalDetailReply) String() string {
 func (*ArtifactStorageProfilePortalDetailReply) ProtoMessage() {}
 
 func (x *ArtifactStorageProfilePortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[105]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13106,7 +13017,7 @@ func (x *ArtifactStorageProfilePortalDetailReply) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ArtifactStorageProfilePortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ArtifactStorageProfilePortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{105}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *ArtifactStorageProfilePortalDetailReply) GetId() string {
@@ -13230,7 +13141,7 @@ type ArtifactStorageProfilePortalMultiReply struct {
 
 func (x *ArtifactStorageProfilePortalMultiReply) Reset() {
 	*x = ArtifactStorageProfilePortalMultiReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[106]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13242,7 +13153,7 @@ func (x *ArtifactStorageProfilePortalMultiReply) String() string {
 func (*ArtifactStorageProfilePortalMultiReply) ProtoMessage() {}
 
 func (x *ArtifactStorageProfilePortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[106]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13255,7 +13166,7 @@ func (x *ArtifactStorageProfilePortalMultiReply) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ArtifactStorageProfilePortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ArtifactStorageProfilePortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{106}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *ArtifactStorageProfilePortalMultiReply) GetData() []*ArtifactStorageProfilePortalDetailReply {
@@ -13278,7 +13189,7 @@ type ArtifactStorageProfilePortalListReply struct {
 
 func (x *ArtifactStorageProfilePortalListReply) Reset() {
 	*x = ArtifactStorageProfilePortalListReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[107]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13290,7 +13201,7 @@ func (x *ArtifactStorageProfilePortalListReply) String() string {
 func (*ArtifactStorageProfilePortalListReply) ProtoMessage() {}
 
 func (x *ArtifactStorageProfilePortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[107]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13303,7 +13214,7 @@ func (x *ArtifactStorageProfilePortalListReply) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ArtifactStorageProfilePortalListReply.ProtoReflect.Descriptor instead.
 func (*ArtifactStorageProfilePortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{107}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *ArtifactStorageProfilePortalListReply) GetData() []*ArtifactStorageProfilePortalDetailReply {
@@ -13351,7 +13262,7 @@ type OneArtifactTaskPortalRequest struct {
 
 func (x *OneArtifactTaskPortalRequest) Reset() {
 	*x = OneArtifactTaskPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[108]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13363,7 +13274,7 @@ func (x *OneArtifactTaskPortalRequest) String() string {
 func (*OneArtifactTaskPortalRequest) ProtoMessage() {}
 
 func (x *OneArtifactTaskPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[108]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13376,7 +13287,7 @@ func (x *OneArtifactTaskPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneArtifactTaskPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneArtifactTaskPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{108}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *OneArtifactTaskPortalRequest) GetId() string {
@@ -13395,7 +13306,7 @@ type MultiArtifactTaskPortalRequest struct {
 
 func (x *MultiArtifactTaskPortalRequest) Reset() {
 	*x = MultiArtifactTaskPortalRequest{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[109]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13407,7 +13318,7 @@ func (x *MultiArtifactTaskPortalRequest) String() string {
 func (*MultiArtifactTaskPortalRequest) ProtoMessage() {}
 
 func (x *MultiArtifactTaskPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[109]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13420,7 +13331,7 @@ func (x *MultiArtifactTaskPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiArtifactTaskPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiArtifactTaskPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{109}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *MultiArtifactTaskPortalRequest) GetIds() []string {
@@ -13502,7 +13413,7 @@ type ArtifactTaskPortalDetailReply struct {
 
 func (x *ArtifactTaskPortalDetailReply) Reset() {
 	*x = ArtifactTaskPortalDetailReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[110]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13514,7 +13425,7 @@ func (x *ArtifactTaskPortalDetailReply) String() string {
 func (*ArtifactTaskPortalDetailReply) ProtoMessage() {}
 
 func (x *ArtifactTaskPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[110]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13527,7 +13438,7 @@ func (x *ArtifactTaskPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{110}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *ArtifactTaskPortalDetailReply) GetId() string {
@@ -13763,7 +13674,7 @@ type ArtifactTaskPortalMultiReply struct {
 
 func (x *ArtifactTaskPortalMultiReply) Reset() {
 	*x = ArtifactTaskPortalMultiReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[111]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13775,7 +13686,7 @@ func (x *ArtifactTaskPortalMultiReply) String() string {
 func (*ArtifactTaskPortalMultiReply) ProtoMessage() {}
 
 func (x *ArtifactTaskPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[111]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13788,7 +13699,7 @@ func (x *ArtifactTaskPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{111}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *ArtifactTaskPortalMultiReply) GetData() []*ArtifactTaskPortalDetailReply {
@@ -13811,7 +13722,7 @@ type ArtifactTaskPortalListReply struct {
 
 func (x *ArtifactTaskPortalListReply) Reset() {
 	*x = ArtifactTaskPortalListReply{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[112]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13823,7 +13734,7 @@ func (x *ArtifactTaskPortalListReply) String() string {
 func (*ArtifactTaskPortalListReply) ProtoMessage() {}
 
 func (x *ArtifactTaskPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[112]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13836,7 +13747,7 @@ func (x *ArtifactTaskPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskPortalListReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{112}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *ArtifactTaskPortalListReply) GetData() []*ArtifactTaskPortalDetailReply {
@@ -13949,7 +13860,7 @@ type CreateTaskResponse struct {
 
 func (x *CreateTaskResponse) Reset() {
 	*x = CreateTaskResponse{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[113]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13961,7 +13872,7 @@ func (x *CreateTaskResponse) String() string {
 func (*CreateTaskResponse) ProtoMessage() {}
 
 func (x *CreateTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[113]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13974,7 +13885,7 @@ func (x *CreateTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTaskResponse.ProtoReflect.Descriptor instead.
 func (*CreateTaskResponse) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{113}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *CreateTaskResponse) GetId() string {
@@ -14283,7 +14194,7 @@ type CreateVideoCompositionResponse struct {
 
 func (x *CreateVideoCompositionResponse) Reset() {
 	*x = CreateVideoCompositionResponse{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[114]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14295,7 +14206,7 @@ func (x *CreateVideoCompositionResponse) String() string {
 func (*CreateVideoCompositionResponse) ProtoMessage() {}
 
 func (x *CreateVideoCompositionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[114]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14308,7 +14219,7 @@ func (x *CreateVideoCompositionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateVideoCompositionResponse.ProtoReflect.Descriptor instead.
 func (*CreateVideoCompositionResponse) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{114}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *CreateVideoCompositionResponse) GetId() string {
@@ -14552,7 +14463,7 @@ type BatchGetTasksResponse struct {
 
 func (x *BatchGetTasksResponse) Reset() {
 	*x = BatchGetTasksResponse{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[115]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14564,7 +14475,7 @@ func (x *BatchGetTasksResponse) String() string {
 func (*BatchGetTasksResponse) ProtoMessage() {}
 
 func (x *BatchGetTasksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[115]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14577,7 +14488,7 @@ func (x *BatchGetTasksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetTasksResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetTasksResponse) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{115}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *BatchGetTasksResponse) GetData() []*ArtifactTaskDetailReply {
@@ -14662,7 +14573,7 @@ type RetryTaskResponse struct {
 
 func (x *RetryTaskResponse) Reset() {
 	*x = RetryTaskResponse{}
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[116]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14674,7 +14585,7 @@ func (x *RetryTaskResponse) String() string {
 func (*RetryTaskResponse) ProtoMessage() {}
 
 func (x *RetryTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[116]
+	mi := &file_base_artifact_v1_message_domain_auto_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14687,7 +14598,7 @@ func (x *RetryTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetryTaskResponse.ProtoReflect.Descriptor instead.
 func (*RetryTaskResponse) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{116}
+	return file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *RetryTaskResponse) GetId() string {
@@ -15528,11 +15439,7 @@ const file_base_artifact_v1_message_domain_auto_proto_rawDesc = "" +
 	" OneArtifactStorageProfileRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"@\n" +
 	"\"MultiArtifactStorageProfileRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"E\n" +
-	"&OneArtifactStorageProfileByCodeRequest\x12\x1b\n" +
-	"\x04code\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x04code\"J\n" +
-	"(MultiArtifactStorageProfileByCodeRequest\x12\x1e\n" +
-	"\x05codes\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x05codes\"\xfe\x05\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xfe\x05\n" +
 	" AddArtifactStorageProfileRequest\x12\x1e\n" +
 	"\x04code\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02(?R\x04code\x12\x1e\n" +
@@ -17008,7 +16915,7 @@ func file_base_artifact_v1_message_domain_auto_proto_rawDescGZIP() []byte {
 	return file_base_artifact_v1_message_domain_auto_proto_rawDescData
 }
 
-var file_base_artifact_v1_message_domain_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 117)
+var file_base_artifact_v1_message_domain_auto_proto_msgTypes = make([]protoimpl.MessageInfo, 115)
 var file_base_artifact_v1_message_domain_auto_proto_goTypes = []any{
 	(*ArtifactCallerPolicyDetailReply)(nil),                   // 0: base.artifact.v1.ArtifactCallerPolicyDetailReply
 	(*ArtifactCallerPolicyMultiReply)(nil),                    // 1: base.artifact.v1.ArtifactCallerPolicyMultiReply
@@ -17057,422 +16964,420 @@ var file_base_artifact_v1_message_domain_auto_proto_goTypes = []any{
 	(*ArtifactStorageProfileListReply)(nil),                   // 44: base.artifact.v1.ArtifactStorageProfileListReply
 	(*OneArtifactStorageProfileRequest)(nil),                  // 45: base.artifact.v1.OneArtifactStorageProfileRequest
 	(*MultiArtifactStorageProfileRequest)(nil),                // 46: base.artifact.v1.MultiArtifactStorageProfileRequest
-	(*OneArtifactStorageProfileByCodeRequest)(nil),            // 47: base.artifact.v1.OneArtifactStorageProfileByCodeRequest
-	(*MultiArtifactStorageProfileByCodeRequest)(nil),          // 48: base.artifact.v1.MultiArtifactStorageProfileByCodeRequest
-	(*AddArtifactStorageProfileRequest)(nil),                  // 49: base.artifact.v1.AddArtifactStorageProfileRequest
-	(*BatchAddArtifactStorageProfileRequest)(nil),             // 50: base.artifact.v1.BatchAddArtifactStorageProfileRequest
-	(*EditArtifactStorageProfileRequest)(nil),                 // 51: base.artifact.v1.EditArtifactStorageProfileRequest
-	(*BatchEditArtifactStorageProfileRequest)(nil),            // 52: base.artifact.v1.BatchEditArtifactStorageProfileRequest
-	(*QueryArtifactStorageProfileRequest)(nil),                // 53: base.artifact.v1.QueryArtifactStorageProfileRequest
-	(*ListArtifactStorageProfileRequest)(nil),                 // 54: base.artifact.v1.ListArtifactStorageProfileRequest
-	(*ArtifactTaskDetailReply)(nil),                           // 55: base.artifact.v1.ArtifactTaskDetailReply
-	(*ArtifactTaskMultiReply)(nil),                            // 56: base.artifact.v1.ArtifactTaskMultiReply
-	(*ArtifactTaskListReply)(nil),                             // 57: base.artifact.v1.ArtifactTaskListReply
-	(*OneArtifactTaskRequest)(nil),                            // 58: base.artifact.v1.OneArtifactTaskRequest
-	(*MultiArtifactTaskRequest)(nil),                          // 59: base.artifact.v1.MultiArtifactTaskRequest
-	(*ListArtifactTaskRequest)(nil),                           // 60: base.artifact.v1.ListArtifactTaskRequest
-	(*ListArtifactTaskCrossTenantRequest)(nil),                // 61: base.artifact.v1.ListArtifactTaskCrossTenantRequest
-	(*ArtifactTaskStageDetailReply)(nil),                      // 62: base.artifact.v1.ArtifactTaskStageDetailReply
-	(*ArtifactTaskStageMultiReply)(nil),                       // 63: base.artifact.v1.ArtifactTaskStageMultiReply
-	(*ArtifactTaskStageListReply)(nil),                        // 64: base.artifact.v1.ArtifactTaskStageListReply
-	(*OneArtifactTaskStageRequest)(nil),                       // 65: base.artifact.v1.OneArtifactTaskStageRequest
-	(*MultiArtifactTaskStageRequest)(nil),                     // 66: base.artifact.v1.MultiArtifactTaskStageRequest
-	(*AddArtifactCallerPolicyPortalRequest)(nil),              // 67: base.artifact.v1.AddArtifactCallerPolicyPortalRequest
-	(*BatchAddArtifactCallerPolicyPortalRequest)(nil),         // 68: base.artifact.v1.BatchAddArtifactCallerPolicyPortalRequest
-	(*EditArtifactCallerPolicyPortalRequest)(nil),             // 69: base.artifact.v1.EditArtifactCallerPolicyPortalRequest
-	(*BatchEditArtifactCallerPolicyPortalRequest)(nil),        // 70: base.artifact.v1.BatchEditArtifactCallerPolicyPortalRequest
-	(*QueryArtifactCallerPolicyPortalRequest)(nil),            // 71: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest
-	(*ListArtifactCallerPolicyPortalRequest)(nil),             // 72: base.artifact.v1.ListArtifactCallerPolicyPortalRequest
-	(*ArtifactCallerPolicyPortalDetailReply)(nil),             // 73: base.artifact.v1.ArtifactCallerPolicyPortalDetailReply
-	(*ArtifactCallerPolicyPortalMultiReply)(nil),              // 74: base.artifact.v1.ArtifactCallerPolicyPortalMultiReply
-	(*ArtifactCallerPolicyPortalListReply)(nil),               // 75: base.artifact.v1.ArtifactCallerPolicyPortalListReply
-	(*OneArtifactOutputPortalRequest)(nil),                    // 76: base.artifact.v1.OneArtifactOutputPortalRequest
-	(*MultiArtifactOutputPortalRequest)(nil),                  // 77: base.artifact.v1.MultiArtifactOutputPortalRequest
-	(*ArtifactOutputPortalDetailReply)(nil),                   // 78: base.artifact.v1.ArtifactOutputPortalDetailReply
-	(*ArtifactOutputPortalMultiReply)(nil),                    // 79: base.artifact.v1.ArtifactOutputPortalMultiReply
-	(*ArtifactOutputPortalListReply)(nil),                     // 80: base.artifact.v1.ArtifactOutputPortalListReply
-	(*AddArtifactPresetPortalRequest)(nil),                    // 81: base.artifact.v1.AddArtifactPresetPortalRequest
-	(*BatchAddArtifactPresetPortalRequest)(nil),               // 82: base.artifact.v1.BatchAddArtifactPresetPortalRequest
-	(*EditArtifactPresetPortalRequest)(nil),                   // 83: base.artifact.v1.EditArtifactPresetPortalRequest
-	(*BatchEditArtifactPresetPortalRequest)(nil),              // 84: base.artifact.v1.BatchEditArtifactPresetPortalRequest
-	(*QueryArtifactPresetPortalRequest)(nil),                  // 85: base.artifact.v1.QueryArtifactPresetPortalRequest
-	(*ListArtifactPresetPortalRequest)(nil),                   // 86: base.artifact.v1.ListArtifactPresetPortalRequest
-	(*ArtifactPresetPortalDetailReply)(nil),                   // 87: base.artifact.v1.ArtifactPresetPortalDetailReply
-	(*ArtifactPresetPortalMultiReply)(nil),                    // 88: base.artifact.v1.ArtifactPresetPortalMultiReply
-	(*ArtifactPresetPortalListReply)(nil),                     // 89: base.artifact.v1.ArtifactPresetPortalListReply
-	(*AddArtifactProcessorDefinitionPortalRequest)(nil),       // 90: base.artifact.v1.AddArtifactProcessorDefinitionPortalRequest
-	(*BatchAddArtifactProcessorDefinitionPortalRequest)(nil),  // 91: base.artifact.v1.BatchAddArtifactProcessorDefinitionPortalRequest
-	(*EditArtifactProcessorDefinitionPortalRequest)(nil),      // 92: base.artifact.v1.EditArtifactProcessorDefinitionPortalRequest
-	(*BatchEditArtifactProcessorDefinitionPortalRequest)(nil), // 93: base.artifact.v1.BatchEditArtifactProcessorDefinitionPortalRequest
-	(*QueryArtifactProcessorDefinitionPortalRequest)(nil),     // 94: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest
-	(*ListArtifactProcessorDefinitionPortalRequest)(nil),      // 95: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest
-	(*ArtifactProcessorDefinitionPortalDetailReply)(nil),      // 96: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply
-	(*ArtifactProcessorDefinitionPortalMultiReply)(nil),       // 97: base.artifact.v1.ArtifactProcessorDefinitionPortalMultiReply
-	(*ArtifactProcessorDefinitionPortalListReply)(nil),        // 98: base.artifact.v1.ArtifactProcessorDefinitionPortalListReply
-	(*AddArtifactStorageProfilePortalRequest)(nil),            // 99: base.artifact.v1.AddArtifactStorageProfilePortalRequest
-	(*BatchAddArtifactStorageProfilePortalRequest)(nil),       // 100: base.artifact.v1.BatchAddArtifactStorageProfilePortalRequest
-	(*EditArtifactStorageProfilePortalRequest)(nil),           // 101: base.artifact.v1.EditArtifactStorageProfilePortalRequest
-	(*BatchEditArtifactStorageProfilePortalRequest)(nil),      // 102: base.artifact.v1.BatchEditArtifactStorageProfilePortalRequest
-	(*QueryArtifactStorageProfilePortalRequest)(nil),          // 103: base.artifact.v1.QueryArtifactStorageProfilePortalRequest
-	(*ListArtifactStorageProfilePortalRequest)(nil),           // 104: base.artifact.v1.ListArtifactStorageProfilePortalRequest
-	(*ArtifactStorageProfilePortalDetailReply)(nil),           // 105: base.artifact.v1.ArtifactStorageProfilePortalDetailReply
-	(*ArtifactStorageProfilePortalMultiReply)(nil),            // 106: base.artifact.v1.ArtifactStorageProfilePortalMultiReply
-	(*ArtifactStorageProfilePortalListReply)(nil),             // 107: base.artifact.v1.ArtifactStorageProfilePortalListReply
-	(*OneArtifactTaskPortalRequest)(nil),                      // 108: base.artifact.v1.OneArtifactTaskPortalRequest
-	(*MultiArtifactTaskPortalRequest)(nil),                    // 109: base.artifact.v1.MultiArtifactTaskPortalRequest
-	(*ArtifactTaskPortalDetailReply)(nil),                     // 110: base.artifact.v1.ArtifactTaskPortalDetailReply
-	(*ArtifactTaskPortalMultiReply)(nil),                      // 111: base.artifact.v1.ArtifactTaskPortalMultiReply
-	(*ArtifactTaskPortalListReply)(nil),                       // 112: base.artifact.v1.ArtifactTaskPortalListReply
-	(*CreateTaskResponse)(nil),                                // 113: base.artifact.v1.CreateTaskResponse
-	(*CreateVideoCompositionResponse)(nil),                    // 114: base.artifact.v1.CreateVideoCompositionResponse
-	(*BatchGetTasksResponse)(nil),                             // 115: base.artifact.v1.BatchGetTasksResponse
-	(*RetryTaskResponse)(nil),                                 // 116: base.artifact.v1.RetryTaskResponse
-	(*timestamppb.Timestamp)(nil),                             // 117: google.protobuf.Timestamp
-	(*v1.SortOrder)(nil),                                      // 118: apicommon.v1.SortOrder
-	(*structpb.Struct)(nil),                                   // 119: google.protobuf.Struct
+	(*AddArtifactStorageProfileRequest)(nil),                  // 47: base.artifact.v1.AddArtifactStorageProfileRequest
+	(*BatchAddArtifactStorageProfileRequest)(nil),             // 48: base.artifact.v1.BatchAddArtifactStorageProfileRequest
+	(*EditArtifactStorageProfileRequest)(nil),                 // 49: base.artifact.v1.EditArtifactStorageProfileRequest
+	(*BatchEditArtifactStorageProfileRequest)(nil),            // 50: base.artifact.v1.BatchEditArtifactStorageProfileRequest
+	(*QueryArtifactStorageProfileRequest)(nil),                // 51: base.artifact.v1.QueryArtifactStorageProfileRequest
+	(*ListArtifactStorageProfileRequest)(nil),                 // 52: base.artifact.v1.ListArtifactStorageProfileRequest
+	(*ArtifactTaskDetailReply)(nil),                           // 53: base.artifact.v1.ArtifactTaskDetailReply
+	(*ArtifactTaskMultiReply)(nil),                            // 54: base.artifact.v1.ArtifactTaskMultiReply
+	(*ArtifactTaskListReply)(nil),                             // 55: base.artifact.v1.ArtifactTaskListReply
+	(*OneArtifactTaskRequest)(nil),                            // 56: base.artifact.v1.OneArtifactTaskRequest
+	(*MultiArtifactTaskRequest)(nil),                          // 57: base.artifact.v1.MultiArtifactTaskRequest
+	(*ListArtifactTaskRequest)(nil),                           // 58: base.artifact.v1.ListArtifactTaskRequest
+	(*ListArtifactTaskCrossTenantRequest)(nil),                // 59: base.artifact.v1.ListArtifactTaskCrossTenantRequest
+	(*ArtifactTaskStageDetailReply)(nil),                      // 60: base.artifact.v1.ArtifactTaskStageDetailReply
+	(*ArtifactTaskStageMultiReply)(nil),                       // 61: base.artifact.v1.ArtifactTaskStageMultiReply
+	(*ArtifactTaskStageListReply)(nil),                        // 62: base.artifact.v1.ArtifactTaskStageListReply
+	(*OneArtifactTaskStageRequest)(nil),                       // 63: base.artifact.v1.OneArtifactTaskStageRequest
+	(*MultiArtifactTaskStageRequest)(nil),                     // 64: base.artifact.v1.MultiArtifactTaskStageRequest
+	(*AddArtifactCallerPolicyPortalRequest)(nil),              // 65: base.artifact.v1.AddArtifactCallerPolicyPortalRequest
+	(*BatchAddArtifactCallerPolicyPortalRequest)(nil),         // 66: base.artifact.v1.BatchAddArtifactCallerPolicyPortalRequest
+	(*EditArtifactCallerPolicyPortalRequest)(nil),             // 67: base.artifact.v1.EditArtifactCallerPolicyPortalRequest
+	(*BatchEditArtifactCallerPolicyPortalRequest)(nil),        // 68: base.artifact.v1.BatchEditArtifactCallerPolicyPortalRequest
+	(*QueryArtifactCallerPolicyPortalRequest)(nil),            // 69: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest
+	(*ListArtifactCallerPolicyPortalRequest)(nil),             // 70: base.artifact.v1.ListArtifactCallerPolicyPortalRequest
+	(*ArtifactCallerPolicyPortalDetailReply)(nil),             // 71: base.artifact.v1.ArtifactCallerPolicyPortalDetailReply
+	(*ArtifactCallerPolicyPortalMultiReply)(nil),              // 72: base.artifact.v1.ArtifactCallerPolicyPortalMultiReply
+	(*ArtifactCallerPolicyPortalListReply)(nil),               // 73: base.artifact.v1.ArtifactCallerPolicyPortalListReply
+	(*OneArtifactOutputPortalRequest)(nil),                    // 74: base.artifact.v1.OneArtifactOutputPortalRequest
+	(*MultiArtifactOutputPortalRequest)(nil),                  // 75: base.artifact.v1.MultiArtifactOutputPortalRequest
+	(*ArtifactOutputPortalDetailReply)(nil),                   // 76: base.artifact.v1.ArtifactOutputPortalDetailReply
+	(*ArtifactOutputPortalMultiReply)(nil),                    // 77: base.artifact.v1.ArtifactOutputPortalMultiReply
+	(*ArtifactOutputPortalListReply)(nil),                     // 78: base.artifact.v1.ArtifactOutputPortalListReply
+	(*AddArtifactPresetPortalRequest)(nil),                    // 79: base.artifact.v1.AddArtifactPresetPortalRequest
+	(*BatchAddArtifactPresetPortalRequest)(nil),               // 80: base.artifact.v1.BatchAddArtifactPresetPortalRequest
+	(*EditArtifactPresetPortalRequest)(nil),                   // 81: base.artifact.v1.EditArtifactPresetPortalRequest
+	(*BatchEditArtifactPresetPortalRequest)(nil),              // 82: base.artifact.v1.BatchEditArtifactPresetPortalRequest
+	(*QueryArtifactPresetPortalRequest)(nil),                  // 83: base.artifact.v1.QueryArtifactPresetPortalRequest
+	(*ListArtifactPresetPortalRequest)(nil),                   // 84: base.artifact.v1.ListArtifactPresetPortalRequest
+	(*ArtifactPresetPortalDetailReply)(nil),                   // 85: base.artifact.v1.ArtifactPresetPortalDetailReply
+	(*ArtifactPresetPortalMultiReply)(nil),                    // 86: base.artifact.v1.ArtifactPresetPortalMultiReply
+	(*ArtifactPresetPortalListReply)(nil),                     // 87: base.artifact.v1.ArtifactPresetPortalListReply
+	(*AddArtifactProcessorDefinitionPortalRequest)(nil),       // 88: base.artifact.v1.AddArtifactProcessorDefinitionPortalRequest
+	(*BatchAddArtifactProcessorDefinitionPortalRequest)(nil),  // 89: base.artifact.v1.BatchAddArtifactProcessorDefinitionPortalRequest
+	(*EditArtifactProcessorDefinitionPortalRequest)(nil),      // 90: base.artifact.v1.EditArtifactProcessorDefinitionPortalRequest
+	(*BatchEditArtifactProcessorDefinitionPortalRequest)(nil), // 91: base.artifact.v1.BatchEditArtifactProcessorDefinitionPortalRequest
+	(*QueryArtifactProcessorDefinitionPortalRequest)(nil),     // 92: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest
+	(*ListArtifactProcessorDefinitionPortalRequest)(nil),      // 93: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest
+	(*ArtifactProcessorDefinitionPortalDetailReply)(nil),      // 94: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply
+	(*ArtifactProcessorDefinitionPortalMultiReply)(nil),       // 95: base.artifact.v1.ArtifactProcessorDefinitionPortalMultiReply
+	(*ArtifactProcessorDefinitionPortalListReply)(nil),        // 96: base.artifact.v1.ArtifactProcessorDefinitionPortalListReply
+	(*AddArtifactStorageProfilePortalRequest)(nil),            // 97: base.artifact.v1.AddArtifactStorageProfilePortalRequest
+	(*BatchAddArtifactStorageProfilePortalRequest)(nil),       // 98: base.artifact.v1.BatchAddArtifactStorageProfilePortalRequest
+	(*EditArtifactStorageProfilePortalRequest)(nil),           // 99: base.artifact.v1.EditArtifactStorageProfilePortalRequest
+	(*BatchEditArtifactStorageProfilePortalRequest)(nil),      // 100: base.artifact.v1.BatchEditArtifactStorageProfilePortalRequest
+	(*QueryArtifactStorageProfilePortalRequest)(nil),          // 101: base.artifact.v1.QueryArtifactStorageProfilePortalRequest
+	(*ListArtifactStorageProfilePortalRequest)(nil),           // 102: base.artifact.v1.ListArtifactStorageProfilePortalRequest
+	(*ArtifactStorageProfilePortalDetailReply)(nil),           // 103: base.artifact.v1.ArtifactStorageProfilePortalDetailReply
+	(*ArtifactStorageProfilePortalMultiReply)(nil),            // 104: base.artifact.v1.ArtifactStorageProfilePortalMultiReply
+	(*ArtifactStorageProfilePortalListReply)(nil),             // 105: base.artifact.v1.ArtifactStorageProfilePortalListReply
+	(*OneArtifactTaskPortalRequest)(nil),                      // 106: base.artifact.v1.OneArtifactTaskPortalRequest
+	(*MultiArtifactTaskPortalRequest)(nil),                    // 107: base.artifact.v1.MultiArtifactTaskPortalRequest
+	(*ArtifactTaskPortalDetailReply)(nil),                     // 108: base.artifact.v1.ArtifactTaskPortalDetailReply
+	(*ArtifactTaskPortalMultiReply)(nil),                      // 109: base.artifact.v1.ArtifactTaskPortalMultiReply
+	(*ArtifactTaskPortalListReply)(nil),                       // 110: base.artifact.v1.ArtifactTaskPortalListReply
+	(*CreateTaskResponse)(nil),                                // 111: base.artifact.v1.CreateTaskResponse
+	(*CreateVideoCompositionResponse)(nil),                    // 112: base.artifact.v1.CreateVideoCompositionResponse
+	(*BatchGetTasksResponse)(nil),                             // 113: base.artifact.v1.BatchGetTasksResponse
+	(*RetryTaskResponse)(nil),                                 // 114: base.artifact.v1.RetryTaskResponse
+	(*timestamppb.Timestamp)(nil),                             // 115: google.protobuf.Timestamp
+	(*v1.SortOrder)(nil),                                      // 116: apicommon.v1.SortOrder
+	(*structpb.Struct)(nil),                                   // 117: google.protobuf.Struct
 }
 var file_base_artifact_v1_message_domain_auto_proto_depIdxs = []int32{
-	117, // 0: base.artifact.v1.ArtifactCallerPolicyDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	117, // 1: base.artifact.v1.ArtifactCallerPolicyDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	115, // 0: base.artifact.v1.ArtifactCallerPolicyDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 1: base.artifact.v1.ArtifactCallerPolicyDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	0,   // 2: base.artifact.v1.ArtifactCallerPolicyMultiReply.data:type_name -> base.artifact.v1.ArtifactCallerPolicyDetailReply
 	0,   // 3: base.artifact.v1.ArtifactCallerPolicyListReply.data:type_name -> base.artifact.v1.ArtifactCallerPolicyDetailReply
 	7,   // 4: base.artifact.v1.BatchAddArtifactCallerPolicyRequest.data:type_name -> base.artifact.v1.AddArtifactCallerPolicyRequest
 	9,   // 5: base.artifact.v1.BatchEditArtifactCallerPolicyRequest.data:type_name -> base.artifact.v1.EditArtifactCallerPolicyRequest
-	117, // 6: base.artifact.v1.QueryArtifactCallerPolicyRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 7: base.artifact.v1.QueryArtifactCallerPolicyRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 8: base.artifact.v1.QueryArtifactCallerPolicyRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 9: base.artifact.v1.QueryArtifactCallerPolicyRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 10: base.artifact.v1.QueryArtifactCallerPolicyRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 11: base.artifact.v1.QueryArtifactCallerPolicyRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 12: base.artifact.v1.QueryArtifactCallerPolicyRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 13: base.artifact.v1.QueryArtifactCallerPolicyRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 14: base.artifact.v1.QueryArtifactCallerPolicyRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 15: base.artifact.v1.QueryArtifactCallerPolicyRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 16: base.artifact.v1.QueryArtifactCallerPolicyRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 17: base.artifact.v1.ListArtifactCallerPolicyRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 18: base.artifact.v1.ListArtifactCallerPolicyRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 19: base.artifact.v1.ListArtifactCallerPolicyRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 20: base.artifact.v1.ListArtifactCallerPolicyRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 21: base.artifact.v1.ListArtifactCallerPolicyRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 22: base.artifact.v1.ListArtifactCallerPolicyRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 23: base.artifact.v1.ListArtifactCallerPolicyRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 24: base.artifact.v1.ListArtifactCallerPolicyRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 25: base.artifact.v1.ListArtifactCallerPolicyRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 26: base.artifact.v1.ListArtifactCallerPolicyRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 27: base.artifact.v1.ListArtifactCallerPolicyRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	119, // 28: base.artifact.v1.ArtifactOutputDetailReply.metadata:type_name -> google.protobuf.Struct
-	117, // 29: base.artifact.v1.ArtifactOutputDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 6: base.artifact.v1.QueryArtifactCallerPolicyRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 7: base.artifact.v1.QueryArtifactCallerPolicyRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 8: base.artifact.v1.QueryArtifactCallerPolicyRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 9: base.artifact.v1.QueryArtifactCallerPolicyRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 10: base.artifact.v1.QueryArtifactCallerPolicyRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 11: base.artifact.v1.QueryArtifactCallerPolicyRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 12: base.artifact.v1.QueryArtifactCallerPolicyRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 13: base.artifact.v1.QueryArtifactCallerPolicyRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 14: base.artifact.v1.QueryArtifactCallerPolicyRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 15: base.artifact.v1.QueryArtifactCallerPolicyRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 16: base.artifact.v1.QueryArtifactCallerPolicyRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 17: base.artifact.v1.ListArtifactCallerPolicyRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 18: base.artifact.v1.ListArtifactCallerPolicyRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 19: base.artifact.v1.ListArtifactCallerPolicyRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 20: base.artifact.v1.ListArtifactCallerPolicyRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 21: base.artifact.v1.ListArtifactCallerPolicyRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 22: base.artifact.v1.ListArtifactCallerPolicyRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 23: base.artifact.v1.ListArtifactCallerPolicyRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 24: base.artifact.v1.ListArtifactCallerPolicyRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 25: base.artifact.v1.ListArtifactCallerPolicyRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 26: base.artifact.v1.ListArtifactCallerPolicyRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 27: base.artifact.v1.ListArtifactCallerPolicyRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	117, // 28: base.artifact.v1.ArtifactOutputDetailReply.metadata:type_name -> google.protobuf.Struct
+	115, // 29: base.artifact.v1.ArtifactOutputDetailReply.create_time:type_name -> google.protobuf.Timestamp
 	13,  // 30: base.artifact.v1.ArtifactOutputMultiReply.data:type_name -> base.artifact.v1.ArtifactOutputDetailReply
 	13,  // 31: base.artifact.v1.ArtifactOutputListReply.data:type_name -> base.artifact.v1.ArtifactOutputDetailReply
-	119, // 32: base.artifact.v1.ArtifactPresetDetailReply.parameters:type_name -> google.protobuf.Struct
-	117, // 33: base.artifact.v1.ArtifactPresetDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	117, // 34: base.artifact.v1.ArtifactPresetDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	117, // 32: base.artifact.v1.ArtifactPresetDetailReply.parameters:type_name -> google.protobuf.Struct
+	115, // 33: base.artifact.v1.ArtifactPresetDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 34: base.artifact.v1.ArtifactPresetDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	18,  // 35: base.artifact.v1.ArtifactPresetMultiReply.data:type_name -> base.artifact.v1.ArtifactPresetDetailReply
 	18,  // 36: base.artifact.v1.ArtifactPresetListReply.data:type_name -> base.artifact.v1.ArtifactPresetDetailReply
-	119, // 37: base.artifact.v1.AddArtifactPresetRequest.parameters:type_name -> google.protobuf.Struct
+	117, // 37: base.artifact.v1.AddArtifactPresetRequest.parameters:type_name -> google.protobuf.Struct
 	25,  // 38: base.artifact.v1.BatchAddArtifactPresetRequest.data:type_name -> base.artifact.v1.AddArtifactPresetRequest
-	119, // 39: base.artifact.v1.EditArtifactPresetRequest.parameters:type_name -> google.protobuf.Struct
+	117, // 39: base.artifact.v1.EditArtifactPresetRequest.parameters:type_name -> google.protobuf.Struct
 	27,  // 40: base.artifact.v1.BatchEditArtifactPresetRequest.data:type_name -> base.artifact.v1.EditArtifactPresetRequest
-	117, // 41: base.artifact.v1.QueryArtifactPresetRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 42: base.artifact.v1.QueryArtifactPresetRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 43: base.artifact.v1.QueryArtifactPresetRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 44: base.artifact.v1.QueryArtifactPresetRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 45: base.artifact.v1.QueryArtifactPresetRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 46: base.artifact.v1.QueryArtifactPresetRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 47: base.artifact.v1.QueryArtifactPresetRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 48: base.artifact.v1.QueryArtifactPresetRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 49: base.artifact.v1.QueryArtifactPresetRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 50: base.artifact.v1.QueryArtifactPresetRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 51: base.artifact.v1.QueryArtifactPresetRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 52: base.artifact.v1.ListArtifactPresetRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 53: base.artifact.v1.ListArtifactPresetRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 54: base.artifact.v1.ListArtifactPresetRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 55: base.artifact.v1.ListArtifactPresetRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 56: base.artifact.v1.ListArtifactPresetRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 57: base.artifact.v1.ListArtifactPresetRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 58: base.artifact.v1.ListArtifactPresetRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 59: base.artifact.v1.ListArtifactPresetRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 60: base.artifact.v1.ListArtifactPresetRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 61: base.artifact.v1.ListArtifactPresetRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 62: base.artifact.v1.ListArtifactPresetRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	119, // 63: base.artifact.v1.ArtifactProcessorDefinitionDetailReply.input_schema:type_name -> google.protobuf.Struct
-	119, // 64: base.artifact.v1.ArtifactProcessorDefinitionDetailReply.output_schema:type_name -> google.protobuf.Struct
-	119, // 65: base.artifact.v1.ArtifactProcessorDefinitionDetailReply.capabilities:type_name -> google.protobuf.Struct
-	117, // 66: base.artifact.v1.ArtifactProcessorDefinitionDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	117, // 67: base.artifact.v1.ArtifactProcessorDefinitionDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	115, // 41: base.artifact.v1.QueryArtifactPresetRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 42: base.artifact.v1.QueryArtifactPresetRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 43: base.artifact.v1.QueryArtifactPresetRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 44: base.artifact.v1.QueryArtifactPresetRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 45: base.artifact.v1.QueryArtifactPresetRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 46: base.artifact.v1.QueryArtifactPresetRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 47: base.artifact.v1.QueryArtifactPresetRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 48: base.artifact.v1.QueryArtifactPresetRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 49: base.artifact.v1.QueryArtifactPresetRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 50: base.artifact.v1.QueryArtifactPresetRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 51: base.artifact.v1.QueryArtifactPresetRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 52: base.artifact.v1.ListArtifactPresetRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 53: base.artifact.v1.ListArtifactPresetRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 54: base.artifact.v1.ListArtifactPresetRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 55: base.artifact.v1.ListArtifactPresetRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 56: base.artifact.v1.ListArtifactPresetRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 57: base.artifact.v1.ListArtifactPresetRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 58: base.artifact.v1.ListArtifactPresetRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 59: base.artifact.v1.ListArtifactPresetRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 60: base.artifact.v1.ListArtifactPresetRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 61: base.artifact.v1.ListArtifactPresetRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 62: base.artifact.v1.ListArtifactPresetRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	117, // 63: base.artifact.v1.ArtifactProcessorDefinitionDetailReply.input_schema:type_name -> google.protobuf.Struct
+	117, // 64: base.artifact.v1.ArtifactProcessorDefinitionDetailReply.output_schema:type_name -> google.protobuf.Struct
+	117, // 65: base.artifact.v1.ArtifactProcessorDefinitionDetailReply.capabilities:type_name -> google.protobuf.Struct
+	115, // 66: base.artifact.v1.ArtifactProcessorDefinitionDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 67: base.artifact.v1.ArtifactProcessorDefinitionDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	31,  // 68: base.artifact.v1.ArtifactProcessorDefinitionMultiReply.data:type_name -> base.artifact.v1.ArtifactProcessorDefinitionDetailReply
 	31,  // 69: base.artifact.v1.ArtifactProcessorDefinitionListReply.data:type_name -> base.artifact.v1.ArtifactProcessorDefinitionDetailReply
-	119, // 70: base.artifact.v1.AddArtifactProcessorDefinitionRequest.input_schema:type_name -> google.protobuf.Struct
-	119, // 71: base.artifact.v1.AddArtifactProcessorDefinitionRequest.output_schema:type_name -> google.protobuf.Struct
-	119, // 72: base.artifact.v1.AddArtifactProcessorDefinitionRequest.capabilities:type_name -> google.protobuf.Struct
+	117, // 70: base.artifact.v1.AddArtifactProcessorDefinitionRequest.input_schema:type_name -> google.protobuf.Struct
+	117, // 71: base.artifact.v1.AddArtifactProcessorDefinitionRequest.output_schema:type_name -> google.protobuf.Struct
+	117, // 72: base.artifact.v1.AddArtifactProcessorDefinitionRequest.capabilities:type_name -> google.protobuf.Struct
 	36,  // 73: base.artifact.v1.BatchAddArtifactProcessorDefinitionRequest.data:type_name -> base.artifact.v1.AddArtifactProcessorDefinitionRequest
-	119, // 74: base.artifact.v1.EditArtifactProcessorDefinitionRequest.input_schema:type_name -> google.protobuf.Struct
-	119, // 75: base.artifact.v1.EditArtifactProcessorDefinitionRequest.output_schema:type_name -> google.protobuf.Struct
-	119, // 76: base.artifact.v1.EditArtifactProcessorDefinitionRequest.capabilities:type_name -> google.protobuf.Struct
+	117, // 74: base.artifact.v1.EditArtifactProcessorDefinitionRequest.input_schema:type_name -> google.protobuf.Struct
+	117, // 75: base.artifact.v1.EditArtifactProcessorDefinitionRequest.output_schema:type_name -> google.protobuf.Struct
+	117, // 76: base.artifact.v1.EditArtifactProcessorDefinitionRequest.capabilities:type_name -> google.protobuf.Struct
 	38,  // 77: base.artifact.v1.BatchEditArtifactProcessorDefinitionRequest.data:type_name -> base.artifact.v1.EditArtifactProcessorDefinitionRequest
-	117, // 78: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 79: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 80: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 81: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 82: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 83: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 84: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 85: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 86: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 87: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 88: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 89: base.artifact.v1.ListArtifactProcessorDefinitionRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 90: base.artifact.v1.ListArtifactProcessorDefinitionRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 91: base.artifact.v1.ListArtifactProcessorDefinitionRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 92: base.artifact.v1.ListArtifactProcessorDefinitionRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 93: base.artifact.v1.ListArtifactProcessorDefinitionRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 94: base.artifact.v1.ListArtifactProcessorDefinitionRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 95: base.artifact.v1.ListArtifactProcessorDefinitionRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 96: base.artifact.v1.ListArtifactProcessorDefinitionRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 97: base.artifact.v1.ListArtifactProcessorDefinitionRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 98: base.artifact.v1.ListArtifactProcessorDefinitionRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 99: base.artifact.v1.ListArtifactProcessorDefinitionRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 100: base.artifact.v1.ArtifactStorageProfileDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	117, // 101: base.artifact.v1.ArtifactStorageProfileDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	115, // 78: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 79: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 80: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 81: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 82: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 83: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 84: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 85: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 86: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 87: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 88: base.artifact.v1.QueryArtifactProcessorDefinitionRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 89: base.artifact.v1.ListArtifactProcessorDefinitionRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 90: base.artifact.v1.ListArtifactProcessorDefinitionRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 91: base.artifact.v1.ListArtifactProcessorDefinitionRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 92: base.artifact.v1.ListArtifactProcessorDefinitionRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 93: base.artifact.v1.ListArtifactProcessorDefinitionRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 94: base.artifact.v1.ListArtifactProcessorDefinitionRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 95: base.artifact.v1.ListArtifactProcessorDefinitionRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 96: base.artifact.v1.ListArtifactProcessorDefinitionRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 97: base.artifact.v1.ListArtifactProcessorDefinitionRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 98: base.artifact.v1.ListArtifactProcessorDefinitionRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 99: base.artifact.v1.ListArtifactProcessorDefinitionRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 100: base.artifact.v1.ArtifactStorageProfileDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 101: base.artifact.v1.ArtifactStorageProfileDetailReply.update_time:type_name -> google.protobuf.Timestamp
 	42,  // 102: base.artifact.v1.ArtifactStorageProfileMultiReply.data:type_name -> base.artifact.v1.ArtifactStorageProfileDetailReply
 	42,  // 103: base.artifact.v1.ArtifactStorageProfileListReply.data:type_name -> base.artifact.v1.ArtifactStorageProfileDetailReply
-	49,  // 104: base.artifact.v1.BatchAddArtifactStorageProfileRequest.data:type_name -> base.artifact.v1.AddArtifactStorageProfileRequest
-	51,  // 105: base.artifact.v1.BatchEditArtifactStorageProfileRequest.data:type_name -> base.artifact.v1.EditArtifactStorageProfileRequest
-	117, // 106: base.artifact.v1.QueryArtifactStorageProfileRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 107: base.artifact.v1.QueryArtifactStorageProfileRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 108: base.artifact.v1.QueryArtifactStorageProfileRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 109: base.artifact.v1.QueryArtifactStorageProfileRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 110: base.artifact.v1.QueryArtifactStorageProfileRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 111: base.artifact.v1.QueryArtifactStorageProfileRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 112: base.artifact.v1.QueryArtifactStorageProfileRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 113: base.artifact.v1.QueryArtifactStorageProfileRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 114: base.artifact.v1.QueryArtifactStorageProfileRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 115: base.artifact.v1.QueryArtifactStorageProfileRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 116: base.artifact.v1.QueryArtifactStorageProfileRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 117: base.artifact.v1.ListArtifactStorageProfileRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 118: base.artifact.v1.ListArtifactStorageProfileRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 119: base.artifact.v1.ListArtifactStorageProfileRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 120: base.artifact.v1.ListArtifactStorageProfileRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 121: base.artifact.v1.ListArtifactStorageProfileRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 122: base.artifact.v1.ListArtifactStorageProfileRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 123: base.artifact.v1.ListArtifactStorageProfileRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 124: base.artifact.v1.ListArtifactStorageProfileRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 125: base.artifact.v1.ListArtifactStorageProfileRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 126: base.artifact.v1.ListArtifactStorageProfileRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 127: base.artifact.v1.ListArtifactStorageProfileRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	119, // 128: base.artifact.v1.ArtifactTaskDetailReply.source_object:type_name -> google.protobuf.Struct
-	119, // 129: base.artifact.v1.ArtifactTaskDetailReply.parameters:type_name -> google.protobuf.Struct
-	117, // 130: base.artifact.v1.ArtifactTaskDetailReply.started_at:type_name -> google.protobuf.Timestamp
-	117, // 131: base.artifact.v1.ArtifactTaskDetailReply.finished_at:type_name -> google.protobuf.Timestamp
-	117, // 132: base.artifact.v1.ArtifactTaskDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	117, // 133: base.artifact.v1.ArtifactTaskDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	55,  // 134: base.artifact.v1.ArtifactTaskMultiReply.data:type_name -> base.artifact.v1.ArtifactTaskDetailReply
-	55,  // 135: base.artifact.v1.ArtifactTaskListReply.data:type_name -> base.artifact.v1.ArtifactTaskDetailReply
-	117, // 136: base.artifact.v1.ListArtifactTaskRequest.started_at:type_name -> google.protobuf.Timestamp
-	117, // 137: base.artifact.v1.ListArtifactTaskRequest.finished_at:type_name -> google.protobuf.Timestamp
-	117, // 138: base.artifact.v1.ListArtifactTaskRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 139: base.artifact.v1.ListArtifactTaskRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 140: base.artifact.v1.ListArtifactTaskRequest.started_at_gt:type_name -> google.protobuf.Timestamp
-	117, // 141: base.artifact.v1.ListArtifactTaskRequest.started_at_gte:type_name -> google.protobuf.Timestamp
-	117, // 142: base.artifact.v1.ListArtifactTaskRequest.started_at_lt:type_name -> google.protobuf.Timestamp
-	117, // 143: base.artifact.v1.ListArtifactTaskRequest.started_at_lte:type_name -> google.protobuf.Timestamp
-	117, // 144: base.artifact.v1.ListArtifactTaskRequest.finished_at_gt:type_name -> google.protobuf.Timestamp
-	117, // 145: base.artifact.v1.ListArtifactTaskRequest.finished_at_gte:type_name -> google.protobuf.Timestamp
-	117, // 146: base.artifact.v1.ListArtifactTaskRequest.finished_at_lt:type_name -> google.protobuf.Timestamp
-	117, // 147: base.artifact.v1.ListArtifactTaskRequest.finished_at_lte:type_name -> google.protobuf.Timestamp
-	117, // 148: base.artifact.v1.ListArtifactTaskRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 149: base.artifact.v1.ListArtifactTaskRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 150: base.artifact.v1.ListArtifactTaskRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 151: base.artifact.v1.ListArtifactTaskRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 152: base.artifact.v1.ListArtifactTaskRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 153: base.artifact.v1.ListArtifactTaskRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 154: base.artifact.v1.ListArtifactTaskRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 155: base.artifact.v1.ListArtifactTaskRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 156: base.artifact.v1.ListArtifactTaskRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 157: base.artifact.v1.ListArtifactTaskCrossTenantRequest.started_at:type_name -> google.protobuf.Timestamp
-	117, // 158: base.artifact.v1.ListArtifactTaskCrossTenantRequest.finished_at:type_name -> google.protobuf.Timestamp
-	117, // 159: base.artifact.v1.ListArtifactTaskCrossTenantRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 160: base.artifact.v1.ListArtifactTaskCrossTenantRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 161: base.artifact.v1.ListArtifactTaskCrossTenantRequest.started_at_gt:type_name -> google.protobuf.Timestamp
-	117, // 162: base.artifact.v1.ListArtifactTaskCrossTenantRequest.started_at_gte:type_name -> google.protobuf.Timestamp
-	117, // 163: base.artifact.v1.ListArtifactTaskCrossTenantRequest.started_at_lt:type_name -> google.protobuf.Timestamp
-	117, // 164: base.artifact.v1.ListArtifactTaskCrossTenantRequest.started_at_lte:type_name -> google.protobuf.Timestamp
-	117, // 165: base.artifact.v1.ListArtifactTaskCrossTenantRequest.finished_at_gt:type_name -> google.protobuf.Timestamp
-	117, // 166: base.artifact.v1.ListArtifactTaskCrossTenantRequest.finished_at_gte:type_name -> google.protobuf.Timestamp
-	117, // 167: base.artifact.v1.ListArtifactTaskCrossTenantRequest.finished_at_lt:type_name -> google.protobuf.Timestamp
-	117, // 168: base.artifact.v1.ListArtifactTaskCrossTenantRequest.finished_at_lte:type_name -> google.protobuf.Timestamp
-	117, // 169: base.artifact.v1.ListArtifactTaskCrossTenantRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 170: base.artifact.v1.ListArtifactTaskCrossTenantRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 171: base.artifact.v1.ListArtifactTaskCrossTenantRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 172: base.artifact.v1.ListArtifactTaskCrossTenantRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 173: base.artifact.v1.ListArtifactTaskCrossTenantRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 174: base.artifact.v1.ListArtifactTaskCrossTenantRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 175: base.artifact.v1.ListArtifactTaskCrossTenantRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 176: base.artifact.v1.ListArtifactTaskCrossTenantRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 177: base.artifact.v1.ListArtifactTaskCrossTenantRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	119, // 178: base.artifact.v1.ArtifactTaskStageDetailReply.input_summary:type_name -> google.protobuf.Struct
-	119, // 179: base.artifact.v1.ArtifactTaskStageDetailReply.output_summary:type_name -> google.protobuf.Struct
-	117, // 180: base.artifact.v1.ArtifactTaskStageDetailReply.started_at:type_name -> google.protobuf.Timestamp
-	117, // 181: base.artifact.v1.ArtifactTaskStageDetailReply.finished_at:type_name -> google.protobuf.Timestamp
-	117, // 182: base.artifact.v1.ArtifactTaskStageDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	117, // 183: base.artifact.v1.ArtifactTaskStageDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	62,  // 184: base.artifact.v1.ArtifactTaskStageMultiReply.data:type_name -> base.artifact.v1.ArtifactTaskStageDetailReply
-	62,  // 185: base.artifact.v1.ArtifactTaskStageListReply.data:type_name -> base.artifact.v1.ArtifactTaskStageDetailReply
-	67,  // 186: base.artifact.v1.BatchAddArtifactCallerPolicyPortalRequest.data:type_name -> base.artifact.v1.AddArtifactCallerPolicyPortalRequest
-	69,  // 187: base.artifact.v1.BatchEditArtifactCallerPolicyPortalRequest.data:type_name -> base.artifact.v1.EditArtifactCallerPolicyPortalRequest
-	117, // 188: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 189: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 190: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 191: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 192: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 193: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 194: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 195: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 196: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 197: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 198: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 199: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 200: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 201: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 202: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 203: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 204: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 205: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 206: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 207: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 208: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 209: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 210: base.artifact.v1.ArtifactCallerPolicyPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	117, // 211: base.artifact.v1.ArtifactCallerPolicyPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	73,  // 212: base.artifact.v1.ArtifactCallerPolicyPortalMultiReply.data:type_name -> base.artifact.v1.ArtifactCallerPolicyPortalDetailReply
-	73,  // 213: base.artifact.v1.ArtifactCallerPolicyPortalListReply.data:type_name -> base.artifact.v1.ArtifactCallerPolicyPortalDetailReply
-	119, // 214: base.artifact.v1.ArtifactOutputPortalDetailReply.metadata:type_name -> google.protobuf.Struct
-	117, // 215: base.artifact.v1.ArtifactOutputPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	78,  // 216: base.artifact.v1.ArtifactOutputPortalMultiReply.data:type_name -> base.artifact.v1.ArtifactOutputPortalDetailReply
-	78,  // 217: base.artifact.v1.ArtifactOutputPortalListReply.data:type_name -> base.artifact.v1.ArtifactOutputPortalDetailReply
-	119, // 218: base.artifact.v1.AddArtifactPresetPortalRequest.parameters:type_name -> google.protobuf.Struct
-	81,  // 219: base.artifact.v1.BatchAddArtifactPresetPortalRequest.data:type_name -> base.artifact.v1.AddArtifactPresetPortalRequest
-	119, // 220: base.artifact.v1.EditArtifactPresetPortalRequest.parameters:type_name -> google.protobuf.Struct
-	83,  // 221: base.artifact.v1.BatchEditArtifactPresetPortalRequest.data:type_name -> base.artifact.v1.EditArtifactPresetPortalRequest
-	117, // 222: base.artifact.v1.QueryArtifactPresetPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 223: base.artifact.v1.QueryArtifactPresetPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 224: base.artifact.v1.QueryArtifactPresetPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 225: base.artifact.v1.QueryArtifactPresetPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 226: base.artifact.v1.QueryArtifactPresetPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 227: base.artifact.v1.QueryArtifactPresetPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 228: base.artifact.v1.QueryArtifactPresetPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 229: base.artifact.v1.QueryArtifactPresetPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 230: base.artifact.v1.QueryArtifactPresetPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 231: base.artifact.v1.QueryArtifactPresetPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 232: base.artifact.v1.QueryArtifactPresetPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 233: base.artifact.v1.ListArtifactPresetPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 234: base.artifact.v1.ListArtifactPresetPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 235: base.artifact.v1.ListArtifactPresetPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 236: base.artifact.v1.ListArtifactPresetPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 237: base.artifact.v1.ListArtifactPresetPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 238: base.artifact.v1.ListArtifactPresetPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 239: base.artifact.v1.ListArtifactPresetPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 240: base.artifact.v1.ListArtifactPresetPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 241: base.artifact.v1.ListArtifactPresetPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 242: base.artifact.v1.ListArtifactPresetPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 243: base.artifact.v1.ListArtifactPresetPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	119, // 244: base.artifact.v1.ArtifactPresetPortalDetailReply.parameters:type_name -> google.protobuf.Struct
-	117, // 245: base.artifact.v1.ArtifactPresetPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	117, // 246: base.artifact.v1.ArtifactPresetPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	87,  // 247: base.artifact.v1.ArtifactPresetPortalMultiReply.data:type_name -> base.artifact.v1.ArtifactPresetPortalDetailReply
-	87,  // 248: base.artifact.v1.ArtifactPresetPortalListReply.data:type_name -> base.artifact.v1.ArtifactPresetPortalDetailReply
-	119, // 249: base.artifact.v1.AddArtifactProcessorDefinitionPortalRequest.input_schema:type_name -> google.protobuf.Struct
-	119, // 250: base.artifact.v1.AddArtifactProcessorDefinitionPortalRequest.output_schema:type_name -> google.protobuf.Struct
-	119, // 251: base.artifact.v1.AddArtifactProcessorDefinitionPortalRequest.capabilities:type_name -> google.protobuf.Struct
-	90,  // 252: base.artifact.v1.BatchAddArtifactProcessorDefinitionPortalRequest.data:type_name -> base.artifact.v1.AddArtifactProcessorDefinitionPortalRequest
-	119, // 253: base.artifact.v1.EditArtifactProcessorDefinitionPortalRequest.input_schema:type_name -> google.protobuf.Struct
-	119, // 254: base.artifact.v1.EditArtifactProcessorDefinitionPortalRequest.output_schema:type_name -> google.protobuf.Struct
-	119, // 255: base.artifact.v1.EditArtifactProcessorDefinitionPortalRequest.capabilities:type_name -> google.protobuf.Struct
-	92,  // 256: base.artifact.v1.BatchEditArtifactProcessorDefinitionPortalRequest.data:type_name -> base.artifact.v1.EditArtifactProcessorDefinitionPortalRequest
-	117, // 257: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 258: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 259: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 260: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 261: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 262: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 263: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 264: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 265: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 266: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 267: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 268: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 269: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 270: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 271: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 272: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 273: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 274: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 275: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 276: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 277: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 278: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	119, // 279: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply.input_schema:type_name -> google.protobuf.Struct
-	119, // 280: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply.output_schema:type_name -> google.protobuf.Struct
-	119, // 281: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply.capabilities:type_name -> google.protobuf.Struct
-	117, // 282: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	117, // 283: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	96,  // 284: base.artifact.v1.ArtifactProcessorDefinitionPortalMultiReply.data:type_name -> base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply
-	96,  // 285: base.artifact.v1.ArtifactProcessorDefinitionPortalListReply.data:type_name -> base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply
-	99,  // 286: base.artifact.v1.BatchAddArtifactStorageProfilePortalRequest.data:type_name -> base.artifact.v1.AddArtifactStorageProfilePortalRequest
-	101, // 287: base.artifact.v1.BatchEditArtifactStorageProfilePortalRequest.data:type_name -> base.artifact.v1.EditArtifactStorageProfilePortalRequest
-	117, // 288: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 289: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 290: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 291: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 292: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 293: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 294: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 295: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 296: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 297: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 298: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 299: base.artifact.v1.ListArtifactStorageProfilePortalRequest.create_time:type_name -> google.protobuf.Timestamp
-	117, // 300: base.artifact.v1.ListArtifactStorageProfilePortalRequest.update_time:type_name -> google.protobuf.Timestamp
-	117, // 301: base.artifact.v1.ListArtifactStorageProfilePortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 302: base.artifact.v1.ListArtifactStorageProfilePortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 303: base.artifact.v1.ListArtifactStorageProfilePortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 304: base.artifact.v1.ListArtifactStorageProfilePortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
-	117, // 305: base.artifact.v1.ListArtifactStorageProfilePortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
-	117, // 306: base.artifact.v1.ListArtifactStorageProfilePortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
-	117, // 307: base.artifact.v1.ListArtifactStorageProfilePortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
-	117, // 308: base.artifact.v1.ListArtifactStorageProfilePortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
-	118, // 309: base.artifact.v1.ListArtifactStorageProfilePortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
-	117, // 310: base.artifact.v1.ArtifactStorageProfilePortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	117, // 311: base.artifact.v1.ArtifactStorageProfilePortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	105, // 312: base.artifact.v1.ArtifactStorageProfilePortalMultiReply.data:type_name -> base.artifact.v1.ArtifactStorageProfilePortalDetailReply
-	105, // 313: base.artifact.v1.ArtifactStorageProfilePortalListReply.data:type_name -> base.artifact.v1.ArtifactStorageProfilePortalDetailReply
-	119, // 314: base.artifact.v1.ArtifactTaskPortalDetailReply.source_object:type_name -> google.protobuf.Struct
-	119, // 315: base.artifact.v1.ArtifactTaskPortalDetailReply.parameters:type_name -> google.protobuf.Struct
-	117, // 316: base.artifact.v1.ArtifactTaskPortalDetailReply.started_at:type_name -> google.protobuf.Timestamp
-	117, // 317: base.artifact.v1.ArtifactTaskPortalDetailReply.finished_at:type_name -> google.protobuf.Timestamp
-	117, // 318: base.artifact.v1.ArtifactTaskPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
-	117, // 319: base.artifact.v1.ArtifactTaskPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
-	110, // 320: base.artifact.v1.ArtifactTaskPortalMultiReply.data:type_name -> base.artifact.v1.ArtifactTaskPortalDetailReply
-	110, // 321: base.artifact.v1.ArtifactTaskPortalListReply.data:type_name -> base.artifact.v1.ArtifactTaskPortalDetailReply
-	119, // 322: base.artifact.v1.CreateTaskResponse.source_object:type_name -> google.protobuf.Struct
-	119, // 323: base.artifact.v1.CreateTaskResponse.parameters:type_name -> google.protobuf.Struct
-	117, // 324: base.artifact.v1.CreateTaskResponse.started_at:type_name -> google.protobuf.Timestamp
-	117, // 325: base.artifact.v1.CreateTaskResponse.finished_at:type_name -> google.protobuf.Timestamp
-	117, // 326: base.artifact.v1.CreateTaskResponse.create_time:type_name -> google.protobuf.Timestamp
-	117, // 327: base.artifact.v1.CreateTaskResponse.update_time:type_name -> google.protobuf.Timestamp
-	119, // 328: base.artifact.v1.CreateVideoCompositionResponse.source_object:type_name -> google.protobuf.Struct
-	119, // 329: base.artifact.v1.CreateVideoCompositionResponse.parameters:type_name -> google.protobuf.Struct
-	117, // 330: base.artifact.v1.CreateVideoCompositionResponse.started_at:type_name -> google.protobuf.Timestamp
-	117, // 331: base.artifact.v1.CreateVideoCompositionResponse.finished_at:type_name -> google.protobuf.Timestamp
-	117, // 332: base.artifact.v1.CreateVideoCompositionResponse.create_time:type_name -> google.protobuf.Timestamp
-	117, // 333: base.artifact.v1.CreateVideoCompositionResponse.update_time:type_name -> google.protobuf.Timestamp
-	55,  // 334: base.artifact.v1.BatchGetTasksResponse.data:type_name -> base.artifact.v1.ArtifactTaskDetailReply
-	119, // 335: base.artifact.v1.RetryTaskResponse.source_object:type_name -> google.protobuf.Struct
-	119, // 336: base.artifact.v1.RetryTaskResponse.parameters:type_name -> google.protobuf.Struct
-	117, // 337: base.artifact.v1.RetryTaskResponse.started_at:type_name -> google.protobuf.Timestamp
-	117, // 338: base.artifact.v1.RetryTaskResponse.finished_at:type_name -> google.protobuf.Timestamp
-	117, // 339: base.artifact.v1.RetryTaskResponse.create_time:type_name -> google.protobuf.Timestamp
-	117, // 340: base.artifact.v1.RetryTaskResponse.update_time:type_name -> google.protobuf.Timestamp
+	47,  // 104: base.artifact.v1.BatchAddArtifactStorageProfileRequest.data:type_name -> base.artifact.v1.AddArtifactStorageProfileRequest
+	49,  // 105: base.artifact.v1.BatchEditArtifactStorageProfileRequest.data:type_name -> base.artifact.v1.EditArtifactStorageProfileRequest
+	115, // 106: base.artifact.v1.QueryArtifactStorageProfileRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 107: base.artifact.v1.QueryArtifactStorageProfileRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 108: base.artifact.v1.QueryArtifactStorageProfileRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 109: base.artifact.v1.QueryArtifactStorageProfileRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 110: base.artifact.v1.QueryArtifactStorageProfileRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 111: base.artifact.v1.QueryArtifactStorageProfileRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 112: base.artifact.v1.QueryArtifactStorageProfileRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 113: base.artifact.v1.QueryArtifactStorageProfileRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 114: base.artifact.v1.QueryArtifactStorageProfileRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 115: base.artifact.v1.QueryArtifactStorageProfileRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 116: base.artifact.v1.QueryArtifactStorageProfileRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 117: base.artifact.v1.ListArtifactStorageProfileRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 118: base.artifact.v1.ListArtifactStorageProfileRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 119: base.artifact.v1.ListArtifactStorageProfileRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 120: base.artifact.v1.ListArtifactStorageProfileRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 121: base.artifact.v1.ListArtifactStorageProfileRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 122: base.artifact.v1.ListArtifactStorageProfileRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 123: base.artifact.v1.ListArtifactStorageProfileRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 124: base.artifact.v1.ListArtifactStorageProfileRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 125: base.artifact.v1.ListArtifactStorageProfileRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 126: base.artifact.v1.ListArtifactStorageProfileRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 127: base.artifact.v1.ListArtifactStorageProfileRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	117, // 128: base.artifact.v1.ArtifactTaskDetailReply.source_object:type_name -> google.protobuf.Struct
+	117, // 129: base.artifact.v1.ArtifactTaskDetailReply.parameters:type_name -> google.protobuf.Struct
+	115, // 130: base.artifact.v1.ArtifactTaskDetailReply.started_at:type_name -> google.protobuf.Timestamp
+	115, // 131: base.artifact.v1.ArtifactTaskDetailReply.finished_at:type_name -> google.protobuf.Timestamp
+	115, // 132: base.artifact.v1.ArtifactTaskDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 133: base.artifact.v1.ArtifactTaskDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	53,  // 134: base.artifact.v1.ArtifactTaskMultiReply.data:type_name -> base.artifact.v1.ArtifactTaskDetailReply
+	53,  // 135: base.artifact.v1.ArtifactTaskListReply.data:type_name -> base.artifact.v1.ArtifactTaskDetailReply
+	115, // 136: base.artifact.v1.ListArtifactTaskRequest.started_at:type_name -> google.protobuf.Timestamp
+	115, // 137: base.artifact.v1.ListArtifactTaskRequest.finished_at:type_name -> google.protobuf.Timestamp
+	115, // 138: base.artifact.v1.ListArtifactTaskRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 139: base.artifact.v1.ListArtifactTaskRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 140: base.artifact.v1.ListArtifactTaskRequest.started_at_gt:type_name -> google.protobuf.Timestamp
+	115, // 141: base.artifact.v1.ListArtifactTaskRequest.started_at_gte:type_name -> google.protobuf.Timestamp
+	115, // 142: base.artifact.v1.ListArtifactTaskRequest.started_at_lt:type_name -> google.protobuf.Timestamp
+	115, // 143: base.artifact.v1.ListArtifactTaskRequest.started_at_lte:type_name -> google.protobuf.Timestamp
+	115, // 144: base.artifact.v1.ListArtifactTaskRequest.finished_at_gt:type_name -> google.protobuf.Timestamp
+	115, // 145: base.artifact.v1.ListArtifactTaskRequest.finished_at_gte:type_name -> google.protobuf.Timestamp
+	115, // 146: base.artifact.v1.ListArtifactTaskRequest.finished_at_lt:type_name -> google.protobuf.Timestamp
+	115, // 147: base.artifact.v1.ListArtifactTaskRequest.finished_at_lte:type_name -> google.protobuf.Timestamp
+	115, // 148: base.artifact.v1.ListArtifactTaskRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 149: base.artifact.v1.ListArtifactTaskRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 150: base.artifact.v1.ListArtifactTaskRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 151: base.artifact.v1.ListArtifactTaskRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 152: base.artifact.v1.ListArtifactTaskRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 153: base.artifact.v1.ListArtifactTaskRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 154: base.artifact.v1.ListArtifactTaskRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 155: base.artifact.v1.ListArtifactTaskRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 156: base.artifact.v1.ListArtifactTaskRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 157: base.artifact.v1.ListArtifactTaskCrossTenantRequest.started_at:type_name -> google.protobuf.Timestamp
+	115, // 158: base.artifact.v1.ListArtifactTaskCrossTenantRequest.finished_at:type_name -> google.protobuf.Timestamp
+	115, // 159: base.artifact.v1.ListArtifactTaskCrossTenantRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 160: base.artifact.v1.ListArtifactTaskCrossTenantRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 161: base.artifact.v1.ListArtifactTaskCrossTenantRequest.started_at_gt:type_name -> google.protobuf.Timestamp
+	115, // 162: base.artifact.v1.ListArtifactTaskCrossTenantRequest.started_at_gte:type_name -> google.protobuf.Timestamp
+	115, // 163: base.artifact.v1.ListArtifactTaskCrossTenantRequest.started_at_lt:type_name -> google.protobuf.Timestamp
+	115, // 164: base.artifact.v1.ListArtifactTaskCrossTenantRequest.started_at_lte:type_name -> google.protobuf.Timestamp
+	115, // 165: base.artifact.v1.ListArtifactTaskCrossTenantRequest.finished_at_gt:type_name -> google.protobuf.Timestamp
+	115, // 166: base.artifact.v1.ListArtifactTaskCrossTenantRequest.finished_at_gte:type_name -> google.protobuf.Timestamp
+	115, // 167: base.artifact.v1.ListArtifactTaskCrossTenantRequest.finished_at_lt:type_name -> google.protobuf.Timestamp
+	115, // 168: base.artifact.v1.ListArtifactTaskCrossTenantRequest.finished_at_lte:type_name -> google.protobuf.Timestamp
+	115, // 169: base.artifact.v1.ListArtifactTaskCrossTenantRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 170: base.artifact.v1.ListArtifactTaskCrossTenantRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 171: base.artifact.v1.ListArtifactTaskCrossTenantRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 172: base.artifact.v1.ListArtifactTaskCrossTenantRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 173: base.artifact.v1.ListArtifactTaskCrossTenantRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 174: base.artifact.v1.ListArtifactTaskCrossTenantRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 175: base.artifact.v1.ListArtifactTaskCrossTenantRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 176: base.artifact.v1.ListArtifactTaskCrossTenantRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 177: base.artifact.v1.ListArtifactTaskCrossTenantRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	117, // 178: base.artifact.v1.ArtifactTaskStageDetailReply.input_summary:type_name -> google.protobuf.Struct
+	117, // 179: base.artifact.v1.ArtifactTaskStageDetailReply.output_summary:type_name -> google.protobuf.Struct
+	115, // 180: base.artifact.v1.ArtifactTaskStageDetailReply.started_at:type_name -> google.protobuf.Timestamp
+	115, // 181: base.artifact.v1.ArtifactTaskStageDetailReply.finished_at:type_name -> google.protobuf.Timestamp
+	115, // 182: base.artifact.v1.ArtifactTaskStageDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 183: base.artifact.v1.ArtifactTaskStageDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	60,  // 184: base.artifact.v1.ArtifactTaskStageMultiReply.data:type_name -> base.artifact.v1.ArtifactTaskStageDetailReply
+	60,  // 185: base.artifact.v1.ArtifactTaskStageListReply.data:type_name -> base.artifact.v1.ArtifactTaskStageDetailReply
+	65,  // 186: base.artifact.v1.BatchAddArtifactCallerPolicyPortalRequest.data:type_name -> base.artifact.v1.AddArtifactCallerPolicyPortalRequest
+	67,  // 187: base.artifact.v1.BatchEditArtifactCallerPolicyPortalRequest.data:type_name -> base.artifact.v1.EditArtifactCallerPolicyPortalRequest
+	115, // 188: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 189: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 190: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 191: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 192: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 193: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 194: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 195: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 196: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 197: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 198: base.artifact.v1.QueryArtifactCallerPolicyPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 199: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 200: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 201: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 202: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 203: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 204: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 205: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 206: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 207: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 208: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 209: base.artifact.v1.ListArtifactCallerPolicyPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 210: base.artifact.v1.ArtifactCallerPolicyPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 211: base.artifact.v1.ArtifactCallerPolicyPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	71,  // 212: base.artifact.v1.ArtifactCallerPolicyPortalMultiReply.data:type_name -> base.artifact.v1.ArtifactCallerPolicyPortalDetailReply
+	71,  // 213: base.artifact.v1.ArtifactCallerPolicyPortalListReply.data:type_name -> base.artifact.v1.ArtifactCallerPolicyPortalDetailReply
+	117, // 214: base.artifact.v1.ArtifactOutputPortalDetailReply.metadata:type_name -> google.protobuf.Struct
+	115, // 215: base.artifact.v1.ArtifactOutputPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	76,  // 216: base.artifact.v1.ArtifactOutputPortalMultiReply.data:type_name -> base.artifact.v1.ArtifactOutputPortalDetailReply
+	76,  // 217: base.artifact.v1.ArtifactOutputPortalListReply.data:type_name -> base.artifact.v1.ArtifactOutputPortalDetailReply
+	117, // 218: base.artifact.v1.AddArtifactPresetPortalRequest.parameters:type_name -> google.protobuf.Struct
+	79,  // 219: base.artifact.v1.BatchAddArtifactPresetPortalRequest.data:type_name -> base.artifact.v1.AddArtifactPresetPortalRequest
+	117, // 220: base.artifact.v1.EditArtifactPresetPortalRequest.parameters:type_name -> google.protobuf.Struct
+	81,  // 221: base.artifact.v1.BatchEditArtifactPresetPortalRequest.data:type_name -> base.artifact.v1.EditArtifactPresetPortalRequest
+	115, // 222: base.artifact.v1.QueryArtifactPresetPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 223: base.artifact.v1.QueryArtifactPresetPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 224: base.artifact.v1.QueryArtifactPresetPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 225: base.artifact.v1.QueryArtifactPresetPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 226: base.artifact.v1.QueryArtifactPresetPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 227: base.artifact.v1.QueryArtifactPresetPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 228: base.artifact.v1.QueryArtifactPresetPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 229: base.artifact.v1.QueryArtifactPresetPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 230: base.artifact.v1.QueryArtifactPresetPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 231: base.artifact.v1.QueryArtifactPresetPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 232: base.artifact.v1.QueryArtifactPresetPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 233: base.artifact.v1.ListArtifactPresetPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 234: base.artifact.v1.ListArtifactPresetPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 235: base.artifact.v1.ListArtifactPresetPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 236: base.artifact.v1.ListArtifactPresetPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 237: base.artifact.v1.ListArtifactPresetPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 238: base.artifact.v1.ListArtifactPresetPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 239: base.artifact.v1.ListArtifactPresetPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 240: base.artifact.v1.ListArtifactPresetPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 241: base.artifact.v1.ListArtifactPresetPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 242: base.artifact.v1.ListArtifactPresetPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 243: base.artifact.v1.ListArtifactPresetPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	117, // 244: base.artifact.v1.ArtifactPresetPortalDetailReply.parameters:type_name -> google.protobuf.Struct
+	115, // 245: base.artifact.v1.ArtifactPresetPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 246: base.artifact.v1.ArtifactPresetPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	85,  // 247: base.artifact.v1.ArtifactPresetPortalMultiReply.data:type_name -> base.artifact.v1.ArtifactPresetPortalDetailReply
+	85,  // 248: base.artifact.v1.ArtifactPresetPortalListReply.data:type_name -> base.artifact.v1.ArtifactPresetPortalDetailReply
+	117, // 249: base.artifact.v1.AddArtifactProcessorDefinitionPortalRequest.input_schema:type_name -> google.protobuf.Struct
+	117, // 250: base.artifact.v1.AddArtifactProcessorDefinitionPortalRequest.output_schema:type_name -> google.protobuf.Struct
+	117, // 251: base.artifact.v1.AddArtifactProcessorDefinitionPortalRequest.capabilities:type_name -> google.protobuf.Struct
+	88,  // 252: base.artifact.v1.BatchAddArtifactProcessorDefinitionPortalRequest.data:type_name -> base.artifact.v1.AddArtifactProcessorDefinitionPortalRequest
+	117, // 253: base.artifact.v1.EditArtifactProcessorDefinitionPortalRequest.input_schema:type_name -> google.protobuf.Struct
+	117, // 254: base.artifact.v1.EditArtifactProcessorDefinitionPortalRequest.output_schema:type_name -> google.protobuf.Struct
+	117, // 255: base.artifact.v1.EditArtifactProcessorDefinitionPortalRequest.capabilities:type_name -> google.protobuf.Struct
+	90,  // 256: base.artifact.v1.BatchEditArtifactProcessorDefinitionPortalRequest.data:type_name -> base.artifact.v1.EditArtifactProcessorDefinitionPortalRequest
+	115, // 257: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 258: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 259: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 260: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 261: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 262: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 263: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 264: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 265: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 266: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 267: base.artifact.v1.QueryArtifactProcessorDefinitionPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 268: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 269: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 270: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 271: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 272: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 273: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 274: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 275: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 276: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 277: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 278: base.artifact.v1.ListArtifactProcessorDefinitionPortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	117, // 279: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply.input_schema:type_name -> google.protobuf.Struct
+	117, // 280: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply.output_schema:type_name -> google.protobuf.Struct
+	117, // 281: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply.capabilities:type_name -> google.protobuf.Struct
+	115, // 282: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 283: base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	94,  // 284: base.artifact.v1.ArtifactProcessorDefinitionPortalMultiReply.data:type_name -> base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply
+	94,  // 285: base.artifact.v1.ArtifactProcessorDefinitionPortalListReply.data:type_name -> base.artifact.v1.ArtifactProcessorDefinitionPortalDetailReply
+	97,  // 286: base.artifact.v1.BatchAddArtifactStorageProfilePortalRequest.data:type_name -> base.artifact.v1.AddArtifactStorageProfilePortalRequest
+	99,  // 287: base.artifact.v1.BatchEditArtifactStorageProfilePortalRequest.data:type_name -> base.artifact.v1.EditArtifactStorageProfilePortalRequest
+	115, // 288: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 289: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 290: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 291: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 292: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 293: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 294: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 295: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 296: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 297: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 298: base.artifact.v1.QueryArtifactStorageProfilePortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 299: base.artifact.v1.ListArtifactStorageProfilePortalRequest.create_time:type_name -> google.protobuf.Timestamp
+	115, // 300: base.artifact.v1.ListArtifactStorageProfilePortalRequest.update_time:type_name -> google.protobuf.Timestamp
+	115, // 301: base.artifact.v1.ListArtifactStorageProfilePortalRequest.create_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 302: base.artifact.v1.ListArtifactStorageProfilePortalRequest.create_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 303: base.artifact.v1.ListArtifactStorageProfilePortalRequest.create_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 304: base.artifact.v1.ListArtifactStorageProfilePortalRequest.create_time_lte:type_name -> google.protobuf.Timestamp
+	115, // 305: base.artifact.v1.ListArtifactStorageProfilePortalRequest.update_time_gt:type_name -> google.protobuf.Timestamp
+	115, // 306: base.artifact.v1.ListArtifactStorageProfilePortalRequest.update_time_gte:type_name -> google.protobuf.Timestamp
+	115, // 307: base.artifact.v1.ListArtifactStorageProfilePortalRequest.update_time_lt:type_name -> google.protobuf.Timestamp
+	115, // 308: base.artifact.v1.ListArtifactStorageProfilePortalRequest.update_time_lte:type_name -> google.protobuf.Timestamp
+	116, // 309: base.artifact.v1.ListArtifactStorageProfilePortalRequest.sort_order:type_name -> apicommon.v1.SortOrder
+	115, // 310: base.artifact.v1.ArtifactStorageProfilePortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 311: base.artifact.v1.ArtifactStorageProfilePortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	103, // 312: base.artifact.v1.ArtifactStorageProfilePortalMultiReply.data:type_name -> base.artifact.v1.ArtifactStorageProfilePortalDetailReply
+	103, // 313: base.artifact.v1.ArtifactStorageProfilePortalListReply.data:type_name -> base.artifact.v1.ArtifactStorageProfilePortalDetailReply
+	117, // 314: base.artifact.v1.ArtifactTaskPortalDetailReply.source_object:type_name -> google.protobuf.Struct
+	117, // 315: base.artifact.v1.ArtifactTaskPortalDetailReply.parameters:type_name -> google.protobuf.Struct
+	115, // 316: base.artifact.v1.ArtifactTaskPortalDetailReply.started_at:type_name -> google.protobuf.Timestamp
+	115, // 317: base.artifact.v1.ArtifactTaskPortalDetailReply.finished_at:type_name -> google.protobuf.Timestamp
+	115, // 318: base.artifact.v1.ArtifactTaskPortalDetailReply.create_time:type_name -> google.protobuf.Timestamp
+	115, // 319: base.artifact.v1.ArtifactTaskPortalDetailReply.update_time:type_name -> google.protobuf.Timestamp
+	108, // 320: base.artifact.v1.ArtifactTaskPortalMultiReply.data:type_name -> base.artifact.v1.ArtifactTaskPortalDetailReply
+	108, // 321: base.artifact.v1.ArtifactTaskPortalListReply.data:type_name -> base.artifact.v1.ArtifactTaskPortalDetailReply
+	117, // 322: base.artifact.v1.CreateTaskResponse.source_object:type_name -> google.protobuf.Struct
+	117, // 323: base.artifact.v1.CreateTaskResponse.parameters:type_name -> google.protobuf.Struct
+	115, // 324: base.artifact.v1.CreateTaskResponse.started_at:type_name -> google.protobuf.Timestamp
+	115, // 325: base.artifact.v1.CreateTaskResponse.finished_at:type_name -> google.protobuf.Timestamp
+	115, // 326: base.artifact.v1.CreateTaskResponse.create_time:type_name -> google.protobuf.Timestamp
+	115, // 327: base.artifact.v1.CreateTaskResponse.update_time:type_name -> google.protobuf.Timestamp
+	117, // 328: base.artifact.v1.CreateVideoCompositionResponse.source_object:type_name -> google.protobuf.Struct
+	117, // 329: base.artifact.v1.CreateVideoCompositionResponse.parameters:type_name -> google.protobuf.Struct
+	115, // 330: base.artifact.v1.CreateVideoCompositionResponse.started_at:type_name -> google.protobuf.Timestamp
+	115, // 331: base.artifact.v1.CreateVideoCompositionResponse.finished_at:type_name -> google.protobuf.Timestamp
+	115, // 332: base.artifact.v1.CreateVideoCompositionResponse.create_time:type_name -> google.protobuf.Timestamp
+	115, // 333: base.artifact.v1.CreateVideoCompositionResponse.update_time:type_name -> google.protobuf.Timestamp
+	53,  // 334: base.artifact.v1.BatchGetTasksResponse.data:type_name -> base.artifact.v1.ArtifactTaskDetailReply
+	117, // 335: base.artifact.v1.RetryTaskResponse.source_object:type_name -> google.protobuf.Struct
+	117, // 336: base.artifact.v1.RetryTaskResponse.parameters:type_name -> google.protobuf.Struct
+	115, // 337: base.artifact.v1.RetryTaskResponse.started_at:type_name -> google.protobuf.Timestamp
+	115, // 338: base.artifact.v1.RetryTaskResponse.finished_at:type_name -> google.protobuf.Timestamp
+	115, // 339: base.artifact.v1.RetryTaskResponse.create_time:type_name -> google.protobuf.Timestamp
+	115, // 340: base.artifact.v1.RetryTaskResponse.update_time:type_name -> google.protobuf.Timestamp
 	341, // [341:341] is the sub-list for method output_type
 	341, // [341:341] is the sub-list for method input_type
 	341, // [341:341] is the sub-list for extension type_name
@@ -17502,46 +17407,46 @@ func file_base_artifact_v1_message_domain_auto_proto_init() {
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[40].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[41].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[42].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[47].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[49].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[51].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[52].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[53].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[54].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[55].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[58].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[59].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[60].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[61].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[62].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[65].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[67].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[69].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[70].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[71].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[72].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[73].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[78].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[76].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[79].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[81].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[83].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[84].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[85].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[86].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[87].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[88].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[90].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[92].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[93].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[94].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[95].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[96].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[97].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[99].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[101].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[102].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[103].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[104].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[105].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[110].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[113].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[108].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[111].OneofWrappers = []any{}
+	file_base_artifact_v1_message_domain_auto_proto_msgTypes[112].OneofWrappers = []any{}
 	file_base_artifact_v1_message_domain_auto_proto_msgTypes[114].OneofWrappers = []any{}
-	file_base_artifact_v1_message_domain_auto_proto_msgTypes[116].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_artifact_v1_message_domain_auto_proto_rawDesc), len(file_base_artifact_v1_message_domain_auto_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   117,
+			NumMessages:   115,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

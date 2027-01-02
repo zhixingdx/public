@@ -55,6 +55,8 @@ type Field struct {
 	Validate string
 	// 不同接口的 validate 配置
 	ValidateMap map[string]string
+	// RequiredOnCreate 允许表为停用恢复设置安全默认值，同时要求新建请求显式提供该字段。
+	RequiredOnCreate bool
 
 	// 在查询的 Reply 不返回
 	NotQueryReply bool

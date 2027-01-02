@@ -11,15 +11,28 @@ type Field struct {
 	System bool
 }
 
-var separators = strings.NewReplacer("_", "", "-", "")
+var separators = strings.NewReplacer("_", "", "-", "", ".", "", " ", "")
 
 // CredentialName 匹配已分类凭据的字段名，不能用于推断普通字段已加密。
 func CredentialName(name string) bool {
-	switch strings.ToLower(separators.Replace(name)) {
-	case "password", "passwd", "passwordnonce", "passwordcipher", "secret", "secretkey",
+	name = strings.ToLower(separators.Replace(name))
+	// 动态 JSON 没有表注解。凭据的伴生列与原字段同样禁采，保留 tokenCount 等业务指标。
+	for _, suffix := range []string{"cipher", "nonce", "index", "hash", "salt"} {
+		if root, ok := strings.CutSuffix(name, suffix); ok && credential(root) {
+			return true
+		}
+	}
+	return credential(name)
+}
+
+func credential(name string) bool {
+	switch name {
+	case "password", "passwd", "secret", "secretkey",
 		"clientsecret", "secretaccesskey", "accesskey", "authorization", "cookie", "token",
 		"accesstoken", "refreshtoken", "privatekey", "verificationcode", "captcha",
-		"passwordhash", "passwordsalt", "apikey", "otp":
+		"apikey", "otp", "credential", "credentials", "credentialref", "sessionkey",
+		"sessiontoken", "idtoken", "bearertoken", "signingkey", "privatekeypem", "clientkey", "webhooksecret",
+		"appsecret", "checkinsecret", "authkey", "discoverycredential", "passphrase":
 		return true
 	}
 	return false

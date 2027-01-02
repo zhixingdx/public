@@ -943,13 +943,6 @@ message OneArtifactStorageProfileRequest {
 message MultiArtifactStorageProfileRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
-message OneArtifactStorageProfileByCodeRequest {
-  // 稳定配置编码
-  string code = 2 [(buf.validate.field).string = {min_len: 1}];
-}
-message MultiArtifactStorageProfileByCodeRequest {
-  repeated string codes = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
 message AddArtifactStorageProfileRequest {
   // [必填] 稳定配置编码
   string code = 2 [
