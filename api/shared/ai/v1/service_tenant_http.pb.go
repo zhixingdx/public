@@ -176,6 +176,7 @@ const OperationAiTenantServicePrepareReadonlyTrial = "/shared.ai.v1.AiTenantServ
 const OperationAiTenantServicePrepareStepTrial = "/shared.ai.v1.AiTenantService/PrepareStepTrial"
 const OperationAiTenantServicePrepareTrial = "/shared.ai.v1.AiTenantService/PrepareTrial"
 const OperationAiTenantServicePreviewAgentBinding = "/shared.ai.v1.AiTenantService/PreviewAgentBinding"
+const OperationAiTenantServicePreviewMyTurn = "/shared.ai.v1.AiTenantService/PreviewMyTurn"
 const OperationAiTenantServicePublishAgentBinding = "/shared.ai.v1.AiTenantService/PublishAgentBinding"
 const OperationAiTenantServicePublishAgentDraft = "/shared.ai.v1.AiTenantService/PublishAgentDraft"
 const OperationAiTenantServicePublishAgentPublication = "/shared.ai.v1.AiTenantService/PublishAgentPublication"
@@ -717,6 +718,9 @@ type AiTenantServiceHTTPServer interface {
 	// PreviewAgentBinding 预检绑定发布、历史激活与使用范围
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PreviewAgentBinding(context.Context, *AiTenantServicePreviewAgentBindingRequest) (*AiTenantServicePreviewAgentBindingResponse, error)
+	// PreviewMyTurn 员工本人核对本轮选择，不提交问题、不派发模型、不预占点数。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	PreviewMyTurn(context.Context, *AiTenantServicePreviewMyTurnRequest) (*AiTenantServicePreviewMyTurnResponse, error)
 	// PublishAgentBinding 发布或激活已预检的业务绑定版本
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PublishAgentBinding(context.Context, *AiTenantServicePublishAgentBindingRequest) (*AiTenantServicePublishAgentBindingResponse, error)
@@ -994,6 +998,7 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/voiceTones:list", _AiTenantService_ListVoiceTones0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/voiceTones:enable", _AiTenantService_EnableVoiceTones0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/voiceTones:disable", _AiTenantService_DisableVoiceTones0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/me/turns:preview", _AiTenantService_PreviewMyTurn0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/tasks:timeline", _AiTenantService_GetMyTaskTimeline0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs/{run_id}/relations:list", _AiTenantService_ListRunRelations0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs:resolveReportedSubmission", _AiTenantService_ResolveReportedSubmission0_HTTP_Handler(srv))
@@ -2731,6 +2736,25 @@ func _AiTenantService_DisableVoiceTones0_HTTP_Handler(srv AiTenantServiceHTTPSer
 			return err
 		}
 		reply := out.(*AiTenantServiceDisableVoiceTonesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_PreviewMyTurn0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServicePreviewMyTurnRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServicePreviewMyTurn)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewMyTurn(ctx, req.(*AiTenantServicePreviewMyTurnRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServicePreviewMyTurnResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -6119,6 +6143,9 @@ type AiTenantServiceHTTPClient interface {
 	// PreviewAgentBinding 预检绑定发布、历史激活与使用范围
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PreviewAgentBinding(ctx context.Context, req *AiTenantServicePreviewAgentBindingRequest, opts ...http.CallOption) (rsp *AiTenantServicePreviewAgentBindingResponse, err error)
+	// PreviewMyTurn 员工本人核对本轮选择，不提交问题、不派发模型、不预占点数。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	PreviewMyTurn(ctx context.Context, req *AiTenantServicePreviewMyTurnRequest, opts ...http.CallOption) (rsp *AiTenantServicePreviewMyTurnResponse, err error)
 	// PublishAgentBinding 发布或激活已预检的业务绑定版本
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	PublishAgentBinding(ctx context.Context, req *AiTenantServicePublishAgentBindingRequest, opts ...http.CallOption) (rsp *AiTenantServicePublishAgentBindingResponse, err error)
@@ -9290,6 +9317,25 @@ func (c *AiTenantServiceHTTPClientImpl) PreviewAgentBinding(ctx context.Context,
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServicePreviewAgentBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewMyTurn 员工本人核对本轮选择，不提交问题、不派发模型、不预占点数。
+// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) PreviewMyTurn(ctx context.Context, in *AiTenantServicePreviewMyTurnRequest, opts ...http.CallOption) (*AiTenantServicePreviewMyTurnResponse, error) {
+	var out AiTenantServicePreviewMyTurnResponse
+	pattern := "/api/tenant/v1/shared/ai/me/turns:preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServicePreviewMyTurn),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -1353,6 +1353,8 @@ type AgentDraftInput struct {
 	ProviderId *string `protobuf:"bytes,9,opt,name=provider_id,json=providerId,proto3,oneof" json:"provider_id,omitempty"`
 	// 必需的推理能力
 	RequiredFeatures []string `protobuf:"bytes,24,rep,name=required_features,json=requiredFeatures,proto3" json:"required_features,omitempty"`
+	// 单位助手运行依赖清单，客户端仅提交预检摘要
+	RuntimeManifest *string `protobuf:"bytes,32,opt,name=runtime_manifest,json=runtimeManifest,proto3,oneof" json:"runtime_manifest,omitempty"`
 	// 官方应用授权 ID
 	ShareId *string `protobuf:"bytes,5,opt,name=share_id,json=shareId,proto3,oneof" json:"share_id,omitempty"`
 	// 推荐提问列表
@@ -1549,6 +1551,13 @@ func (x *AgentDraftInput) GetRequiredFeatures() []string {
 		return x.RequiredFeatures
 	}
 	return nil
+}
+
+func (x *AgentDraftInput) GetRuntimeManifest() string {
+	if x != nil && x.RuntimeManifest != nil {
+		return *x.RuntimeManifest
+	}
+	return ""
 }
 
 func (x *AgentDraftInput) GetShareId() string {
@@ -5718,6 +5727,8 @@ type AgentSkillDetailReply struct {
 	SkillId string `protobuf:"bytes,3,opt,name=skill_id,json=skillId,proto3" json:"skill_id,omitempty"`
 	// 技能装配排序值
 	Sort int32 `protobuf:"varint,4,opt,name=sort,proto3" json:"sort,omitempty"`
+	// 编辑挂载的使用方式，确认并发布后生效
+	Mode string `protobuf:"bytes,5,opt,name=mode,proto3" json:"mode,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -5786,6 +5797,13 @@ func (x *AgentSkillDetailReply) GetSort() int32 {
 		return x.Sort
 	}
 	return 0
+}
+
+func (x *AgentSkillDetailReply) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
 }
 
 func (x *AgentSkillDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -26554,6 +26572,8 @@ type AgentSkillPortalDetailReply struct {
 	SkillId string `protobuf:"bytes,3,opt,name=skill_id,json=skillId,proto3" json:"skill_id,omitempty"`
 	// 技能装配排序值
 	Sort int32 `protobuf:"varint,4,opt,name=sort,proto3" json:"sort,omitempty"`
+	// 编辑挂载的使用方式，确认并发布后生效
+	Mode string `protobuf:"bytes,5,opt,name=mode,proto3" json:"mode,omitempty"`
 	// 创建时间
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,201,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
@@ -26618,6 +26638,13 @@ func (x *AgentSkillPortalDetailReply) GetSort() int32 {
 		return x.Sort
 	}
 	return 0
+}
+
+func (x *AgentSkillPortalDetailReply) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
 }
 
 func (x *AgentSkillPortalDetailReply) GetCreateTime() *timestamppb.Timestamp {
@@ -35094,7 +35121,7 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"1\n" +
 	"\x11MultiAgentRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xff\f\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xcd\r\n" +
 	"\x0fAgentDraftInput\x12+\n" +
 	"\tagents_md\x18\x10 \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x04H\x00R\bagentsMd\x88\x01\x01\x12'\n" +
 	"\x0fallowed_sources\x18\x17 \x03(\tR\x0eallowedSources\x12:\n" +
@@ -35125,13 +35152,14 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\vplaceholder\x18\x0e \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\fR\vplaceholder\x88\x01\x01\x12.\n" +
 	"\vprovider_id\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x01H\rR\n" +
 	"providerId\x88\x01\x01\x12+\n" +
-	"\x11required_features\x18\x18 \x03(\tR\x10requiredFeatures\x12(\n" +
-	"\bshare_id\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xff\x01H\x0eR\ashareId\x88\x01\x01\x12/\n" +
+	"\x11required_features\x18\x18 \x03(\tR\x10requiredFeatures\x127\n" +
+	"\x10runtime_manifest\x18  \x01(\tB\a\xbaH\x04r\x02(@H\x0eR\x0fruntimeManifest\x88\x01\x01\x12(\n" +
+	"\bshare_id\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xff\x01H\x0fR\ashareId\x88\x01\x01\x12/\n" +
 	"\x13suggested_questions\x18\x0f \x03(\tR\x12suggestedQuestions\x12\"\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12-\n" +
-	"\vworkflow_id\x18\x11 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x0fR\n" +
+	"\vworkflow_id\x18\x11 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x10R\n" +
 	"workflowId\x88\x01\x01\x12<\n" +
-	"\x13workflow_version_id\x18\x12 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x10R\x11workflowVersionId\x88\x01\x01B\f\n" +
+	"\x13workflow_version_id\x18\x12 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x11R\x11workflowVersionId\x88\x01\x01B\f\n" +
 	"\n" +
 	"_agents_mdB\x0e\n" +
 	"\f_applicationB\t\n" +
@@ -35146,7 +35174,8 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x10_opening_messageB\x14\n" +
 	"\x12_personal_manifestB\x0e\n" +
 	"\f_placeholderB\x0e\n" +
-	"\f_provider_idB\v\n" +
+	"\f_provider_idB\x13\n" +
+	"\x11_runtime_manifestB\v\n" +
 	"\t_share_idB\x0e\n" +
 	"\f_workflow_idB\x16\n" +
 	"\x14_workflow_version_id\"\xa2\x02\n" +
@@ -35535,12 +35564,13 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\x1aOneAgentPublicationRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
 	"\x1cMultiAgentPublicationRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf7\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8b\x03\n" +
 	"\x15AgentSkillDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\bagent_id\x18\x02 \x01(\tR\aagentId\x12\x19\n" +
 	"\bskill_id\x18\x03 \x01(\tR\askillId\x12\x12\n" +
-	"\x04sort\x18\x04 \x01(\x05R\x04sort\x12<\n" +
+	"\x04sort\x18\x04 \x01(\x05R\x04sort\x12\x12\n" +
+	"\x04mode\x18\x05 \x01(\tR\x04mode\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -37894,12 +37924,13 @@ const file_shared_ai_v1_message_domain_auto_proto_rawDesc = "" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\xf3\x01\n" +
+	"totalPages\"\x87\x02\n" +
 	"\x1bAgentSkillPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\bagent_id\x18\x02 \x01(\tR\aagentId\x12\x19\n" +
 	"\bskill_id\x18\x03 \x01(\tR\askillId\x12\x12\n" +
-	"\x04sort\x18\x04 \x01(\x05R\x04sort\x12<\n" +
+	"\x04sort\x18\x04 \x01(\x05R\x04sort\x12\x12\n" +
+	"\x04mode\x18\x05 \x01(\tR\x04mode\x12<\n" +
 	"\vcreate_time\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12<\n" +
 	"\vupdate_time\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +

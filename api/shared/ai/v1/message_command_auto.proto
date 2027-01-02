@@ -11,6 +11,40 @@ import "shared/ai/v1/message_diagnostics.proto";
 import "shared/ai/v1/message_speech.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;aiv1";
+message AiTenantServicePreviewMyTurnRequest {
+  string personal_agent_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string publication_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  repeated string skill_ids = 3 [(buf.validate.field).repeated = {
+    max_items: 16
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 15
+      }
+    }
+  }];
+  repeated string required_skill_ids = 4 [(buf.validate.field).repeated = {
+    max_items: 16
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 15
+      }
+    }
+  }];
+  repeated TurnSkillVersion selected_versions = 5 [(buf.validate.field).repeated.max_items = 16];
+}
+message AiTenantServicePreviewMyTurnResponse {
+  string turn_digest = 1;
+  string version_id = 2;
+  string delivery = 3;
+  string recipient = 4;
+  string max_micros = 5;
+  string charge_mode = 6;
+  bool select_skills = 7;
+  int32 required_skills = 8;
+  int32 optional_skills = 9;
+}
 message AiTenantServiceGetMyTaskTimelineRequest {
   string publication_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string client_message_id = 2 [(buf.validate.field).string = {max_bytes: 191}];
@@ -1404,6 +1438,8 @@ message AiTenantServiceGetMyTaskRequest {
   string personal_agent_id = 6 [(buf.validate.field).string = {max_bytes: 63}];
 }
 message AiTenantServiceGetMyTaskResponse {
+  string expected_turn_digest = 23;
+  string turn_delivery = 24;
   string state = 1;
   string result = 2;
   string delivery = 3;
@@ -2622,6 +2658,13 @@ message AiTenantServiceBindAgentSkillRequest {
     gte: -10000
     lte: 10000
   }];
+  // 编辑态挂载必须明确必需或按需，生效仍需发布助手版本。
+  string mode = 4 [(buf.validate.field).string = {
+    in: [
+      "required",
+      "on_demand"
+    ]
+  }];
 }
 message AiTenantServiceBindAgentSkillResponse {
   string id = 1;
@@ -2634,6 +2677,15 @@ message AiTenantServiceBindAgentSkillResponse {
   bool skill_enabled = 8;
   int32 sort = 9;
   google.protobuf.Timestamp updated_at = 10;
+  string mode = 11;
+  string skill_version_id = 12;
+  string published_version_id = 13;
+  string published_mode = 14;
+  bool changed = 15;
+  string draft_version_id = 16;
+  string draft_mode = 17;
+  int32 draft_sort = 18;
+  int32 published_sort = 19;
 }
 message AiTenantServiceUnbindAgentSkillRequest {
   string agent_id = 1 [(buf.validate.field).string = {
@@ -2647,13 +2699,23 @@ message AiTenantServiceUnbindAgentSkillRequest {
 }
 message AiTenantServiceUnbindAgentSkillResponse {}
 message AiTenantServiceListAgentSkillsRequest {
+  // 查询单个助手填其标识。反查本单位技能影响时固定为 "-"，不能同时指定助手。
   string agent_id = 1 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 63
   }];
+  string impact_skill_id = 2 [(buf.validate.field).string = {max_bytes: 15}];
 }
 message AiTenantServiceListAgentSkillsResponse {
   repeated AgentSkillSummary data = 1;
+  // 当前有权挂载集合的确认摘要，仅供提交草稿，不能用作运行许可。
+  string runtime_manifest = 2;
+  bool draft_matches = 3;
+  bool published_usable = 4;
+  bool published_matches = 5;
+  string issue = 6;
+  repeated SkillImpactAgent impact_agents = 7;
+  bool impact_truncated = 8;
 }
 message AiTenantServiceUpsertOntologyAgentBindingRequest {
   string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
@@ -3323,6 +3385,8 @@ message AiMemberServiceGetMyTaskRequest {
   string submission_id = 5 [(buf.validate.field).string = {max_bytes: 64}];
 }
 message AiMemberServiceGetMyTaskResponse {
+  string expected_turn_digest = 21;
+  string turn_delivery = 22;
   string state = 1;
   string result = 2;
   string delivery = 3;

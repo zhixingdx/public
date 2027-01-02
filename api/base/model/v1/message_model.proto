@@ -167,6 +167,15 @@ message Plan {
   int32 timeout_seconds = 31;
   // 员工视觉问答已核准的单图像素数。未核实计量上界时不提供。
   int64 max_image_pixels = 32;
+  // 以下字段仅供内网 Resolve、Check 复核生成输入，不是供应商用量。
+  // 上游强制的提示词计量上限。零表示没有已核验的提示词上限。
+  int64 max_prompt_tokens = 33;
+  // 部署核定的共享上下文窗口，含输出。零表示未核准共享窗口，不能按提示上限推断。
+  int64 window_tokens = 34;
+  // conservative_bytes 适用已核定的保守字节策略，provider_limit 仅有供应端上限，unknown 表示未核实。
+  string count_basis = 35;
+  // 供应商请求模板协议的版本，变动需要重新确认输入范围。
+  string template_revision = 36;
 }
 
 message AvailableReply { repeated Plan data = 1; }
@@ -696,6 +705,15 @@ message ResolvePlanResponse {
   int32 timeout_seconds = 31;
   // 员工视觉问答已核准的单图像素数。未核实计量上界时不提供。
   int64 max_image_pixels = 32;
+  // 以下字段仅供内网 Resolve、Check 复核生成输入，不是供应商用量。
+  // 上游强制的提示词计量上限。零表示没有已核验的提示词上限。
+  int64 max_prompt_tokens = 33;
+  // 部署核定的共享上下文窗口，含输出。零表示未核准共享窗口，不能按提示上限推断。
+  int64 window_tokens = 34;
+  // conservative_bytes 适用已核定的保守字节策略，provider_limit 仅有供应端上限，unknown 表示未核实。
+  string count_basis = 35;
+  // 供应商请求模板协议的版本，变动需要重新确认输入范围。
+  string template_revision = 36;
 }
 
 // 由 ResolveRequest 派生，供 ResolvePlan 使用。
@@ -752,6 +770,15 @@ message CheckPlanResponse {
   int32 timeout_seconds = 31;
   // 员工视觉问答已核准的单图像素数。未核实计量上界时不提供。
   int64 max_image_pixels = 32;
+  // 以下字段仅供内网 Resolve、Check 复核生成输入，不是供应商用量。
+  // 上游强制的提示词计量上限。零表示没有已核验的提示词上限。
+  int64 max_prompt_tokens = 33;
+  // 部署核定的共享上下文窗口，含输出。零表示未核准共享窗口，不能按提示上限推断。
+  int64 window_tokens = 34;
+  // conservative_bytes 适用已核定的保守字节策略，provider_limit 仅有供应端上限，unknown 表示未核实。
+  string count_basis = 35;
+  // 供应商请求模板协议的版本，变动需要重新确认输入范围。
+  string template_revision = 36;
 }
 
 // 由 CheckRequest 派生，供 CheckPlan 使用。

@@ -926,6 +926,19 @@ service AiTenantService {
       body: "*"
     };
   }
+  // 员工本人核对本轮选择，不提交问题、不派发模型、不预占点数。
+  // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+  rpc PreviewMyTurn(AiTenantServicePreviewMyTurnRequest) returns (AiTenantServicePreviewMyTurnResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_LOGIN_ONLY
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/me/turns:preview"
+      body: "*"
+    };
+  }
   // 按本人单一定位条件读取同一任务的受理轮次。
   // [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
   rpc GetMyTaskTimeline(AiTenantServiceGetMyTaskTimelineRequest) returns (AiTenantServiceGetMyTaskTimelineResponse) {

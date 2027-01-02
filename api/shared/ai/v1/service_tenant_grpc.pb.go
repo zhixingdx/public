@@ -98,6 +98,7 @@ const (
 	AiTenantService_ListVoiceTones_FullMethodName                  = "/shared.ai.v1.AiTenantService/ListVoiceTones"
 	AiTenantService_EnableVoiceTones_FullMethodName                = "/shared.ai.v1.AiTenantService/EnableVoiceTones"
 	AiTenantService_DisableVoiceTones_FullMethodName               = "/shared.ai.v1.AiTenantService/DisableVoiceTones"
+	AiTenantService_PreviewMyTurn_FullMethodName                   = "/shared.ai.v1.AiTenantService/PreviewMyTurn"
 	AiTenantService_GetMyTaskTimeline_FullMethodName               = "/shared.ai.v1.AiTenantService/GetMyTaskTimeline"
 	AiTenantService_ListRunRelations_FullMethodName                = "/shared.ai.v1.AiTenantService/ListRunRelations"
 	AiTenantService_ResolveReportedSubmission_FullMethodName       = "/shared.ai.v1.AiTenantService/ResolveReportedSubmission"
@@ -483,6 +484,9 @@ type AiTenantServiceClient interface {
 	// 批量禁用语音音色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableVoiceTones(ctx context.Context, in *AiTenantServiceDisableVoiceTonesRequest, opts ...grpc.CallOption) (*AiTenantServiceDisableVoiceTonesResponse, error)
+	// 员工本人核对本轮选择，不提交问题、不派发模型、不预占点数。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	PreviewMyTurn(ctx context.Context, in *AiTenantServicePreviewMyTurnRequest, opts ...grpc.CallOption) (*AiTenantServicePreviewMyTurnResponse, error)
 	// 按本人单一定位条件读取同一任务的受理轮次。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyTaskTimeline(ctx context.Context, in *AiTenantServiceGetMyTaskTimelineRequest, opts ...grpc.CallOption) (*AiTenantServiceGetMyTaskTimelineResponse, error)
@@ -1695,6 +1699,16 @@ func (c *aiTenantServiceClient) DisableVoiceTones(ctx context.Context, in *AiTen
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AiTenantServiceDisableVoiceTonesResponse)
 	err := c.cc.Invoke(ctx, AiTenantService_DisableVoiceTones_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) PreviewMyTurn(ctx context.Context, in *AiTenantServicePreviewMyTurnRequest, opts ...grpc.CallOption) (*AiTenantServicePreviewMyTurnResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServicePreviewMyTurnResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_PreviewMyTurn_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3398,6 +3412,9 @@ type AiTenantServiceServer interface {
 	// 批量禁用语音音色
 	// 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	DisableVoiceTones(context.Context, *AiTenantServiceDisableVoiceTonesRequest) (*AiTenantServiceDisableVoiceTonesResponse, error)
+	// 员工本人核对本轮选择，不提交问题、不派发模型、不预占点数。
+	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
+	PreviewMyTurn(context.Context, *AiTenantServicePreviewMyTurnRequest) (*AiTenantServicePreviewMyTurnResponse, error)
 	// 按本人单一定位条件读取同一任务的受理轮次。
 	// [自定义] 仅需登录，免 IAM 权限校验。租户由当前会话确定。
 	GetMyTaskTimeline(context.Context, *AiTenantServiceGetMyTaskTimelineRequest) (*AiTenantServiceGetMyTaskTimelineResponse, error)
@@ -4076,6 +4093,9 @@ func (UnimplementedAiTenantServiceServer) EnableVoiceTones(context.Context, *AiT
 }
 func (UnimplementedAiTenantServiceServer) DisableVoiceTones(context.Context, *AiTenantServiceDisableVoiceTonesRequest) (*AiTenantServiceDisableVoiceTonesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableVoiceTones not implemented")
+}
+func (UnimplementedAiTenantServiceServer) PreviewMyTurn(context.Context, *AiTenantServicePreviewMyTurnRequest) (*AiTenantServicePreviewMyTurnResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewMyTurn not implemented")
 }
 func (UnimplementedAiTenantServiceServer) GetMyTaskTimeline(context.Context, *AiTenantServiceGetMyTaskTimelineRequest) (*AiTenantServiceGetMyTaskTimelineResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetMyTaskTimeline not implemented")
@@ -5918,6 +5938,24 @@ func _AiTenantService_DisableVoiceTones_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AiTenantServiceServer).DisableVoiceTones(ctx, req.(*AiTenantServiceDisableVoiceTonesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_PreviewMyTurn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServicePreviewMyTurnRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).PreviewMyTurn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_PreviewMyTurn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).PreviewMyTurn(ctx, req.(*AiTenantServicePreviewMyTurnRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -8864,6 +8902,10 @@ var AiTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DisableVoiceTones",
 			Handler:    _AiTenantService_DisableVoiceTones_Handler,
+		},
+		{
+			MethodName: "PreviewMyTurn",
+			Handler:    _AiTenantService_PreviewMyTurn_Handler,
 		},
 		{
 			MethodName: "GetMyTaskTimeline",

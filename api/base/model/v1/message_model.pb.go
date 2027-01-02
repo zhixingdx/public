@@ -962,8 +962,17 @@ type Plan struct {
 	TimeoutSeconds int32 `protobuf:"varint,31,opt,name=timeout_seconds,json=timeoutSeconds,proto3" json:"timeout_seconds,omitempty"`
 	// 员工视觉问答已核准的单图像素数。未核实计量上界时不提供。
 	MaxImagePixels int64 `protobuf:"varint,32,opt,name=max_image_pixels,json=maxImagePixels,proto3" json:"max_image_pixels,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 以下字段仅供内网 Resolve、Check 复核生成输入，不是供应商用量。
+	// 上游强制的提示词计量上限。零表示没有已核验的提示词上限。
+	MaxPromptTokens int64 `protobuf:"varint,33,opt,name=max_prompt_tokens,json=maxPromptTokens,proto3" json:"max_prompt_tokens,omitempty"`
+	// 部署核定的共享上下文窗口，含输出。零表示未核准共享窗口，不能按提示上限推断。
+	WindowTokens int64 `protobuf:"varint,34,opt,name=window_tokens,json=windowTokens,proto3" json:"window_tokens,omitempty"`
+	// conservative_bytes 适用已核定的保守字节策略，provider_limit 仅有供应端上限，unknown 表示未核实。
+	CountBasis string `protobuf:"bytes,35,opt,name=count_basis,json=countBasis,proto3" json:"count_basis,omitempty"`
+	// 供应商请求模板协议的版本，变动需要重新确认输入范围。
+	TemplateRevision string `protobuf:"bytes,36,opt,name=template_revision,json=templateRevision,proto3" json:"template_revision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Plan) Reset() {
@@ -1218,6 +1227,34 @@ func (x *Plan) GetMaxImagePixels() int64 {
 		return x.MaxImagePixels
 	}
 	return 0
+}
+
+func (x *Plan) GetMaxPromptTokens() int64 {
+	if x != nil {
+		return x.MaxPromptTokens
+	}
+	return 0
+}
+
+func (x *Plan) GetWindowTokens() int64 {
+	if x != nil {
+		return x.WindowTokens
+	}
+	return 0
+}
+
+func (x *Plan) GetCountBasis() string {
+	if x != nil {
+		return x.CountBasis
+	}
+	return ""
+}
+
+func (x *Plan) GetTemplateRevision() string {
+	if x != nil {
+		return x.TemplateRevision
+	}
+	return ""
 }
 
 type AvailableReply struct {
@@ -5415,8 +5452,17 @@ type ResolvePlanResponse struct {
 	TimeoutSeconds int32 `protobuf:"varint,31,opt,name=timeout_seconds,json=timeoutSeconds,proto3" json:"timeout_seconds,omitempty"`
 	// 员工视觉问答已核准的单图像素数。未核实计量上界时不提供。
 	MaxImagePixels int64 `protobuf:"varint,32,opt,name=max_image_pixels,json=maxImagePixels,proto3" json:"max_image_pixels,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 以下字段仅供内网 Resolve、Check 复核生成输入，不是供应商用量。
+	// 上游强制的提示词计量上限。零表示没有已核验的提示词上限。
+	MaxPromptTokens int64 `protobuf:"varint,33,opt,name=max_prompt_tokens,json=maxPromptTokens,proto3" json:"max_prompt_tokens,omitempty"`
+	// 部署核定的共享上下文窗口，含输出。零表示未核准共享窗口，不能按提示上限推断。
+	WindowTokens int64 `protobuf:"varint,34,opt,name=window_tokens,json=windowTokens,proto3" json:"window_tokens,omitempty"`
+	// conservative_bytes 适用已核定的保守字节策略，provider_limit 仅有供应端上限，unknown 表示未核实。
+	CountBasis string `protobuf:"bytes,35,opt,name=count_basis,json=countBasis,proto3" json:"count_basis,omitempty"`
+	// 供应商请求模板协议的版本，变动需要重新确认输入范围。
+	TemplateRevision string `protobuf:"bytes,36,opt,name=template_revision,json=templateRevision,proto3" json:"template_revision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ResolvePlanResponse) Reset() {
@@ -5673,6 +5719,34 @@ func (x *ResolvePlanResponse) GetMaxImagePixels() int64 {
 	return 0
 }
 
+func (x *ResolvePlanResponse) GetMaxPromptTokens() int64 {
+	if x != nil {
+		return x.MaxPromptTokens
+	}
+	return 0
+}
+
+func (x *ResolvePlanResponse) GetWindowTokens() int64 {
+	if x != nil {
+		return x.WindowTokens
+	}
+	return 0
+}
+
+func (x *ResolvePlanResponse) GetCountBasis() string {
+	if x != nil {
+		return x.CountBasis
+	}
+	return ""
+}
+
+func (x *ResolvePlanResponse) GetTemplateRevision() string {
+	if x != nil {
+		return x.TemplateRevision
+	}
+	return ""
+}
+
 // 由 ResolveRequest 派生，供 ResolvePlan 使用。
 type ResolvePlanRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
@@ -5782,8 +5856,17 @@ type CheckPlanResponse struct {
 	TimeoutSeconds int32 `protobuf:"varint,31,opt,name=timeout_seconds,json=timeoutSeconds,proto3" json:"timeout_seconds,omitempty"`
 	// 员工视觉问答已核准的单图像素数。未核实计量上界时不提供。
 	MaxImagePixels int64 `protobuf:"varint,32,opt,name=max_image_pixels,json=maxImagePixels,proto3" json:"max_image_pixels,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 以下字段仅供内网 Resolve、Check 复核生成输入，不是供应商用量。
+	// 上游强制的提示词计量上限。零表示没有已核验的提示词上限。
+	MaxPromptTokens int64 `protobuf:"varint,33,opt,name=max_prompt_tokens,json=maxPromptTokens,proto3" json:"max_prompt_tokens,omitempty"`
+	// 部署核定的共享上下文窗口，含输出。零表示未核准共享窗口，不能按提示上限推断。
+	WindowTokens int64 `protobuf:"varint,34,opt,name=window_tokens,json=windowTokens,proto3" json:"window_tokens,omitempty"`
+	// conservative_bytes 适用已核定的保守字节策略，provider_limit 仅有供应端上限，unknown 表示未核实。
+	CountBasis string `protobuf:"bytes,35,opt,name=count_basis,json=countBasis,proto3" json:"count_basis,omitempty"`
+	// 供应商请求模板协议的版本，变动需要重新确认输入范围。
+	TemplateRevision string `protobuf:"bytes,36,opt,name=template_revision,json=templateRevision,proto3" json:"template_revision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *CheckPlanResponse) Reset() {
@@ -6038,6 +6121,34 @@ func (x *CheckPlanResponse) GetMaxImagePixels() int64 {
 		return x.MaxImagePixels
 	}
 	return 0
+}
+
+func (x *CheckPlanResponse) GetMaxPromptTokens() int64 {
+	if x != nil {
+		return x.MaxPromptTokens
+	}
+	return 0
+}
+
+func (x *CheckPlanResponse) GetWindowTokens() int64 {
+	if x != nil {
+		return x.WindowTokens
+	}
+	return 0
+}
+
+func (x *CheckPlanResponse) GetCountBasis() string {
+	if x != nil {
+		return x.CountBasis
+	}
+	return ""
+}
+
+func (x *CheckPlanResponse) GetTemplateRevision() string {
+	if x != nil {
+		return x.TemplateRevision
+	}
+	return ""
 }
 
 // 由 CheckRequest 派生，供 CheckPlan 使用。
@@ -7076,7 +7187,7 @@ const file_base_model_v1_message_model_proto_rawDesc = "" +
 	"\acontext\x18\x01 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12>\n" +
 	"\tselection\x18\x02 \x01(\v2\x18.base.model.v1.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x129\n" +
 	"\x14expected_plan_digest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x12expectedPlanDigest\x127\n" +
-	"\x11max_output_tokens\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\xfd\t\n" +
+	"\x11max_output_tokens\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\x9c\v\n" +
 	"\x04Plan\x12\x1f\n" +
 	"\vplan_digest\x18\x01 \x01(\tR\n" +
 	"planDigest\x12\x16\n" +
@@ -7115,7 +7226,12 @@ const file_base_model_v1_message_model_proto_rawDesc = "" +
 	"\x0fmax_media_bytes\x18\x1d \x01(\x03R\rmaxMediaBytes\x12#\n" +
 	"\rspeech_voices\x18\x1e \x03(\tR\fspeechVoices\x12'\n" +
 	"\x0ftimeout_seconds\x18\x1f \x01(\x05R\x0etimeoutSeconds\x12(\n" +
-	"\x10max_image_pixels\x18  \x01(\x03R\x0emaxImagePixelsB\x14\n" +
+	"\x10max_image_pixels\x18  \x01(\x03R\x0emaxImagePixels\x12*\n" +
+	"\x11max_prompt_tokens\x18! \x01(\x03R\x0fmaxPromptTokens\x12#\n" +
+	"\rwindow_tokens\x18\" \x01(\x03R\fwindowTokens\x12\x1f\n" +
+	"\vcount_basis\x18# \x01(\tR\n" +
+	"countBasis\x12+\n" +
+	"\x11template_revision\x18$ \x01(\tR\x10templateRevisionB\x14\n" +
 	"\x12_max_charge_micros\"9\n" +
 	"\x0eAvailableReply\x12'\n" +
 	"\x04data\x18\x01 \x03(\v2\x13.base.model.v1.PlanR\x04data\"b\n" +
@@ -7542,8 +7658,7 @@ const file_base_model_v1_message_model_proto_rawDesc = "" +
 	"\x1fListAvailableDeploymentsRequest\x12B\n" +
 	"\acontext\x18\x01 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12>\n" +
 	"\tselection\x18\x02 \x01(\v2\x18.base.model.v1.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x127\n" +
-	"\x11max_output_tokens\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\x8c\n" +
-	"\n" +
+	"\x11max_output_tokens\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\xab\v\n" +
 	"\x13ResolvePlanResponse\x12\x1f\n" +
 	"\vplan_digest\x18\x01 \x01(\tR\n" +
 	"planDigest\x12\x16\n" +
@@ -7582,13 +7697,17 @@ const file_base_model_v1_message_model_proto_rawDesc = "" +
 	"\x0fmax_media_bytes\x18\x1d \x01(\x03R\rmaxMediaBytes\x12#\n" +
 	"\rspeech_voices\x18\x1e \x03(\tR\fspeechVoices\x12'\n" +
 	"\x0ftimeout_seconds\x18\x1f \x01(\x05R\x0etimeoutSeconds\x12(\n" +
-	"\x10max_image_pixels\x18  \x01(\x03R\x0emaxImagePixelsB\x14\n" +
+	"\x10max_image_pixels\x18  \x01(\x03R\x0emaxImagePixels\x12*\n" +
+	"\x11max_prompt_tokens\x18! \x01(\x03R\x0fmaxPromptTokens\x12#\n" +
+	"\rwindow_tokens\x18\" \x01(\x03R\fwindowTokens\x12\x1f\n" +
+	"\vcount_basis\x18# \x01(\tR\n" +
+	"countBasis\x12+\n" +
+	"\x11template_revision\x18$ \x01(\tR\x10templateRevisionB\x14\n" +
 	"\x12_max_charge_micros\"\xd1\x01\n" +
 	"\x12ResolvePlanRequest\x12B\n" +
 	"\acontext\x18\x01 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12>\n" +
 	"\tselection\x18\x02 \x01(\v2\x18.base.model.v1.SelectionB\x06\xbaH\x03\xc8\x01\x01R\tselection\x127\n" +
-	"\x11max_output_tokens\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\x8a\n" +
-	"\n" +
+	"\x11max_output_tokens\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fmaxOutputTokens\"\xa9\v\n" +
 	"\x11CheckPlanResponse\x12\x1f\n" +
 	"\vplan_digest\x18\x01 \x01(\tR\n" +
 	"planDigest\x12\x16\n" +
@@ -7627,7 +7746,12 @@ const file_base_model_v1_message_model_proto_rawDesc = "" +
 	"\x0fmax_media_bytes\x18\x1d \x01(\x03R\rmaxMediaBytes\x12#\n" +
 	"\rspeech_voices\x18\x1e \x03(\tR\fspeechVoices\x12'\n" +
 	"\x0ftimeout_seconds\x18\x1f \x01(\x05R\x0etimeoutSeconds\x12(\n" +
-	"\x10max_image_pixels\x18  \x01(\x03R\x0emaxImagePixelsB\x14\n" +
+	"\x10max_image_pixels\x18  \x01(\x03R\x0emaxImagePixels\x12*\n" +
+	"\x11max_prompt_tokens\x18! \x01(\x03R\x0fmaxPromptTokens\x12#\n" +
+	"\rwindow_tokens\x18\" \x01(\x03R\fwindowTokens\x12\x1f\n" +
+	"\vcount_basis\x18# \x01(\tR\n" +
+	"countBasis\x12+\n" +
+	"\x11template_revision\x18$ \x01(\tR\x10templateRevisionB\x14\n" +
 	"\x12_max_charge_micros\"\x8a\x02\n" +
 	"\x10CheckPlanRequest\x12B\n" +
 	"\acontext\x18\x01 \x01(\v2 .base.model.v1.InvocationContextB\x06\xbaH\x03\xc8\x01\x01R\acontext\x12>\n" +

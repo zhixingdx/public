@@ -383,6 +383,7 @@ message MyKnowledgeExcerpt {
 }
 
 message MyMessageInfo {
+  int32 kept_turns = 15; // 已参与当轮生成的完整历史轮数，不包含当前问题。
   MyKnowledgeAnswer knowledge_answer = 14;
   string id = 1;
   string prompt = 2;
@@ -1171,6 +1172,8 @@ message BindAgentSkillRequest {
     gte: -10000
     lte: 10000
   }];
+  // 编辑态挂载必须明确必需或按需，生效仍需发布助手版本。
+  string mode = 4 [(buf.validate.field).string = {in: ["required", "on_demand"]}];
 }
 
 message UnbindAgentSkillRequest {
@@ -1185,10 +1188,19 @@ message UnbindAgentSkillRequest {
 }
 
 message ListAgentSkillsRequest {
+  // 查询单个助手填其标识。反查本单位技能影响时固定为 "-"，不能同时指定助手。
   string agent_id = 1 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 63
   }];
+  string impact_skill_id = 2 [(buf.validate.field).string = {max_bytes: 15}];
+}
+
+// 仅限当前单位受管助手，不含个人助手、外部单位和使用记录。
+message SkillImpactAgent {
+  string agent_id = 1;
+  bool draft = 2;
+  bool published = 3;
 }
 
 message AgentSkillSummary {
@@ -1202,10 +1214,27 @@ message AgentSkillSummary {
   bool skill_enabled = 8;
   int32 sort = 9;
   google.protobuf.Timestamp updated_at = 10;
+  string mode = 11;
+  string skill_version_id = 12;
+  string published_version_id = 13;
+  string published_mode = 14;
+  bool changed = 15;
+  string draft_version_id = 16;
+  string draft_mode = 17;
+  int32 draft_sort = 18;
+  int32 published_sort = 19;
 }
 
 message ListAgentSkillsReply {
   repeated AgentSkillSummary data = 1;
+  // 当前有权挂载集合的确认摘要，仅供提交草稿，不能用作运行许可。
+  string runtime_manifest = 2;
+  bool draft_matches = 3;
+  bool published_usable = 4;
+  bool published_matches = 5;
+  string issue = 6;
+  repeated SkillImpactAgent impact_agents = 7;
+  bool impact_truncated = 8;
 }
 
 message UpsertOntologyAgentBindingRequest {
@@ -2674,6 +2703,8 @@ message MyInteraction {
 // 恢复正文只用已有本人消息读取契约。正式回答、引用与诊断的授权分开核验。
 // 没有消息时不返回定位信息。状态未知不推断为失败，不自动重发，不以费用证明正文可恢复。
 message MyTaskProgress {
+  string expected_turn_digest = 23;
+  string turn_delivery = 24;
   string state = 1;
   string result = 2;
   string delivery = 3;
@@ -2795,6 +2826,7 @@ message ListStepsReply {
 // 可见步骤按服务端顺序分页。只关联同一可见范围内的父步骤，禁止暴露原序号、他人调用号或 raw facts。
 // 同一种步骤可以出现多次，逐项计量，不以最后一次掩盖前次失败和待核对状态。
 message RunStep {
+  TurnContextUsage context_usage = 17;
   string step_id = 1;
   string parent_id = 2;
   string kind = 3;
@@ -3169,6 +3201,8 @@ message MemberGetMyInteractionRequest {
 }
 
 message MemberMyTaskProgress {
+  string expected_turn_digest = 21;
+  string turn_delivery = 22;
   string state = 1;
   string result = 2;
   string delivery = 3;
@@ -3223,6 +3257,48 @@ message MemberMyConversationInfo {
 message MemberMyConversationList {
   repeated MemberMyConversationInfo data = 1;
   bool has_more = 2;
+}
+
+// 本人只提交预期的可选项及其目录版本，权限、实际部署与价格由服务端解析。
+message PreviewMyTurnRequest {
+  string personal_agent_id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string publication_id = 2 [(buf.validate.field).string.max_bytes = 15];
+  repeated string skill_ids = 3 [(buf.validate.field).repeated = {max_items: 16, items: {string: {min_bytes: 1, max_bytes: 15}}}];
+  repeated string required_skill_ids = 4 [(buf.validate.field).repeated = {max_items: 16, items: {string: {min_bytes: 1, max_bytes: 15}}}];
+  repeated TurnSkillVersion selected_versions = 5 [(buf.validate.field).repeated.max_items = 16];
+}
+
+message TurnSkillVersion {
+  string id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string version_id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+}
+
+// 已确认范围不授予运行资格。动态技能选择发生变化必须重新预检。
+message MyTurnOffer {
+  string turn_digest = 1;
+  string version_id = 2;
+  string delivery = 3;
+  string recipient = 4;
+  string max_micros = 5;
+  string charge_mode = 6;
+  bool select_skills = 7;
+  int32 required_skills = 8;
+  int32 optional_skills = 9;
+}
+
+// 仅在步骤诊断授权通过后提供有限计数，不公开请求、目录或底层标识。
+message TurnContextUsage {
+  int32 input_bytes = 1;
+  int32 limit_bytes = 2;
+  int32 output_tokens = 3;
+  int32 candidate_turns = 4;
+  int32 kept_turns = 5;
+  int32 tool_reserve_bytes = 6;
+  int32 tool_count = 7;
+  int32 tool_groups = 8;
+  int32 skill_catalog = 9;
+  int32 skill_bodies = 10;
+  string count_basis = 11;
 }
 
 // 由 BoundAgentState 派生，供 CheckBoundAgent 使用。

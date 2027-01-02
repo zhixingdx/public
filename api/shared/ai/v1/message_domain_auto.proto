@@ -252,6 +252,8 @@ message AgentDraftInput {
   optional string provider_id = 9 [(buf.validate.field).string = {max_bytes: 255}];
   // 必需的推理能力
   repeated string required_features = 24;
+  // 单位助手运行依赖清单，客户端仅提交预检摘要
+  optional string runtime_manifest = 32 [(buf.validate.field).string = {max_bytes: 64}];
   // 官方应用授权 ID
   optional string share_id = 5 [(buf.validate.field).string = {max_bytes: 255}];
   // 推荐提问列表
@@ -867,6 +869,8 @@ message AgentSkillDetailReply {
   string skill_id = 3;
   // 技能装配排序值
   int32 sort = 4;
+  // 编辑挂载的使用方式，确认并发布后生效
+  string mode = 5;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
@@ -4445,6 +4449,8 @@ message AgentSkillPortalDetailReply {
   string skill_id = 3;
   // 技能装配排序值
   int32 sort = 4;
+  // 编辑挂载的使用方式，确认并发布后生效
+  string mode = 5;
   // 创建时间
   google.protobuf.Timestamp create_time = 201;
   // 更新时间
