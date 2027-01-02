@@ -27,6 +27,28 @@ message RunChargesReply {
   repeated RunCharge data = 1;
 }
 
+// 正式员工问答的单轮核验。仅首步在本地被预算拦截时允许核对空集合。
+message ChatGenerationChargesRequest {
+  InvocationContext context = 1 [(buf.validate.field).required = true];
+  string operation_id = 2 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  repeated RunChargeRef data = 3 [(buf.validate.field).repeated.max_items = 7];
+  bool blocked_first = 4;
+}
+
+// 原预占必须来自订阅回执。当前冻结另见 charge.pending_micros。
+message ChatGenerationCharge {
+  RunCharge charge = 1;
+  string egress = 2; // NOT_SENT、CLAIMED、RESPONDED、UNKNOWN。
+  optional int64 reserved_micros = 3;
+}
+
+// 仅完整匹配的操作按请求顺序返回，不能由差异反查其他调用。
+message ChatGenerationChargesReply {
+  bool complete = 1;
+  repeated ChatGenerationCharge data = 2;
+  google.protobuf.Timestamp observed_at = 3;
+}
+
 // 按请求顺序返回。未知仅回传入调用号和 UNKNOWN。金额单位均为微点，不返回用量、供应商信息或原单正文。
 message RunCharge {
   string call_id = 1;
@@ -49,4 +71,19 @@ message BatchRunChargesResponse {
 // 由 RunChargesRequest 派生，供 BatchRunCharges 使用。
 message BatchRunChargesRequest {
   repeated RunChargeRef data = 1 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
+}
+
+// 由 ChatGenerationChargesReply 派生，供 CheckChatGenerationCharges 使用。
+message CheckChatGenerationChargesResponse {
+  bool complete = 1;
+  repeated ChatGenerationCharge data = 2;
+  google.protobuf.Timestamp observed_at = 3;
+}
+
+// 由 ChatGenerationChargesRequest 派生，供 CheckChatGenerationCharges 使用。
+message CheckChatGenerationChargesRequest {
+  InvocationContext context = 1 [(buf.validate.field).required = true];
+  string operation_id = 2 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  repeated RunChargeRef data = 3 [(buf.validate.field).repeated.max_items = 7];
+  bool blocked_first = 4;
 }

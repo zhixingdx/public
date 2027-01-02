@@ -111,6 +111,7 @@ const OperationAiTenantServiceGetPlazaAgent = "/shared.ai.v1.AiTenantService/Get
 const OperationAiTenantServiceGetProvider = "/shared.ai.v1.AiTenantService/GetProvider"
 const OperationAiTenantServiceGetProviderVersion = "/shared.ai.v1.AiTenantService/GetProviderVersion"
 const OperationAiTenantServiceGetReadonlyTrial = "/shared.ai.v1.AiTenantService/GetReadonlyTrial"
+const OperationAiTenantServiceGetReportedSubmissionCharge = "/shared.ai.v1.AiTenantService/GetReportedSubmissionCharge"
 const OperationAiTenantServiceGetRun = "/shared.ai.v1.AiTenantService/GetRun"
 const OperationAiTenantServiceGetRunMetrics = "/shared.ai.v1.AiTenantService/GetRunMetrics"
 const OperationAiTenantServiceGetSkill = "/shared.ai.v1.AiTenantService/GetSkill"
@@ -520,6 +521,9 @@ type AiTenantServiceHTTPServer interface {
 	// GetReadonlyTrial 按本人命令号或运行号查状态，不重放答案。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetReadonlyTrial(context.Context, *AiTenantServiceGetReadonlyTrialRequest) (*AiTenantServiceGetReadonlyTrialResponse, error)
+	// GetReportedSubmissionCharge 按员工求助受理号核对本轮平台文本生成费用，独立复核诊断和用量权限。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportedSubmissionCharge(context.Context, *AiTenantServiceGetReportedSubmissionChargeRequest) (*AiTenantServiceGetReportedSubmissionChargeResponse, error)
 	// GetRun 读取单次运行的诊断结论
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetRun(context.Context, *AiTenantServiceGetRunRequest) (*AiTenantServiceGetRunResponse, error)
@@ -989,6 +993,7 @@ func RegisterAiTenantServiceHTTPServer(s *http.Server, srv AiTenantServiceHTTPSe
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/tasks:timeline", _AiTenantService_GetMyTaskTimeline0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs/{run_id}/relations:list", _AiTenantService_ListRunRelations0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/runs:resolveReportedSubmission", _AiTenantService_ResolveReportedSubmission0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/tenant/v1/shared/ai/runs:getReportedSubmissionCharge", _AiTenantService_GetReportedSubmissionCharge0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/trialOptions:list", _AiTenantService_ListTrialOptions0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/trials:list", _AiTenantService_ListMyTrials0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/tenant/v1/shared/ai/me/evalBatches:list", _AiTenantService_ListMyEvalBatches0_HTTP_Handler(srv))
@@ -2781,6 +2786,25 @@ func _AiTenantService_ResolveReportedSubmission0_HTTP_Handler(srv AiTenantServic
 			return err
 		}
 		reply := out.(*AiTenantServiceResolveReportedSubmissionResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _AiTenantService_GetReportedSubmissionCharge0_HTTP_Handler(srv AiTenantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AiTenantServiceGetReportedSubmissionChargeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAiTenantServiceGetReportedSubmissionCharge)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetReportedSubmissionCharge(ctx, req.(*AiTenantServiceGetReportedSubmissionChargeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiTenantServiceGetReportedSubmissionChargeResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -5876,6 +5900,9 @@ type AiTenantServiceHTTPClient interface {
 	// GetReadonlyTrial 按本人命令号或运行号查状态，不重放答案。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetReadonlyTrial(ctx context.Context, req *AiTenantServiceGetReadonlyTrialRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetReadonlyTrialResponse, err error)
+	// GetReportedSubmissionCharge 按员工求助受理号核对本轮平台文本生成费用，独立复核诊断和用量权限。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportedSubmissionCharge(ctx context.Context, req *AiTenantServiceGetReportedSubmissionChargeRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetReportedSubmissionChargeResponse, err error)
 	// GetRun 读取单次运行的诊断结论
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	GetRun(ctx context.Context, req *AiTenantServiceGetRunRequest, opts ...http.CallOption) (rsp *AiTenantServiceGetRunResponse, err error)
@@ -8008,6 +8035,25 @@ func (c *AiTenantServiceHTTPClientImpl) GetReadonlyTrial(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationAiTenantServiceGetReadonlyTrial),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetReportedSubmissionCharge 按员工求助受理号核对本轮平台文本生成费用，独立复核诊断和用量权限。
+// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+func (c *AiTenantServiceHTTPClientImpl) GetReportedSubmissionCharge(ctx context.Context, in *AiTenantServiceGetReportedSubmissionChargeRequest, opts ...http.CallOption) (*AiTenantServiceGetReportedSubmissionChargeResponse, error) {
+	var out AiTenantServiceGetReportedSubmissionChargeResponse
+	pattern := "/api/tenant/v1/shared/ai/runs:getReportedSubmissionCharge"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAiTenantServiceGetReportedSubmissionCharge),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

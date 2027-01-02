@@ -21,27 +21,28 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ModelInternalService_OpenCallScope_FullMethodName            = "/base.model.v1.ModelInternalService/OpenCallScope"
-	ModelInternalService_BindScopeStep_FullMethodName            = "/base.model.v1.ModelInternalService/BindScopeStep"
-	ModelInternalService_CloseCallScope_FullMethodName           = "/base.model.v1.ModelInternalService/CloseCallScope"
-	ModelInternalService_InspectCallScope_FullMethodName         = "/base.model.v1.ModelInternalService/InspectCallScope"
-	ModelInternalService_CheckEvaluationLedger_FullMethodName    = "/base.model.v1.ModelInternalService/CheckEvaluationLedger"
-	ModelInternalService_AuthorizeDispatch_FullMethodName        = "/base.model.v1.ModelInternalService/AuthorizeDispatch"
-	ModelInternalService_ListAvailableDeployments_FullMethodName = "/base.model.v1.ModelInternalService/ListAvailableDeployments"
-	ModelInternalService_ResolvePlan_FullMethodName              = "/base.model.v1.ModelInternalService/ResolvePlan"
-	ModelInternalService_CheckPlan_FullMethodName                = "/base.model.v1.ModelInternalService/CheckPlan"
-	ModelInternalService_Embed_FullMethodName                    = "/base.model.v1.ModelInternalService/Embed"
-	ModelInternalService_Rerank_FullMethodName                   = "/base.model.v1.ModelInternalService/Rerank"
-	ModelInternalService_StartTranscription_FullMethodName       = "/base.model.v1.ModelInternalService/StartTranscription"
-	ModelInternalService_RecognizeText_FullMethodName            = "/base.model.v1.ModelInternalService/RecognizeText"
-	ModelInternalService_GetResult_FullMethodName                = "/base.model.v1.ModelInternalService/GetResult"
-	ModelInternalService_StreamSynthesize_FullMethodName         = "/base.model.v1.ModelInternalService/StreamSynthesize"
-	ModelInternalService_StreamRecognize_FullMethodName          = "/base.model.v1.ModelInternalService/StreamRecognize"
-	ModelInternalService_Generate_FullMethodName                 = "/base.model.v1.ModelInternalService/Generate"
-	ModelInternalService_StreamGenerate_FullMethodName           = "/base.model.v1.ModelInternalService/StreamGenerate"
-	ModelInternalService_GetCall_FullMethodName                  = "/base.model.v1.ModelInternalService/GetCall"
-	ModelInternalService_BatchRunCharges_FullMethodName          = "/base.model.v1.ModelInternalService/BatchRunCharges"
-	ModelInternalService_CancelCall_FullMethodName               = "/base.model.v1.ModelInternalService/CancelCall"
+	ModelInternalService_OpenCallScope_FullMethodName              = "/base.model.v1.ModelInternalService/OpenCallScope"
+	ModelInternalService_BindScopeStep_FullMethodName              = "/base.model.v1.ModelInternalService/BindScopeStep"
+	ModelInternalService_CloseCallScope_FullMethodName             = "/base.model.v1.ModelInternalService/CloseCallScope"
+	ModelInternalService_InspectCallScope_FullMethodName           = "/base.model.v1.ModelInternalService/InspectCallScope"
+	ModelInternalService_CheckEvaluationLedger_FullMethodName      = "/base.model.v1.ModelInternalService/CheckEvaluationLedger"
+	ModelInternalService_AuthorizeDispatch_FullMethodName          = "/base.model.v1.ModelInternalService/AuthorizeDispatch"
+	ModelInternalService_ListAvailableDeployments_FullMethodName   = "/base.model.v1.ModelInternalService/ListAvailableDeployments"
+	ModelInternalService_ResolvePlan_FullMethodName                = "/base.model.v1.ModelInternalService/ResolvePlan"
+	ModelInternalService_CheckPlan_FullMethodName                  = "/base.model.v1.ModelInternalService/CheckPlan"
+	ModelInternalService_Embed_FullMethodName                      = "/base.model.v1.ModelInternalService/Embed"
+	ModelInternalService_Rerank_FullMethodName                     = "/base.model.v1.ModelInternalService/Rerank"
+	ModelInternalService_StartTranscription_FullMethodName         = "/base.model.v1.ModelInternalService/StartTranscription"
+	ModelInternalService_RecognizeText_FullMethodName              = "/base.model.v1.ModelInternalService/RecognizeText"
+	ModelInternalService_GetResult_FullMethodName                  = "/base.model.v1.ModelInternalService/GetResult"
+	ModelInternalService_StreamSynthesize_FullMethodName           = "/base.model.v1.ModelInternalService/StreamSynthesize"
+	ModelInternalService_StreamRecognize_FullMethodName            = "/base.model.v1.ModelInternalService/StreamRecognize"
+	ModelInternalService_Generate_FullMethodName                   = "/base.model.v1.ModelInternalService/Generate"
+	ModelInternalService_StreamGenerate_FullMethodName             = "/base.model.v1.ModelInternalService/StreamGenerate"
+	ModelInternalService_GetCall_FullMethodName                    = "/base.model.v1.ModelInternalService/GetCall"
+	ModelInternalService_BatchRunCharges_FullMethodName            = "/base.model.v1.ModelInternalService/BatchRunCharges"
+	ModelInternalService_CheckChatGenerationCharges_FullMethodName = "/base.model.v1.ModelInternalService/CheckChatGenerationCharges"
+	ModelInternalService_CancelCall_FullMethodName                 = "/base.model.v1.ModelInternalService/CancelCall"
 )
 
 // ModelInternalServiceClient is the client API for ModelInternalService service.
@@ -108,6 +109,9 @@ type ModelInternalServiceClient interface {
 	// 按运行全部模型步骤复核平台点数和冲正。仅向已授权的原工作负载开放受审用途。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	BatchRunCharges(ctx context.Context, in *BatchRunChargesRequest, opts ...grpc.CallOption) (*BatchRunChargesResponse, error)
+	// 仅由 shared-ai 按正式员工问答原身份核对一次操作的完整生成集合。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CheckChatGenerationCharges(ctx context.Context, in *CheckChatGenerationChargesRequest, opts ...grpc.CallOption) (*CheckChatGenerationChargesResponse, error)
 	// 申请取消执行，仅允许经双向认证且用途匹配的服务代表当前消费身份调用。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	CancelCall(ctx context.Context, in *CancelCallRequest, opts ...grpc.CallOption) (*CancelCallResponse, error)
@@ -345,6 +349,16 @@ func (c *modelInternalServiceClient) BatchRunCharges(ctx context.Context, in *Ba
 	return out, nil
 }
 
+func (c *modelInternalServiceClient) CheckChatGenerationCharges(ctx context.Context, in *CheckChatGenerationChargesRequest, opts ...grpc.CallOption) (*CheckChatGenerationChargesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckChatGenerationChargesResponse)
+	err := c.cc.Invoke(ctx, ModelInternalService_CheckChatGenerationCharges_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *modelInternalServiceClient) CancelCall(ctx context.Context, in *CancelCallRequest, opts ...grpc.CallOption) (*CancelCallResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CancelCallResponse)
@@ -419,6 +433,9 @@ type ModelInternalServiceServer interface {
 	// 按运行全部模型步骤复核平台点数和冲正。仅向已授权的原工作负载开放受审用途。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	BatchRunCharges(context.Context, *BatchRunChargesRequest) (*BatchRunChargesResponse, error)
+	// 仅由 shared-ai 按正式员工问答原身份核对一次操作的完整生成集合。
+	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+	CheckChatGenerationCharges(context.Context, *CheckChatGenerationChargesRequest) (*CheckChatGenerationChargesResponse, error)
 	// 申请取消执行，仅允许经双向认证且用途匹配的服务代表当前消费身份调用。
 	// [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
 	CancelCall(context.Context, *CancelCallRequest) (*CancelCallResponse, error)
@@ -491,6 +508,9 @@ func (UnimplementedModelInternalServiceServer) GetCall(context.Context, *GetCall
 }
 func (UnimplementedModelInternalServiceServer) BatchRunCharges(context.Context, *BatchRunChargesRequest) (*BatchRunChargesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method BatchRunCharges not implemented")
+}
+func (UnimplementedModelInternalServiceServer) CheckChatGenerationCharges(context.Context, *CheckChatGenerationChargesRequest) (*CheckChatGenerationChargesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckChatGenerationCharges not implemented")
 }
 func (UnimplementedModelInternalServiceServer) CancelCall(context.Context, *CancelCallRequest) (*CancelCallResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelCall not implemented")
@@ -840,6 +860,24 @@ func _ModelInternalService_BatchRunCharges_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ModelInternalService_CheckChatGenerationCharges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckChatGenerationChargesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ModelInternalServiceServer).CheckChatGenerationCharges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ModelInternalService_CheckChatGenerationCharges_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ModelInternalServiceServer).CheckChatGenerationCharges(ctx, req.(*CheckChatGenerationChargesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ModelInternalService_CancelCall_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CancelCallRequest)
 	if err := dec(in); err != nil {
@@ -928,6 +966,10 @@ var ModelInternalService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BatchRunCharges",
 			Handler:    _ModelInternalService_BatchRunCharges_Handler,
+		},
+		{
+			MethodName: "CheckChatGenerationCharges",
+			Handler:    _ModelInternalService_CheckChatGenerationCharges_Handler,
 		},
 		{
 			MethodName: "CancelCall",

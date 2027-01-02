@@ -101,6 +101,7 @@ const (
 	AiTenantService_GetMyTaskTimeline_FullMethodName               = "/shared.ai.v1.AiTenantService/GetMyTaskTimeline"
 	AiTenantService_ListRunRelations_FullMethodName                = "/shared.ai.v1.AiTenantService/ListRunRelations"
 	AiTenantService_ResolveReportedSubmission_FullMethodName       = "/shared.ai.v1.AiTenantService/ResolveReportedSubmission"
+	AiTenantService_GetReportedSubmissionCharge_FullMethodName     = "/shared.ai.v1.AiTenantService/GetReportedSubmissionCharge"
 	AiTenantService_ListTrialOptions_FullMethodName                = "/shared.ai.v1.AiTenantService/ListTrialOptions"
 	AiTenantService_ListMyTrials_FullMethodName                    = "/shared.ai.v1.AiTenantService/ListMyTrials"
 	AiTenantService_ListMyEvalBatches_FullMethodName               = "/shared.ai.v1.AiTenantService/ListMyEvalBatches"
@@ -490,6 +491,9 @@ type AiTenantServiceClient interface {
 	// 诊断员按员工主动提供的受理号精确查找可诊断的运行。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ResolveReportedSubmission(ctx context.Context, in *AiTenantServiceResolveReportedSubmissionRequest, opts ...grpc.CallOption) (*AiTenantServiceResolveReportedSubmissionResponse, error)
+	// 按员工求助受理号核对本轮平台文本生成费用，独立复核诊断和用量权限。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportedSubmissionCharge(ctx context.Context, in *AiTenantServiceGetReportedSubmissionChargeRequest, opts ...grpc.CallOption) (*AiTenantServiceGetReportedSubmissionChargeResponse, error)
 	// 列出获准的模拟样本、单步与只读路径。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListTrialOptions(ctx context.Context, in *AiTenantServiceListTrialOptionsRequest, opts ...grpc.CallOption) (*AiTenantServiceListTrialOptionsResponse, error)
@@ -1717,6 +1721,16 @@ func (c *aiTenantServiceClient) ResolveReportedSubmission(ctx context.Context, i
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AiTenantServiceResolveReportedSubmissionResponse)
 	err := c.cc.Invoke(ctx, AiTenantService_ResolveReportedSubmission_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aiTenantServiceClient) GetReportedSubmissionCharge(ctx context.Context, in *AiTenantServiceGetReportedSubmissionChargeRequest, opts ...grpc.CallOption) (*AiTenantServiceGetReportedSubmissionChargeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiTenantServiceGetReportedSubmissionChargeResponse)
+	err := c.cc.Invoke(ctx, AiTenantService_GetReportedSubmissionCharge_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3379,6 +3393,9 @@ type AiTenantServiceServer interface {
 	// 诊断员按员工主动提供的受理号精确查找可诊断的运行。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ResolveReportedSubmission(context.Context, *AiTenantServiceResolveReportedSubmissionRequest) (*AiTenantServiceResolveReportedSubmissionResponse, error)
+	// 按员工求助受理号核对本轮平台文本生成费用，独立复核诊断和用量权限。
+	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+	GetReportedSubmissionCharge(context.Context, *AiTenantServiceGetReportedSubmissionChargeRequest) (*AiTenantServiceGetReportedSubmissionChargeResponse, error)
 	// 列出获准的模拟样本、单步与只读路径。
 	// [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
 	ListTrialOptions(context.Context, *AiTenantServiceListTrialOptionsRequest) (*AiTenantServiceListTrialOptionsResponse, error)
@@ -4051,6 +4068,9 @@ func (UnimplementedAiTenantServiceServer) ListRunRelations(context.Context, *AiT
 }
 func (UnimplementedAiTenantServiceServer) ResolveReportedSubmission(context.Context, *AiTenantServiceResolveReportedSubmissionRequest) (*AiTenantServiceResolveReportedSubmissionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveReportedSubmission not implemented")
+}
+func (UnimplementedAiTenantServiceServer) GetReportedSubmissionCharge(context.Context, *AiTenantServiceGetReportedSubmissionChargeRequest) (*AiTenantServiceGetReportedSubmissionChargeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetReportedSubmissionCharge not implemented")
 }
 func (UnimplementedAiTenantServiceServer) ListTrialOptions(context.Context, *AiTenantServiceListTrialOptionsRequest) (*AiTenantServiceListTrialOptionsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTrialOptions not implemented")
@@ -5932,6 +5952,24 @@ func _AiTenantService_ResolveReportedSubmission_Handler(srv interface{}, ctx con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AiTenantServiceServer).ResolveReportedSubmission(ctx, req.(*AiTenantServiceResolveReportedSubmissionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AiTenantService_GetReportedSubmissionCharge_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AiTenantServiceGetReportedSubmissionChargeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AiTenantServiceServer).GetReportedSubmissionCharge(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AiTenantService_GetReportedSubmissionCharge_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AiTenantServiceServer).GetReportedSubmissionCharge(ctx, req.(*AiTenantServiceGetReportedSubmissionChargeRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -8800,6 +8838,10 @@ var AiTenantService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResolveReportedSubmission",
 			Handler:    _AiTenantService_ResolveReportedSubmission_Handler,
+		},
+		{
+			MethodName: "GetReportedSubmissionCharge",
+			Handler:    _AiTenantService_GetReportedSubmissionCharge_Handler,
 		},
 		{
 			MethodName: "ListTrialOptions",

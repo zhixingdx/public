@@ -181,6 +181,15 @@ service ModelInternalService {
       tenant_scope: TENANT_SCOPE_WORKLOAD
     };
   }
+  // 仅由 shared-ai 按正式员工问答原身份核对一次操作的完整生成集合。
+  // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
+  rpc CheckChatGenerationCharges(CheckChatGenerationChargesRequest) returns (CheckChatGenerationChargesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_WORKLOAD
+      tenant_scope: TENANT_SCOPE_WORKLOAD
+    };
+  }
   // 申请取消执行，仅允许经双向认证且用途匹配的服务代表当前消费身份调用。
   // [自定义] 内部调用，须通过工作负载认证和方法准入。租户来自受信调用上下文。
   rpc CancelCall(CancelCallRequest) returns (CancelCallResponse) {

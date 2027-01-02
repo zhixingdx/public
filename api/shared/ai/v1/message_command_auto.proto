@@ -54,6 +54,27 @@ message AiTenantServiceResolveReportedSubmissionResponse {
   string run_id = 1;
   int64 view_rev = 2;
 }
+message AiTenantServiceGetReportedSubmissionChargeRequest {
+  string submission_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message AiTenantServiceGetReportedSubmissionChargeResponse {
+  string scope = 1;
+  string coverage = 2; // COMPLETE、IN_PROGRESS、OUT_OF_SCOPE、UNVERIFIED。
+  string delivery = 3; // delivered、needs_input、cancelled、failed、unknown。
+  string egress = 4; // NOT_SENT、CLAIMED、RESPONDED、MIXED、UNKNOWN。
+  string settlement = 5; // SETTLED、GROSS_ONLY、PENDING、NO_CHARGE、UNKNOWN。
+  string reason = 6;
+  optional int64 reserved_micros = 7;
+  optional int64 held_micros = 8;
+  optional int64 charged_micros = 9;
+  optional int64 reversed_micros = 10;
+  optional int64 net_micros = 11;
+  google.protobuf.Timestamp observed_at = 12;
+  google.protobuf.Timestamp checked_at = 13;
+}
 message AiTenantServiceListTrialOptionsRequest {
   string kind = 1 [(buf.validate.field).string = {
     in: [

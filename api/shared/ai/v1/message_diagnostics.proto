@@ -55,6 +55,24 @@ message ReportedSubmissionReply {
   int64 view_rev = 2;
 }
 
+// 仅按受理号核对本轮平台文本生成。不公开步骤、消费人、运行及账务原单标识。
+// 未核实的金额不返回，显式零与缺失含义不同。所有金额单位为微点。
+message ReportedSubmissionCharge {
+  string scope = 1;
+  string coverage = 2; // COMPLETE、IN_PROGRESS、OUT_OF_SCOPE、UNVERIFIED。
+  string delivery = 3; // delivered、needs_input、cancelled、failed、unknown。
+  string egress = 4; // NOT_SENT、CLAIMED、RESPONDED、MIXED、UNKNOWN。
+  string settlement = 5; // SETTLED、GROSS_ONLY、PENDING、NO_CHARGE、UNKNOWN。
+  string reason = 6;
+  optional int64 reserved_micros = 7;
+  optional int64 held_micros = 8;
+  optional int64 charged_micros = 9;
+  optional int64 reversed_micros = 10;
+  optional int64 net_micros = 11;
+  google.protobuf.Timestamp observed_at = 12;
+  google.protobuf.Timestamp checked_at = 13;
+}
+
 // 选择单位助手时必须同时指定已保存的版本。其他真实试验沿用各自的准备方法发现目标。
 message ListTrialOptionsRequest {
   string kind = 1 [(buf.validate.field).string = {in: ["simulation", "step", "live_step", "readonly"]}];

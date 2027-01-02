@@ -965,6 +965,19 @@ service AiTenantService {
       body: "*"
     };
   }
+  // 按员工求助受理号核对本轮平台文本生成费用，独立复核诊断和用量权限。
+  // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
+  rpc GetReportedSubmissionCharge(AiTenantServiceGetReportedSubmissionChargeRequest) returns (AiTenantServiceGetReportedSubmissionChargeResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (apicommon.v1.access) = {
+      auth: AUTH_MODE_RBAC
+      tenant_scope: TENANT_SCOPE_SESSION
+    };
+    option (google.api.http) = {
+      post: "/api/tenant/v1/shared/ai/runs:getReportedSubmissionCharge"
+      body: "*"
+    };
+  }
   // 列出获准的模拟样本、单步与只读路径。
   // [自定义] 需登录并具备对应的 IAM 权限。租户由当前会话确定。
   rpc ListTrialOptions(AiTenantServiceListTrialOptionsRequest) returns (AiTenantServiceListTrialOptionsResponse) {

@@ -27,7 +27,7 @@ var File_base_model_v1_service_internal_proto protoreflect.FileDescriptor
 
 const file_base_model_v1_service_internal_proto_rawDesc = "" +
 	"\n" +
-	"$base/model/v1/service_internal.proto\x12\rbase.model.v1\x1a\x19apicommon/v1/access.proto\x1a$base/model/v1/message_dispatch.proto\x1a!base/model/v1/message_media.proto\x1a!base/model/v1/message_model.proto\x1a&base/model/v1/message_run_charge.proto\x1a\"base/model/v1/message_speech.proto\x1a#base/model/v1/message_vectors.proto2\x9f\x11\n" +
+	"$base/model/v1/service_internal.proto\x12\rbase.model.v1\x1a\x19apicommon/v1/access.proto\x1a$base/model/v1/message_dispatch.proto\x1a!base/model/v1/message_media.proto\x1a!base/model/v1/message_model.proto\x1a&base/model/v1/message_run_charge.proto\x1a\"base/model/v1/message_speech.proto\x1a#base/model/v1/message_vectors.proto2\xb0\x12\n" +
 	"\x14ModelInternalService\x12g\n" +
 	"\rOpenCallScope\x12#.base.model.v1.OpenCallScopeRequest\x1a$.base.model.v1.OpenCallScopeResponse\"\v\x90\x02\x02\x8a\xb5\x18\x04\b\x04\x10\x03\x12g\n" +
 	"\rBindScopeStep\x12#.base.model.v1.BindScopeStepRequest\x1a$.base.model.v1.BindScopeStepResponse\"\v\x90\x02\x02\x8a\xb5\x18\x04\b\x04\x10\x03\x12j\n" +
@@ -48,53 +48,56 @@ const file_base_model_v1_service_internal_proto_rawDesc = "" +
 	"\bGenerate\x12\x1e.base.model.v1.GenerateRequest\x1a\x1f.base.model.v1.GenerateResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03\x12i\n" +
 	"\x0eStreamGenerate\x12$.base.model.v1.StreamGenerateRequest\x1a%.base.model.v1.StreamGenerateResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x030\x01\x12U\n" +
 	"\aGetCall\x12\x1d.base.model.v1.GetCallRequest\x1a\x1e.base.model.v1.GetCallResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12m\n" +
-	"\x0fBatchRunCharges\x12%.base.model.v1.BatchRunChargesRequest\x1a&.base.model.v1.BatchRunChargesResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12[\n" +
+	"\x0fBatchRunCharges\x12%.base.model.v1.BatchRunChargesRequest\x1a&.base.model.v1.BatchRunChargesResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12\x8e\x01\n" +
+	"\x1aCheckChatGenerationCharges\x120.base.model.v1.CheckChatGenerationChargesRequest\x1a1.base.model.v1.CheckChatGenerationChargesResponse\"\v\x90\x02\x01\x8a\xb5\x18\x04\b\x04\x10\x03\x12[\n" +
 	"\n" +
 	"CancelCall\x12 .base.model.v1.CancelCallRequest\x1a!.base.model.v1.CancelCallResponse\"\b\x8a\xb5\x18\x04\b\x04\x10\x03B7Z5github.com/zhixingdx/public/api/base/model/v1;modelv1b\x06proto3"
 
 var file_base_model_v1_service_internal_proto_goTypes = []any{
-	(*OpenCallScopeRequest)(nil),             // 0: base.model.v1.OpenCallScopeRequest
-	(*BindScopeStepRequest)(nil),             // 1: base.model.v1.BindScopeStepRequest
-	(*CloseCallScopeRequest)(nil),            // 2: base.model.v1.CloseCallScopeRequest
-	(*InspectCallScopeRequest)(nil),          // 3: base.model.v1.InspectCallScopeRequest
-	(*CheckEvaluationLedgerRequest)(nil),     // 4: base.model.v1.CheckEvaluationLedgerRequest
-	(*AuthorizeDispatchRequest)(nil),         // 5: base.model.v1.AuthorizeDispatchRequest
-	(*ListAvailableDeploymentsRequest)(nil),  // 6: base.model.v1.ListAvailableDeploymentsRequest
-	(*ResolvePlanRequest)(nil),               // 7: base.model.v1.ResolvePlanRequest
-	(*CheckPlanRequest)(nil),                 // 8: base.model.v1.CheckPlanRequest
-	(*EmbedRequest)(nil),                     // 9: base.model.v1.EmbedRequest
-	(*RerankRequest)(nil),                    // 10: base.model.v1.RerankRequest
-	(*StartTranscriptionRequest)(nil),        // 11: base.model.v1.StartTranscriptionRequest
-	(*RecognizeTextRequest)(nil),             // 12: base.model.v1.RecognizeTextRequest
-	(*GetResultRequest)(nil),                 // 13: base.model.v1.GetResultRequest
-	(*StreamSynthesizeRequest)(nil),          // 14: base.model.v1.StreamSynthesizeRequest
-	(*StreamRecognizeRequest)(nil),           // 15: base.model.v1.StreamRecognizeRequest
-	(*GenerateRequest)(nil),                  // 16: base.model.v1.GenerateRequest
-	(*StreamGenerateRequest)(nil),            // 17: base.model.v1.StreamGenerateRequest
-	(*GetCallRequest)(nil),                   // 18: base.model.v1.GetCallRequest
-	(*BatchRunChargesRequest)(nil),           // 19: base.model.v1.BatchRunChargesRequest
-	(*CancelCallRequest)(nil),                // 20: base.model.v1.CancelCallRequest
-	(*OpenCallScopeResponse)(nil),            // 21: base.model.v1.OpenCallScopeResponse
-	(*BindScopeStepResponse)(nil),            // 22: base.model.v1.BindScopeStepResponse
-	(*CloseCallScopeResponse)(nil),           // 23: base.model.v1.CloseCallScopeResponse
-	(*InspectCallScopeResponse)(nil),         // 24: base.model.v1.InspectCallScopeResponse
-	(*CheckEvaluationLedgerResponse)(nil),    // 25: base.model.v1.CheckEvaluationLedgerResponse
-	(*AuthorizeDispatchResponse)(nil),        // 26: base.model.v1.AuthorizeDispatchResponse
-	(*ListAvailableDeploymentsResponse)(nil), // 27: base.model.v1.ListAvailableDeploymentsResponse
-	(*ResolvePlanResponse)(nil),              // 28: base.model.v1.ResolvePlanResponse
-	(*CheckPlanResponse)(nil),                // 29: base.model.v1.CheckPlanResponse
-	(*EmbedResponse)(nil),                    // 30: base.model.v1.EmbedResponse
-	(*RerankResponse)(nil),                   // 31: base.model.v1.RerankResponse
-	(*StartTranscriptionResponse)(nil),       // 32: base.model.v1.StartTranscriptionResponse
-	(*RecognizeTextResponse)(nil),            // 33: base.model.v1.RecognizeTextResponse
-	(*GetResultResponse)(nil),                // 34: base.model.v1.GetResultResponse
-	(*StreamSynthesizeResponse)(nil),         // 35: base.model.v1.StreamSynthesizeResponse
-	(*StreamRecognizeResponse)(nil),          // 36: base.model.v1.StreamRecognizeResponse
-	(*GenerateResponse)(nil),                 // 37: base.model.v1.GenerateResponse
-	(*StreamGenerateResponse)(nil),           // 38: base.model.v1.StreamGenerateResponse
-	(*GetCallResponse)(nil),                  // 39: base.model.v1.GetCallResponse
-	(*BatchRunChargesResponse)(nil),          // 40: base.model.v1.BatchRunChargesResponse
-	(*CancelCallResponse)(nil),               // 41: base.model.v1.CancelCallResponse
+	(*OpenCallScopeRequest)(nil),               // 0: base.model.v1.OpenCallScopeRequest
+	(*BindScopeStepRequest)(nil),               // 1: base.model.v1.BindScopeStepRequest
+	(*CloseCallScopeRequest)(nil),              // 2: base.model.v1.CloseCallScopeRequest
+	(*InspectCallScopeRequest)(nil),            // 3: base.model.v1.InspectCallScopeRequest
+	(*CheckEvaluationLedgerRequest)(nil),       // 4: base.model.v1.CheckEvaluationLedgerRequest
+	(*AuthorizeDispatchRequest)(nil),           // 5: base.model.v1.AuthorizeDispatchRequest
+	(*ListAvailableDeploymentsRequest)(nil),    // 6: base.model.v1.ListAvailableDeploymentsRequest
+	(*ResolvePlanRequest)(nil),                 // 7: base.model.v1.ResolvePlanRequest
+	(*CheckPlanRequest)(nil),                   // 8: base.model.v1.CheckPlanRequest
+	(*EmbedRequest)(nil),                       // 9: base.model.v1.EmbedRequest
+	(*RerankRequest)(nil),                      // 10: base.model.v1.RerankRequest
+	(*StartTranscriptionRequest)(nil),          // 11: base.model.v1.StartTranscriptionRequest
+	(*RecognizeTextRequest)(nil),               // 12: base.model.v1.RecognizeTextRequest
+	(*GetResultRequest)(nil),                   // 13: base.model.v1.GetResultRequest
+	(*StreamSynthesizeRequest)(nil),            // 14: base.model.v1.StreamSynthesizeRequest
+	(*StreamRecognizeRequest)(nil),             // 15: base.model.v1.StreamRecognizeRequest
+	(*GenerateRequest)(nil),                    // 16: base.model.v1.GenerateRequest
+	(*StreamGenerateRequest)(nil),              // 17: base.model.v1.StreamGenerateRequest
+	(*GetCallRequest)(nil),                     // 18: base.model.v1.GetCallRequest
+	(*BatchRunChargesRequest)(nil),             // 19: base.model.v1.BatchRunChargesRequest
+	(*CheckChatGenerationChargesRequest)(nil),  // 20: base.model.v1.CheckChatGenerationChargesRequest
+	(*CancelCallRequest)(nil),                  // 21: base.model.v1.CancelCallRequest
+	(*OpenCallScopeResponse)(nil),              // 22: base.model.v1.OpenCallScopeResponse
+	(*BindScopeStepResponse)(nil),              // 23: base.model.v1.BindScopeStepResponse
+	(*CloseCallScopeResponse)(nil),             // 24: base.model.v1.CloseCallScopeResponse
+	(*InspectCallScopeResponse)(nil),           // 25: base.model.v1.InspectCallScopeResponse
+	(*CheckEvaluationLedgerResponse)(nil),      // 26: base.model.v1.CheckEvaluationLedgerResponse
+	(*AuthorizeDispatchResponse)(nil),          // 27: base.model.v1.AuthorizeDispatchResponse
+	(*ListAvailableDeploymentsResponse)(nil),   // 28: base.model.v1.ListAvailableDeploymentsResponse
+	(*ResolvePlanResponse)(nil),                // 29: base.model.v1.ResolvePlanResponse
+	(*CheckPlanResponse)(nil),                  // 30: base.model.v1.CheckPlanResponse
+	(*EmbedResponse)(nil),                      // 31: base.model.v1.EmbedResponse
+	(*RerankResponse)(nil),                     // 32: base.model.v1.RerankResponse
+	(*StartTranscriptionResponse)(nil),         // 33: base.model.v1.StartTranscriptionResponse
+	(*RecognizeTextResponse)(nil),              // 34: base.model.v1.RecognizeTextResponse
+	(*GetResultResponse)(nil),                  // 35: base.model.v1.GetResultResponse
+	(*StreamSynthesizeResponse)(nil),           // 36: base.model.v1.StreamSynthesizeResponse
+	(*StreamRecognizeResponse)(nil),            // 37: base.model.v1.StreamRecognizeResponse
+	(*GenerateResponse)(nil),                   // 38: base.model.v1.GenerateResponse
+	(*StreamGenerateResponse)(nil),             // 39: base.model.v1.StreamGenerateResponse
+	(*GetCallResponse)(nil),                    // 40: base.model.v1.GetCallResponse
+	(*BatchRunChargesResponse)(nil),            // 41: base.model.v1.BatchRunChargesResponse
+	(*CheckChatGenerationChargesResponse)(nil), // 42: base.model.v1.CheckChatGenerationChargesResponse
+	(*CancelCallResponse)(nil),                 // 43: base.model.v1.CancelCallResponse
 }
 var file_base_model_v1_service_internal_proto_depIdxs = []int32{
 	0,  // 0: base.model.v1.ModelInternalService.OpenCallScope:input_type -> base.model.v1.OpenCallScopeRequest
@@ -117,30 +120,32 @@ var file_base_model_v1_service_internal_proto_depIdxs = []int32{
 	17, // 17: base.model.v1.ModelInternalService.StreamGenerate:input_type -> base.model.v1.StreamGenerateRequest
 	18, // 18: base.model.v1.ModelInternalService.GetCall:input_type -> base.model.v1.GetCallRequest
 	19, // 19: base.model.v1.ModelInternalService.BatchRunCharges:input_type -> base.model.v1.BatchRunChargesRequest
-	20, // 20: base.model.v1.ModelInternalService.CancelCall:input_type -> base.model.v1.CancelCallRequest
-	21, // 21: base.model.v1.ModelInternalService.OpenCallScope:output_type -> base.model.v1.OpenCallScopeResponse
-	22, // 22: base.model.v1.ModelInternalService.BindScopeStep:output_type -> base.model.v1.BindScopeStepResponse
-	23, // 23: base.model.v1.ModelInternalService.CloseCallScope:output_type -> base.model.v1.CloseCallScopeResponse
-	24, // 24: base.model.v1.ModelInternalService.InspectCallScope:output_type -> base.model.v1.InspectCallScopeResponse
-	25, // 25: base.model.v1.ModelInternalService.CheckEvaluationLedger:output_type -> base.model.v1.CheckEvaluationLedgerResponse
-	26, // 26: base.model.v1.ModelInternalService.AuthorizeDispatch:output_type -> base.model.v1.AuthorizeDispatchResponse
-	27, // 27: base.model.v1.ModelInternalService.ListAvailableDeployments:output_type -> base.model.v1.ListAvailableDeploymentsResponse
-	28, // 28: base.model.v1.ModelInternalService.ResolvePlan:output_type -> base.model.v1.ResolvePlanResponse
-	29, // 29: base.model.v1.ModelInternalService.CheckPlan:output_type -> base.model.v1.CheckPlanResponse
-	30, // 30: base.model.v1.ModelInternalService.Embed:output_type -> base.model.v1.EmbedResponse
-	31, // 31: base.model.v1.ModelInternalService.Rerank:output_type -> base.model.v1.RerankResponse
-	32, // 32: base.model.v1.ModelInternalService.StartTranscription:output_type -> base.model.v1.StartTranscriptionResponse
-	33, // 33: base.model.v1.ModelInternalService.RecognizeText:output_type -> base.model.v1.RecognizeTextResponse
-	34, // 34: base.model.v1.ModelInternalService.GetResult:output_type -> base.model.v1.GetResultResponse
-	35, // 35: base.model.v1.ModelInternalService.StreamSynthesize:output_type -> base.model.v1.StreamSynthesizeResponse
-	36, // 36: base.model.v1.ModelInternalService.StreamRecognize:output_type -> base.model.v1.StreamRecognizeResponse
-	37, // 37: base.model.v1.ModelInternalService.Generate:output_type -> base.model.v1.GenerateResponse
-	38, // 38: base.model.v1.ModelInternalService.StreamGenerate:output_type -> base.model.v1.StreamGenerateResponse
-	39, // 39: base.model.v1.ModelInternalService.GetCall:output_type -> base.model.v1.GetCallResponse
-	40, // 40: base.model.v1.ModelInternalService.BatchRunCharges:output_type -> base.model.v1.BatchRunChargesResponse
-	41, // 41: base.model.v1.ModelInternalService.CancelCall:output_type -> base.model.v1.CancelCallResponse
-	21, // [21:42] is the sub-list for method output_type
-	0,  // [0:21] is the sub-list for method input_type
+	20, // 20: base.model.v1.ModelInternalService.CheckChatGenerationCharges:input_type -> base.model.v1.CheckChatGenerationChargesRequest
+	21, // 21: base.model.v1.ModelInternalService.CancelCall:input_type -> base.model.v1.CancelCallRequest
+	22, // 22: base.model.v1.ModelInternalService.OpenCallScope:output_type -> base.model.v1.OpenCallScopeResponse
+	23, // 23: base.model.v1.ModelInternalService.BindScopeStep:output_type -> base.model.v1.BindScopeStepResponse
+	24, // 24: base.model.v1.ModelInternalService.CloseCallScope:output_type -> base.model.v1.CloseCallScopeResponse
+	25, // 25: base.model.v1.ModelInternalService.InspectCallScope:output_type -> base.model.v1.InspectCallScopeResponse
+	26, // 26: base.model.v1.ModelInternalService.CheckEvaluationLedger:output_type -> base.model.v1.CheckEvaluationLedgerResponse
+	27, // 27: base.model.v1.ModelInternalService.AuthorizeDispatch:output_type -> base.model.v1.AuthorizeDispatchResponse
+	28, // 28: base.model.v1.ModelInternalService.ListAvailableDeployments:output_type -> base.model.v1.ListAvailableDeploymentsResponse
+	29, // 29: base.model.v1.ModelInternalService.ResolvePlan:output_type -> base.model.v1.ResolvePlanResponse
+	30, // 30: base.model.v1.ModelInternalService.CheckPlan:output_type -> base.model.v1.CheckPlanResponse
+	31, // 31: base.model.v1.ModelInternalService.Embed:output_type -> base.model.v1.EmbedResponse
+	32, // 32: base.model.v1.ModelInternalService.Rerank:output_type -> base.model.v1.RerankResponse
+	33, // 33: base.model.v1.ModelInternalService.StartTranscription:output_type -> base.model.v1.StartTranscriptionResponse
+	34, // 34: base.model.v1.ModelInternalService.RecognizeText:output_type -> base.model.v1.RecognizeTextResponse
+	35, // 35: base.model.v1.ModelInternalService.GetResult:output_type -> base.model.v1.GetResultResponse
+	36, // 36: base.model.v1.ModelInternalService.StreamSynthesize:output_type -> base.model.v1.StreamSynthesizeResponse
+	37, // 37: base.model.v1.ModelInternalService.StreamRecognize:output_type -> base.model.v1.StreamRecognizeResponse
+	38, // 38: base.model.v1.ModelInternalService.Generate:output_type -> base.model.v1.GenerateResponse
+	39, // 39: base.model.v1.ModelInternalService.StreamGenerate:output_type -> base.model.v1.StreamGenerateResponse
+	40, // 40: base.model.v1.ModelInternalService.GetCall:output_type -> base.model.v1.GetCallResponse
+	41, // 41: base.model.v1.ModelInternalService.BatchRunCharges:output_type -> base.model.v1.BatchRunChargesResponse
+	42, // 42: base.model.v1.ModelInternalService.CheckChatGenerationCharges:output_type -> base.model.v1.CheckChatGenerationChargesResponse
+	43, // 43: base.model.v1.ModelInternalService.CancelCall:output_type -> base.model.v1.CancelCallResponse
+	22, // [22:44] is the sub-list for method output_type
+	0,  // [0:22] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
